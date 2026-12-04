@@ -73,6 +73,7 @@ function initializeWorkbook(snapshot) {
 }
 
 function initialize() {
+  document.getElementById('univer-container')?.replaceChildren();
   const instance = createUniver({
     locale: LocaleType.FR_FR,
     region: LocaleType.FR_FR,
@@ -89,7 +90,13 @@ function initialize() {
   } catch (error) {
     console.warn('Unable to read local workbook snapshot', error);
   }
-  initializeWorkbook(snapshot);
+  try {
+    initializeWorkbook(snapshot);
+  } catch (error) {
+    console.warn('Saved workbook snapshot was not compatible; loading the starter workbook instead.', error);
+    try { localStorage.removeItem(STORAGE_KEY); } catch (storageError) { console.warn('Unable to clear the invalid local snapshot.', storageError); }
+    initializeWorkbook(null);
+  }
 
   document.getElementById('saveWorkbook').addEventListener('click', () => {
     try {
