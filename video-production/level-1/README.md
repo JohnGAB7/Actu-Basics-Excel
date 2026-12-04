@@ -13,6 +13,7 @@ Sept leçons, deux éditions distinctes par leçon : **14 vidéos (7 FR + 7 EN)*
 | F01-07 | Enregistrer, partager et imprimer | Saving, sharing and printing | 4–5 min |
 
 - [CLAUDE_HANDOFF.md](CLAUDE_HANDOFF.md) : contrat de montage.
+- [ASSET_REGISTER.md](ASSET_REGISTER.md) : liste des prises réelles à enregistrer, FR/EN, par leçon.
 - [F01-01](F01-01-production-pack.md) · [F01-02](F01-02-production-pack.md) · [F01-03](F01-03-production-pack.md) · [F01-04](F01-04-production-pack.md) · [F01-05](F01-05-production-pack.md) · [F01-06](F01-06-production-pack.md) · [F01-07](F01-07-production-pack.md)
 
 Sources : cours FR/EN du dépôt, méthode pédagogique, brief du projet Suivi des ventes, corrigé, CSV fictif et documentation du classeur. En cas de divergence, le cours source fait autorité.
