@@ -1,0 +1,16 @@
+name: Pages Permissions Diagnostic
+on:
+  push:
+    branches:
+      - diagnostic/actions-runner
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm Pages permissions without environment
+        run: echo "Pages permissions are accepted without a deployment environment"
