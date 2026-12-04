@@ -176,9 +176,9 @@ function testDedicatedStudySheets() {
     }
     const frSvg = read("assets/study-sheets/" + String(i).padStart(2, "0") + "-study-fr.svg");
     const enSvg = read("assets/study-sheets/" + String(i).padStart(2, "0") + "-study-en.svg");
-    assert.ok(frSvg.includes('marker-end="url(#arrow)"') && frSvg.includes("Barre de titre"), "French diagram must include French arrows and labels");
-    assert.ok(enSvg.includes('marker-end="url(#arrow)"') && enSvg.includes("Title bar"), "English diagram must include English arrows and labels");
-    assert.ok(!enSvg.includes("Barre de titre") && !enSvg.includes("Ruban et onglets"), "English diagram must not retain French interface labels");
+    assert.ok(frSvg.includes('marker-end="url(#arrow)"') && frSvg.includes(i === 7 ? "Fichier" : "Accueil"), "French diagram must include French arrows and labels");
+    assert.ok(enSvg.includes('marker-end="url(#arrow)"') && enSvg.includes(i === 7 ? "File" : "Home"), "English diagram must include English arrows and labels");
+    for (const frenchLabel of ["Fichier", "Accueil", "Barre de formule", "Pourcentage", "Enregistrer sous", "Imprimer"]) assert.ok(!enSvg.includes(frenchLabel), "English diagram must not retain French interface label: " + frenchLabel);
   }
   for (const language of ["fr", "en"]) {
     for (const scene of ["save", "print"]) {
