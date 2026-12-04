@@ -40,10 +40,47 @@ var diagramSteps=[
 {fr:[["01","Enregistrer","Format .xlsx"],["02","Prévisualiser","Aperçu impression"],["03","Contrôler","Avant partage"]],en:[["01","Save","Format .xlsx"],["02","Preview","Print Preview"],["03","Review","Before sharing"]]}
 ];
 function escape(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function miniVisual(index,step,x,lang){
+ var t=lang==="fr";
+ var tx=function(dx,dy,value,size){return '<text x="'+(x+dx)+'" y="'+dy+'" fill="#526b60" font-size="'+(size||10)+'" font-weight="700">'+escape(value)+'</text>';};
+ if(index===0){
+  if(step===0)return '<rect x="'+(x+18)+'" y="108" width="196" height="40" rx="5" fill="#eef3f6"/>'+tx(28,123,t?"Accueil":"Home",9)+tx(92,123,t?"Insertion":"Insert",9)+tx(28,139,t?"Mise en forme":"Formatting",8)+'<path d="M'+(x+28)+' 145h170" stroke="#9eb0bd"/>';
+  if(step===1)return '<rect x="'+(x+18)+'" y="108" width="48" height="19" rx="3" fill="#fff" stroke="#167451" stroke-width="1.5"/>'+tx(29,121,"B3",10)+'<rect x="'+(x+76)+'" y="108" width="138" height="40" rx="4" fill="#eef3f6"/><path d="M'+(x+76)+' 128h138 M'+(x+122)+' 108v40 M'+(x+168)+' 108v40" stroke="#c3d0d7"/><rect x="'+(x+122)+'" y="128" width="46" height="20" fill="#d7eee3" stroke="#167451"/>';
+  return '<rect x="'+(x+18)+'" y="108" width="196" height="40" rx="5" fill="#eef3f6"/>'+tx(27,123,"fx",10)+tx(53,135,t?"Bonjour":"Hello",12)+'<path d="M'+(x+45)+' 114v28" stroke="#c3d0d7"/>';
+ }
+ if(index===1){
+  if(step===0)return '<rect x="'+(x+75)+'" y="106" width="76" height="44" rx="5" fill="#e7f1eb" stroke="#8eb49f"/><path d="M'+(x+88)+' 118h50 M'+(x+88)+' 127h50 M'+(x+88)+' 136h35" stroke="#4d8c6c" stroke-width="2"/>'+tx(27,157,t?"Fichier .xlsx":"Excel file",9);
+  if(step===1)return '<rect x="'+(x+25)+'" y="110" width="184" height="35" rx="4" fill="#eef3f6"/><rect x="'+(x+43)+'" y="136" width="58" height="16" rx="3" fill="#d7eee3"/>'+tx(52,147,t?"Synthèse":"Summary",8)+tx(116,131,t?"Feuille 1":"Sheet 1",9);
+  return '<rect x="'+(x+24)+'" y="108" width="184" height="44" rx="4" fill="#eef3f6"/><path d="M'+(x+24)+' 119h184 M'+(x+70)+' 108v44 M'+(x+116)+' 108v44 M'+(x+162)+' 108v44 M'+(x+24)+' 130h184" stroke="#b7c5ce"/><rect x="'+(x+70)+'" y="119" width="92" height="33" fill="#d7eee3" stroke="#167451"/>'+tx(28,164,"A1:C4",9);
+ }
+ if(index===2){
+  if(step===0)return '<rect x="'+(x+28)+'" y="108" width="180" height="40" rx="4" fill="#eef3f6"/><rect x="'+(x+76)+'" y="108" width="48" height="40" fill="#d7eee3" stroke="#167451" stroke-width="1.5"/>'+tx(90,132,"B2",10);
+  if(step===1)return '<rect x="'+(x+24)+'" y="108" width="188" height="40" rx="5" fill="#fff" stroke="#b7c5ce"/>'+tx(37,132,t?"Quantité":"Quantity",9)+'<rect x="'+(x+145)+'" y="114" width="52" height="27" rx="3" fill="#d7eee3"/>'+tx(161,132,"46",13);
+  return '<rect x="'+(x+26)+'" y="108" width="70" height="38" rx="5" fill="#d7eee3" stroke="#167451"/>'+tx(45,133,"45",13)+'<path d="M'+(x+110)+' 128h35m-8 -7 8 7-8 7" fill="none" stroke="#167451" stroke-width="2"/><rect x="'+(x+158)+'" y="108" width="52" height="38" rx="5" fill="#eef3f6"/>'+tx(169,132,"↶",17);
+ }
+ if(index===3){
+  if(step===0)return '<rect x="'+(x+27)+'" y="108" width="180" height="40" rx="5" fill="#eef3f6"/>'+tx(76,135,t?"Valeur : 0,05":"Value: 0.05",13);
+  if(step===1)return '<rect x="'+(x+62)+'" y="108" width="94" height="40" rx="6" fill="#d7eee3" stroke="#167451"/>'+tx(102,135,"%",17);
+  return '<rect x="'+(x+27)+'" y="108" width="180" height="40" rx="5" fill="#e7f1eb"/>'+tx(74,135,t?"Affiché : 5 %":"Displayed: 5%",13);
+ }
+ if(index===4){
+  if(step===0)return '<path d="M'+(x+50)+' 108v40 M'+(x+100)+' 108v40 M'+(x+150)+' 108v40 M'+(x+30)+' 120h150" stroke="#a9bac4"/><path d="M'+(x+100)+' 104v-5m-5 5 5-5 5 5 M'+(x+150)+' 104v-5m-5 5 5-5 5 5" stroke="#167451" fill="none" stroke-width="2"/>'+tx(42,164,t?"Double-clic":"Double-click",9);
+  if(step===1)return '<rect x="'+(x+25)+'" y="108" width="185" height="40" rx="4" fill="#eef3f6"/><rect x="'+(x+25)+'" y="108" width="185" height="14" fill="#d7eee3"/><path d="M'+(x+25)+' 124h185" stroke="#167451" stroke-width="3"/>'+tx(68,141,t?"Ligne 1 figée":"Row 1 frozen",9);
+  return '<rect x="'+(x+30)+'" y="108" width="170" height="40" rx="4" fill="#eef3f6"/><rect x="'+(x+30)+'" y="108" width="170" height="13" fill="#d7eee3"/><path d="M'+(x+45)+' 128h135 M'+(x+45)+' 138h135" stroke="#9eb0bd"/><rect x="'+(x+192)+'" y="143" width="7" height="7" fill="#167451"/><path d="M'+(x+199)+' 146l10-9" stroke="#167451" stroke-width="2"/>';
+ }
+ if(index===5){
+  if(step===0)return '<rect x="'+(x+25)+'" y="108" width="186" height="40" rx="5" fill="#eef3f6"/>'+tx(39,134,"=B2*C2",14);
+  if(step===1)return '<rect x="'+(x+25)+'" y="108" width="186" height="40" rx="5" fill="#e7f1eb" stroke="#8eb49f"/>'+tx(43,134,"$F$1",16);
+  return '<rect x="'+(x+25)+'" y="108" width="186" height="40" rx="5" fill="#eef3f6"/>'+tx(36,124,"D2  14,85 €",9)+tx(36,140,"D3  19,80 €",9)+tx(145,132,"$F$1",10);
+ }
+ if(step===0)return '<rect x="'+(x+65)+'" y="106" width="94" height="45" rx="5" fill="#e7f1eb" stroke="#8eb49f"/>'+tx(83,126,"EXCEL",9)+tx(83,141,".xlsx",13);
+ if(step===1)return '<rect x="'+(x+77)+'" y="105" width="72" height="48" rx="3" fill="#fff" stroke="#9eb0bd"/><path d="M'+(x+87)+' 116h52 M'+(x+87)+' 125h52 M'+(x+87)+' 134h38" stroke="#a9bac4"/>'+tx(86,166,t?"Aperçu":"Preview",9);
+ return '<rect x="'+(x+30)+'" y="108" width="176" height="42" rx="4" fill="#eef3f6"/>'+tx(42,123,"✓ "+(t?"Format":"Format"),9)+tx(42,137,"✓ "+(t?"Feuilles":"Sheets"),9)+tx(42,151,"✓ "+(t?"Données":"Data"),9);
+}
 function diagram(index,lang){
  var steps=diagramSteps[index][lang],panels=steps.map(function(s,i){
-  var x=8+i*254,body=i===0?'<rect x="'+(x+18)+'" y="104" width="196" height="43" rx="5" fill="#eef3f6"/><path d="M'+(x+28)+' 119h175 M'+(x+28)+' 132h132" stroke="#8da0af" stroke-width="4" stroke-linecap="round"/>':i===1?'<rect x="'+(x+18)+'" y="104" width="196" height="43" rx="5" fill="#eef3f6"/><path d="M'+(x+18)+' 118h196 M'+(x+67)+' 104v43 M'+(x+116)+' 104v43 M'+(x+165)+' 104v43" stroke="#b6c3cc"/><rect x="'+(x+67)+'" y="118" width="49" height="29" fill="#d7eee3" stroke="#167451" stroke-width="2"/>': '<rect x="'+(x+18)+'" y="104" width="196" height="43" rx="5" fill="#eef3f6"/><rect x="'+(x+30)+'" y="115" width="78" height="19" rx="3" fill="#d7eee3"/><path d="M'+(x+126)+' 125h66" stroke="#167451" stroke-width="3" stroke-linecap="round"/><path d="M'+(x+185)+' 118l8 7-8 7" fill="none" stroke="#167451" stroke-width="2"/>';
-  return '<g><rect x="'+x+'" y="8" width="236" height="176" rx="13" fill="#fff" stroke="#dce5e9"/><circle cx="'+(x+25)+'" cy="31" r="13" fill="#17344a"/><text x="'+(x+25)+'" y="35" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">'+s[0]+'</text><text x="'+(x+18)+'" y="70" fill="#183246" font-size="15" font-weight="700">'+escape(s[1])+'</text><text x="'+(x+18)+'" y="89" fill="#60717e" font-size="11">'+escape(s[2])+'</text>'+body+'</g>';
+  var x=8+i*254;
+  return '<g><rect x="'+x+'" y="8" width="236" height="176" rx="13" fill="#fff" stroke="#dce5e9"/><circle cx="'+(x+25)+'" cy="31" r="13" fill="#17344a"/><text x="'+(x+25)+'" y="35" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">'+s[0]+'</text><text x="'+(x+18)+'" y="70" fill="#183246" font-size="15" font-weight="700">'+escape(s[1])+'</text><text x="'+(x+18)+'" y="89" fill="#60717e" font-size="11">'+escape(s[2])+'</text>'+miniVisual(index,i,x,lang)+'</g>';
  }).join("");
  return '<figure class="lesson-visual"><svg viewBox="0 0 760 192" role="img" aria-label="'+escape(steps.map(function(s){return s[1]+" — "+s[2];}).join("; "))+'" xmlns="http://www.w3.org/2000/svg"><defs><marker id="lesson-arrow-'+index+'" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#167451" stroke-width="1.2"/></marker></defs>'+panels+'<path d="M245 96h18 M499 96h18" stroke="#167451" stroke-width="2.5" marker-end="url(#lesson-arrow-'+index+')"/></svg><figcaption>'+(lang==="fr"?"Schéma de la manipulation — suis les flèches de gauche à droite.":"Workflow diagram — follow the arrows from left to right.")+'</figcaption></figure>';
 }
