@@ -234,13 +234,13 @@ def check_lesson_assessments_and_sheets() -> None:
         lesson = path.read_text(encoding="utf-8").lower()
         if "english summary" in lesson:
             fail(f"Un résumé anglais subsiste dans la leçon française : {path.name}")
-        if "## en bref" not in lesson:
+        if not re.search(r"^##\\s+(?:\\d+\\.\\s*)?en bref\\b", lesson, re.IGNORECASE | re.MULTILINE):
             fail(f"Résumé français « En bref » absent : {path.name}")
     for path in sorted((ROOT / "courses/01-foundations/en").glob("*.md")):
         lesson = path.read_text(encoding="utf-8").lower()
         if "french summary" in lesson:
             fail(f"Un résumé français subsiste dans la leçon anglaise : {path.name}")
-        if "## in brief" not in lesson:
+        if not re.search(r"^##\\s+(?:\\d+\\.\\s*)?in brief\\b", lesson, re.IGNORECASE | re.MULTILINE):
             fail(f"English summary « In brief » missing: {path.name}")
 
 
