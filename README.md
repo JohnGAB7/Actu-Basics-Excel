@@ -39,8 +39,9 @@ Le Niveau 2 ne sera engagé qu'après le bilan et la validation du Niveau 1. Voi
 
 Le projet vise le français et l'anglais. Chaque leçon devra préciser les noms des fonctions en FR/EN, les séparateurs régionaux et les versions Excel testées (Microsoft 365, Excel 2021, Web, etc.) lorsque ces différences ont un impact.
 
-## Supports prévus
+## Supports disponibles
 
+- **Site Actu-Basics :** [parcours Excel](https://johngab7.github.io/Actu-Basics-Excel/) et [laboratoires interactifs](https://johngab7.github.io/Actu-Basics-Excel/laboratoires.html) pour expérimenter directement dans le navigateur.
 - **YouTube :** découverte des notions et démonstrations.
 - **Site Actu-Basics :** cours détaillés, parcours et pratique.
 - **GitHub :** leçons, données fictives, classeurs, corrigés, projets et documentation.
