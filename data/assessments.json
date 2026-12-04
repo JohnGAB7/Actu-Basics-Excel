@@ -1,0 +1,858 @@
+{
+  "passingScore": 8,
+  "pointsPerQuestion": 2,
+  "lessons": [
+    [
+      {
+        "id": "L1Q1",
+        "question": {
+          "fr": "Quelle zone affiche l’adresse de la cellule sélectionnée ?",
+          "en": "Which area displays the address of the selected cell?"
+        },
+        "options": {
+          "fr": [
+            "Le ruban",
+            "La zone de nom",
+            "La barre d’état"
+          ],
+          "en": [
+            "The ribbon",
+            "The Name Box",
+            "The status bar"
+          ]
+        },
+        "answer": 1,
+        "explanation": {
+          "fr": "La zone de nom affiche par exemple B3.",
+          "en": "The Name Box displays, for example, B3."
+        }
+      },
+      {
+        "id": "L1Q2",
+        "question": {
+          "fr": "Où peux-tu lire ou modifier le contenu de la cellule active ?",
+          "en": "Where can you read or edit the active cell's content?"
+        },
+        "options": {
+          "fr": [
+            "Dans la barre de formule",
+            "Dans les onglets de feuilles",
+            "Dans la barre de titre"
+          ],
+          "en": [
+            "In the formula bar",
+            "In the sheet tabs",
+            "In the title bar"
+          ]
+        },
+        "answer": 0,
+        "explanation": {
+          "fr": "La barre de formule présente le contenu de la cellule active.",
+          "en": "The formula bar shows the active cell's content."
+        }
+      },
+      {
+        "id": "L1Q3",
+        "question": {
+          "fr": "À quoi sert principalement le ruban ?",
+          "en": "What is the ribbon mainly used for?"
+        },
+        "options": {
+          "fr": [
+            "Afficher les fichiers récents",
+            "Regrouper les commandes par onglet",
+            "Afficher uniquement les résultats"
+          ],
+          "en": [
+            "Show recent files",
+            "Group commands into tabs",
+            "Display results only"
+          ]
+        },
+        "answer": 1,
+        "explanation": {
+          "fr": "Le ruban regroupe les commandes dans des onglets comme Accueil ou Insertion.",
+          "en": "The ribbon groups commands into tabs such as Home or Insert."
+        }
+      },
+      {
+        "id": "L1Q4",
+        "question": {
+          "fr": "Que désigne la cellule active ?",
+          "en": "What does the active cell refer to?"
+        },
+        "options": {
+          "fr": [
+            "La cellule actuellement sélectionnée",
+            "La première cellule du classeur",
+            "La cellule contenant une formule"
+          ],
+          "en": [
+            "The currently selected cell",
+            "The first cell in the workbook",
+            "The cell containing a formula"
+          ]
+        },
+        "answer": 0,
+        "explanation": {
+          "fr": "La cellule active est celle sur laquelle porte la prochaine action.",
+          "en": "The active cell is the one targeted by the next action."
+        }
+      },
+      {
+        "id": "L1Q5",
+        "question": {
+          "fr": "Où trouve-t-on généralement les onglets permettant de changer de feuille ?",
+          "en": "Where are the tabs used to switch worksheets usually found?"
+        },
+        "options": {
+          "fr": [
+            "En haut du ruban",
+            "En bas de la fenêtre",
+            "Dans la barre de formule"
+          ],
+          "en": [
+            "At the top of the ribbon",
+            "At the bottom of the window",
+            "In the formula bar"
+          ]
+        },
+        "answer": 1,
+        "explanation": {
+          "fr": "Les onglets de feuilles se trouvent généralement en bas de la fenêtre.",
+          "en": "Worksheet tabs are usually at the bottom of the window."
+        }
+      }
+    ],
+    [
+      {
+        "id": "L2Q1",
+        "question": {
+          "fr": "Un classeur Excel correspond à…",
+          "en": "An Excel workbook is…"
+        },
+        "options": {
+          "fr": [
+            "Une cellule",
+            "Le fichier qui contient les feuilles",
+            "Une plage"
+          ],
+          "en": [
+            "A cell",
+            "The file containing worksheets",
+            "A range"
+          ]
+        },
+        "answer": 1,
+        "explanation": {
+          "fr": "Le classeur est le fichier ; il peut contenir plusieurs feuilles.",
+          "en": "A workbook is the file; it can contain multiple worksheets."
+        }
+      },
+      {
+        "id": "L2Q2",
+        "question": {
+          "fr": "Que représente l’adresse C4 ?",
+          "en": "What does the address C4 represent?"
+        },
+        "options": {
+          "fr": [
+            "Colonne C, ligne 4",
+            "Ligne C, colonne 4",
+            "La plage C à 4"
+          ],
+          "en": [
+            "Column C, row 4",
+            "Row C, column 4",
+            "The range C to 4"
+          ]
+        },
+        "answer": 0,
+        "explanation": {
+          "fr": "Une adresse combine la lettre de colonne et le numéro de ligne.",
+          "en": "A cell address combines the column letter and row number."
+        }
+      },
+      {
+        "id": "L2Q3",
+        "question": {
+          "fr": "Combien de cellules contient la plage A1:C4 ?",
+          "en": "How many cells are in the range A1:C4?"
+        },
+        "options": {
+          "fr": [
+            "7",
+            "12",
+            "16"
+          ],
+          "en": [
+            "7",
+            "12",
+            "16"
+          ]
+        },
+        "answer": 1,
+        "explanation": {
+          "fr": "Trois colonnes multipliées par quatre lignes donnent 12 cellules.",
+          "en": "Three columns multiplied by four rows gives 12 cells."
+        }
+      },
+      {
+        "id": "L2Q4",
+        "question": {
+          "fr": "Une feuille de calcul est…",
+          "en": "A worksheet is…"
+        },
+        "options": {
+          "fr": [
+            "Un onglet à l’intérieur d’un classeur",
+            "Un fichier indépendant obligatoire",
+            "Une formule"
+          ],
+          "en": [
+            "A tab inside a workbook",
+            "A mandatory separate file",
+            "A formula"
+          ]
+        },
+        "answer": 0,
+        "explanation": {
+          "fr": "Une feuille appartient à un classeur.",
+          "en": "A worksheet belongs to a workbook."
+        }
+      },
+      {
+        "id": "L2Q5",
+        "question": {
+          "fr": "La plage B2:D6 contient combien de lignes ?",
+          "en": "How many rows does the range B2:D6 contain?"
+        },
+        "options": {
+          "fr": [
+            "3",
+            "5",
+            "6"
+          ],
+          "en": [
+            "3",
+            "5",
+            "6"
+          ]
+        },
+        "answer": 1,
+        "explanation": {
+          "fr": "De la ligne 2 à la ligne 6 incluses : cinq lignes.",
+          "en": "From row 2 through row 6 inclusive: five rows."
+        }
+      }
+    ],
+    [
+      {
+        "id": "L3Q1",
+        "question": {
+          "fr": "Dans un tableau bien structuré, chaque ligne représente généralement…",
+          "en": "In a well-structured table, each row usually represents…"
+        },
+        "options": {
+          "fr": [
+            "Une observation",
+            "Une caractéristique",
+            "Un format"
+          ],
+          "en": [
+            "A record",
+            "A field",
+            "A format"
+          ]
+        },
+        "answer": 0,
+        "explanation": {
+          "fr": "Chaque ligne représente une observation ; chaque colonne une caractéristique.",
+          "en": "Each row is a record; each column is a field."
+        }
+      },
+      {
+        "id": "L3Q2",
+        "question": {
+          "fr": "Quelle touche valide une saisie et passe généralement à la cellule suivante vers le bas ?",
+          "en": "Which key confirms an entry and usually moves down?"
+        },
+        "options": {
+          "fr": [
+            "Échap",
+            "Entrée",
+            "Maj"
+          ],
+          "en": [
+            "Esc",
+            "Enter",
+            "Shift"
+          ]
+        },
+        "answer": 1,
+        "explanation": {
+          "fr": "Entrée valide la saisie et déplace généralement la sélection vers le bas.",
+          "en": "Enter confirms the entry and usually moves the selection down."
+        }
+      },
+      {
+        "id": "L3Q3",
+        "question": {
+          "fr": "Quelle action permet d’annuler une modification récente sous Windows ?",
+          "en": "Which action undoes a recent change on Windows?"
+        },
+        "options": {
+          "fr": [
+            "Ctrl + Z",
+            "Ctrl + P",
+            "Ctrl + S"
+          ],
+          "en": [
+            "Ctrl + Z",
+            "Ctrl + P",
+            "Ctrl + S"
+          ]
+        },
+        "answer": 0,
+        "explanation": {
+          "fr": "Ctrl + Z annule la dernière action.",
+          "en": "Ctrl + Z undoes the last action."
+        }
+      },
+      {
+        "id": "L3Q4",
+        "question": {
+          "fr": "Pourquoi éviter les lignes vides au milieu d’une base ?",
+          "en": "Why avoid blank rows in the middle of a dataset?"
+        },
+        "options": {
+          "fr": [
+            "Elles compliquent le tri et l’analyse",
+            "Elles augmentent la précision",
+            "Elles convertissent les nombres"
+          ],
+          "en": [
+            "They complicate sorting and analysis",
+            "They improve accuracy",
+            "They convert numbers"
+          ]
+        },
+        "answer": 0,
+        "explanation": {
+          "fr": "Les lignes vides peuvent interrompre la détection et le traitement d’une plage de données.",
+          "en": "Blank rows can interrupt range detection and data processing."
+        }
+      },
+      {
+        "id": "L3Q5",
+        "question": {
+          "fr": "Où vaut-il mieux indiquer l’unité d’une colonne de prix ?",
+          "en": "Where should a price column's unit be indicated?"
+        },
+        "options": {
+          "fr": [
+            "Dans chaque cellule",
+            "Dans l’en-tête, par exemple Prix (€)",
+            "Dans une ligne vide"
+          ],
+          "en": [
+            "In every cell",
+            "In the header, e.g. Price (€)",
+            "In a blank row"
+          ]
+        },
+        "answer": 1,
+        "explanation": {
+          "fr": "L’unité dans l’en-tête évite de mélanger texte et valeurs numériques.",
+          "en": "Putting the unit in the header avoids mixing text with numeric values."
+        }
+      }
+    ],
+    [
+      {
+        "id": "L4Q1",
+        "question": {
+          "fr": "Une cellule contient 0,05 et son format est Pourcentage. Quel affichage obtient-on ?",
+          "en": "A cell contains 0.05 and uses Percentage format. What is displayed?"
+        },
+        "options": {
+          "fr": [
+            "0,05 %",
+            "5 %",
+            "50 %"
+          ],
+          "en": [
+            "0.05%",
+            "5%",
+            "50%"
+          ]
+        },
+        "answer": 1,
+        "explanation": {
+          "fr": "Le format pourcentage affiche 0,05 comme 5 %.",
+          "en": "Percentage format displays 0.05 as 5%."
+        }
+      },
+      {
+        "id": "L4Q2",
+        "question": {
+          "fr": "Tu saisis 5 puis appliques le format Pourcentage. Quel affichage obtiens-tu ?",
+          "en": "You enter 5 and apply Percentage format. What is displayed?"
+        },
+        "options": {
+          "fr": [
+            "5 %",
+            "50 %",
+            "500 %"
+          ],
+          "en": [
+            "5%",
+            "50%",
+            "500%"
+          ]
+        },
+        "answer": 2,
+        "explanation": {
+          "fr": "La valeur 5 multipliée par 100 pour l’affichage donne 500 %.",
+          "en": "The value 5 multiplied by 100 for display becomes 500%."
+        }
+      },
+      {
+        "id": "L4Q3",
+        "question": {
+          "fr": "Le format d’une cellule modifie-t-il nécessairement la valeur stockée ?",
+          "en": "Does a cell's format necessarily change the stored value?"
+        },
+        "options": {
+          "fr": [
+            "Oui, toujours",
+            "Non, il agit principalement sur l’affichage",
+            "Seulement si la cellule est vide"
+          ],
+          "en": [
+            "Yes, always",
+            "No, it mainly changes display",
+            "Only if the cell is empty"
+          ]
+        },
+        "answer": 1,
+        "explanation": {
+          "fr": "Le format change la présentation, pas la valeur stockée elle-même.",
+          "en": "Formatting changes presentation, not the stored value itself."
+        }
+      },
+      {
+        "id": "L4Q4",
+        "question": {
+          "fr": "Quel format convient généralement à un prix en euros ?",
+          "en": "Which format is generally suitable for a price in euros?"
+        },
+        "options": {
+          "fr": [
+            "Monétaire",
+            "Texte",
+            "Pourcentage"
+          ],
+          "en": [
+            "Currency",
+            "Text",
+            "Percentage"
+          ]
+        },
+        "answer": 0,
+        "explanation": {
+          "fr": "Le format monétaire affiche le montant avec un symbole monétaire.",
+          "en": "Currency format displays the amount with a currency symbol."
+        }
+      },
+      {
+        "id": "L4Q5",
+        "question": {
+          "fr": "Pourquoi vérifier les paramètres régionaux avant de saisir des nombres ou formules ?",
+          "en": "Why check regional settings before entering numbers or formulas?"
+        },
+        "options": {
+          "fr": [
+            "Les séparateurs et noms de fonctions peuvent varier",
+            "Les cellules changent de couleur",
+            "Les feuilles sont supprimées"
+          ],
+          "en": [
+            "Separators and function names may vary",
+            "Cells change color",
+            "Worksheets are deleted"
+          ]
+        },
+        "answer": 0,
+        "explanation": {
+          "fr": "La virgule, le point et certains noms de fonctions dépendent de la configuration.",
+          "en": "Commas, decimal points and some function names depend on regional settings."
+        }
+      }
+    ],
+    [
+      {
+        "id": "L5Q1",
+        "question": {
+          "fr": "Comment ajuster automatiquement la largeur d’une colonne ?",
+          "en": "How do you automatically fit a column's width?"
+        },
+        "options": {
+          "fr": [
+            "Double-cliquer sur la limite droite de son en-tête",
+            "Supprimer la colonne",
+            "Fusionner toutes les cellules"
+          ],
+          "en": [
+            "Double-click the right edge of its header",
+            "Delete the column",
+            "Merge all cells"
+          ]
+        },
+        "answer": 0,
+        "explanation": {
+          "fr": "Le double-clic sur la limite ajuste la largeur au contenu.",
+          "en": "Double-clicking the edge fits the width to the content."
+        }
+      },
+      {
+        "id": "L5Q2",
+        "question": {
+          "fr": "Masquer une colonne signifie-t-il supprimer ses données ?",
+          "en": "Does hiding a column delete its data?"
+        },
+        "options": {
+          "fr": [
+            "Oui",
+            "Non"
+          ],
+          "en": [
+            "Yes",
+            "No"
+          ]
+        },
+        "answer": 1,
+        "explanation": {
+          "fr": "Masquer change la visibilité ; les données restent présentes.",
+          "en": "Hiding changes visibility; the data remains."
+        }
+      },
+      {
+        "id": "L5Q3",
+        "question": {
+          "fr": "Où se trouve la poignée de recopie ?",
+          "en": "Where is the fill handle located?"
+        },
+        "options": {
+          "fr": [
+            "En haut à gauche de la fenêtre",
+            "En bas à droite de la sélection",
+            "Dans la barre d’état"
+          ],
+          "en": [
+            "At the top-left of the window",
+            "At the bottom-right of the selection",
+            "In the status bar"
+          ]
+        },
+        "answer": 1,
+        "explanation": {
+          "fr": "La poignée de recopie est le petit carré au coin inférieur droit de la sélection.",
+          "en": "The fill handle is the small square at the selection's bottom-right corner."
+        }
+      },
+      {
+        "id": "L5Q4",
+        "question": {
+          "fr": "À quoi sert Figer les volets ?",
+          "en": "What is Freeze Panes used for?"
+        },
+        "options": {
+          "fr": [
+            "Garder certaines lignes ou colonnes visibles pendant le défilement",
+            "Verrouiller le fichier par mot de passe",
+            "Empêcher toute saisie"
+          ],
+          "en": [
+            "Keep selected rows or columns visible while scrolling",
+            "Password-protect the file",
+            "Prevent all data entry"
+          ]
+        },
+        "answer": 0,
+        "explanation": {
+          "fr": "Figer les volets maintient les en-têtes visibles lors du défilement.",
+          "en": "Freeze Panes keeps headers visible while scrolling."
+        }
+      },
+      {
+        "id": "L5Q5",
+        "question": {
+          "fr": "Quel raccourci crée généralement un tableau structuré sous Windows ?",
+          "en": "Which shortcut usually creates an Excel table on Windows?"
+        },
+        "options": {
+          "fr": [
+            "Ctrl + T",
+            "Ctrl + Z",
+            "Ctrl + F"
+          ],
+          "en": [
+            "Ctrl + T",
+            "Ctrl + Z",
+            "Ctrl + F"
+          ]
+        },
+        "answer": 0,
+        "explanation": {
+          "fr": "Ctrl + T ouvre la création d’un tableau à partir de la plage sélectionnée.",
+          "en": "Ctrl + T creates a table from the selected range."
+        }
+      }
+    ],
+    [
+      {
+        "id": "L6Q1",
+        "question": {
+          "fr": "Par quel caractère une formule Excel commence-t-elle ?",
+          "en": "Which character starts an Excel formula?"
+        },
+        "options": {
+          "fr": [
+            "#",
+            "=",
+            "$"
+          ],
+          "en": [
+            "#",
+            "=",
+            "$"
+          ]
+        },
+        "answer": 1,
+        "explanation": {
+          "fr": "Le signe égal indique à Excel qu’il doit interpréter une formule.",
+          "en": "The equals sign tells Excel to evaluate a formula."
+        }
+      },
+      {
+        "id": "L6Q2",
+        "question": {
+          "fr": "Que devient la référence B2 si la formule est recopiée une ligne plus bas ?",
+          "en": "What happens to reference B2 when copied one row down?"
+        },
+        "options": {
+          "fr": [
+            "Elle devient B3",
+            "Elle reste B2",
+            "Elle devient C2"
+          ],
+          "en": [
+            "It becomes B3",
+            "It stays B2",
+            "It becomes C2"
+          ]
+        },
+        "answer": 0,
+        "explanation": {
+          "fr": "Une référence relative s’adapte à la nouvelle position.",
+          "en": "A relative reference adjusts to the new position."
+        }
+      },
+      {
+        "id": "L6Q3",
+        "question": {
+          "fr": "Que garantit la référence absolue $F$1 lors d’une recopie ?",
+          "en": "What does the absolute reference $F$1 guarantee when copied?"
+        },
+        "options": {
+          "fr": [
+            "La colonne et la ligne restent fixes",
+            "Seule la colonne change",
+            "La cellule est supprimée"
+          ],
+          "en": [
+            "Both column and row stay fixed",
+            "Only the column changes",
+            "The cell is deleted"
+          ]
+        },
+        "answer": 0,
+        "explanation": {
+          "fr": "Les deux signes $ bloquent la colonne F et la ligne 1.",
+          "en": "Both dollar signs lock column F and row 1."
+        }
+      },
+      {
+        "id": "L6Q4",
+        "question": {
+          "fr": "Dans la formule =B2*C2, quel calcul est effectué ?",
+          "en": "What calculation does =B2*C2 perform?"
+        },
+        "options": {
+          "fr": [
+            "Addition de B2 et C2",
+            "Multiplication de B2 par C2",
+            "Division de B2 par C2"
+          ],
+          "en": [
+            "Addition of B2 and C2",
+            "Multiplication of B2 by C2",
+            "Division of B2 by C2"
+          ]
+        },
+        "answer": 1,
+        "explanation": {
+          "fr": "L’astérisque représente la multiplication dans une formule Excel.",
+          "en": "The asterisk represents multiplication in an Excel formula."
+        }
+      },
+      {
+        "id": "L6Q5",
+        "question": {
+          "fr": "Dans =E2*(1+$I$2), quelle référence reste fixe lors de la recopie ?",
+          "en": "In =E2*(1+$I$2), which reference stays fixed when copied?"
+        },
+        "options": {
+          "fr": [
+            "E2",
+            "I2",
+            "Les deux"
+          ],
+          "en": [
+            "E2",
+            "I2",
+            "Both"
+          ]
+        },
+        "answer": 1,
+        "explanation": {
+          "fr": "E2 est relative ; $I$2 est absolue.",
+          "en": "E2 is relative; $I$2 is absolute."
+        }
+      }
+    ],
+    [
+      {
+        "id": "L7Q1",
+        "question": {
+          "fr": "Quel format convient à un classeur standard sans macro ?",
+          "en": "Which format is suitable for a standard workbook without macros?"
+        },
+        "options": {
+          "fr": [
+            ".csv",
+            ".xlsx",
+            ".xlsm"
+          ],
+          "en": [
+            ".csv",
+            ".xlsx",
+            ".xlsm"
+          ]
+        },
+        "answer": 1,
+        "explanation": {
+          "fr": "Le format .xlsx conserve les feuilles, formules et mises en forme classiques.",
+          "en": "The .xlsx format preserves worksheets, formulas and standard formatting."
+        }
+      },
+      {
+        "id": "L7Q2",
+        "question": {
+          "fr": "Quel format est utilisé lorsqu’un classeur contient des macros VBA ?",
+          "en": "Which format is used when a workbook contains VBA macros?"
+        },
+        "options": {
+          "fr": [
+            ".xlsm",
+            ".csv",
+            ".txt"
+          ],
+          "en": [
+            ".xlsm",
+            ".csv",
+            ".txt"
+          ]
+        },
+        "answer": 0,
+        "explanation": {
+          "fr": "Le format .xlsm permet de conserver les macros VBA.",
+          "en": "The .xlsm format can preserve VBA macros."
+        }
+      },
+      {
+        "id": "L7Q3",
+        "question": {
+          "fr": "Quelle limite importante présente le format CSV ?",
+          "en": "What is an important limitation of CSV?"
+        },
+        "options": {
+          "fr": [
+            "Il ne conserve pas plusieurs feuilles et la mise en forme Excel",
+            "Il ne peut contenir aucun nombre",
+            "Il ne peut être ouvert dans Excel"
+          ],
+          "en": [
+            "It does not preserve multiple sheets and Excel formatting",
+            "It cannot contain numbers",
+            "It cannot be opened in Excel"
+          ]
+        },
+        "answer": 0,
+        "explanation": {
+          "fr": "Le CSV stocke des données tabulaires en texte, pas un classeur complet.",
+          "en": "CSV stores tabular data as text, not a full workbook."
+        }
+      },
+      {
+        "id": "L7Q4",
+        "question": {
+          "fr": "Que faut-il contrôler avant de partager un classeur ?",
+          "en": "What should you check before sharing a workbook?"
+        },
+        "options": {
+          "fr": [
+            "Les données masquées, liens et informations confidentielles",
+            "Uniquement la couleur du titre",
+            "Uniquement le nom de la feuille"
+          ],
+          "en": [
+            "Hidden data, links and confidential information",
+            "Only the title color",
+            "Only the worksheet name"
+          ]
+        },
+        "answer": 0,
+        "explanation": {
+          "fr": "Un contrôle préalable évite de diffuser des informations non autorisées.",
+          "en": "A pre-sharing review helps prevent disclosure of unauthorized information."
+        }
+      },
+      {
+        "id": "L7Q5",
+        "question": {
+          "fr": "Quel élément vérifier dans l’aperçu avant impression ?",
+          "en": "What should you check in Print Preview?"
+        },
+        "options": {
+          "fr": [
+            "Que les colonnes et titres ne soient pas coupés",
+            "Que les macros soient activées",
+            "Que toutes les cellules soient vides"
+          ],
+          "en": [
+            "That columns and headings are not cut off",
+            "That macros are enabled",
+            "That all cells are empty"
+          ]
+        },
+        "answer": 0,
+        "explanation": {
+          "fr": "L’aperçu permet de vérifier l’orientation, les marges et la lisibilité du résultat imprimé.",
+          "en": "Preview lets you check orientation, margins and print readability."
+        }
+      }
+    ]
+  ]
+}
