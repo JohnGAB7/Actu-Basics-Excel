@@ -75,14 +75,14 @@ function createAssessmentEnvironment(lessonIndex, language, correctCount) {
       if (selector === "[data-assessment-submit]") return submit;
       if (selector === "[data-assessment-result]") return result;
       if (selector === ".assessment-hint") return hint;
-      const answerMatch = selector.match(/input\\[name="assessment-(\\d+)-(\\d+)"\\]:checked/);
+      const answerMatch = selector.match(/assessment-([0-9]+)-([0-9]+)/);
       if (answerMatch) {
         const requestedLesson = Number(answerMatch[1]);
         const requestedQuestion = Number(answerMatch[2]);
         return requestedLesson === lessonIndex ? { value: String(answers[requestedQuestion]) } : null;
       }
-      const explanationMatch = selector.match(/\\[data-explanation="(\\d+)"\\]/);
-      if (explanationMatch) return explanations[Number(explanationMatch[1])];
+      const explanationPrefix = '[data-explanation="';
+      if (selector.startsWith(explanationPrefix)) return explanations[Number(selector.slice(explanationPrefix.length).split('"')[0])];
       if (selector === "[data-next-lesson]" && result.innerHTML.includes("data-next-lesson")) return nextButton;
       return null;
     },
