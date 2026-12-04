@@ -523,15 +523,17 @@
         },
         "options": {
           "fr": [
-            "Oui",
-            "Non"
+            "Non",
+            "Oui, toujours",
+            "Uniquement après enregistrement"
           ],
           "en": [
-            "Yes",
-            "No"
+            "No",
+            "Yes, always",
+            "Only after saving"
           ]
         },
-        "answer": 1,
+        "answer": 0,
         "explanation": {
           "fr": "Masquer change la visibilité ; les données restent présentes.",
           "en": "Hiding changes visibility; the data remains."
