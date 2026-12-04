@@ -36,6 +36,7 @@ function renderResources(){
   var pending=item.status!=="available",label=text("type"+item.type.charAt(0).toUpperCase()+item.type.slice(1));
   var action="";
   if(item.lesson_index!==undefined){action='<button type="button" data-resource-lesson="'+item.lesson_index+'">'+text("resourceStartLesson")+'</button>';}
+  else if(item.path&&!pending){action='<button type="button" data-resource-open="'+escapeHtml(item.id)+'">'+(lang==="fr"?"Consulter sur le site →":"Read on this site →")+'</button>';}
   else if(item.href&&!pending){var href=escapeHtml(item.href);action='<a href="'+href+'" '+(item.action==="download"?'download':'target="_blank" rel="noreferrer"')+'>'+ (item.action==="download"?text("resourceDownloadAction"):text("resourceOpenAction"))+'</a>';}
   else{action='<strong>'+text("resourcePending")+'</strong>';}
   var level=lang==="fr"?"Niveau ":"Level ";
@@ -43,6 +44,7 @@ function renderResources(){
  }).join("");
  if(empty)empty.hidden=filtered.length>0;
  grid.querySelectorAll("[data-resource-lesson]").forEach(function(btn){btn.addEventListener("click",function(){openLesson(+btn.dataset.resourceLesson);});});
+ grid.querySelectorAll("[data-resource-open]").forEach(function(btn){btn.addEventListener("click",function(){openResource(btn.dataset.resourceOpen);});});
 }
 async function loadResources(){
  var grid=document.getElementById("resourceGrid");if(!grid)return;
@@ -55,8 +57,20 @@ function escapeHtml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").repla
 function inline(s){var x=escapeHtml(s),tick=String.fromCharCode(96),re=new RegExp(tick+"([^"+tick+"]+)"+tick,"g");return x.replace(re,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*]+)\*/g,"<em>$1</em>").replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,'<a href="$2" target="_blank" rel="noreferrer">$1</a>');}
 function render(md){var out=[],list="",code=false,buffer=[];function close(){if(list){out.push("</"+list+">");list="";}}md.replace(/\r/g,"").split("\n").forEach(function(line){if(line.trim().indexOf(String.fromCharCode(96).repeat(3))===0){if(code){out.push("<pre><code>"+escapeHtml(buffer.join("\n"))+"</code></pre>");buffer=[];code=false;}else{close();code=true;}return;}if(code){buffer.push(line);return;}if(!line.trim()){close();return;}if(/^---+$/.test(line.trim())){close();out.push("<hr>");return;}var h=line.match(/^(#{1,3})\s+(.+)$/);if(h){close();var n=h[1].length;out.push("<h"+n+">"+inline(h[2])+"</h"+n+">");return;}var q=line.match(/^>\s?(.*)$/);if(q){close();out.push("<blockquote>"+inline(q[1])+"</blockquote>");return;}var u=line.match(/^\s*[-*]\s+(.+)$/),o=line.match(/^\s*\d+\.\s+(.+)$/),kind=u?"ul":o?"ol":"";if(kind){if(list!==kind){close();out.push("<"+kind+">");list=kind;}out.push("<li>"+inline((u||o)[1])+"</li>");return;}close();out.push("<p>"+inline(line)+"</p>");});close();return out.join("");}
 async function openLesson(index){current=index;var modal=document.getElementById("lessonModal"),content=document.getElementById("modalContent"),path=paths[index][lang];document.getElementById("modalTitle").textContent=document.querySelector('[data-lesson="'+index+'"] strong').textContent;document.getElementById("modalCount").textContent=(lang==="fr"?"LEÇON ":"LESSON ")+String(index+1).padStart(2,"0")+" / 07";document.getElementById("completeLesson").textContent=done.indexOf(index)>-1?text("completed"):text("markComplete");content.innerHTML='<div class="loading">'+text("loading")+'</div>';modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";try{var res=await fetch(base+path,{cache:"no-cache"});if(!res.ok)throw new Error(res.status);content.innerHTML=render(await res.text());}catch(e){content.innerHTML='<div class="empty">'+text("loadError")+'<p><a href="https://github.com/JohnGAB7/Actu-Basics-Excel/blob/master/'+path+'" target="_blank" rel="noreferrer">'+text("openSource")+' ↗</a></p></div>';}}
+function openResource(id){
+ var item=resourceItems.find(function(x){return x.id===id;});if(!item||!item.path)return;
+ var modal=document.getElementById("resourceModal"),content=document.getElementById("resourceModalContent"),title=item.title[lang]||item.title.fr,download=document.getElementById("resourceDownload");
+ document.getElementById("resourceModalTitle").textContent=title;content.innerHTML='<div class="loading">'+text("loading")+'</div>';download.hidden=item.type!=="dataset";download.href="./"+item.path;download.setAttribute("download","");
+ modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+ fetch("./"+item.path,{cache:"no-cache"}).then(function(res){if(!res.ok)throw new Error(res.status);return res.text();}).then(function(body){
+  if(item.type==="dataset"){var rows=body.trim().split(/\\r?\\n/).map(function(line){return line.split(",");});var head=rows.shift()||[];content.innerHTML='<p class="resource-intro">'+(lang==="fr"?"Aperçu des données fictives. Téléchargez le CSV pour les manipuler dans Excel.":"Preview of the fictional dataset. Download the CSV to work with it in Excel.")+'</p><div class="resource-table-wrap"><table class="resource-preview"><thead><tr>'+head.map(function(v){return "<th>"+escapeHtml(v)+"</th>";}).join("")+'</tr></thead><tbody>'+rows.map(function(row){return "<tr>"+head.map(function(_,i){return "<td>"+escapeHtml(row[i]||"")+"</td>";}).join("")+"</tr>";}).join("")+'</tbody></table></div>';}
+  else{content.innerHTML=render(body);}
+ }).catch(function(){content.innerHTML='<p class="empty">'+(lang==="fr"?"Cette ressource n’a pas pu être chargée.":"This resource could not be loaded.")+'</p>';});
+}
+function closeResource(){var m=document.getElementById("resourceModal");m.classList.remove("open");m.setAttribute("aria-hidden","true");document.body.style.overflow="";}
 function close(){var m=document.getElementById("lessonModal");m.classList.remove("open");m.setAttribute("aria-hidden","true");document.body.style.overflow="";}
 document.querySelectorAll(".language button").forEach(function(b){b.addEventListener("click",function(){setLanguage(b.dataset.lang);});});
+document.querySelectorAll("#resourceModal [data-close-resource]").forEach(function(b){b.addEventListener("click",closeResource);});
 document.querySelectorAll("[data-open]").forEach(function(b){b.addEventListener("click",function(){openLesson(+b.dataset.open);});});
 document.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",close);});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
