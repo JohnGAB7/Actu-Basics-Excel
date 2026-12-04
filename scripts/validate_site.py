@@ -176,7 +176,8 @@ def main() -> int:
     check_catalog()
     check_practice_resources()
     check_lessons()
-    check_html_references()\n    check_homepage_is_high_level()
+    check_html_references()
+    check_homepage_is_high_level()
     if not (ROOT / "package.json").is_file() or not (ROOT / "vite.config.js").is_file():
         fail("Configuration de build d’Excel Studio absente.")
     if not (ROOT / "src/studio/main.js").is_file():
