@@ -148,3 +148,8 @@ Le dépôt ajoute un contrôle continu sur les pull requests et les mises à jou
 - vérification syntaxique JavaScript avec Node.js pour le site et les laboratoires.
 
 Ces contrôles détectent des régressions structurelles ; ils ne remplacent pas une revue pédagogique, un test visuel en navigateur, les tests dans Excel Desktop/Web ni un audit d'accessibilité.
+
+
+### Correction pédagogique — Lab 01 : position réelle de la cellule F1
+
+La simulation de références absolues affiche désormais le taux de TVA directement dans la cellule F1 de la grille (colonne F, ligne 1), conformément à la formule demandée `=B2*C2*(1+$F$1)`. Les cellules de quantité et de prix sont identifiées dans la simulation ; les montants TTC sont calculés à partir de ces valeurs et du taux affiché. Un contrôle automatisé vérifie la présence de la cellule F1 et des trois cellules de résultat.
