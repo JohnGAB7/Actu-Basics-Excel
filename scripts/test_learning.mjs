@@ -13,7 +13,7 @@ const siteSource = read("assets/site.js");
 assert.ok(siteSource.includes("body.trim().split(/\\r?\\n/)"), "Dataset preview must split CSV content on actual line breaks");
 
 function testDatasetPreviewLineBreaks() {
-  const splitLines = (body) => body.trim().split(/\\r?\\n/);
+  const splitLines = (body) => body.trim().split(/\r?\n/);
   assert.deepEqual(splitLines("Date,Produit\n2026-01-01,Stylo\n2026-01-02,Cahier"), [
     "Date,Produit", "2026-01-01,Stylo", "2026-01-02,Cahier"
   ], "Dataset preview must parse LF-separated rows");
