@@ -19,6 +19,7 @@ window.initLessonAssessment=async function(index,lang){
  var saved=read(),attempt=saved.attempts[index]||0,best=saved.best[index];
  if(best!==undefined)root.querySelector(".assessment-hint").textContent=fr?"Meilleure note : "+best+"/10 · Tentatives : "+attempt:"Best score: "+best+"/10 · Attempts: "+attempt;
  submit.addEventListener("click",function(){
+  if(submit.dataset.retry==="true"){submit.dataset.retry="false";result.innerHTML="";result.className="assessment-result";root.querySelectorAll("input[type=radio]").forEach(function(input){input.disabled=false;input.checked=false;});root.querySelectorAll(".assessment-explanation").forEach(function(el){el.textContent="";el.className="assessment-explanation";});submit.textContent=fr?"Corriger mes réponses":"Grade my answers";return;}
   var answers=questions.map(function(q,i){var checked=root.querySelector('input[name="assessment-'+index+'-'+i+'"]:checked');return checked?Number(checked.value):-1;});
   if(answers.some(function(a){return a<0;})){result.className="assessment-result is-warning";result.textContent=fr?"Réponds aux cinq questions avant de demander la correction.":"Answer all five questions before submitting.";return;}
   var score=answers.reduce(function(total,a,i){return total+(a===questions[i].answer?2:0);},0),state=read();
@@ -36,7 +37,6 @@ window.initLessonAssessment=async function(index,lang){
   if(passed){window.dispatchEvent(new CustomEvent("ab-assessment-passed",{detail:{index:index,score:score}}));}
   var next=root.querySelector("[data-next-lesson]");if(next)next.addEventListener("click",function(){window.dispatchEvent(new CustomEvent("ab-open-lesson",{detail:{index:index+1}}));});
  });
- submit.addEventListener("click",function retry(){if(submit.dataset.retry!=="true")return;submit.dataset.retry="false";result.innerHTML="";result.className="assessment-result";root.querySelectorAll("input[type=radio]").forEach(function(input){input.disabled=false;input.checked=false;});root.querySelectorAll(".assessment-explanation").forEach(function(el){el.textContent="";el.className="assessment-explanation";});submit.textContent=fr?"Corriger mes réponses":"Grade my answers";});
  }catch(e){target.textContent=fr?"Le questionnaire n’a pas pu être chargé. Réessaie plus tard.":"The assessment could not be loaded. Please try again later.";}
 };
 function escapeHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
