@@ -2,7 +2,7 @@
 
 ## Niveau 1 — Fondations
 
-Fichier de référence : `Actu-Basics-Excel-Niveau1-Exercices.xlsx`.
+Fichier de référence : `Actu-Basics-Excel-Niveau1.xlsx`.
 
 **Statut au 4 décembre 2026 :** le classeur est maintenant présent dans le dépôt et accessible depuis la bibliothèque de ressources du site.
 
