@@ -303,3 +303,14 @@ Cette section décrit la première version déployée dans `master`. La recette 
 - Le texte est maintenant aligné sur le questionnaire de dix questions, en français et en anglais.
 - Le validateur interdit le retour accidentel de ces anciennes formulations.
 - Branche corrective : `fix/assessment-validation-copy`. À fusionner et redéployer après CI.
+
+
+## Fiches pédagogiques réellement localisées — 4 décembre 2026
+
+- Décision produit confirmée : une fiche française et une fiche anglaise distinctes pour chacune des sept leçons. Le sélecteur FR/EN du site choisit le bon document ; il ne traduit pas une fiche déjà ouverte.
+- Les fiches françaises utilisent un contenu statique en français et déclarent `lang="fr"`. Les fiches anglaises utilisent un contenu statique en anglais et déclarent `lang="en"`. Le bouton de bascule linguistique interne est supprimé.
+- Chaque fiche ajoute un tableau de repères terminologiques FR ↔ EN adapté à la leçon. Il permet de retrouver les commandes lorsque la capture d'écran et la langue de l'installation Excel ne correspondent pas : ruban/ribbon, zone de nom/Name Box, format de cellule/Format Cells, ajuster automatiquement/AutoFit Column Width, figer les volets/Freeze Panes, Enregistrer sous/Save As, etc.
+- Les liens de l'évaluation pointent vers la fiche correspondant à la langue courante : version française historique `fiches/fiche-NN.html`, version anglaise `fiches/fiche-NN-en.html`.
+- Les libellés éditoriaux restants de la page d'accueil (« Learning, built on understanding », « Workbook.xlsx ») sont localisés en français/anglais. Le validateur et les tests de régression contrôlent désormais les 14 fiches, leurs cartes d'équivalences et l'absence de traduction dynamique dans ces documents.
+- Les captures d'écran sont conservées et les équivalences textuelles explicites compensent les différences de langue de l'interface. Leur chargement réel doit encore être confirmé dans un navigateur.
+- Statut : correctif préparé sur la branche `fix/localized-excel-study-sheets`; intégration et publication à confirmer après CI.

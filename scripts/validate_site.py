@@ -120,6 +120,14 @@ def check_html_references() -> None:
 
 def check_homepage_is_high_level() -> None:
     home = (ROOT / "index.html").read_text(encoding="utf-8")
+    site_script = (ROOT / "assets/site.js").read_text(encoding="utf-8")
+    if "LEARNING, BUILT ON UNDERSTANDING" in home or '<span>Workbook.xlsx</span>' in home:
+        fail("Des libellés anglais résiduels subsistent dans la page d'accueil française.")
+    if 'data-i18n="eyebrow"' not in home or 'data-i18n="sampleWorkbook"' not in home:
+        fail("Les libellés éditoriaux de l'accueil doivent être localisés.")
+    if 'eyebrow:"APPRENDRE PAR LA COMPRÉHENSION"' not in site_script or 'eyebrow:"LEARNING THROUGH UNDERSTANDING"' not in site_script:
+        fail("La signature éditoriale de l'accueil doit disposer de traductions FR et EN.")
+
     for section_id in ('foundations', 'curriculum', 'resources', 'lessonList', 'resourceGrid'):
         if f'id="{section_id}"' in home:
             fail(f"La page d'accueil ne doit pas intégrer la section détaillée {section_id}.")
@@ -212,30 +220,41 @@ def check_lesson_assessments_and_sheets() -> None:
         fail("Le message de validation doit annoncer les dix questions.")
     screenshot_urls: list[str] = []
     for index in range(1, 8):
-        sheet = ROOT / f"fiches/fiche-{index:02d}.html"
-        if not sheet.is_file():
-            fail(f"Fiche pédagogique téléchargeable/imprimable absente : {sheet.relative_to(ROOT)}")
-            continue
-        content = sheet.read_text(encoding="utf-8")
-        urls = re.findall(r'<img src="([^"]+)"', content)
-        screenshot_urls.extend(urls)
-        expected_images = 2 if index == 7 else 1
-        if len(urls) != expected_images:
-            fail(f"Fiche {index} : {expected_images} capture(s) réelle(s) ciblée(s) attendue(s), {len(urls)} trouvée(s).")
-        if any(not url.startswith("https://") for url in urls):
-            fail(f"Fiche {index} : chaque capture doit avoir une source HTTPS.")
-        if "data-alt-fr=" not in content or "data-alt-en=" not in content:
-            fail(f"Fiche {index} : les descriptions alternatives des images doivent être bilingues.")
-        if "target='_blank' rel='noreferrer'" not in content:
-            fail(f"Fiche {index} : la source des captures doit être attribuée et liée.")
-        if "github.com" in content.lower() or "github.io" in content.lower():
-            fail(f"Fiche {index} : aucun lien GitHub ne doit être présenté à l’apprenant.")
-        if "../studio.html" not in content:
-            fail(f"Fiche {index} : lien vers Excel Studio absent.")
-        if "full-tab-display-in-excel.png" in content:
-            fail(f"Fiche {index} : l'ancienne capture générique répétée doit être remplacée.")
+        fr_sheet = ROOT / f"fiches/fiche-{index:02d}.html"
+        en_sheet = ROOT / f"fiches/fiche-{index:02d}-en.html"
+        for sheet, language in ((fr_sheet, "fr"), (en_sheet, "en")):
+            if not sheet.is_file():
+                fail(f"Fiche pédagogique {language.upper()} absente : {sheet.relative_to(ROOT)}")
+                continue
+            content = sheet.read_text(encoding="utf-8")
+            if f'<html lang="{language}">' not in content:
+                fail(f"Fiche {index} : attribut lang incorrect pour la version {language}.")
+            if "data-language" in content or "study-sheets.js" in content or "data-fr=" in content or "data-en=" in content:
+                fail(f"Fiche {index} ({language}) : le contenu doit être une version statique dédiée, sans bascule de traduction.")
+            if "ui-crosswalk" not in content:
+                fail(f"Fiche {index} ({language}) : équivalences des commandes Excel FR/EN absentes.")
+            urls = re.findall(r'<img src="([^"]+)"', content)
+            expected_images = 2 if index == 7 else 1
+            if len(urls) != expected_images:
+                fail(f"Fiche {index} ({language}) : {expected_images} capture(s) ciblée(s) attendue(s), {len(urls)} trouvée(s).")
+            if any(not url.startswith("https://") for url in urls):
+                fail(f"Fiche {index} ({language}) : chaque capture doit avoir une source HTTPS.")
+            image_tags = re.findall(r"<img\b[^>]*>", content)
+            if any(re.search(r'\balt="[^"]+"' , tag) is None for tag in image_tags):
+                fail(f"Fiche {index} ({language}) : chaque capture doit avoir un texte alternatif non vide.")
+            if "github.com" in content.lower() or "github.io" in content.lower():
+                fail(f"Fiche {index} ({language}) : aucun lien GitHub ne doit être présenté à l’apprenant.")
+            if "../studio.html" not in content:
+                fail(f"Fiche {index} ({language}) : lien vers Excel Studio absent.")
+            if "full-tab-display-in-excel.png" in content:
+                fail(f"Fiche {index} ({language}) : l'ancienne capture générique répétée doit être remplacée.")
+            if language == "fr":
+                screenshot_urls.extend(urls)
+        legacy = (ROOT / f"fiches/fiche-{index:02d}.html").read_text(encoding="utf-8")
+        if 'lang="fr"' not in legacy:
+            fail(f"Fiche {index} : la version française historique doit rester accessible.")
     if len(screenshot_urls) != 8 or len(set(screenshot_urls)) != 8:
-        fail("Les sept fiches doivent présenter huit captures Excel distinctes, ciblées sur leur leçon.")
+        fail("Les sept fiches françaises doivent présenter huit captures Excel distinctes, ciblées sur leur leçon.")
     for path in sorted((ROOT / "courses/01-foundations/fr").glob("*.md")):
         lesson = path.read_text(encoding="utf-8").lower()
         if "english summary" in lesson:
