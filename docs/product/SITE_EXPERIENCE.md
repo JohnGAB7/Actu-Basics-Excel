@@ -130,7 +130,7 @@ La bibliothèque pédagogique est alimentée par `data/resources.json`. Les leç
 
 Les liens Markdown relatifs sont résolus depuis le fichier source afin que les références vers les données, cours et documentation restent correctes sur GitHub Pages. Les laboratoires interactifs restent accessibles depuis la bibliothèque et depuis leur page dédiée.
 
-**Limite connue :** le classeur `Actu-Basics-Excel-Niveau1-Exercices.xlsx` a été retrouvé parmi les fichiers de travail de la conversation, mais son ajout binaire au dépôt n'est pas encore effectué. La carte correspondante reste donc en préparation jusqu'à son intégration vérifiée.
+Le classeur `exercises/workbooks/Actu-Basics-Excel-Niveau1-Exercices.xlsx` est désormais présent dans le dépôt et proposé en téléchargement depuis la bibliothèque. Il contient les feuilles Lisez-moi, Donnees, Calculs, Exercices et Corrige. Le fichier a été ouvert et relu avec une bibliothèque XLSX ; les tests dans Excel Desktop et Excel Web restent à effectuer.
 
 ## Publication GitHub Pages
 
