@@ -165,6 +165,13 @@ function testDedicatedStudySheets() {
       assert.ok(!html.includes("study-sheets.js"), "Dedicated study sheets must not load the translation switcher");
       assert.ok(!html.includes("data-fr=") && !html.includes("data-en="), "Dedicated study sheets must contain static language-specific content");
       assert.ok(html.includes("ui-crosswalk"), "Every study sheet must include a terminology crosswalk");
+      const imageTags = html.match(/<img\\b[^>]*>/g) || [];
+      assert.ok(imageTags.length > 0 && imageTags.every((tag) => /\\balt="[^"]+"/.test(tag)), "Every study sheet image must have a non-empty language-specific alt description");
+    }
+    const svg = (en.match(/<svg[\\s\\S]*?<\\/svg>/) || [""])[0];
+    for (const frenchLabel of ["Barre de titre", "Ruban et onglets", "cellules", "Agence", "Quantité", "Valeur stockée", "Format Pourcentage", "Ajuster · Figer · Recopier", "La ligne s’adapte", "Enregistrer", "Prévisualiser"]) {
+      assert.ok(!svg.includes(frenchLabel), "English study sheet diagram must not retain French-only label: " + frenchLabel);
+    }
     }
   }
 }
