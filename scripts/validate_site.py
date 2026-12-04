@@ -224,6 +224,10 @@ def check_lesson_assessments_and_sheets() -> None:
             fail(f"Fiche {index} : chaque capture doit avoir une source HTTPS.")
         if "data-alt-fr=" not in content or "data-alt-en=" not in content:
             fail(f"Fiche {index} : les descriptions alternatives des images doivent être bilingues.")
+        if "target='_blank' rel='noreferrer'" not in content:
+            fail(f"Fiche {index} : la source des captures doit être attribuée et liée.")
+        if "github.com" in content.lower() or "github.io" in content.lower():
+            fail(f"Fiche {index} : aucun lien GitHub ne doit être présenté à l’apprenant.")
         if "../studio.html" not in content:
             fail(f"Fiche {index} : lien vers Excel Studio absent.")
         if "full-tab-display-in-excel.png" in content:
