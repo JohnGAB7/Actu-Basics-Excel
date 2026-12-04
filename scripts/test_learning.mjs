@@ -8,11 +8,15 @@ const read = (file) => fs.readFileSync(root + file, "utf8");
 const bank = JSON.parse(read("data/assessments.json"));
 const assessmentSource = read("assets/lesson-assessment.js");
 const sheetSource = read("assets/study-sheets.js");
+const siteSource = read("assets/site.js");
 
 assert.equal(bank.lessons.length, 7, "Level 1 must contain seven assessments");
 assert.equal(bank.passingScore, 8, "The pass mark must remain 8/10");
 assert.equal(bank.pointsPerQuestion, 1, "Each question must be worth one point");
 assert.equal(bank.lessons.reduce((sum, lesson) => sum + lesson.length, 0), 70, "Level 1 must contain 70 questions");
+assert.ok(siteSource.includes("window.lessonAssessmentIsPassed(index-1)"), "The next lesson must be gated by the previous pass");
+assert.ok(siteSource.includes("button.disabled=locked"), "Locked lessons must be disabled in the lesson list");
+assert.ok(siteSource.includes("localStorage.removeItem(\"ab-excel-assessment-v1\");localStorage.removeItem(\"ab-excel-assessment-v2\");"), "Reset must clear legacy and current assessment progress");
 
 for (const [lessonIndex, questions] of bank.lessons.entries()) {
   assert.equal(questions.length, 10, "Lesson " + (lessonIndex + 1) + " must contain ten questions");
