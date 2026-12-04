@@ -232,12 +232,12 @@ def check_lesson_assessments_and_sheets() -> None:
                 fail(f"Fiche {index} ({language}) : le contenu doit être une version statique dédiée, sans bascule de traduction.")
             if "ui-crosswalk" not in content:
                 fail(f"Fiche {index} ({language}) : équivalences des commandes Excel FR/EN absentes.")
-            image_tags = re.findall(r"<img\\b[^>]*>", content)
+            image_tags = re.findall(r"<img\b[^>]*>", content)
             expected_images = 2 if index == 7 else 1
             if len(image_tags) != expected_images:
                 fail(f"Fiche {index} ({language}) : {expected_images} visuel(s) localisé(s) attendu(s), {len(image_tags)} trouvé(s).")
             for image_tag in image_tags:
-                match = re.search(r'\\bsrc="([^"]+)"', image_tag)
+                match = re.search(r'\bsrc="([^"]+)"', image_tag)
                 if not match:
                     fail(f"Fiche {index} ({language}) : source de visuel absente.")
                     continue
@@ -258,7 +258,7 @@ def check_lesson_assessments_and_sheets() -> None:
                     fail(f"Fiche {index} ({language}) : les repères du visuel ne correspondent pas à la langue de la fiche.")
                 if "fr-fr" in image_path.lower() or "https://" in image_path:
                     fail(f"Fiche {index} ({language}) : aucune capture externe de l'autre langue ne doit être réutilisée.")
-                if re.search(r'\\balt="[^"]+"', image_tag) is None:
+                if re.search(r'\balt="[^"]+"', image_tag) is None:
                     fail(f"Fiche {index} ({language}) : texte alternatif non vide obligatoire.")
             if "github.com" in content.lower() or "github.io" in content.lower():
                 fail(f"Fiche {index} ({language}) : aucun lien GitHub ne doit être présenté à l’apprenant.")
