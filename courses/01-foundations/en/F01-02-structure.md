@@ -33,3 +33,7 @@ In the exercise workbook, select A1:G10. Identify the first and last cell, numbe
 ## 5. Key idea
 
 A cell address identifies one cell. A range identifies a group of cells. A worksheet belongs to a workbook.
+
+## 6. French summary
+
+Un classeur est le fichier Excel. Une feuille est un onglet à l'intérieur du classeur. Une cellule se trouve à l'intersection d'une ligne et d'une colonne. Une plage est un groupe de cellules. Par exemple, A1:C4 contient 3 colonnes, 4 lignes et 12 cellules.
