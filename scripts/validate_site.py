@@ -129,6 +129,24 @@ def check_homepage_is_high_level() -> None:
         if f'href="./{page}"' not in home:
             fail(f"La page d'accueil doit proposer un lien vers {page}.")
 
+def check_labs_bilingual_experience() -> None:
+    html = (ROOT / "laboratoires.html").read_text(encoding="utf-8")
+    required_html = (
+        'data-fr="ESPACE D’APPRENTISSAGE" data-en="LEARNING SPACE"',
+        'data-fr="⌂　Accueil" data-en="⌂　Home"',
+        'data-fr="Explorer" data-en="Explore"',
+        'data-fr="2 laboratoires interactifs" data-en="2 interactive labs"',
+        'data-fr-aria-label="Produit avec le chiffre d’affaires le plus élevé" data-en-aria-label="Product with the highest revenue"',
+    )
+    for fragment in required_html:
+        if fragment not in html:
+            fail(f"Traduction FR/EN manquante dans les laboratoires : {fragment}")
+    script = (ROOT / "assets/labs.js").read_text(encoding="utf-8")
+    for fragment in ('binder:{fr:"Classeur",en:"Binder"}', 'pen:{fr:"Stylo",en:"Pen"}', 'notebook:{fr:"Cahier",en:"Notebook"}'):
+        if fragment not in script:
+            fail(f"Traduction des produits du laboratoire absente : {fragment}")
+
+
 def check_lab_reference_cell() -> None:
     html = ROOT / "laboratoires.html"
     if not html.is_file():
@@ -182,6 +200,7 @@ def main() -> int:
         fail("Configuration de build d’Excel Studio absente.")
     if not (ROOT / "src/studio/main.js").is_file():
         fail("Point d’entrée JavaScript d’Excel Studio absent.")
+    check_labs_bilingual_experience()
     check_lab_reference_cell()
     check_workbook_and_dataset()
     if ERRORS:
