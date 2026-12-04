@@ -229,6 +229,24 @@
       "format": "Web application",
       "href": "./laboratoires.html",
       "action": "open"
+    },
+    {
+      "id": "excel-studio",
+      "type": "practice",
+      "level": 1,
+      "language": "fr-en",
+      "status": "available",
+      "title": {
+        "fr": "Excel Studio — tableur interactif",
+        "en": "Excel Studio — interactive spreadsheet"
+      },
+      "description": {
+        "fr": "Saisissez des données, écrivez vos formules et observez les résultats se recalculer directement dans le navigateur.",
+        "en": "Enter data, write formulas and watch results recalculate directly in your browser."
+      },
+      "format": "Web application",
+      "href": "./studio.html",
+      "action": "open"
     }
   ]
 }
