@@ -45,3 +45,7 @@ Without changing the workbook, locate all seven areas above. Select D5 and check
 ## 7. Check your understanding
 
 Explain what the ribbon, name box and formula bar are used for.
+
+## 8. French summary
+
+L'interface d'Excel s'organise autour du ruban, de la zone de nom, de la barre de formule, de la grille, des onglets de feuilles et de la barre d'état. Sélectionne B3 et vérifie que la zone de nom affiche B3. Saisis un court texte, puis utilise la barre de formule pour le consulter.
