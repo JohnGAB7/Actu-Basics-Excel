@@ -231,8 +231,17 @@ def check_lesson_assessments_and_sheets() -> None:
     if len(screenshot_urls) != 8 or len(set(screenshot_urls)) != 8:
         fail("Les sept fiches doivent présenter huit captures Excel distinctes, ciblées sur leur leçon.")
     for path in sorted((ROOT / "courses/01-foundations/fr").glob("*.md")):
-        if "english summary" in path.read_text(encoding="utf-8").lower():
+        lesson = path.read_text(encoding="utf-8").lower()
+        if "english summary" in lesson:
             fail(f"Un résumé anglais subsiste dans la leçon française : {path.name}")
+        if "## en bref" not in lesson:
+            fail(f"Résumé français « En bref » absent : {path.name}")
+    for path in sorted((ROOT / "courses/01-foundations/en").glob("*.md")):
+        lesson = path.read_text(encoding="utf-8").lower()
+        if "french summary" in lesson:
+            fail(f"Un résumé français subsiste dans la leçon anglaise : {path.name}")
+        if "## in brief" not in lesson:
+            fail(f"English summary « In brief » missing: {path.name}")
 
 
 def check_no_github_learner_links() -> None:
