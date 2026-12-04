@@ -100,7 +100,7 @@ def check_lessons() -> None:
 
 
 def check_html_references() -> None:
-    for html_file in (ROOT / "index.html", ROOT / "parcours.html", ROOT / "fondations.html", ROOT / "bibliotheque.html", ROOT / "laboratoires.html", ROOT / "studio.html"):
+    for html_file in (ROOT / "index.html", ROOT / "parcours.html", ROOT / "fondations.html", ROOT / "bibliotheque.html", ROOT / "laboratoires.html", ROOT / "studio.html", *sorted((ROOT / "fiches").glob("fiche-*.html"))):
         if not html_file.is_file():
             fail(f"Page HTML absente : {html_file.relative_to(ROOT)}")
             continue
@@ -152,6 +152,58 @@ def check_lesson_labs() -> None:
         fail("Le libellé Learning Path doit être localisé sur la page Parcours.")
     if 'pathKicker:"MON PARCOURS D’APPRENTISSAGE"' not in site_script or 'pathKicker:"LEARNING PATH"' not in site_script:
         fail("Le libellé du parcours doit disposer de traductions FR et EN.")
+
+
+
+def check_lesson_assessments_and_sheets() -> None:
+    assessment_path = ROOT / "data/assessments.json"
+    if not assessment_path.is_file():
+        fail("Le référentiel des évaluations du Niveau 1 est absent.")
+        return
+    try:
+        bank = json.loads(assessment_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        fail(f"Référentiel des évaluations illisible : {exc}")
+        return
+    if bank.get("passingScore") != 8 or bank.get("pointsPerQuestion") != 2:
+        fail("Les évaluations doivent être notées sur 10 avec un seuil de réussite de 8/10.")
+    lessons = bank.get("lessons", [])
+    if len(lessons) != 7:
+        fail("Le Niveau 1 doit contenir exactement sept évaluations.")
+    for index, questions in enumerate(lessons, start=1):
+        if len(questions) != 5:
+            fail(f"Leçon {index} : cinq questions sont attendues (2 points chacune).")
+        for question in questions:
+            if not question.get("question", {}).get("fr") or not question.get("question", {}).get("en"):
+                fail(f"Leçon {index} : question non bilingue.")
+            if len(question.get("options", {}).get("fr", [])) != 3 or len(question.get("options", {}).get("en", [])) != 3:
+                fail(f"Leçon {index} : chaque question doit proposer trois choix FR/EN.")
+            if question.get("answer") not in (0, 1, 2):
+                fail(f"Leçon {index} : indice de réponse invalide.")
+    assessment_js = ROOT / "assets/lesson-assessment.js"
+    assessment_css = ROOT / "assets/lesson-assessment.css"
+    foundations = (ROOT / "fondations.html").read_text(encoding="utf-8")
+    site = (ROOT / "assets/site.js").read_text(encoding="utf-8")
+    if not assessment_js.is_file() or not assessment_css.is_file():
+        fail("Le moteur ou les styles des évaluations sont absents.")
+    if 'src="./assets/lesson-assessment.js"' not in foundations or 'href="./assets/lesson-assessment.css"' not in foundations:
+        fail("La page Fondations doit charger le moteur et les styles des évaluations.")
+    for token in ("window.renderLessonAssessment", "window.initLessonAssessment", "window.lessonAssessmentIsPassed", "ab-assessment-passed"):
+        if token not in assessment_js.read_text(encoding="utf-8"):
+            fail(f"Le moteur d’évaluation doit exposer : {token}")
+    if "window.lessonAssessmentIsPassed(index-1)" not in site or "window.renderLessonAssessment(index,lang)" not in site:
+        fail("Le lecteur doit intégrer l’évaluation et bloquer l’accès à la leçon suivante.")
+    for index in range(1, 8):
+        sheet = ROOT / f"fiches/fiche-{index:02d}.html"
+        if not sheet.is_file():
+            fail(f"Fiche pédagogique téléchargeable/imprimable absente : {sheet.relative_to(ROOT)}")
+            continue
+        content = sheet.read_text(encoding="utf-8")
+        if "full-tab-display-in-excel.png" not in content or "../studio.html" not in content:
+            fail(f"Fiche {index} : capture réelle Excel ou lien Excel Studio absent.")
+    for path in sorted((ROOT / "courses/01-foundations/fr").glob("*.md")):
+        if "english summary" in path.read_text(encoding="utf-8").lower():
+            fail(f"Un résumé anglais subsiste dans la leçon française : {path.name}")
 
 
 def check_no_github_learner_links() -> None:
@@ -211,6 +263,7 @@ def main() -> int:
     if not (ROOT / "src/studio/main.js").is_file():
         fail("Point d’entrée JavaScript d’Excel Studio absent.")
     check_lesson_labs()
+    check_lesson_assessments_and_sheets()
     check_no_github_learner_links()
     check_workbook_and_dataset()
     if ERRORS:

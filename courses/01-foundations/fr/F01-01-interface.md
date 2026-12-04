@@ -46,6 +46,6 @@ Sans modifier le classeur, retrouve les sept zones décrites plus haut. Puis sé
 
 Explique avec tes propres mots à quoi servent le ruban, la zone de nom et la barre de formule.
 
-## 8. English summary
+## 8. En bref
 
-Excel's interface is organized around the ribbon, the name box, the formula bar, the worksheet grid, sheet tabs and the status bar. Select cell B3 and check that the name box displays B3. Type a short text value and use the formula bar to inspect it.
+L’interface d’Excel s’organise autour du ruban, de la zone de nom, de la barre de formule, de la grille de calcul, des onglets de feuilles et de la barre d’état. Sélectionne B3 et vérifie que la zone de nom affiche cette adresse. Saisis un court texte, puis retrouve-le dans la barre de formule.

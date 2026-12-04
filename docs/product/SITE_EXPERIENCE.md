@@ -243,3 +243,27 @@ Cette décision remplace l'organisation précédente qui présentait les laborat
 - La relance du même job a créé un second artefact du même nom dans le même workflow ; GitHub Pages a alors refusé le déploiement car deux artefacts `github-pages` étaient présents.
 - Règle opérationnelle : ne pas relancer à répétition un workflow Pages qui a déjà téléversé son artefact. Après ce cas, déclencher un nouveau workflow à partir d'un nouveau commit sur `master`, afin de repartir avec un identifiant de run et un artefact uniques.
 - Statut : le commit est intégré dans `master`, mais sa publication GitHub Pages reste à confirmer par un nouveau run de déploiement réussi. Ne pas annoncer la version comme publiée avant ce contrôle.
+
+
+## Évolution pédagogique — évaluations bloquantes et fiches illustrées (4 décembre 2026)
+
+### Évaluations de maîtrise du Niveau 1
+- Chaque leçon du Niveau 1 est suivie d'un questionnaire bilingue de cinq questions à choix multiples.
+- Chaque bonne réponse vaut 2 points ; le résultat est noté sur 10. Le seuil de validation est fixé à 8/10 (au moins quatre bonnes réponses sur cinq).
+- Une note inférieure à 8/10 ne valide pas la leçon et ne débloque pas la suivante. L'apprenant voit les corrections et explications, puis peut recommencer.
+- À partir de 8/10, la leçon est validée et la suivante devient accessible. Les résultats, meilleures notes et tentatives sont conservés localement dans le navigateur ; aucune synchronisation multi-appareils ni compte n'est prévu dans cette version.
+- Le bouton de validation manuelle de la leçon est désactivé : la progression dépend du questionnaire.
+- Le référentiel est `data/assessments.json`; le moteur est `assets/lesson-assessment.js` et ses styles `assets/lesson-assessment.css`.
+
+### Fiches pédagogiques illustrées
+- Chaque leçon dispose d'une fiche dédiée dans `fiches/fiche-01.html` à `fiches/fiche-07.html`.
+- Chaque fiche résume les notions, les étapes de manipulation, un exemple et un point de vigilance ; elle comporte un schéma explicatif et un lien vers Excel Studio.
+- Les fiches intègrent une capture réelle de l'interface Excel provenant de Microsoft Support (`full-tab-display-in-excel.png`), avec attribution et lien vers la documentation Microsoft. Les schémas spécifiques sont des illustrations pédagogiques, et non des captures d'écran de manipulations réelles.
+- La fiche peut être imprimée ou enregistrée en PDF depuis le navigateur. Elle existe en français et en anglais via le sélecteur de langue.
+- Excel Studio reste un aperçu pédagogique interactif en ligne ; il ne reproduit pas l'interface complète de Microsoft Excel et ne remplace pas Excel Desktop/Web.
+
+### Contrôles et limites
+- Le validateur vérifie les sept évaluations, le bilinguisme des questions, le seuil 8/10, la présence des sept fiches, la capture Excel et les liens Excel Studio.
+- La publication Pages doit copier le répertoire `fiches/` avec les ressources du site.
+- Les scripts d'évaluation et de fiches sont contrôlés par Node.js dans le workflow qualité.
+- La validation syntaxique et structurelle ne remplace pas un test complet en navigateur. Le rendu de la capture Microsoft, l'impression PDF, le déroulement des tentatives, le verrouillage/déverrouillage, l'accessibilité clavier et la conservation des résultats restent à vérifier visuellement et fonctionnellement avant de considérer la recette terminée.

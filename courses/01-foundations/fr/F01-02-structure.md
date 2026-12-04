@@ -34,6 +34,6 @@ Dans le classeur d'exercices, sélectionne A1:G10. Identifie la première et la 
 
 Une adresse identifie une cellule. Une plage identifie un ensemble de cellules. Un onglet appartient à un classeur, et non l'inverse.
 
-## English summary
+## En bref
 
-A workbook is the Excel file. A worksheet is one tab inside it. A cell is the intersection of a row and a column. A range is a group of cells. For example, A1:C4 contains 3 columns, 4 rows and 12 cells.
+Un classeur est le fichier Excel. Une feuille est un onglet de ce fichier. Une cellule se trouve à l’intersection d’une ligne et d’une colonne. Une plage regroupe plusieurs cellules. Par exemple, A1:C4 contient 3 colonnes, 4 lignes et 12 cellules.
