@@ -245,7 +245,9 @@ Cette décision remplace l'organisation précédente qui présentait les laborat
 - Statut : le commit est intégré dans `master`, mais sa publication GitHub Pages reste à confirmer par un nouveau run de déploiement réussi. Ne pas annoncer la version comme publiée avant ce contrôle.
 
 
-## Évolution pédagogique — évaluations bloquantes et fiches illustrées (4 décembre 2026)
+## Première version publiée — évaluations bloquantes et fiches illustrées (PR #18, 4 décembre 2026)
+
+Cette section décrit la première version déployée dans `master`. La recette approfondie ci-dessous la remplace sur la branche de correction.
 
 ### Évaluations de maîtrise du Niveau 1
 - Chaque leçon du Niveau 1 est suivie d'un questionnaire bilingue de cinq questions à choix multiples.
@@ -278,6 +280,7 @@ Cette décision remplace l'organisation précédente qui présentait les laborat
 - Chaque image possède un texte alternatif français et anglais ainsi qu'une légende avec attribution et lien vers la source. Les sources comprennent Microsoft Support et des ressources pédagogiques tierces identifiées dans les légendes.
 - La fiche 7 contient deux images (Enregistrer sous et aperçu avant impression). Les fiches restent imprimables/enregistrables en PDF depuis le navigateur ; elles ne sont pas encore des fichiers PDF binaires servis directement.
 - Les libellés statiques de la page Fondations (titre du niveau, retour au parcours, fil d'Ariane et attributs d'accessibilité) sont maintenant localisés lors du passage FR/EN.
+- Les sept leçons françaises possèdent un résumé « En bref » en français ; les sept leçons anglaises possèdent un résumé « In brief » en anglais. Le validateur interdit désormais les titres de résumé dans la mauvaise langue.
 
 ### Évaluations de maîtrise — barème renforcé
 - Le référentiel contient désormais 70 questions bilingues : dix questions pour chacune des sept leçons.
