@@ -32,3 +32,7 @@ Sur une copie du classeur :
 ## 6. Bonnes pratiques
 
 Évite les couleurs décoratives excessives, les cellules fusionnées dans les tableaux de données et les colonnes trop étroites. Une mise en forme doit aider à comprendre, pas masquer les données.
+
+## 7. En bref
+
+Organise les données avec des en-têtes clairs, ajuste les largeurs, fige les repères utiles et utilise la poignée de recopie avec vérification. Masquer une colonne ne supprime pas ses données.
