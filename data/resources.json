@@ -138,7 +138,8 @@
       },
       "format": "CSV",
       "href": "https://raw.githubusercontent.com/JohnGAB7/Actu-Basics-Excel/master/exercises/datasets/ventes_fictives.csv",
-      "action": "download"
+      "action": "view",
+      "path": "exercises/datasets/ventes_fictives.csv"
     },
     {
       "id": "capstone-sales",
@@ -156,7 +157,8 @@
       },
       "format": "Brief",
       "href": "https://github.com/JohnGAB7/Actu-Basics-Excel/blob/master/projects/level-1-sales-tracking/README.md",
-      "action": "open"
+      "action": "view",
+      "path": "projects/level-1-sales-tracking/README.md"
     },
     {
       "id": "solutions-level1",
@@ -174,7 +176,8 @@
       },
       "format": "Markdown",
       "href": "https://github.com/JohnGAB7/Actu-Basics-Excel/blob/master/exercises/solutions/Niveau1-Corrige.md",
-      "action": "open"
+      "action": "view",
+      "path": "exercises/solutions/Niveau1-Corrige.md"
     },
     {
       "id": "workbook-level1",
