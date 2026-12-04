@@ -1,6 +1,6 @@
 # Expérience produit — Actu-Basics Excel
 
-**Statut :** première implémentation de la plateforme et de sa bibliothèque de ressources ; PR en brouillon, non publiée.  
+**Statut :** plateforme bilingue, bibliothèque de ressources et premiers laboratoires intégrés dans la branche de publication ; déploiement GitHub Pages à vérifier après fusion.  
 **Source de vérité pédagogique :** fichiers du dépôt GitHub.  
 **Orientation produit :** plateforme d'apprentissage et de pratique, et non simple vitrine.
 
@@ -56,7 +56,7 @@ L'édition complète d'un fichier .xlsx directement dans le site est une possibi
 - Cours : `courses/01-foundations/` — sept leçons FR/EN.
 - Données : `exercises/datasets/ventes_fictives.csv`.
 - Corrigé : `exercises/solutions/Niveau1-Corrige.md`.
-- Documentation classeur : `exercises/workbooks/README.md`. Le fichier binaire Excel n'est pas encore intégré au dépôt ; ne pas proposer un faux téléchargement.
+- Documentation classeur : `exercises/workbooks/README.md`. Le classeur `exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx` est intégré au dépôt et proposé en téléchargement depuis la bibliothèque.
 - Projet intégrateur : `projects/level-1-sales-tracking/README.md`.
 - Plan de curriculum : `docs/curriculum/PLAN_INITIAL.md`.
 
@@ -69,7 +69,7 @@ L'édition complète d'un fichier .xlsx directement dans le site est une possibi
 - Le lecteur récupère les leçons depuis `raw.githubusercontent.com/JohnGAB7/Actu-Basics-Excel/master/`.
 - Les liens de ressources pointent vers des fichiers ou pages réellement présents dans le dépôt.
 - GitHub reste la source de vérité des contenus et des versions.
-- Hébergement envisageable : GitHub Pages ou Vercel. Aucun déploiement n'est réalisé par cette PR.
+- Hébergement retenu : GitHub Pages avec source de publication GitHub Actions. Le workflow `.github/workflows/pages.yml` prépare `_site` et publie uniquement les fichiers du site et les ressources pédagogiques nécessaires.
 
 ## Périmètre implémenté dans cette PR
 - Page d'accueil et vue d'ensemble du parcours.
@@ -84,11 +84,11 @@ L'édition complète d'un fichier .xlsx directement dans le site est une possibi
 
 ## Limites et prochaines étapes
 - Les cartes de ressources constituent une première bibliothèque ; une vraie navigation catalogue avec filtres, pages de détail et métadonnées cohérentes devra être construite à mesure que le volume de contenus augmente.
-- Le site ne propose pas encore de quiz ni d'exercices interactifs intégrés ; ce sont des priorités fonctionnelles à planifier.
+- Deux laboratoires interactifs sont intégrés dans `laboratoires.html` : références relatives/absolues et mini-application de suivi des ventes. Ils fournissent un feedback immédiat, mais ne sauvegardent pas encore les réponses dans la progression.
 - Pas de comptes, synchronisation multi-appareils, certificats, notation persistante ou espace administrateur.
-- Le rendu Markdown intégré couvre les titres, paragraphes, listes, citations, code et liens ; les tableaux complexes, images et médias intégrés nécessiteront une amélioration.
+- Le rendu Markdown intégré couvre les titres, paragraphes, listes, citations, code, liens et tableaux ; les images et médias intégrés nécessiteront encore une amélioration.
 - Les vidéos YouTube ne sont pas encore reliées à des URL de leçons vérifiées.
-- Le classeur du Niveau 1 n'est pas proposé en téléchargement tant que son binaire n'est pas présent et vérifié dans le dépôt.
+- Le classeur du Niveau 1 est proposé en téléchargement. Sa structure a été vérifiée avec une bibliothèque XLSX, mais l'ouverture dans Excel Desktop et Excel Web reste à tester.
 - Pas de tests visuels navigateur, d'accessibilité ou de compatibilité complets réalisés à ce stade. Prioriser les contrôles sur ordinateur et tablette ; ne pas consacrer de chantier spécifique à une édition Excel complète sur smartphone.
 - Ajouter tests automatisés, métadonnées SEO, sitemap, politique de confidentialité et revue accessibilité avant lancement.
 - Évaluer séparément toute solution d'édition .xlsx dans le navigateur avant engagement.
@@ -99,3 +99,39 @@ L'édition complète d'un fichier .xlsx directement dans le site est une possibi
 - Typographie Manrope pour les titres et DM Sans pour les interfaces.
 - Cartes sobres, hiérarchie claire, espacements généreux et animations limitées.
 - L'expérience doit être confortable sur grand écran et ordinateur portable, puis adaptée à la tablette.
+
+
+## Évolution — laboratoires interactifs et applications pratiques (4 décembre 2026)
+
+Une première page de laboratoires est ajoutée dans `laboratoires.html`, accessible depuis la navigation et l'appel à l'action de la page d'accueil.
+
+### Laboratoire 01 — Références relatives et absolues
+- Simulation de feuille de calcul avec trois produits et un taux de TVA fictif.
+- Saisie libre de formule et validation de la structure attendue : références relatives pour les cellules de quantité/prix et référence absolue pour la cellule du taux.
+- Affichage des résultats et explication pédagogique dépliable.
+
+### Laboratoire 02 — Mini-application de suivi des ventes
+- Données fictives sur deux périodes, sélection de la période et d'une remise.
+- Recalcul des chiffres d'affaires bruts et nets, et identification du produit ayant la contribution la plus élevée.
+- Question de compréhension avec retour immédiat.
+
+### Principes et limites
+- Les laboratoires sont des simulations pédagogiques dans le navigateur, pas une reproduction complète d'Excel.
+- Les activités sont bilingues FR/EN et conçues d'abord pour ordinateur, avec adaptation responsive.
+- Les manipulations complètes de classeur restent à réaliser dans Excel Desktop à partir des fichiers du parcours.
+- Les données utilisées dans ces deux activités sont fictives et codées dans l'application ; aucun service externe ni compte utilisateur n'est requis.
+- Cette première version n'enregistre pas encore les réponses ou résultats dans la progression personnelle.
+- Tests automatisés de navigateur, accessibilité et revue pédagogique par débutant restent à effectuer avant publication.
+
+
+## Ressources consultables directement sur le site
+
+La bibliothèque pédagogique est alimentée par `data/resources.json`. Les leçons ouvrent le lecteur intégré. Les ressources Markdown du projet de synthèse et du corrigé sont désormais chargées dans une fenêtre de lecture du site ; leurs tableaux sont rendus sous forme de tableaux HTML. Le jeu de données CSV dispose d'un aperçu tabulaire et d'un lien de téléchargement direct.
+
+Les liens Markdown relatifs sont résolus depuis le fichier source afin que les références vers les données, cours et documentation restent correctes sur GitHub Pages. Les laboratoires interactifs restent accessibles depuis la bibliothèque et depuis leur page dédiée.
+
+Le classeur `exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx` est présent dans le dépôt et proposé en téléchargement depuis la bibliothèque. Il contient les feuilles Lisez-moi, Donnees, Calculs, Exercices et Corrige. Le fichier a été ouvert et relu avec une bibliothèque XLSX ; les tests dans Excel Desktop et Excel Web restent à effectuer.
+
+## Publication GitHub Pages
+
+Le workflow publie uniquement les commits de master. Il prépare un répertoire temporaire _site contenant les pages HTML, les ressources statiques, les cours, les exercices et les projets ; le dépôt complet et les documents internes ne sont pas envoyés comme artefact public. Les leçons sont chargées depuis les chemins relatifs du site publié. Le déploiement n'est déclenché qu'après intégration dans master ou lancement manuel.
