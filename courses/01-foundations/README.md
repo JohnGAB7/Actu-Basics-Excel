@@ -21,10 +21,10 @@ Créer un tableau de suivi des ventes fictives, structuré, lisible, correctemen
 ## Ressources
 
 - Jeu de données : `../../exercises/datasets/ventes_fictives.csv`
-- Classeur d'exercices prévu : `../../exercises/workbooks/Actu-Basics-Excel-Niveau1-Exercices.xlsx`
+- Classeur d'exercices : `../../exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx`
 - Corrigé : `../../exercises/solutions/Niveau1-Corrige.md`
 
-**Disponibilité du classeur :** le binaire est en cours de finalisation et n'est pas encore versionné dans le dépôt. Voir `../../exercises/workbooks/README.md` pour le statut exact et la structure de la version de travail.
+**Disponibilité du classeur :** le fichier est intégré au dépôt et téléchargeable depuis la bibliothèque du site. Les tests d'ouverture dans Excel Desktop et Excel Web restent à effectuer. Voir `../../exercises/workbooks/README.md` pour les feuilles et les consignes.
 
 ## Règles de validation
 

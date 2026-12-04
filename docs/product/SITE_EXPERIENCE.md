@@ -135,3 +135,16 @@ Le classeur `exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx` est présent da
 ## Publication GitHub Pages
 
 Le workflow publie uniquement les commits de master. Il prépare un répertoire temporaire _site contenant les pages HTML, les ressources statiques, les cours, les exercices et les projets ; le dépôt complet et les documents internes ne sont pas envoyés comme artefact public. Les leçons sont chargées depuis les chemins relatifs du site publié. Le déploiement n'est déclenché qu'après intégration dans master ou lancement manuel.
+
+
+## Contrôles qualité automatisés — 4 décembre 2026
+
+Le dépôt ajoute un contrôle continu sur les pull requests et les mises à jour de `master` :
+
+- validation du JSON du catalogue, de l'unicité des identifiants et des métadonnées bilingues ;
+- vérification de l'existence des chemins locaux référencés par les ressources et les pages HTML ;
+- contrôle de la présence des sept paires de leçons FR/EN ;
+- intégrité de l'archive XLSX, présence des cinq feuilles attendues et cohérence des ressources CSV ;
+- vérification syntaxique JavaScript avec Node.js pour le site et les laboratoires.
+
+Ces contrôles détectent des régressions structurelles ; ils ne remplacent pas une revue pédagogique, un test visuel en navigateur, les tests dans Excel Desktop/Web ni un audit d'accessibilité.
