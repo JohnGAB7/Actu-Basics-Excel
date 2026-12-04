@@ -150,12 +150,14 @@ def check_lesson_labs() -> None:
         fail("Le lecteur de leçons doit intégrer l'atelier correspondant après le cours.")
     if 'data-i18n="pathKicker"' not in (ROOT / "parcours.html").read_text(encoding="utf-8"):
         fail("Le libellé Learning Path doit être localisé sur la page Parcours.")
+    if 'pathKicker:"MON PARCOURS D’APPRENTISSAGE"' not in site_script or 'pathKicker:"LEARNING PATH"' not in site_script:
+        fail("Le libellé du parcours doit disposer de traductions FR et EN.")
 
 
 def check_no_github_learner_links() -> None:
     files = (
         "index.html", "parcours.html", "fondations.html", "bibliotheque.html",
-        "laboratoires.html", "studio.html", "assets/site.js", "data/resources.json",
+        "laboratoires.html", "studio.html", "assets/site.js", "assets/lesson-labs.js", "data/resources.json",
     )
     for relative in files:
         content = (ROOT / relative).read_text(encoding="utf-8").lower()
