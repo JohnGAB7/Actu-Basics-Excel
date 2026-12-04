@@ -1,6 +1,6 @@
 # Expérience produit — Actu-Basics Excel
 
-**Statut :** plateforme bilingue, bibliothèque de ressources et Excel Studio intégrés dans `master` ; une évolution UX des ateliers par leçon est en cours sur `feat/lesson-integrated-practice`. Le déploiement de la version précédente est confirmé ; la nouvelle évolution doit encore passer la CI et la publication. Vérification visuelle réelle du site et tests Excel Desktop/Web encore à effectuer.  
+**Statut :** site bilingue publié dans `master` ; Niveau 1 enrichi de questionnaires de maîtrise et de fiches illustrées. Une nouvelle passe de qualité est en cours sur `fix/lesson-specific-excel-screenshots` : captures Excel différentes par leçon, légendes bilingues, libellés de page localisés et passage à 70 questions (10 par leçon, seuil 8/10). Cette branche n'est pas encore fusionnée ni publiée. Recette visuelle réelle dans un navigateur et tests Excel Desktop/Web encore à effectuer.  
 **Source de vérité pédagogique :** fichiers du dépôt GitHub.  
 **Orientation produit :** plateforme d'apprentissage et de pratique, et non simple vitrine.
 
@@ -268,3 +268,27 @@ Cette décision remplace l'organisation précédente qui présentait les laborat
 - Les scripts d'évaluation et de fiches sont contrôlés par Node.js dans le workflow qualité.
 - La PR #18 est fusionnée par squash dans `master` via le commit `da02c55229dc51a621e259729cca9f2036472f80` ; le contrôle qualité `47435219872` est réussi.
 - La validation syntaxique et structurelle ne remplace pas un test complet en navigateur. Le rendu de la capture Microsoft, l'impression PDF, le déroulement des tentatives, le verrouillage/déverrouillage, l'accessibilité clavier et la conservation des résultats restent à vérifier visuellement et fonctionnellement avant de considérer la recette terminée.
+
+
+## Recette approfondie — captures ciblées et évaluations de maîtrise (4 décembre 2026)
+
+### Évolution en cours sur `fix/lesson-specific-excel-screenshots`
+- Remplacement de la capture générique répétée par huit captures d'interface Excel différentes, réparties sur les sept fiches.
+- Les captures sont choisies en fonction de la leçon : repérage de l'interface, structure de feuille, barre de formule, format de pourcentage, ajustement de colonnes, références relatives/absolues, enregistrement et impression.
+- Chaque image possède un texte alternatif français et anglais ainsi qu'une légende avec attribution et lien vers la source. Les sources comprennent Microsoft Support et des ressources pédagogiques tierces identifiées dans les légendes.
+- La fiche 7 contient deux images (Enregistrer sous et aperçu avant impression). Les fiches restent imprimables/enregistrables en PDF depuis le navigateur ; elles ne sont pas encore des fichiers PDF binaires servis directement.
+- Les libellés statiques de la page Fondations (titre du niveau, retour au parcours, fil d'Ariane et attributs d'accessibilité) sont maintenant localisés lors du passage FR/EN.
+
+### Évaluations de maîtrise — barème renforcé
+- Le référentiel contient désormais 70 questions bilingues : dix questions pour chacune des sept leçons.
+- Chaque bonne réponse vaut un point ; score maximal 10 ; seuil de validation 8/10.
+- Les questions couvrent les objectifs, les définitions, les manipulations et les erreurs fréquentes décrites dans les leçons.
+- Le moteur utilise `passingScore` et `pointsPerQuestion` du JSON au lieu de dupliquer le barème dans le code.
+- Le stockage local passe à `ab-excel-assessment-v2` pour que les anciennes validations obtenues avec le questionnaire de cinq questions ne contournent pas le nouveau contrôle. Le bouton de réinitialisation efface les versions v1 et v2.
+- Le validateur exige dix questions par leçon, 70 questions au total, des options et explications bilingues, des identifiants uniques, huit images distinctes et un lien Excel Studio par fiche.
+
+### Vérifications en attente
+- La syntaxe JavaScript et le JSON sont contrôlés localement par inspection de source ; le workflow GitHub Actions doit encore exécuter le validateur et la construction du site.
+- Les images sont servies depuis les domaines des sources citées ; leur chargement réel sur GitHub Pages et leur présence à l'impression doivent être contrôlés dans un navigateur.
+- Le verrouillage, les scores, les tentatives, le changement de langue, la persistance locale, le redémarrage du quiz et l'impression PDF doivent encore être testés de bout en bout.
+- La branche est une proposition technique en cours ; ne pas annoncer ces changements comme publiés avant fusion et nouveau déploiement réussi.
