@@ -34,4 +34,6 @@ Avant d'utiliser un tableau, vérifie que chaque colonne possède un en-tête un
 
 ## English summary
 
-A well-structured list uses one descriptive field per column and one record per row. Enter a value in a selected cell and press Enter to confirm. Edit through the cell or formula bar. Keep consistent data types within each column and avoid blank rows inside the data area.
+A well-structured list uses one descriptive field per column and one record per row. Enter a value in a selected cell and press Enter to confirm. Edit through the cell or formula bar. Keep consistent data types within each column and avoid blank rows inside the data area.,## En bref
+
+Une liste bien structurée utilise une caractéristique par colonne et une observation par ligne. Pour saisir une valeur, sélectionne une cellule puis appuie sur Entrée. Modifie son contenu directement ou depuis la barre de formule. Conserve un type de donnée cohérent dans chaque colonne et évite les lignes vides au milieu du tableau.
