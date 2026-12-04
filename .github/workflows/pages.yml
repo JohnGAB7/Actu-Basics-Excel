@@ -3,7 +3,6 @@ name: Deploy Actu-Basics Excel to GitHub Pages
 on:
   push:
     branches:
-      - feat/excel-learning-labs
       - master
   workflow_dispatch:
 
@@ -28,10 +27,16 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Prepare static website
+        run: |
+          mkdir -p _site
+          cp index.html laboratoires.html _site/
+          cp -R assets data courses exercises projects _site/
+          touch _site/.nojekyll
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
