@@ -446,11 +446,13 @@
         "options": {
           "fr": [
             "Oui",
-            "Non, une seule feuille est autorisée"
+            "Non",
+            "Uniquement si le classeur est au format .xlsm"
           ],
           "en": [
             "Yes",
-            "No, only one worksheet is allowed"
+            "No",
+            "Only if the workbook is saved as .xlsm"
           ]
         },
         "answer": 0,
