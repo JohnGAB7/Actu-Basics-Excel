@@ -1,6 +1,6 @@
 # Expérience produit — Actu-Basics Excel
 
-**Statut :** plateforme bilingue, bibliothèque de ressources et premiers laboratoires intégrés dans la branche de publication ; déploiement GitHub Pages à vérifier après fusion.  
+**Statut :** plateforme bilingue, bibliothèque de ressources et premiers laboratoires intégrés dans `master` ; déploiement GitHub Pages par GitHub Actions réussi le 4 décembre 2026. Vérification visuelle réelle du site et tests Excel Desktop/Web encore à effectuer.  
 **Source de vérité pédagogique :** fichiers du dépôt GitHub.  
 **Orientation produit :** plateforme d'apprentissage et de pratique, et non simple vitrine.
 
