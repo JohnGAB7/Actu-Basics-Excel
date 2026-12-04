@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-var base="https://raw.githubusercontent.com/JohnGAB7/Actu-Basics-Excel/master/";
+var base="./";
 var paths=[
 {fr:"courses/01-foundations/fr/F01-01-interface.md",en:"courses/01-foundations/en/F01-01-interface.md"},
 {fr:"courses/01-foundations/fr/F01-02-structure.md",en:"courses/01-foundations/en/F01-02-structure.md"},
