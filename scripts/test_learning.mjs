@@ -114,7 +114,7 @@ async function testPassingAssessment(lessonIndex, language) {
   const env = createAssessmentEnvironment(lessonIndex, language, 8);
   const html = env.window.renderLessonAssessment(lessonIndex, language);
   assert.ok(html.includes("10 questions"), "Assessment header must describe ten questions");
-  assert.ok(html.includes("?lang=" + language), "Study sheet must open in the current language");
+  assert.ok(html.includes(language === "fr" ? "fiches/fiche-" + String(lessonIndex + 1).padStart(2, "0") + ".html" : "fiches/fiche-" + String(lessonIndex + 1).padStart(2, "0") + "-en.html"), "Assessment must open the dedicated study sheet for the current language");
   await env.window.initLessonAssessment(lessonIndex, language);
   assert.equal((env.target.innerHTML.match(/class="assessment-question"/g) || []).length, 10);
   env.submit.listeners.click();
@@ -152,67 +152,22 @@ for (let lessonIndex = 0; lessonIndex < 7; lessonIndex += 1) {
 }
 await testFailAndRetry();
 
-function testStudySheetLanguageSwitch() {
-  let domReady;
-  let languageClick;
-  const caption = {
-    tagName: "FIGCAPTION",
-    attrs: { "data-fr": "Légende française", "data-en": "English caption" },
-    innerHTML: "",
-    getAttribute(key) { return this.attrs[key]; }
-  };
-  const span = {
-    tagName: "SPAN",
-    attrs: { "data-fr": "En français", "data-en": "In English" },
-    textContent: "",
-    getAttribute(key) { return this.attrs[key]; }
-  };
-  const image = {
-    tagName: "IMG",
-    attrs: { "data-alt-fr": "Capture Excel en français", "data-alt-en": "Excel screenshot in French" },
-    alt: "",
-    getAttribute(key) { return this.attrs[key]; }
-  };
-  const heading = { textContent: "Interface" };
-  const button = {
-    textContent: "",
-    addEventListener(name, callback) { languageClick = callback; }
-  };
-  const document = {
-    documentElement: { lang: "fr" },
-    title: "",
-    addEventListener(name, callback) { domReady = callback; },
-    querySelectorAll(selector) {
-      if (selector === "[data-fr][data-en]") return [caption, span];
-      if (selector === "[data-alt-fr][data-alt-en]") return [image];
-      return [];
-    },
-    querySelector(selector) {
-      if (selector === "[data-language]") return button;
-      if (selector === "h1") return heading;
-      return null;
+function testDedicatedStudySheets() {
+  for (let i = 1; i <= 7; i += 1) {
+    const fr = read("fiches/fiche-" + String(i).padStart(2, "0") + ".html");
+    const en = read("fiches/fiche-" + String(i).padStart(2, "0") + "-en.html");
+    assert.ok(fr.includes('<html lang="fr">'), "French study sheet must declare French language");
+    assert.ok(en.includes('<html lang="en">'), "English study sheet must declare English language");
+    assert.ok(fr.includes("français ↔ anglais"), "French study sheet must explain interface equivalents");
+    assert.ok(en.includes("English ↔ French"), "English study sheet must explain interface equivalents");
+    for (const html of [fr, en]) {
+      assert.ok(!html.includes("data-language"), "Dedicated study sheets must not offer an irrelevant language toggle");
+      assert.ok(!html.includes("study-sheets.js"), "Dedicated study sheets must not load the translation switcher");
+      assert.ok(!html.includes("data-fr=") && !html.includes("data-en="), "Dedicated study sheets must contain static language-specific content");
+      assert.ok(html.includes("ui-crosswalk"), "Every study sheet must include a terminology crosswalk");
     }
-  };
-  const location = { search: "?lang=en" };
-  class TestURLSearchParams {
-    constructor(search) { this.search = search; }
-    get(key) {
-      const match = this.search.match(new RegExp("[?&]" + key + "=([^&]+)"));
-      return match ? decodeURIComponent(match[1]) : null;
-    }
-  };
-  vm.runInNewContext(sheetSource, { document, location, URLSearchParams: TestURLSearchParams });
-  domReady();
-  assert.equal(document.documentElement.lang, "en");
-  assert.equal(caption.innerHTML, "English caption");
-  assert.equal(image.alt, "Excel screenshot in French");
-  assert.equal(button.textContent, "FR");
-  languageClick();
-  assert.equal(document.documentElement.lang, "fr");
-  assert.equal(caption.innerHTML, "Légende française");
-  assert.equal(image.alt, "Capture Excel en français");
-  assert.equal(button.textContent, "EN");
+  }
 }
 
-testStudySheetLanguageSwitch();
-console.log("PASS — 70 bilingual questions, 8/10 progression gate, fail/retry, best score and FR/EN study sheet switch.");
+testDedicatedStudySheets();
+console.log("PASS — 70 bilingual questions, 8/10 progression gate, fail/retry, best score and 14 language-specific study sheets with interface terminology maps.");
