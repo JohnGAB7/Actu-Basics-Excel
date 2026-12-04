@@ -31,9 +31,15 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Install Studio dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build Excel Studio
+        run: npm run build
       - name: Validate content, links and workbook
         run: python scripts/validate_site.py
       - name: Check site JavaScript
         run: node --check assets/site.js
       - name: Check labs JavaScript
         run: node --check assets/labs.js
+      - name: Check Studio entry point
+        run: node --check src/studio/main.js

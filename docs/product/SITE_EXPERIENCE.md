@@ -158,3 +158,16 @@ La simulation de références absolues affiche désormais le taux de TVA directe
 ### Correction — accès aux laboratoires depuis la bibliothèque
 
 L'entrée `lab-foundations` du catalogue avait le statut `available` mais aucun champ `href`. Le moteur de la bibliothèque affichait donc l'action générique « En préparation » au lieu d'un lien, même si la page existait. L'entrée pointe maintenant vers `./laboratoires.html`. Le validateur vérifie désormais que chaque ressource pratique disponible possède un lien local qui résout vers un fichier existant.
+
+
+## Évolution — Excel Studio, premier tableur interactif (4 décembre 2026)
+
+- Décision produit : intégrer Univer Sheets Core dans une page dédiée, construite avec Vite et publiée sur GitHub Pages.
+- L'apprenant dispose d'une grille de cellules modifiables, d'une barre de formule native, de recalculs et des fonctions du moteur de formules Univer. Le classeur d'exemple contient les feuilles Ventes et Exercices.
+- L'interface Univer est localisée en français ; l'habillage Actu-Basics propose les libellés FR/EN.
+- Le bouton de sauvegarde conserve un instantané JSON du classeur dans le stockage local du navigateur. Il ne s'agit pas d'une sauvegarde cloud ni d'un export XLSX.
+- La navigation latérale est regroupée en deux accès directs (Accueil et Excel Studio) et un menu Explorer déroulant.
+- Licence : le cœur Univer utilisé est Apache-2.0. Aucun module commercial ni service cloud Univer n'est requis pour ce MVP. L'import/export XLSX n'est pas inclus.
+- Déploiement : Vite compile la page autonome `studio.html`; GitHub Actions publie le résultat du build avec le site statique.
+- Portée MVP : édition et calcul dans le navigateur, exemple guidé, feuilles multiples, sauvegarde locale. La compatibilité XLSX, collaboration, graphiques et fonctions avancées commerciales restent hors périmètre.
+- Validation attendue : build npm, contrôles structurels, revue des formules, tests manuels du clavier/saisie/édition et vérification visuelle sur ordinateur et tablette. Le succès du build ne vaut pas validation navigateur.

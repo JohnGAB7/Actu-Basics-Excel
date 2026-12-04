@@ -8,3 +8,13 @@
 
 /* On-site resource viewer */
 .resource-intro{color:var(--muted);margin:0 0 18px}.resource-table-wrap{overflow:auto;max-width:100%}.resource-preview{border-collapse:collapse;width:100%;font-size:13px}.resource-preview th,.resource-preview td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.resource-preview th{background:var(--soft);font-weight:700}.dialog footer a[hidden]{display:none}
+
+/* Compact navigation with elegant nested destinations */
+.sidebar nav .side-menu{color:#aab8c5;border-radius:7px}
+.sidebar nav .side-menu summary{height:44px;padding:0 12px;display:flex;align-items:center;cursor:pointer;list-style:none;font-size:12px;border-radius:7px}
+.sidebar nav .side-menu summary::-webkit-details-marker{display:none}
+.sidebar nav .side-menu summary:after{content:"⌄";margin-left:auto;color:#8294a5}
+.sidebar nav .side-menu[open] summary,.sidebar nav .side-menu summary:hover{background:#1a3045;color:#fff}
+.sidebar nav .side-menu>div{display:grid;gap:3px;padding:4px 0 6px 12px}
+.sidebar nav .side-menu>div a{height:34px;font-size:11px;padding-left:13px;border-left:1px solid #365166;border-radius:0 5px 5px 0}
+.sidebar nav .side-menu>div a:hover{background:#21364b}

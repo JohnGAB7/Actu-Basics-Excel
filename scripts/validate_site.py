@@ -100,7 +100,7 @@ def check_lessons() -> None:
 
 
 def check_html_references() -> None:
-    for html_file in (ROOT / "index.html", ROOT / "laboratoires.html"):
+    for html_file in (ROOT / "index.html", ROOT / "laboratoires.html", ROOT / "studio.html"):
         if not html_file.is_file():
             fail(f"Page HTML absente : {html_file.relative_to(ROOT)}")
             continue
@@ -165,6 +165,10 @@ def main() -> int:
     check_practice_resources()
     check_lessons()
     check_html_references()
+    if not (ROOT / "package.json").is_file() or not (ROOT / "vite.config.js").is_file():
+        fail("Configuration de build d’Excel Studio absente.")
+    if not (ROOT / "src/studio/main.js").is_file():
+        fail("Point d’entrée JavaScript d’Excel Studio absent.")
     check_lab_reference_cell()
     check_workbook_and_dataset()
     if ERRORS:
