@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updated": "2026-12-04",
-  "description": "Catalogue pédagogique Actu-Basics Excel. Ajouter chaque ressource avec son statut et ses métadonnées.",
+  "description": "Catalogue pédagogique Actu-Basics Excel. Les activités pratiques sont intégrées à chaque leçon ; les ressources sont consultables sur le site.",
   "items": [
     {
       "id": "f01-01",
@@ -137,8 +137,7 @@
         "en": "Nine observations for the first Excel exercises."
       },
       "format": "CSV",
-      "href": "https://raw.githubusercontent.com/JohnGAB7/Actu-Basics-Excel/master/exercises/datasets/ventes_fictives.csv",
-      "action": "view",
+      "action": "download",
       "path": "exercises/datasets/ventes_fictives.csv"
     },
     {
@@ -156,8 +155,6 @@
         "en": "A guided business case to apply Level 1 skills."
       },
       "format": "Brief",
-      "href": "https://github.com/JohnGAB7/Actu-Basics-Excel/blob/master/projects/level-1-sales-tracking/README.md",
-      "action": "view",
       "path": "projects/level-1-sales-tracking/README.md"
     },
     {
@@ -175,8 +172,6 @@
         "en": "Expected results and explanations for the exercises."
       },
       "format": "Markdown",
-      "href": "https://github.com/JohnGAB7/Actu-Basics-Excel/blob/master/exercises/solutions/Niveau1-Corrige.md",
-      "action": "view",
       "path": "exercises/solutions/Niveau1-Corrige.md"
     },
     {
@@ -211,24 +206,6 @@
         "fr": "Les vidéos seront associées aux leçons dès que leurs URL seront confirmées.",
         "en": "Videos will be linked to lessons once their URLs are confirmed."
       }
-    },
-    {
-      "id": "lab-foundations",
-      "type": "practice",
-      "level": 1,
-      "language": "fr-en",
-      "status": "available",
-      "title": {
-        "fr": "Laboratoires interactifs du Niveau 1",
-        "en": "Level 1 interactive labs"
-      },
-      "description": {
-        "fr": "Manipulez les références de cellules et analysez un mini-cas de suivi des ventes dans le navigateur.",
-        "en": "Experiment with cell references and analyze a mini sales-tracking case in your browser."
-      },
-      "format": "Web application",
-      "href": "./laboratoires.html",
-      "action": "open"
     },
     {
       "id": "excel-studio",
