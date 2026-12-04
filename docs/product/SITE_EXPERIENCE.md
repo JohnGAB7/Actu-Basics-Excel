@@ -289,6 +289,7 @@ Cette section décrit la première version déployée dans `master`. La recette 
 - Le moteur utilise `passingScore` et `pointsPerQuestion` du JSON au lieu de dupliquer le barème dans le code.
 - Le stockage local passe à `ab-excel-assessment-v2` pour que les anciennes validations obtenues avec le questionnaire de cinq questions ne contournent pas le nouveau contrôle. Le bouton de réinitialisation efface les versions v1 et v2.
 - Le validateur exige dix questions par leçon, 70 questions au total, des options et explications bilingues, des identifiants uniques, huit images distinctes et un lien Excel Studio par fiche.
+- Le workflow qualité exécute `scripts/test_learning.mjs` : tests de régression du score 8/10, du refus à 7/10, de la reprise, des meilleures notes/tentatives, du verrouillage de la leçon suivante, de la réinitialisation et du changement de langue des fiches.
 
 ### Vérifications en attente
 - Le contrôle qualité GitHub Actions de la PR `47437442203` et le contrôle sur `master` `47437574459` sont réussis ; le workflow Pages `47437574385` a terminé le déploiement avec succès.

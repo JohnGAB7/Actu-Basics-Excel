@@ -47,5 +47,7 @@ jobs:
         run: node --check assets/lesson-assessment.js
       - name: Check study sheet JavaScript
         run: node --check assets/study-sheets.js
+      - name: Test learning assessment and study sheet interactions
+        run: node scripts/test_learning.mjs
       - name: Check Studio entry point
         run: node --check src/studio/main.js
