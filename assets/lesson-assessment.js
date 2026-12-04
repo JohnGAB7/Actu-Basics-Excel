@@ -26,6 +26,7 @@ window.initLessonAssessment=async function(index,lang){
   state.attempts[index]=(state.attempts[index]||0)+1;state.best[index]=Math.max(state.best[index]===undefined?0:state.best[index],score);
   if(score>=data.passingScore&&state.passed.indexOf(index)<0)state.passed.push(index);
   write(state);
+  root.querySelector(".assessment-hint").textContent=fr?"Meilleure note : "+state.best[index]+"/10 · Tentatives : "+state.attempts[index]:"Best score: "+state.best[index]+"/10 · Attempts: "+state.attempts[index];
   questions.forEach(function(q,i){var good=answers[i]===q.answer,ex=root.querySelector('[data-explanation="'+i+'"]');ex.textContent=(good?(fr?"Bonne réponse. ":"Correct. "):(fr?"À revoir. ":"Review this. "))+((q.explanation[lang]||q.explanation.fr));ex.className="assessment-explanation "+(good?"is-right":"is-wrong");});
   var passed=score>=data.passingScore;
   result.className="assessment-result "+(passed?"is-success":"is-warning");
