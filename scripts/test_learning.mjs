@@ -87,7 +87,7 @@ function createAssessmentEnvironment(lessonIndex, language, correctCount) {
       return null;
     },
     querySelectorAll(selector) {
-      if (selector === 'input[type="radio"]') return radios;
+      if (selector === "input[type=radio]") return radios;
       if (selector === ".assessment-explanation") return explanations;
       return [];
     }
