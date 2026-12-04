@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "updated": "2026-12-04",
+  "description": "Catalogue pédagogique Actu-Basics Excel. Ajouter chaque ressource avec son statut et ses métadonnées.",
+  "items": [
+    {
+      "id": "f01-01",
+      "type": "lesson",
+      "level": 1,
+      "language": "fr-en",
+      "status": "available",
+      "title": {
+        "fr": "Découvrir l’interface d’Excel",
+        "en": "Discover the Excel interface"
+      },
+      "description": {
+        "fr": "Repérer les outils essentiels et comprendre l’écran.",
+        "en": "Find the essential tools and understand the screen."
+      },
+      "duration": "15–20 min",
+      "lesson_index": 0
+    },
+    {
+      "id": "f01-02",
+      "type": "lesson",
+      "level": 1,
+      "language": "fr-en",
+      "status": "available",
+      "title": {
+        "fr": "Classeur, feuille, cellule et plage",
+        "en": "Workbook, worksheet, cell and range"
+      },
+      "description": {
+        "fr": "Comprendre comment Excel organise l’information.",
+        "en": "Understand how Excel organizes information."
+      },
+      "duration": "15–20 min",
+      "lesson_index": 1
+    },
+    {
+      "id": "f01-03",
+      "type": "lesson",
+      "level": 1,
+      "language": "fr-en",
+      "status": "available",
+      "title": {
+        "fr": "Saisir et modifier des données",
+        "en": "Enter and edit data"
+      },
+      "description": {
+        "fr": "Construire une base propre dès le départ.",
+        "en": "Build a clean data table from the start."
+      },
+      "duration": "15–20 min",
+      "lesson_index": 2
+    },
+    {
+      "id": "f01-04",
+      "type": "lesson",
+      "level": 1,
+      "language": "fr-en",
+      "status": "available",
+      "title": {
+        "fr": "Types de données et formats",
+        "en": "Data types and number formats"
+      },
+      "description": {
+        "fr": "Distinguer une valeur de son apparence.",
+        "en": "Distinguish a value from how it is displayed."
+      },
+      "duration": "15–20 min",
+      "lesson_index": 3
+    },
+    {
+      "id": "f01-05",
+      "type": "lesson",
+      "level": 1,
+      "language": "fr-en",
+      "status": "available",
+      "title": {
+        "fr": "Organiser une feuille de calcul",
+        "en": "Organize a worksheet"
+      },
+      "description": {
+        "fr": "Ajuster, déplacer, recopier et remplir.",
+        "en": "Resize, move, copy and fill cells."
+      },
+      "duration": "15–20 min",
+      "lesson_index": 4
+    },
+    {
+      "id": "f01-06",
+      "type": "lesson",
+      "level": 1,
+      "language": "fr-en",
+      "status": "available",
+      "title": {
+        "fr": "Références et premier calcul",
+        "en": "References and your first calculation"
+      },
+      "description": {
+        "fr": "Comprendre les références relatives et absolues.",
+        "en": "Understand relative and absolute references."
+      },
+      "duration": "20–25 min",
+      "lesson_index": 5
+    },
+    {
+      "id": "f01-07",
+      "type": "lesson",
+      "level": 1,
+      "language": "fr-en",
+      "status": "available",
+      "title": {
+        "fr": "Enregistrer, partager et imprimer",
+        "en": "Save, share and print"
+      },
+      "description": {
+        "fr": "Préparer et transmettre un classeur fiable.",
+        "en": "Prepare and share a reliable workbook."
+      },
+      "duration": "15–20 min",
+      "lesson_index": 6
+    },
+    {
+      "id": "data-sales",
+      "type": "dataset",
+      "level": 1,
+      "language": "fr",
+      "status": "available",
+      "title": {
+        "fr": "Données fictives de ventes",
+        "en": "Fictional sales dataset"
+      },
+      "description": {
+        "fr": "Neuf observations pour les premiers exercices Excel.",
+        "en": "Nine observations for the first Excel exercises."
+      },
+      "format": "CSV",
+      "href": "https://raw.githubusercontent.com/JohnGAB7/Actu-Basics-Excel/master/exercises/datasets/ventes_fictives.csv",
+      "action": "download"
+    },
+    {
+      "id": "capstone-sales",
+      "type": "project",
+      "level": 1,
+      "language": "fr-en",
+      "status": "available",
+      "title": {
+        "fr": "Projet de synthèse — Suivi des ventes",
+        "en": "Capstone project — Sales tracking"
+      },
+      "description": {
+        "fr": "Un cas d’entreprise guidé pour mobiliser les acquis du Niveau 1.",
+        "en": "A guided business case to apply Level 1 skills."
+      },
+      "format": "Brief",
+      "href": "https://github.com/JohnGAB7/Actu-Basics-Excel/blob/master/projects/level-1-sales-tracking/README.md",
+      "action": "open"
+    },
+    {
+      "id": "solutions-level1",
+      "type": "solution",
+      "level": 1,
+      "language": "fr",
+      "status": "available",
+      "title": {
+        "fr": "Corrigé du Niveau 1",
+        "en": "Level 1 solutions"
+      },
+      "description": {
+        "fr": "Résultats de contrôle et explications des exercices.",
+        "en": "Expected results and explanations for the exercises."
+      },
+      "format": "Markdown",
+      "href": "https://github.com/JohnGAB7/Actu-Basics-Excel/blob/master/exercises/solutions/Niveau1-Corrige.md",
+      "action": "open"
+    },
+    {
+      "id": "workbook-level1",
+      "type": "workbook",
+      "level": 1,
+      "language": "fr",
+      "status": "in_preparation",
+      "title": {
+        "fr": "Classeur d’exercices du Niveau 1",
+        "en": "Level 1 practice workbook"
+      },
+      "description": {
+        "fr": "Disponible ici après intégration et vérification du fichier Excel dans le dépôt.",
+        "en": "Will be available here once the Excel file is committed and verified."
+      },
+      "format": "XLSX"
+    },
+    {
+      "id": "video-foundations",
+      "type": "video",
+      "level": 1,
+      "language": "fr-en",
+      "status": "in_preparation",
+      "title": {
+        "fr": "Démonstrations vidéo du Niveau 1",
+        "en": "Level 1 video demonstrations"
+      },
+      "description": {
+        "fr": "Les vidéos seront associées aux leçons dès que leurs URL seront confirmées.",
+        "en": "Videos will be linked to lessons once their URLs are confirmed."
+      }
+    }
+  ]
+}
