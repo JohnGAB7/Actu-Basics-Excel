@@ -34,11 +34,12 @@ La vidéo complète la leçon écrite de 15 à 20 minutes ; elle ne la remplace 
 ## Arborescence de production
 
 - `storyboard.md` — découpage visuel commun et instructions de réalisation.
+- `capture-plan.md` — conducteur détaillé des prises d'écran FR/EN.
 - `scripts/voiceover-fr.md` — texte français prêt pour la prise de voix.
 - `scripts/voiceover-en.md` — texte anglais adapté pour la prise de voix.
 - `assets/captures-excel/fr/` — captures de l'édition française.
 - `assets/captures-excel/en/` — captures de l'édition anglaise.
-- `assets/animations/` — schémas et animations pédagogiques.
+- `assets/animations/` — schémas et animations pédagogiques, dont les écrans d'ouverture localisés.
 - `assets/audio/` — voix off, musique et effets autorisés.
 - `exports/` — rendus finaux, après validation.
 

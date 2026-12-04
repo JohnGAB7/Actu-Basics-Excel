@@ -9,6 +9,8 @@
 
 ## Grammaire visuelle
 
+Les écrans d'ouverture localisés sont disponibles dans `assets/animations/fr/a01-ouverture.svg` et `assets/animations/en/a01-opening.svg`. Ils servent de base graphique ; le mouvement de grille et les tracés seront animés au montage. Le conducteur détaillé des captures réelles se trouve dans `capture-plan.md`.
+
 - **Capture écran :** plein cadre pour les manipulations réelles.
 - **Animation :** fond clair, grille stylisée, tracés fins et repères sobres.
 - **Surlignage :** cadre ou halo discret autour de la zone observée ; pas de flash ni de mouvement brusque.
