@@ -62,7 +62,7 @@ L'édition complète d'un fichier .xlsx directement dans le site est une possibi
 
 ## Architecture technique V1
 - Site statique HTML/CSS/JavaScript sans framework ni dépendance d'exécution.
-- `index.html) : structure, navigation et bibliothèque de ressources.
+- `index.html` : structure, navigation et bibliothèque de ressources.
 - `assets/site.css` : design responsive, desktop-first, composants et styles d'accessibilité de base.
 - `assets/site.js` : langue, progression locale et lecteur Markdown.
 - Le lecteur récupère les leçons depuis `raw.githubusercontent.com/JohnGAB7/Actu-Basics-Excel/master/`.
