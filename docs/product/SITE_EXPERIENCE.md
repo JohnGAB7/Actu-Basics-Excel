@@ -186,3 +186,14 @@ L'entrée `lab-foundations` du catalogue avait le statut `available` mais aucun 
 ### Note opérationnelle — relance GitHub Pages
 
 Une relance d'un même workflow Pages après téléversement peut conserver l'artefact précédent et en ajouter un second sous le même nom `github-pages`. L'action `deploy-pages` échoue alors avec « Multiple artifacts named github-pages ». Pour obtenir un déploiement propre, déclencher un nouveau run sur un nouveau commit de `master` plutôt que relancer plusieurs fois le même run.
+
+
+## Évolution — navigation multi-page et page d'accueil synthétique (4 décembre 2026)
+
+- Décision UX : la page d'accueil est une page d'orientation courte, de niveau stratégique. Elle ne doit plus dérouler les leçons, le programme complet ni le catalogue de ressources en dessous du premier écran.
+- Les accès se font par des liens vers des pages autonomes : parcours (parcours.html), fondations et leçons (fondations.html), bibliothèque (bibliotheque.html), laboratoires (laboratoires.html) et Excel Studio (studio.html).
+- La progression locale et le lecteur de leçons restent sur la page Fondations ; le catalogue et ses filtres restent sur la Bibliothèque.
+- La navigation latérale des laboratoires et d'Excel Studio est alignée sur cette architecture.
+- Les pages partagent le même système visuel et les choix de langue FR/EN.
+- Contrôle structurel ajouté : la page d'accueil ne doit pas contenir les sections détaillées et ses liens vers les pages dédiées doivent être résolus.
+- Cette évolution est proposée dans une PR dédiée ; elle ne sera considérée comme publiée qu'après intégration et succès du déploiement GitHub Pages.

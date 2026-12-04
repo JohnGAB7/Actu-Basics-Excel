@@ -100,7 +100,7 @@ def check_lessons() -> None:
 
 
 def check_html_references() -> None:
-    for html_file in (ROOT / "index.html", ROOT / "laboratoires.html", ROOT / "studio.html"):
+    for html_file in (ROOT / "index.html", ROOT / "parcours.html", ROOT / "fondations.html", ROOT / "bibliotheque.html", ROOT / "laboratoires.html", ROOT / "studio.html"):
         if not html_file.is_file():
             fail(f"Page HTML absente : {html_file.relative_to(ROOT)}")
             continue
@@ -116,6 +116,18 @@ def check_html_references() -> None:
             if not target.is_file():
                 fail(f"Référence locale cassée dans {html_file.name} : {reference}")
 
+
+def check_homepage_is_high_level() -> None:
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    for section_id in ('foundations', 'curriculum', 'resources', 'lessonList', 'resourceGrid'):
+        if f'id="{section_id}"' in home:
+            fail(f"La page d'accueil ne doit pas intégrer la section détaillée {section_id}.")
+    for page in ("parcours.html", "fondations.html", "bibliotheque.html"):
+        if not (ROOT / page).is_file():
+            fail(f"Page de destination de navigation absente : {page}")
+    for page in ("parcours.html", "fondations.html", "bibliotheque.html", "laboratoires.html", "studio.html"):
+        if f'href="./{page}"' not in home:
+            fail(f"La page d'accueil doit proposer un lien vers {page}.")
 
 def check_lab_reference_cell() -> None:
     html = ROOT / "laboratoires.html"
@@ -164,7 +176,7 @@ def main() -> int:
     check_catalog()
     check_practice_resources()
     check_lessons()
-    check_html_references()
+    check_html_references()\n    check_homepage_is_high_level()
     if not (ROOT / "package.json").is_file() or not (ROOT / "vite.config.js").is_file():
         fail("Configuration de build d’Excel Studio absente.")
     if not (ROOT / "src/studio/main.js").is_file():
