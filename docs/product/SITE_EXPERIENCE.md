@@ -99,3 +99,26 @@ L'édition complète d'un fichier .xlsx directement dans le site est une possibi
 - Typographie Manrope pour les titres et DM Sans pour les interfaces.
 - Cartes sobres, hiérarchie claire, espacements généreux et animations limitées.
 - L'expérience doit être confortable sur grand écran et ordinateur portable, puis adaptée à la tablette.
+
+
+## Évolution — laboratoires interactifs et applications pratiques (4 décembre 2026)
+
+Une première page de laboratoires est ajoutée dans `laboratoires.html`, accessible depuis la navigation et l'appel à l'action de la page d'accueil.
+
+### Laboratoire 01 — Références relatives et absolues
+- Simulation de feuille de calcul avec trois produits et un taux de TVA fictif.
+- Saisie libre de formule et validation de la structure attendue : références relatives pour les cellules de quantité/prix et référence absolue pour la cellule du taux.
+- Affichage des résultats et explication pédagogique dépliable.
+
+### Laboratoire 02 — Mini-application de suivi des ventes
+- Données fictives sur deux périodes, sélection de la période et d'une remise.
+- Recalcul des chiffres d'affaires bruts et nets, et identification du produit ayant la contribution la plus élevée.
+- Question de compréhension avec retour immédiat.
+
+### Principes et limites
+- Les laboratoires sont des simulations pédagogiques dans le navigateur, pas une reproduction complète d'Excel.
+- Les activités sont bilingues FR/EN et conçues d'abord pour ordinateur, avec adaptation responsive.
+- Les manipulations complètes de classeur restent à réaliser dans Excel Desktop à partir des fichiers du parcours.
+- Les données utilisées dans ces deux activités sont fictives et codées dans l'application ; aucun service externe ni compte utilisateur n'est requis.
+- Cette première version n'enregistre pas encore les réponses ou résultats dans la progression personnelle.
+- Tests automatisés de navigateur, accessibilité et revue pédagogique par débutant restent à effectuer avant publication.
