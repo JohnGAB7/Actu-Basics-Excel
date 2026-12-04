@@ -327,3 +327,15 @@ Cette section décrit la première version déployée dans `master`. La recette 
 - Les contrôles automatisés ont été adaptés pour vérifier les chemins locaux, les 1/2 visuels attendus par fiche, les attributs alt, la présence de flèches et les libellés propres à chaque langue.
 - Limite : les visuels sont des reconstitutions pédagogiques fidèles aux concepts et aux noms de commandes, mais ne sont pas des captures certifiées de l'application installée. Les variations de version, plateforme et compte Microsoft 365 doivent être signalées lorsque pertinentes.
 - Statut : branche de correction en cours ; CI, revue des SVG et intégration à confirmer avant publication.
+
+
+### PR #24 fusionnée — visuels localisés en thème clair
+
+- PR [#24 — Create language-specific light Excel interface visuals](https://github.com/JohnGAB7/Actu-Basics-Excel/pull/24) fusionnée par squash dans `master`.
+- Commit de fusion : `193b141a8ca04ca267ebb3ee74f6603badf391a3`.
+- CI de la PR sur le commit `eeaf514cbbaac935bb784bcc5b79717ee91c5842` : run `47444335592` — succès complet. Le build Excel Studio, le validateur de contenu/liens/classeur, les contrôles JavaScript et les tests de régression des fiches et évaluations ont tous réussi.
+- Les 14 fiches utilisent désormais les 16 SVG locaux de leur langue ; aucune capture française externe n'est réutilisée dans les fiches anglaises.
+- Les diagrammes sont des illustrations pédagogiques schématisées en thème clair et non des captures réelles de Microsoft Excel. Les légendes le précisent.
+- Les libellés, flèches et descriptions alternatives sont localisés. Les deux diagrammes de la fiche 7 sont empilés et leur taille n'est plus réduite dans la version imprimée.
+- Déploiement GitHub Pages sur le commit de fusion : à confirmer ; le workflow de publication n'était pas encore visible au dernier contrôle.
+- Recette visuelle réelle dans un navigateur et capture éventuelle de l'interface Excel Desktop dans les deux langues : toujours à effectuer.
