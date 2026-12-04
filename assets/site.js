@@ -90,7 +90,7 @@ document.querySelectorAll("[data-open-resource]").forEach(function(b){b.addEvent
 document.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",close);});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
 var completeButton=document.getElementById("completeLesson");if(completeButton)completeButton.hidden=true;window.addEventListener("ab-assessment-passed",function(){updateProgress();updateStates();});window.addEventListener("ab-open-lesson",function(e){if(e.detail&&Number.isInteger(e.detail.index))openLesson(e.detail.index);});
-var resetButton=document.getElementById("resetProgress");if(resetButton)resetButton.addEventListener("click",function(){if(confirm(text("confirmReset"))){done=[];save();try{localStorage.removeItem("ab-excel-assessment-v1");}catch(e){}updateProgress();updateStates();}});
+var resetButton=document.getElementById("resetProgress");if(resetButton)resetButton.addEventListener("click",function(){if(confirm(text("confirmReset"))){done=[];save();try{localStorage.removeItem("ab-excel-assessment-v1");localStorage.removeItem("ab-excel-assessment-v2");}catch(e){}updateProgress();updateStates();}});
 var lessonSearch=document.getElementById("lessonSearch");if(lessonSearch)lessonSearch.addEventListener("input",function(e){filter(e.target.value);});
 var resourceSearch=document.getElementById("resourceSearch");if(resourceSearch)resourceSearch.addEventListener("input",renderResources);
 var resourceFilter=document.getElementById("resourceFilter");if(resourceFilter)resourceFilter.addEventListener("change",renderResources);
