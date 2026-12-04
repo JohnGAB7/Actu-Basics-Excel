@@ -171,3 +171,13 @@ L'entrée `lab-foundations` du catalogue avait le statut `available` mais aucun 
 - Déploiement : Vite compile la page autonome `studio.html`; GitHub Actions publie le résultat du build avec le site statique.
 - Portée MVP : édition et calcul dans le navigateur, exemple guidé, feuilles multiples, sauvegarde locale. La compatibilité XLSX, collaboration, graphiques et fonctions avancées commerciales restent hors périmètre.
 - Validation attendue : build npm, contrôles structurels, revue des formules, tests manuels du clavier/saisie/édition et vérification visuelle sur ordinateur et tablette. Le succès du build ne vaut pas validation navigateur.
+
+
+### Mise à jour après fusion — Excel Studio publié (4 décembre 2026)
+
+- PR [#10 — Build interactive Excel Studio MVP with Univer](https://github.com/JohnGAB7/Actu-Basics-Excel/pull/10) fusionnée par squash dans `master`.
+- Commit de fusion : `252498fb9804305224470d8f9b65ddc1370c38dc`.
+- Le dernier commit de la PR intégrait aussi les liens de transition depuis les laboratoires existants, la robustesse de restauration d'un instantané local et l'entrée Excel Studio dans la bibliothèque.
+- Contrôle qualité sur `master` : run [47404958649](https://github.com/JohnGAB7/Actu-Basics-Excel/actions/runs/47404958649), succès. Les dépendances npm, le build Vite, le validateur de contenu/classeur et les vérifications syntaxiques JavaScript ont réussi.
+- Déploiement GitHub Pages : run [47404958559](https://github.com/JohnGAB7/Actu-Basics-Excel/actions/runs/47404958559), succès. URL publiée : [Excel Studio](https://johngab7.github.io/Actu-Basics-Excel/studio.html).
+- Limite : l'outil de consultation navigateur n'a pas pu ouvrir l'URL publiée dans cette intervention. Le déploiement est confirmé par GitHub Actions, mais le rendu visuel réel et les interactions ne sont pas encore validés manuellement. Il reste à tester la saisie de cellules, les formules/recalculs, la barre de formule, le changement de feuille, la sauvegarde/restauration, la réinitialisation, le clavier et l'affichage tablette.
