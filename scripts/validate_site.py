@@ -231,6 +231,9 @@ def check_lesson_assessments_and_sheets() -> None:
                 fail(f"Fiche {index} ({language}) : {expected_images} capture(s) ciblée(s) attendue(s), {len(urls)} trouvée(s).")
             if any(not url.startswith("https://") for url in urls):
                 fail(f"Fiche {index} ({language}) : chaque capture doit avoir une source HTTPS.")
+            image_tags = re.findall(r"<img\\b[^>]*>", content)
+            if any(re.search(r'\\balt="[^"]+"' , tag) is None for tag in image_tags):
+                fail(f"Fiche {index} ({language}) : chaque capture doit avoir un texte alternatif non vide.")
             if "github.com" in content.lower() or "github.io" in content.lower():
                 fail(f"Fiche {index} ({language}) : aucun lien GitHub ne doit être présenté à l’apprenant.")
             if "../studio.html" not in content:
