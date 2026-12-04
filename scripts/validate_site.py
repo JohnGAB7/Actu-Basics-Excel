@@ -98,6 +98,21 @@ def check_html_references() -> None:
                 fail(f"Référence locale cassée dans {html_file.name} : {reference}")
 
 
+def check_lab_reference_cell() -> None:
+    html = ROOT / "laboratoires.html"
+    if not html.is_file():
+        fail("Page des laboratoires absente.")
+        return
+    content = html.read_text(encoding="utf-8")
+    if 'id="tax-rate-cell" data-cell="F1"' not in content:
+        fail("Le taux de TVA du laboratoire 01 doit être représenté dans la cellule F1.")
+    for index in range(3):
+        if f'id="tax-result-{index}"' not in content:
+            fail(f"Cellule de résultat du laboratoire 01 absente : tax-result-{index}.")
+    if 'data-field="quantity"' not in content or 'data-field="unit-price"' not in content:
+        fail("Les données d'entrée du laboratoire 01 doivent être identifiables pour le calcul.")
+
+
 def check_workbook_and_dataset() -> None:
     workbook = ROOT / "exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx"
     if not workbook.is_file():
@@ -130,6 +145,7 @@ def main() -> int:
     check_catalog()
     check_lessons()
     check_html_references()
+    check_lab_reference_cell()
     check_workbook_and_dataset()
     if ERRORS:
         print("ÉCHEC — contrôles structurels Actu-Basics Excel")
