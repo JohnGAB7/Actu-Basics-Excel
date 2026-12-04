@@ -2,7 +2,7 @@
 
 **Titre FR :** Découvrir l'interface d'Excel  
 **Title EN:** Discover the Excel interface  
-**Durée cible :** 07:30  
+**Durée cible :** 05:45  
 **Format :** 16:9 — 1920 × 1080  
 **Traitement :** captures réelles d'Excel + animations explicatives  
 **Narration :** voix off séparée pour chaque langue
@@ -21,14 +21,14 @@
 
 | Timecode | Durée | Image et action | Traitement / texte écran | Son et montage |
 |---|---:|---|---|---|
-| 00:00–00:25 | 25 s | Ouverture sur une grille stylisée. Les cellules se dessinent, puis la fenêtre d'Excel réelle apparaît. | Titre FR : « Découvrir l'interface d'Excel ». EN : “Discover the Excel interface”. Sous-titre : « Niveau 1 · Fondations » / “Level 1 · Foundations”. | Signature sonore légère ; musique discrète. |
-| 00:25–01:10 | 45 s | Capture réelle d'un classeur vierge. Vue globale, puis panoramique très lent des zones de l'écran. | Repères numérotés temporaires sur les sept zones. Ne pas afficher un long paragraphe. | Voix off. Chaque repère apparaît au moment où la zone est nommée. |
-| 01:10–02:05 | 55 s | Zoom sur le ruban. Montrer les onglets Accueil/Home, Insertion/Insert, Formules/Formulas et Données/Data. Montrer ensuite un groupe de commandes sous Accueil/Home. | Libellés localisés selon l'édition. Mention discrète : « Les onglets peuvent varier selon la version ». | Voix off ; curseur lent, pas de clics inutiles. |
-| 02:05–03:00 | 55 s | Animation d'une grille : colonnes A, B, C ; lignes 1, 2, 3. Mise en évidence de l'intersection B3. Retour à la capture Excel et sélection de B3. | « Colonne B » puis « Ligne 3 » puis « Cellule B3 ». L'animation doit respecter la logique de coordonnées. | Petit accent sonore au croisement ; pas de musique forte. |
-| 03:00–03:50 | 50 s | Zoom sur la zone de nom. B3 est sélectionnée ; le champ affiche B3. | Encadré : « Zone de nom / Name Box ». Sous-texte : « Adresse de la sélection / Selected cell address ». | Voix off. Garder l'adresse lisible au moins 2 secondes. |
-| 03:50–04:40 | 50 s | Zoom sur la barre de formule. Sélectionner B3, saisir Bonjour/Hello, valider, puis re-sélectionner B3 pour montrer son contenu dans la barre de formule. | « Barre de formule / Formula bar ». Afficher le texte saisi dans la langue de l'édition. | Voix off ; laisser le temps de voir la saisie et la validation. |
-| 04:40–06:10 | 90 s | Démonstration complète : sélectionner B3, vérifier la zone de nom, saisir Bonjour/Hello, appuyer sur Entrée, re-sélectionner B3, lire la barre de formule. Ensuite sélectionner D5 et observer la zone de nom. | Consigne courte : « À vous : sélectionnez D5 ». Garder quelques secondes sans narration pour laisser pratiquer. | Voix off puis pause guidée. Ne pas accélérer la manipulation. |
-| 06:10–07:30 | 80 s | Retour à la vue globale. Les sept zones sont rappelées successivement. Trois questions de vérification apparaissent, puis écran de fin. | Questions : rôle du ruban ? Que montre la zone de nom ? Où lire le contenu d'une cellule ? Écran final : « Leçon F01-01 — poursuivre avec la leçon et l'exercice ». | Voix off, pause de réflexion, réponses brèves, musique de sortie légère. |
+| 00:00–00:20 | 20 s | Ouverture sur une grille stylisée. Les cellules se dessinent, puis la fenêtre d'Excel réelle apparaît. | Titre FR : « Découvrir l'interface d'Excel ». EN : “Discover the Excel interface”. Sous-titre : « Niveau 1 · Fondations » / “Level 1 · Foundations”. | Signature sonore légère ; musique discrète. |
+| 00:20–00:55 | 35 s | Capture réelle d'un classeur vierge. Vue globale, puis panoramique très lent des zones de l'écran. | Repères numérotés temporaires sur les sept zones. Ne pas afficher un long paragraphe. | Voix off. Chaque repère apparaît au moment où la zone est nommée. |
+| 00:55–01:40 | 45 s | Zoom sur le ruban. Montrer les onglets Accueil/Home, Insertion/Insert, Formules/Formulas et Données/Data. Montrer ensuite un groupe de commandes sous Accueil/Home. | Libellés localisés selon l'édition. Mention discrète : « Les onglets peuvent varier selon la version ». | Voix off ; curseur lent, pas de clics inutiles. |
+| 01:40–02:20 | 40 s | Animation d'une grille : colonnes A, B, C ; lignes 1, 2, 3. Mise en évidence de l'intersection B3. Retour à la capture Excel et sélection de B3. | « Colonne B » puis « Ligne 3 » puis « Cellule B3 ». L'animation doit respecter la logique de coordonnées. | Petit accent sonore au croisement ; pas de musique forte. |
+| 02:20–02:55 | 35 s | Zoom sur la zone de nom. B3 est sélectionnée ; le champ affiche B3. | Encadré : « Zone de nom / Name Box ». Sous-texte : « Adresse de la sélection / Selected cell address ». | Voix off. Garder l'adresse lisible au moins 2 secondes. |
+| 02:55–03:35 | 40 s | Zoom sur la barre de formule. Sélectionner B3, saisir Bonjour/Hello, valider, puis re-sélectionner B3 pour montrer son contenu dans la barre de formule. | « Barre de formule / Formula bar ». Afficher le texte saisi dans la langue de l'édition. | Voix off ; laisser le temps de voir la saisie et la validation. |
+| 03:35–05:00 | 85 s | Démonstration complète : sélectionner B3, vérifier la zone de nom, saisir Bonjour/Hello, appuyer sur Entrée, re-sélectionner B3, lire la barre de formule. Ensuite sélectionner D5 et observer la zone de nom. | Consigne courte : « À vous : sélectionnez D5 ». Garder quelques secondes sans narration pour laisser pratiquer. | Voix off puis pause guidée. Ne pas accélérer la manipulation. |
+| 05:00–05:45 | 45 s | Retour à la vue globale. Les sept zones sont rappelées successivement. Trois questions de vérification apparaissent, puis écran de fin. | Questions : rôle du ruban ? Que montre la zone de nom ? Où lire le contenu d'une cellule ? Écran final : « Leçon F01-01 — poursuivre avec la leçon et l'exercice ». | Voix off, pause de réflexion, réponses brèves, musique de sortie légère. |
 
 ## Les sept zones à montrer
 

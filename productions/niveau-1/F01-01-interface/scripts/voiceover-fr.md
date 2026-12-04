@@ -1,13 +1,13 @@
 # Voix off FR — F01-01 Découvrir l'interface d'Excel
 
 **Version :** première version de production  
-**Durée cible :** 7 min 30, pauses de démonstration comprises  
+**Durée cible :** 5 min 45, pauses de démonstration comprises  
 **Voix :** calme, claire, posée, encourageante ; débit indicatif 125–140 mots/minute  
 **Prononciation :** dire « B trois » et « D cinq » ; prononcer Excel naturellement.
 
 ---
 
-## 00:00–00:25 — Introduction
+## 00:00–00:20 — Introduction
 
 Bienvenue dans Actu-Basics Excel.
 
@@ -15,7 +15,7 @@ Dans cette première vidéo, nous allons découvrir l'interface d'Excel et appre
 
 Pas besoin de connaître les formules ou les calculs pour commencer. Nous allons simplement identifier les principaux outils et réaliser une première manipulation.
 
-## 00:25–01:10 — Comprendre l'écran
+## 00:20–00:55 — Comprendre l'écran
 
 Lorsque vous ouvrez un classeur, plusieurs zones apparaissent à l'écran.
 
@@ -25,7 +25,7 @@ Au centre, la grille de calcul occupe la plus grande partie de l'écran. En bas,
 
 Nous allons examiner chacune de ces zones. L'objectif n'est pas de mémoriser leur position, mais de comprendre à quoi elles servent.
 
-## 01:10–02:05 — Le ruban
+## 00:55–01:40 — Le ruban
 
 Commençons par le ruban.
 
@@ -39,7 +39,7 @@ L'onglet Formules rassemble les outils liés aux calculs. L'onglet Données donn
 
 Vous n'avez pas besoin de retenir toutes les commandes maintenant. Retenez surtout cette idée : les onglets organisent les outils par usage.
 
-## 02:05–03:00 — La grille et la cellule active
+## 01:40–02:20 — La grille et la cellule active
 
 La grille est l'espace dans lequel vous travaillez.
 
@@ -51,7 +51,7 @@ Par exemple, la cellule B3 se situe à l'intersection de la colonne B et de la l
 
 La cellule entourée d'un cadre est appelée cellule active. C'est elle qui recevra votre saisie ou sur laquelle portera votre prochaine action.
 
-## 03:00–03:50 — La zone de nom
+## 02:20–02:55 — La zone de nom
 
 Regardons maintenant la zone de nom.
 
@@ -63,7 +63,7 @@ Cette zone ne sert pas uniquement à lire une adresse. Vous pouvez également y 
 
 Pour le moment, retenez simplement qu'elle permet de savoir où vous vous trouvez dans la feuille.
 
-## 03:50–04:40 — La barre de formule
+## 02:55–03:35 — La barre de formule
 
 À côté de la zone de nom se trouve la barre de formule.
 
@@ -77,7 +77,7 @@ Après validation, sélectionnons de nouveau B3. Le contenu apparaît alors dans
 
 La cellule correspond à un emplacement dans la grille. La barre de formule permet de lire ou de modifier ce qui est enregistré dans cet emplacement.
 
-## 04:40–06:10 — Première manipulation guidée
+## 03:35–05:00 — Première manipulation guidée
 
 À vous de jouer.
 
@@ -101,7 +101,7 @@ Regardez la zone de nom. Elle doit afficher D5.
 
 Vous savez désormais utiliser la grille et lire l'adresse de la cellule sélectionnée.
 
-## 06:10–07:30 — Vérification et conclusion
+## 05:00–05:45 — Vérification et conclusion
 
 Avant de terminer, vérifions trois points.
 

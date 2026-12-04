@@ -1,13 +1,13 @@
 # Voice-over EN — F01-01 Discover the Excel interface
 
 **Version:** first production draft  
-**Target duration:** 7 min 30, including demonstration pauses  
+**Target duration:** 5 min 45, including demonstration pauses  
 **Voice:** calm, clear, measured and encouraging; indicative pace 130–145 words per minute  
 **Pronunciation:** say “B three” and “D five”; pronounce Excel naturally.
 
 ---
 
-## 00:00–00:25 — Introduction
+## 00:00–00:20 — Introduction
 
 Welcome to Actu-Basics Excel.
 
@@ -15,7 +15,7 @@ In this first video, we are going to explore the Excel interface and learn how t
 
 You do not need to know formulas or calculations to get started. We will identify the main tools and perform one simple action.
 
-## 00:25–01:10 — Understanding the screen
+## 00:20–00:55 — Understanding the screen
 
 When you open a workbook, several areas appear on the screen.
 
@@ -25,7 +25,7 @@ The worksheet grid takes up most of the screen. At the bottom, you will find the
 
 We will look at each of these areas. The goal is not simply to memorize where they are, but to understand what they do.
 
-## 01:10–02:05 — The ribbon
+## 00:55–01:40 — The ribbon
 
 Let's start with the ribbon.
 
@@ -39,7 +39,7 @@ The Formulas tab contains tools related to calculations. The Data tab provides f
 
 You do not need to remember every command right now. Just remember this: tabs organize tools by purpose.
 
-## 02:05–03:00 — The grid and the active cell
+## 01:40–02:20 — The grid and the active cell
 
 The grid is the area where you work.
 
@@ -51,7 +51,7 @@ For example, cell B3 is where column B and row 3 intersect.
 
 The cell outlined on the screen is called the active cell. It is the cell that will receive your input or the next action you perform.
 
-## 03:00–03:50 — The Name Box
+## 02:20–02:55 — The Name Box
 
 Now let's look at the Name Box.
 
@@ -63,7 +63,7 @@ It does more than show an address. You can also type a cell or range reference i
 
 For now, remember that the Name Box tells you where you are in the worksheet.
 
-## 03:50–04:40 — The formula bar
+## 02:55–03:35 — The formula bar
 
 Next to the Name Box, you will find the formula bar.
 
@@ -77,7 +77,7 @@ After pressing Enter, select B3 again. You will now see its content in the formu
 
 The cell is a location in the grid. The formula bar lets you read or edit what is stored in that location.
 
-## 04:40–06:10 — Your first guided action
+## 03:35–05:00 — Your first guided action
 
 Now it's your turn.
 
@@ -101,7 +101,7 @@ Look at the Name Box. It should display D5.
 
 You now know how to use the grid and read the address of the selected cell.
 
-## 06:10–07:30 — Check and wrap-up
+## 05:00–05:45 — Check and wrap-up
 
 Before we finish, let's check three things.
 

@@ -7,7 +7,7 @@
 - **Narration :** voix off, sans présentateur à l'écran
 - **Éditions :** française et anglaise séparées
 - **Cadre :** 16:9, 1920 × 1080, 25 ou 30 i/s
-- **Durée cible :** environ 7 min 30, démonstrations comprises
+- **Durée cible :** environ 5 min 45, démonstrations comprises
 - **Référence pédagogique :** `courses/01-foundations/fr/F01-01-interface.md` et `courses/01-foundations/en/F01-01-interface.md`
 
 ## Intention pédagogique
