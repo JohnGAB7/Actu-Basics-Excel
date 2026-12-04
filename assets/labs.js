@@ -19,7 +19,7 @@ function setLang(next){
   if(formulaInput)formulaInput.placeholder=formulaInput.dataset["placeholder"+(lang==="fr"?"Fr":"En")];
   var answer=document.getElementById("topAnswer");
   if(answer){
-    answer.setAttribute("aria-label",answer.dataset["ariaLabel"+(lang==="fr"?"Fr":"En")]);
+    answer.setAttribute("aria-label",answer.dataset[(lang==="fr"?"fr":"en")+"AriaLabel"]);
     answer.options[0].text=words[lang].choose;
   }
   var p=document.querySelector('#salesPeriod option[value="week1"]'),q=document.querySelector('#salesPeriod option[value="week2"]');
