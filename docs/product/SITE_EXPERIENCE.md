@@ -64,7 +64,8 @@ L'édition complète d'un fichier .xlsx directement dans le site est une possibi
 - Site statique HTML/CSS/JavaScript sans framework ni dépendance d'exécution.
 - `index.html` : structure, navigation et bibliothèque de ressources.
 - `assets/site.css` : design responsive, desktop-first, composants et styles d'accessibilité de base.
-- `assets/site.js` : langue, progression locale et lecteur Markdown.
+- `assets/site.js` : langue, progression locale, lecteur Markdown et rendu/recherche du catalogue.
+- `data/resources.json` : catalogue structuré des ressources avec identifiant, type, niveau, langues, statut, titre, description, format et action éventuelle.
 - Le lecteur récupère les leçons depuis `raw.githubusercontent.com/JohnGAB7/Actu-Basics-Excel/master/`.
 - Les liens de ressources pointent vers des fichiers ou pages réellement présents dans le dépôt.
 - GitHub reste la source de vérité des contenus et des versions.
@@ -76,6 +77,7 @@ L'édition complète d'un fichier .xlsx directement dans le site est une possibi
 - Sept leçons FR/EN chargées depuis les fichiers Markdown existants.
 - Recherche des leçons, lecteur, barre de progression et marquage local des leçons terminées.
 - Bibliothèque de ressources du Niveau 1 organisée par usage : cours, données, projet, corrigés, classeur et vidéos.
+- Catalogue alimenté par `data/resources.json` : 7 leçons bilingues et 5 ressources complémentaires, avec recherche et filtre par type.
 - Distinction claire entre ressources disponibles et ressources encore en préparation.
 - Présentation du modèle de travail cible : lire sur le site, pratiquer dans le navigateur lorsque pertinent, travailler dans Excel sur ordinateur pour les tâches de tableur.
 - Mise en page responsive, avec priorité à l'ordinateur et support tablette.
