@@ -120,6 +120,14 @@ def check_html_references() -> None:
 
 def check_homepage_is_high_level() -> None:
     home = (ROOT / "index.html").read_text(encoding="utf-8")
+    site_script = (ROOT / "assets/site.js").read_text(encoding="utf-8")
+    if "LEARNING, BUILT ON UNDERSTANDING" in home or '<span>Workbook.xlsx</span>' in home:
+        fail("Des libellés anglais résiduels subsistent dans la page d'accueil française.")
+    if 'data-i18n="eyebrow"' not in home or 'data-i18n="sampleWorkbook"' not in home:
+        fail("Les libellés éditoriaux de l'accueil doivent être localisés.")
+    if 'eyebrow:"APPRENDRE PAR LA COMPRÉHENSION"' not in site_script or 'eyebrow:"LEARNING THROUGH UNDERSTANDING"' not in site_script:
+        fail("La signature éditoriale de l'accueil doit disposer de traductions FR et EN.")
+
     for section_id in ('foundations', 'curriculum', 'resources', 'lessonList', 'resourceGrid'):
         if f'id="{section_id}"' in home:
             fail(f"La page d'accueil ne doit pas intégrer la section détaillée {section_id}.")
