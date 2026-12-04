@@ -21,7 +21,7 @@ window.initLessonAssessment=async function(index,lang){
  submit.addEventListener("click",function(){
   if(submit.dataset.retry==="true"){submit.dataset.retry="false";result.innerHTML="";result.className="assessment-result";root.querySelectorAll("input[type=radio]").forEach(function(input){input.disabled=false;input.checked=false;});root.querySelectorAll(".assessment-explanation").forEach(function(el){el.textContent="";el.className="assessment-explanation";});submit.textContent=fr?"Corriger mes réponses":"Grade my answers";return;}
   var answers=questions.map(function(q,i){var checked=root.querySelector('input[name="assessment-'+index+'-'+i+'"]:checked');return checked?Number(checked.value):-1;});
-  if(answers.some(function(a){return a<0;})){result.className="assessment-result is-warning";result.textContent=fr?"Réponds aux cinq questions avant de demander la correction.":"Answer all five questions before submitting.";return;}
+  if(answers.some(function(a){return a<0;})){result.className="assessment-result is-warning";result.textContent=fr?"Réponds aux dix questions avant de demander la correction.":"Answer all ten questions before submitting.";return;}
   var score=answers.reduce(function(total,a,i){return total+(a===questions[i].answer?data.pointsPerQuestion:0);},0),maxScore=questions.length*data.pointsPerQuestion,state=read();
   state.attempts[index]=(state.attempts[index]||0)+1;state.best[index]=Math.max(state.best[index]===undefined?0:state.best[index],score);
   if(score>=data.passingScore&&state.passed.indexOf(index)<0)state.passed.push(index);

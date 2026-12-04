@@ -208,6 +208,8 @@ def check_lesson_assessments_and_sheets() -> None:
         fail("Le calcul du score doit utiliser le barème et le seuil du référentiel.")
     if "ab-excel-assessment-v2" not in assessment_source:
         fail("Le changement de barème doit réinitialiser les anciennes validations locales.")
+    if "cinq questions" in assessment_source.lower() or "five questions" in assessment_source.lower():
+        fail("Le message de validation doit annoncer les dix questions.")
     screenshot_urls: list[str] = []
     for index in range(1, 8):
         sheet = ROOT / f"fiches/fiche-{index:02d}.html"

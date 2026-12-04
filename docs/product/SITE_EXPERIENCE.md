@@ -296,3 +296,10 @@ Cette section décrit la première version déployée dans `master`. La recette 
 - Les images sont servies depuis les domaines des sources citées ; leur chargement réel sur GitHub Pages et leur présence à l'impression doivent être contrôlés dans un navigateur.
 - Le verrouillage, les scores, les tentatives, le changement de langue, la persistance locale, le redémarrage du quiz et l'impression PDF doivent encore être testés de bout en bout.
 - La PR #19 est fusionnée et les changements sont publiés. La consultation automatisée du site via le navigateur de recherche reste inaccessible ; aucune recette visuelle réelle n'est revendiquée. Le chargement des images externes, le rendu responsive, le clavier et l'impression PDF doivent encore être vérifiés manuellement.
+
+
+### Correctif de microcopie post-déploiement — 4 décembre 2026
+- Après la fusion de PR #19, une recherche dans le code livré a repéré le dernier message d'erreur qui demandait encore de répondre aux cinq questions.
+- Le texte est maintenant aligné sur le questionnaire de dix questions, en français et en anglais.
+- Le validateur interdit le retour accidentel de ces anciennes formulations.
+- Branche corrective : `fix/assessment-validation-copy`. À fusionner et redéployer après CI.
