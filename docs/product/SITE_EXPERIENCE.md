@@ -314,3 +314,16 @@ Cette section décrit la première version déployée dans `master`. La recette 
 - Les libellés éditoriaux restants de la page d'accueil (« Learning, built on understanding », « Workbook.xlsx ») sont localisés en français/anglais. Le validateur et les tests de régression contrôlent désormais les 14 fiches, leurs cartes d'équivalences et l'absence de traduction dynamique dans ces documents.
 - Les captures d'écran sont conservées et les équivalences textuelles explicites compensent les différences de langue de l'interface. Leur chargement réel doit encore être confirmé dans un navigateur.
 - Statut : correctif préparé sur la branche `fix/localized-excel-study-sheets`; intégration et publication à confirmer après CI.
+
+
+## Fiches Excel — visuels réellement distincts par langue (4 décembre 2026)
+
+- Retour utilisateur : les fiches anglaises réutilisaient encore les mêmes images d'interface française ; certaines captures externes étaient sombres ou visuellement datées. Une traduction de légende ne rend pas une capture adaptée à l'apprenant anglophone.
+- Décision appliquée sur la branche `fix/excel-study-sheet-language-visuals` : chaque fiche FR et EN doit charger un visuel propre à sa langue, avec les libellés, flèches et annotations dans cette langue. Les équivalences FR ↔ EN restent un complément textuel, pas un substitut à l'interface localisée.
+- 16 illustrations SVG originales en thème clair ont été ajoutées sous `assets/study-sheets/` : une par langue pour les fiches 1 à 6, et deux par langue pour la fiche 7 (Enregistrer sous / Save As et Impression / Print).
+- Les illustrations représentent une interface Excel Microsoft 365 schématisée, avec ruban clair, zone de nom, barre de formule, grille, onglets et commandes localisées. Elles sont explicitement présentées comme des schémas pédagogiques originaux, et non comme des captures réelles de Microsoft Excel.
+- Les quatorze fiches utilisent désormais exclusivement les SVG locaux correspondant à leur langue. Les images externes précédentes, notamment celles en français dans les fiches anglaises, ne sont plus référencées.
+- La fiche 7 présente ses deux schémas en pleine largeur pour préserver la lisibilité des flèches et des libellés.
+- Les contrôles automatisés ont été adaptés pour vérifier les chemins locaux, les 1/2 visuels attendus par fiche, les attributs alt, la présence de flèches et les libellés propres à chaque langue.
+- Limite : les visuels sont des reconstitutions pédagogiques fidèles aux concepts et aux noms de commandes, mais ne sont pas des captures certifiées de l'application installée. Les variations de version, plateforme et compte Microsoft 365 doivent être signalées lorsque pertinentes.
+- Statut : branche de correction en cours ; CI, revue des SVG et intégration à confirmer avant publication.
