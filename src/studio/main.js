@@ -43,10 +43,17 @@ let univerAPI;
 
 function readPreferredLanguage() {
   try {
-    return localStorage.getItem(LANGUAGE_KEY) === 'en' ? 'en' : 'fr';
-  } catch {
-    return 'fr';
+    const preference = localStorage.getItem(LANGUAGE_KEY);
+    if (preference === 'en' || preference === 'fr') return preference;
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed?.language === 'en' || parsed?.language === 'fr') return parsed.language;
+    }
+  } catch (error) {
+    console.warn('Unable to read the Studio language preference.', error);
   }
+  return 'fr';
 }
 
 function createSampleWorkbook() {
@@ -221,19 +228,17 @@ function initialize() {
 
   document.getElementById('resetWorkbook').addEventListener('click', () => {
     if (!window.confirm(labels[language].confirmReset)) return;
+    let storageCleared = false;
     try {
       localStorage.removeItem(STORAGE_KEY);
+      storageCleared = localStorage.getItem(STORAGE_KEY) === null;
     } catch (error) {
       console.error('Unable to clear the local workbook snapshot.', error);
     }
     const activeId = workbook?.getId();
     if (activeId) univerAPI.disposeUnit(activeId);
     initializeWorkbook(null);
-    if (localStorage.getItem(STORAGE_KEY) !== null) {
-      status(labels[language].resetFailed);
-    } else {
-      status(labels[language].reset);
-    }
+    status(storageCleared ? labels[language].reset : labels[language].resetFailed);
   });
 
   document.getElementById('languageToggle').addEventListener('click', () => {
