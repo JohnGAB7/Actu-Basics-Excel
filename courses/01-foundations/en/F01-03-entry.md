@@ -32,6 +32,6 @@ On the Donnees worksheet, find the Liège / Stylo record. Temporarily change its
 
 Before using a table, make sure each column has one unique header, rows represent records and values match the expected data type.
 
-## 6. French summary
+## 6. In brief
 
-Une liste bien structurée utilise un champ descriptif par colonne et un enregistrement par ligne. Sélectionne une cellule, saisis une valeur puis valide avec Entrée. Modifie-la dans la cellule ou dans la barre de formule. Conserve des types de données cohérents dans chaque colonne et évite les lignes vides au milieu du tableau.
+A well-structured list uses one field per column and one record per row. Select a cell, enter a value and confirm with Enter. Edit directly in the cell or in the formula bar. Keep data types consistent and avoid blank rows in the middle of the table.

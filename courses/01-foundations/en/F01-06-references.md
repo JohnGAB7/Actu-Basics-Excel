@@ -46,3 +46,7 @@ Here, `C2`, `D2` and `E2` are relative references; `$I$2` is an absolute referen
 ## 8. Scope
 
 This lesson introduces reference logic. Functions, conditions, formula errors and more advanced calculations are covered in Level 2.
+
+## 9. In brief
+
+A formula starts with `=`. Relative references adjust when copied; absolute references such as `$I$2` stay fixed. Use cell references to make assumptions easier to update.

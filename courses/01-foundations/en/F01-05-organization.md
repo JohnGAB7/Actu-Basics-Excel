@@ -32,3 +32,7 @@ On a copy of the workbook:
 ## 6. Good practices
 
 Avoid excessive decorative colors, merged cells inside data tables and columns that are too narrow. Formatting should clarify the data, not hide it.
+
+## 7. In brief
+
+Organize data with clear headers, fit column widths, freeze useful headings and use the fill handle carefully. Hiding a column does not delete its data.

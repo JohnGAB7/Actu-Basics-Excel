@@ -38,3 +38,7 @@ Using the fictional dataset:
 ## 6. Success criteria
 
 The workbook must be readable, consistent, saved in the right format and contain no unauthorized personal or confidential data.
+
+## 7. In brief
+
+Choose the right file format (.xlsx, .xlsm or CSV), use a clear filename, review data before sharing and check Print Preview before printing.

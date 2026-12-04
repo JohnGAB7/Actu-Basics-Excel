@@ -40,3 +40,7 @@ Explain why a stored value of 0.05 displayed as 5% is different from a stored va
 ## 7. Key idea
 
 Formatting controls display; the stored value remains distinct. Always check the data type before calculating.
+
+## 8. In brief
+
+Number formats display values as numbers, dates, currency or percentages. A stored value of 0.05 displays as 5% with Percentage format. Regional settings can affect separators and function names.

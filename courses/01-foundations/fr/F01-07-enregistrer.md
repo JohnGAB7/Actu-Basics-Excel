@@ -38,3 +38,7 @@ Avant de partager, vérifie les feuilles, les données masquées, les commentair
 ## 6. Critères de réussite
 
 Le classeur doit être lisible, cohérent, enregistré au bon format et ne contenir aucune donnée personnelle ou confidentielle non autorisée.
+
+## 7. En bref
+
+Choisis le format adapté (.xlsx, .xlsm ou CSV), nomme clairement le fichier, contrôle les données avant partage et vérifie l'aperçu avant impression.

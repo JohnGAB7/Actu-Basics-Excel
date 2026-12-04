@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -165,14 +166,14 @@ def check_lesson_assessments_and_sheets() -> None:
     except Exception as exc:
         fail(f"Référentiel des évaluations illisible : {exc}")
         return
-    if bank.get("passingScore") != 8 or bank.get("pointsPerQuestion") != 2:
+    if bank.get("passingScore") != 8 or bank.get("pointsPerQuestion") != 1:
         fail("Les évaluations doivent être notées sur 10 avec un seuil de réussite de 8/10.")
     lessons = bank.get("lessons", [])
     if len(lessons) != 7:
         fail("Le Niveau 1 doit contenir exactement sept évaluations.")
     for index, questions in enumerate(lessons, start=1):
-        if len(questions) != 5:
-            fail(f"Leçon {index} : cinq questions sont attendues (2 points chacune).")
+        if len(questions) != 10:
+            fail(f"Leçon {index} : dix questions sont attendues (1 point chacune).")
         for question in questions:
             if not question.get("question", {}).get("fr") or not question.get("question", {}).get("en"):
                 fail(f"Leçon {index} : question non bilingue.")
@@ -180,6 +181,15 @@ def check_lesson_assessments_and_sheets() -> None:
                 fail(f"Leçon {index} : chaque question doit proposer trois choix FR/EN.")
             if question.get("answer") not in (0, 1, 2):
                 fail(f"Leçon {index} : indice de réponse invalide.")
+            if not question.get("explanation", {}).get("fr") or not question.get("explanation", {}).get("en"):
+                fail(f"Leçon {index} : explication de correction non bilingue.")
+            if not question.get("id"):
+                fail(f"Leçon {index} : identifiant de question absent.")
+    question_ids = [question.get("id") for questions in lessons for question in questions]
+    if len(question_ids) != len(set(question_ids)):
+        fail("Les identifiants des questions doivent être uniques.")
+    if sum(len(questions) for questions in lessons) != 70:
+        fail("Le Niveau 1 doit contenir 70 questions de compréhension.")
     assessment_js = ROOT / "assets/lesson-assessment.js"
     assessment_css = ROOT / "assets/lesson-assessment.css"
     foundations = (ROOT / "fondations.html").read_text(encoding="utf-8")
@@ -193,17 +203,49 @@ def check_lesson_assessments_and_sheets() -> None:
             fail(f"Le moteur d’évaluation doit exposer : {token}")
     if "window.lessonAssessmentIsPassed(index-1)" not in site or "window.renderLessonAssessment(index,lang)" not in site:
         fail("Le lecteur doit intégrer l’évaluation et bloquer l’accès à la leçon suivante.")
+    assessment_source = assessment_js.read_text(encoding="utf-8")
+    if "data.pointsPerQuestion" not in assessment_source or "data.passingScore" not in assessment_source:
+        fail("Le calcul du score doit utiliser le barème et le seuil du référentiel.")
+    if "ab-excel-assessment-v2" not in assessment_source:
+        fail("Le changement de barème doit réinitialiser les anciennes validations locales.")
+    screenshot_urls: list[str] = []
     for index in range(1, 8):
         sheet = ROOT / f"fiches/fiche-{index:02d}.html"
         if not sheet.is_file():
             fail(f"Fiche pédagogique téléchargeable/imprimable absente : {sheet.relative_to(ROOT)}")
             continue
         content = sheet.read_text(encoding="utf-8")
-        if "full-tab-display-in-excel.png" not in content or "../studio.html" not in content:
-            fail(f"Fiche {index} : capture réelle Excel ou lien Excel Studio absent.")
+        urls = re.findall(r'<img src="([^"]+)"', content)
+        screenshot_urls.extend(urls)
+        expected_images = 2 if index == 7 else 1
+        if len(urls) != expected_images:
+            fail(f"Fiche {index} : {expected_images} capture(s) réelle(s) ciblée(s) attendue(s), {len(urls)} trouvée(s).")
+        if any(not url.startswith("https://") for url in urls):
+            fail(f"Fiche {index} : chaque capture doit avoir une source HTTPS.")
+        if "data-alt-fr=" not in content or "data-alt-en=" not in content:
+            fail(f"Fiche {index} : les descriptions alternatives des images doivent être bilingues.")
+        if "target='_blank' rel='noreferrer'" not in content:
+            fail(f"Fiche {index} : la source des captures doit être attribuée et liée.")
+        if "github.com" in content.lower() or "github.io" in content.lower():
+            fail(f"Fiche {index} : aucun lien GitHub ne doit être présenté à l’apprenant.")
+        if "../studio.html" not in content:
+            fail(f"Fiche {index} : lien vers Excel Studio absent.")
+        if "full-tab-display-in-excel.png" in content:
+            fail(f"Fiche {index} : l'ancienne capture générique répétée doit être remplacée.")
+    if len(screenshot_urls) != 8 or len(set(screenshot_urls)) != 8:
+        fail("Les sept fiches doivent présenter huit captures Excel distinctes, ciblées sur leur leçon.")
     for path in sorted((ROOT / "courses/01-foundations/fr").glob("*.md")):
-        if "english summary" in path.read_text(encoding="utf-8").lower():
+        lesson = path.read_text(encoding="utf-8").lower()
+        if "english summary" in lesson:
             fail(f"Un résumé anglais subsiste dans la leçon française : {path.name}")
+        if not re.search(r"^##\s+(?:\d+\.\s*)?en bref\b", lesson, re.IGNORECASE | re.MULTILINE):
+            fail(f"Résumé français « En bref » absent : {path.name}")
+    for path in sorted((ROOT / "courses/01-foundations/en").glob("*.md")):
+        lesson = path.read_text(encoding="utf-8").lower()
+        if "french summary" in lesson:
+            fail(f"Un résumé français subsiste dans la leçon anglaise : {path.name}")
+        if not re.search(r"^##\s+(?:\d+\.\s*)?in brief\b", lesson, re.IGNORECASE | re.MULTILINE):
+            fail(f"English summary « In brief » missing: {path.name}")
 
 
 def check_no_github_learner_links() -> None:
