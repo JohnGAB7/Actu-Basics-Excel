@@ -10,7 +10,7 @@ const assessmentSource = read("assets/lesson-assessment.js");
 const sheetSource = read("assets/study-sheets.js");
 const siteSource = read("assets/site.js");
 
-assert.ok(siteSource.includes("body.trim().split(/\\\\r?\\\\n/)"), "Dataset preview must split CSV content on actual line breaks");
+assert.ok(siteSource.includes("body.trim().split(/\\r?\\n/)"), "Dataset preview must split CSV content on actual line breaks");
 
 function testDatasetPreviewLineBreaks() {
   const splitLines = (body) => body.trim().split(/\\r?\\n/);
