@@ -186,7 +186,7 @@ function testDedicatedStudySheets() {
     for (const scene of ["save", "print"]) {
       const svg = read("assets/study-sheets/study-sheet-07-" + scene + "-" + language + ".svg");
       assert.ok(svg.includes('marker-end="url(#arrow)"'), "Lesson 7 diagrams must contain explanatory arrows");
-      assert.ok(svg.includes(language === "fr" ? "Fichier" : "File"), "Lesson 7 save/print diagram must use the matching UI language");
+      assert.ok(svg.includes(language === "fr" ? (scene === "save" ? "Fichier" : "Imprimer") : (scene === "save" ? "File" : "Print")), "Lesson 7 save/print diagram must use the matching UI language");
     }
   }
 }
