@@ -39,3 +39,8 @@ Excel Studio is an embedded, browser-based spreadsheet for learning by doing. It
 - The existing two labs and main learning page should be visually checked for regressions.
 
 A successful build and deployment do not replace these manual browser checks.
+
+
+## GitHub Pages operational note
+
+If a Pages deployment run fails and is rerun, the same workflow run may accumulate multiple artifacts named `github-pages`. The `deploy-pages` action requires exactly one artifact and will fail when more than one exists. Prefer a fresh workflow run triggered by a new commit on `master` (or a new manual dispatch) rather than repeatedly rerunning a run that already uploaded an artifact.
