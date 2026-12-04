@@ -260,10 +260,11 @@ Cette décision remplace l'organisation précédente qui présentait les laborat
 - Chaque fiche résume les notions, les étapes de manipulation, un exemple et un point de vigilance ; elle comporte un schéma explicatif et un lien vers Excel Studio.
 - Les fiches intègrent une capture réelle de l'interface Excel provenant de Microsoft Support (`full-tab-display-in-excel.png`), avec attribution et lien vers la documentation Microsoft. Les schémas spécifiques sont des illustrations pédagogiques, et non des captures d'écran de manipulations réelles.
 - La fiche peut être imprimée ou enregistrée en PDF depuis le navigateur. Elle existe en français et en anglais via le sélecteur de langue.
-- Excel Studio reste un aperçu pédagogique interactif en ligne ; il ne reproduit pas l'interface complète de Microsoft Excel et ne remplace pas Excel Desktop/Web.
+- Excel Studio reste un aperçu pédagogique interactif en ligne ; il ne reproduit pas l'interface complète de Microsoft Excel et ne remplace pas Excel pour ordinateur ou Excel pour le Web.
 
 ### Contrôles et limites
 - Le validateur vérifie les sept évaluations, le bilinguisme des questions, le seuil 8/10, la présence des sept fiches, la capture Excel et les liens Excel Studio.
-- La publication Pages doit copier le répertoire `fiches/` avec les ressources du site.
+- Le workflow Pages copie le répertoire `fiches/` avec les ressources du site. Le déploiement GitHub Pages `47435219846` est terminé avec succès après fusion de la PR #18.
 - Les scripts d'évaluation et de fiches sont contrôlés par Node.js dans le workflow qualité.
+- La PR #18 est fusionnée par squash dans `master` via le commit `da02c55229dc51a621e259729cca9f2036472f80` ; le contrôle qualité `47435219872` est réussi.
 - La validation syntaxique et structurelle ne remplace pas un test complet en navigateur. Le rendu de la capture Microsoft, l'impression PDF, le déroulement des tentatives, le verrouillage/déverrouillage, l'accessibilité clavier et la conservation des résultats restent à vérifier visuellement et fonctionnellement avant de considérer la recette terminée.
