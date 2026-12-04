@@ -174,15 +174,18 @@ function testDedicatedStudySheets() {
         assert.ok(/\balt="[^"]+"/.test(tag), "Every diagram needs language-specific alt text");
       }
     }
-    const frSvg = read("assets/study-sheets/" + String(i).padStart(2, "0") + "-study-fr.svg");
-    const enSvg = read("assets/study-sheets/" + String(i).padStart(2, "0") + "-study-en.svg");
-    assert.ok(frSvg.includes('marker-end="url(#arrow)"') && frSvg.includes(i === 7 ? "Fichier" : "Accueil"), "French diagram must include French arrows and labels");
-    assert.ok(enSvg.includes('marker-end="url(#arrow)"') && enSvg.includes(i === 7 ? "File" : "Home"), "English diagram must include English arrows and labels");
-    for (const frenchLabel of ["Fichier", "Accueil", "Barre de formule", "Pourcentage", "Enregistrer sous", "Imprimer"]) assert.ok(!enSvg.includes(frenchLabel), "English diagram must not retain French interface label: " + frenchLabel);
+    if (i < 7) {
+      const frSvg = read("assets/study-sheets/" + String(i).padStart(2, "0") + "-study-fr.svg");
+      const enSvg = read("assets/study-sheets/" + String(i).padStart(2, "0") + "-study-en.svg");
+      assert.ok(frSvg.includes('marker-end="url(#arrow)"') && frSvg.includes("Accueil"), "French diagram must include French arrows and labels");
+      assert.ok(enSvg.includes('marker-end="url(#arrow)"') && enSvg.includes("Home"), "English diagram must include English arrows and labels");
+      for (const frenchLabel of ["Fichier", "Accueil", "Barre de formule", "Pourcentage", "Enregistrer sous", "Imprimer"]) assert.ok(!enSvg.includes(frenchLabel), "English diagram must not retain French interface label: " + frenchLabel);
+    }
   }
   for (const language of ["fr", "en"]) {
     for (const scene of ["save", "print"]) {
       const svg = read("assets/study-sheets/study-sheet-07-" + scene + "-" + language + ".svg");
+      assert.ok(svg.includes('marker-end="url(#arrow)"'), "Lesson 7 diagrams must contain explanatory arrows");
       assert.ok(svg.includes(language === "fr" ? "Fichier" : "File"), "Lesson 7 save/print diagram must use the matching UI language");
     }
   }
