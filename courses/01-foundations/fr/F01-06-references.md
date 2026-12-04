@@ -46,3 +46,7 @@ Ici, `C2`, `D2` et `E2` sont des références relatives ; `$I$2` est une référ
 ## 8. Limite de cette leçon
 
 Cette leçon introduit la logique des références. Les fonctions, les conditions, les erreurs de formule et les calculs plus complexes seront étudiés au Niveau 2.
+
+## 9. En bref
+
+Une formule commence par `=`. Les références relatives s'adaptent lors de la recopie ; les références absolues comme `$I$2` restent fixes. Utilise des références de cellules pour rendre les hypothèses faciles à modifier.
