@@ -29,10 +29,20 @@ Le résultat attendu est 13,50. Change B2 de 3 à 4 : le résultat doit devenir 
 
 Le symbole $ bloque la partie qui le précède. `$F$1` bloque colonne et ligne ; `F$1` bloque seulement la ligne ; `$F1` bloque seulement la colonne. Le raccourci F4 permet souvent de faire défiler ces formes pendant l'édition d'une formule sous Windows.
 
-## 6. Exercice
+## 6. Exercice guidé
 
 En F1, saisis un taux fictif de 10 %. En D2, calcule le montant de B2*C2 augmenté du taux en F1 : `=B2*C2*(1+$F$1)`. Recopie vers le bas. Vérifie que la référence au taux reste toujours F1.
 
-## 7. Limite de cette leçon
+## 7. Application au classeur du Niveau 1
+
+Dans la feuille `Calculs` du classeur d'exercices :
+- C : Quantité ; D : Prix unitaire ; E : Montant brut ; F : Montant avec taux.
+- I2 contient un taux d'ajustement fictif de 10 %.
+- En E2, saisis `=C2*D2`, puis recopie la formule vers le bas.
+- En F2, saisis `=E2*(1+$I$2)`, puis recopie vers le bas.
+
+Ici, `C2`, `D2` et `E2` sont des références relatives ; `$I$2` est une référence absolue. La disposition du classeur est différente de la démonstration autonome ci-dessus : ne transpose pas les adresses de cellules sans regarder les en-têtes.
+
+## 8. Limite de cette leçon
 
 Cette leçon introduit la logique des références. Les fonctions, les conditions, les erreurs de formule et les calculs plus complexes seront étudiés au Niveau 2.
