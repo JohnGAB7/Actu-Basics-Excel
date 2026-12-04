@@ -1,0 +1,101 @@
+# Expérience produit — Actu-Basics Excel
+
+**Statut :** première implémentation de la plateforme et de sa bibliothèque de ressources ; PR en brouillon, non publiée.  
+**Source de vérité pédagogique :** fichiers du dépôt GitHub.  
+**Orientation produit :** plateforme d'apprentissage et de pratique, et non simple vitrine.
+
+## Vision
+Le site doit devenir le point d'entrée principal de l'apprenant. Il doit présenter le parcours, organiser toutes les ressources, guider la progression et permettre de réaliser directement dans le navigateur les activités qui s'y prêtent.
+
+L'apprenant ne devrait pas avoir à naviguer dans l'arborescence GitHub pour trouver un cours, un exercice, un jeu de données, un corrigé ou un projet. GitHub reste le référentiel technique et éditorial en arrière-plan ; le site en fournit une présentation pédagogique organisée.
+
+## Public et appareils
+- Priorité à l'utilisation sur **ordinateur**, car les compétences enseignées concernent Excel et les tâches bureautiques professionnelles.
+- Support tablette souhaité pour lire les cours et réaliser les activités web adaptées.
+- Smartphone : consultation simple et navigation responsive suffisantes. Ne pas investir dans la reproduction d'une expérience complète de tableur sur téléphone.
+- L'expérience desktop doit être la référence pour la conception, les démonstrations et les contrôles d'interface.
+
+## Principes UX et pédagogiques
+- Une action principale claire : commencer ou reprendre le parcours.
+- Organiser les contenus par niveau, module, leçon et type de ressource.
+- Distinguer visuellement les contenus disponibles, en préparation et non vérifiés.
+- N'ouvrir que les niveaux dont les contenus ont atteint le niveau de maturité nécessaire.
+- Français et anglais disponibles sur les mêmes parcours et ressources, avec une parité éditoriale contrôlée.
+- Expliquer les mécanismes, faire pratiquer, puis apprendre à vérifier les résultats.
+- Éviter les liens génériques ou les téléchargements qui ne correspondent pas à un fichier effectivement présent.
+- La progression de la première version est locale au navigateur ; aucune synchronisation ni aucun compte utilisateur n'est implémenté.
+
+## Organisation cible de la bibliothèque de ressources
+Chaque leçon ou module doit regrouper ses ressources associées et les présenter selon leur usage :
+1. **Cours** : contenu pédagogique, objectifs, notions, exemples et résumé.
+2. **Démonstrations** : vidéos ou captures pédagogiques, lorsque les liens et médias sont confirmés.
+3. **Exercices** : consignes, activités interactives dans le navigateur quand c'est pertinent, et fichiers de départ.
+4. **Données** : jeux de données téléchargeables, avec description, format, origine et caractère fictif/réel.
+5. **Classeurs** : fichiers Excel d'exercice ou modèles, versions et consignes d'ouverture.
+6. **Corrigés** : solutions expliquées, résultats de contrôle et critères d'évaluation. Les corrigés ne doivent pas être confondus avec les consignes.
+7. **Projets** : cas pratiques intégrateurs, livrables attendus et grilles d'évaluation.
+8. **Références** : glossaire, compatibilité des versions, différences de fonctions/localisations et documentation utile.
+
+La bibliothèque générale du site doit proposer des filtres par niveau, langue, type de ressource et disponibilité. Chaque ressource doit avoir un titre explicite, une courte description, son niveau/leçon, sa langue, son format et son statut.
+
+## Apprendre et travailler depuis le site
+### À intégrer directement dans le site lorsque c'est pertinent
+- Lecture des cours et démonstrations intégrées.
+- Quiz de compréhension et questions de contrôle.
+- Exercices courts interactifs (saisie de formule, choix d'une fonction, interprétation d'un résultat, repérage d'erreur).
+- Correction immédiate avec explication pédagogique, pas seulement une note.
+- Suivi de progression et sauvegarde des réponses dans le navigateur pour la V1/V1.1.
+
+### À réaliser dans Excel sur ordinateur
+Les manipulations complètes de classeur — feuilles, tableaux, formules dans une grille, mise en forme, impression, Power Query, macros — doivent être pratiquées dans Excel Desktop ou dans une solution compatible sur ordinateur. Le site doit fournir le classeur, les données, les instructions et les contrôles nécessaires, puis permettre de revenir au parcours.
+
+### Édition de classeurs dans le navigateur
+L'édition complète d'un fichier .xlsx directement dans le site est une possibilité à étudier, pas une fonctionnalité promise. Elle nécessitera une évaluation technique, juridique, de sécurité, de coûts et de compatibilité (notamment formules, macros, confidentialité et formats). Ne pas choisir un fournisseur ou intégrer un éditeur embarqué sans décision explicite et prototype évalué.
+
+## Ressources du Niveau 1 actuellement référencées
+- Cours : `courses/01-foundations/` — sept leçons FR/EN.
+- Données : `exercises/datasets/ventes_fictives.csv`.
+- Corrigé : `exercises/solutions/Niveau1-Corrige.md`.
+- Documentation classeur : `exercises/workbooks/README.md`. Le fichier binaire Excel n'est pas encore intégré au dépôt ; ne pas proposer un faux téléchargement.
+- Projet intégrateur : `projects/level-1-sales-tracking/README.md`.
+- Plan de curriculum : `docs/curriculum/PLAN_INITIAL.md`.
+
+## Architecture technique V1
+- Site statique HTML/CSS/JavaScript sans framework ni dépendance d'exécution.
+- `index.html` : structure, navigation et bibliothèque de ressources.
+- `assets/site.css` : design responsive, desktop-first, composants et styles d'accessibilité de base.
+- `assets/site.js` : langue, progression locale, lecteur Markdown et rendu/recherche du catalogue.
+- `data/resources.json` : catalogue structuré des ressources avec identifiant, type, niveau, langues, statut, titre, description, format et action éventuelle.
+- Le lecteur récupère les leçons depuis `raw.githubusercontent.com/JohnGAB7/Actu-Basics-Excel/master/`.
+- Les liens de ressources pointent vers des fichiers ou pages réellement présents dans le dépôt.
+- GitHub reste la source de vérité des contenus et des versions.
+- Hébergement envisageable : GitHub Pages ou Vercel. Aucun déploiement n'est réalisé par cette PR.
+
+## Périmètre implémenté dans cette PR
+- Page d'accueil et vue d'ensemble du parcours.
+- Présentation des six niveaux ; Niveau 1 seul est ouvert.
+- Sept leçons FR/EN chargées depuis les fichiers Markdown existants.
+- Recherche des leçons, lecteur, barre de progression et marquage local des leçons terminées.
+- Bibliothèque de ressources du Niveau 1 organisée par usage : cours, données, projet, corrigés, classeur et vidéos.
+- Catalogue alimenté par `data/resources.json` : 7 leçons bilingues et 5 ressources complémentaires, avec recherche et filtre par type.
+- Distinction claire entre ressources disponibles et ressources encore en préparation.
+- Présentation du modèle de travail cible : lire sur le site, pratiquer dans le navigateur lorsque pertinent, travailler dans Excel sur ordinateur pour les tâches de tableur.
+- Mise en page responsive, avec priorité à l'ordinateur et support tablette.
+
+## Limites et prochaines étapes
+- Les cartes de ressources constituent une première bibliothèque ; une vraie navigation catalogue avec filtres, pages de détail et métadonnées cohérentes devra être construite à mesure que le volume de contenus augmente.
+- Le site ne propose pas encore de quiz ni d'exercices interactifs intégrés ; ce sont des priorités fonctionnelles à planifier.
+- Pas de comptes, synchronisation multi-appareils, certificats, notation persistante ou espace administrateur.
+- Le rendu Markdown intégré couvre les titres, paragraphes, listes, citations, code et liens ; les tableaux complexes, images et médias intégrés nécessiteront une amélioration.
+- Les vidéos YouTube ne sont pas encore reliées à des URL de leçons vérifiées.
+- Le classeur du Niveau 1 n'est pas proposé en téléchargement tant que son binaire n'est pas présent et vérifié dans le dépôt.
+- Pas de tests visuels navigateur, d'accessibilité ou de compatibilité complets réalisés à ce stade. Prioriser les contrôles sur ordinateur et tablette ; ne pas consacrer de chantier spécifique à une édition Excel complète sur smartphone.
+- Ajouter tests automatisés, métadonnées SEO, sitemap, politique de confidentialité et revue accessibilité avant lancement.
+- Évaluer séparément toute solution d'édition .xlsx dans le navigateur avant engagement.
+
+## Direction visuelle
+- Univers éditorial professionnel, calme et lumineux.
+- Bleu nuit pour la navigation, vert profond pour les actions, fonds ivoire/gris clair et accent or discret.
+- Typographie Manrope pour les titres et DM Sans pour les interfaces.
+- Cartes sobres, hiérarchie claire, espacements généreux et animations limitées.
+- L'expérience doit être confortable sur grand écran et ordinateur portable, puis adaptée à la tablette.
