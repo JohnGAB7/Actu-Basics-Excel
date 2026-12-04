@@ -62,6 +62,25 @@ def check_catalog() -> None:
         fail("Le catalogue doit référencer exactement les sept leçons du Niveau 1.")
 
 
+def check_practice_resources() -> None:
+    try:
+        catalog = json.loads((ROOT / "data/resources.json").read_text(encoding="utf-8"))
+    except Exception:
+        return
+    for item in catalog.get("items", []):
+        if item.get("type") == "practice" and item.get("status") == "available":
+            href = item.get("href")
+            if not href:
+                fail(f"Ressource pratique disponible sans lien d'accès : {item.get('id')}")
+                continue
+            parsed = urlsplit(href)
+            if parsed.scheme or parsed.netloc:
+                continue
+            target = (ROOT / unquote(parsed.path)).resolve()
+            if not target.is_file():
+                fail(f"Page de laboratoire introuvable pour {item.get('id')} : {href}")
+
+
 def check_lessons() -> None:
     pairs = [
         ("fr/F01-01-interface.md", "en/F01-01-interface.md"),
@@ -143,6 +162,7 @@ def check_workbook_and_dataset() -> None:
 
 def main() -> int:
     check_catalog()
+    check_practice_resources()
     check_lessons()
     check_html_references()
     check_lab_reference_cell()
