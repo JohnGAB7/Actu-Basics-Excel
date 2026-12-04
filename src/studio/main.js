@@ -1,54 +1,126 @@
 import { UniverSheetsCorePreset } from '@univerjs/preset-sheets-core';
 import UniverPresetSheetsCoreFrFR from '@univerjs/preset-sheets-core/locales/fr-FR';
+import UniverPresetSheetsCoreEnUS from '@univerjs/preset-sheets-core/locales/en-US';
 import { createUniver, LocaleType, mergeLocales } from '@univerjs/presets';
 import '@univerjs/preset-sheets-core/lib/index.css';
 import './studio.css';
 
 const STORAGE_KEY = 'actu-basics-excel-studio-v1';
+const LANGUAGE_KEY = 'actu-basics-excel-studio-language';
 const labels = {
-  fr: { saved: 'Classeur sauvegardé sur cet appareil.', failed: 'La sauvegarde locale a échoué. Vérifiez le stockage de votre navigateur.', reset: 'Exemple réinitialisé.', ready: 'Classeur prêt. Modifiez une cellule pour commencer.', loadingError: 'Le tableur n’a pas pu être initialisé. Rechargez la page ou essayez un navigateur récent.' },
-  en: { saved: 'Workbook saved on this device.', failed: 'Local save failed. Check your browser storage settings.', reset: 'Example reset.', ready: 'Workbook ready. Edit a cell to begin.', loadingError: 'The spreadsheet could not be initialized. Reload the page or try a recent browser.' },
+  fr: {
+    saved: 'Classeur sauvegardé sur cet appareil.',
+    failed: 'La sauvegarde locale a échoué. Vérifiez le stockage de votre navigateur.',
+    reset: 'Exemple réinitialisé.',
+    ready: 'Classeur prêt. Modifiez une cellule pour commencer.',
+    loadingError: 'Le tableur n’a pas pu être initialisé. Rechargez la page ou essayez un navigateur récent.',
+    confirmReset: 'Réinitialiser le classeur ? Toutes les modifications non sauvegardées seront perdues.',
+    resetFailed: 'Le classeur a été réinitialisé, mais le stockage local n’a pas pu être effacé.',
+    title: 'Actu-Basics — Classeur de pratique',
+    pageTitle: 'Excel Studio — Actu-Basics',
+    languageButton: 'EN',
+    languageLabel: 'Switch language',
+  },
+  en: {
+    saved: 'Workbook saved on this device.',
+    failed: 'Local save failed. Check your browser storage settings.',
+    reset: 'Example reset.',
+    ready: 'Workbook ready. Edit a cell to begin.',
+    loadingError: 'The spreadsheet could not be initialized. Reload the page or try a recent browser.',
+    confirmReset: 'Reset the workbook? All unsaved changes will be lost.',
+    resetFailed: 'The workbook was reset, but local storage could not be cleared.',
+    title: 'Actu-Basics — Practice workbook',
+    pageTitle: 'Excel Studio — Actu-Basics',
+    languageButton: 'FR',
+    languageLabel: 'Changer de langue',
+  },
 };
-let language = 'fr';
+
+let language = readPreferredLanguage();
 let workbook;
 let univer;
 let univerAPI;
 
+function readPreferredLanguage() {
+  try {
+    return localStorage.getItem(LANGUAGE_KEY) === 'en' ? 'en' : 'fr';
+  } catch {
+    return 'fr';
+  }
+}
+
 function createSampleWorkbook() {
-  const book = univerAPI.createWorkbook({ id: 'actu-basics-practice', name: 'Actu-Basics — Classeur de pratique' });
+  const copy = language === 'en'
+    ? {
+        workbook: 'Actu-Basics — Practice workbook',
+        sales: 'Sales',
+        exercises: 'Practice',
+        headers: ['Product', 'Quantity', 'Unit price', 'Total', 'Note'],
+        products: [
+          ['Notebook', 3, 4.5, null, 'Try a formula'],
+          ['Pen', 10, 1.2, null, 'Change the quantity'],
+          ['Exercise book', 5, 2.8, null, 'Change the price'],
+          ['TOTAL', null, null, null, ''],
+        ],
+        vat: 'VAT (20 %)',
+        totalVat: 'TOTAL incl. VAT',
+        task: 'Your turn',
+        task1: '1. Enter a formula in D6 to calculate each row total.',
+        task2: '2. Use SUM to calculate the grand total.',
+        exerciseHeaders: ['Product', 'Quantity', 'Price', 'Total to calculate'],
+        exerciseRows: [['Notebook', 4, 3.25, null], ['Pencil', 12, 0.8, null], ['Planner', 2, 8.9, null]],
+        hint: 'Hint: start with =B6*C6',
+      }
+    : {
+        workbook: 'Actu-Basics — Classeur de pratique',
+        sales: 'Ventes',
+        exercises: 'Exercices',
+        headers: ['Produit', 'Quantité', 'Prix unitaire', 'Total', 'Observation'],
+        products: [
+          ['Classeur', 3, 4.5, null, 'Formule à tester'],
+          ['Stylo', 10, 1.2, null, 'Modifiez la quantité'],
+          ['Cahier', 5, 2.8, null, 'Modifiez le prix'],
+          ['TOTAL', null, null, null, ''],
+        ],
+        vat: 'TVA (20 %)',
+        totalVat: 'TOTAL TTC',
+        task: 'À vous de jouer',
+        task1: '1. Saisissez une formule en D6 pour calculer le total de chaque ligne.',
+        task2: '2. Utilisez SUM pour calculer le total général.',
+        exerciseHeaders: ['Produit', 'Quantité', 'Prix', 'Total à calculer'],
+        exerciseRows: [['Carnet', 4, 3.25, null], ['Crayon', 12, 0.8, null], ['Agenda', 2, 8.9, null]],
+        hint: 'Indice : commencez par =B6*C6',
+      };
+
+  const book = univerAPI.createWorkbook({ id: 'actu-basics-practice', name: copy.workbook });
   const sales = book.getActiveSheet();
-  sales.setName('Ventes');
+  sales.setName(copy.sales);
   sales.setRowCount(100);
   sales.setColumnCount(20);
   sales.getRange('A1:E5').setValues([
-    ['Produit', 'Quantité', 'Prix unitaire', 'Total', 'Observation'],
-    ['Classeur', 3, 4.5, null, 'Formule à tester'],
-    ['Stylo', 10, 1.2, null, 'Modifiez la quantité'],
-    ['Cahier', 5, 2.8, null, 'Modifiez le prix'],
-    ['TOTAL', null, null, null, ''],
+    copy.headers,
+    ...copy.products,
   ]);
   sales.getRange('D2').setValue('=B2*C2');
   sales.getRange('D3').setValue('=B3*C3');
   sales.getRange('D4').setValue('=B4*C4');
   sales.getRange('D5').setValue('=SUM(D2:D4)');
-  sales.getRange('A7').setValue('TVA (20 %)');
+  sales.getRange('A7').setValue(copy.vat);
   sales.getRange('D7').setValue('=D5*20%');
-  sales.getRange('A8').setValue('TOTAL TTC');
+  sales.getRange('A8').setValue(copy.totalVat);
   sales.getRange('D8').setValue('=D5+D7');
 
-  const exercises = book.create('Exercices', 100, 20, { index: 1 });
+  const exercises = book.create(copy.exercises, 100, 20, { index: 1 });
   exercises.getRange('A1:A3').setValues([
-    ['À vous de jouer'],
-    ['1. Saisissez une formule en D6 pour calculer le total de chaque ligne.'],
-    ['2. Utilisez SUM pour calculer le total général.'],
+    [copy.task],
+    [copy.task1],
+    [copy.task2],
   ]);
   exercises.getRange('A5:D8').setValues([
-    ['Produit', 'Quantité', 'Prix', 'Total à calculer'],
-    ['Carnet', 4, 3.25, null],
-    ['Crayon', 12, 0.8, null],
-    ['Agenda', 2, 8.9, null],
+    copy.exerciseHeaders,
+    ...copy.exerciseRows,
   ]);
-  exercises.getRange('A10').setValue('Indice : commencez par =B6*C6');
+  exercises.getRange('A10').setValue(copy.hint);
   return book;
 }
 
@@ -57,14 +129,38 @@ function status(message) {
   if (node) node.textContent = message;
 }
 
-function setLanguage(next) {
-  language = next;
-  document.documentElement.lang = next;
+function setLanguage(next, persist = true) {
+  language = next === 'en' ? 'en' : 'fr';
+  const locale = language === 'en' ? LocaleType.EN_US : LocaleType.FR_FR;
+  document.documentElement.lang = language;
+  document.title = labels[language].pageTitle;
+
   document.querySelectorAll('[data-fr][data-en]').forEach((node) => {
-    node.innerHTML = node.dataset[next];
+    node.innerHTML = node.dataset[language];
   });
+  document.querySelectorAll('[data-aria-fr][data-aria-en]').forEach((node) => {
+    node.setAttribute('aria-label', node.dataset[`aria${language === 'fr' ? 'Fr' : 'En'}`]);
+  });
+
   const button = document.getElementById('languageToggle');
-  if (button) button.textContent = next === 'fr' ? 'EN' : 'FR';
+  if (button) {
+    button.textContent = labels[language].languageButton;
+    button.setAttribute('aria-label', labels[language].languageLabel);
+  }
+  const title = document.getElementById('workbookTitle');
+  if (title) title.textContent = labels[language].title;
+
+  if (univerAPI) {
+    univerAPI.setLocale(locale);
+    univerAPI.setRegion(locale);
+  }
+  if (persist) {
+    try {
+      localStorage.setItem(LANGUAGE_KEY, language);
+    } catch (error) {
+      console.warn('Unable to persist the Studio language preference.', error);
+    }
+  }
 }
 
 function initializeWorkbook(snapshot) {
@@ -74,19 +170,27 @@ function initializeWorkbook(snapshot) {
 
 function initialize() {
   document.getElementById('univer-container')?.replaceChildren();
+  const initialLocale = language === 'en' ? LocaleType.EN_US : LocaleType.FR_FR;
   const instance = createUniver({
-    locale: LocaleType.FR_FR,
-    region: LocaleType.FR_FR,
-    locales: { [LocaleType.FR_FR]: mergeLocales(UniverPresetSheetsCoreFrFR) },
+    locale: initialLocale,
+    region: initialLocale,
+    locales: {
+      [LocaleType.FR_FR]: mergeLocales(UniverPresetSheetsCoreFrFR),
+      [LocaleType.EN_US]: mergeLocales(UniverPresetSheetsCoreEnUS),
+    },
     presets: [UniverSheetsCorePreset({ container: 'univer-container' })],
   });
   univer = instance.univer;
   univerAPI = instance.univerAPI;
+  setLanguage(language, false);
 
   let snapshot = null;
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) snapshot = JSON.parse(stored);
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      snapshot = parsed && parsed.workbook ? parsed.workbook : parsed;
+    }
   } catch (error) {
     console.warn('Unable to read local workbook snapshot', error);
   }
@@ -94,13 +198,20 @@ function initialize() {
     initializeWorkbook(snapshot);
   } catch (error) {
     console.warn('Saved workbook snapshot was not compatible; loading the starter workbook instead.', error);
-    try { localStorage.removeItem(STORAGE_KEY); } catch (storageError) { console.warn('Unable to clear the invalid local snapshot.', storageError); }
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (storageError) {
+      console.warn('Unable to clear the invalid local snapshot.', storageError);
+    }
     initializeWorkbook(null);
   }
 
   document.getElementById('saveWorkbook').addEventListener('click', () => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(workbook.save()));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        language,
+        workbook: workbook.save(),
+      }));
       status(labels[language].saved);
     } catch (error) {
       console.error(error);
@@ -109,17 +220,25 @@ function initialize() {
   });
 
   document.getElementById('resetWorkbook').addEventListener('click', () => {
+    if (!window.confirm(labels[language].confirmReset)) return;
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (error) {
+      console.error('Unable to clear the local workbook snapshot.', error);
+    }
     const activeId = workbook?.getId();
     if (activeId) univerAPI.disposeUnit(activeId);
-    localStorage.removeItem(STORAGE_KEY);
     initializeWorkbook(null);
-    status(labels[language].reset);
+    if (localStorage.getItem(STORAGE_KEY) !== null) {
+      status(labels[language].resetFailed);
+    } else {
+      status(labels[language].reset);
+    }
   });
 
   document.getElementById('languageToggle').addEventListener('click', () => {
     setLanguage(language === 'fr' ? 'en' : 'fr');
   });
-  setLanguage('fr');
 }
 
 try {
@@ -127,7 +246,10 @@ try {
 } catch (error) {
   console.error('Excel Studio initialization failed', error);
   const target = document.getElementById('univer-container');
-  if (target) target.innerHTML = '<div class="studio-error">Excel Studio could not be loaded. Please reload the page.</div>';
+  if (target) {
+    target.textContent = labels[language].loadingError;
+    target.classList.add('studio-error');
+  }
   status(labels[language].loadingError);
 }
 window.addEventListener('beforeunload', () => univer?.dispose());
