@@ -125,41 +125,51 @@ def check_homepage_is_high_level() -> None:
     for page in ("parcours.html", "fondations.html", "bibliotheque.html"):
         if not (ROOT / page).is_file():
             fail(f"Page de destination de navigation absente : {page}")
-    for page in ("parcours.html", "fondations.html", "bibliotheque.html", "laboratoires.html", "studio.html"):
+    for page in ("parcours.html", "fondations.html", "bibliotheque.html", "studio.html"):
         if f'href="./{page}"' not in home:
             fail(f"La page d'accueil doit proposer un lien vers {page}.")
 
-def check_labs_bilingual_experience() -> None:
-    html = (ROOT / "laboratoires.html").read_text(encoding="utf-8")
-    required_html = (
-        'data-fr="ESPACE D’APPRENTISSAGE" data-en="LEARNING SPACE"',
-        'data-fr="⌂　Accueil" data-en="⌂　Home"',
-        'data-fr="Explorer" data-en="Explore"',
-        'data-fr="2 laboratoires interactifs" data-en="2 interactive labs"',
-        'data-fr-aria-label="Produit avec le chiffre d’affaires le plus élevé" data-en-aria-label="Product with the highest revenue"',
-    )
-    for fragment in required_html:
-        if fragment not in html:
-            fail(f"Traduction FR/EN manquante dans les laboratoires : {fragment}")
-    script = (ROOT / "assets/labs.js").read_text(encoding="utf-8")
-    for fragment in ('binder:{fr:"Classeur",en:"Binder"}', 'pen:{fr:"Stylo",en:"Pen"}', 'notebook:{fr:"Cahier",en:"Notebook"}'):
-        if fragment not in script:
-            fail(f"Traduction des produits du laboratoire absente : {fragment}")
-
-
-def check_lab_reference_cell() -> None:
-    html = ROOT / "laboratoires.html"
-    if not html.is_file():
-        fail("Page des laboratoires absente.")
+def check_lesson_labs() -> None:
+    page = (ROOT / "fondations.html").read_text(encoding="utf-8")
+    script = ROOT / "assets/lesson-labs.js"
+    styles = ROOT / "assets/lesson-labs.css"
+    if not script.is_file() or not styles.is_file():
+        fail("Les ateliers intégrés et leurs styles doivent être présents.")
         return
-    content = html.read_text(encoding="utf-8")
-    if 'id="tax-rate-cell" data-cell="F1"' not in content:
-        fail("Le taux de TVA du laboratoire 01 doit être représenté dans la cellule F1.")
-    for index in range(3):
-        if f'id="tax-result-{index}"' not in content:
-            fail(f"Cellule de résultat du laboratoire 01 absente : tax-result-{index}.")
-    if 'data-field="quantity"' not in content or 'data-field="unit-price"' not in content:
-        fail("Les données d'entrée du laboratoire 01 doivent être identifiables pour le calcul.")
+    if 'href="./assets/lesson-labs.css"' not in page or 'src="./assets/lesson-labs.js"' not in page:
+        fail("La page Fondations doit charger les styles et le moteur des ateliers intégrés.")
+    source = script.read_text(encoding="utf-8")
+    for index in range(7):
+        if f"Atelier 0{index + 1}" not in source or f"Lab 0{index + 1}" not in source:
+            fail(f"Atelier bilingue manquant pour la leçon {index + 1}.")
+    for marker in ("window.renderLessonLab=render", "window.initLessonLab=init", "lesson-visual", "marker-end"):
+        if marker not in source:
+            fail(f"Le moteur des ateliers doit fournir le rendu visuel et interactif : {marker}")
+    site_script = (ROOT / "assets/site.js").read_text(encoding="utf-8")
+    if "window.renderLessonLab(index,lang)" not in site_script or "window.initLessonLab(index,lang)" not in site_script:
+        fail("Le lecteur de leçons doit intégrer l'atelier correspondant après le cours.")
+    if 'data-i18n="pathKicker"' not in (ROOT / "parcours.html").read_text(encoding="utf-8"):
+        fail("Le libellé Learning Path doit être localisé sur la page Parcours.")
+    if 'pathKicker:"MON PARCOURS D’APPRENTISSAGE"' not in site_script or 'pathKicker:"LEARNING PATH"' not in site_script:
+        fail("Le libellé du parcours doit disposer de traductions FR et EN.")
+
+
+def check_no_github_learner_links() -> None:
+    files = (
+        "index.html", "parcours.html", "fondations.html", "bibliotheque.html",
+        "laboratoires.html", "studio.html", "assets/site.js", "assets/lesson-labs.js", "data/resources.json",
+    )
+    for relative in files:
+        content = (ROOT / relative).read_text(encoding="utf-8").lower()
+        if "github.com" in content or "githubusercontent.com" in content:
+            fail(f"Un lien ou une URL GitHub reste exposé dans l'interface apprenant : {relative}")
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    if 'href="./laboratoires.html"' in home:
+        fail("La page d'accueil ne doit plus proposer un onglet autonome de laboratoires.")
+    for page in ("index.html", "parcours.html", "fondations.html", "bibliotheque.html", "studio.html"):
+        content = (ROOT / page).read_text(encoding="utf-8")
+        if 'href="./laboratoires.html"' in content:
+            fail(f"La navigation de {page} ne doit plus présenter un onglet Laboratoires.")
 
 
 def check_workbook_and_dataset() -> None:
@@ -200,8 +210,8 @@ def main() -> int:
         fail("Configuration de build d’Excel Studio absente.")
     if not (ROOT / "src/studio/main.js").is_file():
         fail("Point d’entrée JavaScript d’Excel Studio absent.")
-    check_labs_bilingual_experience()
-    check_lab_reference_cell()
+    check_lesson_labs()
+    check_no_github_learner_links()
     check_workbook_and_dataset()
     if ERRORS:
         print("ÉCHEC — contrôles structurels Actu-Basics Excel")

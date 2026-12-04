@@ -1,6 +1,6 @@
 # Expérience produit — Actu-Basics Excel
 
-**Statut :** plateforme bilingue, bibliothèque de ressources et premiers laboratoires intégrés dans `master` ; déploiement GitHub Pages par GitHub Actions réussi le 4 décembre 2026. Vérification visuelle réelle du site et tests Excel Desktop/Web encore à effectuer.  
+**Statut :** plateforme bilingue, bibliothèque de ressources et Excel Studio intégrés dans `master` ; une évolution UX des ateliers par leçon est en cours sur `feat/lesson-integrated-practice`. Le déploiement de la version précédente est confirmé ; la nouvelle évolution doit encore passer la CI et la publication. Vérification visuelle réelle du site et tests Excel Desktop/Web encore à effectuer.  
 **Source de vérité pédagogique :** fichiers du dépôt GitHub.  
 **Orientation produit :** plateforme d'apprentissage et de pratique, et non simple vitrine.
 
@@ -64,9 +64,9 @@ L'édition complète d'un fichier .xlsx directement dans le site est une possibi
 - Site statique HTML/CSS/JavaScript sans framework ni dépendance d'exécution.
 - `index.html` : structure, navigation et bibliothèque de ressources.
 - `assets/site.css` : design responsive, desktop-first, composants et styles d'accessibilité de base.
-- `assets/site.js` : langue, progression locale, lecteur Markdown et rendu/recherche du catalogue.
+- `assets/site.js` : langue, progression locale, lecteur Markdown, ouverture des ressources internes et rendu/recherche du catalogue.\n- `assets/lesson-labs.js` et `assets/lesson-labs.css` : ateliers interactifs bilingues et schémas SVG étape par étape intégrés au lecteur de chacune des sept leçons.
 - `data/resources.json` : catalogue structuré des ressources avec identifiant, type, niveau, langues, statut, titre, description, format et action éventuelle.
-- Le lecteur récupère les leçons depuis `raw.githubusercontent.com/JohnGAB7/Actu-Basics-Excel/master/`.
+- Le lecteur récupère les leçons et ressources par des chemins relatifs servis par le site publié ; aucune URL GitHub ne doit être exposée comme destination à l’apprenant.
 - Les liens de ressources pointent vers des fichiers ou pages réellement présents dans le dépôt.
 - GitHub reste la source de vérité des contenus et des versions.
 - Hébergement retenu : GitHub Pages avec source de publication GitHub Actions. Le workflow `.github/workflows/pages.yml` prépare `_site` et publie uniquement les fichiers du site et les ressources pédagogiques nécessaires.
@@ -197,3 +197,40 @@ Une relance d'un même workflow Pages après téléversement peut conserver l'ar
 - Les pages partagent le même système visuel et les choix de langue FR/EN.
 - Contrôle structurel ajouté : la page d'accueil ne doit pas contenir les sections détaillées et ses liens vers les pages dédiées doivent être résolus.
 - Cette évolution est proposée dans une PR dédiée ; elle ne sera considérée comme publiée qu'après intégration et succès du déploiement GitHub Pages.
+
+## Décision UX — ateliers intégrés à chaque leçon et navigation apprenant sans GitHub (4 décembre 2026)
+
+Cette décision remplace l'organisation précédente qui présentait les laboratoires comme une page autonome.
+
+### Principes confirmés
+- Le parcours FR affiche « Mon parcours d’apprentissage » ou un libellé français équivalent ; « Learning Path » reste réservé à l'interface EN.
+- Aucun lien cliquable destiné à l'apprenant ne doit l'envoyer vers le dépôt GitHub. Les contenus, briefs, corrigés et aperçus de données sont lus sur le site ; les fichiers utiles sont téléchargés depuis des chemins publiés par le site.
+- GitHub reste un outil de maintenance et la source de vérité du code et des contenus, mais n'est pas une destination de navigation de l'apprenant.
+- Il n'y a plus de grand onglet Laboratoires dans la navigation principale ni de carte dédiée sur l'accueil. La page historique `laboratoires.html` devient une page de transition vers les leçons.
+- Chaque leçon contient son atelier pratique propre, immédiatement après l'explication : démonstration visuelle, étapes numérotées, schéma SVG avec flèches, consigne interactive et feedback explicatif.
+- Les ateliers sont bilingues FR/EN et liés à l'objectif précis de la leçon. Ils ne doivent pas être un exercice générique réutilisé sans adaptation.
+
+### Ateliers prévus pour le Niveau 1
+1. Interface : identifier la zone de nom et les principales zones d'Excel.
+2. Structure : lire une plage et calculer son nombre de cellules.
+3. Saisie : modifier une valeur puis simuler son annulation.
+4. Formats : distinguer valeur stockée et affichage en pourcentage.
+5. Organisation : ajuster une colonne, figer les en-têtes et utiliser la poignée de recopie.
+6. Références : construire une formule avec références relatives et absolue, puis vérifier les résultats.
+7. Enregistrement : choisir le format adapté, contrôler l'aperçu d'impression et préparer le partage.
+
+### Mise en œuvre en cours
+- `assets/lesson-labs.js` : définitions FR/EN, diagrammes SVG, interactions et feedback des sept ateliers.
+- `assets/lesson-labs.css` : présentation responsive des ateliers dans le lecteur de leçons.
+- `assets/site.js` : injection de l'atelier correspondant après le Markdown de chaque leçon ; rechargement du contenu lors du changement de langue ; lecture des ressources internes.
+- `data/resources.json` : les données, le brief et les corrigés sont désormais associés à des chemins locaux ; la ressource « laboratoires Niveau 1 » séparée est supprimée.
+- `fondations.html` : le brief de synthèse ouvre le lecteur de ressource du site ; la page charge le moteur d'ateliers.
+- `scripts/validate_site.py` : contrôles de présence des sept ateliers, de leur intégration, de la localisation du libellé du parcours et de l'absence d'URL GitHub dans les interfaces apprenant.
+- `.github/workflows/quality.yml` : vérification syntaxique du nouveau moteur d'ateliers.
+
+### Statut et limites
+- Branche de travail : `feat/lesson-integrated-practice`.
+- Les changements sont en cours de préparation et ne sont pas encore considérés comme intégrés ou publiés.
+- Les contrôles statiques et syntaxiques locaux doivent être complétés par la CI GitHub.
+- Les schémas SVG sont des illustrations vectorielles explicatives, pas des captures d'écran d'Excel. Ils devront être relus sur ordinateur et tablette pour confirmer leur lisibilité et leur fidélité aux gestes enseignés.
+- Aucune recette visuelle réelle dans un navigateur n'est revendiquée à ce stade.

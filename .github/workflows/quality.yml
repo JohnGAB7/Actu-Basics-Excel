@@ -39,7 +39,9 @@ jobs:
         run: python scripts/validate_site.py
       - name: Check site JavaScript
         run: node --check assets/site.js
-      - name: Check labs JavaScript
+      - name: Check legacy labs JavaScript
         run: node --check assets/labs.js
+      - name: Check lesson practice JavaScript
+        run: node --check assets/lesson-labs.js
       - name: Check Studio entry point
         run: node --check src/studio/main.js
