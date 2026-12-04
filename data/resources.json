@@ -138,7 +138,8 @@
       },
       "format": "CSV",
       "href": "https://raw.githubusercontent.com/JohnGAB7/Actu-Basics-Excel/master/exercises/datasets/ventes_fictives.csv",
-      "action": "download"
+      "action": "view",
+      "path": "exercises/datasets/ventes_fictives.csv"
     },
     {
       "id": "capstone-sales",
@@ -156,7 +157,8 @@
       },
       "format": "Brief",
       "href": "https://github.com/JohnGAB7/Actu-Basics-Excel/blob/master/projects/level-1-sales-tracking/README.md",
-      "action": "open"
+      "action": "view",
+      "path": "projects/level-1-sales-tracking/README.md"
     },
     {
       "id": "solutions-level1",
@@ -174,23 +176,26 @@
       },
       "format": "Markdown",
       "href": "https://github.com/JohnGAB7/Actu-Basics-Excel/blob/master/exercises/solutions/Niveau1-Corrige.md",
-      "action": "open"
+      "action": "view",
+      "path": "exercises/solutions/Niveau1-Corrige.md"
     },
     {
       "id": "workbook-level1",
       "type": "workbook",
       "level": 1,
       "language": "fr",
-      "status": "in_preparation",
+      "status": "available",
       "title": {
         "fr": "Classeur d’exercices du Niveau 1",
         "en": "Level 1 practice workbook"
       },
       "description": {
-        "fr": "Disponible ici après intégration et vérification du fichier Excel dans le dépôt.",
-        "en": "Will be available here once the Excel file is committed and verified."
+        "fr": "Classeur de pratique du Niveau 1 : données, calculs, exercices et corrigé expliqué. Sans macro.",
+        "en": "Level 1 practice workbook: data, calculations, exercises and explained solutions. Macro-free."
       },
-      "format": "XLSX"
+      "format": "XLSX",
+      "path": "exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx",
+      "action": "download"
     },
     {
       "id": "video-foundations",
@@ -206,6 +211,24 @@
         "fr": "Les vidéos seront associées aux leçons dès que leurs URL seront confirmées.",
         "en": "Videos will be linked to lessons once their URLs are confirmed."
       }
+    },
+    {
+      "id": "lab-foundations",
+      "type": "practice",
+      "level": 1,
+      "language": "fr-en",
+      "status": "available",
+      "title": {
+        "fr": "Laboratoires interactifs du Niveau 1",
+        "en": "Level 1 interactive labs"
+      },
+      "description": {
+        "fr": "Manipulez les références de cellules et analysez un mini-cas de suivi des ventes dans le navigateur.",
+        "en": "Experiment with cell references and analyze a mini sales-tracking case in your browser."
+      },
+      "format": "Web application",
+      "href": "./laboratoires.html",
+      "action": "open"
     }
   ]
 }

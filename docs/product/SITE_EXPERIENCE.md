@@ -99,3 +99,39 @@ L'édition complète d'un fichier .xlsx directement dans le site est une possibi
 - Typographie Manrope pour les titres et DM Sans pour les interfaces.
 - Cartes sobres, hiérarchie claire, espacements généreux et animations limitées.
 - L'expérience doit être confortable sur grand écran et ordinateur portable, puis adaptée à la tablette.
+
+
+## Évolution — laboratoires interactifs et applications pratiques (4 décembre 2026)
+
+Une première page de laboratoires est ajoutée dans `laboratoires.html`, accessible depuis la navigation et l'appel à l'action de la page d'accueil.
+
+### Laboratoire 01 — Références relatives et absolues
+- Simulation de feuille de calcul avec trois produits et un taux de TVA fictif.
+- Saisie libre de formule et validation de la structure attendue : références relatives pour les cellules de quantité/prix et référence absolue pour la cellule du taux.
+- Affichage des résultats et explication pédagogique dépliable.
+
+### Laboratoire 02 — Mini-application de suivi des ventes
+- Données fictives sur deux périodes, sélection de la période et d'une remise.
+- Recalcul des chiffres d'affaires bruts et nets, et identification du produit ayant la contribution la plus élevée.
+- Question de compréhension avec retour immédiat.
+
+### Principes et limites
+- Les laboratoires sont des simulations pédagogiques dans le navigateur, pas une reproduction complète d'Excel.
+- Les activités sont bilingues FR/EN et conçues d'abord pour ordinateur, avec adaptation responsive.
+- Les manipulations complètes de classeur restent à réaliser dans Excel Desktop à partir des fichiers du parcours.
+- Les données utilisées dans ces deux activités sont fictives et codées dans l'application ; aucun service externe ni compte utilisateur n'est requis.
+- Cette première version n'enregistre pas encore les réponses ou résultats dans la progression personnelle.
+- Tests automatisés de navigateur, accessibilité et revue pédagogique par débutant restent à effectuer avant publication.
+
+
+## Ressources consultables directement sur le site
+
+La bibliothèque pédagogique est alimentée par `data/resources.json`. Les leçons ouvrent le lecteur intégré. Les ressources Markdown du projet de synthèse et du corrigé sont désormais chargées dans une fenêtre de lecture du site ; leurs tableaux sont rendus sous forme de tableaux HTML. Le jeu de données CSV dispose d'un aperçu tabulaire et d'un lien de téléchargement direct.
+
+Les liens Markdown relatifs sont résolus depuis le fichier source afin que les références vers les données, cours et documentation restent correctes sur GitHub Pages. Les laboratoires interactifs restent accessibles depuis la bibliothèque et depuis leur page dédiée.
+
+Le classeur `exercises/workbooks/Actu-Basics-Excel-Niveau1-Exercices.xlsx` est désormais présent dans le dépôt et proposé en téléchargement depuis la bibliothèque. Il contient les feuilles Lisez-moi, Donnees, Calculs, Exercices et Corrige. Le fichier a été ouvert et relu avec une bibliothèque XLSX ; les tests dans Excel Desktop et Excel Web restent à effectuer.
+
+## Publication GitHub Pages
+
+Le workflow publie uniquement les commits de master. Il prépare un répertoire temporaire _site contenant les pages HTML, les ressources statiques, les cours, les exercices et les projets ; le dépôt complet et les documents internes ne sont pas envoyés comme artefact public. Les leçons sont chargées depuis les chemins relatifs du site publié. Le déploiement n'est déclenché qu'après intégration dans master ou lancement manuel.
