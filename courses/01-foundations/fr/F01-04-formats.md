@@ -40,3 +40,7 @@ Explique pourquoi une valeur 0,05 affichée en 5 % n'est pas égale à une valeu
 ## 7. À retenir
 
 Le format contrôle l'affichage ; la valeur stockée reste distincte. Vérifie toujours le type de donnée avant d'effectuer des calculs.
+
+## 8. En bref
+
+Un format de nombre permet de présenter une valeur comme un nombre, une date, un montant ou un pourcentage. 0,05 affiché en pourcentage donne 5 %. Les paramètres régionaux peuvent modifier les séparateurs et les noms de fonctions.
