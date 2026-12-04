@@ -184,16 +184,18 @@
       "type": "workbook",
       "level": 1,
       "language": "fr",
-      "status": "in_preparation",
+      "status": "available",
       "title": {
         "fr": "Classeur d’exercices du Niveau 1",
         "en": "Level 1 practice workbook"
       },
       "description": {
-        "fr": "Disponible ici après intégration et vérification du fichier Excel dans le dépôt.",
-        "en": "Will be available here once the Excel file is committed and verified."
+        "fr": "Classeur de pratique du Niveau 1 : données, calculs, exercices et corrigé expliqué. Sans macro.",
+        "en": "Level 1 practice workbook: data, calculations, exercises and explained solutions. Macro-free."
       },
-      "format": "XLSX"
+      "format": "XLSX",
+      "path": "exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx",
+      "action": "download"
     },
     {
       "id": "video-foundations",
