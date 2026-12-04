@@ -253,7 +253,7 @@ def check_lesson_assessments_and_sheets() -> None:
                 svg = asset.read_text(encoding="utf-8")
                 if "<svg " not in svg or 'marker-end="url(#arrow)"' not in svg:
                     fail(f"Fiche {index} ({language}) : SVG invalide ou flèches explicatives absentes ({image_path}).")
-                language_marker = ("Fichier" if index == 7 else "Accueil") if language == "fr" else ("File" if index == 7 else "Home")
+                language_marker = (("Imprimer" if "print" in image_path else "Fichier") if language == "fr" else ("Print" if "print" in image_path else "File")) if index == 7 else ("Accueil" if language == "fr" else "Home")
                 if language_marker not in svg:
                     fail(f"Fiche {index} ({language}) : les repères du visuel ne correspondent pas à la langue de la fiche.")
                 if "fr-fr" in image_path.lower() or "https://" in image_path:
