@@ -181,3 +181,8 @@ L'entrée `lab-foundations` du catalogue avait le statut `available` mais aucun 
 - Contrôle qualité sur `master` : run [47404958649](https://github.com/JohnGAB7/Actu-Basics-Excel/actions/runs/47404958649), succès. Les dépendances npm, le build Vite, le validateur de contenu/classeur et les vérifications syntaxiques JavaScript ont réussi.
 - Déploiement GitHub Pages : run [47404958559](https://github.com/JohnGAB7/Actu-Basics-Excel/actions/runs/47404958559), succès. URL publiée : [Excel Studio](https://johngab7.github.io/Actu-Basics-Excel/studio.html).
 - Limite : l'outil de consultation navigateur n'a pas pu ouvrir l'URL publiée dans cette intervention. Le déploiement est confirmé par GitHub Actions, mais le rendu visuel réel et les interactions ne sont pas encore validés manuellement. Il reste à tester la saisie de cellules, les formules/recalculs, la barre de formule, le changement de feuille, la sauvegarde/restauration, la réinitialisation, le clavier et l'affichage tablette.
+
+
+### Note opérationnelle — relance GitHub Pages
+
+Une relance d'un même workflow Pages après téléversement peut conserver l'artefact précédent et en ajouter un second sous le même nom `github-pages`. L'action `deploy-pages` échoue alors avec « Multiple artifacts named github-pages ». Pour obtenir un déploiement propre, déclencher un nouveau run sur un nouveau commit de `master` plutôt que relancer plusieurs fois le même run.
