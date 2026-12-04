@@ -44,3 +44,13 @@ A successful build and deployment do not replace these manual browser checks.
 ## GitHub Pages operational note
 
 If a Pages deployment run fails and is rerun, the same workflow run may accumulate multiple artifacts named `github-pages`. The `deploy-pages` action requires exactly one artifact and will fail when more than one exists. Prefer a fresh workflow run triggered by a new commit on `master` (or a new manual dispatch) rather than repeatedly rerunning a run that already uploaded an artifact.
+
+
+## Bilingual Studio localization — implementation proposal (5 December 2026)
+
+- The FR and EN Univer Sheets Core 1.6.0 locale packs are registered together. The language switch now updates the Univer UI at runtime through the Facade API, and updates the regional locale together with the UI locale.
+- The preferred interface language is stored separately from the workbook snapshot. Existing legacy snapshots (the original raw workbook JSON) remain readable; newly saved snapshots use a wrapper containing the language and workbook data.
+- The starter workbook is created with localized worksheet names, headers, instructions and sample product labels. Switching the interface does not silently translate or overwrite an already edited workbook: workbook content remains user data.
+- The reset action now asks for confirmation before discarding the active workbook. Save/reset errors are surfaced in the status area.
+- Scope remains unchanged: this does not add XLSX import/export, charts, PivotTables, cloud sync or full Microsoft Excel compatibility.
+- Validation still required: run the pinned 1.6.0 Vite build and the repository checks; then perform browser QA for both locales, saved legacy snapshots, language persistence and reset confirmation.
