@@ -1,6 +1,6 @@
 # Expérience produit — Actu-Basics Excel
 
-**Statut :** site bilingue publié dans `master` ; Niveau 1 enrichi de questionnaires de maîtrise et de fiches illustrées. Une nouvelle passe de qualité est en cours sur `fix/lesson-specific-excel-screenshots` : captures Excel différentes par leçon, légendes bilingues, libellés de page localisés et passage à 70 questions (10 par leçon, seuil 8/10). Cette branche n'est pas encore fusionnée ni publiée. Recette visuelle réelle dans un navigateur et tests Excel Desktop/Web encore à effectuer.  
+**Statut :** site bilingue publié dans `master` ; Niveau 1 comporte 70 questions de maîtrise (10 par leçon, seuil 8/10), sept fiches illustrées et huit captures réelles ciblées. PR #19 fusionnée par squash le 4 décembre 2026 (commit `59bf9e4af521c261c78b5d348280f5dac2dbb384`). Contrôle qualité `47437574459` et déploiement GitHub Pages `47437574385` réussis. La recette visuelle dans un navigateur et les tests Excel Desktop/Web restent à effectuer.  
 **Source de vérité pédagogique :** fichiers du dépôt GitHub.  
 **Orientation produit :** plateforme d'apprentissage et de pratique, et non simple vitrine.
 
@@ -274,7 +274,7 @@ Cette section décrit la première version déployée dans `master`. La recette 
 
 ## Recette approfondie — captures ciblées et évaluations de maîtrise (4 décembre 2026)
 
-### Évolution en cours sur `fix/lesson-specific-excel-screenshots`
+### Évolution publiée dans `master` — PR #19
 - Remplacement de la capture générique répétée par huit captures d'interface Excel différentes, réparties sur les sept fiches.
 - Les captures sont choisies en fonction de la leçon : repérage de l'interface, structure de feuille, barre de formule, format de pourcentage, ajustement de colonnes, références relatives/absolues, enregistrement et impression.
 - Chaque image possède un texte alternatif français et anglais ainsi qu'une légende avec attribution et lien vers la source. Les sources comprennent Microsoft Support et des ressources pédagogiques tierces identifiées dans les légendes.
@@ -283,7 +283,7 @@ Cette section décrit la première version déployée dans `master`. La recette 
 - Les sept leçons françaises possèdent un résumé « En bref » en français ; les sept leçons anglaises possèdent un résumé « In brief » en anglais. Le validateur interdit désormais les titres de résumé dans la mauvaise langue.
 
 ### Évaluations de maîtrise — barème renforcé
-- Le référentiel contient désormais 70 questions bilingues : dix questions pour chacune des sept leçons.
+- Le référentiel contient 70 questions bilingues : dix questions pour chacune des sept leçons.
 - Chaque bonne réponse vaut un point ; score maximal 10 ; seuil de validation 8/10.
 - Les questions couvrent les objectifs, les définitions, les manipulations et les erreurs fréquentes décrites dans les leçons.
 - Le moteur utilise `passingScore` et `pointsPerQuestion` du JSON au lieu de dupliquer le barème dans le code.
@@ -291,7 +291,7 @@ Cette section décrit la première version déployée dans `master`. La recette 
 - Le validateur exige dix questions par leçon, 70 questions au total, des options et explications bilingues, des identifiants uniques, huit images distinctes et un lien Excel Studio par fiche.
 
 ### Vérifications en attente
-- La syntaxe JavaScript et le JSON sont contrôlés localement par inspection de source ; le workflow GitHub Actions doit encore exécuter le validateur et la construction du site.
+- Le contrôle qualité GitHub Actions de la PR `47437442203` et le contrôle sur `master` `47437574459` sont réussis ; le workflow Pages `47437574385` a terminé le déploiement avec succès.
 - Les images sont servies depuis les domaines des sources citées ; leur chargement réel sur GitHub Pages et leur présence à l'impression doivent être contrôlés dans un navigateur.
 - Le verrouillage, les scores, les tentatives, le changement de langue, la persistance locale, le redémarrage du quiz et l'impression PDF doivent encore être testés de bout en bout.
-- La branche est une proposition technique en cours ; ne pas annoncer ces changements comme publiés avant fusion et nouveau déploiement réussi.
+- La PR #19 est fusionnée et les changements sont publiés. La consultation automatisée du site via le navigateur de recherche reste inaccessible ; aucune recette visuelle réelle n'est revendiquée. Le chargement des images externes, le rendu responsive, le clavier et l'impression PDF doivent encore être vérifiés manuellement.
