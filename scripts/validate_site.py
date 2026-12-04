@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Structural quality checks for the Actu-Basics Excel static learning site."""
+from __future__ import annotations
+
+import csv
+import json
+import sys
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+ERRORS: list[str] = []
+
+
+def fail(message: str) -> None:
+    ERRORS.append(message)
+
+
+class LocalReferenceParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.references: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        for key, value in attrs:
+            if key in {"href", "src"} and value:
+                self.references.append(value.strip())
+
+
+def check_catalog() -> None:
+    try:
+        catalog = json.loads((ROOT / "data/resources.json").read_text(encoding="utf-8"))
+    except Exception as exc:
+        fail(f"Catalogue JSON illisible : {exc}")
+        return
+    items = catalog.get("items")
+    if not isinstance(items, list) or not items:
+        fail("Le catalogue doit contenir une liste items non vide.")
+        return
+    ids: set[str] = set()
+    for index, item in enumerate(items):
+        label = f"Ressource #{index + 1}"
+        resource_id = item.get("id")
+        if not resource_id or resource_id in ids:
+            fail(f"{label} : identifiant absent ou dupliqué ({resource_id!r}).")
+        ids.add(resource_id)
+        for field in ("title", "description"):
+            value = item.get(field)
+            if not isinstance(value, dict) or not value.get("fr") or not value.get("en"):
+                fail(f"{label} ({resource_id}) : {field} doit exister en français et en anglais.")
+        if item.get("status") not in {"available", "in_preparation", "coming_soon"}:
+            fail(f"{label} ({resource_id}) : statut inconnu {item.get('status')!r}.")
+        path = item.get("path")
+        if path and not (ROOT / path).is_file():
+            fail(f"{label} ({resource_id}) : fichier absent : {path}")
+        if item.get("action") == "download" and not path:
+            fail(f"{label} ({resource_id}) : une ressource à télécharger doit déclarer path.")
+    if len([item for item in items if item.get("type") == "lesson"]) != 7:
+        fail("Le catalogue doit référencer exactement les sept leçons du Niveau 1.")
+
+
+def check_lessons() -> None:
+    pairs = [
+        ("fr/F01-01-interface.md", "en/F01-01-interface.md"),
+        ("fr/F01-02-structure.md", "en/F01-02-structure.md"),
+        ("fr/F01-03-saisie.md", "en/F01-03-entry.md"),
+        ("fr/F01-04-formats.md", "en/F01-04-formats.md"),
+        ("fr/F01-05-organisation.md", "en/F01-05-organization.md"),
+        ("fr/F01-06-references.md", "en/F01-06-references.md"),
+        ("fr/F01-07-enregistrer.md", "en/F01-07-save-print.md"),
+    ]
+    base = ROOT / "courses/01-foundations"
+    for fr, en in pairs:
+        for relative in (fr, en):
+            path = base / relative
+            if not path.is_file() or not path.read_text(encoding="utf-8").strip():
+                fail(f"Leçon manquante ou vide : courses/01-foundations/{relative}")
+
+
+def check_html_references() -> None:
+    for html_file in (ROOT / "index.html", ROOT / "laboratoires.html"):
+        if not html_file.is_file():
+            fail(f"Page HTML absente : {html_file.relative_to(ROOT)}")
+            continue
+        parser = LocalReferenceParser()
+        parser.feed(html_file.read_text(encoding="utf-8"))
+        for reference in parser.references:
+            parsed = urlsplit(reference)
+            if not parsed.path or parsed.scheme or parsed.netloc or parsed.path.startswith("/"):
+                continue
+            target = (html_file.parent / unquote(parsed.path)).resolve()
+            if target.is_dir():
+                target = target / "index.html"
+            if not target.is_file():
+                fail(f"Référence locale cassée dans {html_file.name} : {reference}")
+
+
+def check_workbook_and_dataset() -> None:
+    workbook = ROOT / "exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx"
+    if not workbook.is_file():
+        fail("Classeur du Niveau 1 absent du dépôt.")
+    else:
+        try:
+            with ZipFile(workbook) as archive:
+                bad_member = archive.testzip()
+                if bad_member:
+                    fail(f"Archive XLSX corrompue : {bad_member}")
+                xml = ET.fromstring(archive.read("xl/workbook.xml"))
+                ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+                sheets = {node.attrib.get("name") for node in xml.findall(".//m:sheet", ns)}
+                expected = {"Lisez-moi", "Donnees", "Calculs", "Exercices", "Corrige"}
+                if sheets != expected:
+                    fail(f"Feuilles XLSX inattendues : {sorted(sheets)}")
+        except Exception as exc:
+            fail(f"Classeur XLSX illisible : {exc}")
+    dataset = ROOT / "exercises/datasets/ventes_fictives.csv"
+    try:
+        with dataset.open(encoding="utf-8-sig", newline="") as stream:
+            rows = list(csv.reader(stream))
+        if len(rows) < 2 or not rows[0] or any(len(row) != len(rows[0]) for row in rows[1:]):
+            fail("Le CSV des ventes doit avoir un en-tête et des lignes de largeur cohérente.")
+    except Exception as exc:
+        fail(f"Jeu de données CSV illisible : {exc}")
+
+
+def main() -> int:
+    check_catalog()
+    check_lessons()
+    check_html_references()
+    check_workbook_and_dataset()
+    if ERRORS:
+        print("ÉCHEC — contrôles structurels Actu-Basics Excel")
+        for error in ERRORS:
+            print(f"- {error}")
+        return 1
+    print("SUCCÈS — catalogue, leçons FR/EN, références HTML, CSV et classeur XLSX vérifiés.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
