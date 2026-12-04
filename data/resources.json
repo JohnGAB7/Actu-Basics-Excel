@@ -206,6 +206,24 @@
         "fr": "Les vidéos seront associées aux leçons dès que leurs URL seront confirmées.",
         "en": "Videos will be linked to lessons once their URLs are confirmed."
       }
+    },
+    {
+      "id": "lab-foundations",
+      "type": "practice",
+      "level": 1,
+      "language": "fr-en",
+      "status": "available",
+      "title": {
+        "fr": "Laboratoires interactifs du Niveau 1",
+        "en": "Level 1 interactive labs"
+      },
+      "description": {
+        "fr": "Manipulez les références de cellules et analysez un mini-cas de suivi des ventes dans le navigateur.",
+        "en": "Experiment with cell references and analyze a mini sales-tracking case in your browser."
+      },
+      "format": "Web application",
+      "href": "./laboratoires.html",
+      "action": "open"
     }
   ]
 }
