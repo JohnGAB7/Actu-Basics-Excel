@@ -29,10 +29,20 @@ The expected result is 13.50. Change B2 from 3 to 4: the result should become 18
 
 The $ symbol locks the part before it. `$F$1` locks both column and row; `F$1` locks only the row; `$F1` locks only the column. On Windows, F4 often cycles through these reference types while editing a formula.
 
-## 6. Practice
+## 6. Guided practice
 
 Enter a fictional 10% rate in F1. In D2, calculate B2*C2 increased by the rate in F1: `=B2*C2*(1+$F$1)`. Copy the formula down and check that the rate reference remains F1.
 
-## 7. Scope
+## 7. Apply this to the Level 1 workbook
+
+On the `Calculs` worksheet of the exercise workbook:
+- C: Quantity; D: Unit price; E: Gross amount; F: Amount with rate.
+- I2 contains a fictional 10% adjustment rate.
+- In E2, enter `=C2*D2`, then copy the formula down.
+- In F2, enter `=E2*(1+$I$2)`, then copy the formula down.
+
+Here, `C2`, `D2` and `E2` are relative references; `$I$2` is an absolute reference. The workbook layout differs from the standalone walkthrough above: always check the column headers before using a cell address.
+
+## 8. Scope
 
 This lesson introduces reference logic. Functions, conditions, formula errors and more advanced calculations are covered in Level 2.

@@ -16,13 +16,15 @@
 
 ## Projet de niveau
 
-Créer un tableau de suivi des ventes fictives, structuré, lisible, correctement formaté et prêt à être partagé.
+Créer un tableau de suivi des ventes fictives, structuré, lisible, correctement formaté et prêt à être partagé. Le [brief détaillé du projet (FR/EN)](../../projects/level-1-sales-tracking/README.md) fournit les consignes, résultats de contrôle et critères d'évaluation.
 
 ## Ressources
 
 - Jeu de données : `../../exercises/datasets/ventes_fictives.csv`
-- Classeur d'exercices : `../../exercises/workbooks/Actu-Basics-Excel-Niveau1-Exercices.xlsx`
+- Classeur d'exercices prévu : `../../exercises/workbooks/Actu-Basics-Excel-Niveau1-Exercices.xlsx`
 - Corrigé : `../../exercises/solutions/Niveau1-Corrige.md`
+
+**Disponibilité du classeur :** le binaire est en cours de finalisation et n'est pas encore versionné dans le dépôt. Voir `../../exercises/workbooks/README.md` pour le statut exact et la structure de la version de travail.
 
 ## Règles de validation
 
