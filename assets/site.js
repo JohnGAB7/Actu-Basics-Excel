@@ -36,7 +36,7 @@ function renderResources(){
   var pending=item.status!=="available",label=text("type"+item.type.charAt(0).toUpperCase()+item.type.slice(1));
   var action="";
   if(item.lesson_index!==undefined){action='<button type="button" data-resource-lesson="'+item.lesson_index+'">'+text("resourceStartLesson")+'</button>';}
-  else if(item.path&&!pending){action='<button type="button" data-resource-open="'+escapeHtml(item.id)+'">'+(lang==="fr"?"Consulter sur le site →":"Read on this site →")+'</button>';}
+  else if(item.path&&!pending){if(item.type==="workbook"){action='<a href="'+escapeHtml(item.path)+'" download>'+(lang==="fr"?"Télécharger le classeur ↓":"Download workbook ↓")+'</a>';}else{action='<button type="button" data-resource-open="'+escapeHtml(item.id)+'">'+(lang==="fr"?"Consulter sur le site →":"Read on this site →")+'</button>';}}
   else if(item.href&&!pending){var href=escapeHtml(item.href);action='<a href="'+href+'" '+(item.action==="download"?'download':'target="_blank" rel="noreferrer"')+'>'+ (item.action==="download"?text("resourceDownloadAction"):text("resourceOpenAction"))+'</a>';}
   else{action='<strong>'+text("resourcePending")+'</strong>';}
   var level=lang==="fr"?"Niveau ":"Level ";
