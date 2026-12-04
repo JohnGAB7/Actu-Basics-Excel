@@ -122,3 +122,12 @@ Une première page de laboratoires est ajoutée dans `laboratoires.html`, access
 - Les données utilisées dans ces deux activités sont fictives et codées dans l'application ; aucun service externe ni compte utilisateur n'est requis.
 - Cette première version n'enregistre pas encore les réponses ou résultats dans la progression personnelle.
 - Tests automatisés de navigateur, accessibilité et revue pédagogique par débutant restent à effectuer avant publication.
+
+
+## Ressources consultables directement sur le site
+
+La bibliothèque pédagogique est alimentée par `data/resources.json`. Les leçons ouvrent le lecteur intégré. Les ressources Markdown du projet de synthèse et du corrigé sont désormais chargées dans une fenêtre de lecture du site ; leurs tableaux sont rendus sous forme de tableaux HTML. Le jeu de données CSV dispose d'un aperçu tabulaire et d'un lien de téléchargement direct.
+
+Les liens Markdown relatifs sont résolus depuis le fichier source afin que les références vers les données, cours et documentation restent correctes sur GitHub Pages. Les laboratoires interactifs restent accessibles depuis la bibliothèque et depuis leur page dédiée.
+
+**Limite connue :** le classeur `Actu-Basics-Excel-Niveau1-Exercices.xlsx` a été retrouvé parmi les fichiers de travail de la conversation, mais son ajout binaire au dépôt n'est pas encore effectué. La carte correspondante reste donc en préparation jusqu'à son intégration vérifiée.
