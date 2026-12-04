@@ -234,3 +234,12 @@ Cette décision remplace l'organisation précédente qui présentait les laborat
 - Les contrôles statiques et syntaxiques locaux doivent être complétés par la CI GitHub.
 - Les schémas SVG sont des illustrations vectorielles explicatives, pas des captures d'écran d'Excel. Ils devront être relus sur ordinateur et tablette pour confirmer leur lisibilité et leur fidélité aux gestes enseignés.
 - Aucune recette visuelle réelle dans un navigateur n'est revendiquée à ce stade.
+
+
+### Incident de publication GitHub Pages — 4 décembre 2026
+
+- Le contrôle qualité post-fusion du commit `c7f7177a4d98e804ce710513bdb1e2a86a508d93` est terminé avec succès (run `47430853154`).
+- Le premier déploiement `47430852999` a correctement préparé et téléversé l'artefact `github-pages`, mais l'action `deploy-pages` n'a pas retrouvé l'artefact lors de sa première tentative.
+- La relance du même job a créé un second artefact du même nom dans le même workflow ; GitHub Pages a alors refusé le déploiement car deux artefacts `github-pages` étaient présents.
+- Règle opérationnelle : ne pas relancer à répétition un workflow Pages qui a déjà téléversé son artefact. Après ce cas, déclencher un nouveau workflow à partir d'un nouveau commit sur `master`, afin de repartir avec un identifiant de run et un artefact uniques.
+- Statut : le commit est intégré dans `master`, mais sa publication GitHub Pages reste à confirmer par un nouveau run de déploiement réussi. Ne pas annoncer la version comme publiée avant ce contrôle.
