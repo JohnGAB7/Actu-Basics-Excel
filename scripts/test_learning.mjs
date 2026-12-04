@@ -164,17 +164,29 @@ function testDedicatedStudySheets() {
     assert.ok(en.includes('<html lang="en">'), "English study sheet must declare English language");
     assert.ok(fr.includes("français ↔ anglais"), "French study sheet must explain interface equivalents");
     assert.ok(en.includes("English ↔ French"), "English study sheet must explain interface equivalents");
-    for (const html of [fr, en]) {
-      assert.ok(!html.includes("data-language"), "Dedicated study sheets must not offer an irrelevant language toggle");
-      assert.ok(!html.includes("study-sheets.js"), "Dedicated study sheets must not load the translation switcher");
-      assert.ok(!html.includes("data-fr=") && !html.includes("data-en="), "Dedicated study sheets must contain static language-specific content");
+    for (const [html, language] of [[fr, "fr"], [en, "en"]]) {
+      assert.ok(!html.includes("data-language") && !html.includes("study-sheets.js"), "Study sheets must not translate dynamically");
       assert.ok(html.includes("ui-crosswalk"), "Every study sheet must include a terminology crosswalk");
       const imageTags = html.match(/<img\b[^>]*>/g) || [];
-      assert.ok(imageTags.length > 0 && imageTags.every((tag) => /\balt="[^"]+"/.test(tag)), "Every study sheet image must have a non-empty language-specific alt description");
+      assert.equal(imageTags.length, i === 7 ? 2 : 1, "Each language sheet must use its own lesson visual(s)");
+      for (const tag of imageTags) {
+        assert.ok(tag.includes("../assets/study-sheets/") && tag.includes("-" + language + ".svg"), "Image path must match sheet language");
+        assert.ok(/\balt="[^"]+"/.test(tag), "Every diagram needs language-specific alt text");
+      }
     }
-    const svg = (en.match(/<svg[\s\S]*?<\/svg>/) || [""])[0];
-    for (const frenchLabel of ["Barre de titre", "Ruban et onglets", "cellules", "Agence", "Quantité", "Valeur stockée", "Format Pourcentage", "Ajuster · Figer · Recopier", "La ligne s’adapte", "Enregistrer", "Prévisualiser"]) {
-      assert.ok(!svg.includes(frenchLabel), "English study sheet diagram must not retain French-only label: " + frenchLabel);
+    if (i < 7) {
+      const frSvg = read("assets/study-sheets/" + String(i).padStart(2, "0") + "-study-fr.svg");
+      const enSvg = read("assets/study-sheets/" + String(i).padStart(2, "0") + "-study-en.svg");
+      assert.ok(frSvg.includes('marker-end="url(#arrow)"') && frSvg.includes("Accueil"), "French diagram must include French arrows and labels");
+      assert.ok(enSvg.includes('marker-end="url(#arrow)"') && enSvg.includes("Home"), "English diagram must include English arrows and labels");
+      for (const frenchLabel of ["Fichier", "Accueil", "Barre de formule", "Pourcentage", "Enregistrer sous", "Imprimer"]) assert.ok(!enSvg.includes(frenchLabel), "English diagram must not retain French interface label: " + frenchLabel);
+    }
+  }
+  for (const language of ["fr", "en"]) {
+    for (const scene of ["save", "print"]) {
+      const svg = read("assets/study-sheets/study-sheet-07-" + scene + "-" + language + ".svg");
+      assert.ok(svg.includes('marker-end="url(#arrow)"'), "Lesson 7 diagrams must contain explanatory arrows");
+      assert.ok(svg.includes(language === "fr" ? (scene === "save" ? "Fichier" : "Imprimer") : (scene === "save" ? "File" : "Print")), "Lesson 7 save/print diagram must use the matching UI language");
     }
   }
 }

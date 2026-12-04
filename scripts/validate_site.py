@@ -218,7 +218,6 @@ def check_lesson_assessments_and_sheets() -> None:
         fail("Le changement de barème doit réinitialiser les anciennes validations locales.")
     if "cinq questions" in assessment_source.lower() or "five questions" in assessment_source.lower():
         fail("Le message de validation doit annoncer les dix questions.")
-    screenshot_urls: list[str] = []
     for index in range(1, 8):
         fr_sheet = ROOT / f"fiches/fiche-{index:02d}.html"
         en_sheet = ROOT / f"fiches/fiche-{index:02d}-en.html"
@@ -233,28 +232,43 @@ def check_lesson_assessments_and_sheets() -> None:
                 fail(f"Fiche {index} ({language}) : le contenu doit être une version statique dédiée, sans bascule de traduction.")
             if "ui-crosswalk" not in content:
                 fail(f"Fiche {index} ({language}) : équivalences des commandes Excel FR/EN absentes.")
-            urls = re.findall(r'<img src="([^"]+)"', content)
-            expected_images = 2 if index == 7 else 1
-            if len(urls) != expected_images:
-                fail(f"Fiche {index} ({language}) : {expected_images} capture(s) ciblée(s) attendue(s), {len(urls)} trouvée(s).")
-            if any(not url.startswith("https://") for url in urls):
-                fail(f"Fiche {index} ({language}) : chaque capture doit avoir une source HTTPS.")
             image_tags = re.findall(r"<img\b[^>]*>", content)
-            if any(re.search(r'\balt="[^"]+"' , tag) is None for tag in image_tags):
-                fail(f"Fiche {index} ({language}) : chaque capture doit avoir un texte alternatif non vide.")
+            expected_images = 2 if index == 7 else 1
+            if len(image_tags) != expected_images:
+                fail(f"Fiche {index} ({language}) : {expected_images} visuel(s) localisé(s) attendu(s), {len(image_tags)} trouvé(s).")
+            for image_tag in image_tags:
+                match = re.search(r'\bsrc="([^"]+)"', image_tag)
+                if not match:
+                    fail(f"Fiche {index} ({language}) : source de visuel absente.")
+                    continue
+                image_path = match.group(1)
+                expected_prefix = "../assets/study-sheets/"
+                if not image_path.startswith(expected_prefix) or not image_path.endswith(f"-{language}.svg"):
+                    fail(f"Fiche {index} ({language}) : le visuel doit être un SVG local dédié à la langue ({image_path}).")
+                    continue
+                asset = (ROOT / "fiches" / image_path).resolve()
+                if not asset.is_file():
+                    fail(f"Fiche {index} ({language}) : visuel introuvable ({image_path}).")
+                    continue
+                svg = asset.read_text(encoding="utf-8")
+                if "<svg " not in svg or 'marker-end="url(#arrow)"' not in svg:
+                    fail(f"Fiche {index} ({language}) : SVG invalide ou flèches explicatives absentes ({image_path}).")
+                language_marker = (("Imprimer" if "print" in image_path else "Fichier") if language == "fr" else ("Print" if "print" in image_path else "File")) if index == 7 else ("Accueil" if language == "fr" else "Home")
+                if language_marker not in svg:
+                    fail(f"Fiche {index} ({language}) : les repères du visuel ne correspondent pas à la langue de la fiche.")
+                if "fr-fr" in image_path.lower() or "https://" in image_path:
+                    fail(f"Fiche {index} ({language}) : aucune capture externe de l'autre langue ne doit être réutilisée.")
+                if re.search(r'\balt="[^"]+"', image_tag) is None:
+                    fail(f"Fiche {index} ({language}) : texte alternatif non vide obligatoire.")
             if "github.com" in content.lower() or "github.io" in content.lower():
                 fail(f"Fiche {index} ({language}) : aucun lien GitHub ne doit être présenté à l’apprenant.")
             if "../studio.html" not in content:
                 fail(f"Fiche {index} ({language}) : lien vers Excel Studio absent.")
             if "full-tab-display-in-excel.png" in content:
                 fail(f"Fiche {index} ({language}) : l'ancienne capture générique répétée doit être remplacée.")
-            if language == "fr":
-                screenshot_urls.extend(urls)
         legacy = (ROOT / f"fiches/fiche-{index:02d}.html").read_text(encoding="utf-8")
         if 'lang="fr"' not in legacy:
             fail(f"Fiche {index} : la version française historique doit rester accessible.")
-    if len(screenshot_urls) != 8 or len(set(screenshot_urls)) != 8:
-        fail("Les sept fiches françaises doivent présenter huit captures Excel distinctes, ciblées sur leur leçon.")
     for path in sorted((ROOT / "courses/01-foundations/fr").glob("*.md")):
         lesson = path.read_text(encoding="utf-8").lower()
         if "english summary" in lesson:
