@@ -25,11 +25,17 @@ Excel Studio is an embedded, browser-based spreadsheet for learning by doing. It
 - Charts, PivotTables and other commercial/advanced plugins.
 - Guarantee of full Microsoft Excel compatibility.
 
-## Release checks
-1. `npm install && npm run build` completes.
-2. `python scripts/validate_site.py` passes.
-3. Manual browser review verifies cell editing, formula entry, recalculation, formula bar, sheet switching, save/restore and reset.
-4. Keyboard navigation and tablet layout are reviewed.
-5. The existing two labs and main learning page are checked for regressions.
+## Release status — 4 December 2026
 
-A successful build is not a substitute for the manual browser checks.
+- Merged into `master` by PR #10; merge commit: `252498fb9804305224470d8f9b65ddc1370c38dc`.
+- GitHub Actions quality run `47404958649`: successful, including dependency installation, Vite build, content/workbook validation and JavaScript syntax checks.
+- GitHub Pages deployment run `47404958559`: successful.
+- Published URL: https://johngab7.github.io/Actu-Basics-Excel/studio.html
+
+## Remaining verification
+
+- The Pages deployment is confirmed by GitHub Actions, but a real browser rendering/interaction review could not be completed from the current environment.
+- Still to verify manually: cell editing, formula entry and recalculation, formula bar, sheet switching, save/restore, reset, keyboard navigation and tablet layout.
+- The existing two labs and main learning page should be visually checked for regressions.
+
+A successful build and deployment do not replace these manual browser checks.
