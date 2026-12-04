@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -193,14 +194,28 @@ def check_lesson_assessments_and_sheets() -> None:
             fail(f"Le moteur d’évaluation doit exposer : {token}")
     if "window.lessonAssessmentIsPassed(index-1)" not in site or "window.renderLessonAssessment(index,lang)" not in site:
         fail("Le lecteur doit intégrer l’évaluation et bloquer l’accès à la leçon suivante.")
+    screenshot_urls: list[str] = []
     for index in range(1, 8):
         sheet = ROOT / f"fiches/fiche-{index:02d}.html"
         if not sheet.is_file():
             fail(f"Fiche pédagogique téléchargeable/imprimable absente : {sheet.relative_to(ROOT)}")
             continue
         content = sheet.read_text(encoding="utf-8")
-        if "full-tab-display-in-excel.png" not in content or "../studio.html" not in content:
-            fail(f"Fiche {index} : capture réelle Excel ou lien Excel Studio absent.")
+        urls = re.findall(r'<img src="([^"]+)"', content)
+        screenshot_urls.extend(urls)
+        expected_images = 2 if index == 7 else 1
+        if len(urls) != expected_images:
+            fail(f"Fiche {index} : {expected_images} capture(s) réelle(s) ciblée(s) attendue(s), {len(urls)} trouvée(s).")
+        if any(not url.startswith("https://") for url in urls):
+            fail(f"Fiche {index} : chaque capture doit avoir une source HTTPS.")
+        if "data-alt-fr=" not in content or "data-alt-en=" not in content:
+            fail(f"Fiche {index} : les descriptions alternatives des images doivent être bilingues.")
+        if "../studio.html" not in content:
+            fail(f"Fiche {index} : lien vers Excel Studio absent.")
+        if "full-tab-display-in-excel.png" in content:
+            fail(f"Fiche {index} : l'ancienne capture générique répétée doit être remplacée.")
+    if len(screenshot_urls) != 8 or len(set(screenshot_urls)) != 8:
+        fail("Les sept fiches doivent présenter huit captures Excel distinctes, ciblées sur leur leçon.")
     for path in sorted((ROOT / "courses/01-foundations/fr").glob("*.md")):
         if "english summary" in path.read_text(encoding="utf-8").lower():
             fail(f"Un résumé anglais subsiste dans la leçon française : {path.name}")
