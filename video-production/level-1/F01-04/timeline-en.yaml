@@ -1,0 +1,87 @@
+# Projet de montage éditable — F01-04 « Types de données et formats » / “Data types and number formats” — édition EN.
+# Voix : copie exacte du script EN de F01-04-production-pack.md, découpée par séquence.
+# Les séquences « prise » sont des emplacements réservés : à remplacer par la prise Excel réelle
+# (type: capture ou video, avec ses encadrés) dès qu'elle est enregistrée. Rendu : ../tools/montage.py
+langue: en
+nom_fichier: actu-basics-f01-04-en-v01
+logo: ../brand/logo-dark-en.png
+sources:
+  interface: ../../../assets/01-interface-en.webp.webp
+textes:
+  prise_titre: REAL EXCEL TAKE TO INSERT — not simulated
+  prise_resultat: What the take must show
+  prise_note: 'Reserved slot: the action will be shown in Excel (EN) as soon as the take is recorded.'
+geometrie:
+  grille:
+  - 0
+  - 435
+  - 1893
+  - 1069
+  colonne_C:
+  - 190
+  - 435
+  - 269
+  - 1069
+  ligne_4:
+  - 0
+  - 530
+  - 1893
+  - 553
+  cellule_C4:
+  - 190
+  - 530
+  - 269
+  - 553
+  plage_A1_C4:
+  - 30
+  - 458
+  - 269
+  - 553
+sequences:
+- id: f01-04-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · LEVEL 1 · F01-04
+  titre: Data types and number formats
+  soustitre: Stored value and display
+  duree_min: 5
+  fondu: 0
+- id: f01-04-01-carton
+  type: carton
+  surtitre: KEY IDEA
+  texte: Stored value ≠ display
+  detail: '0.15 can appear as 0.15 or 15%: formatting changes the presentation.'
+  voix: In Excel, the value stored in a cell and the way it is displayed are different things. The numeric value 0.15 can
+    appear as 0.15 or as 15% with Percentage format. Formatting changes the presentation, not automatically the stored value.
+- id: f01-04-02-cap-02
+  type: prise
+  prise: F01-04-CAP-02-en
+  action: Open the number format list (Home > Number) and go through General, Number, Currency, Percentage, Date, Text.
+  resultat: The format list open, each format readable.
+  voix: Common formats include General, Number, Currency, Percentage, Date and Text.
+- id: f01-04-03-cap-01
+  type: prise
+  prise: F01-04-CAP-01-en
+  action: Type 0.05 then apply Percentage; type 5 then apply Percentage. Formula bar visible.
+  resultat: 0.05 shown as 5%; 5 shown as 500%; actual values visible in the formula bar.
+  voix: 'Be careful with the percentage trap: a 5% discount is usually stored as 0.05. If you type 5 and apply Percentage
+    format, Excel displays 500%. To get 5%, type 5% directly or enter 0.05 and apply Percentage format.'
+- id: f01-04-04-cap-03
+  type: prise
+  prise: F01-04-CAP-03-en
+  action: 'Donnees sheet: apply Date to column A, Euro Currency to E, Percentage to F.'
+  resultat: Dates, euro prices and percentage discounts displayed correctly.
+  voix: In the dataset, column A contains dates, column E contains unit prices in euros and column F contains discounts. Apply
+    Date to A, Euro Currency to E and Percentage to F.
+- id: f01-04-05-carton
+  type: carton
+  surtitre: NOTE
+  texte: Regional settings
+  detail: They can change decimal separators, formula separators and function names.
+  voix: Regional settings can change decimal separators, formula separators and function names.
+- id: f01-04-99-fin
+  type: fin
+  texte: Continue with lesson F01-04 and its exercise.
+  lien: Actu-Basics Excel · Level 1 · Foundations
+  mentions:
+  - 'Microsoft Excel screenshots: Used with permission from Microsoft.'
+  duree_min: 6

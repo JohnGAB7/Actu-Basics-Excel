@@ -2,6 +2,7 @@
 # Choix de JG du 5/12/2026 : Chatterbox en français et en anglais, mêmes réglages que la chaîne ACTU-BASICS.
 # Ne publie rien et ne modifie pas le site : produit seulement des artefacts WAV téléchargeables
 # (une tâche par timeline et par langue). Les phrases déjà synthétisées sont reprises du cache.
+# Pour économiser les minutes : la synthèse ne part que si le message du commit contient [voix].
 name: Voix vidéos Niveau 1
 
 on:
@@ -22,10 +23,11 @@ permissions:
 
 concurrency:
   group: voix-niveau1-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   liste:
+    if: contains(github.event.head_commit.message, '[voix]') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     outputs:
       timelines: ${{ steps.l.outputs.timelines }}

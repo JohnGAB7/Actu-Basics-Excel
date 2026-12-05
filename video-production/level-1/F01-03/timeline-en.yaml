@@ -1,0 +1,89 @@
+# Projet de montage éditable — F01-03 « Saisir et modifier des données » / “Entering and editing data” — édition EN.
+# Voix : copie exacte du script EN de F01-03-production-pack.md, découpée par séquence.
+# Les séquences « prise » sont des emplacements réservés : à remplacer par la prise Excel réelle
+# (type: capture ou video, avec ses encadrés) dès qu'elle est enregistrée. Rendu : ../tools/montage.py
+langue: en
+nom_fichier: actu-basics-f01-03-en-v01
+logo: ../brand/logo-dark-en.png
+sources:
+  interface: ../../../assets/01-interface-en.webp.webp
+textes:
+  prise_titre: REAL EXCEL TAKE TO INSERT — not simulated
+  prise_resultat: What the take must show
+  prise_note: 'Reserved slot: the action will be shown in Excel (EN) as soon as the take is recorded.'
+geometrie:
+  grille:
+  - 0
+  - 435
+  - 1893
+  - 1069
+  colonne_C:
+  - 190
+  - 435
+  - 269
+  - 1069
+  ligne_4:
+  - 0
+  - 530
+  - 1893
+  - 553
+  cellule_C4:
+  - 190
+  - 530
+  - 269
+  - 553
+  plage_A1_C4:
+  - 30
+  - 458
+  - 269
+  - 553
+sequences:
+- id: f01-03-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · LEVEL 1 · F01-03
+  titre: Entering and editing data
+  soustitre: Structure, entry, editing, undo
+  duree_min: 5
+  fondu: 0
+- id: f01-03-01-cap-01
+  type: prise
+  prise: F01-03-CAP-01-en
+  action: 'Workbook copy, Donnees sheet: show the headers (row 1), then one complete transaction row.'
+  resultat: Headers Date, Agence, Produit, Quantite, Prix unitaire (€), Remise (%), Commercial; one whole row visible.
+  voix: A reliable list starts with a clear structure. Each column represents one field, such as Date, Branch, Product, Quantity
+    or Unit price. Each row represents one transaction. The first row contains descriptive headers. Avoid unnamed columns,
+    blank rows inside the data and merged cells in the data area.
+- id: f01-03-02-cap-02
+  type: prise
+  prise: F01-03-CAP-02-en
+  action: 'Practice sheet: type a text, a number and a date; confirm with Enter, then with Tab.'
+  resultat: Enter moves down one cell; Tab moves one cell to the right.
+  voix: To enter a value, select a cell, type text, a number or a date, then press Enter. Tab also confirms the entry and
+    moves to the right.
+- id: f01-03-03-cap-03
+  type: prise
+  prise: F01-03-CAP-03-en
+  action: Overwrite a value by typing, then edit it in the formula bar; show F2 on Windows.
+  resultat: The new value in the cell and in the formula bar.
+  voix: To edit a value, select the cell and type a replacement, or use the formula bar. On many Windows versions, F2 edits
+    the active cell; the shortcut may differ on Mac and the Web.
+- id: f01-03-04-carton
+  type: carton
+  surtitre: UNDO
+  texte: 'Undo: Ctrl+Z on Windows'
+  detail: The shortcut may differ on Mac and the Web.
+  voix: If you have just made a mistake, use Undo, or Ctrl+Z on Windows, to reverse it.
+- id: f01-03-05-cap-04
+  type: prise
+  prise: F01-03-CAP-04-en
+  action: 'Donnees sheet, Liège / Stylo row: quantity 45, type 46, Enter, then Ctrl+Z.'
+  resultat: Quantity goes from 45 to 46, then back to 45 after Ctrl+Z.
+  voix: 'Let''s practise: on the Donnees worksheet, find the Liège and Stylo row. Its quantity is 45. Temporarily change it
+    to 46, then press Ctrl+Z. It should return to 45.'
+- id: f01-03-99-fin
+  type: fin
+  texte: Continue with lesson F01-03 and its exercise.
+  lien: Actu-Basics Excel · Level 1 · Foundations
+  mentions:
+  - 'Microsoft Excel screenshots: Used with permission from Microsoft.'
+  duree_min: 6

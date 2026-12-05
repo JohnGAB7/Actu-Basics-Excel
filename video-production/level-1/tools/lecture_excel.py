@@ -102,6 +102,17 @@ def lire(texte: str, langue: str, lexique: dict | None = None) -> str:
     t = re.sub(r"\bCtrl\+([A-Z])\b", lambda m: ("Contrôle " if langue == "fr" else "Control ") + lettre(m[1], langue), t)
     t = re.sub(r"\.(xlsx|xlsm|csv)\b", lambda m: (" point " if langue == "fr" else " dot ")
                + " ".join(lettre(c.upper(), langue) for c in m[1]), t)
+    # montants, pourcentages et décimales
+    if langue == "fr":
+        t = re.sub(r"(\d+),(\d+)\s?€", r"\1 euros \2", t)
+        t = re.sub(r"(\d+),(\d+)", lambda m: nombre(int(m[1]), langue) + " virgule " + (
+            " ".join(nombre(int(c), langue) for c in m[2]) if m[2].startswith("0") else nombre(int(m[2]), langue)), t)
+        t = re.sub(r"(\d+)\s?%", r"\1 pour cent", t)
+    else:
+        t = re.sub(r"€(\d+)\.(\d+)", r"\1 euros \2", t)
+        t = re.sub(r"(\d+)\.(\d+)", lambda m: nombre(int(m[1]), langue) + " point "
+                   + " ".join(nombre(int(c), langue) for c in m[2]), t)
+        t = re.sub(r"(\d+)\s?%", r"\1 percent", t)
     return re.sub(r"\s+", " ", t).strip()
 
 

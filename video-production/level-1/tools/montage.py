@@ -46,6 +46,8 @@ GOLD = (214 / 255, 169 / 255, 74 / 255)
 WHITE = (1.0, 1.0, 1.0)
 FONT = "Inter"
 AUDIO_RATE = 48000
+# Silence minimal après une phrase, selon sa ponctuation (débit posé pour une leçon).
+PAUSE_PHRASE = {".": 0.75, "?": 0.9, "!": 0.6, "…": 0.8, ":": 0.45, ";": 0.5}
 
 # Débit de lecture estimé (caractères par seconde) tant qu'aucune voix n'est enregistrée.
 # Valeur prudente pour une narration posée ; remplacée par la durée réelle dès qu'un WAV existe.
@@ -279,7 +281,7 @@ class Montage:
             d = s.data
             txt = d.get("voix", "") or ""
             lead = float(d.get("avant", 0.5 if txt else 0))
-            tail = float(d.get("apres", 0.9 if txt else 0))
+            tail = float(d.get("apres", 1.2 if txt else 0))
             wav = None
             if txt and self.voix_dir:
                 cand = self.voix_dir / f"{d['id']}.wav"
@@ -292,6 +294,19 @@ class Montage:
                 if js.exists():
                     import json
                     s.phrases = json.loads(js.read_text(encoding="utf-8"))["phrases"]
+                    # Respiration pédagogique entre les phrases (la voix elle-même n'est jamais modifiée) :
+                    # chaque phrase garde sa durée ; seul le silence qui la précède peut s'allonger.
+                    t_new = 0.0
+                    for k, ph in enumerate(s.phrases):
+                        ph["src_debut"], ph["src_fin"] = ph["debut"], ph["fin"]
+                        if k:
+                            prev = s.phrases[k - 1]
+                            gap = ph["src_debut"] - prev["src_fin"]
+                            t_new += max(gap, PAUSE_PHRASE.get(prev["texte"].rstrip()[-1:], 0.4))
+                        dd = ph["src_fin"] - ph["src_debut"]
+                        ph["debut"], ph["fin"] = t_new, t_new + dd
+                        t_new += dd
+                    vd = t_new
             elif txt:
                 vd = len(txt) / DEBIT_ESTIME[self.lang]
             else:
@@ -698,8 +713,12 @@ class Montage:
         for s in self.segs:
             if s.voice_file:
                 x = read_wav(s.voice_file)
-                i0 = int(s.voice_start * AUDIO_RATE)
-                mix[i0:i0 + len(x)] += x[: n - i0]
+                pieces = ([(ph["src_debut"], ph["src_fin"], ph["debut"]) for ph in s.phrases] if s.phrases
+                          else [(0.0, len(x) / AUDIO_RATE, 0.0)])
+                for a, b, dst in pieces:
+                    y = x[int(a * AUDIO_RATE):int(b * AUDIO_RATE)]
+                    i0 = int((s.voice_start + dst) * AUDIO_RATE)
+                    mix[i0:i0 + len(y)] += y[: n - i0]
         mix = mix[: int(self.total * AUDIO_RATE)]
         with wave.open(str(out_wav), "wb") as w:
             w.setnchannels(1)

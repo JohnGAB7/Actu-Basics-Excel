@@ -1,0 +1,94 @@
+# Projet de montage éditable — F01-05 « Organiser une feuille de calcul » / “Organizing a worksheet” — édition FR.
+# Voix : copie exacte du script FR de F01-05-production-pack.md, découpée par séquence.
+# Les séquences « prise » sont des emplacements réservés : à remplacer par la prise Excel réelle
+# (type: capture ou video, avec ses encadrés) dès qu'elle est enregistrée. Rendu : ../tools/montage.py
+langue: fr
+nom_fichier: actu-basics-f01-05-fr-v01
+logo: ../brand/logo-dark-fr.png
+sources:
+  interface: ../../../assets/01-interface-fr.webp.webp
+textes:
+  prise_titre: PRISE EXCEL RÉELLE À INTÉGRER — non simulée
+  prise_resultat: Ce que la prise doit montrer
+  prise_note: 'Emplacement réservé : la manipulation sera montrée dans Excel (FR) dès que la prise sera enregistrée.'
+geometrie:
+  grille:
+  - 0
+  - 436
+  - 1896
+  - 1069
+  colonne_C:
+  - 239
+  - 436
+  - 342
+  - 1069
+  ligne_4:
+  - 0
+  - 531
+  - 1896
+  - 554
+  cellule_C4:
+  - 239
+  - 531
+  - 342
+  - 554
+  plage_A1_C4:
+  - 31
+  - 459
+  - 342
+  - 554
+sequences:
+- id: f01-05-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · NIVEAU 1 · F01-05
+  titre: Organiser une feuille de calcul
+  soustitre: Colonnes, volets, recopie, tableau
+  duree_min: 5
+  fondu: 0
+- id: f01-05-01-carton
+  type: carton
+  surtitre: À RETENIR
+  texte: Une feuille bien organisée
+  detail: En-têtes clairs · colonnes assez larges · données cohérentes.
+  voix: Une feuille bien organisée est plus facile à lire et réduit les erreurs. Les en-têtes doivent être clairs, les colonnes
+    assez larges et les données cohérentes.
+- id: f01-05-02-cap-01
+  type: prise
+  prise: F01-05-CAP-01-fr
+  action: Cliquer sur une lettre de colonne puis un numéro de ligne ; masquer une colonne puis la réafficher.
+  resultat: La colonne masquée réapparaît avec ses données intactes.
+  voix: 'Cliquez sur la lettre d''une colonne ou le numéro d''une ligne pour la sélectionner. Vous pouvez l''insérer, la supprimer,
+    la masquer ou ajuster sa taille. Masquer ne signifie pas supprimer : les données restent dans le classeur.'
+- id: f01-05-03-cap-02
+  type: prise
+  prise: F01-05-CAP-02-fr
+  action: Placer le curseur sur la limite droite d'un en-tête de colonne et double-cliquer.
+  resultat: La colonne s'ajuste à son contenu le plus long.
+  voix: Pour ajuster automatiquement une colonne, placez le curseur sur la limite droite de son en-tête et double-cliquez.
+- id: f01-05-04-cap-03
+  type: prise
+  prise: F01-05-CAP-03-fr
+  action: Affichage > Figer les volets > Figer la ligne supérieure, puis faire défiler.
+  resultat: L'en-tête reste visible pendant le défilement.
+  voix: Si la feuille est longue, utilisez Affichage puis Figer les volets pour garder l'en-tête visible pendant le défilement.
+- id: f01-05-05-cap-04
+  type: prise
+  prise: F01-05-CAP-04-fr
+  action: Saisir 1 et 2 dans deux cellules, les sélectionner, tirer la poignée de recopie (gros plan sur le petit carré).
+  resultat: 'La série continue : 3, 4, 5…'
+  voix: 'La poignée de recopie est le petit carré en bas à droite d''une sélection. Elle permet de copier une valeur ou une
+    formule et de prolonger certaines séries. Saisissons 1 et 2 dans deux cellules, sélectionnons-les et tirons la poignée
+    : Excel prolonge la série. Vérifions toujours le résultat.'
+- id: f01-05-06-cap-05
+  type: prise
+  prise: F01-05-CAP-05-fr
+  action: 'Sur une copie : Insertion > Tableau (ou Ctrl+T sous Windows), valider la plage avec en-têtes.'
+  resultat: La plage devient un tableau Excel avec en-têtes et filtres.
+  voix: Sur une copie du classeur, transformons enfin la plage en tableau avec Insertion puis Tableau, ou Ctrl+T sous Windows.
+- id: f01-05-99-fin
+  type: fin
+  texte: Poursuivez avec la leçon F01-05 et son exercice.
+  lien: Actu-Basics Excel · Niveau 1 · Fondations
+  mentions:
+  - 'Captures d''écran Microsoft Excel : Used with permission from Microsoft.'
+  duree_min: 6

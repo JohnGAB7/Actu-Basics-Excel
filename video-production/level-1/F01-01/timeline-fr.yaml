@@ -56,6 +56,7 @@ sequences:
   - id: f01-01-02-barre-titre
     type: capture
     source: interface
+    apres: 1.8
     voix: "En haut, la barre de titre indique le nom du classeur."
     camera:
       - {a: 0, cadre: plein}
@@ -70,6 +71,7 @@ sequences:
   - id: f01-01-03-ruban
     type: capture
     source: interface
+    apres: 1.8
     voix: "Le ruban regroupe les commandes dans des onglets comme Accueil, Insertion, Formules et Données."
     camera:
       - {a: 0, cadre: [250, -200, 1210, 340]}
@@ -107,6 +109,7 @@ sequences:
   - id: f01-01-04-zone-nom
     type: capture
     source: interface
+    apres: 1.8
     voix: "Sous le ruban, la zone de nom affiche l'adresse de la cellule active ;"
     camera:
       - {a: 0, cadre: [0, 0, 960, 540]}
@@ -120,6 +123,7 @@ sequences:
   - id: f01-01-05-barre-formule
     type: capture
     source: interface
+    apres: 1.8
     voix: "la barre de formule affiche son contenu et permet de le modifier."
     avant: 0.2
     camera:
@@ -133,6 +137,7 @@ sequences:
   - id: f01-01-06-grille
     type: capture
     source: interface
+    apres: 1.8
     voix: "La grille est l'espace de travail : les colonnes portent des lettres et les lignes des nombres."
     annotations:
       - {type: cadre, zone: grille, de: 0.3, a: "mot:colonnes-0.2", ecart: 0,
@@ -166,6 +171,7 @@ sequences:
   - id: f01-01-09-zone-nom-navigation
     type: capture
     source: interface
+    apres: 1.8
     voix: "Elle permet aussi de rejoindre une cellule ou une plage en saisissant sa référence."
     camera:
       - {a: 0, cadre: [0, 160, 800, 610]}
@@ -191,6 +197,7 @@ sequences:
   - id: f01-01-12-onglets-barre-etat
     type: capture
     source: interface
+    apres: 1.8
     voix: "En bas, les onglets permettent de changer de feuille et la barre d'état donne des informations selon le contexte."
     camera:
       - {a: 0, cadre: [0, 0, 1914, 1077]}

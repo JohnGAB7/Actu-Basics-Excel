@@ -35,7 +35,17 @@ kokoro_telechargements:
 # Lexique : texte écrit -> texte dit (voix seulement ; les sous-titres gardent l'écriture).
 # Les références de cellules, plages, formules et raccourcis sont lus par tools/lecture_excel.py.
 prononciation:
+  # Règle ACTU-BASICS (JG, 2/12/2026) : la voix ne prononce jamais un sigle, elle dit sa signification.
   fr:
     Actu-Basics: "Actu Bèyssixe"     # même écriture phonétique que la chaîne ACTU-BASICS
+    VBA: "Visual Basic pour Applications"
+    Le CSV: "Le format texte à valeurs séparées par des virgules"
+    Suivi_Ventes_2026-01_v01.xlsx: "Suivi Ventes, deux mille vingt-six, zéro un, version zéro un, point iks èl èss iks"
+    final_final2: "final final deux"
   en:
     Actu-Basics: "Actu Basics"
+    VBA: "Visual Basic for Applications"
+    CSV: "The comma-separated values format"
+    Sales_Tracking_2026-01_v01.xlsx: "Sales Tracking, twenty twenty-six, zero one, version zero one, dot X L S X"
+    final_final2: "final final two"
+    Donnees: "Données"

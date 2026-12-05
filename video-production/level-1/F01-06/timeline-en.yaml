@@ -1,0 +1,105 @@
+# Projet de montage éditable — F01-06 « Références de cellules et premier calcul » / “Cell references and your first calculation” — édition EN.
+# Voix : copie exacte du script EN de F01-06-production-pack.md, découpée par séquence.
+# Les séquences « prise » sont des emplacements réservés : à remplacer par la prise Excel réelle
+# (type: capture ou video, avec ses encadrés) dès qu'elle est enregistrée. Rendu : ../tools/montage.py
+langue: en
+nom_fichier: actu-basics-f01-06-en-v01
+logo: ../brand/logo-dark-en.png
+sources:
+  interface: ../../../assets/01-interface-en.webp.webp
+textes:
+  prise_titre: REAL EXCEL TAKE TO INSERT — not simulated
+  prise_resultat: What the take must show
+  prise_note: 'Reserved slot: the action will be shown in Excel (EN) as soon as the take is recorded.'
+geometrie:
+  grille:
+  - 0
+  - 435
+  - 1893
+  - 1069
+  colonne_C:
+  - 190
+  - 435
+  - 269
+  - 1069
+  ligne_4:
+  - 0
+  - 530
+  - 1893
+  - 553
+  cellule_C4:
+  - 190
+  - 530
+  - 269
+  - 553
+  plage_A1_C4:
+  - 30
+  - 458
+  - 269
+  - 553
+sequences:
+- id: f01-06-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · LEVEL 1 · F01-06
+  titre: Cell references and your first calculation
+  soustitre: Formulas, relative and absolute references
+  duree_min: 5
+  fondu: 0
+- id: f01-06-01-carton
+  type: carton
+  surtitre: KEY IDEA
+  texte: A formula starts with =
+  voix: An Excel formula starts with an equals sign.
+- id: f01-06-02-carton
+  type: carton
+  surtitre: STANDALONE DEMO
+  texte: Blank sheet
+  detail: B1 Quantity · C1 Unit price · D1 Total
+  duree_min: 3.5
+- id: f01-06-03-cap-01
+  type: prise
+  prise: F01-06-CAP-01-en
+  action: 'Blank sheet: B1 Quantity, C1 Unit price, D1 Total; B2 = 3, C2 = 4.50; in D2 type =B2*C2.'
+  resultat: D2 shows 13.50; the formula bar shows =B2*C2.
+  voix: 'In our standalone example, B1 is Quantity, C1 is Unit price and D1 is Total. Enter 3 in B2 and 4.50 in C2. In D2,
+    type =B2*C2: the result is 13.50.'
+- id: f01-06-04-cap-02
+  type: prise
+  prise: F01-06-CAP-02-en
+  action: Copy D2 down to D3, then select D3.
+  resultat: The formula bar for D3 shows =B3*C3.
+  voix: B2 and C2 are relative references. When copied to D3, the formula becomes =B3*C3.
+- id: f01-06-05-cap-03
+  type: prise
+  prise: F01-06-CAP-03-en
+  action: Enter 10% in F1; in D2 type =B2*C2*(1+$F$1), then copy down.
+  resultat: D2 shows 14.85; when copied, F1 stays fixed.
+  voix: To keep an assumption fixed, enter 10% in F1 and use =B2*C2*(1+$F$1). The two dollar signs lock the F1 column and
+    row. When copied, B2 and C2 change but F1 stays fixed.
+- id: f01-06-06-carton
+  type: carton
+  surtitre: MIXED REFERENCES
+  texte: 'F$1: row locked · $F1: column locked'
+  detail: On Windows, F4 often cycles through these forms.
+  voix: F$1 locks only the row; $F1 locks only the column. On Windows, F4 often cycles through these forms.
+- id: f01-06-07-carton
+  type: carton
+  surtitre: LEVEL 1 WORKBOOK
+  texte: Calculs sheet
+  detail: C quantity · D unit price · E gross amount · F amount with rate · I2 rate
+  duree_min: 3.5
+- id: f01-06-08-cap-05
+  type: prise
+  prise: F01-06-CAP-05-en
+  action: 'Calculs sheet: show the headers, then E2 =C2*D2 and F2 =E2*(1+$I$2).'
+  resultat: C2 = 12, D2 = 4.90, E2 = €58.80, I2 = 10%, F2 = €64.68.
+  voix: 'Now apply this to the workbook: on Calculs, C contains quantity, D unit price, E gross amount, F amount with rate;
+    I2 contains 10%. In E2, enter =C2*D2; in F2, enter =E2*(1+$I$2). On the first data row, E2 is €58.80 and F2 is €64.68.
+    This layout differs from the standalone example.'
+- id: f01-06-99-fin
+  type: fin
+  texte: Continue with lesson F01-06 and its exercise.
+  lien: Actu-Basics Excel · Level 1 · Foundations
+  mentions:
+  - 'Microsoft Excel screenshots: Used with permission from Microsoft.'
+  duree_min: 6

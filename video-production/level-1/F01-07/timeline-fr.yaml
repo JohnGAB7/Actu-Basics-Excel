@@ -1,0 +1,104 @@
+# Projet de montage éditable — F01-07 « Enregistrer, partager et imprimer » / “Saving, sharing and printing” — édition FR.
+# Voix : copie exacte du script FR de F01-07-production-pack.md, découpée par séquence.
+# Les séquences « prise » sont des emplacements réservés : à remplacer par la prise Excel réelle
+# (type: capture ou video, avec ses encadrés) dès qu'elle est enregistrée. Rendu : ../tools/montage.py
+langue: fr
+nom_fichier: actu-basics-f01-07-fr-v01
+logo: ../brand/logo-dark-fr.png
+sources:
+  interface: ../../../assets/01-interface-fr.webp.webp
+textes:
+  prise_titre: PRISE EXCEL RÉELLE À INTÉGRER — non simulée
+  prise_resultat: Ce que la prise doit montrer
+  prise_note: 'Emplacement réservé : la manipulation sera montrée dans Excel (FR) dès que la prise sera enregistrée.'
+geometrie:
+  grille:
+  - 0
+  - 436
+  - 1896
+  - 1069
+  colonne_C:
+  - 239
+  - 436
+  - 342
+  - 1069
+  ligne_4:
+  - 0
+  - 531
+  - 1896
+  - 554
+  cellule_C4:
+  - 239
+  - 531
+  - 342
+  - 554
+  plage_A1_C4:
+  - 31
+  - 459
+  - 342
+  - 554
+sequences:
+- id: f01-07-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · NIVEAU 1 · F01-07
+  titre: Enregistrer, partager et imprimer
+  soustitre: Formats, nommage, vérification, impression
+  duree_min: 5
+  fondu: 0
+- id: f01-07-01-carton
+  type: carton
+  surtitre: À RETENIR
+  texte: Un classeur se termine par trois étapes
+  detail: Bon format · nom clair · vérification avant partage ou impression.
+  voix: Un classeur n'est pas terminé lorsque les données sont saisies. Il faut l'enregistrer dans le bon format, le nommer
+    clairement et le vérifier avant de le partager ou de l'imprimer.
+- id: f01-07-02-carton
+  type: carton
+  surtitre: FORMATS
+  texte: .xlsx · .xlsm · .csv
+  detail: '.xlsx : classeur courant. .xlsm : avec macros VBA. .csv : texte, une seule feuille, sans formules ni mise en forme.'
+  voix: Le format courant est .xlsx. Le format .xlsm sert aux classeurs contenant des macros VBA. Le CSV stocke des données
+    tabulaires en texte, mais ne conserve pas plusieurs feuilles, les formules comme formules ni la mise en forme.
+- id: f01-07-03-cap-01
+  type: prise
+  prise: F01-07-CAP-01-fr
+  action: Fichier > Enregistrer sous, dans un dossier neutre ; nom Suivi_Ventes_2026-01_v01.xlsx.
+  resultat: Le champ Nom du fichier lisible, aucun chemin personnel visible.
+  voix: 'Utilisons Enregistrer sous pour créer une copie de travail et garder un fichier source propre. Un nom clair peut
+    inclure projet, période et version : Suivi_Ventes_2026-01_v01.xlsx. Évitons final_final2.'
+- id: f01-07-04-cap-02
+  type: prise
+  prise: F01-07-CAP-02-fr
+  action: 'Vérifier : onglets de feuilles, colonnes ou lignes masquées, commentaires, liens externes (Données > Modifier les
+    liens).'
+  resultat: Chaque point de la liste contrôlé à l'écran.
+  voix: Avant le partage, vérifions feuilles, données masquées, commentaires, liens externes et informations confidentielles.
+    N'utilisons que des données autorisées.
+- id: f01-07-05-cap-03
+  type: prise
+  prise: F01-07-CAP-03-fr
+  action: 'Mise en page : orientation, marges, puis définir une zone d''impression.'
+  resultat: Orientation et marges choisies ; zone d'impression définie.
+  voix: Pour imprimer, ouvrons Mise en page, vérifions orientation et marges, définissons une zone d'impression si nécessaire
+    et consultons l'aperçu.
+- id: f01-07-06-cap-04
+  type: prise
+  prise: F01-07-CAP-04-fr
+  action: 'Fichier > Imprimer : aperçu ; montrer une colonne coupée puis la correction.'
+  resultat: Aperçu lisible, aucune colonne coupée.
+  voix: Les titres et colonnes ne doivent pas être coupés.
+- id: f01-07-07-carton
+  type: carton
+  surtitre: PROJET FINAL
+  texte: Suivi des ventes — Niveau 1
+  detail: En-têtes · formats date/euro/pourcentage · colonnes ajustées · tableau · feuille de consignes ou synthèse · .xlsx
+    · aperçu vérifié.
+  voix: Le projet final consiste à conserver les en-têtes, appliquer les formats date/euro/pourcentage, ajuster les colonnes,
+    convertir la plage en tableau, ajouter une feuille de consignes ou synthèse, enregistrer en .xlsx et vérifier l'aperçu.
+- id: f01-07-99-fin
+  type: fin
+  texte: Poursuivez avec la leçon F01-07 et son exercice.
+  lien: Actu-Basics Excel · Niveau 1 · Fondations
+  mentions:
+  - 'Captures d''écran Microsoft Excel : Used with permission from Microsoft.'
+  duree_min: 6

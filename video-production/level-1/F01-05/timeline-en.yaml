@@ -1,0 +1,94 @@
+# Projet de montage éditable — F01-05 « Organiser une feuille de calcul » / “Organizing a worksheet” — édition EN.
+# Voix : copie exacte du script EN de F01-05-production-pack.md, découpée par séquence.
+# Les séquences « prise » sont des emplacements réservés : à remplacer par la prise Excel réelle
+# (type: capture ou video, avec ses encadrés) dès qu'elle est enregistrée. Rendu : ../tools/montage.py
+langue: en
+nom_fichier: actu-basics-f01-05-en-v01
+logo: ../brand/logo-dark-en.png
+sources:
+  interface: ../../../assets/01-interface-en.webp.webp
+textes:
+  prise_titre: REAL EXCEL TAKE TO INSERT — not simulated
+  prise_resultat: What the take must show
+  prise_note: 'Reserved slot: the action will be shown in Excel (EN) as soon as the take is recorded.'
+geometrie:
+  grille:
+  - 0
+  - 435
+  - 1893
+  - 1069
+  colonne_C:
+  - 190
+  - 435
+  - 269
+  - 1069
+  ligne_4:
+  - 0
+  - 530
+  - 1893
+  - 553
+  cellule_C4:
+  - 190
+  - 530
+  - 269
+  - 553
+  plage_A1_C4:
+  - 30
+  - 458
+  - 269
+  - 553
+sequences:
+- id: f01-05-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · LEVEL 1 · F01-05
+  titre: Organizing a worksheet
+  soustitre: Columns, panes, fill handle, table
+  duree_min: 5
+  fondu: 0
+- id: f01-05-01-carton
+  type: carton
+  surtitre: KEY IDEA
+  texte: A well-organised worksheet
+  detail: Clear headers · wide enough columns · consistent data.
+  voix: A well-organised worksheet is easier to read and less prone to errors. Headers should be clear, columns wide enough
+    and data consistent.
+- id: f01-05-02-cap-01
+  type: prise
+  prise: F01-05-CAP-01-en
+  action: Click a column letter, then a row number; hide a column, then unhide it.
+  resultat: The hidden column reappears with its data intact.
+  voix: 'Click a column letter or row number to select it. You can insert, delete, hide or resize it. Hiding does not mean
+    deleting: the data remains in the workbook.'
+- id: f01-05-03-cap-02
+  type: prise
+  prise: F01-05-CAP-02-en
+  action: Move the pointer to the right edge of a column header and double-click.
+  resultat: The column fits its longest content.
+  voix: To AutoFit a column, move the pointer to the right edge of its header and double-click.
+- id: f01-05-04-cap-03
+  type: prise
+  prise: F01-05-CAP-03-en
+  action: View > Freeze Panes > Freeze Top Row, then scroll.
+  resultat: The header stays visible while scrolling.
+  voix: If the worksheet is long, use View, then Freeze Panes, to keep the header visible while scrolling.
+- id: f01-05-05-cap-04
+  type: prise
+  prise: F01-05-CAP-04-en
+  action: Enter 1 and 2 in two cells, select both, drag the fill handle (close-up on the small square).
+  resultat: 'The series continues: 3, 4, 5…'
+  voix: 'The fill handle is the small square at the bottom-right corner of a selection. It can copy a value or formula and
+    extend some series. Enter 1 and 2 in two cells, select both and drag the fill handle: Excel extends the series. Always
+    check the result.'
+- id: f01-05-06-cap-05
+  type: prise
+  prise: F01-05-CAP-05-en
+  action: 'On a copy: Insert > Table (or Ctrl+T on Windows), confirm the range with headers.'
+  resultat: The range becomes an Excel table with headers and filters.
+  voix: On a copy of the workbook, convert the range into an Excel table using Insert, then Table, or Ctrl+T on Windows.
+- id: f01-05-99-fin
+  type: fin
+  texte: Continue with lesson F01-05 and its exercise.
+  lien: Actu-Basics Excel · Level 1 · Foundations
+  mentions:
+  - 'Microsoft Excel screenshots: Used with permission from Microsoft.'
+  duree_min: 6

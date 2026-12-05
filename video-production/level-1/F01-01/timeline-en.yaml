@@ -56,6 +56,7 @@ sequences:
   - id: f01-01-02-barre-titre
     type: capture
     source: interface
+    apres: 1.8
     voix: "At the top, the title bar shows the workbook name."
     camera:
       - {a: 0, cadre: plein}
@@ -70,6 +71,7 @@ sequences:
   - id: f01-01-03-ruban
     type: capture
     source: interface
+    apres: 1.8
     voix: "The ribbon groups commands into tabs such as Home, Insert, Formulas and Data."
     camera:
       - {a: 0, cadre: [250, -200, 1210, 340]}
@@ -107,6 +109,7 @@ sequences:
   - id: f01-01-04-zone-nom
     type: capture
     source: interface
+    apres: 1.8
     voix: "Below the ribbon, the Name Box displays the active cell address;"
     camera:
       - {a: 0, cadre: [0, 0, 960, 540]}
@@ -120,6 +123,7 @@ sequences:
   - id: f01-01-05-barre-formule
     type: capture
     source: interface
+    apres: 1.8
     voix: "the formula bar displays its content and lets you edit it."
     avant: 0.2
     camera:
@@ -133,6 +137,7 @@ sequences:
   - id: f01-01-06-grille
     type: capture
     source: interface
+    apres: 1.8
     voix: "The worksheet grid is where you work: columns use letters and rows use numbers."
     annotations:
       - {type: cadre, zone: grille, de: 0.3, a: "mot:columns-0.2", ecart: 0,
@@ -166,6 +171,7 @@ sequences:
   - id: f01-01-09-zone-nom-navigation
     type: capture
     source: interface
+    apres: 1.8
     voix: "You can also type a reference there to go directly to a cell or range."
     camera:
       - {a: 0, cadre: [0, 160, 800, 610]}
@@ -191,6 +197,7 @@ sequences:
   - id: f01-01-12-onglets-barre-etat
     type: capture
     source: interface
+    apres: 1.8
     voix: "At the bottom, sheet tabs let you switch worksheets and the status bar provides information depending on the context."
     camera:
       - {a: 0, cadre: [0, 0, 1914, 1077]}

@@ -1,0 +1,189 @@
+# Projet de montage éditable — F01-02 « Classeur, feuille, cellule et plage » / “Workbook, worksheet, cell and range” — édition FR.
+# Voix : copie exacte du script FR de F01-02-production-pack.md, découpée par séquence.
+# Les séquences « prise » sont des emplacements réservés : à remplacer par la prise Excel réelle
+# (type: capture ou video, avec ses encadrés) dès qu'elle est enregistrée. Rendu : ../tools/montage.py
+langue: fr
+nom_fichier: actu-basics-f01-02-fr-v01
+logo: ../brand/logo-dark-fr.png
+sources:
+  interface: ../../../assets/01-interface-fr.webp.webp
+textes:
+  prise_titre: PRISE EXCEL RÉELLE À INTÉGRER — non simulée
+  prise_resultat: Ce que la prise doit montrer
+  prise_note: 'Emplacement réservé : la manipulation sera montrée dans Excel (FR) dès que la prise sera enregistrée.'
+geometrie:
+  grille:
+  - 0
+  - 436
+  - 1896
+  - 1069
+  colonne_C:
+  - 239
+  - 436
+  - 342
+  - 1069
+  ligne_4:
+  - 0
+  - 531
+  - 1896
+  - 554
+  cellule_C4:
+  - 239
+  - 531
+  - 342
+  - 554
+  plage_A1_C4:
+  - 31
+  - 459
+  - 342
+  - 554
+sequences:
+- id: f01-02-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · NIVEAU 1 · F01-02
+  titre: Classeur, feuille, cellule et plage
+  soustitre: Les quatre notions de base
+  duree_min: 5
+  fondu: 0
+- id: f01-02-01-cap-01
+  type: prise
+  prise: F01-02-CAP-01-fr
+  action: 'Classeur .xlsx contenant plusieurs feuilles : onglets visibles en bas.'
+  resultat: Le nom du classeur dans la barre de titre et au moins trois onglets de feuilles.
+  voix: Dans Excel, distinguons quatre notions. Le classeur est le fichier, généralement enregistré au format .xlsx. Il peut
+    contenir plusieurs feuilles.
+- id: f01-02-02-notions
+  type: capture
+  source: interface
+  camera:
+  - a: 0
+    cadre: plein
+  - a: mot:cellule-0.3
+    cadre:
+    - 0
+    - 380
+    - 800
+    - 830
+    duree: 1.3
+  annotations:
+  - type: cadre
+    zone: grille
+    de: 0.3
+    a: mot:cellule-0.3
+    ecart: 0
+    etiquette: Grille de cellules
+    etiquette_pos:
+    - 960
+    - 760
+    ancre: mc
+  - type: cadre
+    zone: cellule_C4
+    de: mot:cellule+0.6
+    a: mot:plage-0.1
+    ecart: 3
+    etiquette: Une cellule
+    etiquette_pos:
+    - 420
+    - 650
+    ancre: tl
+    fleche: true
+  - type: bande
+    zone: plage_A1_C4
+    de: mot:plage-0.1
+    a: fin
+    etiquette: Une plage
+    etiquette_pos:
+    - 420
+    - 650
+    ancre: tl
+    fleche: true
+  voix: Chaque feuille possède une grille de cellules. Une cellule est une case à l’intersection d’une colonne et d’une ligne.
+    Une plage est un ensemble d’une ou plusieurs cellules.
+- id: f01-02-03-c4
+  type: capture
+  source: interface
+  camera:
+  - a: 0
+    cadre:
+    - 0
+    - 380
+    - 800
+    - 830
+  annotations:
+  - type: bande
+    zone: colonne_C
+    de: mot:colonne-0.1
+    a: fin
+  - type: bande
+    zone: ligne_4
+    de: mot:ligne-0.1
+    a: fin
+  - type: cadre
+    zone: cellule_C4
+    de: 0.4
+    a: fin
+    ecart: 3
+    etiquette: C4
+    sous_etiquette: colonne C + ligne 4
+    etiquette_pos:
+    - 420
+    - 650
+    ancre: tl
+    fleche: true
+  voix: L’adresse C4 désigne la colonne C et la ligne 4.
+- id: f01-02-04-plage
+  type: capture
+  source: interface
+  camera:
+  - a: 0
+    cadre:
+    - 0
+    - 380
+    - 800
+    - 830
+  apres: 1.6
+  annotations:
+  - type: bande
+    zone: plage_A1_C4
+    de: 0.4
+    a: fin
+  - type: cadre
+    zone: plage_A1_C4
+    de: 0.4
+    a: fin
+    ecart: 2
+    etiquette: A1:C4
+    sous_etiquette: 3 colonnes × 4 lignes = 12 cellules
+    etiquette_pos:
+    - 420
+    - 650
+    ancre: tl
+    fleche: true
+  voix: 'La plage A1:C4 commence en A1 et se termine en C4 : elle contient trois colonnes et quatre lignes, donc douze cellules.'
+- id: f01-02-05-cap-03
+  type: prise
+  prise: F01-02-CAP-03-fr
+  action: 'Feuille vierge : saisir A1 Produit, B1 Quantité, A2 Cahier, B2 12.'
+  resultat: 'Le mini-tableau A1:B2 complet : Produit, Quantité, Cahier, 12.'
+  voix: 'Construisons un mini-tableau : A1 Produit, B1 Quantité, A2 Cahier, B2 12.'
+- id: f01-02-06-cap-04
+  type: prise
+  prise: F01-02-CAP-04-fr
+  action: Sélectionner A1:B2 par glisser (zone de nom visible), puis cliquer sur + et renommer la nouvelle feuille Synthèse.
+  resultat: La plage A1:B2 sélectionnée, puis un onglet Synthèse.
+  voix: Sélectionnons A1:B2 et observons la plage dans la zone de nom. Ajoutons une feuille avec le bouton plus et renommons-la
+    Synthèse.
+- id: f01-02-07-cap-05
+  type: prise
+  prise: F01-02-CAP-05-fr
+  action: Sélectionner A1:G10 par glisser, zone de nom visible.
+  resultat: La plage A1:G10 sélectionnée (7 colonnes × 10 lignes).
+  voix: Pour pratiquer, sélectionnons A1:G10. La première cellule est A1, la dernière G10 ; la plage contient sept colonnes
+    et dix lignes, soit soixante-dix cellules.
+- id: f01-02-99-fin
+  type: fin
+  texte: Poursuivez avec la leçon F01-02 et son exercice.
+  lien: Actu-Basics Excel · Niveau 1 · Fondations
+  mentions:
+  - 'Captures d''écran Microsoft Excel : Used with permission from Microsoft.'
+  duree_min: 6

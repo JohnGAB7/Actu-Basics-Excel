@@ -1,0 +1,102 @@
+# Projet de montage éditable — F01-07 « Enregistrer, partager et imprimer » / “Saving, sharing and printing” — édition EN.
+# Voix : copie exacte du script EN de F01-07-production-pack.md, découpée par séquence.
+# Les séquences « prise » sont des emplacements réservés : à remplacer par la prise Excel réelle
+# (type: capture ou video, avec ses encadrés) dès qu'elle est enregistrée. Rendu : ../tools/montage.py
+langue: en
+nom_fichier: actu-basics-f01-07-en-v01
+logo: ../brand/logo-dark-en.png
+sources:
+  interface: ../../../assets/01-interface-en.webp.webp
+textes:
+  prise_titre: REAL EXCEL TAKE TO INSERT — not simulated
+  prise_resultat: What the take must show
+  prise_note: 'Reserved slot: the action will be shown in Excel (EN) as soon as the take is recorded.'
+geometrie:
+  grille:
+  - 0
+  - 435
+  - 1893
+  - 1069
+  colonne_C:
+  - 190
+  - 435
+  - 269
+  - 1069
+  ligne_4:
+  - 0
+  - 530
+  - 1893
+  - 553
+  cellule_C4:
+  - 190
+  - 530
+  - 269
+  - 553
+  plage_A1_C4:
+  - 30
+  - 458
+  - 269
+  - 553
+sequences:
+- id: f01-07-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · LEVEL 1 · F01-07
+  titre: Saving, sharing and printing
+  soustitre: Formats, naming, review, printing
+  duree_min: 5
+  fondu: 0
+- id: f01-07-01-carton
+  type: carton
+  surtitre: KEY IDEA
+  texte: Three steps finish a workbook
+  detail: Right format · clear name · review before sharing or printing.
+  voix: A workbook is not finished when the data has been entered. Save it in the right format, give it a clear name and review
+    it before sharing or printing.
+- id: f01-07-02-carton
+  type: carton
+  surtitre: FORMATS
+  texte: .xlsx · .xlsm · .csv
+  detail: '.xlsx: standard workbook. .xlsm: with VBA macros. .csv: text, one sheet, no formulas or formatting.'
+  voix: The common format is .xlsx. Use .xlsm for workbooks containing VBA macros. CSV stores tabular data as text, but does
+    not preserve multiple worksheets, formulas as formulas or workbook formatting.
+- id: f01-07-03-cap-01
+  type: prise
+  prise: F01-07-CAP-01-en
+  action: File > Save As, in a neutral folder; name Sales_Tracking_2026-01_v01.xlsx.
+  resultat: The File name field readable, no personal path visible.
+  voix: 'Use Save As to create a working copy and keep a clean source file. A clear name can include project, period and version:
+    Sales_Tracking_2026-01_v01.xlsx. Avoid names such as final_final2.'
+- id: f01-07-04-cap-02
+  type: prise
+  prise: F01-07-CAP-02-en
+  action: 'Review: sheet tabs, hidden columns or rows, comments, external links (Data > Edit Links).'
+  resultat: Each checklist item reviewed on screen.
+  voix: Before sharing, review worksheets, hidden data, comments, external links and confidential information. Share only
+    data you are authorised to share.
+- id: f01-07-05-cap-03
+  type: prise
+  prise: F01-07-CAP-03-en
+  action: 'Page Layout: orientation, margins, then set a print area.'
+  resultat: Orientation and margins chosen; print area set.
+  voix: To print, open Page Layout, check orientation and margins, set a print area if needed and review Print Preview.
+- id: f01-07-06-cap-04
+  type: prise
+  prise: F01-07-CAP-04-en
+  action: 'File > Print: preview; show a cut-off column, then the fix.'
+  resultat: Readable preview, no column cut off.
+  voix: Titles and columns must not be cut off.
+- id: f01-07-07-carton
+  type: carton
+  surtitre: CAPSTONE PROJECT
+  texte: Sales tracking — Level 1
+  detail: Headers · date/Euro/percentage formats · adjusted columns · table · instructions or summary sheet · .xlsx · Print
+    Preview checked.
+  voix: The capstone project is to keep headers, apply date/Euro/percentage formats, adjust columns, convert the range into
+    a table, add an instruction or summary worksheet, save as .xlsx and check Print Preview.
+- id: f01-07-99-fin
+  type: fin
+  texte: Continue with lesson F01-07 and its exercise.
+  lien: Actu-Basics Excel · Level 1 · Foundations
+  mentions:
+  - 'Microsoft Excel screenshots: Used with permission from Microsoft.'
+  duree_min: 6

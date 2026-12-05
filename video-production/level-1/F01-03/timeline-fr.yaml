@@ -1,0 +1,89 @@
+# Projet de montage éditable — F01-03 « Saisir et modifier des données » / “Entering and editing data” — édition FR.
+# Voix : copie exacte du script FR de F01-03-production-pack.md, découpée par séquence.
+# Les séquences « prise » sont des emplacements réservés : à remplacer par la prise Excel réelle
+# (type: capture ou video, avec ses encadrés) dès qu'elle est enregistrée. Rendu : ../tools/montage.py
+langue: fr
+nom_fichier: actu-basics-f01-03-fr-v01
+logo: ../brand/logo-dark-fr.png
+sources:
+  interface: ../../../assets/01-interface-fr.webp.webp
+textes:
+  prise_titre: PRISE EXCEL RÉELLE À INTÉGRER — non simulée
+  prise_resultat: Ce que la prise doit montrer
+  prise_note: 'Emplacement réservé : la manipulation sera montrée dans Excel (FR) dès que la prise sera enregistrée.'
+geometrie:
+  grille:
+  - 0
+  - 436
+  - 1896
+  - 1069
+  colonne_C:
+  - 239
+  - 436
+  - 342
+  - 1069
+  ligne_4:
+  - 0
+  - 531
+  - 1896
+  - 554
+  cellule_C4:
+  - 239
+  - 531
+  - 342
+  - 554
+  plage_A1_C4:
+  - 31
+  - 459
+  - 342
+  - 554
+sequences:
+- id: f01-03-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · NIVEAU 1 · F01-03
+  titre: Saisir et modifier des données
+  soustitre: Structure, saisie, modification, annulation
+  duree_min: 5
+  fondu: 0
+- id: f01-03-01-cap-01
+  type: prise
+  prise: F01-03-CAP-01-fr
+  action: 'Copie du classeur, feuille Donnees : encadrer les en-têtes (ligne 1), puis une ligne complète d''opération.'
+  resultat: En-têtes Date, Agence, Produit, Quantite, Prix unitaire (€), Remise (%), Commercial ; une ligne entière visible.
+  voix: Une liste fiable commence par une structure claire. Chaque colonne représente un champ, par exemple Date, Agence,
+    Produit, Quantité ou Prix unitaire. Chaque ligne représente une opération. La première ligne contient des en-têtes descriptifs.
+    Évitons les colonnes sans nom, les lignes vides au milieu des données et les cellules fusionnées dans la zone de données.
+- id: f01-03-02-cap-02
+  type: prise
+  prise: F01-03-CAP-02-fr
+  action: 'Feuille d''essai : saisir un texte, un nombre et une date ; valider avec Entrée, puis avec Tab.'
+  resultat: Entrée descend d'une cellule ; Tab avance d'une cellule vers la droite.
+  voix: Pour saisir une valeur, sélectionnons une cellule, tapons un texte, un nombre ou une date, puis validons avec Entrée.
+    Tab valide également et avance vers la droite.
+- id: f01-03-03-cap-03
+  type: prise
+  prise: F01-03-CAP-03-fr
+  action: Remplacer une valeur en tapant par-dessus, puis la modifier dans la barre de formule ; montrer F2 sous Windows.
+  resultat: La nouvelle valeur dans la cellule et dans la barre de formule.
+  voix: Pour modifier une valeur, sélectionnons la cellule et saisissons la nouvelle valeur, ou utilisons la barre de formule.
+    Sous Windows, F2 permet souvent de modifier directement la cellule ; le raccourci peut varier sur Mac et sur le Web.
+- id: f01-03-04-carton
+  type: carton
+  surtitre: ANNULER
+  texte: 'Annuler : Ctrl+Z sous Windows'
+  detail: Le raccourci peut varier sur Mac et sur le Web.
+  voix: Si une action vient d'être faite par erreur, Annuler, ou Ctrl+Z sous Windows, permet de revenir en arrière.
+- id: f01-03-05-cap-04
+  type: prise
+  prise: F01-03-CAP-04-fr
+  action: 'Feuille Donnees, ligne Liège / Stylo : quantité 45, taper 46, Entrée, puis Ctrl+Z.'
+  resultat: La quantité passe de 45 à 46, puis revient à 45 après Ctrl+Z.
+  voix: 'Pratiquons : dans la feuille Donnees, retrouvons la ligne Liège et Stylo. La quantité est 45. Remplaçons-la temporairement
+    par 46, puis faisons Ctrl+Z. Elle doit revenir à 45.'
+- id: f01-03-99-fin
+  type: fin
+  texte: Poursuivez avec la leçon F01-03 et son exercice.
+  lien: Actu-Basics Excel · Niveau 1 · Fondations
+  mentions:
+  - 'Captures d''écran Microsoft Excel : Used with permission from Microsoft.'
+  duree_min: 6

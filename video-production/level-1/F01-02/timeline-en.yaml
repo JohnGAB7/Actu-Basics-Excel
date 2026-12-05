@@ -1,0 +1,187 @@
+# Projet de montage éditable — F01-02 « Classeur, feuille, cellule et plage » / “Workbook, worksheet, cell and range” — édition EN.
+# Voix : copie exacte du script EN de F01-02-production-pack.md, découpée par séquence.
+# Les séquences « prise » sont des emplacements réservés : à remplacer par la prise Excel réelle
+# (type: capture ou video, avec ses encadrés) dès qu'elle est enregistrée. Rendu : ../tools/montage.py
+langue: en
+nom_fichier: actu-basics-f01-02-en-v01
+logo: ../brand/logo-dark-en.png
+sources:
+  interface: ../../../assets/01-interface-en.webp.webp
+textes:
+  prise_titre: REAL EXCEL TAKE TO INSERT — not simulated
+  prise_resultat: What the take must show
+  prise_note: 'Reserved slot: the action will be shown in Excel (EN) as soon as the take is recorded.'
+geometrie:
+  grille:
+  - 0
+  - 435
+  - 1893
+  - 1069
+  colonne_C:
+  - 190
+  - 435
+  - 269
+  - 1069
+  ligne_4:
+  - 0
+  - 530
+  - 1893
+  - 553
+  cellule_C4:
+  - 190
+  - 530
+  - 269
+  - 553
+  plage_A1_C4:
+  - 30
+  - 458
+  - 269
+  - 553
+sequences:
+- id: f01-02-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · LEVEL 1 · F01-02
+  titre: Workbook, worksheet, cell and range
+  soustitre: The four basic concepts
+  duree_min: 5
+  fondu: 0
+- id: f01-02-01-cap-01
+  type: prise
+  prise: F01-02-CAP-01-en
+  action: 'An .xlsx workbook with several worksheets: sheet tabs visible at the bottom.'
+  resultat: The workbook name in the title bar and at least three sheet tabs.
+  voix: In Excel, distinguish four concepts. A workbook is the file, usually saved as .xlsx. It can contain several worksheets.
+- id: f01-02-02-notions
+  type: capture
+  source: interface
+  camera:
+  - a: 0
+    cadre: plein
+  - a: mot:cell-0.3
+    cadre:
+    - 0
+    - 380
+    - 800
+    - 830
+    duree: 1.3
+  annotations:
+  - type: cadre
+    zone: grille
+    de: 0.3
+    a: mot:cell-0.3
+    ecart: 0
+    etiquette: Grid of cells
+    etiquette_pos:
+    - 960
+    - 760
+    ancre: mc
+  - type: cadre
+    zone: cellule_C4
+    de: mot:cell+0.6
+    a: mot:range-0.1
+    ecart: 3
+    etiquette: One cell
+    etiquette_pos:
+    - 420
+    - 650
+    ancre: tl
+    fleche: true
+  - type: bande
+    zone: plage_A1_C4
+    de: mot:range-0.1
+    a: fin
+    etiquette: A range
+    etiquette_pos:
+    - 420
+    - 650
+    ancre: tl
+    fleche: true
+  voix: Each worksheet has a grid of cells. A cell is one location at the intersection of a column and a row. A range is one
+    or more cells considered together.
+- id: f01-02-03-c4
+  type: capture
+  source: interface
+  camera:
+  - a: 0
+    cadre:
+    - 0
+    - 380
+    - 800
+    - 830
+  annotations:
+  - type: bande
+    zone: colonne_C
+    de: mot:column-0.1
+    a: fin
+  - type: bande
+    zone: ligne_4
+    de: mot:row-0.1
+    a: fin
+  - type: cadre
+    zone: cellule_C4
+    de: 0.4
+    a: fin
+    ecart: 3
+    etiquette: C4
+    sous_etiquette: column C + row 4
+    etiquette_pos:
+    - 420
+    - 650
+    ancre: tl
+    fleche: true
+  voix: Address C4 means column C and row 4.
+- id: f01-02-04-plage
+  type: capture
+  source: interface
+  camera:
+  - a: 0
+    cadre:
+    - 0
+    - 380
+    - 800
+    - 830
+  apres: 1.6
+  annotations:
+  - type: bande
+    zone: plage_A1_C4
+    de: 0.4
+    a: fin
+  - type: cadre
+    zone: plage_A1_C4
+    de: 0.4
+    a: fin
+    ecart: 2
+    etiquette: A1:C4
+    sous_etiquette: 3 columns × 4 rows = 12 cells
+    etiquette_pos:
+    - 420
+    - 650
+    ancre: tl
+    fleche: true
+  voix: 'Range A1:C4 starts at A1 and ends at C4: it contains three columns and four rows, which gives twelve cells.'
+- id: f01-02-05-cap-03
+  type: prise
+  prise: F01-02-CAP-03-en
+  action: 'Blank sheet: enter A1 Product, B1 Quantity, A2 Notebook, B2 12.'
+  resultat: 'The complete small table A1:B2: Product, Quantity, Notebook, 12.'
+  voix: 'Let''s build a small table: A1 Product, B1 Quantity, A2 Notebook, B2 12.'
+- id: f01-02-06-cap-04
+  type: prise
+  prise: F01-02-CAP-04-en
+  action: Drag-select A1:B2 (Name Box visible), then click + and rename the new sheet Summary.
+  resultat: Range A1:B2 selected, then a Summary tab.
+  voix: Select A1:B2 and inspect the range in the Name Box. Add a worksheet with the plus button and rename it Summary.
+- id: f01-02-07-cap-05
+  type: prise
+  prise: F01-02-CAP-05-en
+  action: Drag-select A1:G10 with the Name Box visible.
+  resultat: Range A1:G10 selected (7 columns × 10 rows).
+  voix: Now practise by selecting A1:G10. The first cell is A1, the last is G10; the range contains seven columns and ten
+    rows, for a total of seventy cells.
+- id: f01-02-99-fin
+  type: fin
+  texte: Continue with lesson F01-02 and its exercise.
+  lien: Actu-Basics Excel · Level 1 · Foundations
+  mentions:
+  - 'Microsoft Excel screenshots: Used with permission from Microsoft.'
+  duree_min: 6

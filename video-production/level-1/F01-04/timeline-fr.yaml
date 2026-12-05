@@ -1,0 +1,89 @@
+# Projet de montage éditable — F01-04 « Types de données et formats » / “Data types and number formats” — édition FR.
+# Voix : copie exacte du script FR de F01-04-production-pack.md, découpée par séquence.
+# Les séquences « prise » sont des emplacements réservés : à remplacer par la prise Excel réelle
+# (type: capture ou video, avec ses encadrés) dès qu'elle est enregistrée. Rendu : ../tools/montage.py
+langue: fr
+nom_fichier: actu-basics-f01-04-fr-v01
+logo: ../brand/logo-dark-fr.png
+sources:
+  interface: ../../../assets/01-interface-fr.webp.webp
+textes:
+  prise_titre: PRISE EXCEL RÉELLE À INTÉGRER — non simulée
+  prise_resultat: Ce que la prise doit montrer
+  prise_note: 'Emplacement réservé : la manipulation sera montrée dans Excel (FR) dès que la prise sera enregistrée.'
+geometrie:
+  grille:
+  - 0
+  - 436
+  - 1896
+  - 1069
+  colonne_C:
+  - 239
+  - 436
+  - 342
+  - 1069
+  ligne_4:
+  - 0
+  - 531
+  - 1896
+  - 554
+  cellule_C4:
+  - 239
+  - 531
+  - 342
+  - 554
+  plage_A1_C4:
+  - 31
+  - 459
+  - 342
+  - 554
+sequences:
+- id: f01-04-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · NIVEAU 1 · F01-04
+  titre: Types de données et formats
+  soustitre: Valeur stockée et affichage
+  duree_min: 5
+  fondu: 0
+- id: f01-04-01-carton
+  type: carton
+  surtitre: À RETENIR
+  texte: Valeur stockée ≠ affichage
+  detail: '0,15 peut s''afficher 0,15 ou 15 % : le format change la présentation.'
+  voix: Dans Excel, la valeur stockée dans une cellule et son affichage sont deux choses différentes. La valeur numérique
+    0,15 peut apparaître comme 0,15 ou comme 15 % avec le format Pourcentage. Le format modifie la présentation, pas automatiquement
+    la valeur stockée.
+- id: f01-04-02-cap-02
+  type: prise
+  prise: F01-04-CAP-02-fr
+  action: Ouvrir la liste des formats (Accueil > Nombre) et parcourir Standard, Nombre, Monétaire, Pourcentage, Date, Texte.
+  resultat: La liste des formats ouverte, chaque format lisible.
+  voix: Les formats courants sont Standard, Nombre, Monétaire, Pourcentage, Date et Texte.
+- id: f01-04-03-cap-01
+  type: prise
+  prise: F01-04-CAP-01-fr
+  action: Saisir 0,05 puis appliquer Pourcentage ; saisir 5 puis appliquer Pourcentage. Barre de formule visible.
+  resultat: 0,05 affiché 5 % ; 5 affiché 500 % ; les valeurs réelles visibles dans la barre de formule.
+  voix: 'Attention au piège du pourcentage : une remise de 5 % correspond généralement à 0,05. Si nous saisissons 5 puis appliquons
+    le format Pourcentage, Excel affiche 500 %. Pour obtenir 5 %, saisissons directement 5 % ou saisissons 0,05 puis appliquons
+    le format Pourcentage.'
+- id: f01-04-04-cap-03
+  type: prise
+  prise: F01-04-CAP-03-fr
+  action: 'Feuille Donnees : appliquer Date à la colonne A, Monétaire en euros à E, Pourcentage à F.'
+  resultat: Dates, prix en euros et remises en pourcentage affichés correctement.
+  voix: Dans le jeu de données, la colonne A contient les dates, la colonne E les prix unitaires en euros et la colonne F
+    les remises. Appliquons le format Date à A, Monétaire en euros à E et Pourcentage à F.
+- id: f01-04-05-carton
+  type: carton
+  surtitre: ATTENTION
+  texte: Paramètres régionaux
+  detail: Ils peuvent changer le séparateur décimal, les séparateurs de formules et les noms de fonctions.
+  voix: Les paramètres régionaux peuvent changer le séparateur décimal, les séparateurs de formules et les noms de fonctions.
+- id: f01-04-99-fin
+  type: fin
+  texte: Poursuivez avec la leçon F01-04 et son exercice.
+  lien: Actu-Basics Excel · Niveau 1 · Fondations
+  mentions:
+  - 'Captures d''écran Microsoft Excel : Used with permission from Microsoft.'
+  duree_min: 6
