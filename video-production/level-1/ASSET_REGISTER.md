@@ -6,12 +6,16 @@ Ce registre est le manifeste des prises sources à enregistrer avant le montage.
 - Capture Excel Desktop FR : 1914×1135, classeur vierge, cellule A1 sélectionnée. À utiliser comme plan général de l'édition française de F01-01.
 - Capture Excel Desktop EN : 1910×1136, classeur vierge, cellule A1 sélectionnée. À utiliser comme plan général de l'édition anglaise de F01-01.
 - Elles montrent les interfaces réellement localisées et les principales zones d'Excel. Ne pas les confondre avec les prises vidéo des interactions (B3, saisie de texte, sélection D5). Garder le français dans la version FR et l'anglais dans la version EN.
-- Les fichiers image originaux doivent être ajoutés au dossier `video-production/level-1/assets/captures-excel/{fr,en}/` avant que Claude ne lance le montage, afin que les liens de ressources soient accessibles depuis le dépôt.
+- **Les deux fichiers sont déjà présents et vérifiés** à la racine du dossier `assets/` du dépôt, sur la branche de production :
+  - FR : [`assets/01-interface-fr.webp.webp`](../../assets/01-interface-fr.webp.webp) — 1914 × 1135 px.
+  - EN : [`assets/01-interface-en.webp.webp`](../../assets/01-interface-en.webp.webp) — 1910 × 1136 px.
+- Le double suffixe `.webp.webp` est le nom réel des fichiers actuellement dans GitHub : conserver ces noms exacts lors du montage, ou demander une normalisation explicite avant de les renommer. Ne pas chercher des copies dans un sous-dossier `video-production/level-1/assets/captures-excel/`.
+- Ces images fixes servent de plan général d'ouverture de F01-01 ; les manipulations et captures animées listées ci-dessous restent à enregistrer.
 
 | ID | Prise | Contenu / résultat à obtenir | Fichier FR / EN |
 |---|---|---|---|
-| F01-01 | REF-01 | Capture fixe Excel FR fournie par John, plan général | `captures-excel/fr/excel-interface-fr-reference.webp` |
-| F01-01 | REF-02 | Capture fixe Excel EN fournie par John, plan général | `captures-excel/en/excel-interface-en-reference.webp` |
+| F01-01 | REF-01 | Capture fixe Excel FR fournie par John, plan général | `assets/01-interface-fr.webp.webp` |
+| F01-01 | REF-02 | Capture fixe Excel EN fournie par John, plan général | `assets/01-interface-en.webp.webp` |
 | F01-01 | CAP-01 | Vue générale animée des sept zones, classeur vierge | `F01-01-CAP-01-fr/en.mp4` |
 | F01-01 | CAP-02 | Ruban et onglets utiles ; zoom sur groupes Police/Alignement/Nombre | `F01-01-CAP-02-fr/en.mp4` |
 | F01-01 | CAP-03 | Sélection B3 ; colonne B et ligne 3 visibles | `F01-01-CAP-03-fr/en.mp4` |
