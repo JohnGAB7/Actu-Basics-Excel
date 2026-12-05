@@ -168,11 +168,13 @@ function testDedicatedStudySheets() {
       assert.ok(!html.includes("data-language") && !html.includes("study-sheets.js"), "Study sheets must not translate dynamically");
       assert.ok(html.includes("ui-crosswalk"), "Every study sheet must include a terminology crosswalk");
       const imageTags = html.match(/<img\b[^>]*>/g) || [];
-      assert.equal(imageTags.length, i === 7 ? 2 : 1, "Each language sheet must use its own lesson visual(s)");
+      assert.equal(imageTags.length, i === 7 ? 3 : 2, "Each language sheet must include its lesson visual and annotated interface guide(s)");
       for (const tag of imageTags) {
-        assert.ok(tag.includes("../assets/study-sheets/") && tag.includes("-" + language + ".svg"), "Image path must match sheet language");
+        const authenticCapture = i === 1 && tag.includes("../assets/01-interface-" + language + ".webp");
+        if (!authenticCapture) assert.ok(tag.includes("../assets/study-sheets/") && tag.includes("-" + language + ".svg"), "Image path must match sheet language");
         assert.ok(/\balt="[^"]+"/.test(tag), "Every diagram needs language-specific alt text");
       }
+      assert.ok(html.includes("visual-guide-" + String(i).padStart(2, "0") + "-" + language + ".svg"), "Every sheet must include its localized annotated interface guide");
     }
     if (i < 7) {
       const frSvg = read("assets/study-sheets/" + String(i).padStart(2, "0") + "-study-fr.svg");
