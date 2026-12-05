@@ -1,0 +1,116 @@
+# Narration Chatterbox (voix Actu-Basics) des vidéos Excel Niveau 1.
+# Choix de JG du 5/12/2026 : Chatterbox en français et en anglais, mêmes réglages que la chaîne ACTU-BASICS.
+# Ne publie rien et ne modifie pas le site : produit seulement des artefacts WAV téléchargeables
+# (une tâche par timeline et par langue). Les phrases déjà synthétisées sont reprises du cache.
+name: Voix vidéos Niveau 1
+
+on:
+  push:
+    branches:
+      - "claude/**"
+      - "video/**"
+    paths:
+      - "video-production/level-1/**/timeline-*.yaml"
+      - "video-production/level-1/voix/**"
+      - "video-production/level-1/tools/voix_chatterbox.py"
+      - "video-production/level-1/tools/lecture_excel.py"
+      - ".github/workflows/voix-niveau1.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: voix-niveau1-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    outputs:
+      timelines: ${{ steps.l.outputs.timelines }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: |
+          T=$(ls video-production/level-1/F01-*/timeline-*.yaml | python3 -c 'import json,sys; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+          echo "timelines=$T" >> "$GITHUB_OUTPUT"
+          echo "$T"
+
+  voix:
+    needs: liste
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        timeline: ${{ fromJSON(needs.liste.outputs.timelines) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nom de la tâche
+        id: n
+        run: |
+          f="${{ matrix.timeline }}"
+          lecon=$(basename "$(dirname "$f")"); langue=$(basename "$f" .yaml | sed 's/timeline-//')
+          echo "nom=$lecon-$langue" >> "$GITHUB_OUTPUT"
+          echo "langue=$langue" >> "$GITHUB_OUTPUT"
+      - name: Outils système
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kokoro (référence de timbre seulement)
+        run: pip install -q kokoro-onnx==0.5.0 numpy pyyaml
+      - name: Modèles Kokoro (cache)
+        uses: actions/cache@v4
+        with:
+          path: ~/kokoro
+          key: kokoro-v1.0
+      - name: Téléchargement vérifié des modèles Kokoro
+        run: |
+          mkdir -p ~/kokoro
+          python3 - <<'EOF'
+          import hashlib, urllib.request, yaml, pathlib
+          conf = yaml.safe_load(open("video-production/level-1/voix/voix.yaml", encoding="utf-8"))
+          d = pathlib.Path.home() / "kokoro"
+          for nom, info in conf["kokoro_telechargements"].items():
+              f = d / nom
+              if not f.exists() or hashlib.sha256(f.read_bytes()).hexdigest() != info["sha256"]:
+                  urllib.request.urlretrieve(info["url"], f)
+              assert hashlib.sha256(f.read_bytes()).hexdigest() == info["sha256"], nom
+              print("ok", nom)
+          EOF
+      - name: Référence de timbre
+        run: python3 video-production/level-1/tools/voix_chatterbox.py reference --langue ${{ steps.n.outputs.langue }} --modeles ~/kokoro --sortie /tmp/reference.wav
+      - uses: actions/setup-python@v5
+        id: py311
+        with:
+          python-version: "3.11"
+          update-environment: false
+      - name: Modèle Chatterbox (cache Hugging Face)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-hf-v3
+      - name: Chatterbox (processeur, licence MIT)
+        run: |
+          "${{ steps.py311.outputs.python-path }}" -m venv /tmp/venv-chatterbox
+          /tmp/venv-chatterbox/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          /tmp/venv-chatterbox/bin/pip install -q "git+https://github.com/resemble-ai/chatterbox.git"
+      - name: Cache des phrases déjà synthétisées
+        uses: actions/cache@v4
+        with:
+          path: .cache-voix
+          key: voix-${{ steps.n.outputs.nom }}-${{ hashFiles(matrix.timeline, 'video-production/level-1/voix/voix.yaml', 'video-production/level-1/tools/lecture_excel.py') }}
+          restore-keys: voix-${{ steps.n.outputs.nom }}-
+      - name: Synthèse
+        run: |
+          python3 video-production/level-1/tools/voix_chatterbox.py synthese "${{ matrix.timeline }}" \
+            --reference /tmp/reference.wav --python-chatterbox /tmp/venv-chatterbox/bin/python \
+            --sortie "sortie/${{ steps.n.outputs.nom }}" --cache .cache-voix
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voix-${{ steps.n.outputs.nom }}
+          path: sortie/${{ steps.n.outputs.nom }}
+          retention-days: 30

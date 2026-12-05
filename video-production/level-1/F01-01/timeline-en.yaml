@@ -1,0 +1,242 @@
+# Projet de montage éditable — F01-01 « Découvrir l'interface d'Excel » — ENGLISH edition.
+# Rendu : python3 ../tools/montage.py timeline-fr.yaml --sortie <dossier> [--voix <dossier WAV>]
+# Texte de la voix : copie exacte du script EN de F01-01-production-pack.md, découpé par séquence.
+# Coordonnées : pixels de la capture source assets/01-interface-en.webp.webp (1910 × 1136),
+# mesurées sur l'image (lignes de grille, séparateurs de groupes) puis vérifiées sur controle/geometrie-*.png.
+langue: en
+nom_fichier: actu-basics-f01-01-en-v01
+logo: ../brand/logo-dark-en.png
+sources:
+  interface: ../../../assets/01-interface-en.webp.webp   # official EN capture supplied by John
+
+textes:
+  prise_titre: "REAL EXCEL TAKE TO INSERT — not simulated"
+  prise_resultat: "What the take must show"
+  prise_note: "Reserved slot: the action will be shown in Excel (EN) as soon as the take is recorded."
+
+geometrie:
+  barre_titre:     [0, 0, 1910, 55]
+  nom_classeur:    [357, 12, 467, 40]
+  ruban:           [3, 58, 1906, 219]
+  onglet_accueil:  [76, 63, 132, 92]
+  onglet_insertion: [145, 63, 199, 92]
+  onglet_formules: [329, 63, 409, 92]
+  onglet_donnees:  [422, 63, 468, 92]
+  groupe_police:   [136, 98, 425, 216]
+  groupe_alignement: [428, 98, 788, 216]
+  groupe_nombre:   [791, 98, 988, 216]
+  zone_nom:        [6, 229, 134, 259]
+  barre_formule:   [157, 228, 1906, 427]
+  cellule_A1:      [30, 458, 109, 481]
+  grille:          [0, 435, 1893, 1069]
+  entetes_colonnes: [30, 435, 1893, 457]
+  entetes_lignes:  [0, 458, 29, 1069]
+  colonne_B:       [110, 435, 189, 1069]
+  ligne_3:         [0, 506, 1893, 529]
+  cellule_B3:      [110, 506, 189, 529]
+  onglet_feuille:  [137, 1069, 210, 1104]
+  barre_etat:      [0, 1109, 1910, 1136]
+
+sequences:
+  - id: f01-01-00-titre
+    type: titre
+    surtitre: "ACTU-BASICS EXCEL · LEVEL 1 · F01-01"
+    titre: "Discover the Excel interface"
+    soustitre: "The seven landmarks of the screen"
+    duree_min: 5
+    fondu: 0
+
+  - id: f01-01-01-bienvenue
+    type: capture
+    source: interface
+    voix: "Welcome to Actu-Basics Excel. Before entering data or calculating, let's understand the screen."
+    derive: 0.03
+    fondu: 0.6
+
+  - id: f01-01-02-barre-titre
+    type: capture
+    source: interface
+    voix: "At the top, the title bar shows the workbook name."
+    camera:
+      - {a: 0, cadre: plein}
+      - {a: 0.1, cadre: [0, -220, 1914, 857], duree: 1.2}
+      - {a: "mot:workbook-0.3", cadre: [250, -200, 1210, 340], duree: 1.4}
+    annotations:
+      - {type: cadre, zone: barre_titre, de: 0.5, a: "mot:workbook-0.2", ecart: 2,
+         etiquette: "Title bar", etiquette_pos: [957, -115], ancre: mc, fleche: true}
+      - {type: cadre, zone: nom_classeur, de: "mot:workbook+0.8", a: fin, focus: true,
+         etiquette: "Workbook name", etiquette_pos: [412, -110], ancre: mc, fleche: true}
+
+  - id: f01-01-03-ruban
+    type: capture
+    source: interface
+    voix: "The ribbon groups commands into tabs such as Home, Insert, Formulas and Data."
+    camera:
+      - {a: 0, cadre: [250, -200, 1210, 340]}
+      - {a: 0.1, cadre: [0, -220, 1914, 857], duree: 1.2}
+      - {a: "mot:into-0.3", cadre: [0, -180, 960, 360], duree: 1.2}
+    annotations:
+      - {type: cadre, zone: ruban, de: 0.4, a: "mot:into-0.3", ecart: 2,
+         etiquette: "Ribbon", etiquette_pos: [900, 290], ancre: tl, fleche: true}
+      - {type: cadre, zone: onglet_accueil, de: "mot:home-0.15", a: "mot:insert-0.15",
+         etiquette: "Ribbon tabs", etiquette_pos: [480, -95], ancre: mc}
+      - {type: cadre, zone: onglet_insertion, de: "mot:insert-0.15", a: "mot:formulas-0.15",
+         etiquette: "Ribbon tabs", etiquette_pos: [480, -95], ancre: mc}
+      - {type: cadre, zone: onglet_formules, de: "mot:formulas-0.15", a: "mot:data-0.15",
+         etiquette: "Ribbon tabs", etiquette_pos: [480, -95], ancre: mc}
+      - {type: cadre, zone: onglet_donnees, de: "mot:data-0.15", a: fin,
+         etiquette: "Ribbon tabs", etiquette_pos: [480, -95], ancre: mc}
+
+  # Pack F01-01, storyboard : « cadres précis sur onglets puis groupes Police/Alignement/Nombre ».
+  # Le script voix ne nomme pas ces groupes : plan court sans voix, libellés à l'écran.
+  - id: f01-01-03b-groupes
+    type: capture
+    source: interface
+    duree_min: 7.4
+    camera:
+      - {a: 0, cadre: [0, -180, 960, 360]}
+      - {a: 0, cadre: [0, 0, 960, 540], duree: 1.0}
+    annotations:
+      - {type: cadre, zone: groupe_police, de: 1.0, a: 3.1,
+         etiquette: "Font group", etiquette_pos: [280, 300], ancre: tc, fleche: true}
+      - {type: cadre, zone: groupe_alignement, de: 3.1, a: 5.2,
+         etiquette: "Alignment group", etiquette_pos: [608, 300], ancre: tc, fleche: true}
+      - {type: cadre, zone: groupe_nombre, de: 5.2, a: fin,
+         etiquette: "Number group", etiquette_pos: [890, 300], ancre: tc, fleche: true}
+
+  - id: f01-01-04-zone-nom
+    type: capture
+    source: interface
+    voix: "Below the ribbon, the Name Box displays the active cell address;"
+    camera:
+      - {a: 0, cadre: [0, 0, 960, 540]}
+      - {a: 0.2, cadre: [0, 160, 800, 610], duree: 1.3}
+    annotations:
+      - {type: cadre, zone: zone_nom, de: "mot:name-0.1", a: fin, focus: true,
+         etiquette: "Name Box", sous_etiquette: "active cell address: A1",
+         etiquette_pos: [300, 300], ancre: tl, fleche: true}
+      - {type: cadre, zone: cellule_A1, de: "mot:active-0.2", a: fin, ecart: 3}
+
+  - id: f01-01-05-barre-formule
+    type: capture
+    source: interface
+    voix: "the formula bar displays its content and lets you edit it."
+    avant: 0.2
+    camera:
+      - {a: 0, cadre: [0, 160, 800, 610]}
+      - {a: 0.1, cadre: [0, 0, 1914, 1077], duree: 1.2}
+    annotations:
+      - {type: cadre, zone: barre_formule, de: 0.4, a: fin, focus: true, ecart: 2,
+         etiquette: "Formula bar", sous_etiquette: "active cell content (empty here)",
+         etiquette_pos: [1032, 330], ancre: mc}
+
+  - id: f01-01-06-grille
+    type: capture
+    source: interface
+    voix: "The worksheet grid is where you work: columns use letters and rows use numbers."
+    annotations:
+      - {type: cadre, zone: grille, de: 0.3, a: "mot:columns-0.2", ecart: 0,
+         etiquette: "Worksheet grid", etiquette_pos: [960, 760], ancre: mc}
+      - {type: bande, zone: entetes_colonnes, de: "mot:columns-0.1", a: "mot:rows-0.1",
+         etiquette: "Columns: A, B, C…", etiquette_pos: [700, 560], ancre: tl, fleche: true, zone_fleche: entetes_colonnes}
+      - {type: bande, zone: entetes_lignes, de: "mot:rows-0.1", a: fin,
+         etiquette: "Rows: 1, 2, 3…", etiquette_pos: [260, 760], ancre: tl, fleche: true}
+
+  - id: f01-01-07-intersection
+    type: capture
+    source: interface
+    voix: "Their intersection forms a cell."
+    apres: 2.0
+    camera:
+      - {a: 0, cadre: [0, 0, 1914, 1077]}
+      - {a: 0.1, cadre: [0, 380, 800, 830], duree: 1.3}
+    annotations:
+      - {type: bande, zone: colonne_B, de: 0.8, a: fin}
+      - {type: bande, zone: ligne_3, de: 1.3, a: fin}
+      - {type: cadre, zone: cellule_B3, de: "mot:cell", a: fin, ecart: 3,
+         etiquette: "Cell B3", sous_etiquette: "column B + row 3", etiquette_pos: [330, 600], ancre: tl, fleche: true}
+
+  - id: f01-01-08-cap03-selection-b3
+    type: prise
+    prise: "F01-01-CAP-03-en"
+    action: "Excel EN, blank workbook: click cell B3. Column B and row 3 visible."
+    resultat: "B3 has the green border; the Name Box displays B3."
+    voix: "Select B3: column B and row 3 meet here. The Name Box displays B3."
+
+  - id: f01-01-09-zone-nom-navigation
+    type: capture
+    source: interface
+    voix: "You can also type a reference there to go directly to a cell or range."
+    camera:
+      - {a: 0, cadre: [0, 160, 800, 610]}
+    annotations:
+      - {type: cadre, zone: zone_nom, de: 0.3, a: fin, focus: true,
+         etiquette: "Name Box", sous_etiquette: "type a reference to go there",
+         etiquette_pos: [300, 300], ancre: tl, fleche: true}
+
+  - id: f01-01-10-cap04-saisie-bonjour
+    type: prise
+    prise: "F01-01-CAP-04-en"
+    action: "Select B3, type Hello, press Enter: the selection moves down to B4."
+    resultat: "Hello is in B3; the active cell becomes B4."
+    voix: "Type Hello in B3 and press Enter. Excel will usually move the selection to the next cell."
+
+  - id: f01-01-11-cap05-barre-formule-bonjour
+    type: prise
+    prise: "F01-01-CAP-05-en"
+    action: "Click B3 again and keep the formula bar visible."
+    resultat: "Name Box: B3. Formula bar: Hello. Hello visible in the cell."
+    voix: "Select B3 again: Hello appears in the cell and in the formula bar."
+
+  - id: f01-01-12-onglets-barre-etat
+    type: capture
+    source: interface
+    voix: "At the bottom, sheet tabs let you switch worksheets and the status bar provides information depending on the context."
+    camera:
+      - {a: 0, cadre: [0, 0, 1914, 1077]}
+      - {a: 0.2, cadre: [0, 620, 1000, 1182.5], duree: 1.3}
+    annotations:
+      - {type: cadre, zone: onglet_feuille, de: "mot:tabs-0.1", a: "mot:status-0.2", focus: true,
+         etiquette: "Sheet tab", etiquette_pos: [330, 900], ancre: tl, fleche: true}
+      - {type: cadre, zone: barre_etat, de: "mot:status-0.1", a: fin, ecart: 1, focus: true,
+         etiquette: "Status bar", etiquette_pos: [560, 900], ancre: tl, fleche: true}
+
+  # D5 : prévu par le storyboard du pack et par ASSET_REGISTER (CAP-06), sans phrase dans le script voix.
+  - id: f01-01-13-a-vous-d5
+    type: carton
+    surtitre: "YOUR TURN"
+    texte: "Select cell D5."
+    detail: "Look at the Name Box: it should display D5."
+    duree_min: 6
+    compte_a_rebours: true
+
+  - id: f01-01-14-cap06-d5
+    type: prise
+    prise: "F01-01-CAP-06-en"
+    action: "Click D5, then show the Name Box, the sheet tabs and the status bar."
+    resultat: "The Name Box displays D5."
+    duree_min: 5
+
+  - id: f01-01-15-recap
+    type: capture
+    source: interface
+    voix: "Remember the seven landmarks: title bar, ribbon, Name Box, formula bar, worksheet grid, sheet tabs and status bar."
+    apres: 2.5
+    camera:
+      - {a: 0, cadre: [-127, -30, 2042, 1190], duree: 1.0}
+    annotations:
+      - {type: pastille, texte: 1, point: [600, 27], rayon: 22, zone: barre_titre, de: "mot:title-0.1", a: fin}
+      - {type: pastille, texte: 2, point: [1855, 150], rayon: 22, zone: ruban, de: "mot:ribbon-0.1", a: fin}
+      - {type: pastille, texte: 3, point: [70, 320], rayon: 22, zone: zone_nom, de: "mot:name-0.1", a: fin}
+      - {type: pastille, texte: 4, point: [700, 330], rayon: 22, zone: barre_formule, de: "mot:formula-0.1", a: fin}
+      - {type: pastille, texte: 5, point: [1000, 760], rayon: 22, zone: grille, de: "mot:grid-0.1", a: fin}
+      - {type: pastille, texte: 6, point: [345, 1088], rayon: 22, zone: onglet_feuille, de: "mot:tabs-0.1", a: fin}
+      - {type: pastille, texte: 7, point: [640, 1162], rayon: 22, zone: barre_etat, de: "mot:status-0.1", a: fin}
+
+  - id: f01-01-16-fin
+    type: fin
+    texte: "Continue with lesson F01-01 and its exercise."
+    lien: "Actu-Basics Excel · Level 1 · Foundations"
+    mentions:
+      - "Microsoft Excel screenshots: Used with permission from Microsoft."
+    duree_min: 6
