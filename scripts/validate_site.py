@@ -232,39 +232,7 @@ def check_lesson_assessments_and_sheets() -> None:
                 fail(f"Fiche {index} ({language}) : le contenu doit être une version statique dédiée, sans bascule de traduction.")
             if "ui-crosswalk" not in content:
                 fail(f"Fiche {index} ({language}) : équivalences des commandes Excel FR/EN absentes.")
-            image_tags = re.findall(r"<img\b[^>]*>", content)
-            expected_images = 3 if index == 7 else 2
-            if len(image_tags) != expected_images:
-                fail(f"Fiche {index} ({language}) : {expected_images} visuel(s) localisé(s) attendu(s), {len(image_tags)} trouvé(s).")
-            for image_tag in image_tags:
-                match = re.search(r'\bsrc="([^"]+)"', image_tag)
-                if not match:
-                    fail(f"Fiche {index} ({language}) : source de visuel absente.")
-                    continue
-                image_path = match.group(1)
-                authentic_capture = index == 1 and image_path == f"../assets/01-interface-{language}.webp"
-                if authentic_capture:
-                    if not (ROOT / "fiches" / image_path).is_file():
-                        fail(f"Fiche 1 ({language}) : capture Excel authentique introuvable ({image_path}).")
-                    continue
-                expected_prefix = "../assets/study-sheets/"
-                if not image_path.startswith(expected_prefix) or not image_path.endswith(f"-{language}.svg"):
-                    fail(f"Fiche {index} ({language}) : le visuel doit être un SVG local dédié à la langue ({image_path}).")
-                    continue
-                asset = (ROOT / "fiches" / image_path).resolve()
-                if not asset.is_file():
-                    fail(f"Fiche {index} ({language}) : visuel introuvable ({image_path}).")
-                    continue
-                svg = asset.read_text(encoding="utf-8")
-                if "<svg " not in svg or 'marker-end="url(#arrow)"' not in svg:
-                    fail(f"Fiche {index} ({language}) : SVG invalide ou flèches explicatives absentes ({image_path}).")
-                language_marker = (("Imprimer" if "print" in image_path else "Fichier") if language == "fr" else ("Print" if "print" in image_path else "File")) if index == 7 else ("Accueil" if language == "fr" else "Home")
-                if language_marker not in svg:
-                    fail(f"Fiche {index} ({language}) : les repères du visuel ne correspondent pas à la langue de la fiche.")
-                if "fr-fr" in image_path.lower() or "https://" in image_path:
-                    fail(f"Fiche {index} ({language}) : aucune capture externe de l'autre langue ne doit être réutilisée.")
-                if re.search(r'\balt="[^"]+"', image_tag) is None:
-                    fail(f"Fiche {index} ({language}) : texte alternatif non vide obligatoire.")
+            check_sheet_images(index, language, content)
             if "github.com" in content.lower() or "github.io" in content.lower():
                 fail(f"Fiche {index} ({language}) : aucun lien GitHub ne doit être présenté à l’apprenant.")
             if "../studio.html" not in content:
@@ -286,6 +254,119 @@ def check_lesson_assessments_and_sheets() -> None:
             fail(f"Un résumé français subsiste dans la leçon anglaise : {path.name}")
         if not re.search(r"^##\s+(?:\d+\.\s*)?in brief\b", lesson, re.IGNORECASE | re.MULTILINE):
             fail(f"English summary « In brief » missing: {path.name}")
+
+
+AUTHENTIC_CAPTURE = re.compile(r"^\.\./assets/(?:01-interface-(fr|en)\.webp|screenshots/excel-(fr|en)/[a-z0-9-]+\.png)$")
+MS_PERMISSION = "Used with permission from Microsoft."
+
+
+def image_size(path: Path) -> tuple[int, int] | None:
+    """Dimensions d'une image PNG ou WebP sans dépendance externe."""
+    data = path.read_bytes()[:64]
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        chunk = data[12:16]
+        if chunk == b"VP8X":
+            return 1 + int.from_bytes(data[24:27], "little"), 1 + int.from_bytes(data[27:30], "little")
+        if chunk == b"VP8 ":
+            return int.from_bytes(data[26:28], "little") & 0x3FFF, int.from_bytes(data[28:30], "little") & 0x3FFF
+        if chunk == b"VP8L":
+            bits = int.from_bytes(data[21:25], "little")
+            return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    return None
+
+
+def glossary_pairs(content: str) -> list[tuple[str, str]]:
+    table = re.search(r'<table class="term-table">(.*?)</table>', content, re.S)
+    if not table:
+        return []
+    return re.findall(r"<tr><th>(.*?)</th><td>(.*?)</td></tr>", table.group(1))
+
+
+def check_sheet_images(index: int, language: str, content: str) -> None:
+    """Captures réelles annotées (calque) ou schémas pédagogiques localisés."""
+    image_tags = re.findall(r"<img\b[^>]*>", content)
+    if not image_tags:
+        fail(f"Fiche {index} ({language}) : aucun visuel.")
+    for image_tag in image_tags:
+        match = re.search(r'\bsrc="([^"]+)"', image_tag)
+        if not match:
+            fail(f"Fiche {index} ({language}) : source de visuel absente.")
+            continue
+        image_path = match.group(1)
+        if re.search(r'\balt="[^"]{20,}"', image_tag) is None:
+            fail(f"Fiche {index} ({language}) : texte alternatif descriptif obligatoire ({image_path}).")
+        if "https://" in image_path or "fr-fr" in image_path.lower():
+            fail(f"Fiche {index} ({language}) : aucune image externe ne doit être utilisée ({image_path}).")
+            continue
+        asset = (ROOT / "fiches" / image_path).resolve()
+        if not asset.is_file():
+            fail(f"Fiche {index} ({language}) : visuel introuvable ({image_path}).")
+            continue
+        capture = AUTHENTIC_CAPTURE.match(image_path)
+        if capture:
+            if (capture.group(1) or capture.group(2)) != language:
+                fail(f"Fiche {index} ({language}) : capture Excel d'une autre langue ({image_path}).")
+            if image_size(asset) is None:
+                fail(f"Fiche {index} ({language}) : capture illisible ({image_path}).")
+            continue
+        if not image_path.startswith("../assets/study-sheets/") or not image_path.endswith(f"-{language}.svg"):
+            fail(f"Fiche {index} ({language}) : le visuel doit être une capture Excel de la langue de la fiche ou un schéma SVG localisé ({image_path}).")
+            continue
+        svg = asset.read_text(encoding="utf-8")
+        try:
+            ET.fromstring(svg)
+        except ET.ParseError as exc:
+            fail(f"Fiche {index} ({language}) : SVG invalide, l'image ne s'affichera pas ({image_path} : {exc}).")
+        if 'marker-end="url(#arrow)"' not in svg:
+            fail(f"Fiche {index} ({language}) : flèches explicatives absentes ({image_path}).")
+        language_marker = (("Imprimer" if "print" in image_path else "Fichier") if language == "fr" else ("Print" if "print" in image_path else "File")) if index == 7 else ("Accueil" if language == "fr" else "Home")
+        if language_marker not in svg:
+            fail(f"Fiche {index} ({language}) : les repères du visuel ne correspondent pas à la langue de la fiche.")
+    for figure in re.findall(r'<figure class="annotated-shot".*?</figure>', content, re.S):
+        if MS_PERMISSION not in figure:
+            fail(f"Fiche {index} ({language}) : mention « {MS_PERMISSION} » absente d'une capture.")
+        pins = len(re.findall(r'class="shot-pin', figure))
+        items = len(re.findall(r"<li>", figure))
+        if pins == 0 or pins != items:
+            fail(f"Fiche {index} ({language}) : {pins} repère(s) pour {items} légende(s).")
+        if not AUTHENTIC_CAPTURE.match(re.search(r'<img\b[^>]*\bsrc="([^"]+)"', figure).group(1)):
+            fail(f"Fiche {index} ({language}) : une figure annotée doit contenir une capture Excel réelle.")
+
+
+def check_annotated_shots() -> None:
+    spec_path = ROOT / "data/study-sheet-shots.json"
+    spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    for shot_id, shot in spec.items():
+        if shot_id.startswith("_"):
+            continue
+        asset = (ROOT / "fiches" / shot["src"]).resolve()
+        size = image_size(asset) if asset.is_file() else None
+        if size != tuple(shot["size"]):
+            fail(f"Capture {shot_id} : dimensions {size} différentes de celles des annotations {shot['size']}.")
+            continue
+        width, height = size
+        numbers = [mark["n"] for mark in shot["marks"]]
+        if numbers != list(range(1, len(numbers) + 1)):
+            fail(f"Capture {shot_id} : repères non numérotés dans l'ordre ({numbers}).")
+        for mark in shot["marks"]:
+            x, y, w, h = mark["box"]
+            px, py = mark["pin"]
+            if x < 0 or y < 0 or w <= 0 or h <= 0 or x + w > width or y + h > height:
+                fail(f"Capture {shot_id} : encadré {mark['n']} hors de l'image.")
+            if not (0 <= px <= width and 0 <= py <= height):
+                fail(f"Capture {shot_id} : repère {mark['n']} hors de l'image.")
+            if x < px < x + w and y < py < y + h:
+                fail(f"Capture {shot_id} : le repère {mark['n']} masque sa propre cible.")
+
+
+def check_glossary_mirrors() -> None:
+    for index in range(1, 8):
+        fr = glossary_pairs((ROOT / f"fiches/fiche-{index:02d}.html").read_text(encoding="utf-8"))
+        en = glossary_pairs((ROOT / f"fiches/fiche-{index:02d}-en.html").read_text(encoding="utf-8"))
+        if not fr or [(b, a) for a, b in fr] != en:
+            fail(f"Fiche {index} : le glossaire anglais doit reprendre les paires françaises dans l'ordre anglais → français.")
 
 
 def check_no_github_learner_links() -> None:
@@ -346,6 +427,8 @@ def main() -> int:
         fail("Point d’entrée JavaScript d’Excel Studio absent.")
     check_lesson_labs()
     check_lesson_assessments_and_sheets()
+    check_annotated_shots()
+    check_glossary_mirrors()
     check_no_github_learner_links()
     check_workbook_and_dataset()
     if ERRORS:

@@ -1,0 +1,239 @@
+{
+  "_comment": "Annotations posées en calque au-dessus de captures Excel non modifiées. Coordonnées en pixels de l'image d'origine : box = [x, y, largeur, hauteur], pin = [x, y] (centre de la pastille). Généré dans les fiches par scripts/annotate_shots.py.",
+  "f01-interface-fr": {
+    "sheet": "fiches/fiche-01.html",
+    "src": "../assets/01-interface-fr.webp",
+    "size": [
+      1914,
+      1135
+    ],
+    "lang": "fr",
+    "alt": "Capture réelle de Microsoft Excel pour Windows en français, classeur vierge Classeur1. Sept repères numérotés : 1 la rangée d'onglets du ruban de Fichier à Aide ; 2 les groupes Police, Alignement et Nombre de l'onglet Accueil ; 3 la zone de nom qui affiche A1 ; 4 la barre de formule ; 5 la cellule active A1 dans la grille ; 6 l'onglet de feuille Feuil1 et le bouton plus ; 7 la barre d'état.",
+    "caption": "Capture réelle de Microsoft Excel pour Microsoft 365 (Windows), interface française, image non retouchée. A1 est sélectionnée ; sélectionner B3 fait partie de l'exercice. Les repères sont superposés à la capture. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          2,
+          60,
+          1002,
+          34
+        ],
+        "pin": [
+          1080,
+          77
+        ],
+        "label": "Ruban",
+        "text": "Les onglets Fichier, Accueil, Insertion, Mise en page, Formules, Données, Révision, Affichage… regroupent les commandes par tâche."
+      },
+      {
+        "n": 2,
+        "box": [
+          140,
+          98,
+          730,
+          120
+        ],
+        "pin": [
+          1330,
+          77
+        ],
+        "label": "Accueil",
+        "text": "L'onglet actif affiche ses groupes : Police, Alignement et Nombre (format numérique) – étape 4."
+      },
+      {
+        "n": 3,
+        "box": [
+          6,
+          229,
+          130,
+          31
+        ],
+        "pin": [
+          70,
+          300
+        ],
+        "label": "Zone de nom",
+        "text": "Affiche l'adresse de la cellule active : A1 ici, B3 après l'étape 2."
+      },
+      {
+        "n": 4,
+        "box": [
+          158,
+          229,
+          1748,
+          33
+        ],
+        "pin": [
+          700,
+          300
+        ],
+        "label": "Barre de formule",
+        "text": "Affiche le contenu de la cellule active et permet de le modifier – étape 3."
+      },
+      {
+        "n": 5,
+        "box": [
+          31,
+          458,
+          105,
+          26
+        ],
+        "pin": [
+          190,
+          540
+        ],
+        "label": "Cellule active",
+        "text": "Colonnes repérées par des lettres, lignes par des nombres : A1 est l'intersection de A et 1."
+      },
+      {
+        "n": 6,
+        "box": [
+          134,
+          1072,
+          152,
+          33
+        ],
+        "pin": [
+          420,
+          1030
+        ],
+        "label": "Onglets de feuilles",
+        "text": "Feuil1 est la feuille affichée ; le bouton + en ajoute une."
+      },
+      {
+        "n": 7,
+        "box": [
+          2,
+          1110,
+          1910,
+          25
+        ],
+        "pin": [
+          900,
+          1060
+        ],
+        "label": "Barre d'état",
+        "text": "Indique le mode (Prêt) et des informations sur la sélection ; à droite, les affichages et le zoom."
+      }
+    ]
+  },
+  "f01-interface-en": {
+    "sheet": "fiches/fiche-01-en.html",
+    "src": "../assets/01-interface-en.webp",
+    "size": [
+      1910,
+      1136
+    ],
+    "lang": "en",
+    "alt": "Authentic Microsoft Excel for Windows screenshot in English, blank workbook Book1. Seven numbered markers: 1 the ribbon tab row from File to Help; 2 the Font, Alignment and Number groups on the Home tab; 3 the Name Box showing A1; 4 the formula bar; 5 the active cell A1 in the grid; 6 the Sheet1 tab and the plus button; 7 the status bar.",
+    "caption": "Authentic Microsoft Excel for Microsoft 365 (Windows) screenshot, English interface, unedited image. A1 is selected; selecting B3 is part of the exercise. Markers are overlaid on the screenshot. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          2,
+          60,
+          862,
+          32
+        ],
+        "pin": [
+          905,
+          76
+        ],
+        "label": "Ribbon",
+        "text": "The File, Home, Insert, Page Layout, Formulas, Data, Review, View… tabs group commands by task."
+      },
+      {
+        "n": 2,
+        "box": [
+          140,
+          97,
+          852,
+          120
+        ],
+        "pin": [
+          1150,
+          76
+        ],
+        "label": "Home",
+        "text": "The active tab shows its groups: Font, Alignment and Number (number formats) – step 4."
+      },
+      {
+        "n": 3,
+        "box": [
+          6,
+          228,
+          130,
+          31
+        ],
+        "pin": [
+          70,
+          300
+        ],
+        "label": "Name Box",
+        "text": "Shows the address of the active cell: A1 here, B3 after step 2."
+      },
+      {
+        "n": 4,
+        "box": [
+          156,
+          228,
+          1750,
+          33
+        ],
+        "pin": [
+          700,
+          300
+        ],
+        "label": "Formula bar",
+        "text": "Shows the active cell's content and lets you edit it – step 3."
+      },
+      {
+        "n": 5,
+        "box": [
+          30,
+          457,
+          81,
+          26
+        ],
+        "pin": [
+          170,
+          540
+        ],
+        "label": "Active cell",
+        "text": "Columns are lettered and rows are numbered: A1 is where column A meets row 1."
+      },
+      {
+        "n": 6,
+        "box": [
+          134,
+          1070,
+          156,
+          34
+        ],
+        "pin": [
+          420,
+          1030
+        ],
+        "label": "Sheet tabs",
+        "text": "Sheet1 is the visible worksheet; the + button adds another one."
+      },
+      {
+        "n": 7,
+        "box": [
+          2,
+          1109,
+          1906,
+          27
+        ],
+        "pin": [
+          900,
+          1060
+        ],
+        "label": "Status bar",
+        "text": "Shows the mode (Ready) and information about the selection; views and zoom sit on the right."
+      }
+    ]
+  }
+}

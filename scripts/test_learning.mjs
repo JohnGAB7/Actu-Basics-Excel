@@ -168,14 +168,22 @@ function testDedicatedStudySheets() {
       assert.ok(!html.includes("data-language") && !html.includes("study-sheets.js"), "Study sheets must not translate dynamically");
       assert.ok(html.includes("ui-crosswalk"), "Every study sheet must include a terminology crosswalk");
       const imageTags = html.match(/<img\b[^>]*>/g) || [];
-      assert.equal(imageTags.length, i === 7 ? 3 : 2, "Each language sheet must include its lesson visual and annotated interface guide(s)");
+      assert.ok(imageTags.length >= 1, "Each language sheet must include at least one visual");
       for (const tag of imageTags) {
-        const authenticCapture = i === 1 && tag.includes("../assets/01-interface-" + language + ".webp");
-        if (!authenticCapture) assert.ok(tag.includes("../assets/study-sheets/") && tag.includes("-" + language + ".svg"), "Image path must match sheet language");
-        assert.ok(/\balt="[^"]+"/.test(tag), "Every diagram needs language-specific alt text");
+        const capture = tag.match(/src="\.\.\/assets\/(?:01-interface-(fr|en)\.webp|screenshots\/excel-(fr|en)\/[a-z0-9-]+\.png)"/);
+        if (capture) assert.equal(capture[1] || capture[2], language, "Excel screenshot must match the sheet language");
+        else assert.ok(tag.includes("../assets/study-sheets/") && tag.includes("-" + language + ".svg"), "Image path must match sheet language");
+        assert.ok(/\balt="[^"]{20,}"/.test(tag), "Every visual needs descriptive language-specific alt text");
       }
-      assert.ok(html.includes("visual-guide-" + String(i).padStart(2, "0") + "-" + language + ".svg"), "Every sheet must include its localized annotated interface guide");
+      assert.ok(!html.includes("visual-guide-"), "Retired reconstruction guides must not be referenced");
+      for (const figure of html.match(/<figure class="annotated-shot"[\s\S]*?<\/figure>/g) || []) {
+        const pins = (figure.match(/class="shot-pin/g) || []).length;
+        assert.ok(pins > 0 && pins === (figure.match(/<li>/g) || []).length, "Each annotation pin needs exactly one legend entry");
+        assert.ok(figure.includes("Used with permission from Microsoft."), "Excel screenshots must carry Microsoft's permission notice");
+      }
     }
+    const pairs = (html) => [...html.matchAll(/<tr><th>(.*?)<\/th><td>(.*?)<\/td><\/tr>/g)].map((m) => [m[1], m[2]]);
+    assert.deepEqual(pairs(en), pairs(fr).map(([a, b]) => [b, a]), "English glossary must list English terms first, mirroring the French glossary");
     if (i < 7) {
       const frSvg = read("assets/study-sheets/" + String(i).padStart(2, "0") + "-study-fr.svg");
       const enSvg = read("assets/study-sheets/" + String(i).padStart(2, "0") + "-study-en.svg");
@@ -194,4 +202,4 @@ function testDedicatedStudySheets() {
 }
 
 testDedicatedStudySheets();
-console.log("PASS — 70 bilingual questions, 8/10 progression gate, fail/retry, best score and 14 language-specific study sheets with interface terminology maps.");
+console.log("PASS — 70 bilingual questions, 8/10 progression gate, fail/retry, best score and 14 language-specific study sheets with interface terminology maps, annotated Excel screenshots and mirrored glossaries.");
