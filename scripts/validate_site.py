@@ -233,7 +233,7 @@ def check_lesson_assessments_and_sheets() -> None:
             if "ui-crosswalk" not in content:
                 fail(f"Fiche {index} ({language}) : équivalences des commandes Excel FR/EN absentes.")
             image_tags = re.findall(r"<img\b[^>]*>", content)
-            expected_images = 2 if index == 7 else 1
+            expected_images = 3 if index == 7 else 2
             if len(image_tags) != expected_images:
                 fail(f"Fiche {index} ({language}) : {expected_images} visuel(s) localisé(s) attendu(s), {len(image_tags)} trouvé(s).")
             for image_tag in image_tags:
@@ -242,6 +242,11 @@ def check_lesson_assessments_and_sheets() -> None:
                     fail(f"Fiche {index} ({language}) : source de visuel absente.")
                     continue
                 image_path = match.group(1)
+                authentic_capture = index == 1 and image_path == f"../assets/01-interface-{language}.webp"
+                if authentic_capture:
+                    if not (ROOT / "fiches" / image_path).is_file():
+                        fail(f"Fiche 1 ({language}) : capture Excel authentique introuvable ({image_path}).")
+                    continue
                 expected_prefix = "../assets/study-sheets/"
                 if not image_path.startswith(expected_prefix) or not image_path.endswith(f"-{language}.svg"):
                     fail(f"Fiche {index} ({language}) : le visuel doit être un SVG local dédié à la langue ({image_path}).")
