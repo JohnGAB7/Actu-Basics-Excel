@@ -10,6 +10,19 @@ const assessmentSource = read("assets/lesson-assessment.js");
 const sheetSource = read("assets/study-sheets.js");
 const siteSource = read("assets/site.js");
 
+assert.ok(siteSource.includes("body.trim().split(/\\r?\\n/)"), "Dataset preview must split CSV content on actual line breaks");
+
+function testDatasetPreviewLineBreaks() {
+  const splitLines = (body) => body.trim().split(/\r?\n/);
+  assert.deepEqual(splitLines("Date,Produit\n2026-01-01,Stylo\n2026-01-02,Cahier"), [
+    "Date,Produit", "2026-01-01,Stylo", "2026-01-02,Cahier"
+  ], "Dataset preview must parse LF-separated rows");
+  assert.deepEqual(splitLines("Date,Produit\r\n2026-01-01,Stylo\r\n2026-01-02,Cahier"), [
+    "Date,Produit", "2026-01-01,Stylo", "2026-01-02,Cahier"
+  ], "Dataset preview must parse CRLF-separated rows");
+}
+
+
 assert.equal(bank.lessons.length, 7, "Level 1 must contain seven assessments");
 assert.equal(bank.passingScore, 8, "The pass mark must remain 8/10");
 assert.equal(bank.pointsPerQuestion, 1, "Each question must be worth one point");
@@ -204,5 +217,6 @@ function testDedicatedStudySheets() {
   }
 }
 
+testDatasetPreviewLineBreaks();
 testDedicatedStudySheets();
 console.log("PASS — 70 bilingual questions, 8/10 progression gate, fail/retry, best score and 14 language-specific study sheets with interface terminology maps, annotated Excel screenshots and mirrored glossaries.");
