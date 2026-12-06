@@ -54,3 +54,12 @@ If a Pages deployment run fails and is rerun, the same workflow run may accumula
 - The reset action now asks for confirmation before discarding the active workbook. Save/reset errors are surfaced in the status area.
 - Scope remains unchanged: this does not add XLSX import/export, charts, PivotTables, cloud sync or full Microsoft Excel compatibility.
 - Validation still required: run the pinned 1.6.0 Vite build and the repository checks; then perform browser QA for both locales, saved legacy snapshots, language persistence and reset confirmation.
+
+
+## Guided exercise clarification — 6 December 2026
+
+- The Practice worksheet contains three learner rows (6–8) beneath the header in row 5.
+- The instructions now specify the exact formula `=B6*C6` in D6 and copying it down through D8.
+- The grand total is explicitly assigned to D9 with `=SUM(D6:D8)`; a TOTAL label is placed in A9.
+- French and English exercise copy is centralized in `src/studio/workbook-content.js` and checked by `scripts/test_studio.mjs`.
+- This is a content/layout consistency improvement. It does not replace browser QA of formula recalculation, save/restore, reset, keyboard navigation or responsive behavior.

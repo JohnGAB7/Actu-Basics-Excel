@@ -53,3 +53,5 @@ jobs:
         run: node scripts/test_learning.mjs
       - name: Check Studio entry point
         run: node --check src/studio/main.js
+      - name: Test bilingual Studio exercise consistency
+        run: node scripts/test_studio.mjs
