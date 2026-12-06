@@ -760,7 +760,15 @@ class Montage:
 
     def draw_capture(self, ctx, s, lt):
         d = s.data
-        img = self.sources[d["source"]]
+        # « images » : suite de prises réelles qui se succèdent dans la séquence (fondu court).
+        cur, prev, mix = d["source"], None, 1.0
+        for i, im in enumerate(d.get("images") or []):
+            t0 = self.at(s, im.get("a", 0))
+            if lt >= t0:
+                prev = cur if i else None
+                cur = im["source"]
+                mix = min(1.0, (lt - t0) / 0.25) if i else 1.0
+        img = self.sources[cur]
         iw, ih = img.get_width(), img.get_height()
         cam = self.camera_at(s, lt, iw, ih)
         cw, ch = cam[2] - cam[0], cam[3] - cam[1]
@@ -774,9 +782,18 @@ class Montage:
         ctx.scale(sc, sc)
         ctx.rectangle(0, 0, iw, ih)
         ctx.clip()
-        ctx.set_source_surface(img, 0, 0)
-        ctx.get_source().set_filter(cairo.FILTER_BEST if sc > 1.01 else cairo.FILTER_GOOD)
-        ctx.paint()
+        filt = cairo.FILTER_BEST if sc > 1.01 else cairo.FILTER_GOOD
+        if prev is not None and mix < 1.0:
+            ctx.set_source_surface(self.sources[prev], 0, 0)
+            ctx.get_source().set_filter(filt)
+            ctx.paint()
+            ctx.set_source_surface(img, 0, 0)
+            ctx.get_source().set_filter(filt)
+            ctx.paint_with_alpha(mix)
+        else:
+            ctx.set_source_surface(img, 0, 0)
+            ctx.get_source().set_filter(filt)
+            ctx.paint()
         ctx.restore()
 
         def to_scr(x, y):

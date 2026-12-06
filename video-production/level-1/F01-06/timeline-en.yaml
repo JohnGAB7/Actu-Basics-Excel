@@ -1,8 +1,8 @@
 # Projet de montage éditable — F01-06 — édition EN.
 # Voix : copie exacte du script EN de F01-06-production-pack.md.
 # Images : vraies captures Excel des fiches (assets/screenshots/), montrées entières (charte Microsoft :
-# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sans capture sont des
-# schémas animés marqués « Schéma ». Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
+# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sont montrés par des
+# prises réelles faites dans Excel (prises/<langue>/). Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
 langue: en
 nom_fichier: actu-basics-f01-06-en-v01
 logo: ../brand/logo-dark-en.png
@@ -10,6 +10,8 @@ sources:
   c06_saisie_formule: ../../../assets/screenshots/excel-en/06-saisie-formule.png
   c06_recopie_relative: ../../../assets/screenshots/excel-en/06-recopie-relative.png
   c06_reference_absolue: ../../../assets/screenshots/excel-en/06-reference-absolue.png
+  f01-06-e2: ../prises/en/f01-06-e2.jpg
+  f01-06-f2: ../prises/en/f01-06-f2.jpg
 textes:
   prise_titre: REAL EXCEL TAKE TO INSERT — not simulated
   prise_resultat: What the take must show
@@ -53,6 +55,21 @@ geometrie:
   - 358
   - 445
   - 406
+  f01-06-08-schema-h:
+  - 208
+  - 333
+  - 761
+  - 382
+  f01-06-08-schema-fb:
+  - 250
+  - 258
+  - 1445
+  - 282
+  f01-06-08-schema-ef:
+  - 366
+  - 357
+  - 524
+  - 382
 sequences:
 - id: f01-06-00-titre
   type: titre
@@ -193,60 +210,66 @@ sequences:
   duree_min: 3.5
   apres: 1.5
 - id: f01-06-08-schema
-  type: schema
-  titre: Calculs sheet, first data row
-  colonnes: 7
-  lignes: 2
-  premiere_colonne: 2
-  largeur_cellule: 150
-  etats:
-  - actif: E2
-    zone_nom: E2
-    valeurs:
-      C1: Qty
-      D1: Price
-      E1: Gross
-      F1: With rate
-      I1: Rate
-      C2: '12'
-      D2: '4.90'
-      I2: 10%
-  - a: mot:e2
-    formule: =C2*D2
-    hl: formule
-    note: E2 = C2 × D2
-  - a: mot:f2
-    actif: F2
-    zone_nom: F2
-    formule: =E2*(1+$I$2)
-    valeurs:
-      C1: Qty
-      D1: Price
-      E1: Gross
-      F1: With rate
-      I1: Rate
-      C2: '12'
-      D2: '4.90'
-      E2: €58.80
-      I2: 10%
-    note: F2 = E2 × (1 + I2)
-  - a: mot:is
-    valeurs:
-      C1: Qty
-      D1: Price
-      E1: Gross
-      F1: With rate
-      I1: Rate
-      C2: '12'
-      D2: '4.90'
-      E2: €58.80
-      F2: €64.68
-      I2: 10%
-    note: E2 = €58.80 · F2 = €64.68
-  apres: 1.8
+  type: capture
+  source: f01-06-e2
+  images:
+  - source: f01-06-e2
+    a: 0
+  - source: f01-06-f2
+    a: mot:f2
+  annotations:
+  - type: cadre
+    zone: f01-06-08-schema-h
+    de: 0.4
+    a: mot:e2
+    focus: true
+    etiquette: Quantity · Price · Gross · With rate · Rate
+    etiquette_pos:
+    - 700
+    - 520
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-06-08-schema-fb
+    de: mot:e2
+    a: mot:f2
+    focus: true
+    etiquette: 'E2: =C2*D2'
+    etiquette_pos:
+    - 700
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-06-08-schema-fb
+    de: mot:f2
+    a: mot:is
+    focus: true
+    etiquette: 'F2: =E2*(1+$I$2)'
+    etiquette_pos:
+    - 700
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-06-08-schema-ef
+    de: mot:is
+    a: fin
+    focus: true
+    etiquette: E2 = 58.80 · F2 = 64.68
+    etiquette_pos:
+    - 700
+    - 520
+    ancre: ml
+    fleche: true
+    taille: 30
   voix: 'Now apply this to the workbook: on Calculs, C contains quantity, D unit price, E gross amount, F amount with rate;
     I2 contains 10%. In E2, enter =C2*D2; in F2, enter =E2*(1+$I$2). On the first data row, E2 is €58.80 and F2 is €64.68.
     This layout differs from the standalone example.'
+  apres: 1.8
 - id: f01-06-99-fin
   type: fin
   texte: Continue with lesson F01-06 and its exercise.

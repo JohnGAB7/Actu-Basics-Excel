@@ -78,3 +78,14 @@ dessinés par-dessus. À confirmer par John.
 - **Règles de la chaîne ACTU-BASICS** (résumé avant la clôture, appel à liker / commenter / s'abonner avec une
   question au public, tutoiement en français dans la clôture) : les packs Niveau 1 ne les prévoient pas. Seule
   F01-01 a un récapitulatif. Non ajouté sans l'accord de John, car c'est du contenu.
+
+## 10. Prises réelles EN (6/12/2026, sur le PC de John)
+
+- Les 11 schémas de l'édition anglaise sont remplacés par 21 prises faites dans Excel (anglais), rangées dans
+  `prises/en/` ; Excel a été mis temporairement au point décimal, puis rétabli.
+- **F01-06 EN** : la voix parle de la feuille « Calculs » et de montants en euros ; la prise montre une feuille
+  neuve (Sheet7) avec la même disposition (C quantité, D prix, E brut, F avec taux, I2 = 10 %) et des montants
+  sans symbole €. Résultats identiques : 58.80 et 64.68.
+- **F01-04 EN** : après le format Pourcentage, la barre de formule affiche 15% (Excel l'affiche ainsi) ; la valeur
+  stockée reste 0.15, comme le dit la voix.
+- Édition française : prises à faire dans un Excel en français (celui de John est en anglais).

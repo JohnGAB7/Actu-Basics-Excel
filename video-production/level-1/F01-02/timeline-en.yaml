@@ -1,14 +1,17 @@
 # Projet de montage éditable — F01-02 — édition EN.
 # Voix : copie exacte du script EN de F01-02-production-pack.md.
 # Images : vraies captures Excel des fiches (assets/screenshots/), montrées entières (charte Microsoft :
-# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sans capture sont des
-# schémas animés marqués « Schéma ». Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
+# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sont montrés par des
+# prises réelles faites dans Excel (prises/<langue>/). Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
 langue: en
 nom_fichier: actu-basics-f01-02-en-v01
 logo: ../brand/logo-dark-en.png
 sources:
   interface: ../../../assets/01-interface-en.webp.webp
   c02_structure: ../../../assets/screenshots/excel-en/02-structure.png
+  f01-02-a1: ../prises/en/f01-02-a1.jpg
+  f01-02-a1b2: ../prises/en/f01-02-a1b2.jpg
+  f01-02-a1g10: ../prises/en/f01-02-a1g10.jpg
 textes:
   prise_titre: REAL EXCEL TAKE TO INSERT — not simulated
   prise_resultat: What the take must show
@@ -62,6 +65,21 @@ geometrie:
   - 333
   - 208
   - 381
+  f01-02-06-schema-r:
+  - 50
+  - 333
+  - 208
+  - 382
+  f01-02-06-schema-nb:
+  - 8
+  - 258
+  - 124
+  - 282
+  f01-02-08-schema-r:
+  - 50
+  - 333
+  - 603
+  - 576
 sequences:
 - id: f01-02-00-titre
   type: titre
@@ -199,24 +217,40 @@ sequences:
     taille: 30
   voix: 'Let''s build a small table: A1 Product, B1 Quantity, A2 Notebook, B2 12.'
 - id: f01-02-06-schema
-  type: schema
-  titre: Select A1:B2
-  colonnes: 5
-  lignes: 4
-  etats:
-  - actif: A1
-    zone_nom: A1
-    valeurs:
-      A1: Product
-      B1: Quantity
-      A2: Notebook
-      B2: '12'
-  - a: voix:0.25
-    selection: A1:B2
-    note: 'Range A1:B2: 2 columns × 2 rows; the Name Box shows A1'
-    hl: zone_nom
-  apres: 1.8
+  type: capture
+  source: f01-02-a1
+  images:
+  - source: f01-02-a1
+    a: 0
+  - source: f01-02-a1b2
+    a: voix:0.25
+  annotations:
+  - type: cadre
+    zone: f01-02-06-schema-r
+    de: voix:0.25
+    a: voix:0.6
+    focus: true
+    etiquette: 'A1:B2: 2 columns × 2 rows'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-02-06-schema-nb
+    de: voix:0.6
+    a: fin
+    focus: true
+    etiquette: 'Name Box: active cell A1'
+    etiquette_pos:
+    - 420
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
   voix: Select A1:B2 and inspect the range in the Name Box.
+  apres: 1.8
 - id: f01-02-07-02-structure
   type: capture
   source: c02_structure
@@ -234,22 +268,29 @@ sequences:
     taille: 30
   voix: Add a worksheet with the plus button and rename it Summary.
 - id: f01-02-08-schema
-  type: schema
-  titre: The range A1:G10
-  colonnes: 7
-  lignes: 10
-  largeur_cellule: 150
-  hauteur_cellule: 52
-  barre_formule: false
-  etats:
-  - actif: A1
-    zone_nom: A1
-  - a: voix:0.15
-    selection: A1:G10
-    note: 7 columns × 10 rows = 70 cells
-  apres: 1.8
+  type: capture
+  source: f01-02-a1
+  images:
+  - source: f01-02-a1
+    a: 0
+  - source: f01-02-a1g10
+    a: voix:0.15
+  annotations:
+  - type: cadre
+    zone: f01-02-08-schema-r
+    de: voix:0.15
+    a: fin
+    focus: true
+    etiquette: 7 columns × 10 rows = 70 cells
+    etiquette_pos:
+    - 860
+    - 640
+    ancre: ml
+    fleche: true
+    taille: 30
   voix: Now practise by selecting A1:G10. The first cell is A1, the last is G10; the range contains seven columns and ten
     rows, for a total of seventy cells.
+  apres: 1.8
 - id: f01-02-99-fin
   type: fin
   texte: Continue with lesson F01-02 and its exercise.

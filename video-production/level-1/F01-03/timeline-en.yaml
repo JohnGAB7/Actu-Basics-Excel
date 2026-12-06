@@ -1,14 +1,18 @@
 # Projet de montage éditable — F01-03 — édition EN.
 # Voix : copie exacte du script EN de F01-03-production-pack.md.
 # Images : vraies captures Excel des fiches (assets/screenshots/), montrées entières (charte Microsoft :
-# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sans capture sont des
-# schémas animés marqués « Schéma ». Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
+# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sont montrés par des
+# prises réelles faites dans Excel (prises/<langue>/). Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
 langue: en
 nom_fichier: actu-basics-f01-03-en-v01
 logo: ../brand/logo-dark-en.png
 sources:
   c03_saisie_en_cours: ../../../assets/screenshots/excel-en/03-saisie-en-cours.png
   c03_annuler: ../../../assets/screenshots/excel-en/03-annuler.png
+  f01-03-b2: ../prises/en/f01-03-b2.jpg
+  f01-03-saisie: ../prises/en/f01-03-saisie.jpg
+  f01-03-entree: ../prises/en/f01-03-entree.jpg
+  f01-03-tab: ../prises/en/f01-03-tab.jpg
 textes:
   prise_titre: REAL EXCEL TAKE TO INSERT — not simulated
   prise_resultat: What the take must show
@@ -62,6 +66,21 @@ geometrie:
   - 257
   - 122
   - 282
+  f01-03-02-schema-fb:
+  - 250
+  - 258
+  - 1445
+  - 282
+  f01-03-02-schema-b3:
+  - 129
+  - 382
+  - 208
+  - 406
+  f01-03-02-schema-c2:
+  - 208
+  - 357
+  - 287
+  - 382
 sequences:
 - id: f01-03-00-titre
   type: titre
@@ -103,35 +122,57 @@ sequences:
     or Unit price. Each row represents one transaction. The first row contains descriptive headers. Avoid unnamed columns,
     blank rows inside the data and merged cells in the data area.
 - id: f01-03-02-schema
-  type: schema
-  titre: Confirm with Enter or Tab
-  colonnes: 5
-  lignes: 4
-  etats:
-  - actif: B2
-    zone_nom: B2
-  - a: voix:0.3
-    formule: Liège
-    valeurs:
-      B2: Liège
-    hl: formule
-    note: Typing a text
-  - a: mot:enter
-    actif: B3
-    zone_nom: B3
-    formule: ''
-    hl: zone_nom
-    note: 'Enter: the selection moves down'
-  - a: mot:tab
-    actif: C2
-    zone_nom: C2
-    valeurs:
-      B2: Liège
-      C2: Pen
-    note: 'Tab: the selection moves right'
-  apres: 1.8
+  type: capture
+  source: f01-03-b2
+  images:
+  - source: f01-03-b2
+    a: 0
+  - source: f01-03-saisie
+    a: voix:0.3
+  - source: f01-03-entree
+    a: mot:enter
+  - source: f01-03-tab
+    a: mot:tab
+  annotations:
+  - type: cadre
+    zone: f01-03-02-schema-fb
+    de: voix:0.3
+    a: mot:enter
+    focus: true
+    etiquette: Typing a text
+    etiquette_pos:
+    - 700
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-03-02-schema-b3
+    de: mot:enter
+    a: mot:tab
+    focus: true
+    etiquette: 'Enter: the selection moves down'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-03-02-schema-c2
+    de: mot:tab
+    a: fin
+    focus: true
+    etiquette: 'Tab: the selection moves right'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
   voix: To enter a value, select a cell, type text, a number or a date, then press Enter. Tab also confirms the entry and
     moves to the right.
+  apres: 1.8
 - id: f01-03-03-03-saisie-en-cours
   type: capture
   source: c03_saisie_en_cours

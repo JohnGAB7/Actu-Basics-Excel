@@ -1,8 +1,8 @@
 # Projet de montage éditable — F01-04 — édition EN.
 # Voix : copie exacte du script EN de F01-04-production-pack.md.
 # Images : vraies captures Excel des fiches (assets/screenshots/), montrées entières (charte Microsoft :
-# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sans capture sont des
-# schémas animés marqués « Schéma ». Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
+# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sont montrés par des
+# prises réelles faites dans Excel (prises/<langue>/). Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
 langue: en
 nom_fichier: actu-basics-f01-04-en-v01
 logo: ../brand/logo-dark-en.png
@@ -10,6 +10,10 @@ sources:
   c04_liste_formats: ../../../assets/screenshots/excel-en/04-liste-formats.png
   c04_format_cellule: ../../../assets/screenshots/excel-en/04-format-cellule.png
   c04_valeur_affichage: ../../../assets/screenshots/excel-en/04-valeur-affichage.png
+  f01-04-015: ../prises/en/f01-04-015.jpg
+  f01-04-15pct: ../prises/en/f01-04-15pct.jpg
+  f01-04-saisie5: ../prises/en/f01-04-saisie5.jpg
+  f01-04-500pct: ../prises/en/f01-04-500pct.jpg
 textes:
   prise_titre: REAL EXCEL TAKE TO INSERT — not simulated
   prise_resultat: What the take must show
@@ -68,6 +72,16 @@ geometrie:
   - 358
   - 528
   - 430
+  f01-04-01-schema-b2:
+  - 129
+  - 357
+  - 208
+  - 382
+  f01-04-03-schema-b5:
+  - 129
+  - 430
+  - 208
+  - 454
 sequences:
 - id: f01-04-00-titre
   type: titre
@@ -77,24 +91,41 @@ sequences:
   duree_min: 5
   fondu: 0
 - id: f01-04-01-schema
-  type: schema
-  titre: Stored value and display
-  colonnes: 4
-  lignes: 3
-  etats:
-  - actif: B2
-    zone_nom: B2
-    valeurs:
-      B2: '0.15'
-    formule: '0.15'
-  - a: mot:percentage
-    valeurs:
-      B2: 15%
-    hl: formule
-    note: Displays 15%; stored value 0.15
-  apres: 1.8
+  type: capture
+  source: f01-04-015
+  images:
+  - source: f01-04-015
+    a: 0
+  - source: f01-04-15pct
+    a: mot:percentage
+  annotations:
+  - type: cadre
+    zone: f01-04-01-schema-b2
+    de: 0.4
+    a: mot:percentage
+    focus: true
+    etiquette: 'Value: 0.15'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-04-01-schema-b2
+    de: mot:percentage
+    a: fin
+    focus: true
+    etiquette: 'Percentage format: 15%'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
   voix: In Excel, the value stored in a cell and the way it is displayed are different things. The numeric value 0.15 can
     appear as 0.15 or as 15% with Percentage format. Formatting changes the presentation, not automatically the stored value.
+  apres: 1.8
 - id: f01-04-02-04-liste-formats
   type: capture
   source: c04_liste_formats
@@ -138,26 +169,43 @@ sequences:
     taille: 30
   voix: Common formats include General, Number, Currency, Percentage, Date and Text.
 - id: f01-04-03-schema
-  type: schema
-  titre: The percentage trap
-  colonnes: 4
-  lignes: 3
-  etats:
-  - actif: B2
-    zone_nom: B2
-  - a: mot:type
-    formule: '5'
-    valeurs:
-      B2: '5'
-    hl: formule
-    note: 'Typed: 5'
-  - a: mot:displays
-    valeurs:
-      B2: 500%
-    note: 'Percentage format: 500%'
-  apres: 1.8
+  type: capture
+  source: f01-04-15pct
+  images:
+  - source: f01-04-15pct
+    a: 0
+  - source: f01-04-saisie5
+    a: mot:type
+  - source: f01-04-500pct
+    a: mot:displays
+  annotations:
+  - type: cadre
+    zone: f01-04-03-schema-b5
+    de: mot:type
+    a: mot:displays
+    focus: true
+    etiquette: 'Typed: 5'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-04-03-schema-b5
+    de: mot:displays
+    a: fin
+    focus: true
+    etiquette: 'Percentage format: 500%'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
   voix: 'Be careful with the percentage trap: a 5% discount is usually stored as 0.05. If you type 5 and apply Percentage
     format, Excel displays 500%.'
+  apres: 1.8
 - id: f01-04-04-04-format-cellule
   type: capture
   source: c04_format_cellule
