@@ -1,0 +1,51 @@
+# Voix off des vidéos Actu-Basics Excel — Niveau 1.
+# Choix de JG (5/12/2026) : Chatterbox, la voix Actu-Basics, en français et en anglais.
+# Réglages repris à l'identique de le-monde-en-chiffres/production/tts.yaml (voix C écoutée par JG le
+# 28/11/2026, étendue à l'anglais le 29/11/2026) : même modèle, même référence de timbre, même graine.
+# Aucune accélération : la vitesse n'est jamais modifiée après synthèse.
+modele: "Chatterbox Multilingual V3 (Resemble AI, licence MIT), processeur"
+voix:
+  fr:
+    expressivite: 0.6
+    cfg: 0.5
+    graine: 7
+    reference:            # timbre : les 10 premières secondes de ce texte lu par Kokoro
+      kokoro_voix: ff_siwis
+      langue: fr-fr
+      duree: 10
+      texte: "Paris. Combien d'habitants ? L'Insee, l'institut officiel de la statistique, publie trois réponses. Deux virgule un millions. Onze millions. Treize virgule trois millions. Même institut, même année, même ville. Et pourtant, entre le premier et le dernier, on multiplie par plus de six. Alors, qui s'est trompé ? Faites une hypothèse. Personne. Ces trois chiffres sont justes. Ils ne répondent simplement pas à la même question. Dans cet épisode, vous allez apprendre à démasquer n'importe quel chiffre, avec trois questions simples."
+  en:
+    expressivite: 0.6
+    cfg: 0.5
+    graine: 7
+    reference:
+      kokoro_voix: af_heart
+      langue: en-us
+      duree: 10
+      texte: "Paris. How many people live there? The national statistics institute publishes three answers. Two point one million. Eleven million. Thirteen point three million. Same institute, same year, same city. And yet, from the first to the last, we multiply by more than six. So, who got it wrong? Make a guess. Nobody. All three numbers are right. They simply don't answer the same question."
+
+kokoro_telechargements:
+  kokoro-v1.0.onnx:
+    url: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+    sha256: 7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5
+  voices-v1.0.bin:
+    url: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+    sha256: bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d
+
+# Lexique : texte écrit -> texte dit (voix seulement ; les sous-titres gardent l'écriture).
+# Les références de cellules, plages, formules et raccourcis sont lus par tools/lecture_excel.py.
+prononciation:
+  # Règle ACTU-BASICS (JG, 2/12/2026) : la voix ne prononce jamais un sigle, elle dit sa signification.
+  fr:
+    Actu-Basics: "Actu Bèyssixe"     # même écriture phonétique que la chaîne ACTU-BASICS
+    VBA: "Visual Basic pour Applications"
+    Le CSV: "Le format texte à valeurs séparées par des virgules"
+    Suivi_Ventes_2026-01_v01.xlsx: "Suivi Ventes, deux mille vingt-six, zéro un, version zéro un, point iks èl èss iks"
+    final_final2: "final final deux"
+  en:
+    Actu-Basics: "Actu Basics"
+    VBA: "Visual Basic for Applications"
+    CSV: "The comma-separated values format"
+    Sales_Tracking_2026-01_v01.xlsx: "Sales Tracking, twenty twenty-six, zero one, version zero one, dot X L S X"
+    final_final2: "final final two"
+    Donnees: "Données"

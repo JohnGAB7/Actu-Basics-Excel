@@ -1,0 +1,247 @@
+# Projet de montage éditable — F01-07 — édition EN.
+# Voix : copie exacte du script EN de F01-07-production-pack.md.
+# Images : vraies captures Excel des fiches (assets/screenshots/), montrées entières (charte Microsoft :
+# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sans capture sont des
+# schémas animés marqués « Schéma ». Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
+langue: en
+nom_fichier: actu-basics-f01-07-en-v01
+logo: ../brand/logo-dark-en.png
+sources:
+  c07_enregistrer_sous: ../../../assets/screenshots/excel-en/07-enregistrer-sous.png
+  c07_zone_impression: ../../../assets/screenshots/excel-en/07-zone-impression.png
+  c07_apercu: ../../../assets/screenshots/excel-en/07-apercu.png
+textes:
+  prise_titre: REAL EXCEL TAKE TO INSERT — not simulated
+  prise_resultat: What the take must show
+  prise_note: 'Reserved slot: the action will be shown in Excel (EN) as soon as the take is recorded.'
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+geometrie:
+  c07_enregistrer_sous_m2:
+  - 152
+  - 152
+  - 392
+  - 246
+  c07_enregistrer_sous_m1:
+  - 150
+  - 98
+  - 1078
+  - 122
+  c07_zone_impression_m1:
+  - 244
+  - 62
+  - 340
+  - 88
+  c07_zone_impression_m3:
+  - 50
+  - 333
+  - 558
+  - 430
+  c07_zone_impression_m2:
+  - 366
+  - 190
+  - 520
+  - 214
+  c07_apercu_m5:
+  - 772
+  - 126
+  - 1232
+  - 776
+  c07_apercu_m6:
+  - 606
+  - 788
+  - 672
+  - 812
+  c07_apercu_m3:
+  - 233
+  - 510
+  - 494
+  - 556
+  c07_apercu_m4:
+  - 233
+  - 617
+  - 494
+  - 667
+sequences:
+- id: f01-07-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · LEVEL 1 · F01-07
+  titre: Saving, sharing and printing
+  soustitre: Formats, naming, review, printing
+  duree_min: 5
+  fondu: 0
+- id: f01-07-00b-accueil
+  type: carton
+  surtitre: WELCOME
+  texte: Saving, sharing and printing
+  detail: Excel course · Actu-Basics
+  voix: Welcome to the last lesson of this level! You've built your workbook; now it's time to finish it. You'll learn to
+    save it in the right format, check it and print it cleanly.
+  apres: 0.8
+- id: f01-07-01-carton
+  type: carton
+  surtitre: KEY IDEA
+  texte: Three steps finish a workbook
+  detail: Right format · clear name · review before sharing or printing.
+  apres: 1.5
+  voix: A workbook is not finished when the data has been entered. Save it in the right format, give it a clear name and review
+    it before sharing or printing.
+- id: f01-07-02-07-enregistrer-sous
+  type: capture
+  source: c07_enregistrer_sous
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c07_enregistrer_sous_m2
+    de: 0.4
+    a: fin
+    focus: true
+    etiquette: Save as type
+    etiquette_pos:
+    - 1150
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: The common format is .xlsx. Use .xlsm for workbooks containing VBA macros. CSV stores tabular data as text, but does
+    not preserve multiple worksheets, formulas as formulas or workbook formatting.
+- id: f01-07-03-07-enregistrer-sous
+  type: capture
+  source: c07_enregistrer_sous
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c07_enregistrer_sous_m1
+    de: 0.4
+    a: fin
+    focus: true
+    etiquette: File name
+    etiquette_pos:
+    - 1150
+    - 380
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: 'Use Save As to create a working copy and keep a clean source file. A clear name can include project, period and version:
+    Sales_Tracking_2026-01_v01.xlsx. Avoid names such as final_final2.'
+- id: f01-07-04-carton
+  type: carton
+  surtitre: BEFORE SHARING
+  texte: Review the workbook
+  detail: Worksheets · hidden data · comments · external links · confidential information. Share only authorised data.
+  apres: 1.5
+  voix: Before sharing, review worksheets, hidden data, comments, external links and confidential information. Share only
+    data you are authorised to share.
+- id: f01-07-05-07-zone-impression
+  type: capture
+  source: c07_zone_impression
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c07_zone_impression_m1
+    de: 0.4
+    a: voix:0.30
+    focus: true
+    etiquette: Page Layout
+    etiquette_pos:
+    - 700
+    - 300
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c07_zone_impression_m3
+    de: voix:0.30
+    a: voix:0.60
+    focus: true
+    etiquette: A1:F4
+    etiquette_pos:
+    - 700
+    - 381
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c07_zone_impression_m2
+    de: voix:0.60
+    a: fin
+    focus: true
+    etiquette: Set Print Area
+    etiquette_pos:
+    - 700
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: To print, open Page Layout, check orientation and margins, set a print area if needed and review Print Preview.
+- id: f01-07-06-07-apercu
+  type: capture
+  source: c07_apercu
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c07_apercu_m5
+    de: 0.4
+    a: voix:0.23
+    focus: true
+    etiquette: Preview
+    etiquette_pos:
+    - 1260
+    - 400
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c07_apercu_m6
+    de: voix:0.23
+    a: voix:0.45
+    focus: true
+    etiquette: Pages
+    etiquette_pos:
+    - 720
+    - 745
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c07_apercu_m3
+    de: voix:0.45
+    a: voix:0.68
+    focus: true
+    etiquette: Orientation
+    etiquette_pos:
+    - 520
+    - 533
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c07_apercu_m4
+    de: voix:0.68
+    a: fin
+    focus: true
+    etiquette: Margins
+    etiquette_pos:
+    - 520
+    - 642
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: Titles and columns must not be cut off.
+- id: f01-07-07-carton
+  type: carton
+  surtitre: CAPSTONE PROJECT
+  texte: Sales tracking — Level 1
+  detail: Headers · date/Euro/percentage formats · adjusted columns · table · instructions or summary sheet · .xlsx · Print
+    Preview checked.
+  apres: 1.5
+  voix: The capstone project is to keep headers, apply date/Euro/percentage formats, adjust columns, convert the range into
+    a table, add an instruction or summary worksheet, save as .xlsx and check Print Preview.
+- id: f01-07-99-fin
+  type: fin
+  texte: Continue with lesson F01-07 and its exercise.
+  lien: Actu-Basics Excel · Level 1 · Foundations
+  mentions:
+  - 'Microsoft Excel screenshots: Used with permission from Microsoft.'
+  duree_min: 6

@@ -87,7 +87,10 @@ L'édition complète d'un fichier .xlsx directement dans le site est une possibi
 - Deux laboratoires interactifs sont intégrés dans `laboratoires.html` : références relatives/absolues et mini-application de suivi des ventes. Ils fournissent un feedback immédiat, mais ne sauvegardent pas encore les réponses dans la progression.
 - Pas de comptes, synchronisation multi-appareils, certificats, notation persistante ou espace administrateur.
 - Le rendu Markdown intégré couvre les titres, paragraphes, listes, citations, code, liens et tableaux ; les images et médias intégrés nécessiteront encore une amélioration.
-- Les vidéos YouTube ne sont pas encore reliées à des URL de leçons vérifiées.
+- Vidéos du Niveau 1 : chaque leçon commence par sa vidéo (FR ou EN selon la langue du site), lue depuis
+  `videos/niveau-1/` avec ses sous-titres. Quand une vidéo est publiée sur YouTube, renseigner son identifiant dans
+  `assets/lesson-video.js` (table `YOUTUBE`) : le site affiche alors le lecteur YouTube, et les visionnages comptent
+  comme vues YouTube.
 - Le classeur du Niveau 1 est proposé en téléchargement. Sa structure a été vérifiée avec une bibliothèque XLSX, mais l'ouverture dans Excel Desktop et Excel Web reste à tester.
 - Pas de tests visuels navigateur, d'accessibilité ou de compatibilité complets réalisés à ce stade. Prioriser les contrôles sur ordinateur et tablette ; ne pas consacrer de chantier spécifique à une édition Excel complète sur smartphone.
 - Ajouter tests automatisés, métadonnées SEO, sitemap, politique de confidentialité et revue accessibilité avant lancement.

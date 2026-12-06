@@ -1,0 +1,251 @@
+# Projet de montage éditable — F01-05 — édition FR.
+# Voix : copie exacte du script FR de F01-05-production-pack.md.
+# Images : vraies captures Excel des fiches (assets/screenshots/), montrées entières (charte Microsoft :
+# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sont montrés par des
+# prises réelles faites dans Excel (prises/<langue>/). Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
+langue: fr
+nom_fichier: actu-basics-f01-05-fr-v01
+logo: ../brand/logo-dark-fr.png
+sources:
+  c05_ajuster_largeur: ../../../assets/screenshots/excel-fr/05-ajuster-largeur.png
+  c05_figer_volets: ../../../assets/screenshots/excel-fr/05-figer-volets.png
+  c05_poignee_recopie: ../../../assets/screenshots/excel-fr/05-poignee-recopie.png
+  f01-05-h2h3: ../prises/fr/f01-05-h2h3.jpg
+  f01-05-h2h6: ../prises/fr/f01-05-h2h6.jpg
+textes:
+  prise_titre: PRISE EXCEL RÉELLE À INTÉGRER — non simulée
+  prise_resultat: Ce que la prise doit montrer
+  prise_note: 'Emplacement réservé : la manipulation sera montrée dans Excel (FR) dès que la prise sera enregistrée.'
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+geometrie:
+  c05_ajuster_largeur_m1:
+  - 163
+  - 310
+  - 272
+  - 756
+  c05_ajuster_largeur_bord_B:
+  - 265
+  - 309
+  - 279
+  - 333
+  c05_ajuster_largeur_m4:
+  - 1048
+  - 328
+  - 1240
+  - 350
+  c05_figer_volets_m1:
+  - 997
+  - 158
+  - 1135
+  - 182
+  c05_figer_volets_m2:
+  - 1006
+  - 258
+  - 1446
+  - 320
+  c05_poignee_recopie_m2:
+  - 897
+  - 396
+  - 909
+  - 408
+  c05_poignee_recopie_m1:
+  - 793
+  - 355
+  - 902
+  - 402
+  f01-05-06-schema-a:
+  - 817
+  - 355
+  - 926
+  - 402
+  f01-05-06-schema-b:
+  - 817
+  - 355
+  - 926
+  - 473
+sequences:
+- id: f01-05-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · NIVEAU 1 · F01-05
+  titre: Organiser une feuille de calcul
+  soustitre: Colonnes, volets, recopie, tableau
+  duree_min: 5
+  fondu: 0
+- id: f01-05-00b-accueil
+  type: carton
+  surtitre: BIENVENUE
+  texte: Organiser une feuille de calcul
+  detail: Parcours Excel · Actu-Basics
+  voix: Bienvenue ! Une feuille claire, c'est une feuille qu'on lit en un coup d'œil et où les erreurs sautent aux yeux. Dans
+    cette vidéo, tu vas apprendre les gestes qui rendent ton travail net et professionnel.
+  apres: 0.8
+- id: f01-05-01-carton
+  type: carton
+  surtitre: À RETENIR
+  texte: Une feuille bien organisée
+  detail: En-têtes clairs · colonnes assez larges · données cohérentes.
+  apres: 1.5
+  voix: Une feuille bien organisée est plus facile à lire et réduit les erreurs. Les en-têtes doivent être clairs, les colonnes
+    assez larges et les données cohérentes.
+- id: f01-05-02-05-ajuster-largeur
+  type: capture
+  source: c05_ajuster_largeur
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c05_ajuster_largeur_m1
+    de: 0.4
+    a: fin
+    focus: true
+    etiquette: Colonne B
+    etiquette_pos:
+    - 420
+    - 600
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: 'Cliquez sur la lettre d''une colonne ou le numéro d''une ligne pour la sélectionner. Vous pouvez l''insérer, la supprimer,
+    la masquer ou ajuster sa taille. Masquer ne signifie pas supprimer : les données restent dans le classeur.'
+- id: f01-05-03-05-ajuster-largeur
+  type: capture
+  source: c05_ajuster_largeur
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c05_ajuster_largeur_bord_B
+    de: 0.4
+    a: voix:0.45
+    focus: true
+    etiquette: 'Limite droite de l''en-tête : double-clic'
+    etiquette_pos:
+    - 420
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c05_ajuster_largeur_m4
+    de: voix:0.45
+    a: fin
+    focus: true
+    etiquette: 'Ou : Format > Ajuster la largeur'
+    etiquette_pos:
+    - 1000
+    - 520
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: Pour ajuster automatiquement une colonne, placez le curseur sur la limite droite de son en-tête et double-cliquez.
+- id: f01-05-04-05-figer-volets
+  type: capture
+  source: c05_figer_volets
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c05_figer_volets_m1
+    de: 0.4
+    a: voix:0.45
+    focus: true
+    etiquette: Figer les volets
+    etiquette_pos:
+    - 800
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c05_figer_volets_m2
+    de: voix:0.45
+    a: fin
+    focus: true
+    etiquette: Figer la ligne supérieure
+    etiquette_pos:
+    - 1150
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: Si la feuille est longue, utilisez Affichage puis Figer les volets pour garder l'en-tête visible pendant le défilement.
+- id: f01-05-05-05-poignee-recopie
+  type: capture
+  source: c05_poignee_recopie
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c05_poignee_recopie_m2
+    de: 0.4
+    a: voix:0.45
+    focus: true
+    etiquette: Poignée de recopie
+    etiquette_pos:
+    - 1050
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c05_poignee_recopie_m1
+    de: voix:0.45
+    a: fin
+    focus: true
+    etiquette: G2:G3
+    etiquette_pos:
+    - 1050
+    - 380
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: La poignée de recopie est le petit carré en bas à droite d'une sélection. Elle permet de copier une valeur ou une
+    formule et de prolonger certaines séries.
+- id: f01-05-06-schema
+  type: capture
+  source: f01-05-h2h3
+  images:
+  - source: f01-05-h2h3
+    a: 0
+  - source: f01-05-h2h6
+    a: mot:tirons
+  annotations:
+  - type: cadre
+    zone: f01-05-06-schema-a
+    de: 0.4
+    a: mot:tirons
+    focus: true
+    etiquette: 1 et 2 sélectionnés
+    etiquette_pos:
+    - 900
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-05-06-schema-b
+    de: mot:tirons
+    a: fin
+    focus: true
+    etiquette: 'Excel prolonge la série : 3, 4, 5'
+    etiquette_pos:
+    - 900
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: 'Saisissons 1 et 2 dans deux cellules, sélectionnons-les et tirons la poignée : Excel prolonge la série. Vérifions
+    toujours le résultat.'
+  apres: 1.8
+- id: f01-05-07-carton
+  type: carton
+  surtitre: TABLEAU
+  texte: Insertion > Tableau
+  detail: Ou Ctrl+T sous Windows, sur une copie du classeur.
+  apres: 1.5
+  voix: Sur une copie du classeur, transformons enfin la plage en tableau avec Insertion puis Tableau, ou Ctrl+T sous Windows.
+- id: f01-05-99-fin
+  type: fin
+  texte: Poursuivez avec la leçon F01-05 et son exercice.
+  lien: Actu-Basics Excel · Niveau 1 · Fondations
+  mentions:
+  - 'Captures d''écran Microsoft Excel : Used with permission from Microsoft.'
+  duree_min: 6

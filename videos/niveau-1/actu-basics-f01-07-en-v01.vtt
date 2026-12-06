@@ -1,0 +1,109 @@
+WEBVTT
+
+1
+00:00:05.500 --> 00:00:07.338
+Welcome to the last lesson of this level!
+
+2
+00:00:07.978 --> 00:00:08.971
+You've built your workbook;
+
+3
+00:00:09.511 --> 00:00:10.762
+now it's time to finish it.
+
+4
+00:00:11.552 --> 00:00:14.974
+You'll learn to save it in the right
+format, check it and print it cleanly.
+
+5
+00:00:16.314 --> 00:00:18.779
+A workbook is not finished
+when the data has been entered.
+
+6
+00:00:19.569 --> 00:00:23.628
+Save it in the right format, give it a
+clear name and review it before sharing or
+
+7
+00:00:23.668 --> 00:00:24.083
+printing.
+
+8
+00:00:26.123 --> 00:00:28.678
+The common format is .xlsx.
+
+9
+00:00:29.468 --> 00:00:34.313
+Use .xlsm for workbooks
+containing VBA macros.
+
+10
+00:00:35.103 --> 00:00:41.065
+CSV stores tabular data as text, but does
+not preserve multiple worksheets, formulas
+
+11
+00:00:41.105 --> 00:00:43.566
+as formulas or workbook formatting.
+
+12
+00:00:45.906 --> 00:00:49.157
+Use Save As to create a working
+copy and keep a clean source file.
+
+13
+00:00:49.947 --> 00:00:52.733
+A clear name can include
+project, period and version:
+
+14
+00:00:53.223 --> 00:00:59.497
+Sales_Tracking_2026-01_v01.xlsx.
+
+15
+00:01:00.287 --> 00:01:02.957
+Avoid names such as final_final2.
+
+16
+00:01:05.297 --> 00:01:09.142
+Before sharing, review worksheets,
+hidden data, comments, external links and
+
+17
+00:01:09.182 --> 00:01:10.420
+confidential information.
+
+18
+00:01:11.210 --> 00:01:13.283
+Share only data you are
+authorised to share.
+
+19
+00:01:15.323 --> 00:01:19.568
+To print, open Page Layout, check
+orientation and margins, set a print area
+
+20
+00:01:19.608 --> 00:01:21.568
+if needed and review Print Preview.
+
+21
+00:01:23.908 --> 00:01:25.881
+Titles and columns must not be cut off.
+
+22
+00:01:28.221 --> 00:01:33.640
+The capstone project is to keep headers,
+apply date/Euro/percentage formats, adjust
+
+23
+00:01:33.680 --> 00:01:38.968
+columns, convert the range into a table,
+add an instruction or summary worksheet,
+
+24
+00:01:39.008 --> 00:01:41.467
+save as .xlsx and check Print Preview.

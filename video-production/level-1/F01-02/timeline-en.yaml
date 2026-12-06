@@ -1,0 +1,308 @@
+# Projet de montage éditable — F01-02 — édition EN.
+# Voix : copie exacte du script EN de F01-02-production-pack.md.
+# Images : vraies captures Excel des fiches (assets/screenshots/), montrées entières (charte Microsoft :
+# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sont montrés par des
+# prises réelles faites dans Excel (prises/<langue>/). Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
+langue: en
+nom_fichier: actu-basics-f01-02-en-v01
+logo: ../brand/logo-dark-en.png
+sources:
+  interface: ../../../assets/01-interface-en.webp.webp
+  c02_structure: ../../../assets/screenshots/excel-en/02-structure.png
+  f01-02-a1: ../prises/en/f01-02-a1.jpg
+  f01-02-a1b2: ../prises/en/f01-02-a1b2.jpg
+  f01-02-a1g10: ../prises/en/f01-02-a1g10.jpg
+textes:
+  prise_titre: REAL EXCEL TAKE TO INSERT — not simulated
+  prise_resultat: What the take must show
+  prise_note: 'Reserved slot: the action will be shown in Excel (EN) as soon as the take is recorded.'
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+geometrie:
+  grille:
+  - 0
+  - 435
+  - 1893
+  - 1069
+  colonne_C:
+  - 190
+  - 435
+  - 269
+  - 1069
+  ligne_4:
+  - 0
+  - 530
+  - 1893
+  - 553
+  cellule_C4:
+  - 190
+  - 530
+  - 269
+  - 553
+  plage_A1_C4:
+  - 30
+  - 458
+  - 269
+  - 553
+  c02_structure_m3:
+  - 128
+  - 760
+  - 364
+  - 790
+  c02_structure_m2:
+  - 50
+  - 333
+  - 288
+  - 430
+  c02_structure_m1:
+  - 10
+  - 257
+  - 122
+  - 282
+  c02_structure_A1B2:
+  - 50
+  - 333
+  - 208
+  - 381
+  f01-02-06-schema-r:
+  - 50
+  - 333
+  - 208
+  - 382
+  f01-02-06-schema-nb:
+  - 8
+  - 258
+  - 124
+  - 282
+  f01-02-08-schema-r:
+  - 50
+  - 333
+  - 603
+  - 576
+sequences:
+- id: f01-02-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · LEVEL 1 · F01-02
+  titre: Workbook, worksheet, cell and range
+  soustitre: The four basic concepts
+  duree_min: 5
+  fondu: 0
+- id: f01-02-00b-accueil
+  type: carton
+  surtitre: WELCOME
+  texte: Workbook, worksheet, cell and range
+  detail: Excel course · Actu-Basics
+  voix: 'Welcome to lesson two! Workbook, worksheet, cell, range: these four words come up everywhere in Excel. By the end
+    of this video, you''ll know exactly what each one means, and you won''t mix them up again.'
+  apres: 0.8
+- id: f01-02-01-02-structure
+  type: capture
+  source: c02_structure
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c02_structure_m3
+    de: 0.4
+    a: fin
+    focus: true
+    etiquette: Sheet tabs
+    etiquette_pos: &id001
+    - 470
+    - 690
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: In Excel, distinguish four concepts. A workbook is the file, usually saved as .xlsx. It can contain several worksheets.
+- id: f01-02-02-notions
+  type: capture
+  source: interface
+  annotations:
+  - type: cadre
+    zone: grille
+    de: 0.3
+    a: mot:cell-0.3
+    ecart: 0
+    etiquette: Grid of cells
+    etiquette_pos:
+    - 960
+    - 760
+    ancre: mc
+  - type: cadre
+    zone: cellule_C4
+    de: mot:cell+0.6
+    a: mot:range-0.1
+    ecart: 3
+    etiquette: One cell
+    etiquette_pos:
+    - 420
+    - 650
+    ancre: tl
+    fleche: true
+  - type: bande
+    zone: plage_A1_C4
+    de: mot:range-0.1
+    a: fin
+    etiquette: A range
+    etiquette_pos:
+    - 420
+    - 650
+    ancre: tl
+    fleche: true
+  voix: Each worksheet has a grid of cells. A cell is one location at the intersection of a column and a row. A range is one
+    or more cells considered together.
+- id: f01-02-03-c4
+  type: capture
+  source: interface
+  annotations:
+  - type: bande
+    zone: colonne_C
+    de: mot:column-0.1
+    a: fin
+  - type: bande
+    zone: ligne_4
+    de: mot:row-0.1
+    a: fin
+  - type: cadre
+    zone: cellule_C4
+    de: 0.4
+    a: fin
+    ecart: 3
+    etiquette: C4
+    sous_etiquette: column C + row 4
+    etiquette_pos:
+    - 420
+    - 650
+    ancre: tl
+    fleche: true
+  voix: Address C4 means column C and row 4.
+- id: f01-02-04-02-structure
+  type: capture
+  source: c02_structure
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c02_structure_m2
+    de: 0.4
+    a: voix:0.45
+    focus: true
+    etiquette: Range A1:C4
+    etiquette_pos:
+    - 420
+    - 381
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c02_structure_m1
+    de: voix:0.45
+    a: fin
+    focus: true
+    etiquette: Name Box
+    etiquette_pos:
+    - 266
+    - 500
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: 'Range A1:C4 starts at A1 and ends at C4: it contains three columns and four rows, which gives twelve cells.'
+- id: f01-02-05-02-structure
+  type: capture
+  source: c02_structure
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c02_structure_A1B2
+    de: 0.4
+    a: fin
+    focus: true
+    etiquette: 'A1:B2: Product, Quantity, Notebook, 12'
+    etiquette_pos:
+    - 420
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: 'Let''s build a small table: A1 Product, B1 Quantity, A2 Notebook, B2 12.'
+- id: f01-02-06-schema
+  type: capture
+  source: f01-02-a1
+  images:
+  - source: f01-02-a1
+    a: 0
+  - source: f01-02-a1b2
+    a: voix:0.25
+  annotations:
+  - type: cadre
+    zone: f01-02-06-schema-r
+    de: voix:0.25
+    a: voix:0.6
+    focus: true
+    etiquette: 'A1:B2: 2 columns × 2 rows'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-02-06-schema-nb
+    de: voix:0.6
+    a: fin
+    focus: true
+    etiquette: 'Name Box: active cell A1'
+    etiquette_pos:
+    - 420
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: Select A1:B2 and inspect the range in the Name Box.
+  apres: 1.8
+- id: f01-02-07-02-structure
+  type: capture
+  source: c02_structure
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c02_structure_m3
+    de: 0.4
+    a: fin
+    focus: true
+    etiquette: Sheet tabs
+    etiquette_pos: *id001
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: Add a worksheet with the plus button and rename it Summary.
+- id: f01-02-08-schema
+  type: capture
+  source: f01-02-a1
+  images:
+  - source: f01-02-a1
+    a: 0
+  - source: f01-02-a1g10
+    a: voix:0.15
+  annotations:
+  - type: cadre
+    zone: f01-02-08-schema-r
+    de: voix:0.15
+    a: fin
+    focus: true
+    etiquette: 7 columns × 10 rows = 70 cells
+    etiquette_pos:
+    - 860
+    - 640
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: Now practise by selecting A1:G10. The first cell is A1, the last is G10; the range contains seven columns and ten
+    rows, for a total of seventy cells.
+  apres: 1.8
+- id: f01-02-99-fin
+  type: fin
+  texte: Continue with lesson F01-02 and its exercise.
+  lien: Actu-Basics Excel · Level 1 · Foundations
+  mentions:
+  - 'Microsoft Excel screenshots: Used with permission from Microsoft.'
+  duree_min: 6
