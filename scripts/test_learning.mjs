@@ -171,10 +171,13 @@ function testDedicatedStudySheets() {
       assert.ok(imageTags.length >= 1, "Each language sheet must include at least one visual");
       for (const tag of imageTags) {
         const capture = tag.match(/src="\.\.\/assets\/(?:01-interface-(fr|en)\.webp|screenshots\/excel-(fr|en)\/[a-z0-9-]+\.(?:png|webp))"/);
+        const logo = tag.match(/src="\.\.\/assets\/brand\/([a-z-]+\.webp)"/);
         if (capture) assert.equal(capture[1] || capture[2], language, "Excel screenshot must match the sheet language");
+        else if (logo) assert.equal(logo[1], language === "en" ? "logo-light-en.webp" : "logo-light.webp", "Brand logo must be the light variant in the sheet language");
         else assert.ok(tag.includes("../assets/study-sheets/") && tag.includes("-" + language + ".svg"), "Image path must match sheet language");
         assert.ok(/\balt="[^"]{20,}"/.test(tag), "Every visual needs descriptive language-specific alt text");
       }
+      assert.equal((html.match(/src="\.\.\/assets\/brand\//g) || []).length, 1, "Each study sheet carries the brand logo once, in its footer");
       assert.ok(!html.includes("visual-guide-"), "Retired reconstruction guides must not be referenced");
       for (const figure of html.match(/<figure class="annotated-shot"[\s\S]*?<\/figure>/g) || []) {
         const pins = (figure.match(/class="shot-pin/g) || []).length;
