@@ -106,7 +106,7 @@ sequences:
     ancre: ml
     fleche: true
     taille: 30
-  voix: 'Cliquons sur la lettre d''une colonne ou le numéro d''une ligne pour la sélectionner. Nous pouvons l''insérer, la supprimer,
+  voix: 'Cliquez sur la lettre d''une colonne ou le numéro d''une ligne pour la sélectionner. Vous pouvez l''insérer, la supprimer,
     la masquer ou ajuster sa taille. Masquer ne signifie pas supprimer : les données restent dans le classeur.'
 - id: f01-05-03-05-ajuster-largeur
   type: capture
@@ -137,7 +137,7 @@ sequences:
     ancre: ml
     fleche: true
     taille: 30
-  voix: Pour ajuster automatiquement une colonne, plaçons le curseur sur la limite droite de son en-tête et double-cliquons.
+  voix: Pour ajuster automatiquement une colonne, placez le curseur sur la limite droite de son en-tête et double-cliquez.
 - id: f01-05-04-05-figer-volets
   type: capture
   source: c05_figer_volets
@@ -167,7 +167,7 @@ sequences:
     ancre: ml
     fleche: true
     taille: 30
-  voix: Si la feuille est longue, utilisons Affichage puis Figer les volets pour garder l'en-tête visible pendant le défilement.
+  voix: Si la feuille est longue, utilisez Affichage puis Figer les volets pour garder l'en-tête visible pendant le défilement.
 - id: f01-05-05-05-poignee-recopie
   type: capture
   source: c05_poignee_recopie
