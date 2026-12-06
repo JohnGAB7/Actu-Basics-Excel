@@ -1,0 +1,249 @@
+# Projet de montage éditable — F01-07 — édition FR.
+# Voix : copie exacte du script FR de F01-07-production-pack.md.
+# Images : vraies captures Excel des fiches (assets/screenshots/), montrées entières (charte Microsoft :
+# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sans capture sont des
+# schémas animés marqués « Schéma ». Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
+langue: fr
+nom_fichier: actu-basics-f01-07-fr-v01
+logo: ../brand/logo-dark-fr.png
+sources:
+  c07_enregistrer_sous: ../../../assets/screenshots/excel-fr/07-enregistrer-sous.png
+  c07_zone_impression: ../../../assets/screenshots/excel-fr/07-zone-impression.png
+  c07_apercu: ../../../assets/screenshots/excel-fr/07-apercu.png
+textes:
+  prise_titre: PRISE EXCEL RÉELLE À INTÉGRER — non simulée
+  prise_resultat: Ce que la prise doit montrer
+  prise_note: 'Emplacement réservé : la manipulation sera montrée dans Excel (FR) dès que la prise sera enregistrée.'
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+geometrie:
+  c07_enregistrer_sous_m2:
+  - 152
+  - 152
+  - 422
+  - 244
+  c07_enregistrer_sous_m1:
+  - 150
+  - 98
+  - 714
+  - 122
+  c07_zone_impression_m1:
+  - 286
+  - 62
+  - 382
+  - 88
+  c07_zone_impression_m3:
+  - 53
+  - 331
+  - 708
+  - 425
+  c07_zone_impression_m2:
+  - 376
+  - 190
+  - 612
+  - 214
+  c07_apercu_m5:
+  - 772
+  - 126
+  - 1232
+  - 776
+  c07_apercu_m6:
+  - 606
+  - 788
+  - 702
+  - 812
+  c07_apercu_m3:
+  - 233
+  - 510
+  - 494
+  - 556
+  c07_apercu_m4:
+  - 233
+  - 617
+  - 494
+  - 667
+sequences:
+- id: f01-07-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · NIVEAU 1 · F01-07
+  titre: Enregistrer, partager et imprimer
+  soustitre: Formats, nommage, vérification, impression
+  duree_min: 5
+  fondu: 0
+- id: f01-07-00b-accueil
+  type: carton
+  surtitre: BIENVENUE
+  texte: Enregistrer, partager et imprimer
+  detail: Parcours Excel · Actu-Basics
+  voix: Bienvenue dans la dernière leçon de ce niveau ! Tu as construit ton classeur ; il reste à le finaliser. Tu vas apprendre
+    à l'enregistrer dans le bon format, à le vérifier et à l'imprimer proprement.
+  apres: 0.8
+- id: f01-07-01-carton
+  type: carton
+  surtitre: À RETENIR
+  texte: Un classeur se termine par trois étapes
+  detail: Bon format · nom clair · vérification avant partage ou impression.
+  apres: 1.5
+  voix: Un classeur n'est pas terminé lorsque les données sont saisies. Il faut l'enregistrer dans le bon format, le nommer
+    clairement et le vérifier avant de le partager ou de l'imprimer.
+- id: f01-07-02-07-enregistrer-sous
+  type: capture
+  source: c07_enregistrer_sous
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c07_enregistrer_sous_m2
+    de: 0.4
+    a: fin
+    focus: true
+    etiquette: Type
+    etiquette_pos:
+    - 900
+    - 520
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: Le format courant est .xlsx. Le format .xlsm sert aux classeurs contenant des macros VBA. Le CSV stocke des données
+    tabulaires en texte, mais ne conserve pas plusieurs feuilles, les formules comme formules ni la mise en forme.
+- id: f01-07-03-07-enregistrer-sous
+  type: capture
+  source: c07_enregistrer_sous
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c07_enregistrer_sous_m1
+    de: 0.4
+    a: fin
+    focus: true
+    etiquette: Nom de fichier
+    etiquette_pos:
+    - 900
+    - 450
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: 'Utilisons Enregistrer sous pour créer une copie de travail et garder un fichier source propre. Un nom clair peut
+    inclure projet, période et version : Suivi_Ventes_2026-01_v01.xlsx. Évitons final_final2.'
+- id: f01-07-04-carton
+  type: carton
+  surtitre: AVANT DE PARTAGER
+  texte: Vérifier le classeur
+  detail: Feuilles · données masquées · commentaires · liens externes · informations confidentielles. Partager seulement des
+    données autorisées.
+  apres: 1.5
+  voix: Avant le partage, vérifions feuilles, données masquées, commentaires, liens externes et informations confidentielles.
+    N'utilisons que des données autorisées.
+- id: f01-07-05-07-zone-impression
+  type: capture
+  source: c07_zone_impression
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c07_zone_impression_m1
+    de: 0.4
+    a: voix:0.30
+    focus: true
+    etiquette: Mise en page
+    etiquette_pos:
+    - 800
+    - 300
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c07_zone_impression_m3
+    de: voix:0.30
+    a: voix:0.60
+    focus: true
+    etiquette: A1:F4
+    etiquette_pos:
+    - 800
+    - 381
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c07_zone_impression_m2
+    de: voix:0.60
+    a: fin
+    focus: true
+    etiquette: Définir
+    etiquette_pos:
+    - 800
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: Pour imprimer, ouvrons Mise en page, vérifions orientation et marges, définissons une zone d'impression si nécessaire
+    et consultons l'aperçu.
+- id: f01-07-06-07-apercu
+  type: capture
+  source: c07_apercu
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c07_apercu_m5
+    de: 0.4
+    a: voix:0.23
+    focus: true
+    etiquette: Aperçu
+    etiquette_pos:
+    - 1260
+    - 400
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c07_apercu_m6
+    de: voix:0.23
+    a: voix:0.45
+    focus: true
+    etiquette: Pages
+    etiquette_pos:
+    - 740
+    - 745
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c07_apercu_m3
+    de: voix:0.45
+    a: voix:0.68
+    focus: true
+    etiquette: Orientation
+    etiquette_pos:
+    - 520
+    - 533
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c07_apercu_m4
+    de: voix:0.68
+    a: fin
+    focus: true
+    etiquette: Marges
+    etiquette_pos:
+    - 520
+    - 642
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: Les titres et colonnes ne doivent pas être coupés.
+- id: f01-07-07-carton
+  type: carton
+  surtitre: PROJET FINAL
+  texte: Suivi des ventes — Niveau 1
+  detail: En-têtes · formats date/euro/pourcentage · colonnes ajustées · tableau · feuille de consignes ou synthèse · .xlsx
+    · aperçu vérifié.
+  apres: 1.5
+  voix: Le projet final consiste à conserver les en-têtes, appliquer les formats date/euro/pourcentage, ajuster les colonnes,
+    convertir la plage en tableau, ajouter une feuille de consignes ou synthèse, enregistrer en .xlsx et vérifier l'aperçu.
+- id: f01-07-99-fin
+  type: fin
+  texte: Poursuivez avec la leçon F01-07 et son exercice.
+  lien: Actu-Basics Excel · Niveau 1 · Fondations
+  mentions:
+  - 'Captures d''écran Microsoft Excel : Used with permission from Microsoft.'
+  duree_min: 6

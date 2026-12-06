@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import csv
 import json
+import posixpath
 import re
+from decimal import Decimal, InvalidOperation
 import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -57,6 +59,11 @@ def check_catalog() -> None:
         path = item.get("path")
         if path and not (ROOT / path).is_file():
             fail(f"{label} ({resource_id}) : fichier absent : {path}")
+        guide_href = item.get("guide_href")
+        if guide_href:
+            guide_path = (ROOT / unquote(urlsplit(guide_href).path)).resolve()
+            if not guide_path.is_file():
+                fail(f"{label} ({resource_id}) : guide_href introuvable : {guide_href}")
         if item.get("action") == "download" and not path:
             fail(f"{label} ({resource_id}) : une ressource à télécharger doit déclarer path.")
     if len([item for item in items if item.get("type") == "lesson"]) != 7:
@@ -101,7 +108,7 @@ def check_lessons() -> None:
 
 
 def check_html_references() -> None:
-    for html_file in (ROOT / "index.html", ROOT / "parcours.html", ROOT / "fondations.html", ROOT / "bibliotheque.html", ROOT / "laboratoires.html", ROOT / "studio.html", *sorted((ROOT / "fiches").glob("fiche-*.html"))):
+    for html_file in (ROOT / "index.html", ROOT / "parcours.html", ROOT / "fondations.html", ROOT / "bibliotheque.html", ROOT / "laboratoires.html", ROOT / "pratique.html", ROOT / "pratique-en.html", *sorted((ROOT / "fiches").glob("fiche-*.html"))):
         if not html_file.is_file():
             fail(f"Page HTML absente : {html_file.relative_to(ROOT)}")
             continue
@@ -131,12 +138,14 @@ def check_homepage_is_high_level() -> None:
     for section_id in ('foundations', 'curriculum', 'resources', 'lessonList', 'resourceGrid'):
         if f'id="{section_id}"' in home:
             fail(f"La page d'accueil ne doit pas intégrer la section détaillée {section_id}.")
-    for page in ("parcours.html", "fondations.html", "bibliotheque.html"):
+    for page in ("parcours.html", "fondations.html", "bibliotheque.html", "pratique.html"):
         if not (ROOT / page).is_file():
             fail(f"Page de destination de navigation absente : {page}")
-    for page in ("parcours.html", "fondations.html", "bibliotheque.html", "studio.html"):
+    for page in ("parcours.html", "fondations.html", "bibliotheque.html", "pratique.html"):
         if f'href="./{page}"' not in home:
             fail(f"La page d'accueil doit proposer un lien vers {page}.")
+    if 'class="portal-card" href="./studio.html"' in home:
+        fail("Excel Studio ne doit plus être une destination principale sur la page d'accueil.")
 
 def check_lesson_labs() -> None:
     page = (ROOT / "fondations.html").read_text(encoding="utf-8")
@@ -162,6 +171,37 @@ def check_lesson_labs() -> None:
     if 'pathKicker:"MON PARCOURS D’APPRENTISSAGE"' not in site_script or 'pathKicker:"LEARNING PATH"' not in site_script:
         fail("Le libellé du parcours doit disposer de traductions FR et EN.")
 
+
+
+def check_workbook_practice_guide() -> None:
+    workbook = "./exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx"
+    for page_name, language in (("pratique.html", "fr"), ("pratique-en.html", "en")):
+        page = ROOT / page_name
+        if not page.is_file():
+            fail(f"Guide de pratique Excel {language.upper()} absent.")
+            continue
+        content = page.read_text(encoding="utf-8")
+        if f'<html lang="{language}">' not in content:
+            fail(f"Guide de pratique Excel : attribut lang incorrect ({page_name}).")
+        if f'href="{workbook}" download' not in content:
+            fail(f"Guide de pratique Excel : téléchargement XLSX absent ({page_name}).")
+        if "onedrive.live.com" not in content:
+            fail(f"Guide de pratique Excel : accès OneDrive absent ({page_name}).")
+        if 'data-i18n="practiceWeb' not in content or 'data-i18n="practiceDesktop' not in content:
+            fail(f"Guide de pratique Excel : étapes Web et Desktop absentes ({page_name}).")
+    catalog = json.loads((ROOT / "data/resources.json").read_text(encoding="utf-8"))
+    workbook_item = next((item for item in catalog.get("items", []) if item.get("id") == "workbook-level1"), None)
+    if not workbook_item or workbook_item.get("guide_href") != "./pratique.html":
+        fail("La bibliothèque doit relier le classeur du Niveau 1 à son guide d'ouverture.")
+    site = (ROOT / "assets/site.js").read_text(encoding="utf-8")
+    if "workbookPracticeCallout()" not in site or "Actu-Basics-Excel-Niveau1.xlsx" not in site:
+        fail("Chaque leçon doit proposer un accès au classeur réel du Niveau 1.")
+    if 'href="./pratique.html"' not in (ROOT / "index.html").read_text(encoding="utf-8"):
+        fail("La page d'accueil doit diriger vers le guide de pratique Excel.")
+    pages_workflow = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+    for page_name in ("pratique.html", "pratique-en.html"):
+        if page_name not in pages_workflow:
+            fail(f"Le workflow GitHub Pages doit publier {page_name}.")
 
 
 def check_lesson_assessments_and_sheets() -> None:
@@ -232,38 +272,12 @@ def check_lesson_assessments_and_sheets() -> None:
                 fail(f"Fiche {index} ({language}) : le contenu doit être une version statique dédiée, sans bascule de traduction.")
             if "ui-crosswalk" not in content:
                 fail(f"Fiche {index} ({language}) : équivalences des commandes Excel FR/EN absentes.")
-            image_tags = re.findall(r"<img\b[^>]*>", content)
-            expected_images = 2 if index == 7 else 1
-            if len(image_tags) != expected_images:
-                fail(f"Fiche {index} ({language}) : {expected_images} visuel(s) localisé(s) attendu(s), {len(image_tags)} trouvé(s).")
-            for image_tag in image_tags:
-                match = re.search(r'\bsrc="([^"]+)"', image_tag)
-                if not match:
-                    fail(f"Fiche {index} ({language}) : source de visuel absente.")
-                    continue
-                image_path = match.group(1)
-                expected_prefix = "../assets/study-sheets/"
-                if not image_path.startswith(expected_prefix) or not image_path.endswith(f"-{language}.svg"):
-                    fail(f"Fiche {index} ({language}) : le visuel doit être un SVG local dédié à la langue ({image_path}).")
-                    continue
-                asset = (ROOT / "fiches" / image_path).resolve()
-                if not asset.is_file():
-                    fail(f"Fiche {index} ({language}) : visuel introuvable ({image_path}).")
-                    continue
-                svg = asset.read_text(encoding="utf-8")
-                if "<svg " not in svg or 'marker-end="url(#arrow)"' not in svg:
-                    fail(f"Fiche {index} ({language}) : SVG invalide ou flèches explicatives absentes ({image_path}).")
-                language_marker = (("Imprimer" if "print" in image_path else "Fichier") if language == "fr" else ("Print" if "print" in image_path else "File")) if index == 7 else ("Accueil" if language == "fr" else "Home")
-                if language_marker not in svg:
-                    fail(f"Fiche {index} ({language}) : les repères du visuel ne correspondent pas à la langue de la fiche.")
-                if "fr-fr" in image_path.lower() or "https://" in image_path:
-                    fail(f"Fiche {index} ({language}) : aucune capture externe de l'autre langue ne doit être réutilisée.")
-                if re.search(r'\balt="[^"]+"', image_tag) is None:
-                    fail(f"Fiche {index} ({language}) : texte alternatif non vide obligatoire.")
+            check_sheet_images(index, language, content)
             if "github.com" in content.lower() or "github.io" in content.lower():
                 fail(f"Fiche {index} ({language}) : aucun lien GitHub ne doit être présenté à l’apprenant.")
-            if "../studio.html" not in content:
-                fail(f"Fiche {index} ({language}) : lien vers Excel Studio absent.")
+            practice = "../pratique-en.html" if language == "en" else "../pratique.html"
+            if practice not in content:
+                fail(f"Fiche {index} ({language}) : lien vers le guide de pratique dans Excel absent ({practice}).")
             if "full-tab-display-in-excel.png" in content:
                 fail(f"Fiche {index} ({language}) : l'ancienne capture générique répétée doit être remplacée.")
         legacy = (ROOT / f"fiches/fiche-{index:02d}.html").read_text(encoding="utf-8")
@@ -283,10 +297,116 @@ def check_lesson_assessments_and_sheets() -> None:
             fail(f"English summary « In brief » missing: {path.name}")
 
 
+AUTHENTIC_CAPTURE = re.compile(r"^\.\./assets/(?:01-interface-(fr|en)\.webp|screenshots/excel-(fr|en)/[a-z0-9-]+\.(?:png|webp))$")
+MS_PERMISSION = "Used with permission from Microsoft."
+
+
+def image_size(path: Path) -> tuple[int, int] | None:
+    """Dimensions d'une image PNG ou WebP sans dépendance externe."""
+    data = path.read_bytes()[:64]
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        chunk = data[12:16]
+        if chunk == b"VP8X":
+            return 1 + int.from_bytes(data[24:27], "little"), 1 + int.from_bytes(data[27:30], "little")
+        if chunk == b"VP8 ":
+            return int.from_bytes(data[26:28], "little") & 0x3FFF, int.from_bytes(data[28:30], "little") & 0x3FFF
+        if chunk == b"VP8L":
+            bits = int.from_bytes(data[21:25], "little")
+            return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    return None
+
+
+def glossary_pairs(content: str) -> list[tuple[str, str]]:
+    table = re.search(r'<table class="term-table">(.*?)</table>', content, re.S)
+    if not table:
+        return []
+    return re.findall(r"<tr><th>(.*?)</th><td>(.*?)</td></tr>", table.group(1))
+
+
+def check_sheet_images(index: int, language: str, content: str) -> None:
+    """Captures réelles annotées (calque) ou schémas pédagogiques localisés."""
+    image_tags = re.findall(r"<img\b[^>]*>", content)
+    if not image_tags:
+        fail(f"Fiche {index} ({language}) : aucun visuel.")
+    for image_tag in image_tags:
+        match = re.search(r'\bsrc="([^"]+)"', image_tag)
+        if not match:
+            fail(f"Fiche {index} ({language}) : source de visuel absente.")
+            continue
+        image_path = match.group(1)
+        if re.search(r'\balt="[^"]{20,}"', image_tag) is None:
+            fail(f"Fiche {index} ({language}) : texte alternatif descriptif obligatoire ({image_path}).")
+        if "https://" in image_path or "fr-fr" in image_path.lower():
+            fail(f"Fiche {index} ({language}) : aucune image externe ne doit être utilisée ({image_path}).")
+            continue
+        asset = (ROOT / "fiches" / image_path).resolve()
+        if not asset.is_file():
+            fail(f"Fiche {index} ({language}) : visuel introuvable ({image_path}).")
+            continue
+        brand_logo = "../assets/brand/logo-light-en.webp" if language == "en" else "../assets/brand/logo-light.webp"
+        if image_path.startswith("../assets/brand/"):
+            if image_path != brand_logo:
+                fail(f"Fiche {index} ({language}) : logo de la mauvaise langue ou variante ({image_path}).")
+            continue
+        capture = AUTHENTIC_CAPTURE.match(image_path)
+        if capture:
+            if (capture.group(1) or capture.group(2)) != language:
+                fail(f"Fiche {index} ({language}) : capture Excel d'une autre langue ({image_path}).")
+            if image_size(asset) is None:
+                fail(f"Fiche {index} ({language}) : capture illisible ({image_path}).")
+            continue
+        fail(f"Fiche {index} ({language}) : seules les vraies captures d'Excel (et le logo) sont admises, pas de schéma reconstitué ({image_path}).")
+    for figure in re.findall(r'<figure class="annotated-shot".*?</figure>', content, re.S):
+        if MS_PERMISSION not in figure:
+            fail(f"Fiche {index} ({language}) : mention « {MS_PERMISSION} » absente d'une capture.")
+        pins = len(re.findall(r'class="shot-pin', figure))
+        items = len(re.findall(r"<li>", figure))
+        if pins == 0 or pins != items:
+            fail(f"Fiche {index} ({language}) : {pins} repère(s) pour {items} légende(s).")
+        if not AUTHENTIC_CAPTURE.match(re.search(r'<img\b[^>]*\bsrc="([^"]+)"', figure).group(1)):
+            fail(f"Fiche {index} ({language}) : une figure annotée doit contenir une capture Excel réelle.")
+
+
+def check_annotated_shots() -> None:
+    spec_path = ROOT / "data/study-sheet-shots.json"
+    spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    for shot_id, shot in spec.items():
+        if shot_id.startswith("_"):
+            continue
+        asset = (ROOT / "fiches" / shot["src"]).resolve()
+        size = image_size(asset) if asset.is_file() else None
+        if size != tuple(shot["size"]):
+            fail(f"Capture {shot_id} : dimensions {size} différentes de celles des annotations {shot['size']}.")
+            continue
+        width, height = size
+        numbers = [mark["n"] for mark in shot["marks"]]
+        if numbers != list(range(1, len(numbers) + 1)):
+            fail(f"Capture {shot_id} : repères non numérotés dans l'ordre ({numbers}).")
+        for mark in shot["marks"]:
+            x, y, w, h = mark["box"]
+            px, py = mark["pin"]
+            if x < 0 or y < 0 or w <= 0 or h <= 0 or x + w > width or y + h > height:
+                fail(f"Capture {shot_id} : encadré {mark['n']} hors de l'image.")
+            if not (0 <= px <= width and 0 <= py <= height):
+                fail(f"Capture {shot_id} : repère {mark['n']} hors de l'image.")
+            if x < px < x + w and y < py < y + h:
+                fail(f"Capture {shot_id} : le repère {mark['n']} masque sa propre cible.")
+
+
+def check_glossary_mirrors() -> None:
+    for index in range(1, 8):
+        fr = glossary_pairs((ROOT / f"fiches/fiche-{index:02d}.html").read_text(encoding="utf-8"))
+        en = glossary_pairs((ROOT / f"fiches/fiche-{index:02d}-en.html").read_text(encoding="utf-8"))
+        if not fr or [(b, a) for a, b in fr] != en:
+            fail(f"Fiche {index} : le glossaire anglais doit reprendre les paires françaises dans l'ordre anglais → français.")
+
+
 def check_no_github_learner_links() -> None:
     files = (
         "index.html", "parcours.html", "fondations.html", "bibliotheque.html",
-        "laboratoires.html", "studio.html", "assets/site.js", "assets/lesson-labs.js", "data/resources.json",
+        "laboratoires.html", "pratique.html", "pratique-en.html", "assets/site.js", "assets/lesson-labs.js", "data/resources.json",
     )
     for relative in files:
         content = (ROOT / relative).read_text(encoding="utf-8").lower()
@@ -295,7 +415,7 @@ def check_no_github_learner_links() -> None:
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     if 'href="./laboratoires.html"' in home:
         fail("La page d'accueil ne doit plus proposer un onglet autonome de laboratoires.")
-    for page in ("index.html", "parcours.html", "fondations.html", "bibliotheque.html", "studio.html"):
+    for page in ("index.html", "parcours.html", "fondations.html", "bibliotheque.html"):
         content = (ROOT / page).read_text(encoding="utf-8")
         if 'href="./laboratoires.html"' in content:
             fail(f"La navigation de {page} ne doit plus présenter un onglet Laboratoires.")
@@ -303,6 +423,7 @@ def check_no_github_learner_links() -> None:
 
 def check_workbook_and_dataset() -> None:
     workbook = ROOT / "exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx"
+    workbook_cells: dict[str, dict[str, tuple[str, str]]] = {}
     if not workbook.is_file():
         fail("Classeur du Niveau 1 absent du dépôt.")
     else:
@@ -313,20 +434,121 @@ def check_workbook_and_dataset() -> None:
                     fail(f"Archive XLSX corrompue : {bad_member}")
                 xml = ET.fromstring(archive.read("xl/workbook.xml"))
                 ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
-                sheets = {node.attrib.get("name") for node in xml.findall(".//m:sheet", ns)}
+                rel_ns = {"r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships"}
+                package_rel_ns = {"p": "http://schemas.openxmlformats.org/package/2006/relationships"}
+                sheet_nodes = xml.findall(".//m:sheet", ns)
+                sheets = {node.attrib.get("name") for node in sheet_nodes}
                 expected = {"Lisez-moi", "Donnees", "Calculs", "Exercices", "Corrige"}
                 if sheets != expected:
                     fail(f"Feuilles XLSX inattendues : {sorted(sheets)}")
+                relationships = ET.fromstring(archive.read("xl/_rels/workbook.xml.rels"))
+                targets = {
+                    node.attrib["Id"]: node.attrib["Target"]
+                    for node in relationships.findall("p:Relationship", package_rel_ns)
+                }
+                for sheet in sheet_nodes:
+                    if sheet.attrib.get("name") != "Calculs":
+                        continue
+                    relation_id = sheet.attrib.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id")
+                    target = targets.get(relation_id or "")
+                    if not target:
+                        fail("Feuille Calculs : relation XML introuvable.")
+                        break
+                    sheet_path = target.lstrip("/") if target.startswith("/") else posixpath.normpath(posixpath.join("xl", target))
+                    sheet_xml = ET.fromstring(archive.read(sheet_path))
+                    workbook_cells["Calculs"] = {}
+                    for cell in sheet_xml.findall(".//m:c", ns):
+                        address = cell.attrib.get("r")
+                        if not address:
+                            continue
+                        formula_node = cell.find("m:f", ns)
+                        value_node = cell.find("m:v", ns)
+                        formula = (formula_node.text or "") if formula_node is not None else ""
+                        value = (value_node.text or "") if value_node is not None else ""
+                        workbook_cells["Calculs"][address] = (formula, value)
+                    break
         except Exception as exc:
             fail(f"Classeur XLSX illisible : {exc}")
+
+    calculations = workbook_cells.get("Calculs", {})
+    if not calculations:
+        fail("Feuille Calculs : cellules de référence introuvables dans le classeur.")
+    else:
+        for address in ("E2", "F2"):
+            formula, value = calculations.get(address, ("", ""))
+            if formula or value:
+                fail(f"Feuille Calculs : {address} doit rester vide dans le fichier d'exercice pour que l'apprenant saisisse la formule.")
+
+        for address, expected_value in (("C2", Decimal("12")), ("D2", Decimal("4.9")), ("I2", Decimal("0.1"))):
+            raw_value = calculations.get(address, ("", ""))[1]
+            try:
+                actual_value = Decimal(raw_value)
+            except (InvalidOperation, TypeError):
+                fail(f"Feuille Calculs : valeur de référence {address} absente ou non numérique.")
+                continue
+            if actual_value != expected_value:
+                fail(f"Feuille Calculs : valeur {address} inattendue ({actual_value} ; attendu {expected_value}).")
+
     dataset = ROOT / "exercises/datasets/ventes_fictives.csv"
     try:
         with dataset.open(encoding="utf-8-sig", newline="") as stream:
-            rows = list(csv.reader(stream))
-        if len(rows) < 2 or not rows[0] or any(len(row) != len(rows[0]) for row in rows[1:]):
-            fail("Le CSV des ventes doit avoir un en-tête et des lignes de largeur cohérente.")
+            records = list(csv.DictReader(stream))
+        if len(records) != 9:
+            fail(f"Le jeu de données doit contenir exactement 9 observations (actuellement {len(records)}).")
+        required = {"Date", "Agence", "Produit", "Quantite", "Prix unitaire (€)", "Remise (%)", "Commercial"}
+        if not records or not required.issubset(records[0]):
+            fail("Les colonnes du jeu de données ne correspondent pas au brief du projet de Niveau 1.")
+            return
+        expected_checks = [
+            (Decimal("58.80"), Decimal("55.86")),
+            (Decimal("54.00"), Decimal("54.00")),
+            (Decimal("77.00"), Decimal("69.30")),
+        ]
+        for index, (expected_gross, expected_net) in enumerate(expected_checks):
+            row = records[index]
+            quantity = Decimal(row["Quantite"])
+            unit_price = Decimal(row["Prix unitaire (€)"])
+            discount = Decimal(row["Remise (%)"].replace("%", "").replace(",", ".")) / Decimal("100")
+            gross = (quantity * unit_price).quantize(Decimal("0.01"))
+            net = (gross * (Decimal("1") - discount)).quantize(Decimal("0.01"))
+            if (gross, net) != (expected_gross, expected_net):
+                fail(f"Jeu de données : montants de contrôle incorrects à la ligne {index + 2} ({gross} / {net}).")
+        project = (ROOT / "projects/level-1-sales-tracking/README.md").read_text(encoding="utf-8")
+        for amount in ("58,80 €", "55,86 €", "54,00 €", "77,00 €", "69,30 €"):
+            if amount not in project:
+                fail(f"Brief du projet de Niveau 1 : montant de contrôle absent ({amount}).")
+        expected_formula_docs = (
+            ROOT / "courses/01-foundations/fr/F01-06-references.md",
+            ROOT / "courses/01-foundations/en/F01-06-references.md",
+            ROOT / "exercises/solutions/Niveau1-Corrige.md",
+        )
+        for document in expected_formula_docs:
+            content = document.read_text(encoding="utf-8")
+            for formula in ("=C2*D2", "=E2*(1+$I$2)"):
+                if formula not in content:
+                    fail(f"{document.relative_to(ROOT)} : formule attendue absente ({formula}).")
     except Exception as exc:
-        fail(f"Jeu de données CSV illisible : {exc}")
+        fail(f"Jeu de données ou contrôles du projet illisibles : {exc}")
+
+
+def check_studio_retired() -> None:
+    """Excel Studio est retiré : ses anciennes adresses redirigent vers le guide de pratique."""
+    for page, target in (("studio.html", "./pratique.html"), ("studio-en.html", "./pratique-en.html")):
+        path = ROOT / page
+        if not path.is_file():
+            fail(f"Redirection absente : {page} doit rester publiée pour ne casser aucun lien.")
+            continue
+        content = path.read_text(encoding="utf-8")
+        if f'url={target}' not in content or f'href="{target}"' not in content:
+            fail(f"{page} doit rediriger vers {target}.")
+        if "univer" in content.lower() or "src/studio" in content:
+            fail(f"{page} ne doit plus charger Excel Studio.")
+    for page in ("index.html", "index-en.html", "parcours.html", "parcours-en.html", "fondations.html", "fondations-en.html",
+                 "bibliotheque.html", "bibliotheque-en.html", "laboratoires.html", "laboratoires-en.html", "pratique.html", "pratique-en.html"):
+        if "studio.html" in (ROOT / page).read_text(encoding="utf-8"):
+            fail(f"{page} ne doit plus mener à Excel Studio.")
+    if "studio.html" in (ROOT / "data/resources.json").read_text(encoding="utf-8"):
+        fail("La bibliothèque ne doit plus proposer Excel Studio.")
 
 
 def main() -> int:
@@ -335,12 +557,12 @@ def main() -> int:
     check_lessons()
     check_html_references()
     check_homepage_is_high_level()
-    if not (ROOT / "package.json").is_file() or not (ROOT / "vite.config.js").is_file():
-        fail("Configuration de build d’Excel Studio absente.")
-    if not (ROOT / "src/studio/main.js").is_file():
-        fail("Point d’entrée JavaScript d’Excel Studio absent.")
+    check_studio_retired()
     check_lesson_labs()
+    check_workbook_practice_guide()
     check_lesson_assessments_and_sheets()
+    check_annotated_shots()
+    check_glossary_mirrors()
     check_no_github_learner_links()
     check_workbook_and_dataset()
     if ERRORS:

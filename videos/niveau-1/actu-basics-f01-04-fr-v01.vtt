@@ -1,0 +1,98 @@
+WEBVTT
+
+1
+00:00:05.500 --> 00:00:06.010
+Bienvenue !
+
+2
+00:00:06.650 --> 00:00:10.285
+As-tu déjà vu Excel afficher un
+pourcentage étrange ou une date bizarre ?
+
+3
+00:00:11.225 --> 00:00:14.795
+Dans cette leçon, tu vas comprendre
+pourquoi, et éviter un piège qui surprend
+
+4
+00:00:14.835 --> 00:00:16.295
+même des utilisateurs confirmés.
+
+5
+00:00:17.635 --> 00:00:21.690
+Dans Excel, la valeur stockée dans une
+cellule et son affichage sont deux choses
+
+6
+00:00:21.730 --> 00:00:22.304
+différentes.
+
+7
+00:00:23.094 --> 00:00:29.732
+La valeur numérique 0,15 peut apparaître
+comme 0,15 ou comme 15 % avec le format
+
+8
+00:00:29.772 --> 00:00:30.734
+Pourcentage.
+
+9
+00:00:31.524 --> 00:00:34.936
+Le format modifie la présentation,
+pas automatiquement la valeur stockée.
+
+10
+00:00:37.276 --> 00:00:41.572
+Les formats courants sont Standard,
+Nombre, Monétaire, Pourcentage, Date et
+
+11
+00:00:41.612 --> 00:00:41.919
+Texte.
+
+12
+00:00:44.259 --> 00:00:45.837
+Attention au piège du pourcentage :
+
+13
+00:00:46.327 --> 00:00:50.459
+une remise de 5 % correspond
+généralement à 0,05.
+
+14
+00:00:51.249 --> 00:00:56.699
+Si nous saisissons 5 puis appliquons le
+format Pourcentage, Excel affiche 500 %.
+
+15
+00:00:59.039 --> 00:01:04.886
+Pour obtenir 5 %, saisissons directement
+5 % ou saisissons 0,05 puis appliquons le
+
+16
+00:01:04.926 --> 00:01:06.250
+format Pourcentage.
+
+17
+00:01:08.590 --> 00:01:12.454
+Dans le jeu de données, la colonne A
+contient les dates, la colonne E les prix
+
+18
+00:01:12.494 --> 00:01:14.807
+unitaires en euros et la
+colonne F les remises.
+
+19
+00:01:15.597 --> 00:01:19.591
+Appliquons le format Date à A, Monétaire
+en euros à E et Pourcentage à F.
+
+20
+00:01:21.931 --> 00:01:25.889
+Les paramètres régionaux peuvent changer
+le séparateur décimal, les séparateurs de
+
+21
+00:01:25.929 --> 00:01:27.547
+formules et les noms de fonctions.

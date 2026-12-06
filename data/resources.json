@@ -190,40 +190,148 @@
       },
       "format": "XLSX",
       "path": "exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx",
-      "action": "download"
+      "action": "download",
+      "guide_href": "./pratique.html"
     },
     {
-      "id": "video-foundations",
+      "id": "video-f01-01",
       "type": "video",
-      "level": 1,
-      "language": "fr-en",
-      "status": "in_preparation",
-      "title": {
-        "fr": "Démonstrations vidéo du Niveau 1",
-        "en": "Level 1 video demonstrations"
-      },
-      "description": {
-        "fr": "Les vidéos seront associées aux leçons dès que leurs URL seront confirmées.",
-        "en": "Videos will be linked to lessons once their URLs are confirmed."
-      }
-    },
-    {
-      "id": "excel-studio",
-      "type": "practice",
       "level": 1,
       "language": "fr-en",
       "status": "available",
       "title": {
-        "fr": "Excel Studio — tableur interactif",
-        "en": "Excel Studio — interactive spreadsheet"
+        "fr": "Découvrir l’interface d’Excel",
+        "en": "Discover the Excel interface"
       },
       "description": {
-        "fr": "Saisissez des données, écrivez vos formules et observez les résultats se recalculer directement dans le navigateur.",
-        "en": "Enter data, write formulas and watch results recalculate directly in your browser."
+        "fr": "Démonstration vidéo de la leçon, dans Excel, avec sous-titres.",
+        "en": "Video demonstration of the lesson in Excel, with subtitles."
       },
-      "format": "Web application",
-      "href": "./studio.html",
-      "action": "open"
+      "duration": "2 min 13",
+      "href": {
+        "fr": "./fondations.html",
+        "en": "./fondations-en.html"
+      }
+    },
+    {
+      "id": "video-f01-02",
+      "type": "video",
+      "level": 1,
+      "language": "fr-en",
+      "status": "available",
+      "title": {
+        "fr": "Classeur, feuille, cellule et plage",
+        "en": "Workbook, worksheet, cell and range"
+      },
+      "description": {
+        "fr": "Démonstration vidéo de la leçon, dans Excel, avec sous-titres.",
+        "en": "Video demonstration of the lesson in Excel, with subtitles."
+      },
+      "duration": "1 min 36",
+      "href": {
+        "fr": "./fondations.html",
+        "en": "./fondations-en.html"
+      }
+    },
+    {
+      "id": "video-f01-03",
+      "type": "video",
+      "level": 1,
+      "language": "fr-en",
+      "status": "available",
+      "title": {
+        "fr": "Saisir et modifier des données",
+        "en": "Enter and edit data"
+      },
+      "description": {
+        "fr": "Démonstration vidéo de la leçon, dans Excel, avec sous-titres.",
+        "en": "Video demonstration of the lesson in Excel, with subtitles."
+      },
+      "duration": "1 min 37",
+      "href": {
+        "fr": "./fondations.html",
+        "en": "./fondations-en.html"
+      }
+    },
+    {
+      "id": "video-f01-04",
+      "type": "video",
+      "level": 1,
+      "language": "fr-en",
+      "status": "available",
+      "title": {
+        "fr": "Types de données et formats",
+        "en": "Data types and number formats"
+      },
+      "description": {
+        "fr": "Démonstration vidéo de la leçon, dans Excel, avec sous-titres.",
+        "en": "Video demonstration of the lesson in Excel, with subtitles."
+      },
+      "duration": "1 min 35",
+      "href": {
+        "fr": "./fondations.html",
+        "en": "./fondations-en.html"
+      }
+    },
+    {
+      "id": "video-f01-05",
+      "type": "video",
+      "level": 1,
+      "language": "fr-en",
+      "status": "available",
+      "title": {
+        "fr": "Organiser une feuille de calcul",
+        "en": "Organize a worksheet"
+      },
+      "description": {
+        "fr": "Démonstration vidéo de la leçon, dans Excel, avec sous-titres.",
+        "en": "Video demonstration of the lesson in Excel, with subtitles."
+      },
+      "duration": "1 min 30",
+      "href": {
+        "fr": "./fondations.html",
+        "en": "./fondations-en.html"
+      }
+    },
+    {
+      "id": "video-f01-06",
+      "type": "video",
+      "level": 1,
+      "language": "fr-en",
+      "status": "available",
+      "title": {
+        "fr": "Références et premier calcul",
+        "en": "References and your first calculation"
+      },
+      "description": {
+        "fr": "Démonstration vidéo de la leçon, dans Excel, avec sous-titres.",
+        "en": "Video demonstration of the lesson in Excel, with subtitles."
+      },
+      "duration": "2 min 03",
+      "href": {
+        "fr": "./fondations.html",
+        "en": "./fondations-en.html"
+      }
+    },
+    {
+      "id": "video-f01-07",
+      "type": "video",
+      "level": 1,
+      "language": "fr-en",
+      "status": "available",
+      "title": {
+        "fr": "Enregistrer, partager et imprimer",
+        "en": "Save, share and print"
+      },
+      "description": {
+        "fr": "Démonstration vidéo de la leçon, dans Excel, avec sous-titres.",
+        "en": "Video demonstration of the lesson in Excel, with subtitles."
+      },
+      "duration": "1 min 52",
+      "href": {
+        "fr": "./fondations.html",
+        "en": "./fondations-en.html"
+      }
     }
   ]
 }

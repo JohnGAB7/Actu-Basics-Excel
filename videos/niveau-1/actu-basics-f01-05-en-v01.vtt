@@ -1,0 +1,92 @@
+WEBVTT
+
+1
+00:00:05.500 --> 00:00:06.062
+Welcome!
+
+2
+00:00:06.702 --> 00:00:10.162
+A clear worksheet is one you can read
+at a glance, where mistakes stand out.
+
+3
+00:00:10.952 --> 00:00:13.953
+In this video, you'll learn the moves
+that make your work neat and professional.
+
+4
+00:00:15.293 --> 00:00:19.182
+A well-organised worksheet is easier
+to read and less prone to errors.
+
+5
+00:00:19.972 --> 00:00:22.945
+Headers should be clear, columns
+wide enough and data consistent.
+
+6
+00:00:24.985 --> 00:00:27.197
+Click a column letter or
+row number to select it.
+
+7
+00:00:27.987 --> 00:00:30.676
+You can insert, delete, hide or resize it.
+
+8
+00:00:31.466 --> 00:00:32.824
+Hiding does not mean deleting:
+
+9
+00:00:33.314 --> 00:00:34.665
+the data remains in the workbook.
+
+10
+00:00:37.005 --> 00:00:40.580
+To AutoFit a column, move the pointer
+to the right edge of its header and
+
+11
+00:00:40.620 --> 00:00:41.224
+double-click.
+
+12
+00:00:43.564 --> 00:00:47.567
+If the worksheet is long, use View, then
+Freeze Panes, to keep the header visible
+
+13
+00:00:47.607 --> 00:00:48.366
+while scrolling.
+
+14
+00:00:50.706 --> 00:00:54.255
+The fill handle is the small square at
+the bottom-right corner of a selection.
+
+15
+00:00:55.045 --> 00:00:58.310
+It can copy a value or formula
+and extend some series.
+
+16
+00:01:00.650 --> 00:01:04.361
+Enter 1 and 2 in two cells, select
+both and drag the fill handle:
+
+17
+00:01:04.851 --> 00:01:06.485
+Excel extends the series.
+
+18
+00:01:07.275 --> 00:01:08.420
+Always check the result.
+
+19
+00:01:10.760 --> 00:01:15.486
+On a copy of the workbook, convert the
+range into an Excel table using Insert,
+
+20
+00:01:15.526 --> 00:01:17.502
+then Table, or Ctrl+T on Windows.

@@ -1,0 +1,116 @@
+WEBVTT
+
+1
+00:00:05.500 --> 00:00:06.010
+Bienvenue !
+
+2
+00:00:06.650 --> 00:00:08.121
+C'est le moment que beaucoup attendent :
+
+3
+00:00:08.611 --> 00:00:10.120
+ton premier calcul dans Excel.
+
+4
+00:00:10.910 --> 00:00:15.429
+Tu vas écrire une formule, la recopier, et
+comprendre pourquoi certaines références
+
+5
+00:00:15.469 --> 00:00:16.582
+doivent rester fixes.
+
+6
+00:00:17.922 --> 00:00:20.258
+Une formule Excel commence
+par le signe égal.
+
+7
+00:00:25.798 --> 00:00:30.842
+Dans notre exemple autonome, B1 contient
+Quantité, C1 Prix unitaire et D1 Total.
+
+8
+00:00:31.632 --> 00:00:34.671
+Saisissons 3 en B2 et 4,50 en C2.
+
+9
+00:00:35.461 --> 00:00:37.846
+En D2, écrivons =B2*C2 :
+
+10
+00:00:38.336 --> 00:00:40.324
+le résultat est 13,50.
+
+11
+00:00:42.664 --> 00:00:45.200
+B2 et C2 sont des références relatives.
+
+12
+00:00:45.990 --> 00:00:49.733
+En recopiant la formule vers
+D3, elle devient =B3*C3.
+
+13
+00:00:52.073 --> 00:01:01.328
+Pour garder une hypothèse fixe, saisissons
+10 % en F1 et utilisons =B2*C2*(1+$F$1).
+
+14
+00:01:02.118 --> 00:01:04.876
+Les deux signes dollar bloquent
+colonne et ligne de F1.
+
+15
+00:01:05.666 --> 00:01:09.500
+En recopiant, B2 et C2
+évoluent mais F1 reste fixe.
+
+16
+00:01:11.840 --> 00:01:13.834
+F$1 bloque seulement la ligne ;
+
+17
+00:01:14.374 --> 00:01:16.493
+$F1 bloque seulement la colonne.
+
+18
+00:01:17.283 --> 00:01:20.454
+Sous Windows, F4 permet souvent
+de faire défiler ces formes.
+
+19
+00:01:25.994 --> 00:01:27.020
+Appliquons au classeur :
+
+20
+00:01:27.510 --> 00:01:32.835
+dans Calculs, C contient la quantité, D
+le prix unitaire, E le montant brut, F le
+
+21
+00:01:32.875 --> 00:01:34.093
+montant avec taux ;
+
+22
+00:01:34.633 --> 00:01:35.963
+I2 contient 10 %.
+
+23
+00:01:36.753 --> 00:01:39.377
+En E2, saisissons =C2*D2 ;
+
+24
+00:01:39.917 --> 00:01:45.837
+en F2, =E2*(1+$I$2).
+
+25
+00:01:46.627 --> 00:01:52.050
+Pour la première ligne, E2
+vaut 58,80 € et F2 64,68 €.
+
+26
+00:01:52.840 --> 00:01:55.076
+Cette disposition diffère
+de l'exemple autonome.

@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:05.500 --> 00:00:07.713
+Bienvenue dans la dernière
+leçon de ce niveau !
+
+2
+00:00:08.353 --> 00:00:09.622
+Tu as construit ton classeur ;
+
+3
+00:00:10.162 --> 00:00:11.371
+il reste à le finaliser.
+
+4
+00:00:12.161 --> 00:00:16.326
+Tu vas apprendre à l'enregistrer dans le
+bon format, à le vérifier et à l'imprimer
+
+5
+00:00:16.366 --> 00:00:16.890
+proprement.
+
+6
+00:00:18.230 --> 00:00:20.672
+Un classeur n'est pas terminé
+lorsque les données sont saisies.
+
+7
+00:00:21.462 --> 00:00:25.207
+Il faut l'enregistrer dans le bon format,
+le nommer clairement et le vérifier avant
+
+8
+00:00:25.247 --> 00:00:26.666
+de le partager ou de l'imprimer.
+
+9
+00:00:28.706 --> 00:00:31.495
+Le format courant est .xlsx.
+
+10
+00:00:32.285 --> 00:00:37.493
+Le format .xlsm sert aux classeurs
+contenant des macros VBA.
+
+11
+00:00:38.283 --> 00:00:43.123
+Le CSV stocke des données tabulaires en
+texte, mais ne conserve pas plusieurs
+
+12
+00:00:43.163 --> 00:00:46.799
+feuilles, les formules comme
+formules ni la mise en forme.
+
+13
+00:00:49.139 --> 00:00:53.102
+Utilisons Enregistrer sous pour créer
+une copie de travail et garder un fichier
+
+14
+00:00:53.142 --> 00:00:53.811
+source propre.
+
+15
+00:00:54.601 --> 00:00:57.498
+Un nom clair peut inclure
+projet, période et version :
+
+16
+00:00:57.988 --> 00:01:03.120
+Suivi_Ventes_2026-01_v01.xlsx.
+
+17
+00:01:03.910 --> 00:01:05.262
+Évitons final_final2.
+
+18
+00:01:07.602 --> 00:01:11.437
+Avant le partage, vérifions feuilles,
+données masquées, commentaires, liens
+
+19
+00:01:11.477 --> 00:01:13.556
+externes et informations confidentielles.
+
+20
+00:01:14.346 --> 00:01:15.942
+N'utilisons que des données autorisées.
+
+21
+00:01:17.982 --> 00:01:21.597
+Pour imprimer, ouvrons Mise en page,
+vérifions orientation et marges,
+
+22
+00:01:21.637 --> 00:01:25.357
+définissons une zone d'impression si
+nécessaire et consultons l'aperçu.
+
+23
+00:01:27.697 --> 00:01:29.784
+Les titres et colonnes ne
+doivent pas être coupés.
+
+24
+00:01:32.124 --> 00:01:36.008
+Le projet final consiste à conserver
+les en-têtes, appliquer les formats
+
+25
+00:01:36.048 --> 00:01:40.096
+date/euro/pourcentage, ajuster les
+colonnes, convertir la plage en tableau,
+
+26
+00:01:40.136 --> 00:01:44.347
+ajouter une feuille de consignes ou
+synthèse, enregistrer en .xlsx et vérifier
+
+27
+00:01:44.387 --> 00:01:44.838
+l'aperçu.

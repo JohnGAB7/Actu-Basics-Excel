@@ -15,6 +15,8 @@ assert.equal(bank.passingScore, 8, "The pass mark must remain 8/10");
 assert.equal(bank.pointsPerQuestion, 1, "Each question must be worth one point");
 assert.equal(bank.lessons.reduce((sum, lesson) => sum + lesson.length, 0), 70, "Level 1 must contain 70 questions");
 assert.ok(siteSource.includes("window.lessonAssessmentIsPassed(index-1)"), "The next lesson must be gated by the previous pass");
+assert.ok(siteSource.includes("window.history.replaceState"), "Switching language must synchronize the current localized URL");
+assert.ok(siteSource.includes("currentLanguage!==lang"), "Initial page rendering must not rewrite a canonical root URL when the language is unchanged");
 const homeSource = read("index.html");
 assert.ok(homeSource.includes('data-i18n="eyebrow"') && homeSource.includes('data-i18n="sampleWorkbook"'), "Homepage labels must be language-aware");
 assert.ok(siteSource.includes('eyebrow:"APPRENDRE PAR LA COMPRÉHENSION"') && siteSource.includes('eyebrow:"LEARNING THROUGH UNDERSTANDING"'), "Homepage editorial tagline must be translated in both languages");
@@ -168,28 +170,27 @@ function testDedicatedStudySheets() {
       assert.ok(!html.includes("data-language") && !html.includes("study-sheets.js"), "Study sheets must not translate dynamically");
       assert.ok(html.includes("ui-crosswalk"), "Every study sheet must include a terminology crosswalk");
       const imageTags = html.match(/<img\b[^>]*>/g) || [];
-      assert.equal(imageTags.length, i === 7 ? 2 : 1, "Each language sheet must use its own lesson visual(s)");
+      assert.ok(imageTags.length >= 1, "Each language sheet must include at least one visual");
       for (const tag of imageTags) {
-        assert.ok(tag.includes("../assets/study-sheets/") && tag.includes("-" + language + ".svg"), "Image path must match sheet language");
-        assert.ok(/\balt="[^"]+"/.test(tag), "Every diagram needs language-specific alt text");
+        const capture = tag.match(/src="\.\.\/assets\/(?:01-interface-(fr|en)\.webp|screenshots\/excel-(fr|en)\/[a-z0-9-]+\.(?:png|webp))"/);
+        const logo = tag.match(/src="\.\.\/assets\/brand\/([a-z-]+\.webp)"/);
+        if (capture) assert.equal(capture[1] || capture[2], language, "Excel screenshot must match the sheet language");
+        else if (logo) assert.equal(logo[1], language === "en" ? "logo-light-en.webp" : "logo-light.webp", "Brand logo must be the light variant in the sheet language");
+        else assert.fail("Study sheets teach on real Excel screenshots only: no reconstructed interface diagram (" + tag.slice(0, 80) + ")");
+        assert.ok(/\balt="[^"]{20,}"/.test(tag), "Every visual needs descriptive language-specific alt text");
+      }
+      assert.equal((html.match(/src="\.\.\/assets\/brand\//g) || []).length, 1, "Each study sheet carries the brand logo once, in its footer");
+      assert.ok(!html.includes("visual-guide-"), "Retired reconstruction guides must not be referenced");
+      for (const figure of html.match(/<figure class="annotated-shot"[\s\S]*?<\/figure>/g) || []) {
+        const pins = (figure.match(/class="shot-pin/g) || []).length;
+        assert.ok(pins > 0 && pins === (figure.match(/<li>/g) || []).length, "Each annotation pin needs exactly one legend entry");
+        assert.ok(figure.includes("Used with permission from Microsoft."), "Excel screenshots must carry Microsoft's permission notice");
       }
     }
-    if (i < 7) {
-      const frSvg = read("assets/study-sheets/" + String(i).padStart(2, "0") + "-study-fr.svg");
-      const enSvg = read("assets/study-sheets/" + String(i).padStart(2, "0") + "-study-en.svg");
-      assert.ok(frSvg.includes('marker-end="url(#arrow)"') && frSvg.includes("Accueil"), "French diagram must include French arrows and labels");
-      assert.ok(enSvg.includes('marker-end="url(#arrow)"') && enSvg.includes("Home"), "English diagram must include English arrows and labels");
-      for (const frenchLabel of ["Fichier", "Accueil", "Barre de formule", "Pourcentage", "Enregistrer sous", "Imprimer"]) assert.ok(!enSvg.includes(frenchLabel), "English diagram must not retain French interface label: " + frenchLabel);
-    }
-  }
-  for (const language of ["fr", "en"]) {
-    for (const scene of ["save", "print"]) {
-      const svg = read("assets/study-sheets/study-sheet-07-" + scene + "-" + language + ".svg");
-      assert.ok(svg.includes('marker-end="url(#arrow)"'), "Lesson 7 diagrams must contain explanatory arrows");
-      assert.ok(svg.includes(language === "fr" ? (scene === "save" ? "Fichier" : "Imprimer") : (scene === "save" ? "File" : "Print")), "Lesson 7 save/print diagram must use the matching UI language");
-    }
+    const pairs = (html) => [...html.matchAll(/<tr><th>(.*?)<\/th><td>(.*?)<\/td><\/tr>/g)].map((m) => [m[1], m[2]]);
+    assert.deepEqual(pairs(en), pairs(fr).map(([a, b]) => [b, a]), "English glossary must list English terms first, mirroring the French glossary");
   }
 }
 
 testDedicatedStudySheets();
-console.log("PASS — 70 bilingual questions, 8/10 progression gate, fail/retry, best score and 14 language-specific study sheets with interface terminology maps.");
+console.log("PASS — 70 bilingual questions, 8/10 progression gate, fail/retry, best score and 14 language-specific study sheets with interface terminology maps, annotated Excel screenshots and mirrored glossaries.");

@@ -1,0 +1,327 @@
+# Projet de montage éditable — F01-04 — édition EN.
+# Voix : copie exacte du script EN de F01-04-production-pack.md.
+# Images : vraies captures Excel des fiches (assets/screenshots/), montrées entières (charte Microsoft :
+# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sont montrés par des
+# prises réelles faites dans Excel (prises/<langue>/). Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
+langue: en
+nom_fichier: actu-basics-f01-04-en-v01
+logo: ../brand/logo-dark-en.png
+sources:
+  c04_liste_formats: ../../../assets/screenshots/excel-en/04-liste-formats.png
+  c04_format_cellule: ../../../assets/screenshots/excel-en/04-format-cellule.png
+  c04_valeur_affichage: ../../../assets/screenshots/excel-en/04-valeur-affichage.png
+  f01-04-015: ../prises/en/f01-04-015.jpg
+  f01-04-15pct: ../prises/en/f01-04-15pct.jpg
+  f01-04-saisie5: ../prises/en/f01-04-saisie5.jpg
+  f01-04-500pct: ../prises/en/f01-04-500pct.jpg
+textes:
+  prise_titre: REAL EXCEL TAKE TO INSERT — not simulated
+  prise_resultat: What the take must show
+  prise_note: 'Reserved slot: the action will be shown in Excel (EN) as soon as the take is recorded.'
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+geometrie:
+  c04_liste_formats_m1:
+  - 642
+  - 106
+  - 808
+  - 134
+  c04_liste_formats_m2:
+  - 650
+  - 358
+  - 886
+  - 458
+  c04_liste_formats_m3:
+  - 650
+  - 522
+  - 886
+  - 568
+  c04_format_cellule_m5:
+  - 449
+  - 358
+  - 528
+  - 430
+  c04_format_cellule_m1:
+  - 786
+  - 412
+  - 916
+  - 428
+  c04_format_cellule_m3:
+  - 948
+  - 322
+  - 1336
+  - 360
+  c04_valeur_affichage_m3:
+  - 642
+  - 106
+  - 808
+  - 134
+  c04_valeur_affichage_m1:
+  - 370
+  - 358
+  - 448
+  - 382
+  c04_valeur_affichage_m2:
+  - 250
+  - 257
+  - 550
+  - 282
+  c04_valeur_affichage_m4:
+  - 449
+  - 358
+  - 528
+  - 430
+  f01-04-01-schema-b2:
+  - 129
+  - 357
+  - 208
+  - 382
+  f01-04-03-schema-b5:
+  - 129
+  - 430
+  - 208
+  - 454
+sequences:
+- id: f01-04-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · LEVEL 1 · F01-04
+  titre: Data types and number formats
+  soustitre: Stored value and display
+  duree_min: 5
+  fondu: 0
+- id: f01-04-00b-accueil
+  type: carton
+  surtitre: WELCOME
+  texte: Data types and number formats
+  detail: Excel course · Actu-Basics
+  voix: Welcome! Have you ever seen Excel show a strange percentage or an odd-looking date? In this lesson, you'll understand
+    why, and avoid a trap that catches even experienced users.
+  apres: 0.8
+- id: f01-04-01-schema
+  type: capture
+  source: f01-04-015
+  images:
+  - source: f01-04-015
+    a: 0
+  - source: f01-04-15pct
+    a: mot:percentage
+  annotations:
+  - type: cadre
+    zone: f01-04-01-schema-b2
+    de: 0.4
+    a: mot:percentage
+    focus: true
+    etiquette: 'Value: 0.15'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-04-01-schema-b2
+    de: mot:percentage
+    a: fin
+    focus: true
+    etiquette: 'Percentage format: 15%'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: In Excel, the value stored in a cell and the way it is displayed are different things. The numeric value 0.15 can
+    appear as 0.15 or as 15% with Percentage format. Formatting changes the presentation, not automatically the stored value.
+  apres: 1.8
+- id: f01-04-02-04-liste-formats
+  type: capture
+  source: c04_liste_formats
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c04_liste_formats_m1
+    de: 0.4
+    a: voix:0.30
+    focus: true
+    etiquette: Number Format
+    etiquette_pos:
+    - 1000
+    - 300
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c04_liste_formats_m2
+    de: voix:0.30
+    a: voix:0.60
+    focus: true
+    etiquette: Short / Long Date
+    etiquette_pos:
+    - 1000
+    - 410
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c04_liste_formats_m3
+    de: voix:0.60
+    a: fin
+    focus: true
+    etiquette: Percentage
+    etiquette_pos:
+    - 1000
+    - 545
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: Common formats include General, Number, Currency, Percentage, Date and Text.
+- id: f01-04-03-schema
+  type: capture
+  source: f01-04-15pct
+  images:
+  - source: f01-04-15pct
+    a: 0
+  - source: f01-04-saisie5
+    a: mot:type
+  - source: f01-04-500pct
+    a: mot:displays
+  annotations:
+  - type: cadre
+    zone: f01-04-03-schema-b5
+    de: mot:type
+    a: mot:displays
+    focus: true
+    etiquette: 'Typed: 5'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-04-03-schema-b5
+    de: mot:displays
+    a: fin
+    focus: true
+    etiquette: 'Percentage format: 500%'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: 'Be careful with the percentage trap: a 5% discount is usually stored as 0.05. If you type 5 and apply Percentage
+    format, Excel displays 500%.'
+  apres: 1.8
+- id: f01-04-04-04-format-cellule
+  type: capture
+  source: c04_format_cellule
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c04_format_cellule_m5
+    de: 0.4
+    a: voix:0.30
+    focus: true
+    etiquette: F2:F4
+    etiquette_pos:
+    - 300
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c04_format_cellule_m1
+    de: voix:0.30
+    a: voix:0.60
+    focus: true
+    etiquette: Percentage
+    etiquette_pos:
+    - 600
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c04_format_cellule_m3
+    de: voix:0.60
+    a: fin
+    focus: true
+    etiquette: Sample
+    etiquette_pos:
+    - 1150
+    - 540
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: To get 5%, type 5% directly or enter 0.05 and apply Percentage format.
+- id: f01-04-05-04-valeur-affichage
+  type: capture
+  source: c04_valeur_affichage
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c04_valeur_affichage_m3
+    de: 0.4
+    a: voix:0.23
+    focus: true
+    etiquette: Currency
+    etiquette_pos:
+    - 900
+    - 268
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c04_valeur_affichage_m1
+    de: voix:0.23
+    a: voix:0.45
+    focus: true
+    etiquette: Displayed value
+    etiquette_pos:
+    - 600
+    - 480
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c04_valeur_affichage_m2
+    de: voix:0.45
+    a: voix:0.68
+    focus: true
+    etiquette: Stored value
+    etiquette_pos:
+    - 600
+    - 300
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c04_valeur_affichage_m4
+    de: voix:0.68
+    a: fin
+    focus: true
+    etiquette: Percentage
+    etiquette_pos:
+    - 600
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: In the dataset, column A contains dates, column E contains unit prices in euros and column F contains discounts. Apply
+    Date to A, Euro Currency to E and Percentage to F.
+- id: f01-04-06-carton
+  type: carton
+  surtitre: NOTE
+  texte: Regional settings
+  detail: They can change decimal separators, formula separators and function names.
+  apres: 1.5
+  voix: Regional settings can change decimal separators, formula separators and function names.
+- id: f01-04-99-fin
+  type: fin
+  texte: Continue with lesson F01-04 and its exercise.
+  lien: Actu-Basics Excel · Level 1 · Foundations
+  mentions:
+  - 'Microsoft Excel screenshots: Used with permission from Microsoft.'
+  duree_min: 6

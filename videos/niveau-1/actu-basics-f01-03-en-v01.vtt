@@ -1,0 +1,107 @@
+WEBVTT
+
+1
+00:00:05.500 --> 00:00:06.062
+Welcome!
+
+2
+00:00:06.702 --> 00:00:07.888
+Today you get hands-on:
+
+3
+00:00:08.378 --> 00:00:12.194
+you'll enter your first data, correct
+it, and undo a mistake in one move.
+
+4
+00:00:12.984 --> 00:00:15.391
+Well-entered data means
+correct calculations later.
+
+5
+00:00:16.731 --> 00:00:18.862
+A reliable list starts
+with a clear structure.
+
+6
+00:00:19.652 --> 00:00:24.444
+Each column represents one field, such as
+Date, Branch, Product, Quantity or Unit
+
+7
+00:00:24.484 --> 00:00:24.802
+price.
+
+8
+00:00:25.592 --> 00:00:27.775
+Each row represents one transaction.
+
+9
+00:00:28.565 --> 00:00:30.811
+The first row contains
+descriptive headers.
+
+10
+00:00:31.601 --> 00:00:36.632
+Avoid unnamed columns, blank rows inside
+the data and merged cells in the data
+
+11
+00:00:36.672 --> 00:00:36.957
+area.
+
+12
+00:00:39.297 --> 00:00:44.075
+To enter a value, select a cell, type
+text, a number or a date, then press
+
+13
+00:00:44.115 --> 00:00:44.466
+Enter.
+
+14
+00:00:45.256 --> 00:00:48.089
+Tab also confirms the entry
+and moves to the right.
+
+15
+00:00:50.429 --> 00:00:54.884
+To edit a value, select the cell and type
+a replacement, or use the formula bar.
+
+16
+00:00:55.674 --> 00:00:58.956
+On many Windows versions,
+F2 edits the active cell;
+
+17
+00:00:59.496 --> 00:01:01.377
+the shortcut may differ
+on Mac and the Web.
+
+18
+00:01:03.717 --> 00:01:08.381
+If you have just made a mistake, use
+Undo, or Ctrl+Z on Windows, to reverse it.
+
+19
+00:01:10.721 --> 00:01:11.537
+Let's practise:
+
+20
+00:01:12.027 --> 00:01:15.434
+on the Donnees worksheet,
+find the Liège and Stylo row.
+
+21
+00:01:16.224 --> 00:01:17.565
+Its quantity is 45.
+
+22
+00:01:18.355 --> 00:01:21.587
+Temporarily change it to
+46, then press Ctrl+Z.
+
+23
+00:01:23.927 --> 00:01:25.341
+It should return to 45.

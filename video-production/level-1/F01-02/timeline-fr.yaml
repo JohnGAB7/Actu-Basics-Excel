@@ -1,0 +1,309 @@
+# Projet de montage éditable — F01-02 — édition FR.
+# Voix : copie exacte du script FR de F01-02-production-pack.md.
+# Images : vraies captures Excel des fiches (assets/screenshots/), montrées entières (charte Microsoft :
+# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sont montrés par des
+# prises réelles faites dans Excel (prises/<langue>/). Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
+langue: fr
+nom_fichier: actu-basics-f01-02-fr-v01
+logo: ../brand/logo-dark-fr.png
+sources:
+  interface: ../../../assets/01-interface-fr.webp.webp
+  c02_structure: ../../../assets/screenshots/excel-fr/02-structure.png
+  f01-02-a1: ../prises/fr/f01-02-a1.jpg
+  f01-02-a1b2: ../prises/fr/f01-02-a1b2.jpg
+  f01-02-a1g10: ../prises/fr/f01-02-a1g10.jpg
+textes:
+  prise_titre: PRISE EXCEL RÉELLE À INTÉGRER — non simulée
+  prise_resultat: Ce que la prise doit montrer
+  prise_note: 'Emplacement réservé : la manipulation sera montrée dans Excel (FR) dès que la prise sera enregistrée.'
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+geometrie:
+  grille:
+  - 0
+  - 436
+  - 1896
+  - 1069
+  colonne_C:
+  - 239
+  - 436
+  - 342
+  - 1069
+  ligne_4:
+  - 0
+  - 531
+  - 1896
+  - 554
+  cellule_C4:
+  - 239
+  - 531
+  - 342
+  - 554
+  plage_A1_C4:
+  - 31
+  - 459
+  - 342
+  - 554
+  c02_structure_m3:
+  - 128
+  - 760
+  - 364
+  - 792
+  c02_structure_m2:
+  - 53
+  - 331
+  - 381
+  - 425
+  c02_structure_m1:
+  - 10
+  - 256
+  - 122
+  - 281
+  c02_structure_A1B2:
+  - 53
+  - 331
+  - 272
+  - 378
+  f01-02-06-schema-r:
+  - 53
+  - 331
+  - 271
+  - 378
+  f01-02-06-schema-nb:
+  - 8
+  - 256
+  - 124
+  - 280
+  f01-02-08-schema-r:
+  - 53
+  - 331
+  - 817
+  - 567
+sequences:
+- id: f01-02-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · NIVEAU 1 · F01-02
+  titre: Classeur, feuille, cellule et plage
+  soustitre: Les quatre notions de base
+  duree_min: 5
+  fondu: 0
+- id: f01-02-00b-accueil
+  type: carton
+  surtitre: BIENVENUE
+  texte: Classeur, feuille, cellule et plage
+  detail: Parcours Excel · Actu-Basics
+  voix: 'Bienvenue dans cette deuxième leçon ! Classeur, feuille, cellule, plage : ces quatre mots reviennent partout dans
+    Excel. À la fin de cette vidéo, tu sauras exactement ce que chacun désigne, et tu ne les confondras plus.'
+  apres: 0.8
+- id: f01-02-01-02-structure
+  type: capture
+  source: c02_structure
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c02_structure_m3
+    de: 0.4
+    a: fin
+    focus: true
+    etiquette: Onglets
+    etiquette_pos: &id001
+    - 470
+    - 690
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: Dans Excel, distinguons quatre notions. Le classeur est le fichier, généralement enregistré au format .xlsx. Il peut
+    contenir plusieurs feuilles.
+- id: f01-02-02-notions
+  type: capture
+  source: interface
+  annotations:
+  - type: cadre
+    zone: grille
+    de: 0.3
+    a: mot:cellule-0.3
+    ecart: 0
+    etiquette: Grille de cellules
+    etiquette_pos:
+    - 960
+    - 760
+    ancre: mc
+  - type: cadre
+    zone: cellule_C4
+    de: mot:cellule+0.6
+    a: mot:plage-0.1
+    ecart: 3
+    etiquette: Une cellule
+    etiquette_pos:
+    - 420
+    - 650
+    ancre: tl
+    fleche: true
+  - type: bande
+    zone: plage_A1_C4
+    de: mot:plage-0.1
+    a: fin
+    etiquette: Une plage
+    etiquette_pos:
+    - 420
+    - 650
+    ancre: tl
+    fleche: true
+  voix: Chaque feuille possède une grille de cellules. Une cellule est une case à l’intersection d’une colonne et d’une ligne.
+    Une plage est un ensemble d’une ou plusieurs cellules.
+- id: f01-02-03-c4
+  type: capture
+  source: interface
+  annotations:
+  - type: bande
+    zone: colonne_C
+    de: mot:colonne-0.1
+    a: fin
+  - type: bande
+    zone: ligne_4
+    de: mot:ligne-0.1
+    a: fin
+  - type: cadre
+    zone: cellule_C4
+    de: 0.4
+    a: fin
+    ecart: 3
+    etiquette: C4
+    sous_etiquette: colonne C + ligne 4
+    etiquette_pos:
+    - 420
+    - 650
+    ancre: tl
+    fleche: true
+  voix: L’adresse C4 désigne la colonne C et la ligne 4.
+- id: f01-02-04-02-structure
+  type: capture
+  source: c02_structure
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c02_structure_m2
+    de: 0.4
+    a: voix:0.45
+    focus: true
+    etiquette: Plage A1:C4
+    etiquette_pos:
+    - 520
+    - 381
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c02_structure_m1
+    de: voix:0.45
+    a: fin
+    focus: true
+    etiquette: Zone de nom
+    etiquette_pos:
+    - 266
+    - 500
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: 'La plage A1:C4 commence en A1 et se termine en C4 : elle contient trois colonnes et quatre lignes, donc douze cellules.'
+- id: f01-02-05-02-structure
+  type: capture
+  source: c02_structure
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c02_structure_A1B2
+    de: 0.4
+    a: fin
+    focus: true
+    etiquette: 'A1:B2 : Produit, Quantité, Cahier, 12'
+    etiquette_pos:
+    - 420
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: 'Construisons un mini-tableau : A1 Produit, B1 Quantité, A2 Cahier, B2 12.'
+- id: f01-02-06-schema
+  type: capture
+  source: f01-02-a1
+  images:
+  - source: f01-02-a1
+    a: 0
+  - source: f01-02-a1b2
+    a: voix:0.25
+  annotations:
+  - type: cadre
+    zone: f01-02-06-schema-r
+    de: voix:0.25
+    a: voix:0.6
+    focus: true
+    etiquette: 'A1:B2 : 2 colonnes × 2 lignes'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-02-06-schema-nb
+    de: voix:0.6
+    a: fin
+    focus: true
+    etiquette: 'Zone de nom : cellule active A1'
+    etiquette_pos:
+    - 420
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: Sélectionnons A1:B2 et observons la plage dans la zone de nom.
+  apres: 1.8
+- id: f01-02-07-02-structure
+  type: capture
+  source: c02_structure
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c02_structure_m3
+    de: 0.4
+    a: fin
+    focus: true
+    etiquette: Onglets
+    etiquette_pos: *id001
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: Ajoutons une feuille avec le bouton plus et renommons-la Synthèse.
+- id: f01-02-08-schema
+  type: capture
+  source: f01-02-a1
+  images:
+  - source: f01-02-a1
+    a: 0
+  - source: f01-02-a1g10
+    a: voix:0.15
+  annotations:
+  - type: cadre
+    zone: f01-02-08-schema-r
+    de: voix:0.15
+    a: fin
+    focus: true
+    etiquette: 7 colonnes × 10 lignes = 70 cellules
+    etiquette_pos:
+    - 860
+    - 640
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: Pour pratiquer, sélectionnons A1:G10. La première cellule est A1, la dernière G10 ; la plage contient sept colonnes
+    et dix lignes, soit soixante-dix cellules.
+  apres: 1.8
+- id: f01-02-99-fin
+  type: fin
+  texte: Poursuivez avec la leçon F01-02 et son exercice.
+  lien: Actu-Basics Excel · Niveau 1 · Fondations
+  mentions:
+  - 'Captures d''écran Microsoft Excel : Used with permission from Microsoft.'
+  duree_min: 6

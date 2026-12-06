@@ -1,0 +1,120 @@
+WEBVTT
+
+1
+00:00:05.500 --> 00:00:06.012
+Bienvenue !
+
+2
+00:00:06.652 --> 00:00:08.006
+Aujourd'hui, tu passes à l'action :
+
+3
+00:00:08.496 --> 00:00:12.004
+tu vas saisir tes premières données,
+les corriger et annuler une erreur en un
+
+4
+00:00:12.044 --> 00:00:12.280
+geste.
+
+5
+00:00:13.070 --> 00:00:15.657
+Des données bien saisies, ce
+sont des calculs justes ensuite.
+
+6
+00:00:16.997 --> 00:00:19.342
+Une liste fiable commence
+par une structure claire.
+
+7
+00:00:20.132 --> 00:00:24.938
+Chaque colonne représente un champ, par
+exemple Date, Agence, Produit, Quantité ou
+
+8
+00:00:24.978 --> 00:00:25.765
+Prix unitaire.
+
+9
+00:00:26.555 --> 00:00:28.316
+Chaque ligne représente une opération.
+
+10
+00:00:29.106 --> 00:00:31.554
+La première ligne contient
+des en-têtes descriptifs.
+
+11
+00:00:32.344 --> 00:00:35.478
+Évitons les colonnes sans nom, les
+lignes vides au milieu des données et les
+
+12
+00:00:35.518 --> 00:00:37.315
+cellules fusionnées
+dans la zone de données.
+
+13
+00:00:39.655 --> 00:00:44.350
+Pour saisir une valeur, sélectionnons une
+cellule, tapons un texte, un nombre ou une
+
+14
+00:00:44.390 --> 00:00:46.154
+date, puis validons avec Entrée.
+
+15
+00:00:46.944 --> 00:00:49.396
+Tab valide également et
+avance vers la droite.
+
+16
+00:00:51.736 --> 00:00:55.837
+Pour modifier une valeur, sélectionnons la
+cellule et saisissons la nouvelle valeur,
+
+17
+00:00:55.877 --> 00:00:57.464
+ou utilisons la barre de formule.
+
+18
+00:00:58.254 --> 00:01:02.001
+Sous Windows, F2 permet souvent de
+modifier directement la cellule ;
+
+19
+00:01:02.541 --> 00:01:04.848
+le raccourci peut varier
+sur Mac et sur le Web.
+
+20
+00:01:07.188 --> 00:01:11.570
+Si une action vient d'être faite par
+erreur, Annuler, ou Ctrl+Z sous Windows,
+
+21
+00:01:11.610 --> 00:01:13.236
+permet de revenir en arrière.
+
+22
+00:01:15.576 --> 00:01:15.991
+Pratiquons :
+
+23
+00:01:16.481 --> 00:01:19.639
+dans la feuille Donnees,
+retrouvons la ligne Liège et Stylo.
+
+24
+00:01:20.429 --> 00:01:21.879
+La quantité est 45.
+
+25
+00:01:22.669 --> 00:01:26.073
+Remplaçons-la temporairement
+par 46, puis faisons Ctrl+Z.
+
+26
+00:01:28.413 --> 00:01:29.627
+Elle doit revenir à 45.

@@ -31,14 +31,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Install Studio dependencies
+      - name: Install prerender dependency
         run: npm install --no-audit --no-fund
-      - name: Build Excel Studio
-        run: npm run build
+      - name: Check screenshot annotations are up to date
+        run: python scripts/annotate_shots.py --check
       - name: Validate content, links and workbook
         run: python scripts/validate_site.py
       - name: Check site JavaScript
         run: node --check assets/site.js
+      - name: Verify static English page rendering
+        run: node scripts/prerender_english.mjs --check --root .
       - name: Check legacy labs JavaScript
         run: node --check assets/labs.js
       - name: Check lesson practice JavaScript
@@ -49,5 +51,3 @@ jobs:
         run: node --check assets/study-sheets.js
       - name: Test learning assessment and study sheet interactions
         run: node scripts/test_learning.mjs
-      - name: Check Studio entry point
-        run: node --check src/studio/main.js

@@ -87,7 +87,10 @@ L'édition complète d'un fichier .xlsx directement dans le site est une possibi
 - Deux laboratoires interactifs sont intégrés dans `laboratoires.html` : références relatives/absolues et mini-application de suivi des ventes. Ils fournissent un feedback immédiat, mais ne sauvegardent pas encore les réponses dans la progression.
 - Pas de comptes, synchronisation multi-appareils, certificats, notation persistante ou espace administrateur.
 - Le rendu Markdown intégré couvre les titres, paragraphes, listes, citations, code, liens et tableaux ; les images et médias intégrés nécessiteront encore une amélioration.
-- Les vidéos YouTube ne sont pas encore reliées à des URL de leçons vérifiées.
+- Vidéos du Niveau 1 : chaque leçon commence par sa vidéo (FR ou EN selon la langue du site), lue depuis
+  `videos/niveau-1/` avec ses sous-titres. Quand une vidéo est publiée sur YouTube, renseigner son identifiant dans
+  `assets/lesson-video.js` (table `YOUTUBE`) : le site affiche alors le lecteur YouTube, et les visionnages comptent
+  comme vues YouTube.
 - Le classeur du Niveau 1 est proposé en téléchargement. Sa structure a été vérifiée avec une bibliothèque XLSX, mais l'ouverture dans Excel Desktop et Excel Web reste à tester.
 - Pas de tests visuels navigateur, d'accessibilité ou de compatibilité complets réalisés à ce stade. Prioriser les contrôles sur ordinateur et tablette ; ne pas consacrer de chantier spécifique à une édition Excel complète sur smartphone.
 - Ajouter tests automatisés, métadonnées SEO, sitemap, politique de confidentialité et revue accessibilité avant lancement.
@@ -339,3 +342,49 @@ Cette section décrit la première version déployée dans `master`. La recette 
 - Les libellés, flèches et descriptions alternatives sont localisés. Les deux diagrammes de la fiche 7 sont empilés et leur taille n'est plus réduite dans la version imprimée.
 - Déploiement GitHub Pages sur le commit de fusion : à confirmer ; le workflow de publication n'était pas encore visible au dernier contrôle.
 - Recette visuelle réelle dans un navigateur et capture éventuelle de l'interface Excel Desktop dans les deux langues : toujours à effectuer.
+
+
+## Décision validée — pratiquer dans Excel réel, sans cloner Excel (6 décembre 2026)
+
+La direction produit est désormais confirmée : Actu-Basics enseigne Excel et guide la pratique, mais ne cherche pas à reconstruire un tableur complet dans le navigateur.
+
+### Architecture cible
+- **Site Actu-Basics** : parcours, leçons bilingues, explications, évaluations et progression.
+- **Mini-laboratoires intégrés** : activités courtes, contextualisées à chaque leçon, avec une consigne, une réponse à vérifier et un feedback explicatif. Ils servent à vérifier la compréhension ; ils ne prétendent pas reproduire une manipulation réelle dans Excel.
+- **Classeur XLSX** : pratique complète dans Microsoft Excel Desktop ou Excel pour le Web.
+- **Vidéos** : démonstrations visuelles associées aux leçons dès que leurs URL sont confirmées.
+
+### Première étape de transition — guide du classeur Niveau 1
+- Nouvelle page bilingue : `pratique.html` et `pratique-en.html`.
+- Téléchargement direct du classeur `exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx`.
+- Instructions distinctes pour Excel Desktop et Excel pour le Web : téléchargement, chargement dans OneDrive, ouverture depuis OneDrive et création d'une copie de travail.
+- Le guide précise que le site ne synchronise pas les modifications et qu'un classeur intégré dans une page web n'est pas un éditeur Excel complet. Aucun fichier n'est hébergé dans un compte OneDrive Actu-Basics et aucun partage public n'est présumé.
+- La bibliothèque propose un lien vers ce guide ; chaque leçon ajoute un accès direct au XLSX et au mode d'emploi.
+- La page d'accueil met désormais en avant « Pratiquer dans Excel » plutôt que le Studio. Le Studio reste accessible dans la navigation secondaire pendant la transition.
+
+### Audit et exactitude pédagogique
+- Les sept ateliers intégrés existent déjà ; ils sont conservés et réutilisés, plutôt que de créer un second moteur d'exercices.
+- L'atelier 03 est une simulation de compréhension et ne modifie pas le classeur XLSX. Son feedback le précise désormais et renvoie à la vraie manipulation dans Excel.
+- Le classeur contient les feuilles Lisez-moi, Donnees, Calculs, Exercices et Corrige. Les tests d'ouverture réelle dans Excel Desktop et Excel pour le Web restent à effectuer.
+- La QA navigateur de la nouvelle navigation et des deux versions linguistiques reste à effectuer après CI et déploiement.
+
+### Portée de cette étape
+- Aucun retrait, désactivation ou suppression d'Excel Studio.
+- Aucun embed Excel ni connexion OneDrive automatisée.
+- Aucune modification des branches de production vidéo ou des contributions ouvertes d'autres agents.
+- Les prochaines étapes sont la QA FR/EN, le test réel du classeur dans les applications Excel, puis une décision informée sur la place finale du Studio.
+- Branche : `feat/level1-excel-practice-path`. Intégration et publication à confirmer après CI.
+
+## Fiches : vraies captures d'Excel uniquement (6 décembre 2026)
+
+Décision de JG : l'enseignement des fiches porte sur l'interface réelle d'Excel. Les 16 schémas SVG reconstitués (`assets/study-sheets/`) ont été retirés des fiches 02 à 07 puis déplacés dans `archive/study-sheets/assets/study-sheets/`, où les fiches archivées v1 continuent de les afficher. Ils ne sont plus publiés sur le site. Le validateur et les tests refusent tout schéma reconstitué dans une fiche. Le pied de fiche renvoie vers le guide « Pratiquer dans Excel » au lieu d'Excel Studio.
+
+## Évolution — retrait d'Excel Studio (6 décembre 2026)
+
+Décision de JG : les fiches enseignent sur de vraies captures d'Excel et la pratique se fait dans le vrai Excel, avec le classeur du niveau 1. Excel Studio, tableur simulé dans le navigateur, n'a donc plus de rôle.
+
+- Retiré de la navigation de toutes les pages (FR et EN), du sitemap et de la bibliothèque (`data/resources.json`).
+- `studio.html` et `studio-en.html` restent publiées, mais comme simples redirections vers `pratique.html` et `pratique-en.html` (marquées `noindex`), pour qu'aucun lien existant ne casse.
+- Le code est archivé, pas supprimé : `archive/studio/` contient `src/`, `vite.config.js`, l'ancien `package.json`, les deux pages d'origine, `scripts/test_studio.mjs` et `docs/EXCEL_STUDIO.md`.
+- Le build Vite et la dépendance Univer (environ 7,7 Mo de JavaScript) disparaissent du déploiement ; `package.json` ne garde que `parse5`, utile au pré-rendu des pages anglaises.
+- Le validateur vérifie désormais que les redirections existent et qu'aucune page ni la bibliothèque ne mène encore au Studio.

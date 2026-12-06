@@ -1,0 +1,328 @@
+# Projet de montage éditable — F01-04 — édition FR.
+# Voix : copie exacte du script FR de F01-04-production-pack.md.
+# Images : vraies captures Excel des fiches (assets/screenshots/), montrées entières (charte Microsoft :
+# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sont montrés par des
+# prises réelles faites dans Excel (prises/<langue>/). Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
+langue: fr
+nom_fichier: actu-basics-f01-04-fr-v01
+logo: ../brand/logo-dark-fr.png
+sources:
+  c04_liste_formats: ../../../assets/screenshots/excel-fr/04-liste-formats.png
+  c04_format_cellule: ../../../assets/screenshots/excel-fr/04-format-cellule.png
+  c04_valeur_affichage: ../../../assets/screenshots/excel-fr/04-valeur-affichage.png
+  f01-04-015: ../prises/fr/f01-04-015.jpg
+  f01-04-15pct: ../prises/fr/f01-04-15pct.jpg
+  f01-04-saisie5: ../prises/fr/f01-04-saisie5.jpg
+  f01-04-500pct: ../prises/fr/f01-04-500pct.jpg
+textes:
+  prise_titre: PRISE EXCEL RÉELLE À INTÉGRER — non simulée
+  prise_resultat: Ce que la prise doit montrer
+  prise_note: 'Emplacement réservé : la manipulation sera montrée dans Excel (FR) dès que la prise sera enregistrée.'
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+geometrie:
+  c04_liste_formats_m1:
+  - 642
+  - 98
+  - 746
+  - 124
+  c04_liste_formats_m2:
+  - 650
+  - 350
+  - 890
+  - 450
+  c04_liste_formats_m3:
+  - 650
+  - 515
+  - 890
+  - 561
+  c04_format_cellule_m5:
+  - 599
+  - 355
+  - 708
+  - 425
+  c04_format_cellule_m1:
+  - 770
+  - 412
+  - 900
+  - 428
+  c04_format_cellule_m3:
+  - 932
+  - 322
+  - 1352
+  - 360
+  c04_valeur_affichage_m3:
+  - 642
+  - 98
+  - 746
+  - 124
+  c04_valeur_affichage_m1:
+  - 490
+  - 355
+  - 599
+  - 378
+  c04_valeur_affichage_m2:
+  - 250
+  - 256
+  - 310
+  - 281
+  c04_valeur_affichage_m4:
+  - 599
+  - 355
+  - 708
+  - 425
+  f01-04-01-schema-b2:
+  - 162
+  - 355
+  - 271
+  - 378
+  f01-04-03-schema-b5:
+  - 162
+  - 425
+  - 271
+  - 449
+sequences:
+- id: f01-04-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · NIVEAU 1 · F01-04
+  titre: Types de données et formats
+  soustitre: Valeur stockée et affichage
+  duree_min: 5
+  fondu: 0
+- id: f01-04-00b-accueil
+  type: carton
+  surtitre: BIENVENUE
+  texte: Types de données et formats
+  detail: Parcours Excel · Actu-Basics
+  voix: Bienvenue ! As-tu déjà vu Excel afficher un pourcentage étrange ou une date bizarre ? Dans cette leçon, tu vas comprendre
+    pourquoi, et éviter un piège qui surprend même des utilisateurs confirmés.
+  apres: 0.8
+- id: f01-04-01-schema
+  type: capture
+  source: f01-04-015
+  images:
+  - source: f01-04-015
+    a: 0
+  - source: f01-04-15pct
+    a: mot:pourcentage
+  annotations:
+  - type: cadre
+    zone: f01-04-01-schema-b2
+    de: 0.4
+    a: mot:pourcentage
+    focus: true
+    etiquette: 'Valeur : 0,15'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-04-01-schema-b2
+    de: mot:pourcentage
+    a: fin
+    focus: true
+    etiquette: 'Format Pourcentage : 15 %'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: Dans Excel, la valeur stockée dans une cellule et son affichage sont deux choses différentes. La valeur numérique
+    0,15 peut apparaître comme 0,15 ou comme 15 % avec le format Pourcentage. Le format modifie la présentation, pas automatiquement
+    la valeur stockée.
+  apres: 1.8
+- id: f01-04-02-04-liste-formats
+  type: capture
+  source: c04_liste_formats
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c04_liste_formats_m1
+    de: 0.4
+    a: voix:0.30
+    focus: true
+    etiquette: Format de nombre
+    etiquette_pos:
+    - 1000
+    - 300
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c04_liste_formats_m2
+    de: voix:0.30
+    a: voix:0.60
+    focus: true
+    etiquette: Date courte / longue
+    etiquette_pos:
+    - 1000
+    - 400
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c04_liste_formats_m3
+    de: voix:0.60
+    a: fin
+    focus: true
+    etiquette: Pourcentage
+    etiquette_pos:
+    - 1000
+    - 538
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: Les formats courants sont Standard, Nombre, Monétaire, Pourcentage, Date et Texte.
+- id: f01-04-03-schema
+  type: capture
+  source: f01-04-15pct
+  images:
+  - source: f01-04-15pct
+    a: 0
+  - source: f01-04-saisie5
+    a: mot:saisissons
+  - source: f01-04-500pct
+    a: mot:affiche
+  annotations:
+  - type: cadre
+    zone: f01-04-03-schema-b5
+    de: mot:saisissons
+    a: mot:affiche
+    focus: true
+    etiquette: 'Saisie : 5'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-04-03-schema-b5
+    de: mot:affiche
+    a: fin
+    focus: true
+    etiquette: 'Format Pourcentage : 500 %'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: 'Attention au piège du pourcentage : une remise de 5 % correspond généralement à 0,05. Si nous saisissons 5 puis appliquons
+    le format Pourcentage, Excel affiche 500 %.'
+  apres: 1.8
+- id: f01-04-04-04-format-cellule
+  type: capture
+  source: c04_format_cellule
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c04_format_cellule_m5
+    de: 0.4
+    a: voix:0.30
+    focus: true
+    etiquette: F2:F4
+    etiquette_pos:
+    - 300
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c04_format_cellule_m1
+    de: voix:0.30
+    a: voix:0.60
+    focus: true
+    etiquette: Pourcentage
+    etiquette_pos:
+    - 560
+    - 620
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c04_format_cellule_m3
+    de: voix:0.60
+    a: fin
+    focus: true
+    etiquette: Exemple
+    etiquette_pos:
+    - 1150
+    - 540
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: Pour obtenir 5 %, saisissons directement 5 % ou saisissons 0,05 puis appliquons le format Pourcentage.
+- id: f01-04-05-04-valeur-affichage
+  type: capture
+  source: c04_valeur_affichage
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c04_valeur_affichage_m3
+    de: 0.4
+    a: voix:0.23
+    focus: true
+    etiquette: Monétaire
+    etiquette_pos:
+    - 900
+    - 268
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c04_valeur_affichage_m1
+    de: voix:0.23
+    a: voix:0.45
+    focus: true
+    etiquette: Valeur affichée
+    etiquette_pos:
+    - 760
+    - 480
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c04_valeur_affichage_m2
+    de: voix:0.45
+    a: voix:0.68
+    focus: true
+    etiquette: Valeur stockée
+    etiquette_pos:
+    - 470
+    - 300
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c04_valeur_affichage_m4
+    de: voix:0.68
+    a: fin
+    focus: true
+    etiquette: Pourcentage
+    etiquette_pos:
+    - 900
+    - 400
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: Dans le jeu de données, la colonne A contient les dates, la colonne E les prix unitaires en euros et la colonne F
+    les remises. Appliquons le format Date à A, Monétaire en euros à E et Pourcentage à F.
+- id: f01-04-06-carton
+  type: carton
+  surtitre: ATTENTION
+  texte: Paramètres régionaux
+  detail: Ils peuvent changer le séparateur décimal, les séparateurs de formules et les noms de fonctions.
+  apres: 1.5
+  voix: Les paramètres régionaux peuvent changer le séparateur décimal, les séparateurs de formules et les noms de fonctions.
+- id: f01-04-99-fin
+  type: fin
+  texte: Poursuivez avec la leçon F01-04 et son exercice.
+  lien: Actu-Basics Excel · Niveau 1 · Fondations
+  mentions:
+  - 'Captures d''écran Microsoft Excel : Used with permission from Microsoft.'
+  duree_min: 6

@@ -1,0 +1,2502 @@
+{
+  "_comment": "Annotations posées en calque au-dessus de captures Excel non modifiées. Coordonnées en pixels de l'image d'origine : box = [x, y, largeur, hauteur], pin = [x, y] (centre de la pastille). Généré dans les fiches par scripts/annotate_shots.py.",
+  "f01-interface-fr": {
+    "sheet": "fiches/fiche-01.html",
+    "src": "../assets/01-interface-fr.webp",
+    "size": [
+      1914,
+      1135
+    ],
+    "lang": "fr",
+    "alt": "Capture réelle de Microsoft Excel pour Windows en français, classeur vierge Classeur1. Sept repères numérotés : 1 la rangée d'onglets du ruban de Fichier à Aide ; 2 les groupes Police, Alignement et Nombre de l'onglet Accueil ; 3 la zone de nom qui affiche A1 ; 4 la barre de formule ; 5 la cellule active A1 dans la grille ; 6 l'onglet de feuille Feuil1 et le bouton plus ; 7 la barre d'état.",
+    "caption": "Capture réelle de Microsoft Excel pour Microsoft 365 (Windows), interface française, image non retouchée. A1 est sélectionnée ; sélectionner B3 fait partie de l'exercice. Les repères sont superposés à la capture. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          2,
+          60,
+          1002,
+          34
+        ],
+        "pin": [
+          1080,
+          77
+        ],
+        "label": "Ruban",
+        "text": "Les onglets Fichier, Accueil, Insertion, Mise en page, Formules, Données, Révision, Affichage… regroupent les commandes par tâche."
+      },
+      {
+        "n": 2,
+        "box": [
+          140,
+          98,
+          730,
+          120
+        ],
+        "pin": [
+          1330,
+          77
+        ],
+        "label": "Accueil",
+        "text": "L'onglet actif affiche ses groupes : Police, Alignement et Nombre (format numérique) – étape 4."
+      },
+      {
+        "n": 3,
+        "box": [
+          6,
+          229,
+          130,
+          31
+        ],
+        "pin": [
+          70,
+          300
+        ],
+        "label": "Zone de nom",
+        "text": "Affiche l'adresse de la cellule active : A1 ici, B3 après l'étape 2."
+      },
+      {
+        "n": 4,
+        "box": [
+          158,
+          229,
+          1748,
+          33
+        ],
+        "pin": [
+          700,
+          300
+        ],
+        "label": "Barre de formule",
+        "text": "Affiche le contenu de la cellule active et permet de le modifier – étape 3."
+      },
+      {
+        "n": 5,
+        "box": [
+          31,
+          458,
+          105,
+          26
+        ],
+        "pin": [
+          190,
+          540
+        ],
+        "label": "Cellule active",
+        "text": "Colonnes repérées par des lettres, lignes par des nombres : A1 est l'intersection de A et 1."
+      },
+      {
+        "n": 6,
+        "box": [
+          134,
+          1072,
+          152,
+          33
+        ],
+        "pin": [
+          420,
+          1030
+        ],
+        "label": "Onglets de feuilles",
+        "text": "Feuil1 est la feuille affichée ; le bouton + en ajoute une."
+      },
+      {
+        "n": 7,
+        "box": [
+          2,
+          1110,
+          1910,
+          25
+        ],
+        "pin": [
+          900,
+          1060
+        ],
+        "label": "Barre d'état",
+        "text": "Indique le mode (Prêt) et des informations sur la sélection ; à droite, les affichages et le zoom."
+      }
+    ]
+  },
+  "f01-interface-en": {
+    "sheet": "fiches/fiche-01-en.html",
+    "src": "../assets/01-interface-en.webp",
+    "size": [
+      1910,
+      1136
+    ],
+    "lang": "en",
+    "alt": "Authentic Microsoft Excel for Windows screenshot in English, blank workbook Book1. Seven numbered markers: 1 the ribbon tab row from File to Help; 2 the Font, Alignment and Number groups on the Home tab; 3 the Name Box showing A1; 4 the formula bar; 5 the active cell A1 in the grid; 6 the Sheet1 tab and the plus button; 7 the status bar.",
+    "caption": "Authentic Microsoft Excel for Microsoft 365 (Windows) screenshot, English interface, unedited image. A1 is selected; selecting B3 is part of the exercise. Markers are overlaid on the screenshot. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          2,
+          60,
+          862,
+          32
+        ],
+        "pin": [
+          905,
+          76
+        ],
+        "label": "Ribbon",
+        "text": "The File, Home, Insert, Page Layout, Formulas, Data, Review, View… tabs group commands by task."
+      },
+      {
+        "n": 2,
+        "box": [
+          140,
+          97,
+          852,
+          120
+        ],
+        "pin": [
+          1150,
+          76
+        ],
+        "label": "Home",
+        "text": "The active tab shows its groups: Font, Alignment and Number (number formats) – step 4."
+      },
+      {
+        "n": 3,
+        "box": [
+          6,
+          228,
+          130,
+          31
+        ],
+        "pin": [
+          70,
+          300
+        ],
+        "label": "Name Box",
+        "text": "Shows the address of the active cell: A1 here, B3 after step 2."
+      },
+      {
+        "n": 4,
+        "box": [
+          156,
+          228,
+          1750,
+          33
+        ],
+        "pin": [
+          700,
+          300
+        ],
+        "label": "Formula bar",
+        "text": "Shows the active cell's content and lets you edit it – step 3."
+      },
+      {
+        "n": 5,
+        "box": [
+          30,
+          457,
+          81,
+          26
+        ],
+        "pin": [
+          170,
+          540
+        ],
+        "label": "Active cell",
+        "text": "Columns are lettered and rows are numbered: A1 is where column A meets row 1."
+      },
+      {
+        "n": 6,
+        "box": [
+          134,
+          1070,
+          156,
+          34
+        ],
+        "pin": [
+          420,
+          1030
+        ],
+        "label": "Sheet tabs",
+        "text": "Sheet1 is the visible worksheet; the + button adds another one."
+      },
+      {
+        "n": 7,
+        "box": [
+          2,
+          1109,
+          1906,
+          27
+        ],
+        "pin": [
+          900,
+          1060
+        ],
+        "label": "Status bar",
+        "text": "Shows the mode (Ready) and information about the selection; views and zoom sit on the right."
+      }
+    ]
+  },
+  "f02-structure-en": {
+    "sheet": "fiches/fiche-02-en.html",
+    "src": "../assets/screenshots/excel-en/02-structure.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "en",
+    "alt": "Authentic Microsoft Excel screenshot in English: Product and Quantity in A1:B1, Notebook and 12 in A2:B2, range A1:C4 selected, Name Box showing A1, sheet tabs Sheet1 and Summary, status bar showing Count: 4.",
+    "caption": "Authentic Microsoft Excel for Microsoft 365 (Windows, version 2612, Insider channel) screenshot, English interface, United States regional settings; full-screen capture, unedited except for resizing. Range A1:C4 is selected. Markers are overlaid on the screenshot. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          10,
+          257,
+          112,
+          25
+        ],
+        "pin": [
+          66,
+          300
+        ],
+        "label": "Name Box",
+        "text": "Shows A1: the active cell of the selected range stays the top-left cell."
+      },
+      {
+        "n": 2,
+        "box": [
+          50,
+          333,
+          238,
+          97
+        ],
+        "pin": [
+          420,
+          381
+        ],
+        "label": "Range A1:C4",
+        "text": "Four rows by three columns, highlighted from A1 to C4."
+      },
+      {
+        "n": 3,
+        "box": [
+          128,
+          760,
+          236,
+          30
+        ],
+        "pin": [
+          470,
+          690
+        ],
+        "label": "Sheet tabs",
+        "text": "Sheet1 is active; Summary was added with the + button and renamed (step 4)."
+      },
+      {
+        "n": 4,
+        "box": [
+          992,
+          796,
+          56,
+          20
+        ],
+        "pin": [
+          900,
+          700
+        ],
+        "label": "Count",
+        "text": "The status bar counts the non-empty cells in the selection: 4."
+      }
+    ]
+  },
+  "f03-saisie-en-cours-en": {
+    "sheet": "fiches/fiche-03-en.html",
+    "src": "../assets/screenshots/excel-en/03-saisie-en-cours.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "en",
+    "alt": "Authentic Microsoft Excel screenshot in English: 46 being typed in cell D3 of a practice sheet, Name Box D3, formula bar showing 46 with the Cancel and Enter buttons, status bar showing Enter mode.",
+    "caption": "Authentic Microsoft Excel for Microsoft 365 (Windows, version 2612, Insider channel) screenshot, English interface, United States regional settings; full-screen capture, unedited except for resizing. Markers are overlaid on the screenshot. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          10,
+          257,
+          112,
+          25
+        ],
+        "pin": [
+          66,
+          300
+        ],
+        "label": "Name Box",
+        "text": "D3: the cell being edited."
+      },
+      {
+        "n": 2,
+        "box": [
+          148,
+          257,
+          52,
+          25
+        ],
+        "pin": [
+          300,
+          300
+        ],
+        "label": "Cancel / Enter",
+        "text": "✕ discards the entry (like Esc), ✓ confirms it (like Enter)."
+      },
+      {
+        "n": 3,
+        "box": [
+          250,
+          257,
+          60,
+          25
+        ],
+        "pin": [
+          560,
+          300
+        ],
+        "label": "Formula bar",
+        "text": "Shows what you type, 46, before it is confirmed."
+      },
+      {
+        "n": 4,
+        "box": [
+          290,
+          383,
+          80,
+          23
+        ],
+        "pin": [
+          430,
+          480
+        ],
+        "label": "Cell in edit mode",
+        "text": "D3 shows the entry in progress; the old value 45 comes back with Esc."
+      },
+      {
+        "n": 5,
+        "box": [
+          6,
+          797,
+          46,
+          20
+        ],
+        "pin": [
+          200,
+          700
+        ],
+        "label": "Enter mode",
+        "text": "The status bar says Enter while an entry is in progress."
+      }
+    ]
+  },
+  "f03-annuler-en": {
+    "sheet": "fiches/fiche-03-en.html",
+    "src": "../assets/screenshots/excel-en/03-annuler.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "en",
+    "alt": "Authentic Microsoft Excel screenshot in English: the Undo list open on the Quick Access Toolbar, with Typing '46' in D3 at the top; D4 is the active cell after pressing Enter.",
+    "caption": "Authentic Microsoft Excel for Microsoft 365 (Windows, version 2612, Insider channel) screenshot, English interface, United States regional settings; full-screen capture, unedited except for resizing. Markers are overlaid on the screenshot. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          206,
+          210,
+          84,
+          32
+        ],
+        "pin": [
+          560,
+          300
+        ],
+        "label": "Undo",
+        "text": "Ctrl+Z (⌘+Z on Mac) undoes the last action; the arrow opens the history."
+      },
+      {
+        "n": 2,
+        "box": [
+          207,
+          248,
+          180,
+          24
+        ],
+        "pin": [
+          560,
+          380
+        ],
+        "label": "Last action",
+        "text": "Typing '46' in D3: click it to undo it."
+      },
+      {
+        "n": 3,
+        "box": [
+          10,
+          257,
+          112,
+          25
+        ],
+        "pin": [
+          560,
+          460
+        ],
+        "label": "Name Box",
+        "text": "D4: Enter confirmed 46 and moved down one cell."
+      }
+    ]
+  },
+  "f04-liste-formats-en": {
+    "sheet": "fiches/fiche-04-en.html",
+    "src": "../assets/screenshots/excel-en/04-liste-formats.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "en",
+    "alt": "Authentic Microsoft Excel screenshot in English: F2:F4 selected and the Number Format list open on the Home tab, showing General, Number, Currency, Accounting, Short Date, Long Date, Time, Percentage and Fraction with previews.",
+    "caption": "Authentic Microsoft Excel for Microsoft 365 (Windows, version 2612, Insider channel) screenshot, English interface, United States regional settings; full-screen capture, unedited except for resizing. Previews use the selected value 0.05; the $ sign comes from the United States regional settings. Markers are overlaid on the screenshot. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          642,
+          106,
+          166,
+          28
+        ],
+        "pin": [
+          1000,
+          300
+        ],
+        "label": "Number Format",
+        "text": "Home > Number: the list of formats."
+      },
+      {
+        "n": 2,
+        "box": [
+          650,
+          358,
+          236,
+          100
+        ],
+        "pin": [
+          1000,
+          410
+        ],
+        "label": "Short / Long Date",
+        "text": "Long Date adds the weekday and month name (step 1)."
+      },
+      {
+        "n": 3,
+        "box": [
+          650,
+          522,
+          236,
+          46
+        ],
+        "pin": [
+          1000,
+          545
+        ],
+        "label": "Percentage",
+        "text": "0.05 shows as 5% (step 3)."
+      },
+      {
+        "n": 4,
+        "box": [
+          680,
+          634,
+          160,
+          22
+        ],
+        "pin": [
+          1000,
+          645
+        ],
+        "label": "More Number Formats…",
+        "text": "Opens Format Cells, like Ctrl+1."
+      },
+      {
+        "n": 5,
+        "box": [
+          449,
+          358,
+          79,
+          72
+        ],
+        "pin": [
+          300,
+          560
+        ],
+        "label": "F2:F4",
+        "text": "The selected cells that will change format."
+      }
+    ]
+  },
+  "f04-format-cellule-en": {
+    "sheet": "fiches/fiche-04-en.html",
+    "src": "../assets/screenshots/excel-en/04-format-cellule.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "en",
+    "alt": "Authentic Microsoft Excel screenshot in English: Format Cells dialog, Number tab, Percentage category, 0 decimal places, sample 5%, with F2:F4 selected behind it.",
+    "caption": "Authentic Microsoft Excel for Microsoft 365 (Windows, version 2612, Insider channel) screenshot, English interface, United States regional settings; full-screen capture, unedited except for resizing. Markers are overlaid on the screenshot. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          786,
+          412,
+          130,
+          16
+        ],
+        "pin": [
+          600,
+          560
+        ],
+        "label": "Percentage",
+        "text": "Category chosen on the Number tab."
+      },
+      {
+        "n": 2,
+        "box": [
+          1040,
+          366,
+          72,
+          24
+        ],
+        "pin": [
+          1150,
+          470
+        ],
+        "label": "Decimal places",
+        "text": "0 decimals: 0.05 shows as 5%."
+      },
+      {
+        "n": 3,
+        "box": [
+          948,
+          322,
+          388,
+          38
+        ],
+        "pin": [
+          1150,
+          540
+        ],
+        "label": "Sample",
+        "text": "Preview of the first selected cell: 5%."
+      },
+      {
+        "n": 4,
+        "box": [
+          1146,
+          762,
+          94,
+          28
+        ],
+        "pin": [
+          1000,
+          720
+        ],
+        "label": "OK",
+        "text": "Applies the format; the stored value stays 0.05."
+      },
+      {
+        "n": 5,
+        "box": [
+          449,
+          358,
+          79,
+          72
+        ],
+        "pin": [
+          300,
+          560
+        ],
+        "label": "F2:F4",
+        "text": "The formatted cells."
+      }
+    ]
+  },
+  "f04-valeur-affichage-en": {
+    "sheet": "fiches/fiche-04-en.html",
+    "src": "../assets/screenshots/excel-en/04-valeur-affichage.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "en",
+    "alt": "Authentic Microsoft Excel screenshot in English: Sales sheet with dates, euro unit prices and percentages; E2 is selected and shows €4.90 while the formula bar shows 4.9.",
+    "caption": "Authentic Microsoft Excel for Microsoft 365 (Windows, version 2612, Insider channel) screenshot, English interface, United States regional settings; full-screen capture, unedited except for resizing. The euro sign was chosen in Format Cells. Markers are overlaid on the screenshot. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          370,
+          358,
+          78,
+          24
+        ],
+        "pin": [
+          600,
+          480
+        ],
+        "label": "Displayed value",
+        "text": "E2 shows €4.90 with the Currency format."
+      },
+      {
+        "n": 2,
+        "box": [
+          250,
+          257,
+          300,
+          25
+        ],
+        "pin": [
+          600,
+          300
+        ],
+        "label": "Stored value",
+        "text": "The formula bar shows 4.9: the value itself did not change."
+      },
+      {
+        "n": 3,
+        "box": [
+          642,
+          106,
+          166,
+          28
+        ],
+        "pin": [
+          900,
+          268
+        ],
+        "label": "Currency",
+        "text": "The format applied to E2:E4."
+      },
+      {
+        "n": 4,
+        "box": [
+          449,
+          358,
+          79,
+          72
+        ],
+        "pin": [
+          600,
+          560
+        ],
+        "label": "Percentage",
+        "text": "F2:F4: 0.05 shows as 5%."
+      }
+    ]
+  },
+  "f05-ajuster-largeur-en": {
+    "sheet": "fiches/fiche-05-en.html",
+    "src": "../assets/screenshots/excel-en/05-ajuster-largeur.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "en",
+    "alt": "Authentic Microsoft Excel screenshot in English: column B selected, a long label in B6 overflowing into the next columns, and the Home > Cells > Format menu open with AutoFit Column Width.",
+    "caption": "Authentic Microsoft Excel for Microsoft 365 (Windows, version 2612, Insider channel) screenshot, English interface, United States regional settings; full-screen capture, unedited except for resizing. Markers are overlaid on the screenshot. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          133,
+          310,
+          79,
+          446
+        ],
+        "pin": [
+          420,
+          600
+        ],
+        "label": "Column B",
+        "text": "Selected by clicking its header letter."
+      },
+      {
+        "n": 2,
+        "box": [
+          133,
+          457,
+          210,
+          22
+        ],
+        "pin": [
+          420,
+          530
+        ],
+        "label": "Long text",
+        "text": "Brussels head office branch overflows column B."
+      },
+      {
+        "n": 3,
+        "box": [
+          1050,
+          158,
+          88,
+          24
+        ],
+        "pin": [
+          900,
+          300
+        ],
+        "label": "Format",
+        "text": "Home > Cells > Format."
+      },
+      {
+        "n": 4,
+        "box": [
+          1088,
+          328,
+          160,
+          22
+        ],
+        "pin": [
+          1030,
+          339
+        ],
+        "label": "AutoFit Column Width",
+        "text": "Widens B to fit its longest entry (step 1).",
+        "side": "left"
+      }
+    ]
+  },
+  "f05-poignee-recopie-en": {
+    "sheet": "fiches/fiche-05-en.html",
+    "src": "../assets/screenshots/excel-en/05-poignee-recopie.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "en",
+    "alt": "Authentic Microsoft Excel screenshot in English: 1 and 2 typed in H2 and H3, both cells selected, with the fill handle at the bottom-right corner of the selection.",
+    "caption": "Authentic Microsoft Excel for Microsoft 365 (Windows, version 2612, Insider channel) screenshot, English interface, United States regional settings; full-screen capture, unedited except for resizing. Markers are overlaid on the screenshot. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          737,
+          358,
+          79,
+          48
+        ],
+        "pin": [
+          1000,
+          380
+        ],
+        "label": "H2:H3",
+        "text": "Two values select the step of the series: +1."
+      },
+      {
+        "n": 2,
+        "box": [
+          810,
+          400,
+          12,
+          12
+        ],
+        "pin": [
+          1000,
+          470
+        ],
+        "label": "Fill handle",
+        "text": "Drag this small square down to continue 3, 4, 5… (step 3)."
+      },
+      {
+        "n": 3,
+        "box": [
+          918,
+          797,
+          186,
+          20
+        ],
+        "pin": [
+          900,
+          700
+        ],
+        "label": "Status bar",
+        "text": "Average, Count and Sum of the selection."
+      }
+    ]
+  },
+  "f05-trier-filtrer-en": {
+    "sheet": "fiches/fiche-05-en.html",
+    "src": "../assets/screenshots/excel-en/05-trier-filtrer.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "en",
+    "alt": "Authentic Microsoft Excel screenshot in English: Data tab with Filter turned on, filter arrows in each header of A1:F4, and the Branch filter menu open with Sort A to Z and the list Brussels, Liège, Namur.",
+    "caption": "Authentic Microsoft Excel for Microsoft 365 (Windows, version 2612, Insider channel) screenshot, English interface, United States regional settings; full-screen capture, unedited except for resizing. Markers are overlaid on the screenshot. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          724,
+          98,
+          48,
+          86
+        ],
+        "pin": [
+          1000,
+          300
+        ],
+        "label": "Filter",
+        "text": "Data > Filter adds an arrow to each header."
+      },
+      {
+        "n": 2,
+        "box": [
+          214,
+          293,
+          288,
+          22
+        ],
+        "pin": [
+          700,
+          400
+        ],
+        "label": "Sort A to Z",
+        "text": "Sorts the list by branch."
+      },
+      {
+        "n": 3,
+        "box": [
+          182,
+          337,
+          20,
+          18
+        ],
+        "pin": [
+          20,
+          700
+        ],
+        "label": "Branch arrow",
+        "text": "Opens the sort and filter menu for this column."
+      },
+      {
+        "n": 4,
+        "box": [
+          240,
+          565,
+          200,
+          82
+        ],
+        "pin": [
+          700,
+          600
+        ],
+        "label": "Values",
+        "text": "Untick branches to show only the others; Clear brings every row back."
+      }
+    ]
+  },
+  "f05-figer-volets-en": {
+    "sheet": "fiches/fiche-05-en.html",
+    "src": "../assets/screenshots/excel-en/05-figer-volets.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "en",
+    "alt": "Authentic Microsoft Excel screenshot in English: A2 selected and the View > Freeze Panes menu open with Freeze Panes, Freeze Top Row and Freeze First Column.",
+    "caption": "Authentic Microsoft Excel for Microsoft 365 (Windows, version 2612, Insider channel) screenshot, English interface, United States regional settings; full-screen capture, unedited except for resizing. Markers are overlaid on the screenshot. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          914,
+          158,
+          124,
+          24
+        ],
+        "pin": [
+          700,
+          470
+        ],
+        "label": "Freeze Panes",
+        "text": "View > Window > Freeze Panes."
+      },
+      {
+        "n": 2,
+        "box": [
+          920,
+          258,
+          364,
+          62
+        ],
+        "pin": [
+          1100,
+          470
+        ],
+        "label": "Freeze Top Row",
+        "text": "Keeps the header row visible while you scroll (step 2)."
+      },
+      {
+        "n": 3,
+        "box": [
+          10,
+          257,
+          112,
+          25
+        ],
+        "pin": [
+          66,
+          300
+        ],
+        "label": "A2",
+        "text": "Active cell: Freeze Panes freezes the rows above it and the columns to its left."
+      }
+    ]
+  },
+  "f06-saisie-formule-en": {
+    "sheet": "fiches/fiche-06-en.html",
+    "src": "../assets/screenshots/excel-en/06-saisie-formule.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "en",
+    "alt": "Authentic Microsoft Excel screenshot in English: the formula =B2*C2 being typed in D2, with B2 and C2 outlined in colour in the grid and the formula bar showing =B2*C2.",
+    "caption": "Authentic Microsoft Excel for Microsoft 365 (Windows, version 2612, Insider channel) screenshot, English interface, United States regional settings; full-screen capture, unedited except for resizing. Markers are overlaid on the screenshot. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          250,
+          257,
+          100,
+          25
+        ],
+        "pin": [
+          480,
+          300
+        ],
+        "label": "Formula bar",
+        "text": "=B2*C2: a formula always starts with =."
+      },
+      {
+        "n": 2,
+        "box": [
+          129,
+          358,
+          158,
+          24
+        ],
+        "pin": [
+          500,
+          540
+        ],
+        "label": "Coloured references",
+        "text": "B2 (blue) and C2 (red) are outlined in the grid with the same colours."
+      },
+      {
+        "n": 3,
+        "box": [
+          10,
+          257,
+          112,
+          25
+        ],
+        "pin": [
+          66,
+          300
+        ],
+        "label": "Function list",
+        "text": "While you type, the Name Box offers functions (here SUM) instead of the address."
+      },
+      {
+        "n": 4,
+        "box": [
+          6,
+          797,
+          46,
+          20
+        ],
+        "pin": [
+          120,
+          700
+        ],
+        "label": "Enter mode",
+        "text": "The formula is not confirmed yet."
+      }
+    ]
+  },
+  "f06-recopie-relative-en": {
+    "sheet": "fiches/fiche-06-en.html",
+    "src": "../assets/screenshots/excel-en/06-recopie-relative.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "en",
+    "alt": "Authentic Microsoft Excel screenshot in English: D2 shows 13.50 and D3 shows 2.40 after copying with the fill handle; D3 is selected and the formula bar shows =B3*C3.",
+    "caption": "Authentic Microsoft Excel for Microsoft 365 (Windows, version 2612, Insider channel) screenshot, English interface, United States regional settings; full-screen capture, unedited except for resizing. Markers are overlaid on the screenshot. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          250,
+          257,
+          110,
+          25
+        ],
+        "pin": [
+          600,
+          300
+        ],
+        "label": "=B3*C3",
+        "text": "The copied formula followed the row: B2 became B3, C2 became C3."
+      },
+      {
+        "n": 2,
+        "box": [
+          287,
+          358,
+          79,
+          48
+        ],
+        "pin": [
+          600,
+          400
+        ],
+        "label": "D2:D3",
+        "text": "13.50 (3 × 4.50) and 2.40 (2 × 1.20): the formula was filled down with the fill handle."
+      },
+      {
+        "n": 3,
+        "box": [
+          367,
+          408,
+          24,
+          22
+        ],
+        "pin": [
+          600,
+          480
+        ],
+        "label": "Auto Fill Options",
+        "text": "Appears after a fill; ignore it or choose how to fill."
+      }
+    ]
+  },
+  "f06-reference-absolue-en": {
+    "sheet": "fiches/fiche-06-en.html",
+    "src": "../assets/screenshots/excel-en/06-reference-absolue.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "en",
+    "alt": "Authentic Microsoft Excel screenshot in English: F1 holds 10%, E2 shows 14.85 and E3 shows 2.64; E3 is selected and the formula bar shows =B3*C3*(1+$F$1).",
+    "caption": "Authentic Microsoft Excel for Microsoft 365 (Windows, version 2612, Insider channel) screenshot, English interface, United States regional settings; full-screen capture, unedited except for resizing. Markers are overlaid on the screenshot. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          250,
+          257,
+          165,
+          25
+        ],
+        "pin": [
+          700,
+          300
+        ],
+        "label": "=B3*C3*(1+$F$1)",
+        "text": "B3 and C3 moved with the copy; $F$1 stayed locked."
+      },
+      {
+        "n": 2,
+        "box": [
+          445,
+          333,
+          79,
+          24
+        ],
+        "pin": [
+          700,
+          345
+        ],
+        "label": "F1",
+        "text": "10%: the rate used by both rows."
+      },
+      {
+        "n": 3,
+        "box": [
+          366,
+          358,
+          79,
+          48
+        ],
+        "pin": [
+          700,
+          420
+        ],
+        "label": "E2:E3",
+        "text": "14.85 and 2.64: both use F1."
+      }
+    ]
+  },
+  "f07-enregistrer-sous-en": {
+    "sheet": "fiches/fiche-07-en.html",
+    "src": "../assets/screenshots/excel-en/07-enregistrer-sous.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "en",
+    "alt": "Authentic Microsoft Excel screenshot in English: the Save As dialog with the folder pane hidden, file name Sales_Tracking_2026-01_v01 and the Save as type list open, starting with Excel Workbook, Excel Macro-Enabled Workbook and CSV UTF-8 (Comma delimited).",
+    "caption": "Authentic Microsoft Excel for Microsoft 365 (Windows, version 2612, Insider channel) screenshot, English interface, United States regional settings; full-screen capture, unedited except for resizing. The folder pane is hidden so that no personal folder appears. Markers are overlaid on the screenshot. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          150,
+          98,
+          928,
+          24
+        ],
+        "pin": [
+          1150,
+          380
+        ],
+        "label": "File name",
+        "text": "Project, period and version: Sales_Tracking_2026-01_v01 (step 2)."
+      },
+      {
+        "n": 2,
+        "box": [
+          152,
+          152,
+          240,
+          94
+        ],
+        "pin": [
+          1150,
+          470
+        ],
+        "label": "Save as type",
+        "text": "Excel Workbook (.xlsx), Excel Macro-Enabled Workbook (.xlsm), CSV UTF-8 (.csv)…"
+      }
+    ]
+  },
+  "f07-zone-impression-en": {
+    "sheet": "fiches/fiche-07-en.html",
+    "src": "../assets/screenshots/excel-en/07-zone-impression.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "en",
+    "alt": "Authentic Microsoft Excel screenshot in English: A1:F4 selected on the Sales sheet and the Page Layout > Print Area menu open with Set Print Area and Clear Print Area.",
+    "caption": "Authentic Microsoft Excel for Microsoft 365 (Windows, version 2612, Insider channel) screenshot, English interface, United States regional settings; full-screen capture, unedited except for resizing. Markers are overlaid on the screenshot. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          244,
+          62,
+          96,
+          26
+        ],
+        "pin": [
+          700,
+          300
+        ],
+        "label": "Page Layout",
+        "text": "The tab for page settings."
+      },
+      {
+        "n": 2,
+        "box": [
+          366,
+          190,
+          154,
+          24
+        ],
+        "pin": [
+          700,
+          470
+        ],
+        "label": "Set Print Area",
+        "text": "Prints only the selected range."
+      },
+      {
+        "n": 3,
+        "box": [
+          50,
+          333,
+          508,
+          97
+        ],
+        "pin": [
+          700,
+          381
+        ],
+        "label": "A1:F4",
+        "text": "The range to print."
+      }
+    ]
+  },
+  "f07-apercu-en": {
+    "sheet": "fiches/fiche-07-en.html",
+    "src": "../assets/screenshots/excel-en/07-apercu.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "en",
+    "alt": "Authentic Microsoft Excel screenshot in English: File > Print with the printer Microsoft Print to PDF, settings Print Active Sheets, Portrait Orientation, A4 and Normal Margins, and a one-page preview showing only A1:F4.",
+    "caption": "Authentic Microsoft Excel for Microsoft 365 (Windows, version 2612, Insider channel) screenshot, English interface, United States regional settings; full-screen capture, unedited except for resizing. The print area A1:F4 is set. Markers are overlaid on the screenshot. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          233,
+          120,
+          93,
+          96
+        ],
+        "pin": [
+          520,
+          170
+        ],
+        "label": "Print",
+        "text": "Ctrl+P (⌘+P on Mac) opens this page."
+      },
+      {
+        "n": 2,
+        "box": [
+          233,
+          258,
+          261,
+          50
+        ],
+        "pin": [
+          520,
+          283
+        ],
+        "label": "Printer",
+        "text": "Microsoft Print to PDF saves a PDF instead of printing."
+      },
+      {
+        "n": 3,
+        "box": [
+          233,
+          510,
+          261,
+          46
+        ],
+        "pin": [
+          520,
+          533
+        ],
+        "label": "Orientation",
+        "text": "Portrait or Landscape."
+      },
+      {
+        "n": 4,
+        "box": [
+          233,
+          617,
+          261,
+          50
+        ],
+        "pin": [
+          520,
+          642
+        ],
+        "label": "Margins",
+        "text": "Normal, Wide, Narrow or custom."
+      },
+      {
+        "n": 5,
+        "box": [
+          772,
+          126,
+          460,
+          650
+        ],
+        "pin": [
+          1260,
+          400
+        ],
+        "label": "Preview",
+        "text": "Only the print area A1:F4 appears."
+      },
+      {
+        "n": 6,
+        "box": [
+          606,
+          788,
+          66,
+          24
+        ],
+        "pin": [
+          720,
+          745
+        ],
+        "label": "Pages",
+        "text": "1 of 1: everything fits on one page."
+      }
+    ]
+  },
+  "f02-structure-fr": {
+    "sheet": "fiches/fiche-02.html",
+    "src": "../assets/screenshots/excel-fr/02-structure.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "fr",
+    "alt": "Capture authentique d'Excel en français : Produit et Quantité en A1:B1, Cahier et 12 en A2:B2, plage A1:C4 sélectionnée, zone de nom A1, onglets Feuil1 et Synthèse, barre d'état Nb (non vides) : 4.",
+    "caption": "Capture authentique de Microsoft Excel pour Microsoft 365 (Windows, version 2612, canal Insider), interface française, paramètres régionaux de Windows États-Unis, séparateurs français réglés dans Excel ; capture plein écran, non modifiée sauf redimensionnement. La plage A1:C4 est sélectionnée. Les repères sont superposés à la capture. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          10,
+          256,
+          112,
+          25
+        ],
+        "pin": [
+          66,
+          300
+        ],
+        "label": "Zone de nom",
+        "text": "Affiche A1 : la cellule active de la plage reste celle du coin supérieur gauche."
+      },
+      {
+        "n": 2,
+        "box": [
+          53,
+          331,
+          328,
+          94
+        ],
+        "pin": [
+          520,
+          381
+        ],
+        "label": "Plage A1:C4",
+        "text": "Quatre lignes sur trois colonnes, surlignées de A1 à C4."
+      },
+      {
+        "n": 3,
+        "box": [
+          128,
+          760,
+          236,
+          32
+        ],
+        "pin": [
+          470,
+          690
+        ],
+        "label": "Onglets",
+        "text": "Feuil1 est active ; Synthèse a été ajoutée avec le bouton + puis renommée (étape 4)."
+      },
+      {
+        "n": 4,
+        "box": [
+          930,
+          796,
+          92,
+          20
+        ],
+        "pin": [
+          850,
+          700
+        ],
+        "label": "Nb (non vides)",
+        "text": "La barre d'état compte les cellules non vides de la sélection : 4."
+      }
+    ]
+  },
+  "f03-saisie-en-cours-fr": {
+    "sheet": "fiches/fiche-03.html",
+    "src": "../assets/screenshots/excel-fr/03-saisie-en-cours.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "fr",
+    "alt": "Capture authentique d'Excel en français : 46 en cours de saisie dans la cellule D3 de la feuille Ventes, zone de nom D3, barre de formule 46 avec les boutons Annuler et Entrer, barre d'état en mode Entrer.",
+    "caption": "Capture authentique de Microsoft Excel pour Microsoft 365 (Windows, version 2612, canal Insider), interface française, paramètres régionaux de Windows États-Unis, séparateurs français réglés dans Excel ; capture plein écran, non modifiée sauf redimensionnement. Les repères sont superposés à la capture. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          10,
+          256,
+          112,
+          25
+        ],
+        "pin": [
+          66,
+          300
+        ],
+        "label": "Zone de nom",
+        "text": "D3 : la cellule en cours de saisie."
+      },
+      {
+        "n": 2,
+        "box": [
+          148,
+          256,
+          52,
+          25
+        ],
+        "pin": [
+          300,
+          300
+        ],
+        "label": "Annuler / Entrer",
+        "text": "✕ abandonne la saisie (comme Échap), ✓ la valide (comme Entrée)."
+      },
+      {
+        "n": 3,
+        "box": [
+          250,
+          256,
+          60,
+          25
+        ],
+        "pin": [
+          560,
+          300
+        ],
+        "label": "Barre de formule",
+        "text": "Montre ce que tu tapes, 46, avant validation."
+      },
+      {
+        "n": 4,
+        "box": [
+          381,
+          378,
+          109,
+          24
+        ],
+        "pin": [
+          600,
+          480
+        ],
+        "label": "Cellule en saisie",
+        "text": "D3 affiche la saisie en cours ; Échap fait revenir l'ancienne valeur 45."
+      },
+      {
+        "n": 5,
+        "box": [
+          6,
+          797,
+          40,
+          20
+        ],
+        "pin": [
+          200,
+          700
+        ],
+        "label": "Mode Entrer",
+        "text": "La barre d'état indique Entrer tant que la saisie n'est pas validée."
+      }
+    ]
+  },
+  "f03-annuler-fr": {
+    "sheet": "fiches/fiche-03.html",
+    "src": "../assets/screenshots/excel-fr/03-annuler.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "fr",
+    "alt": "Capture authentique d'Excel en français : la liste Annuler ouverte dans la barre d'outils Accès rapide, avec Saisie de « 46 » dans D3 en tête ; D4 est la cellule active après Entrée.",
+    "caption": "Capture authentique de Microsoft Excel pour Microsoft 365 (Windows, version 2612, canal Insider), interface française, paramètres régionaux de Windows États-Unis, séparateurs français réglés dans Excel ; capture plein écran, non modifiée sauf redimensionnement. Les repères sont superposés à la capture. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          354,
+          210,
+          94,
+          32
+        ],
+        "pin": [
+          700,
+          300
+        ],
+        "label": "Annuler",
+        "text": "Ctrl+Z (⌘+Z sur Mac) annule la dernière action ; la flèche ouvre l'historique."
+      },
+      {
+        "n": 2,
+        "box": [
+          354,
+          250,
+          230,
+          20
+        ],
+        "pin": [
+          700,
+          380
+        ],
+        "label": "Dernière action",
+        "text": "Saisie de « 46 » dans D3 : un clic l'annule."
+      },
+      {
+        "n": 3,
+        "box": [
+          10,
+          256,
+          112,
+          25
+        ],
+        "pin": [
+          700,
+          460
+        ],
+        "label": "Zone de nom",
+        "text": "D4 : Entrée a validé 46 et descendu d'une cellule."
+      }
+    ]
+  },
+  "f04-liste-formats-fr": {
+    "sheet": "fiches/fiche-04.html",
+    "src": "../assets/screenshots/excel-fr/04-liste-formats.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "fr",
+    "alt": "Capture authentique d'Excel en français : F2:F4 sélectionnées et la liste Format de nombre ouverte (Accueil > Nombre) avec Standard, Nombre, Monétaire, Comptabilité, Date courte, Date longue, Heure, Pourcentage et Fraction, avec leurs aperçus.",
+    "caption": "Capture authentique de Microsoft Excel pour Microsoft 365 (Windows, version 2612, canal Insider), interface française, paramètres régionaux Français (France) ; capture plein écran, non modifiée sauf redimensionnement. Les aperçus utilisent la valeur sélectionnée 0,05. Les repères sont superposés à la capture. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          642,
+          98,
+          104,
+          26
+        ],
+        "pin": [
+          1000,
+          300
+        ],
+        "label": "Format de nombre",
+        "text": "Accueil > Nombre : la liste des formats."
+      },
+      {
+        "n": 2,
+        "box": [
+          650,
+          350,
+          240,
+          100
+        ],
+        "pin": [
+          1000,
+          400
+        ],
+        "label": "Date courte / longue",
+        "text": "Date longue ajoute le jour et le mois en lettres (étape 1)."
+      },
+      {
+        "n": 3,
+        "box": [
+          650,
+          515,
+          240,
+          46
+        ],
+        "pin": [
+          1000,
+          538
+        ],
+        "label": "Pourcentage",
+        "text": "0,05 s'affiche 5% (étape 3)."
+      },
+      {
+        "n": 4,
+        "box": [
+          680,
+          626,
+          180,
+          22
+        ],
+        "pin": [
+          1000,
+          637
+        ],
+        "label": "Autres formats numériques…",
+        "text": "Ouvre Format de cellule, comme Ctrl+1."
+      },
+      {
+        "n": 5,
+        "box": [
+          599,
+          355,
+          44,
+          70
+        ],
+        "pin": [
+          300,
+          560
+        ],
+        "label": "F2:F4",
+        "text": "Les cellules dont le format va changer."
+      }
+    ]
+  },
+  "f04-format-cellule-fr": {
+    "sheet": "fiches/fiche-04.html",
+    "src": "../assets/screenshots/excel-fr/04-format-cellule.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "fr",
+    "alt": "Capture authentique d'Excel en français : boîte Format de cellule, onglet Nombre, catégorie Pourcentage, 0 décimale, exemple 5%, avec F2:F4 sélectionnées derrière.",
+    "caption": "Capture authentique de Microsoft Excel pour Microsoft 365 (Windows, version 2612, canal Insider), interface française, paramètres régionaux Français (France) ; capture plein écran, non modifiée sauf redimensionnement. Les repères sont superposés à la capture. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          770,
+          412,
+          130,
+          16
+        ],
+        "pin": [
+          560,
+          620
+        ],
+        "label": "Pourcentage",
+        "text": "Catégorie choisie dans l'onglet Nombre."
+      },
+      {
+        "n": 2,
+        "box": [
+          1064,
+          366,
+          72,
+          24
+        ],
+        "pin": [
+          1150,
+          470
+        ],
+        "label": "Nombre de décimales",
+        "text": "0 décimale : 0,05 s'affiche 5%."
+      },
+      {
+        "n": 3,
+        "box": [
+          932,
+          322,
+          420,
+          38
+        ],
+        "pin": [
+          1150,
+          540
+        ],
+        "label": "Exemple",
+        "text": "Aperçu de la première cellule sélectionnée : 5%."
+      },
+      {
+        "n": 4,
+        "box": [
+          1163,
+          762,
+          94,
+          28
+        ],
+        "pin": [
+          1000,
+          720
+        ],
+        "label": "OK",
+        "text": "Applique le format ; la valeur stockée reste 0,05."
+      },
+      {
+        "n": 5,
+        "box": [
+          599,
+          355,
+          109,
+          70
+        ],
+        "pin": [
+          300,
+          560
+        ],
+        "label": "F2:F4",
+        "text": "Les cellules mises en forme."
+      }
+    ]
+  },
+  "f04-valeur-affichage-fr": {
+    "sheet": "fiches/fiche-04.html",
+    "src": "../assets/screenshots/excel-fr/04-valeur-affichage.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "fr",
+    "alt": "Capture authentique d'Excel en français : feuille Ventes avec dates, prix en euros et pourcentages ; E2 est sélectionnée et affiche 4,90 € alors que la barre de formule montre 4,9.",
+    "caption": "Capture authentique de Microsoft Excel pour Microsoft 365 (Windows, version 2612, canal Insider), interface française, paramètres régionaux Français (France) ; capture plein écran, non modifiée sauf redimensionnement. Les repères sont superposés à la capture. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          490,
+          355,
+          109,
+          23
+        ],
+        "pin": [
+          760,
+          480
+        ],
+        "label": "Valeur affichée",
+        "text": "E2 affiche 4,90 € avec le format Monétaire."
+      },
+      {
+        "n": 2,
+        "box": [
+          250,
+          256,
+          60,
+          25
+        ],
+        "pin": [
+          470,
+          300
+        ],
+        "label": "Valeur stockée",
+        "text": "La barre de formule montre 4,9 : la valeur n'a pas changé."
+      },
+      {
+        "n": 3,
+        "box": [
+          642,
+          98,
+          104,
+          26
+        ],
+        "pin": [
+          900,
+          268
+        ],
+        "label": "Monétaire",
+        "text": "Le format appliqué à E2:E4."
+      },
+      {
+        "n": 4,
+        "box": [
+          599,
+          355,
+          109,
+          70
+        ],
+        "pin": [
+          900,
+          400
+        ],
+        "label": "Pourcentage",
+        "text": "F2:F4 : 0,05 s'affiche 5%."
+      }
+    ]
+  },
+  "f05-ajuster-largeur-fr": {
+    "sheet": "fiches/fiche-05.html",
+    "src": "../assets/screenshots/excel-fr/05-ajuster-largeur.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "fr",
+    "alt": "Capture authentique d'Excel en français : colonne B sélectionnée, un libellé long en B6 qui déborde sur les colonnes voisines, et le menu Accueil > Cellules > Format ouvert avec Ajuster la largeur des colonnes.",
+    "caption": "Capture authentique de Microsoft Excel pour Microsoft 365 (Windows, version 2612, canal Insider), interface française, paramètres régionaux Français (France) ; capture plein écran, non modifiée sauf redimensionnement. Les repères sont superposés à la capture. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          163,
+          310,
+          109,
+          446
+        ],
+        "pin": [
+          420,
+          600
+        ],
+        "label": "Colonne B",
+        "text": "Sélectionnée d'un clic sur sa lettre d'en-tête."
+      },
+      {
+        "n": 2,
+        "box": [
+          163,
+          449,
+          190,
+          23
+        ],
+        "pin": [
+          420,
+          530
+        ],
+        "label": "Texte long",
+        "text": "Bruxelles siège central déborde de la colonne B."
+      },
+      {
+        "n": 3,
+        "box": [
+          1013,
+          158,
+          82,
+          24
+        ],
+        "pin": [
+          900,
+          300
+        ],
+        "label": "Format",
+        "text": "Accueil > Cellules > Format."
+      },
+      {
+        "n": 4,
+        "box": [
+          1048,
+          328,
+          192,
+          22
+        ],
+        "pin": [
+          1000,
+          520
+        ],
+        "label": "Ajuster la largeur des colonnes",
+        "text": "Élargit B à la taille de sa plus longue saisie (étape 1).",
+        "side": "left"
+      }
+    ]
+  },
+  "f05-poignee-recopie-fr": {
+    "sheet": "fiches/fiche-05.html",
+    "src": "../assets/screenshots/excel-fr/05-poignee-recopie.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "fr",
+    "alt": "Capture authentique d'Excel en français : 1 et 2 saisis en G2 et G3, les deux cellules sélectionnées, avec la poignée de recopie dans le coin inférieur droit de la sélection.",
+    "caption": "Capture authentique de Microsoft Excel pour Microsoft 365 (Windows, version 2612, canal Insider), interface française, paramètres régionaux Français (France) ; capture plein écran, non modifiée sauf redimensionnement. Les repères sont superposés à la capture. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          793,
+          355,
+          109,
+          47
+        ],
+        "pin": [
+          1050,
+          380
+        ],
+        "label": "G2:G3",
+        "text": "Deux valeurs donnent le pas de la série : +1."
+      },
+      {
+        "n": 2,
+        "box": [
+          897,
+          396,
+          12,
+          12
+        ],
+        "pin": [
+          1050,
+          470
+        ],
+        "label": "Poignée de recopie",
+        "text": "Fais glisser ce petit carré vers le bas pour continuer 3, 4, 5… (étape 3)."
+      },
+      {
+        "n": 3,
+        "box": [
+          843,
+          796,
+          275,
+          20
+        ],
+        "pin": [
+          900,
+          700
+        ],
+        "label": "Barre d'état",
+        "text": "Moyenne, Nb (non vides) et Somme de la sélection."
+      }
+    ]
+  },
+  "f05-trier-filtrer-fr": {
+    "sheet": "fiches/fiche-05.html",
+    "src": "../assets/screenshots/excel-fr/05-trier-filtrer.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "fr",
+    "alt": "Capture authentique d'Excel en français : onglet Données avec Filtrer activé, une flèche de filtre dans chaque en-tête de A1:F4, et le menu du filtre Agence ouvert avec Trier de A à Z et la liste Bruxelles, Liège, Namur.",
+    "caption": "Capture authentique de Microsoft Excel pour Microsoft 365 (Windows, version 2612, canal Insider), interface française, paramètres régionaux Français (France) ; capture plein écran, non modifiée sauf redimensionnement. Les repères sont superposés à la capture. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          672,
+          98,
+          48,
+          86
+        ],
+        "pin": [
+          1000,
+          300
+        ],
+        "label": "Filtrer",
+        "text": "Données > Filtrer ajoute une flèche à chaque en-tête."
+      },
+      {
+        "n": 2,
+        "box": [
+          250,
+          292,
+          290,
+          22
+        ],
+        "pin": [
+          700,
+          400
+        ],
+        "label": "Trier de A à Z",
+        "text": "Trie la liste par agence."
+      },
+      {
+        "n": 3,
+        "box": [
+          221,
+          335,
+          18,
+          18
+        ],
+        "pin": [
+          20,
+          700
+        ],
+        "label": "Flèche Agence",
+        "text": "Ouvre le menu de tri et de filtre de cette colonne."
+      },
+      {
+        "n": 4,
+        "box": [
+          285,
+          565,
+          140,
+          82
+        ],
+        "pin": [
+          700,
+          600
+        ],
+        "label": "Valeurs",
+        "text": "Décoche des agences pour n'afficher que les autres ; Effacer rétablit toutes les lignes."
+      }
+    ]
+  },
+  "f05-figer-volets-fr": {
+    "sheet": "fiches/fiche-05.html",
+    "src": "../assets/screenshots/excel-fr/05-figer-volets.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "fr",
+    "alt": "Capture authentique d'Excel en français : A2 sélectionnée et le menu Affichage > Figer les volets ouvert avec Figer les volets, Figer la ligne supérieure et Figer la première colonne.",
+    "caption": "Capture authentique de Microsoft Excel pour Microsoft 365 (Windows, version 2612, canal Insider), interface française, paramètres régionaux Français (France) ; capture plein écran, non modifiée sauf redimensionnement. Les repères sont superposés à la capture. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          997,
+          158,
+          138,
+          24
+        ],
+        "pin": [
+          800,
+          470
+        ],
+        "label": "Figer les volets",
+        "text": "Affichage > Fenêtre > Figer les volets."
+      },
+      {
+        "n": 2,
+        "box": [
+          1006,
+          258,
+          440,
+          62
+        ],
+        "pin": [
+          1150,
+          470
+        ],
+        "label": "Figer la ligne supérieure",
+        "text": "Garde la ligne d'en-tête visible pendant le défilement (étape 2)."
+      },
+      {
+        "n": 3,
+        "box": [
+          10,
+          256,
+          112,
+          25
+        ],
+        "pin": [
+          66,
+          470
+        ],
+        "label": "A2",
+        "text": "Cellule active : Figer les volets fige les lignes au-dessus et les colonnes à gauche."
+      }
+    ]
+  },
+  "f06-saisie-formule-fr": {
+    "sheet": "fiches/fiche-06.html",
+    "src": "../assets/screenshots/excel-fr/06-saisie-formule.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "fr",
+    "alt": "Capture authentique d'Excel en français : la formule =B2*C2 en cours de saisie en D2, B2 et C2 encadrées en couleur dans la grille, barre de formule =B2*C2.",
+    "caption": "Capture authentique de Microsoft Excel pour Microsoft 365 (Windows, version 2612, canal Insider), interface française, paramètres régionaux Français (France) ; capture plein écran, non modifiée sauf redimensionnement. Les repères sont superposés à la capture. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          250,
+          256,
+          75,
+          25
+        ],
+        "pin": [
+          480,
+          300
+        ],
+        "label": "Barre de formule",
+        "text": "=B2*C2 : une formule commence toujours par =."
+      },
+      {
+        "n": 2,
+        "box": [
+          163,
+          355,
+          218,
+          23
+        ],
+        "pin": [
+          600,
+          520
+        ],
+        "label": "Références en couleur",
+        "text": "B2 (bleu) et C2 (rouge) sont encadrées des mêmes couleurs dans la grille."
+      },
+      {
+        "n": 3,
+        "box": [
+          10,
+          256,
+          112,
+          25
+        ],
+        "pin": [
+          66,
+          300
+        ],
+        "label": "Liste des fonctions",
+        "text": "Pendant la saisie, la zone de nom propose des fonctions (ici SOMME) au lieu de l'adresse."
+      },
+      {
+        "n": 4,
+        "box": [
+          6,
+          797,
+          40,
+          20
+        ],
+        "pin": [
+          200,
+          700
+        ],
+        "label": "Mode Entrer",
+        "text": "La formule n'est pas encore validée."
+      }
+    ]
+  },
+  "f06-recopie-relative-fr": {
+    "sheet": "fiches/fiche-06.html",
+    "src": "../assets/screenshots/excel-fr/06-recopie-relative.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "fr",
+    "alt": "Capture authentique d'Excel en français : D2 affiche 13,50 et D3 affiche 2,40 après recopie avec la poignée ; D3 est sélectionnée et la barre de formule montre =B3*C3.",
+    "caption": "Capture authentique de Microsoft Excel pour Microsoft 365 (Windows, version 2612, canal Insider), interface française, paramètres régionaux Français (France) ; capture plein écran, non modifiée sauf redimensionnement. Les repères sont superposés à la capture. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          250,
+          256,
+          80,
+          25
+        ],
+        "pin": [
+          600,
+          300
+        ],
+        "label": "=B3*C3",
+        "text": "La formule recopiée a suivi la ligne : B2 devient B3, C2 devient C3."
+      },
+      {
+        "n": 2,
+        "box": [
+          381,
+          355,
+          109,
+          47
+        ],
+        "pin": [
+          700,
+          400
+        ],
+        "label": "D2:D3",
+        "text": "13,50 (3 × 4,50) et 2,40 (2 × 1,20) : la formule a été recopiée avec la poignée."
+      },
+      {
+        "n": 3,
+        "box": [
+          491,
+          404,
+          24,
+          22
+        ],
+        "pin": [
+          700,
+          480
+        ],
+        "label": "Options de recopie",
+        "text": "Apparaît après une recopie ; on peut l'ignorer."
+      }
+    ]
+  },
+  "f06-reference-absolue-fr": {
+    "sheet": "fiches/fiche-06.html",
+    "src": "../assets/screenshots/excel-fr/06-reference-absolue.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "fr",
+    "alt": "Capture authentique d'Excel en français : F1 contient 10%, E2 affiche 14,85 et E3 affiche 2,64 ; E3 est sélectionnée et la barre de formule montre =B3*C3*(1+$F$1).",
+    "caption": "Capture authentique de Microsoft Excel pour Microsoft 365 (Windows, version 2612, canal Insider), interface française, paramètres régionaux Français (France) ; capture plein écran, non modifiée sauf redimensionnement. Les repères sont superposés à la capture. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          250,
+          256,
+          160,
+          25
+        ],
+        "pin": [
+          700,
+          300
+        ],
+        "label": "=B3*C3*(1+$F$1)",
+        "text": "B3 et C3 ont suivi la recopie ; $F$1 est resté bloqué."
+      },
+      {
+        "n": 2,
+        "box": [
+          599,
+          331,
+          109,
+          24
+        ],
+        "pin": [
+          850,
+          343
+        ],
+        "label": "F1",
+        "text": "10% : le taux utilisé par les deux lignes."
+      },
+      {
+        "n": 3,
+        "box": [
+          490,
+          355,
+          109,
+          47
+        ],
+        "pin": [
+          850,
+          420
+        ],
+        "label": "E2:E3",
+        "text": "14,85 et 2,64 : les deux utilisent F1."
+      }
+    ]
+  },
+  "f07-enregistrer-sous-fr": {
+    "sheet": "fiches/fiche-07.html",
+    "src": "../assets/screenshots/excel-fr/07-enregistrer-sous.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "fr",
+    "alt": "Capture authentique d'Excel en français : boîte Enregistrer sous avec le volet des dossiers masqué, nom de fichier Suivi_Ventes_2026-01_v01 et la liste Type ouverte, qui commence par Classeur Excel, Classeur Excel (prenant en charge les macros) et CSV UTF-8 (délimité par des virgules).",
+    "caption": "Capture authentique de Microsoft Excel pour Microsoft 365 (Windows, version 2612, canal Insider), interface française, paramètres régionaux Français (France) ; capture plein écran, non modifiée sauf redimensionnement. Le volet des dossiers est masqué pour qu'aucun dossier personnel n'apparaisse. Les repères sont superposés à la capture. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          150,
+          98,
+          564,
+          24
+        ],
+        "pin": [
+          900,
+          450
+        ],
+        "label": "Nom de fichier",
+        "text": "Projet, période et version : Suivi_Ventes_2026-01_v01 (étape 2)."
+      },
+      {
+        "n": 2,
+        "box": [
+          152,
+          152,
+          270,
+          92
+        ],
+        "pin": [
+          900,
+          520
+        ],
+        "label": "Type",
+        "text": "Classeur Excel (.xlsx), Classeur Excel (prenant en charge les macros) (.xlsm), CSV UTF-8…"
+      },
+      {
+        "n": 3,
+        "box": [
+          152,
+          436,
+          190,
+          18
+        ],
+        "pin": [
+          900,
+          600
+        ],
+        "label": "CSV point-virgule",
+        "text": "Le CSV des réglages français sépare les colonnes par des points-virgules."
+      }
+    ]
+  },
+  "f07-zone-impression-fr": {
+    "sheet": "fiches/fiche-07.html",
+    "src": "../assets/screenshots/excel-fr/07-zone-impression.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "fr",
+    "alt": "Capture authentique d'Excel en français : A1:F4 sélectionnée sur la feuille Ventes et le menu Mise en page > ZoneImpr ouvert avec Définir et Annuler la zone d'impression.",
+    "caption": "Capture authentique de Microsoft Excel pour Microsoft 365 (Windows, version 2612, canal Insider), interface française, paramètres régionaux Français (France) ; capture plein écran, non modifiée sauf redimensionnement. Les repères sont superposés à la capture. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          286,
+          62,
+          96,
+          26
+        ],
+        "pin": [
+          800,
+          300
+        ],
+        "label": "Mise en page",
+        "text": "L'onglet des réglages de page."
+      },
+      {
+        "n": 2,
+        "box": [
+          376,
+          190,
+          236,
+          24
+        ],
+        "pin": [
+          800,
+          470
+        ],
+        "label": "Définir",
+        "text": "Bouton ZoneImpr (Zone d'impression) > Définir : n'imprime que la plage sélectionnée."
+      },
+      {
+        "n": 3,
+        "box": [
+          53,
+          331,
+          655,
+          94
+        ],
+        "pin": [
+          800,
+          381
+        ],
+        "label": "A1:F4",
+        "text": "La plage à imprimer."
+      }
+    ]
+  },
+  "f07-apercu-fr": {
+    "sheet": "fiches/fiche-07.html",
+    "src": "../assets/screenshots/excel-fr/07-apercu.webp",
+    "size": [
+      1456,
+      819
+    ],
+    "lang": "fr",
+    "alt": "Capture authentique d'Excel en français : Fichier > Imprimer avec l'imprimante Microsoft Print to PDF, les paramètres Imprimer les feuilles actives, Orientation Portrait, A4 et Marges normales, et un aperçu d'une page qui ne montre que A1:F4.",
+    "caption": "Capture authentique de Microsoft Excel pour Microsoft 365 (Windows, version 2612, canal Insider), interface française, paramètres régionaux Français (France) ; capture plein écran, non modifiée sauf redimensionnement. La zone d'impression A1:F4 est définie. Les repères sont superposés à la capture. Used with permission from Microsoft.",
+    "marks": [
+      {
+        "n": 1,
+        "box": [
+          233,
+          120,
+          93,
+          96
+        ],
+        "pin": [
+          520,
+          170
+        ],
+        "label": "Imprimer",
+        "text": "Ctrl+P (⌘+P sur Mac) ouvre cette page."
+      },
+      {
+        "n": 2,
+        "box": [
+          233,
+          258,
+          261,
+          50
+        ],
+        "pin": [
+          520,
+          283
+        ],
+        "label": "Imprimante",
+        "text": "Microsoft Print to PDF enregistre un PDF au lieu d'imprimer."
+      },
+      {
+        "n": 3,
+        "box": [
+          233,
+          510,
+          261,
+          46
+        ],
+        "pin": [
+          520,
+          533
+        ],
+        "label": "Orientation",
+        "text": "Portrait ou Paysage."
+      },
+      {
+        "n": 4,
+        "box": [
+          233,
+          617,
+          261,
+          50
+        ],
+        "pin": [
+          520,
+          642
+        ],
+        "label": "Marges",
+        "text": "Normales, Larges, Étroites ou personnalisées."
+      },
+      {
+        "n": 5,
+        "box": [
+          772,
+          126,
+          460,
+          650
+        ],
+        "pin": [
+          1260,
+          400
+        ],
+        "label": "Aperçu",
+        "text": "Seule la zone d'impression A1:F4 apparaît."
+      },
+      {
+        "n": 6,
+        "box": [
+          606,
+          788,
+          96,
+          24
+        ],
+        "pin": [
+          740,
+          745
+        ],
+        "label": "Pages",
+        "text": "1 de 1 : tout tient sur une page."
+      }
+    ]
+  }
+}

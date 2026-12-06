@@ -1,0 +1,250 @@
+# Projet de montage éditable — F01-05 — édition EN.
+# Voix : copie exacte du script EN de F01-05-production-pack.md.
+# Images : vraies captures Excel des fiches (assets/screenshots/), montrées entières (charte Microsoft :
+# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sont montrés par des
+# prises réelles faites dans Excel (prises/<langue>/). Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
+langue: en
+nom_fichier: actu-basics-f01-05-en-v01
+logo: ../brand/logo-dark-en.png
+sources:
+  c05_ajuster_largeur: ../../../assets/screenshots/excel-en/05-ajuster-largeur.png
+  c05_figer_volets: ../../../assets/screenshots/excel-en/05-figer-volets.png
+  c05_poignee_recopie: ../../../assets/screenshots/excel-en/05-poignee-recopie.png
+  f01-05-h2h3: ../prises/en/f01-05-h2h3.jpg
+  f01-05-h2h6: ../prises/en/f01-05-h2h6.jpg
+textes:
+  prise_titre: REAL EXCEL TAKE TO INSERT — not simulated
+  prise_resultat: What the take must show
+  prise_note: 'Reserved slot: the action will be shown in Excel (EN) as soon as the take is recorded.'
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+geometrie:
+  c05_ajuster_largeur_m1:
+  - 133
+  - 310
+  - 212
+  - 756
+  c05_ajuster_largeur_bord_B:
+  - 205
+  - 309
+  - 219
+  - 333
+  c05_ajuster_largeur_m4:
+  - 1088
+  - 328
+  - 1248
+  - 350
+  c05_figer_volets_m1:
+  - 914
+  - 158
+  - 1038
+  - 182
+  c05_figer_volets_m2:
+  - 920
+  - 258
+  - 1284
+  - 320
+  c05_poignee_recopie_m2:
+  - 810
+  - 400
+  - 822
+  - 412
+  c05_poignee_recopie_m1:
+  - 737
+  - 358
+  - 816
+  - 406
+  f01-05-06-schema-a:
+  - 603
+  - 357
+  - 682
+  - 406
+  f01-05-06-schema-b:
+  - 603
+  - 357
+  - 682
+  - 479
+sequences:
+- id: f01-05-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · LEVEL 1 · F01-05
+  titre: Organizing a worksheet
+  soustitre: Columns, panes, fill handle, table
+  duree_min: 5
+  fondu: 0
+- id: f01-05-00b-accueil
+  type: carton
+  surtitre: WELCOME
+  texte: Organizing a worksheet
+  detail: Excel course · Actu-Basics
+  voix: Welcome! A clear worksheet is one you can read at a glance, where mistakes stand out. In this video, you'll learn
+    the moves that make your work neat and professional.
+  apres: 0.8
+- id: f01-05-01-carton
+  type: carton
+  surtitre: KEY IDEA
+  texte: A well-organised worksheet
+  detail: Clear headers · wide enough columns · consistent data.
+  apres: 1.5
+  voix: A well-organised worksheet is easier to read and less prone to errors. Headers should be clear, columns wide enough
+    and data consistent.
+- id: f01-05-02-05-ajuster-largeur
+  type: capture
+  source: c05_ajuster_largeur
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c05_ajuster_largeur_m1
+    de: 0.4
+    a: fin
+    focus: true
+    etiquette: Column B
+    etiquette_pos:
+    - 420
+    - 600
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: 'Click a column letter or row number to select it. You can insert, delete, hide or resize it. Hiding does not mean
+    deleting: the data remains in the workbook.'
+- id: f01-05-03-05-ajuster-largeur
+  type: capture
+  source: c05_ajuster_largeur
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c05_ajuster_largeur_bord_B
+    de: 0.4
+    a: voix:0.45
+    focus: true
+    etiquette: 'Right edge of the header: double-click'
+    etiquette_pos:
+    - 420
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c05_ajuster_largeur_m4
+    de: voix:0.45
+    a: fin
+    focus: true
+    etiquette: 'Or: Format > AutoFit Column Width'
+    etiquette_pos:
+    - 1030
+    - 339
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: To AutoFit a column, move the pointer to the right edge of its header and double-click.
+- id: f01-05-04-05-figer-volets
+  type: capture
+  source: c05_figer_volets
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c05_figer_volets_m1
+    de: 0.4
+    a: voix:0.45
+    focus: true
+    etiquette: Freeze Panes
+    etiquette_pos:
+    - 700
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c05_figer_volets_m2
+    de: voix:0.45
+    a: fin
+    focus: true
+    etiquette: Freeze Top Row
+    etiquette_pos:
+    - 1100
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: If the worksheet is long, use View, then Freeze Panes, to keep the header visible while scrolling.
+- id: f01-05-05-05-poignee-recopie
+  type: capture
+  source: c05_poignee_recopie
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c05_poignee_recopie_m2
+    de: 0.4
+    a: voix:0.45
+    focus: true
+    etiquette: Fill handle
+    etiquette_pos:
+    - 1000
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c05_poignee_recopie_m1
+    de: voix:0.45
+    a: fin
+    focus: true
+    etiquette: H2:H3
+    etiquette_pos:
+    - 1000
+    - 380
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: The fill handle is the small square at the bottom-right corner of a selection. It can copy a value or formula and
+    extend some series.
+- id: f01-05-06-schema
+  type: capture
+  source: f01-05-h2h3
+  images:
+  - source: f01-05-h2h3
+    a: 0
+  - source: f01-05-h2h6
+    a: mot:drag
+  annotations:
+  - type: cadre
+    zone: f01-05-06-schema-a
+    de: 0.4
+    a: mot:drag
+    focus: true
+    etiquette: 1 and 2 selected
+    etiquette_pos:
+    - 900
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-05-06-schema-b
+    de: mot:drag
+    a: fin
+    focus: true
+    etiquette: 'Excel extends the series: 3, 4, 5'
+    etiquette_pos:
+    - 900
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: 'Enter 1 and 2 in two cells, select both and drag the fill handle: Excel extends the series. Always check the result.'
+  apres: 1.8
+- id: f01-05-07-carton
+  type: carton
+  surtitre: TABLE
+  texte: Insert > Table
+  detail: Or Ctrl+T on Windows, on a copy of the workbook.
+  apres: 1.5
+  voix: On a copy of the workbook, convert the range into an Excel table using Insert, then Table, or Ctrl+T on Windows.
+- id: f01-05-99-fin
+  type: fin
+  texte: Continue with lesson F01-05 and its exercise.
+  lien: Actu-Basics Excel · Level 1 · Foundations
+  mentions:
+  - 'Microsoft Excel screenshots: Used with permission from Microsoft.'
+  duree_min: 6

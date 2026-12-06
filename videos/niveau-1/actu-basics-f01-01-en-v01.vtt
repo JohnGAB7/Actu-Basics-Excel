@@ -1,0 +1,115 @@
+WEBVTT
+
+1
+00:00:05.500 --> 00:00:08.290
+Welcome to the Excel course
+on the Actu-Basics channel!
+
+2
+00:00:08.930 --> 00:00:11.246
+I'm glad to guide you through
+your very first steps.
+
+3
+00:00:12.036 --> 00:00:15.598
+In a few minutes, you'll find your way
+around the Excel screen and locate any
+
+4
+00:00:15.638 --> 00:00:15.832
+cell.
+
+5
+00:00:16.622 --> 00:00:19.832
+Everything else builds on this, so
+get comfortable and let's begin.
+
+6
+00:00:21.172 --> 00:00:24.159
+Before entering data or calculating,
+let's understand the screen.
+
+7
+00:00:25.899 --> 00:00:28.452
+At the top, the title bar
+shows the workbook name.
+
+8
+00:00:30.792 --> 00:00:34.996
+The ribbon groups commands into tabs
+such as Home, Insert, Formulas and Data.
+
+9
+00:00:44.736 --> 00:00:48.066
+Below the ribbon, the Name Box
+displays the active cell address;
+
+10
+00:00:50.106 --> 00:00:52.695
+the formula bar displays its
+content and lets you edit it.
+
+11
+00:00:55.035 --> 00:00:56.500
+The worksheet grid is where you work:
+
+12
+00:00:56.990 --> 00:00:59.148
+columns use letters and rows use numbers.
+
+13
+00:01:01.488 --> 00:01:03.039
+Their intersection forms a cell.
+
+14
+00:01:05.579 --> 00:01:06.700
+Select B3:
+
+15
+00:01:07.190 --> 00:01:09.179
+column B and row 3 meet here.
+
+16
+00:01:09.969 --> 00:01:11.566
+The Name Box displays B3.
+
+17
+00:01:13.906 --> 00:01:17.244
+You can also type a reference there
+to go directly to a cell or range.
+
+18
+00:01:19.584 --> 00:01:21.734
+Type Hello in B3 and press Enter.
+
+19
+00:01:22.524 --> 00:01:25.519
+Excel will usually move the
+selection to the next cell.
+
+20
+00:01:27.859 --> 00:01:29.161
+Select B3 again:
+
+21
+00:01:29.651 --> 00:01:32.172
+Hello appears in the cell
+and in the formula bar.
+
+22
+00:01:34.512 --> 00:01:38.389
+At the bottom, sheet tabs let you switch
+worksheets and the status bar provides
+
+23
+00:01:38.429 --> 00:01:40.224
+information depending on the context.
+
+24
+00:01:54.064 --> 00:01:55.385
+Remember the seven landmarks:
+
+25
+00:01:55.875 --> 00:02:00.779
+title bar, ribbon, Name Box, formula bar,
+worksheet grid, sheet tabs and status bar.
