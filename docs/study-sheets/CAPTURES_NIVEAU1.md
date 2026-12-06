@@ -2,6 +2,15 @@
 
 Liste de prises pour remplacer les reconstitutions des fiches F02 à F07 par de **vraies captures de Microsoft Excel**, une série en interface française et une série en interface anglaise. Chaque prise correspond à une étape précise de la fiche ; les numéros d'annotation sont posés ensuite dans la fiche, en calque, sans toucher à l'image.
 
+## État de la prise (2026-12-06)
+
+Les 32 captures sont prises (16 FR dans `assets/screenshots/excel-fr/`, 16 EN dans `assets/screenshots/excel-en/`) et annotées en calque dans les fiches 02 à 07, à partir de `data/study-sheet-shots.json` (`python3 scripts/annotate_shots.py`).
+
+- Version : Microsoft Excel pour Microsoft 365, Windows, version 2612, canal Insider ; plein écran, 1456 × 819 px, non modifiées sauf redimensionnement.
+- Série FR : paramètres régionaux Français (France), sauf `02-structure`, `03-saisie-en-cours` et `03-annuler`, prises avec la région Windows États-Unis et les séparateurs français réglés dans Excel (la légende de chaque capture le précise).
+- `05-poignee-recopie` : G2:G3 en FR, H2:H3 en EN.
+- Libellés relevés dans la vraie interface et reportés dans les fiches : « Ajuster la largeur des colonnes » ; bouton « ZoneImpr » > « Définir » (Mise en page).
+
 ## Pourquoi il faut les prendre soi-même
 
 - Aucune capture FR/EN réutilisable n'a été trouvée : les captures d'Excel publiées sur Wikipédia sont « non libres » (usage loyal propre à Wikipédia), et les images de support.microsoft.com ne sont pas proposées sous une licence de réutilisation (seul le lien est autorisé).
@@ -43,7 +52,7 @@ Nommer chaque fichier exactement ainsi et le placer dans `assets/screenshots/exc
 | `04-liste-formats.png` | F04 · étapes 1-3 | Sélectionner **F2:F4**, ouvrir la liste **Format de nombre** (Accueil > Nombre) / **Number Format** (Home > Number) | Liste ouverte : Standard, Nombre, Monétaire, Comptabilité, Date courte, Date longue, Heure, Pourcentage, Fraction, Scientifique, Texte / General … Text |
 | `04-format-cellule.png` | F04 · étape 3 | F2:F4 sélectionnées, **Ctrl+1**, onglet Nombre, catégorie **Pourcentage** / **Percentage**, 0 décimale | Boîte **Format de cellule** / **Format Cells**, catégorie et aperçu « 5 % » / « 5% » |
 | `04-valeur-affichage.png` | F04 · exemple | Formats appliqués (A : Date courte, E : Monétaire €, F : Pourcentage) ; sélectionner **E2** | Cellule « 4,90 € » / « €4.90 » et barre de formule « 4,9 » / « 4.9 » (valeur stockée ≠ affichage) |
-| `05-ajuster-largeur.png` | F05 · étape 1 | Taper un texte long en B6 qui déborde ; sélectionner la colonne B ; Accueil > Cellules > **Format** ouvert / Home > Cells > **Format** | Menu ouvert avec **Ajuster la largeur de colonne** / **AutoFit Column Width**, limite droite de l'en-tête B |
+| `05-ajuster-largeur.png` | F05 · étape 1 | Taper un texte long en B6 qui déborde ; sélectionner la colonne B ; Accueil > Cellules > **Format** ouvert / Home > Cells > **Format** | Menu ouvert avec **Ajuster la largeur des colonnes** / **AutoFit Column Width**, limite droite de l'en-tête B |
 | `05-poignee-recopie.png` | F05 · étape 3 | Taper 1 en H2 et 2 en H3, sélectionner **H2:H3** | Petit carré de la poignée de recopie en bas à droite de la sélection (survoler pour que le pointeur devienne une croix noire si l'outil le capture) |
 | `05-trier-filtrer.png` | F05 · trier et filtrer | Cliquer dans A1:F4, Données > **Filtrer** / Data > **Filter** activé, puis ouvrir la flèche de filtre de **Agence / Branch** | Onglet Données actif, boutons **Trier de A à Z**, **Trier**, **Filtrer** (Sort A to Z, Sort, Filter) ; menu du filtre ouvert avec Trier de A à Z et la liste des agences |
 | `05-figer-volets.png` | F05 · étape 2 | Sélectionner **A2**, Affichage > **Figer les volets** ouvert / View > **Freeze Panes** | Menu avec **Figer les volets**, **Figer la ligne supérieure**, **Figer la première colonne** / Freeze Panes, Freeze Top Row, Freeze First Column |
