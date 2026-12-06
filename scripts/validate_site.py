@@ -108,7 +108,7 @@ def check_lessons() -> None:
 
 
 def check_html_references() -> None:
-    for html_file in (ROOT / "index.html", ROOT / "parcours.html", ROOT / "fondations.html", ROOT / "bibliotheque.html", ROOT / "laboratoires.html", ROOT / "studio.html", ROOT / "pratique.html", ROOT / "pratique-en.html", *sorted((ROOT / "fiches").glob("fiche-*.html"))):
+    for html_file in (ROOT / "index.html", ROOT / "parcours.html", ROOT / "fondations.html", ROOT / "bibliotheque.html", ROOT / "laboratoires.html", ROOT / "pratique.html", ROOT / "pratique-en.html", *sorted((ROOT / "fiches").glob("fiche-*.html"))):
         if not html_file.is_file():
             fail(f"Page HTML absente : {html_file.relative_to(ROOT)}")
             continue
@@ -406,7 +406,7 @@ def check_glossary_mirrors() -> None:
 def check_no_github_learner_links() -> None:
     files = (
         "index.html", "parcours.html", "fondations.html", "bibliotheque.html",
-        "laboratoires.html", "studio.html", "pratique.html", "pratique-en.html", "assets/site.js", "assets/lesson-labs.js", "data/resources.json",
+        "laboratoires.html", "pratique.html", "pratique-en.html", "assets/site.js", "assets/lesson-labs.js", "data/resources.json",
     )
     for relative in files:
         content = (ROOT / relative).read_text(encoding="utf-8").lower()
@@ -415,7 +415,7 @@ def check_no_github_learner_links() -> None:
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     if 'href="./laboratoires.html"' in home:
         fail("La page d'accueil ne doit plus proposer un onglet autonome de laboratoires.")
-    for page in ("index.html", "parcours.html", "fondations.html", "bibliotheque.html", "studio.html"):
+    for page in ("index.html", "parcours.html", "fondations.html", "bibliotheque.html"):
         content = (ROOT / page).read_text(encoding="utf-8")
         if 'href="./laboratoires.html"' in content:
             fail(f"La navigation de {page} ne doit plus présenter un onglet Laboratoires.")
@@ -531,16 +531,33 @@ def check_workbook_and_dataset() -> None:
         fail(f"Jeu de données ou contrôles du projet illisibles : {exc}")
 
 
+def check_studio_retired() -> None:
+    """Excel Studio est retiré : ses anciennes adresses redirigent vers le guide de pratique."""
+    for page, target in (("studio.html", "./pratique.html"), ("studio-en.html", "./pratique-en.html")):
+        path = ROOT / page
+        if not path.is_file():
+            fail(f"Redirection absente : {page} doit rester publiée pour ne casser aucun lien.")
+            continue
+        content = path.read_text(encoding="utf-8")
+        if f'url={target}' not in content or f'href="{target}"' not in content:
+            fail(f"{page} doit rediriger vers {target}.")
+        if "univer" in content.lower() or "src/studio" in content:
+            fail(f"{page} ne doit plus charger Excel Studio.")
+    for page in ("index.html", "index-en.html", "parcours.html", "parcours-en.html", "fondations.html", "fondations-en.html",
+                 "bibliotheque.html", "bibliotheque-en.html", "laboratoires.html", "laboratoires-en.html", "pratique.html", "pratique-en.html"):
+        if "studio.html" in (ROOT / page).read_text(encoding="utf-8"):
+            fail(f"{page} ne doit plus mener à Excel Studio.")
+    if "studio.html" in (ROOT / "data/resources.json").read_text(encoding="utf-8"):
+        fail("La bibliothèque ne doit plus proposer Excel Studio.")
+
+
 def main() -> int:
     check_catalog()
     check_practice_resources()
     check_lessons()
     check_html_references()
     check_homepage_is_high_level()
-    if not (ROOT / "package.json").is_file() or not (ROOT / "vite.config.js").is_file():
-        fail("Configuration de build d’Excel Studio absente.")
-    if not (ROOT / "src/studio/main.js").is_file():
-        fail("Point d’entrée JavaScript d’Excel Studio absent.")
+    check_studio_retired()
     check_lesson_labs()
     check_workbook_practice_guide()
     check_lesson_assessments_and_sheets()

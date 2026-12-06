@@ -41,7 +41,7 @@ Le projet vise le français et l'anglais. Chaque leçon devra préciser les noms
 
 ## Supports disponibles
 
-- **Site Actu-Basics :** [parcours Excel](https://johngab7.github.io/Actu-Basics-Excel/), [Excel Studio](https://johngab7.github.io/Actu-Basics-Excel/studio.html) pour éditer des cellules et calculer des formules dans le navigateur, et [laboratoires interactifs](https://johngab7.github.io/Actu-Basics-Excel/laboratoires.html).
+- **Site Actu-Basics :** [parcours Excel](https://johngab7.github.io/Actu-Basics-Excel/), [Pratiquer dans Excel](https://johngab7.github.io/Actu-Basics-Excel/pratique.html) avec le classeur du niveau 1 dans le vrai Excel, et [laboratoires interactifs](https://johngab7.github.io/Actu-Basics-Excel/laboratoires.html).
 - **YouTube :** découverte des notions et démonstrations.
 - **Site Actu-Basics :** cours détaillés, parcours et pratique.
 - **GitHub :** leçons, données fictives, classeurs, corrigés, projets et documentation.

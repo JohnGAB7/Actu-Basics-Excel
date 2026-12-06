@@ -375,3 +375,13 @@ La direction produit est désormais confirmée : Actu-Basics enseigne Excel et g
 ## Fiches : vraies captures d'Excel uniquement (6 décembre 2026)
 
 Décision de JG : l'enseignement des fiches porte sur l'interface réelle d'Excel. Les 16 schémas SVG reconstitués (`assets/study-sheets/`) ont été retirés des fiches 02 à 07 puis déplacés dans `archive/study-sheets/assets/study-sheets/`, où les fiches archivées v1 continuent de les afficher. Ils ne sont plus publiés sur le site. Le validateur et les tests refusent tout schéma reconstitué dans une fiche. Le pied de fiche renvoie vers le guide « Pratiquer dans Excel » au lieu d'Excel Studio.
+
+## Évolution — retrait d'Excel Studio (6 décembre 2026)
+
+Décision de JG : les fiches enseignent sur de vraies captures d'Excel et la pratique se fait dans le vrai Excel, avec le classeur du niveau 1. Excel Studio, tableur simulé dans le navigateur, n'a donc plus de rôle.
+
+- Retiré de la navigation de toutes les pages (FR et EN), du sitemap et de la bibliothèque (`data/resources.json`).
+- `studio.html` et `studio-en.html` restent publiées, mais comme simples redirections vers `pratique.html` et `pratique-en.html` (marquées `noindex`), pour qu'aucun lien existant ne casse.
+- Le code est archivé, pas supprimé : `archive/studio/` contient `src/`, `vite.config.js`, l'ancien `package.json`, les deux pages d'origine, `scripts/test_studio.mjs` et `docs/EXCEL_STUDIO.md`.
+- Le build Vite et la dépendance Univer (environ 7,7 Mo de JavaScript) disparaissent du déploiement ; `package.json` ne garde que `parse5`, utile au pré-rendu des pages anglaises.
+- Le validateur vérifie désormais que les redirections existent et qu'aucune page ni la bibliothèque ne mène encore au Studio.
