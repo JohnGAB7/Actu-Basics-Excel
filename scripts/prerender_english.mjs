@@ -38,11 +38,11 @@ function extractTranslations(source) {
     const char = source[index];
     if (quote) {
       if (escaped) escaped = false;
-      else if (char === "\\\\") escaped = true;
+      else if (char === "\\") escaped = true;
       else if (char === quote) quote = null;
       continue;
     }
-    if (char === "'" || char === '"' || char === "`") {
+    if (char === "'" || char === '"' || char === String.fromCharCode(96)) {
       quote = char;
       continue;
     }
@@ -70,11 +70,8 @@ function setAttr(node, name, value) {
   if (existing) existing.value = String(value);
   else node.attrs.push({ name, value: String(value) });
 }
-function classHas(node, name) {
-  return (attr(node, "class") || "").split(/\\s+/).includes(name);
-}
 function setClass(node, name, enabled) {
-  const classes = new Set((attr(node, "class") || "").split(/\\s+/).filter(Boolean));
+  const classes = new Set((attr(node, "class") || "").split(/\s+/).filter(Boolean));
   if (enabled) classes.add(name);
   else classes.delete(name);
   setAttr(node, "class", [...classes].join(" "));
@@ -85,12 +82,12 @@ function replaceChildren(node, html) {
   for (const child of node.childNodes) child.parentNode = node;
 }
 function updateRoute(href) {
-  if (!href || /^(?:[a-z]+:|\\/\\/|#)/i.test(href)) return href;
+  if (!href || /^(?:[a-z]+:|\/\/|#)/i.test(href)) return href;
   const match = href.match(/^([^?#]*)([?#].*)?$/);
   if (!match) return href;
   const file = path.posix.basename(match[1]);
   if (!routeNames.has(file)) return href;
-  const englishFile = file.replace(/\\.html$/, "-en.html");
+  const englishFile = file.replace(/\.html$/, "-en.html");
   return match[1].slice(0, match[1].length - file.length) + englishFile + (match[2] || "");
 }
 
@@ -184,6 +181,6 @@ for (const pageName of pageNames) {
     fs.writeFileSync(filePath, result.html, "utf8");
   }
   total += result.counts.translated;
-  process.stdout.write(pageName + ": " + result.counts.translated + " labels translated, " + result.counts.routes + " internal routes localized.\\n");
+  process.stdout.write(pageName + ": " + result.counts.translated + " labels translated, " + result.counts.routes + " internal routes localized.\n");
 }
-process.stdout.write((checkOnly ? "CHECK" : "PRERENDER") + " OK — " + total + " static English labels across " + pageNames.length + " routes.\\n");
+process.stdout.write((checkOnly ? "CHECK" : "PRERENDER") + " OK — " + total + " static English labels across " + pageNames.length + " routes.\n");
