@@ -41,3 +41,4 @@
 .page-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:24px 0}
 .page-toolbar a{color:#17664d;font-weight:700}
 @media(max-width:720px){.portal-grid{grid-template-columns:1fr}.portal-card{min-height:160px}.page-intro{margin-top:30px;padding:0 20px}.page-content{padding:0 20px 44px}}
+.brand-logo{display:block;width:44px;height:44px;flex:none;margin:-6px 0}

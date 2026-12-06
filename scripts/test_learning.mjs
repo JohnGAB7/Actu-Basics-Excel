@@ -170,7 +170,7 @@ function testDedicatedStudySheets() {
       const imageTags = html.match(/<img\b[^>]*>/g) || [];
       assert.ok(imageTags.length >= 1, "Each language sheet must include at least one visual");
       for (const tag of imageTags) {
-        const capture = tag.match(/src="\.\.\/assets\/(?:01-interface-(fr|en)\.webp|screenshots\/excel-(fr|en)\/[a-z0-9-]+\.png)"/);
+        const capture = tag.match(/src="\.\.\/assets\/(?:01-interface-(fr|en)\.webp|screenshots\/excel-(fr|en)\/[a-z0-9-]+\.(?:png|webp))"/);
         const logo = tag.match(/src="\.\.\/assets\/brand\/([a-z-]+\.webp)"/);
         if (capture) assert.equal(capture[1] || capture[2], language, "Excel screenshot must match the sheet language");
         else if (logo) assert.equal(logo[1], language === "en" ? "logo-light-en.webp" : "logo-light.webp", "Brand logo must be the light variant in the sheet language");
