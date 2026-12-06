@@ -17,4 +17,6 @@ for (const language of ['fr', 'en']) {
 }
 assert.equal(getWorkbookCopy('fr').task1.startsWith('1. En D6'), true);
 assert.equal(getWorkbookCopy('en').task1.startsWith('1. In D6'), true);
+const studioSource = await import('node:fs').then(({ readFileSync }) => readFileSync(new URL('../src/studio/main.js', import.meta.url), 'utf8'));
+assert.ok(studioSource.includes('window.history?.replaceState'), 'Excel Studio must synchronize its URL when the language changes');
 console.log('PASS — bilingual Excel Studio exercise instructions match the worksheet cell layout.');
