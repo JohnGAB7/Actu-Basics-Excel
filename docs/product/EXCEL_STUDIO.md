@@ -70,3 +70,9 @@ If a Pages deployment run fails and is rerun, the same workflow run may accumula
 - Switching FR/EN now updates the current page URL to its matching localized route without a full reload, including the home-page root route.
 - The same behavior is applied in Excel Studio, so reloading or sharing the page keeps the selected language.
 - Regression assertions are included in the learning and Studio test scripts.
+
+
+## Level 1 formula scope — 6 December 2026
+
+- The guided Practice worksheet now uses the arithmetic addition formula `=D6+D7+D8` for its grand total instead of `SUM`.
+- This keeps the first exercise within Level 1's scope: cell references, multiplication, copying formulas and basic arithmetic. Functions such as SUM and AVERAGE remain Level 2 topics.
