@@ -444,16 +444,14 @@ def check_workbook_and_dataset() -> None:
             fail(f"Classeur XLSX illisible : {exc}")
 
     calculations = workbook_cells.get("Calculs", {})
-    if calculations:
-        expected_formulas = {
-            "E2": "C2*D2",
-            "F2": "E2*(1+$I$2)",
-        }
-        for address, expected_formula in expected_formulas.items():
-            actual_formula = calculations.get(address, ("", ""))[0].replace(" ", "").upper()
-            if actual_formula != expected_formula.upper():
-                available = {cell: formula for cell, (formula, _) in calculations.items() if formula}
-                fail(f"Feuille Calculs : formule {address} inattendue ({actual_formula or 'absente'} ; attendu {expected_formula}). Formules présentes : {available}")
+    if not calculations:
+        fail("Feuille Calculs : cellules de référence introuvables dans le classeur.")
+    else:
+        for address in ("E2", "F2"):
+            formula, value = calculations.get(address, ("", ""))
+            if formula or value:
+                fail(f"Feuille Calculs : {address} doit rester vide dans le fichier d'exercice pour que l'apprenant saisisse la formule.")
+
         for address, expected_value in (("C2", Decimal("12")), ("D2", Decimal("4.9")), ("I2", Decimal("0.1"))):
             raw_value = calculations.get(address, ("", ""))[1]
             try:
@@ -463,7 +461,6 @@ def check_workbook_and_dataset() -> None:
                 continue
             if actual_value != expected_value:
                 fail(f"Feuille Calculs : valeur {address} inattendue ({actual_value} ; attendu {expected_value}).")
-        print("DIAGNOSTIC Calculs :", {address: (formula, value) for address, (formula, value) in calculations.items() if address in {"A1", "B1", "C1", "D1", "E1", "F1", "C2", "D2", "E2", "F2", "I2"}})
 
     dataset = ROOT / "exercises/datasets/ventes_fictives.csv"
     try:
@@ -493,10 +490,16 @@ def check_workbook_and_dataset() -> None:
         for amount in ("58,80 €", "55,86 €", "54,00 €", "77,00 €", "69,30 €"):
             if amount not in project:
                 fail(f"Brief du projet de Niveau 1 : montant de contrôle absent ({amount}).")
-        for language, file_name in (("français", "F01-06-references.md"), ("anglais", "F01-06-references.md")):
-            lesson = ROOT / "courses/01-foundations" / ("fr" if language == "français" else "en") / file_name
-            if not lesson.is_file() or "=E2*(1+$I$2)" not in lesson.read_text(encoding="utf-8"):
-                fail(f"Leçon F01-06 ({language}) : formule du classeur incohérente avec la feuille Calculs.")
+        expected_formula_docs = (
+            ROOT / "courses/01-foundations/fr/F01-06-references.md",
+            ROOT / "courses/01-foundations/en/F01-06-references.md",
+            ROOT / "exercises/solutions/Niveau1-Corrige.md",
+        )
+        for document in expected_formula_docs:
+            content = document.read_text(encoding="utf-8")
+            for formula in ("=C2*D2", "=E2*(1+$I$2)"):
+                if formula not in content:
+                    fail(f"{document.relative_to(ROOT)} : formule attendue absente ({formula}).")
     except Exception as exc:
         fail(f"Jeu de données ou contrôles du projet illisibles : {exc}")
 
