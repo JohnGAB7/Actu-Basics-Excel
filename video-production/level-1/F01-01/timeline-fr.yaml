@@ -135,7 +135,7 @@ sequences:
   surtitre: BIENVENUE
   texte: Découvrir l'interface d'Excel
   detail: Parcours Excel · Actu-Basics
-  voix: Bienvenue dans le parcours Excel de la chaîne Actu-Basics ! Je suis ravi de t'accompagner dans tes premiers pas. Dans
+  voix: Bienvenue dans le parcours Excel de la chaîne Actu-Basics ! C'est un plaisir de t'accompagner dans tes premiers pas. Dans
     quelques minutes, tu sauras te repérer sur l'écran d'Excel et retrouver n'importe quelle cellule. C'est la base de tout
     ce qui suit, alors installe-toi, on commence.
   apres: 0.8

@@ -4,7 +4,7 @@ Placées juste après le titre, avant le contenu actuel. Lues par la voix Chatte
 Aucun sigle prononcé (« point x l s x » reste à l'écran seulement).
 
 ## F01-01 — Découvrir l'interface d'Excel
-- FR : Bienvenue dans le parcours Excel de la chaîne Actu-Basics ! Je suis ravi de t'accompagner dans tes premiers pas. Dans quelques minutes, tu sauras te repérer sur l'écran d'Excel et retrouver n'importe quelle cellule. C'est la base de tout ce qui suit, alors installe-toi, on commence.
+- FR : Bienvenue dans le parcours Excel de la chaîne Actu-Basics ! C'est un plaisir de t'accompagner dans tes premiers pas. Dans quelques minutes, tu sauras te repérer sur l'écran d'Excel et retrouver n'importe quelle cellule. C'est la base de tout ce qui suit, alors installe-toi, on commence.
 - EN: Welcome to the Excel course on the Actu-Basics channel! I'm glad to guide you through your very first steps. In a few minutes, you'll find your way around the Excel screen and locate any cell. Everything else builds on this, so get comfortable and let's begin.
 
 ## F01-02 — Classeur, feuille, cellule et plage
