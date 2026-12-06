@@ -3,7 +3,7 @@
 Points relevés pendant la préparation du montage (5/12/2026). Aucun n'a été corrigé dans les scripts : le contenu
 pédagogique reste celui des production packs tant que John n'a pas arbitré.
 
-## 1. Bloquant pour F01-04 (prise CAP-03) : dates et remises stockées comme du texte
+## 1. F01-04 (prise CAP-03) : dates et remises stockées comme du texte — corrigé dans la PR #32 (classeur d'exercices), à utiliser à la reprise
 
 Dans `exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx`, feuille `Donnees` :
 
@@ -61,3 +61,20 @@ La politique Microsoft sur les captures d'écran demande la mention « Used with
 présente sur l'écran de fin de chaque vidéo. Le fil des fiches signale que cette politique limite aussi les
 modifications des captures ; dans les vidéos, les captures ne sont que mises à l'échelle, et les encadrés sont
 dessinés par-dessus. À confirmer par John.
+
+## 9. Relevés pendant le montage v01 (captures des fiches)
+
+- **F01-02** : la zone de nom de la capture n'affiche pas « A1:B2 ». La sélection A1:B2 est montrée par un schéma
+  marqué « Schéma — illustration, pas une capture d'Excel ».
+- **F01-03** : la voix dit « feuille Donnees » / « Donnees worksheet », mais les captures montrent la feuille
+  Ventes / Sales. Texte de la voix laissé tel quel, à trancher.
+- **F01-03 EN** : la capture anglaise montre « Pen », le script anglais dit « Stylo ». Laissé tel quel.
+- **F01-05** : la capture d'ajustement automatique montre le chemin Format > Ajuster la largeur ; le
+  double-clic sur le bord de l'en-tête n'est que montré du doigt (étiquette « Ou : Format > Ajuster la largeur »).
+- **F01-05** : la conversion en tableau (Insertion > Tableau, Ctrl+T) n'a pas de capture ; elle passe par un
+  carton texte.
+- **Durées** : les vidéos v01 durent de 1 min 15 à 2 min, au lieu des 4 à 5 min visés par les packs : le texte des
+  scripts n'a pas été allongé (contenu pédagogique, décision de John).
+- **Règles de la chaîne ACTU-BASICS** (résumé avant la clôture, appel à liker / commenter / s'abonner avec une
+  question au public, tutoiement en français dans la clôture) : les packs Niveau 1 ne les prévoient pas. Seule
+  F01-01 a un récapitulatif. Non ajouté sans l'accord de John, car c'est du contenu.
