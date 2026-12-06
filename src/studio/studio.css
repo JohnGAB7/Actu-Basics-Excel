@@ -1,3 +1,5 @@
+@font-face{font-family:"DM Sans";src:url("../../assets/fonts/DM-Sans-Variable.ttf") format("truetype");font-style:normal;font-weight:100 1000;font-display:swap}
+@font-face{font-family:"Manrope";src:url("../../assets/fonts/Manrope-Variable.ttf") format("truetype");font-style:normal;font-weight:200 800;font-display:swap}
 :root{font-family:"DM Sans",sans-serif;color:#1b2b3b;background:#f6f8f6;font-synthesis:none;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}body.studio-page{margin:0;min-width:320px;background:#f6f8f6}
 .studio-header{height:72px;background:#101d2d;color:#eef4f3;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,64px);gap:24px}
