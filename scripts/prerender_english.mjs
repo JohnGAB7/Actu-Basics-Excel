@@ -106,6 +106,11 @@ function prerender(html, english, fileName) {
         replaceChildren(node, english[key]);
         counts.translated += 1;
       }
+      const englishCopy = attr(node, "data-en");
+      if (englishCopy !== undefined) {
+        replaceChildren(node, englishCopy);
+        counts.translated += 1;
+      }
       const placeholderKey = attr(node, "data-i18n-placeholder");
       if (placeholderKey) {
         if (typeof english[placeholderKey] !== "string") throw new Error(fileName + ": missing placeholder translation for " + placeholderKey);
@@ -166,7 +171,7 @@ for (const pageName of pageNames) {
   if (!fs.existsSync(filePath)) throw new Error("Missing English route: " + filePath);
   const source = fs.readFileSync(filePath, "utf8");
   const result = prerender(source, english, pageName);
-  if (result.counts.translated === 0 && pageName !== "studio-en.html") {
+  if (result.counts.translated === 0) {
     throw new Error(pageName + ": no static English text was prerendered.");
   }
   if (checkOnly) {
@@ -174,7 +179,7 @@ for (const pageName of pageNames) {
     const rootNode = verify.childNodes.find((node) => node.tagName === "html");
     if (attr(rootNode, "data-prerendered-language") !== "en") throw new Error(pageName + ": prerender marker missing.");
     const bodyText = result.html;
-    if (/data-i18n="(?:overview|path|resources|learning|atYourPace|eyebrow|heroTitle)">(?:Vue d’ensemble|Mon parcours|Bibliothèque|Apprentissage|À votre rythme|APPRENDRE PAR LA COMPRÉHENSION|Maîtrisez Excel)/.test(bodyText)) {
+    if (/data-i18n="(?:overview|path|resources|learning|atYourPace|eyebrow|heroTitle)">(?:Vue d’ensemble|Mon parcours|Bibliothèque|Apprentissage|À votre rythme|APPRENDRE PAR LA COMPRÉHENSION|Maîtrisez Excel)/.test(bodyText) || /data-en="[^"]+">(?:Accueil|Quitter le Studio|ESPACE DE PRATIQUE INTERACTIF|Essayez maintenant)/.test(bodyText)) {
       throw new Error(pageName + ": French fallback text remains in a core English navigation or hero label.");
     }
   } else {
