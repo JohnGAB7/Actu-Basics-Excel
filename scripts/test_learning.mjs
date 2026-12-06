@@ -16,6 +16,7 @@ assert.equal(bank.pointsPerQuestion, 1, "Each question must be worth one point")
 assert.equal(bank.lessons.reduce((sum, lesson) => sum + lesson.length, 0), 70, "Level 1 must contain 70 questions");
 assert.ok(siteSource.includes("window.lessonAssessmentIsPassed(index-1)"), "The next lesson must be gated by the previous pass");
 assert.ok(siteSource.includes("window.history.replaceState"), "Switching language must synchronize the current localized URL");
+assert.ok(siteSource.includes("currentLanguage!==lang"), "Initial page rendering must not rewrite a canonical root URL when the language is unchanged");
 const homeSource = read("index.html");
 assert.ok(homeSource.includes('data-i18n="eyebrow"') && homeSource.includes('data-i18n="sampleWorkbook"'), "Homepage labels must be language-aware");
 assert.ok(siteSource.includes('eyebrow:"APPRENDRE PAR LA COMPRÉHENSION"') && siteSource.includes('eyebrow:"LEARNING THROUGH UNDERSTANDING"'), "Homepage editorial tagline must be translated in both languages");
