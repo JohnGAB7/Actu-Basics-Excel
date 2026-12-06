@@ -339,3 +339,35 @@ Cette section décrit la première version déployée dans `master`. La recette 
 - Les libellés, flèches et descriptions alternatives sont localisés. Les deux diagrammes de la fiche 7 sont empilés et leur taille n'est plus réduite dans la version imprimée.
 - Déploiement GitHub Pages sur le commit de fusion : à confirmer ; le workflow de publication n'était pas encore visible au dernier contrôle.
 - Recette visuelle réelle dans un navigateur et capture éventuelle de l'interface Excel Desktop dans les deux langues : toujours à effectuer.
+
+
+## Décision validée — pratiquer dans Excel réel, sans cloner Excel (6 décembre 2026)
+
+La direction produit est désormais confirmée : Actu-Basics enseigne Excel et guide la pratique, mais ne cherche pas à reconstruire un tableur complet dans le navigateur.
+
+### Architecture cible
+- **Site Actu-Basics** : parcours, leçons bilingues, explications, évaluations et progression.
+- **Mini-laboratoires intégrés** : activités courtes, contextualisées à chaque leçon, avec une consigne, une réponse à vérifier et un feedback explicatif. Ils servent à vérifier la compréhension ; ils ne prétendent pas reproduire une manipulation réelle dans Excel.
+- **Classeur XLSX** : pratique complète dans Microsoft Excel Desktop ou Excel pour le Web.
+- **Vidéos** : démonstrations visuelles associées aux leçons dès que leurs URL sont confirmées.
+
+### Première étape de transition — guide du classeur Niveau 1
+- Nouvelle page bilingue : `pratique.html` et `pratique-en.html`.
+- Téléchargement direct du classeur `exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx`.
+- Instructions distinctes pour Excel Desktop et Excel pour le Web : téléchargement, chargement dans OneDrive, ouverture depuis OneDrive et création d'une copie de travail.
+- Le guide précise que le site ne synchronise pas les modifications et qu'un classeur intégré dans une page web n'est pas un éditeur Excel complet. Aucun fichier n'est hébergé dans un compte OneDrive Actu-Basics et aucun partage public n'est présumé.
+- La bibliothèque propose un lien vers ce guide ; chaque leçon ajoute un accès direct au XLSX et au mode d'emploi.
+- La page d'accueil met désormais en avant « Pratiquer dans Excel » plutôt que le Studio. Le Studio reste accessible dans la navigation secondaire pendant la transition.
+
+### Audit et exactitude pédagogique
+- Les sept ateliers intégrés existent déjà ; ils sont conservés et réutilisés, plutôt que de créer un second moteur d'exercices.
+- L'atelier 03 est une simulation de compréhension et ne modifie pas le classeur XLSX. Son feedback le précise désormais et renvoie à la vraie manipulation dans Excel.
+- Le classeur contient les feuilles Lisez-moi, Donnees, Calculs, Exercices et Corrige. Les tests d'ouverture réelle dans Excel Desktop et Excel pour le Web restent à effectuer.
+- La QA navigateur de la nouvelle navigation et des deux versions linguistiques reste à effectuer après CI et déploiement.
+
+### Portée de cette étape
+- Aucun retrait, désactivation ou suppression d'Excel Studio.
+- Aucun embed Excel ni connexion OneDrive automatisée.
+- Aucune modification des branches de production vidéo ou des contributions ouvertes d'autres agents.
+- Les prochaines étapes sont la QA FR/EN, le test réel du classeur dans les applications Excel, puis une décision informée sur la place finale du Studio.
+- Branche : `feat/level1-excel-practice-path`. Intégration et publication à confirmer après CI.
