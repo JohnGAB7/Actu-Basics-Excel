@@ -452,7 +452,8 @@ def check_workbook_and_dataset() -> None:
         for address, expected_formula in expected_formulas.items():
             actual_formula = calculations.get(address, ("", ""))[0].replace(" ", "").upper()
             if actual_formula != expected_formula.upper():
-                fail(f"Feuille Calculs : formule {address} inattendue ({actual_formula or 'absente'} ; attendu {expected_formula}).")
+                available = {cell: formula for cell, (formula, _) in calculations.items() if formula}
+                fail(f"Feuille Calculs : formule {address} inattendue ({actual_formula or 'absente'} ; attendu {expected_formula}). Formules présentes : {available}")
         for address, expected_value in (("C2", Decimal("12")), ("D2", Decimal("4.9")), ("I2", Decimal("0.1"))):
             raw_value = calculations.get(address, ("", ""))[1]
             try:
@@ -462,6 +463,7 @@ def check_workbook_and_dataset() -> None:
                 continue
             if actual_value != expected_value:
                 fail(f"Feuille Calculs : valeur {address} inattendue ({actual_value} ; attendu {expected_value}).")
+        print("DIAGNOSTIC Calculs :", {address: (formula, value) for address, (formula, value) in calculations.items() if address in {"A1", "B1", "C1", "D1", "E1", "F1", "C2", "D2", "E2", "F2", "I2"}})
 
     dataset = ROOT / "exercises/datasets/ventes_fictives.csv"
     try:
