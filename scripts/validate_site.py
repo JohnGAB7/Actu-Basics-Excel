@@ -108,7 +108,7 @@ def check_lessons() -> None:
 
 
 def check_html_references() -> None:
-    for html_file in (ROOT / "index.html", ROOT / "parcours.html", ROOT / "fondations.html", ROOT / "bibliotheque.html", ROOT / "laboratoires.html", ROOT / "studio.html", *sorted((ROOT / "fiches").glob("fiche-*.html"))):
+    for html_file in (ROOT / "index.html", ROOT / "parcours.html", ROOT / "fondations.html", ROOT / "bibliotheque.html", ROOT / "laboratoires.html", ROOT / "studio.html", ROOT / "pratique.html", ROOT / "pratique-en.html", *sorted((ROOT / "fiches").glob("fiche-*.html"))):
         if not html_file.is_file():
             fail(f"Page HTML absente : {html_file.relative_to(ROOT)}")
             continue
