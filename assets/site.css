@@ -52,3 +52,6 @@
 .lesson-list strong,.resource-list b,.resource-card>b{font-size:12px}
 .resource-card{min-height:200px}
 @media(max-width:760px){.side-note p,.lesson-list small,.levels p,.resource-card>small,.resource-list small{font-size:12px}}
+
+.resource-guide-link{display:inline-flex;margin-top:8px;color:#17664d;font-size:11px;font-weight:700;text-decoration:none}
+.resource-guide-link:hover{text-decoration:underline}
