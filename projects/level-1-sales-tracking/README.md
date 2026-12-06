@@ -70,22 +70,22 @@ A small business wants to organize a record of office-supply sales. The provided
 
 ### Starting resources
 
-- Dataset: [`ventes_fictives.csv`](../../exercises/datasets/ventes_fictives.csv)
+- Dataset: [`sales_fictional.csv`](../../exercises/datasets/sales_fictional.csv)
 - Lessons: [Level 1 — Foundations](../../courses/01-foundations/README.md)
 - Exercise workbook: [workbook documentation](../../exercises/workbooks/README.md)
 
 ### Tasks
 
 1. Create a working copy and preserve the source data.
-2. Create a `Donnees` worksheet with the original seven columns and nine records.
+2. Create a `Sales` worksheet with the original seven columns and nine records.
 3. Check headers, data types and the absence of blank rows inside the data.
 4. Convert the range into an Excel table, enable filters and freeze the header row.
 5. Apply date, Euro currency and percentage formats.
 6. Adjust column widths and use restrained, consistent formatting.
-7. Create a `Calculs` worksheet with: Date, Branch, Product, Quantity, Unit price, Discount, Gross amount and Net amount.
+7. Create a `Calculations` worksheet with: Date, Branch, Product, Quantity, Unit price, Discount, Gross amount and Net amount.
 8. In G2, calculate gross amount with `=D2*E2`. In H2, calculate net amount after discount with `=G2*(1-F2)`.
 9. Copy both formulas down to the last record and check how relative references adjust.
-10. Create a `Lisez-moi` or `Summary` worksheet describing the purpose, worksheets, units and assumptions.
+10. Create a `Read me` or `Summary` worksheet describing the purpose, worksheets, units and assumptions.
 11. Save a copy as `.xlsx` and review Print Preview.
 
 ### Check figures
@@ -100,7 +100,7 @@ Amounts are calculated from the quantities, unit prices and discounts in the fic
 
 ### Deliverables
 
-- A final `.xlsx` workbook with at least `Lisez-moi`, `Donnees` and `Calculs` worksheets.
+- A final `.xlsx` workbook with at least `Read me`, `Sales` and `Calculations` worksheets.
 - Readable formatting and a checked print area.
 - A short explanation of the formulas and checks performed.
 

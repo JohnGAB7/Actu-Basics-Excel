@@ -100,3 +100,22 @@ dessinés par-dessus. À confirmer par John.
 - L'indicateur « Verr. maj. » (verrouillage des majuscules) est visible dans la barre d'état des prises FR F01-01 à
   F01-05 (sans effet sur le contenu) ; il est éteint sur les prises F01-06 refaites.
 - Les colonnes sont plus larges en FR (police Body Font) : `prises_reelles.py` a une géométrie par langue.
+
+## 12. Contrôle éditorial des vidéos publiées (6/12/2026, issue #50)
+
+Narration comparée à l'image des vidéos en ligne (run 47637442790). Aucune correction faite : à arbitrer par John.
+
+- **F01-03 FR**, vers 1:15–1:28 : la voix dit « dans la feuille Donnees, retrouvons la ligne Liège et Stylo » ;
+  l'écran montre l'onglet **Ventes** (ligne Liège / Stylo bien présente).
+- **F01-03 EN**, vers 1:10–1:23 : la voix dit « on the Donnees worksheet, find the Liège and Stylo row » ; l'écran
+  montre l'onglet **Sales** et le produit **Pen**. Les données affichées sont bien en anglais ; seule la narration
+  est en écart.
+- **F01-05 FR** : vouvoiement (« Cliquez », « placez le curseur ») ; les autres vidéos disent « nous » et l'accueil
+  tutoie. La conversion en tableau n'est montrée que par un carton (point déjà relevé en section 9).
+- **F01-06 EN** : la voix et l'écran disent « Calculs », nom d'onglet français, comme la fiche anglaise.
+- **Classeur** : il n'existait qu'en français. Un classeur et un CSV anglais jumeaux sont proposés
+  (`Actu-Basics-Excel-Level1.xlsx`, `sales_fictional.csv` : feuilles Read me, Sales, Calculations, Exercises,
+  Solutions ; Branch, Product, Pen…), générés par `scripts/build_workbook_en.py` à partir du classeur français.
+  Les noms suivent les captures anglaises (onglet Sales). Le classeur français garde l'onglet `Donnees` alors que
+  ses captures montrent `Ventes` : à trancher.
+- Les autres vidéos restent « à vérifier » jusqu'à un visionnage complet ; aucune n'est validée éditorialement.

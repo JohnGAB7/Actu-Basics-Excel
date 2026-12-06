@@ -35,7 +35,7 @@ Enter a fictional 10% rate in F1. In D2, calculate B2*C2 increased by the rate i
 
 ## 7. Apply this to the Level 1 workbook
 
-On the `Calculs` worksheet of the exercise workbook:
+On the `Calculations` worksheet of the exercise workbook:
 - C: Quantity; D: Unit price; E: Gross amount; F: Amount with rate.
 - I2 contains a fictional 10% adjustment rate.
 - In E2, enter `=C2*D2`, then copy the formula down.
