@@ -59,6 +59,11 @@ def check_catalog() -> None:
         path = item.get("path")
         if path and not (ROOT / path).is_file():
             fail(f"{label} ({resource_id}) : fichier absent : {path}")
+        guide_href = item.get("guide_href")
+        if guide_href:
+            guide_path = (ROOT / unquote(urlsplit(guide_href).path)).resolve()
+            if not guide_path.is_file():
+                fail(f"{label} ({resource_id}) : guide_href introuvable : {guide_href}")
         if item.get("action") == "download" and not path:
             fail(f"{label} ({resource_id}) : une ressource à télécharger doit déclarer path.")
     if len([item for item in items if item.get("type") == "lesson"]) != 7:
@@ -133,10 +138,10 @@ def check_homepage_is_high_level() -> None:
     for section_id in ('foundations', 'curriculum', 'resources', 'lessonList', 'resourceGrid'):
         if f'id="{section_id}"' in home:
             fail(f"La page d'accueil ne doit pas intégrer la section détaillée {section_id}.")
-    for page in ("parcours.html", "fondations.html", "bibliotheque.html"):
+    for page in ("parcours.html", "fondations.html", "bibliotheque.html", "pratique.html"):
         if not (ROOT / page).is_file():
             fail(f"Page de destination de navigation absente : {page}")
-    for page in ("parcours.html", "fondations.html", "bibliotheque.html", "studio.html"):
+    for page in ("parcours.html", "fondations.html", "bibliotheque.html", "pratique.html"):
         if f'href="./{page}"' not in home:
             fail(f"La page d'accueil doit proposer un lien vers {page}.")
 
@@ -164,6 +169,33 @@ def check_lesson_labs() -> None:
     if 'pathKicker:"MON PARCOURS D’APPRENTISSAGE"' not in site_script or 'pathKicker:"LEARNING PATH"' not in site_script:
         fail("Le libellé du parcours doit disposer de traductions FR et EN.")
 
+
+
+def check_workbook_practice_guide() -> None:
+    workbook = "./exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx"
+    for page_name, language in (("pratique.html", "fr"), ("pratique-en.html", "en")):
+        page = ROOT / page_name
+        if not page.is_file():
+            fail(f"Guide de pratique Excel {language.upper()} absent.")
+            continue
+        content = page.read_text(encoding="utf-8")
+        if f'<html lang="{language}">' not in content:
+            fail(f"Guide de pratique Excel : attribut lang incorrect ({page_name}).")
+        if f'href="{workbook}" download' not in content:
+            fail(f"Guide de pratique Excel : téléchargement XLSX absent ({page_name}).")
+        if "onedrive.live.com" not in content:
+            fail(f"Guide de pratique Excel : accès OneDrive absent ({page_name}).")
+        if 'data-i18n="practiceWeb' not in content or 'data-i18n="practiceDesktop' not in content:
+            fail(f"Guide de pratique Excel : étapes Web et Desktop absentes ({page_name}).")
+    catalog = json.loads((ROOT / "data/resources.json").read_text(encoding="utf-8"))
+    workbook_item = next((item for item in catalog.get("items", []) if item.get("id") == "workbook-level1"), None)
+    if not workbook_item or workbook_item.get("guide_href") != "./pratique.html":
+        fail("La bibliothèque doit relier le classeur du Niveau 1 à son guide d'ouverture.")
+    site = (ROOT / "assets/site.js").read_text(encoding="utf-8")
+    if "workbookPracticeCallout()" not in site or "Actu-Basics-Excel-Niveau1.xlsx" not in site:
+        fail("Chaque leçon doit proposer un accès au classeur réel du Niveau 1.")
+    if 'href="./pratique.html"' not in (ROOT / "index.html").read_text(encoding="utf-8"):
+        fail("La page d'accueil doit diriger vers le guide de pratique Excel.")
 
 
 def check_lesson_assessments_and_sheets() -> None:
@@ -379,7 +411,7 @@ def check_glossary_mirrors() -> None:
 def check_no_github_learner_links() -> None:
     files = (
         "index.html", "parcours.html", "fondations.html", "bibliotheque.html",
-        "laboratoires.html", "studio.html", "assets/site.js", "assets/lesson-labs.js", "data/resources.json",
+        "laboratoires.html", "studio.html", "pratique.html", "pratique-en.html", "assets/site.js", "assets/lesson-labs.js", "data/resources.json",
     )
     for relative in files:
         content = (ROOT / relative).read_text(encoding="utf-8").lower()
@@ -515,6 +547,7 @@ def main() -> int:
     if not (ROOT / "src/studio/main.js").is_file():
         fail("Point d’entrée JavaScript d’Excel Studio absent.")
     check_lesson_labs()
+    check_workbook_practice_guide()
     check_lesson_assessments_and_sheets()
     check_annotated_shots()
     check_glossary_mirrors()
