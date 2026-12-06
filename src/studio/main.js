@@ -4,6 +4,7 @@ import UniverPresetSheetsCoreEnUS from '@univerjs/preset-sheets-core/locales/en-
 import { createUniver, LocaleType, mergeLocales } from '@univerjs/presets';
 import '@univerjs/preset-sheets-core/lib/index.css';
 import './studio.css';
+import { getWorkbookCopy } from './workbook-content.js';
 
 const STORAGE_KEY = 'actu-basics-excel-studio-v1';
 const LANGUAGE_KEY = 'actu-basics-excel-studio-language';
@@ -59,48 +60,7 @@ function readPreferredLanguage() {
 }
 
 function createSampleWorkbook() {
-  const copy = language === 'en'
-    ? {
-        workbook: 'Actu-Basics — Practice workbook',
-        sales: 'Sales',
-        exercises: 'Practice',
-        headers: ['Product', 'Quantity', 'Unit price', 'Total', 'Note'],
-        products: [
-          ['Notebook', 3, 4.5, null, 'Try a formula'],
-          ['Pen', 10, 1.2, null, 'Change the quantity'],
-          ['Exercise book', 5, 2.8, null, 'Change the price'],
-          ['TOTAL', null, null, null, ''],
-        ],
-        vat: 'VAT (20 %)',
-        totalVat: 'TOTAL incl. VAT',
-        task: 'Your turn',
-        task1: '1. Enter a formula in D6 to calculate each row total.',
-        task2: '2. Use SUM to calculate the grand total.',
-        exerciseHeaders: ['Product', 'Quantity', 'Price', 'Total to calculate'],
-        exerciseRows: [['Notebook', 4, 3.25, null], ['Pencil', 12, 0.8, null], ['Planner', 2, 8.9, null]],
-        hint: 'Hint: start with =B6*C6',
-      }
-    : {
-        workbook: 'Actu-Basics — Classeur de pratique',
-        sales: 'Ventes',
-        exercises: 'Exercices',
-        headers: ['Produit', 'Quantité', 'Prix unitaire', 'Total', 'Observation'],
-        products: [
-          ['Classeur', 3, 4.5, null, 'Formule à tester'],
-          ['Stylo', 10, 1.2, null, 'Modifiez la quantité'],
-          ['Cahier', 5, 2.8, null, 'Modifiez le prix'],
-          ['TOTAL', null, null, null, ''],
-        ],
-        vat: 'TVA (20 %)',
-        totalVat: 'TOTAL TTC',
-        task: 'À vous de jouer',
-        task1: '1. Saisissez une formule en D6 pour calculer le total de chaque ligne.',
-        task2: '2. Utilisez SUM pour calculer le total général.',
-        exerciseHeaders: ['Produit', 'Quantité', 'Prix', 'Total à calculer'],
-        exerciseRows: [['Carnet', 4, 3.25, null], ['Crayon', 12, 0.8, null], ['Agenda', 2, 8.9, null]],
-        hint: 'Indice : commencez par =B6*C6',
-      };
-
+  const copy = getWorkbookCopy(language);
   const book = univerAPI.createWorkbook({ id: 'actu-basics-practice', name: copy.workbook });
   const sales = book.getActiveSheet();
   sales.setName(copy.sales);
@@ -129,6 +89,7 @@ function createSampleWorkbook() {
     copy.exerciseHeaders,
     ...copy.exerciseRows,
   ]);
+  exercises.getRange('A9').setValue(copy.exerciseTotalLabel);
   exercises.getRange('A10').setValue(copy.hint);
   return book;
 }
