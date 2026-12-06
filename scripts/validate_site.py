@@ -57,8 +57,15 @@ def check_catalog() -> None:
         if item.get("status") not in {"available", "in_preparation", "coming_soon"}:
             fail(f"{label} ({resource_id}) : statut inconnu {item.get('status')!r}.")
         path = item.get("path")
-        if path and not (ROOT / path).is_file():
-            fail(f"{label} ({resource_id}) : fichier absent : {path}")
+        if isinstance(path, dict):
+            if not path.get("fr") or not path.get("en"):
+                fail(f"{label} ({resource_id}) : un chemin par langue doit exister en français et en anglais.")
+            paths = [value for value in path.values() if value]
+        else:
+            paths = [path] if path else []
+        for one_path in paths:
+            if not (ROOT / one_path).is_file():
+                fail(f"{label} ({resource_id}) : fichier absent : {one_path}")
         guide_href = item.get("guide_href")
         if guide_href:
             guide_path = (ROOT / unquote(urlsplit(guide_href).path)).resolve()
@@ -174,8 +181,10 @@ def check_lesson_labs() -> None:
 
 
 def check_workbook_practice_guide() -> None:
-    workbook = "./exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx"
+    workbooks = {"fr": "./exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx",
+                 "en": "./exercises/workbooks/Actu-Basics-Excel-Level1.xlsx"}
     for page_name, language in (("pratique.html", "fr"), ("pratique-en.html", "en")):
+        workbook = workbooks[language]
         page = ROOT / page_name
         if not page.is_file():
             fail(f"Guide de pratique Excel {language.upper()} absent.")
@@ -421,6 +430,31 @@ def check_no_github_learner_links() -> None:
             fail(f"La navigation de {page} ne doit plus présenter un onglet Laboratoires.")
 
 
+def check_lesson_videos() -> None:
+    """Chaque leçon du Niveau 1 a sa vidéo FR et EN, ses sous-titres et son poster, et le lecteur est chargé."""
+    script = ROOT / "assets/lesson-video.js"
+    if not script.is_file():
+        fail("Lecteur vidéo des leçons absent (assets/lesson-video.js).")
+        return
+    for page in ("fondations.html", "fondations-en.html"):
+        if "./assets/lesson-video.js" not in (ROOT / page).read_text(encoding="utf-8"):
+            fail(f"{page} : le lecteur vidéo des leçons n'est pas chargé.")
+    if "renderLessonVideo" not in (ROOT / "assets/site.js").read_text(encoding="utf-8"):
+        fail("assets/site.js : la vidéo n'est pas insérée en tête des leçons.")
+    for index in range(1, 8):
+        for language in ("fr", "en"):
+            base = ROOT / f"videos/niveau-1/actu-basics-f01-{index:02d}-{language}-v01"
+            for suffix in (".mp4", ".vtt", ".jpg"):
+                media = base.with_suffix(suffix)
+                if not media.is_file() or media.stat().st_size == 0:
+                    fail(f"Vidéo F01-{index:02d} {language.upper()} : fichier absent ou vide ({media.relative_to(ROOT)}).")
+            vtt = base.with_suffix(".vtt")
+            if vtt.is_file():
+                text = vtt.read_text(encoding="utf-8")
+                if not text.startswith("WEBVTT") or "-->" not in text:
+                    fail(f"Sous-titres F01-{index:02d} {language.upper()} : fichier VTT invalide.")
+
+
 def check_workbook_and_dataset() -> None:
     workbook = ROOT / "exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx"
     workbook_cells: dict[str, dict[str, tuple[str, str]]] = {}
@@ -561,6 +595,7 @@ def main() -> int:
     check_lesson_labs()
     check_workbook_practice_guide()
     check_lesson_assessments_and_sheets()
+    check_lesson_videos()
     check_annotated_shots()
     check_glossary_mirrors()
     check_no_github_learner_links()

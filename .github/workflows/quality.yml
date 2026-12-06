@@ -33,6 +33,10 @@ jobs:
           node-version: "22"
       - name: Install prerender dependency
         run: npm install --no-audit --no-fund
+      - name: Check the English workbook and dataset are up to date
+        run: |
+          pip install -q openpyxl
+          python scripts/build_workbook_en.py --check
       - name: Check screenshot annotations are up to date
         run: python scripts/annotate_shots.py --check
       - name: Validate content, links and workbook
