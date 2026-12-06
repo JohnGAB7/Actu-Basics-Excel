@@ -275,6 +275,13 @@ class Montage:
         return surf
 
     # ---- durées
+    def _index_voix(self):
+        if not hasattr(self, "_idx"):
+            f = self.voix_dir / "index.json" if self.voix_dir else None
+            import json
+            self._idx = json.loads(f.read_text(encoding="utf-8")) if f and f.exists() else None
+        return self._idx
+
     def _time(self):
         t = 0.0
         for s in self.segs:
@@ -283,19 +290,36 @@ class Montage:
             lead = float(d.get("avant", 0.5 if txt else 0))
             tail = float(d.get("apres", 1.2 if txt else 0))
             wav = None
-            if txt and self.voix_dir:
+            s.phrases = None
+            idx = self._index_voix()
+            if txt and idx is not None:
+                # Voix par phrase (index.json) : chaque phrase écrite retrouve son enregistrement.
+                parts = [p for p in re.split(r"(?<=[.!?…;:])\s+(?=\S)", re.sub(r"\s+", " ", txt).strip()) if p.strip()]
+                if all(p in idx for p in parts):
+                    s.phrases, t_new = [], 0.0
+                    for k, p in enumerate(parts):
+                        if k:
+                            t_new += PAUSE_PHRASE.get(parts[k - 1].rstrip()[-1:], 0.4)
+                        dd = idx[p]["duree"]
+                        s.phrases.append({"texte": p, "fichier": self.voix_dir / idx[p]["fichier"],
+                                          "src_debut": 0.0, "src_fin": dd, "debut": t_new, "fin": t_new + dd})
+                        t_new += dd
+                    wav, vd = "phrases", t_new
+                else:
+                    manquantes = [p for p in parts if p not in idx]
+                    print(f"  {d['id']} : voix absente pour {manquantes[0][:60]!r}…", file=sys.stderr)
+            if txt and self.voix_dir and wav is None and idx is None:
                 cand = self.voix_dir / f"{d['id']}.wav"
                 if cand.exists():
                     wav = cand
-            s.phrases = None
-            if wav:
+            if wav == "phrases":
+                pass
+            elif isinstance(wav, Path):
                 vd = wav_duration(wav)
                 js = wav.with_suffix(".json")
                 if js.exists():
                     import json
                     s.phrases = json.loads(js.read_text(encoding="utf-8"))["phrases"]
-                    # Respiration pédagogique entre les phrases (la voix elle-même n'est jamais modifiée) :
-                    # chaque phrase garde sa durée ; seul le silence qui la précède peut s'allonger.
                     t_new = 0.0
                     for k, ph in enumerate(s.phrases):
                         ph["src_debut"], ph["src_fin"] = ph["debut"], ph["fin"]
@@ -711,7 +735,12 @@ class Montage:
         n = int(math.ceil(self.total * AUDIO_RATE)) + AUDIO_RATE
         mix = np.zeros(n, dtype=np.float32)
         for s in self.segs:
-            if s.voice_file:
+            if s.voice_file == "phrases":
+                for ph in s.phrases:
+                    y = read_wav(ph["fichier"])
+                    i0 = int((s.voice_start + ph["debut"]) * AUDIO_RATE)
+                    mix[i0:i0 + len(y)] += y[: n - i0]
+            elif s.voice_file:
                 x = read_wav(s.voice_file)
                 pieces = ([(ph["src_debut"], ph["src_fin"], ph["debut"]) for ph in s.phrases] if s.phrases
                           else [(0.0, len(x) / AUDIO_RATE, 0.0)])

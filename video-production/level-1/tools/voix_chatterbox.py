@@ -87,6 +87,8 @@ def synthese(args):
     if not json.loads(serveur.stdout.readline()).get("pret"):
         raise SystemExit("Chatterbox n'a pas démarré")
     journal = []
+    index = {}
+    (sortie / "phrases").mkdir(exist_ok=True)
     for seq in tl["sequences"]:
         texte = (seq.get("voix") or "").strip()
         if not texte:
@@ -114,6 +116,8 @@ def synthese(args):
                                 "-ar", str(TAUX), "-ac", "1", "-sample_fmt", "s16", str(wav)], check=True)
                 brut.unlink(missing_ok=True)
             d = wav_info(wav)
+            shutil.copy(wav, sortie / "phrases" / wav.name)
+            index[phrase] = {"fichier": f"phrases/{wav.name}", "dit": dite, "duree": round(d, 3)}
             if k:
                 p = PAUSES.get(phrases[-1]["texte"].rstrip()[-1:], 0.3)
                 parties.append((None, p))
@@ -126,6 +130,7 @@ def synthese(args):
         (sortie / f"{seq['id']}.json").write_text(json.dumps({"phrases": phrases}, ensure_ascii=False, indent=1),
                                                     encoding="utf-8")
         journal += [f"{seq['id']}\t{p['debut']:.2f}-{p['fin']:.2f}\t{p['dit']}" for p in phrases]
+    (sortie / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
     (sortie / "texte-dit.txt").write_text("\n".join(journal) + "\n", encoding="utf-8")
     shutil.copy(args.reference, sortie / "reference-timbre.wav")
     serveur.stdin.close()
