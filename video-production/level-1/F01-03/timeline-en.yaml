@@ -1,42 +1,67 @@
-# Projet de montage éditable — F01-03 « Saisir et modifier des données » / “Entering and editing data” — édition EN.
-# Voix : copie exacte du script EN de F01-03-production-pack.md, découpée par séquence.
-# Les séquences « prise » sont des emplacements réservés : à remplacer par la prise Excel réelle
-# (type: capture ou video, avec ses encadrés) dès qu'elle est enregistrée. Rendu : ../tools/montage.py
+# Projet de montage éditable — F01-03 — édition EN.
+# Voix : copie exacte du script EN de F01-03-production-pack.md.
+# Images : vraies captures Excel des fiches (assets/screenshots/), montrées entières (charte Microsoft :
+# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sans capture sont des
+# schémas animés marqués « Schéma ». Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
 langue: en
 nom_fichier: actu-basics-f01-03-en-v01
 logo: ../brand/logo-dark-en.png
 sources:
-  interface: ../../../assets/01-interface-en.webp.webp
+  c03_saisie_en_cours: ../../../assets/screenshots/excel-en/03-saisie-en-cours.png
+  c03_annuler: ../../../assets/screenshots/excel-en/03-annuler.png
 textes:
   prise_titre: REAL EXCEL TAKE TO INSERT — not simulated
   prise_resultat: What the take must show
   prise_note: 'Reserved slot: the action will be shown in Excel (EN) as soon as the take is recorded.'
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
 geometrie:
-  grille:
-  - 0
-  - 435
-  - 1893
-  - 1069
-  colonne_C:
-  - 190
-  - 435
-  - 269
-  - 1069
-  ligne_4:
-  - 0
-  - 530
-  - 1893
-  - 553
-  cellule_C4:
-  - 190
-  - 530
-  - 269
-  - 553
-  plage_A1_C4:
-  - 30
-  - 458
-  - 269
-  - 553
+  c03_saisie_en_cours_entetes:
+  - 50
+  - 334
+  - 527
+  - 357
+  c03_saisie_en_cours_ligne3:
+  - 50
+  - 382
+  - 527
+  - 405
+  c03_saisie_en_cours_m3:
+  - 250
+  - 257
+  - 310
+  - 282
+  c03_saisie_en_cours_m2:
+  - 148
+  - 257
+  - 200
+  - 282
+  c03_saisie_en_cours_m4:
+  - 290
+  - 383
+  - 370
+  - 406
+  c03_annuler_m1:
+  - 206
+  - 210
+  - 290
+  - 242
+  c03_annuler_m2:
+  - 207
+  - 248
+  - 387
+  - 272
+  c03_saisie_en_cours_m1:
+  - 10
+  - 257
+  - 122
+  - 282
+  c03_annuler_m3:
+  - 10
+  - 257
+  - 122
+  - 282
 sequences:
 - id: f01-03-00-titre
   type: titre
@@ -45,41 +70,198 @@ sequences:
   soustitre: Structure, entry, editing, undo
   duree_min: 5
   fondu: 0
-- id: f01-03-01-cap-01
-  type: prise
-  prise: F01-03-CAP-01-en
-  action: 'Workbook copy, Donnees sheet: show the headers (row 1), then one complete transaction row.'
-  resultat: Headers Date, Agence, Produit, Quantite, Prix unitaire (€), Remise (%), Commercial; one whole row visible.
+- id: f01-03-01-03-saisie-en-cours
+  type: capture
+  source: c03_saisie_en_cours
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c03_saisie_en_cours_entetes
+    de: 0.4
+    a: voix:0.45
+    focus: true
+    etiquette: 'Headers: one field per column'
+    etiquette_pos:
+    - 760
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c03_saisie_en_cours_ligne3
+    de: voix:0.45
+    a: fin
+    focus: true
+    etiquette: One row = one transaction
+    etiquette_pos:
+    - 760
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
   voix: A reliable list starts with a clear structure. Each column represents one field, such as Date, Branch, Product, Quantity
     or Unit price. Each row represents one transaction. The first row contains descriptive headers. Avoid unnamed columns,
     blank rows inside the data and merged cells in the data area.
-- id: f01-03-02-cap-02
-  type: prise
-  prise: F01-03-CAP-02-en
-  action: 'Practice sheet: type a text, a number and a date; confirm with Enter, then with Tab.'
-  resultat: Enter moves down one cell; Tab moves one cell to the right.
+- id: f01-03-02-schema
+  type: schema
+  titre: Confirm with Enter or Tab
+  colonnes: 5
+  lignes: 4
+  etats:
+  - actif: B2
+    zone_nom: B2
+  - a: voix:0.3
+    formule: Liège
+    valeurs:
+      B2: Liège
+    hl: formule
+    note: Typing a text
+  - a: mot:enter
+    actif: B3
+    zone_nom: B3
+    formule: ''
+    hl: zone_nom
+    note: 'Enter: the selection moves down'
+  - a: mot:tab
+    actif: C2
+    zone_nom: C2
+    valeurs:
+      B2: Liège
+      C2: Pen
+    note: 'Tab: the selection moves right'
+  apres: 1.8
   voix: To enter a value, select a cell, type text, a number or a date, then press Enter. Tab also confirms the entry and
     moves to the right.
-- id: f01-03-03-cap-03
-  type: prise
-  prise: F01-03-CAP-03-en
-  action: Overwrite a value by typing, then edit it in the formula bar; show F2 on Windows.
-  resultat: The new value in the cell and in the formula bar.
+- id: f01-03-03-03-saisie-en-cours
+  type: capture
+  source: c03_saisie_en_cours
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c03_saisie_en_cours_m3
+    de: 0.4
+    a: voix:0.30
+    focus: true
+    etiquette: Formula bar
+    etiquette_pos:
+    - 560
+    - 300
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c03_saisie_en_cours_m2
+    de: voix:0.30
+    a: voix:0.60
+    focus: true
+    etiquette: Cancel / Enter
+    etiquette_pos:
+    - 300
+    - 300
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c03_saisie_en_cours_m4
+    de: voix:0.60
+    a: fin
+    focus: true
+    etiquette: Cell in edit mode
+    etiquette_pos: &id001
+    - 430
+    - 480
+    ancre: ml
+    fleche: true
+    taille: 30
   voix: To edit a value, select the cell and type a replacement, or use the formula bar. On many Windows versions, F2 edits
     the active cell; the shortcut may differ on Mac and the Web.
-- id: f01-03-04-carton
-  type: carton
-  surtitre: UNDO
-  texte: 'Undo: Ctrl+Z on Windows'
-  detail: The shortcut may differ on Mac and the Web.
+- id: f01-03-04-03-annuler
+  type: capture
+  source: c03_annuler
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c03_annuler_m1
+    de: 0.4
+    a: voix:0.45
+    focus: true
+    etiquette: Undo
+    etiquette_pos:
+    - 560
+    - 300
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c03_annuler_m2
+    de: voix:0.45
+    a: fin
+    focus: true
+    etiquette: Last action
+    etiquette_pos: &id002
+    - 560
+    - 380
+    ancre: ml
+    fleche: true
+    taille: 30
   voix: If you have just made a mistake, use Undo, or Ctrl+Z on Windows, to reverse it.
-- id: f01-03-05-cap-04
-  type: prise
-  prise: F01-03-CAP-04-en
-  action: 'Donnees sheet, Liège / Stylo row: quantity 45, type 46, Enter, then Ctrl+Z.'
-  resultat: Quantity goes from 45 to 46, then back to 45 after Ctrl+Z.
+- id: f01-03-05-03-saisie-en-cours
+  type: capture
+  source: c03_saisie_en_cours
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c03_saisie_en_cours_m1
+    de: 0.4
+    a: voix:0.45
+    focus: true
+    etiquette: Name Box
+    etiquette_pos:
+    - 266
+    - 500
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c03_saisie_en_cours_m4
+    de: voix:0.45
+    a: fin
+    focus: true
+    etiquette: Cell in edit mode
+    etiquette_pos: *id001
+    ancre: ml
+    fleche: true
+    taille: 30
   voix: 'Let''s practise: on the Donnees worksheet, find the Liège and Stylo row. Its quantity is 45. Temporarily change it
-    to 46, then press Ctrl+Z. It should return to 45.'
+    to 46, then press Ctrl+Z.'
+- id: f01-03-06-03-annuler
+  type: capture
+  source: c03_annuler
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c03_annuler_m2
+    de: 0.4
+    a: voix:0.45
+    focus: true
+    etiquette: Last action
+    etiquette_pos: *id002
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c03_annuler_m3
+    de: voix:0.45
+    a: fin
+    focus: true
+    etiquette: Name Box
+    etiquette_pos:
+    - 560
+    - 460
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: It should return to 45.
 - id: f01-03-99-fin
   type: fin
   texte: Continue with lesson F01-03 and its exercise.

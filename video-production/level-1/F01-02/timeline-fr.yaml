@@ -1,16 +1,21 @@
-# Projet de montage éditable — F01-02 « Classeur, feuille, cellule et plage » / “Workbook, worksheet, cell and range” — édition FR.
-# Voix : copie exacte du script FR de F01-02-production-pack.md, découpée par séquence.
-# Les séquences « prise » sont des emplacements réservés : à remplacer par la prise Excel réelle
-# (type: capture ou video, avec ses encadrés) dès qu'elle est enregistrée. Rendu : ../tools/montage.py
+# Projet de montage éditable — F01-02 — édition FR.
+# Voix : copie exacte du script FR de F01-02-production-pack.md.
+# Images : vraies captures Excel des fiches (assets/screenshots/), montrées entières (charte Microsoft :
+# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sans capture sont des
+# schémas animés marqués « Schéma ». Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
 langue: fr
 nom_fichier: actu-basics-f01-02-fr-v01
 logo: ../brand/logo-dark-fr.png
 sources:
   interface: ../../../assets/01-interface-fr.webp.webp
+  c02_structure: ../../../assets/screenshots/excel-fr/02-structure.png
 textes:
   prise_titre: PRISE EXCEL RÉELLE À INTÉGRER — non simulée
   prise_resultat: Ce que la prise doit montrer
   prise_note: 'Emplacement réservé : la manipulation sera montrée dans Excel (FR) dès que la prise sera enregistrée.'
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
 geometrie:
   grille:
   - 0
@@ -37,6 +42,26 @@ geometrie:
   - 459
   - 342
   - 554
+  c02_structure_m3:
+  - 128
+  - 760
+  - 364
+  - 792
+  c02_structure_m2:
+  - 53
+  - 331
+  - 381
+  - 425
+  c02_structure_m1:
+  - 10
+  - 256
+  - 122
+  - 281
+  c02_structure_A1B2:
+  - 53
+  - 331
+  - 272
+  - 378
 sequences:
 - id: f01-02-00-titre
   type: titre
@@ -45,26 +70,28 @@ sequences:
   soustitre: Les quatre notions de base
   duree_min: 5
   fondu: 0
-- id: f01-02-01-cap-01
-  type: prise
-  prise: F01-02-CAP-01-fr
-  action: 'Classeur .xlsx contenant plusieurs feuilles : onglets visibles en bas.'
-  resultat: Le nom du classeur dans la barre de titre et au moins trois onglets de feuilles.
+- id: f01-02-01-02-structure
+  type: capture
+  source: c02_structure
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c02_structure_m3
+    de: 0.4
+    a: fin
+    focus: true
+    etiquette: Onglets
+    etiquette_pos: &id001
+    - 470
+    - 690
+    ancre: ml
+    fleche: true
+    taille: 30
   voix: Dans Excel, distinguons quatre notions. Le classeur est le fichier, généralement enregistré au format .xlsx. Il peut
     contenir plusieurs feuilles.
 - id: f01-02-02-notions
   type: capture
   source: interface
-  camera:
-  - a: 0
-    cadre: plein
-  - a: mot:cellule-0.3
-    cadre:
-    - 0
-    - 380
-    - 800
-    - 830
-    duree: 1.3
   annotations:
   - type: cadre
     zone: grille
@@ -102,13 +129,6 @@ sequences:
 - id: f01-02-03-c4
   type: capture
   source: interface
-  camera:
-  - a: 0
-    cadre:
-    - 0
-    - 380
-    - 800
-    - 830
   annotations:
   - type: bande
     zone: colonne_C
@@ -131,53 +151,104 @@ sequences:
     ancre: tl
     fleche: true
   voix: L’adresse C4 désigne la colonne C et la ligne 4.
-- id: f01-02-04-plage
+- id: f01-02-04-02-structure
   type: capture
-  source: interface
-  camera:
-  - a: 0
-    cadre:
-    - 0
-    - 380
-    - 800
-    - 830
-  apres: 1.6
+  source: c02_structure
+  apres: 1.8
   annotations:
-  - type: bande
-    zone: plage_A1_C4
-    de: 0.4
-    a: fin
   - type: cadre
-    zone: plage_A1_C4
+    zone: c02_structure_m2
+    de: 0.4
+    a: voix:0.45
+    focus: true
+    etiquette: Plage A1:C4
+    etiquette_pos:
+    - 520
+    - 381
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c02_structure_m1
+    de: voix:0.45
+    a: fin
+    focus: true
+    etiquette: Zone de nom
+    etiquette_pos:
+    - 266
+    - 500
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: 'La plage A1:C4 commence en A1 et se termine en C4 : elle contient trois colonnes et quatre lignes, donc douze cellules.'
+- id: f01-02-05-02-structure
+  type: capture
+  source: c02_structure
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c02_structure_A1B2
     de: 0.4
     a: fin
-    ecart: 2
-    etiquette: A1:C4
-    sous_etiquette: 3 colonnes × 4 lignes = 12 cellules
+    focus: true
+    etiquette: 'A1:B2 : Produit, Quantité, Cahier, 12'
     etiquette_pos:
     - 420
-    - 650
-    ancre: tl
+    - 470
+    ancre: ml
     fleche: true
-  voix: 'La plage A1:C4 commence en A1 et se termine en C4 : elle contient trois colonnes et quatre lignes, donc douze cellules.'
-- id: f01-02-05-cap-03
-  type: prise
-  prise: F01-02-CAP-03-fr
-  action: 'Feuille vierge : saisir A1 Produit, B1 Quantité, A2 Cahier, B2 12.'
-  resultat: 'Le mini-tableau A1:B2 complet : Produit, Quantité, Cahier, 12.'
+    taille: 30
   voix: 'Construisons un mini-tableau : A1 Produit, B1 Quantité, A2 Cahier, B2 12.'
-- id: f01-02-06-cap-04
-  type: prise
-  prise: F01-02-CAP-04-fr
-  action: Sélectionner A1:B2 par glisser (zone de nom visible), puis cliquer sur + et renommer la nouvelle feuille Synthèse.
-  resultat: La plage A1:B2 sélectionnée, puis un onglet Synthèse.
-  voix: Sélectionnons A1:B2 et observons la plage dans la zone de nom. Ajoutons une feuille avec le bouton plus et renommons-la
-    Synthèse.
-- id: f01-02-07-cap-05
-  type: prise
-  prise: F01-02-CAP-05-fr
-  action: Sélectionner A1:G10 par glisser, zone de nom visible.
-  resultat: La plage A1:G10 sélectionnée (7 colonnes × 10 lignes).
+- id: f01-02-06-schema
+  type: schema
+  titre: Sélectionner A1:B2
+  colonnes: 5
+  lignes: 4
+  etats:
+  - actif: A1
+    zone_nom: A1
+    valeurs:
+      A1: Produit
+      B1: Quantité
+      A2: Cahier
+      B2: '12'
+  - a: voix:0.25
+    selection: A1:B2
+    note: 'Plage A1:B2 : 2 colonnes × 2 lignes ; la zone de nom affiche A1'
+    hl: zone_nom
+  apres: 1.8
+  voix: Sélectionnons A1:B2 et observons la plage dans la zone de nom.
+- id: f01-02-07-02-structure
+  type: capture
+  source: c02_structure
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c02_structure_m3
+    de: 0.4
+    a: fin
+    focus: true
+    etiquette: Onglets
+    etiquette_pos: *id001
+    ancre: ml
+    fleche: true
+    taille: 30
+  voix: Ajoutons une feuille avec le bouton plus et renommons-la Synthèse.
+- id: f01-02-08-schema
+  type: schema
+  titre: La plage A1:G10
+  colonnes: 7
+  lignes: 10
+  largeur_cellule: 150
+  hauteur_cellule: 52
+  barre_formule: false
+  etats:
+  - actif: A1
+    zone_nom: A1
+  - a: voix:0.15
+    selection: A1:G10
+    note: 7 colonnes × 10 lignes = 70 cellules
+  apres: 1.8
   voix: Pour pratiquer, sélectionnons A1:G10. La première cellule est A1, la dernière G10 ; la plage contient sept colonnes
     et dix lignes, soit soixante-dix cellules.
 - id: f01-02-99-fin

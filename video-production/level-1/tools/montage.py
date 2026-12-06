@@ -354,6 +354,9 @@ class Montage:
         if isinstance(spec, (int, float)):
             return float(spec)
         spec = str(spec)
+        m = re.match(r"voix:([\d.]+)$", spec)
+        if m:   # fraction de la voix de la séquence
+            return (s.voice_start - s.start) + s.voice_dur * float(m.group(1))
         m = re.match(r"fin([+-][\d.]+)?$", spec)
         if m:
             return s.dur + float(m.group(1) or 0)
@@ -566,6 +569,164 @@ class Montage:
             tw = text_w(ctx, line)
             ctx.move_to(W / 2 - tw / 2, 990 + i * 32)
             ctx.show_text(line)
+
+    # ---- schéma animé (gestes non capturés) : grille stylisée Actu-Basics, jamais une fausse interface Excel
+    @staticmethod
+    def _ref(ref):
+        m = re.fullmatch(r"([A-Z]+)(\d+)", ref)
+        col = 0
+        for ch in m.group(1):
+            col = col * 26 + ord(ch) - 64
+        return col - 1, int(m.group(2)) - 1
+
+    def draw_schema(self, ctx, s, lt):
+        d = s.data
+        txt = self.tl["textes"]
+        self.bg(ctx, lt, grid=False)
+        ncol, nrow = int(d.get("colonnes", 6)), int(d.get("lignes", 6))
+        cw, ch = float(d.get("largeur_cellule", 170)), float(d.get("hauteur_cellule", 62))
+        hw, hh = 64, 46
+        gw, gh = hw + ncol * cw, hh + nrow * ch
+        x0, y0 = (W - gw) / 2, 350 + max(0, (600 - gh) / 2)
+        # états successifs
+        etats = d["etats"]
+        cur, prev, t_cur = etats[0], None, 0.0
+        for e in etats[1:]:
+            te = self.at(s, e["a"])
+            if lt >= te:
+                prev, cur, t_cur = cur, {**cur, **e}, te
+        k = ease((lt - t_cur) / 0.5) if prev else 1.0
+        a_in = ease(lt / 0.5)
+        # étiquette « Schéma »
+        set_font(ctx, 26, bold=True)
+        ctx.set_source_rgba(*GOLD, a_in)
+        ctx.move_to(90, 100)
+        ctx.show_text(txt.get("schema", "SCHÉMA"))
+        if d.get("titre"):
+            set_font(ctx, 44, bold=True)
+            ctx.set_source_rgba(*WHITE, a_in)
+            ctx.move_to(90, 160)
+            ctx.show_text(d["titre"])
+        # cartouches zone de nom / barre de formule
+        def pill(x, y, w, label, value, hl):
+            ctx.save()
+            rrect(ctx, x, y, w, 70, 12)
+            ctx.set_source_rgba(1, 1, 1, 0.08 * a_in)
+            ctx.fill_preserve()
+            ctx.set_source_rgba(*(TURQ if hl else (0.5, 0.6, 0.7)), a_in)
+            ctx.set_line_width(3 if hl else 1.5)
+            ctx.stroke()
+            set_font(ctx, 22)
+            ctx.set_source_rgba(0.75, 0.85, 0.9, a_in)
+            ctx.move_to(x + 18, y - 12)
+            ctx.show_text(label)
+            set_font(ctx, 36, bold=True)
+            ctx.set_source_rgba(*WHITE, a_in)
+            ctx.move_to(x + 20, y + 47)
+            ctx.show_text(value or "")
+            ctx.restore()
+        if d.get("zone_nom", True):
+            pill(x0, 215, 230, txt.get("zone_nom", "Zone de nom"), cur.get("zone_nom", ""), cur.get("hl") == "zone_nom")
+        if d.get("barre_formule", True):
+            pill(x0 + 260, 215, gw - 260, txt.get("barre_formule", "Barre de formule"), cur.get("formule", ""),
+                 cur.get("hl") == "formule")
+        # grille
+        ctx.save()
+        rrect(ctx, x0, y0, gw, gh, 10)
+        ctx.set_source_rgba(0.96, 0.97, 0.98, a_in)
+        ctx.fill()
+        ctx.set_source_rgba(*NAVY, 0.10 * a_in)
+        ctx.rectangle(x0, y0, gw, hh)
+        ctx.rectangle(x0, y0 + hh, hw, gh - hh)
+        ctx.fill()
+        ctx.set_line_width(1)
+        ctx.set_source_rgba(0.55, 0.62, 0.7, a_in)
+        for i in range(ncol + 1):
+            ctx.move_to(x0 + hw + i * cw, y0)
+            ctx.line_to(x0 + hw + i * cw, y0 + gh)
+        for j in range(nrow + 1):
+            ctx.move_to(x0, y0 + hh + j * ch)
+            ctx.line_to(x0 + gw, y0 + hh + j * ch)
+        ctx.stroke()
+        c0 = int(d.get("premiere_colonne", 0))
+        r0 = int(d.get("premiere_ligne", 0))
+        sel = cur.get("selection")
+        sel_cols = sel_rows = ()
+        if sel:
+            a_, b_ = sel.split(":") if ":" in sel else (sel, sel)
+            ca, ra = self._ref(a_)
+            cb, rb = self._ref(b_)
+            sel_cols, sel_rows = range(ca, cb + 1), range(ra, rb + 1)
+        set_font(ctx, 26, bold=True)
+        for i in range(ncol):
+            L = chr(65 + c0 + i)
+            hl = (c0 + i) in sel_cols or cur.get("colonne") == L
+            ctx.set_source_rgba(*(TURQ if hl else NAVY), a_in)
+            e = ctx.text_extents(L)
+            ctx.move_to(x0 + hw + i * cw + cw / 2 - e.x_advance / 2, y0 + 32)
+            ctx.show_text(L)
+        for j in range(nrow):
+            N = str(r0 + j + 1)
+            hl = (r0 + j) in sel_rows or str(cur.get("ligne")) == N
+            ctx.set_source_rgba(*(TURQ if hl else NAVY), a_in)
+            e = ctx.text_extents(N)
+            ctx.move_to(x0 + hw / 2 - e.x_advance / 2, y0 + hh + j * ch + ch / 2 + 9)
+            ctx.show_text(N)
+
+        def cell_rect(ref):
+            c, r = self._ref(ref)
+            return x0 + hw + (c - c0) * cw, y0 + hh + (r - r0) * ch
+
+        # bandes colonne / ligne
+        if cur.get("colonne"):
+            ci = ord(cur["colonne"]) - 65 - c0
+            ctx.set_source_rgba(*TURQ, 0.16 * a_in)
+            ctx.rectangle(x0 + hw + ci * cw, y0, cw, gh)
+            ctx.fill()
+        if cur.get("ligne"):
+            rj = int(cur["ligne"]) - 1 - r0
+            ctx.set_source_rgba(*TURQ, 0.16 * a_in)
+            ctx.rectangle(x0, y0 + hh + rj * ch, gw, ch)
+            ctx.fill()
+        if sel and ":" in sel:
+            xa, ya = cell_rect(sel.split(":")[0])
+            xb, yb = cell_rect(sel.split(":")[1])
+            ctx.set_source_rgba(*TURQ, 0.22 * a_in)
+            ctx.rectangle(xa, ya, xb + cw - xa, yb + ch - ya)
+            ctx.fill()
+        # valeurs
+        set_font(ctx, 30)
+        for ref, v in (cur.get("valeurs") or {}).items():
+            x, y = cell_rect(ref)
+            ctx.set_source_rgba(*NAVY, a_in)
+            vs = str(v)
+            e = ctx.text_extents(vs)
+            num = bool(re.fullmatch(r"[-\d.,  %€]+", vs))
+            ctx.move_to(x + (cw - e.x_advance - 14 if num else 14), y + ch / 2 + 11)
+            ctx.show_text(vs)
+        # cellule active (se déplace entre deux états)
+        act = cur.get("actif")
+        if act:
+            x, y = cell_rect(act)
+            if prev and prev.get("actif") and prev.get("actif") != act:
+                px, py = cell_rect(prev["actif"])
+                x, y = px + (x - px) * ease_io(k), py + (y - py) * ease_io(k)
+            ctx.set_source_rgba(*TURQ, a_in)
+            ctx.set_line_width(5)
+            rrect(ctx, x - 2, y - 2, cw + 4, ch + 4, 6)
+            ctx.stroke()
+        if sel and ":" in sel:
+            xa, ya = cell_rect(sel.split(":")[0])
+            xb, yb = cell_rect(sel.split(":")[1])
+            ctx.set_source_rgba(*TURQ, a_in)
+            ctx.set_line_width(4)
+            rrect(ctx, xa - 2, ya - 2, xb + cw - xa + 4, yb + ch - ya + 4, 6)
+            ctx.stroke()
+        ctx.restore()
+        # légende de l'état
+        if cur.get("note"):
+            lb_a = ease((lt - t_cur) / 0.4) if prev else a_in
+            draw_label(ctx, W / 2, y0 + gh + 40, cur["note"], lb_a, size=34, anchor="tc")
 
     def camera_at(self, s, lt, img_w, img_h):
         cams = s.data.get("camera") or [{"a": 0, "cadre": "plein"}]

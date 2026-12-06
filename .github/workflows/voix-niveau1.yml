@@ -1,9 +1,10 @@
 # Narration Chatterbox (voix Actu-Basics) des vidéos Excel Niveau 1.
 # Choix de JG du 5/12/2026 : Chatterbox en français et en anglais, mêmes réglages que la chaîne ACTU-BASICS.
-# Ne publie rien et ne modifie pas le site : produit seulement des artefacts WAV téléchargeables
-# (une tâche par timeline et par langue). Les phrases déjà synthétisées sont reprises du cache.
+# Choix de JG du 6/12/2026 : les vidéos sont aussi montées ici (GitHub Actions) pour économiser les crédits.
+# Ne publie rien et ne modifie pas le site : produit seulement des artefacts téléchargeables
+# (voix WAV, puis vidéo MP4, SRT, script minuté et planches de contrôle ; une tâche par timeline et par langue). Les phrases déjà synthétisées sont reprises du cache.
 # Pour économiser les minutes : la synthèse ne part que si le message du commit contient [voix].
-name: Voix vidéos Niveau 1
+name: Voix et vidéos Niveau 1
 
 on:
   push:
@@ -15,6 +16,7 @@ on:
       - "video-production/level-1/voix/**"
       - "video-production/level-1/tools/voix_chatterbox.py"
       - "video-production/level-1/tools/lecture_excel.py"
+      - "video-production/level-1/tools/montage.py"
       - ".github/workflows/voix-niveau1.yml"
   workflow_dispatch:
 
@@ -115,4 +117,19 @@ jobs:
         with:
           name: voix-${{ steps.n.outputs.nom }}
           path: sortie/${{ steps.n.outputs.nom }}
+          retention-days: 30
+      - name: Outils du montage
+        run: |
+          sudo apt-get install -y -qq fonts-inter libcairo2-dev pkg-config
+          pip install -q pycairo pillow numpy pyyaml
+          fc-list | grep -i "inter" | head -3
+      - name: Montage de la vidéo
+        run: |
+          python3 video-production/level-1/tools/montage.py "${{ matrix.timeline }}" \
+            --voix "sortie/${{ steps.n.outputs.nom }}" --sortie "rendu/${{ steps.n.outputs.nom }}"
+          ls -la "rendu/${{ steps.n.outputs.nom }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ steps.n.outputs.nom }}
+          path: rendu/${{ steps.n.outputs.nom }}
           retention-days: 30

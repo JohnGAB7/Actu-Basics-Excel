@@ -1,42 +1,58 @@
-# Projet de montage éditable — F01-06 « Références de cellules et premier calcul » / “Cell references and your first calculation” — édition EN.
-# Voix : copie exacte du script EN de F01-06-production-pack.md, découpée par séquence.
-# Les séquences « prise » sont des emplacements réservés : à remplacer par la prise Excel réelle
-# (type: capture ou video, avec ses encadrés) dès qu'elle est enregistrée. Rendu : ../tools/montage.py
+# Projet de montage éditable — F01-06 — édition EN.
+# Voix : copie exacte du script EN de F01-06-production-pack.md.
+# Images : vraies captures Excel des fiches (assets/screenshots/), montrées entières (charte Microsoft :
+# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sans capture sont des
+# schémas animés marqués « Schéma ». Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
 langue: en
 nom_fichier: actu-basics-f01-06-en-v01
 logo: ../brand/logo-dark-en.png
 sources:
-  interface: ../../../assets/01-interface-en.webp.webp
+  c06_saisie_formule: ../../../assets/screenshots/excel-en/06-saisie-formule.png
+  c06_recopie_relative: ../../../assets/screenshots/excel-en/06-recopie-relative.png
+  c06_reference_absolue: ../../../assets/screenshots/excel-en/06-reference-absolue.png
 textes:
   prise_titre: REAL EXCEL TAKE TO INSERT — not simulated
   prise_resultat: What the take must show
   prise_note: 'Reserved slot: the action will be shown in Excel (EN) as soon as the take is recorded.'
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
 geometrie:
-  grille:
-  - 0
-  - 435
-  - 1893
-  - 1069
-  colonne_C:
-  - 190
-  - 435
-  - 269
-  - 1069
-  ligne_4:
-  - 0
-  - 530
-  - 1893
-  - 553
-  cellule_C4:
-  - 190
-  - 530
-  - 269
-  - 553
-  plage_A1_C4:
-  - 30
-  - 458
-  - 269
-  - 553
+  c06_saisie_formule_m2:
+  - 129
+  - 358
+  - 287
+  - 382
+  c06_saisie_formule_m1:
+  - 250
+  - 257
+  - 350
+  - 282
+  c06_recopie_relative_m2:
+  - 287
+  - 358
+  - 366
+  - 406
+  c06_recopie_relative_m1:
+  - 250
+  - 257
+  - 360
+  - 282
+  c06_reference_absolue_m2:
+  - 445
+  - 333
+  - 524
+  - 357
+  c06_reference_absolue_m1:
+  - 250
+  - 257
+  - 415
+  - 282
+  c06_reference_absolue_m3:
+  - 366
+  - 358
+  - 445
+  - 406
 sequences:
 - id: f01-06-00-titre
   type: titre
@@ -49,6 +65,7 @@ sequences:
   type: carton
   surtitre: KEY IDEA
   texte: A formula starts with =
+  apres: 1.5
   voix: An Excel formula starts with an equals sign.
 - id: f01-06-02-carton
   type: carton
@@ -56,24 +73,109 @@ sequences:
   texte: Blank sheet
   detail: B1 Quantity · C1 Unit price · D1 Total
   duree_min: 3.5
-- id: f01-06-03-cap-01
-  type: prise
-  prise: F01-06-CAP-01-en
-  action: 'Blank sheet: B1 Quantity, C1 Unit price, D1 Total; B2 = 3, C2 = 4.50; in D2 type =B2*C2.'
-  resultat: D2 shows 13.50; the formula bar shows =B2*C2.
+  apres: 1.5
+- id: f01-06-03-06-saisie-formule
+  type: capture
+  source: c06_saisie_formule
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c06_saisie_formule_m2
+    de: 0.4
+    a: voix:0.45
+    focus: true
+    etiquette: Coloured references
+    etiquette_pos:
+    - 500
+    - 540
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c06_saisie_formule_m1
+    de: voix:0.45
+    a: fin
+    focus: true
+    etiquette: Formula bar
+    etiquette_pos:
+    - 480
+    - 300
+    ancre: ml
+    fleche: true
+    taille: 30
   voix: 'In our standalone example, B1 is Quantity, C1 is Unit price and D1 is Total. Enter 3 in B2 and 4.50 in C2. In D2,
     type =B2*C2: the result is 13.50.'
-- id: f01-06-04-cap-02
-  type: prise
-  prise: F01-06-CAP-02-en
-  action: Copy D2 down to D3, then select D3.
-  resultat: The formula bar for D3 shows =B3*C3.
+- id: f01-06-04-06-recopie-relative
+  type: capture
+  source: c06_recopie_relative
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c06_recopie_relative_m2
+    de: 0.4
+    a: voix:0.45
+    focus: true
+    etiquette: D2:D3
+    etiquette_pos:
+    - 600
+    - 400
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c06_recopie_relative_m1
+    de: voix:0.45
+    a: fin
+    focus: true
+    etiquette: =B3*C3
+    etiquette_pos:
+    - 600
+    - 300
+    ancre: ml
+    fleche: true
+    taille: 30
   voix: B2 and C2 are relative references. When copied to D3, the formula becomes =B3*C3.
-- id: f01-06-05-cap-03
-  type: prise
-  prise: F01-06-CAP-03-en
-  action: Enter 10% in F1; in D2 type =B2*C2*(1+$F$1), then copy down.
-  resultat: D2 shows 14.85; when copied, F1 stays fixed.
+- id: f01-06-05-06-reference-absolue
+  type: capture
+  source: c06_reference_absolue
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c06_reference_absolue_m2
+    de: 0.4
+    a: voix:0.30
+    focus: true
+    etiquette: F1
+    etiquette_pos:
+    - 700
+    - 345
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c06_reference_absolue_m1
+    de: voix:0.30
+    a: voix:0.60
+    focus: true
+    etiquette: =B3*C3*(1+$F$1)
+    etiquette_pos:
+    - 700
+    - 300
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c06_reference_absolue_m3
+    de: voix:0.60
+    a: fin
+    focus: true
+    etiquette: E2:E3
+    etiquette_pos:
+    - 700
+    - 420
+    ancre: ml
+    fleche: true
+    taille: 30
   voix: To keep an assumption fixed, enter 10% in F1 and use =B2*C2*(1+$F$1). The two dollar signs lock the F1 column and
     row. When copied, B2 and C2 change but F1 stays fixed.
 - id: f01-06-06-carton
@@ -81,6 +183,7 @@ sequences:
   surtitre: MIXED REFERENCES
   texte: 'F$1: row locked · $F1: column locked'
   detail: On Windows, F4 often cycles through these forms.
+  apres: 1.5
   voix: F$1 locks only the row; $F1 locks only the column. On Windows, F4 often cycles through these forms.
 - id: f01-06-07-carton
   type: carton
@@ -88,11 +191,59 @@ sequences:
   texte: Calculs sheet
   detail: C quantity · D unit price · E gross amount · F amount with rate · I2 rate
   duree_min: 3.5
-- id: f01-06-08-cap-05
-  type: prise
-  prise: F01-06-CAP-05-en
-  action: 'Calculs sheet: show the headers, then E2 =C2*D2 and F2 =E2*(1+$I$2).'
-  resultat: C2 = 12, D2 = 4.90, E2 = €58.80, I2 = 10%, F2 = €64.68.
+  apres: 1.5
+- id: f01-06-08-schema
+  type: schema
+  titre: Calculs sheet, first data row
+  colonnes: 7
+  lignes: 2
+  premiere_colonne: 2
+  largeur_cellule: 150
+  etats:
+  - actif: E2
+    zone_nom: E2
+    valeurs:
+      C1: Qty
+      D1: Price
+      E1: Gross
+      F1: With rate
+      I1: Rate
+      C2: '12'
+      D2: '4.90'
+      I2: 10%
+  - a: mot:e2
+    formule: =C2*D2
+    hl: formule
+    note: E2 = C2 × D2
+  - a: mot:f2
+    actif: F2
+    zone_nom: F2
+    formule: =E2*(1+$I$2)
+    valeurs:
+      C1: Qty
+      D1: Price
+      E1: Gross
+      F1: With rate
+      I1: Rate
+      C2: '12'
+      D2: '4.90'
+      E2: €58.80
+      I2: 10%
+    note: F2 = E2 × (1 + I2)
+  - a: mot:is
+    valeurs:
+      C1: Qty
+      D1: Price
+      E1: Gross
+      F1: With rate
+      I1: Rate
+      C2: '12'
+      D2: '4.90'
+      E2: €58.80
+      F2: €64.68
+      I2: 10%
+    note: E2 = €58.80 · F2 = €64.68
+  apres: 1.8
   voix: 'Now apply this to the workbook: on Calculs, C contains quantity, D unit price, E gross amount, F amount with rate;
     I2 contains 10%. In E2, enter =C2*D2; in F2, enter =E2*(1+$I$2). On the first data row, E2 is €58.80 and F2 is €64.68.
     This layout differs from the standalone example.'

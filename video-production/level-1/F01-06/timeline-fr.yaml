@@ -1,42 +1,58 @@
-# Projet de montage éditable — F01-06 « Références de cellules et premier calcul » / “Cell references and your first calculation” — édition FR.
-# Voix : copie exacte du script FR de F01-06-production-pack.md, découpée par séquence.
-# Les séquences « prise » sont des emplacements réservés : à remplacer par la prise Excel réelle
-# (type: capture ou video, avec ses encadrés) dès qu'elle est enregistrée. Rendu : ../tools/montage.py
+# Projet de montage éditable — F01-06 — édition FR.
+# Voix : copie exacte du script FR de F01-06-production-pack.md.
+# Images : vraies captures Excel des fiches (assets/screenshots/), montrées entières (charte Microsoft :
+# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sans capture sont des
+# schémas animés marqués « Schéma ». Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
 langue: fr
 nom_fichier: actu-basics-f01-06-fr-v01
 logo: ../brand/logo-dark-fr.png
 sources:
-  interface: ../../../assets/01-interface-fr.webp.webp
+  c06_saisie_formule: ../../../assets/screenshots/excel-fr/06-saisie-formule.png
+  c06_recopie_relative: ../../../assets/screenshots/excel-fr/06-recopie-relative.png
+  c06_reference_absolue: ../../../assets/screenshots/excel-fr/06-reference-absolue.png
 textes:
   prise_titre: PRISE EXCEL RÉELLE À INTÉGRER — non simulée
   prise_resultat: Ce que la prise doit montrer
   prise_note: 'Emplacement réservé : la manipulation sera montrée dans Excel (FR) dès que la prise sera enregistrée.'
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
 geometrie:
-  grille:
-  - 0
-  - 436
-  - 1896
-  - 1069
-  colonne_C:
-  - 239
-  - 436
-  - 342
-  - 1069
-  ligne_4:
-  - 0
-  - 531
-  - 1896
-  - 554
-  cellule_C4:
-  - 239
-  - 531
-  - 342
-  - 554
-  plage_A1_C4:
-  - 31
-  - 459
-  - 342
-  - 554
+  c06_saisie_formule_m2:
+  - 163
+  - 355
+  - 381
+  - 378
+  c06_saisie_formule_m1:
+  - 250
+  - 256
+  - 325
+  - 281
+  c06_recopie_relative_m2:
+  - 381
+  - 355
+  - 490
+  - 402
+  c06_recopie_relative_m1:
+  - 250
+  - 256
+  - 330
+  - 281
+  c06_reference_absolue_m2:
+  - 599
+  - 331
+  - 708
+  - 355
+  c06_reference_absolue_m1:
+  - 250
+  - 256
+  - 410
+  - 281
+  c06_reference_absolue_m3:
+  - 490
+  - 355
+  - 599
+  - 402
 sequences:
 - id: f01-06-00-titre
   type: titre
@@ -49,6 +65,7 @@ sequences:
   type: carton
   surtitre: À RETENIR
   texte: Une formule commence par =
+  apres: 1.5
   voix: Une formule Excel commence par le signe égal.
 - id: f01-06-02-carton
   type: carton
@@ -56,24 +73,109 @@ sequences:
   texte: Feuille vierge
   detail: B1 Quantité · C1 Prix unitaire · D1 Total
   duree_min: 3.5
-- id: f01-06-03-cap-01
-  type: prise
-  prise: F01-06-CAP-01-fr
-  action: 'Feuille vierge : B1 Quantité, C1 Prix unitaire, D1 Total ; B2 = 3, C2 = 4,50 ; en D2 taper =B2*C2.'
-  resultat: D2 affiche 13,50 ; la barre de formule montre =B2*C2.
+  apres: 1.5
+- id: f01-06-03-06-saisie-formule
+  type: capture
+  source: c06_saisie_formule
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c06_saisie_formule_m2
+    de: 0.4
+    a: voix:0.45
+    focus: true
+    etiquette: Références en couleur
+    etiquette_pos:
+    - 600
+    - 520
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c06_saisie_formule_m1
+    de: voix:0.45
+    a: fin
+    focus: true
+    etiquette: Barre de formule
+    etiquette_pos:
+    - 480
+    - 300
+    ancre: ml
+    fleche: true
+    taille: 30
   voix: 'Dans notre exemple autonome, B1 contient Quantité, C1 Prix unitaire et D1 Total. Saisissons 3 en B2 et 4,50 en C2.
     En D2, écrivons =B2*C2 : le résultat est 13,50.'
-- id: f01-06-04-cap-02
-  type: prise
-  prise: F01-06-CAP-02-fr
-  action: Recopier D2 vers D3, puis sélectionner D3.
-  resultat: La barre de formule de D3 montre =B3*C3.
+- id: f01-06-04-06-recopie-relative
+  type: capture
+  source: c06_recopie_relative
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c06_recopie_relative_m2
+    de: 0.4
+    a: voix:0.45
+    focus: true
+    etiquette: D2:D3
+    etiquette_pos:
+    - 700
+    - 400
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c06_recopie_relative_m1
+    de: voix:0.45
+    a: fin
+    focus: true
+    etiquette: =B3*C3
+    etiquette_pos:
+    - 600
+    - 300
+    ancre: ml
+    fleche: true
+    taille: 30
   voix: B2 et C2 sont des références relatives. En recopiant la formule vers D3, elle devient =B3*C3.
-- id: f01-06-05-cap-03
-  type: prise
-  prise: F01-06-CAP-03-fr
-  action: Saisir 10 % en F1 ; en D2 taper =B2*C2*(1+$F$1), puis recopier vers le bas.
-  resultat: D2 affiche 14,85 ; en recopiant, F1 reste fixe.
+- id: f01-06-05-06-reference-absolue
+  type: capture
+  source: c06_reference_absolue
+  apres: 1.8
+  annotations:
+  - type: cadre
+    zone: c06_reference_absolue_m2
+    de: 0.4
+    a: voix:0.30
+    focus: true
+    etiquette: F1
+    etiquette_pos:
+    - 850
+    - 343
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c06_reference_absolue_m1
+    de: voix:0.30
+    a: voix:0.60
+    focus: true
+    etiquette: =B3*C3*(1+$F$1)
+    etiquette_pos:
+    - 700
+    - 300
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: c06_reference_absolue_m3
+    de: voix:0.60
+    a: fin
+    focus: true
+    etiquette: E2:E3
+    etiquette_pos:
+    - 850
+    - 420
+    ancre: ml
+    fleche: true
+    taille: 30
   voix: Pour garder une hypothèse fixe, saisissons 10 % en F1 et utilisons =B2*C2*(1+$F$1). Les deux signes dollar bloquent
     colonne et ligne de F1. En recopiant, B2 et C2 évoluent mais F1 reste fixe.
 - id: f01-06-06-carton
@@ -81,6 +183,7 @@ sequences:
   surtitre: RÉFÉRENCES MIXTES
   texte: 'F$1 : ligne bloquée · $F1 : colonne bloquée'
   detail: Sous Windows, F4 fait souvent défiler ces formes.
+  apres: 1.5
   voix: F$1 bloque seulement la ligne ; $F1 bloque seulement la colonne. Sous Windows, F4 permet souvent de faire défiler
     ces formes.
 - id: f01-06-07-carton
@@ -89,11 +192,59 @@ sequences:
   texte: Feuille Calculs
   detail: C quantité · D prix unitaire · E montant brut · F montant avec taux · I2 taux
   duree_min: 3.5
-- id: f01-06-08-cap-05
-  type: prise
-  prise: F01-06-CAP-05-fr
-  action: 'Feuille Calculs : montrer les en-têtes, puis E2 =C2*D2 et F2 =E2*(1+$I$2).'
-  resultat: C2 = 12, D2 = 4,90, E2 = 58,80 €, I2 = 10 %, F2 = 64,68 €.
+  apres: 1.5
+- id: f01-06-08-schema
+  type: schema
+  titre: Feuille Calculs, première ligne
+  colonnes: 7
+  lignes: 2
+  premiere_colonne: 2
+  largeur_cellule: 150
+  etats:
+  - actif: E2
+    zone_nom: E2
+    valeurs:
+      C1: Qté
+      D1: Prix
+      E1: Brut
+      F1: Avec taux
+      I1: Taux
+      C2: '12'
+      D2: 4,90
+      I2: 10 %
+  - a: mot:e2
+    formule: =C2*D2
+    hl: formule
+    note: E2 = C2 × D2
+  - a: mot:f2
+    actif: F2
+    zone_nom: F2
+    formule: =E2*(1+$I$2)
+    valeurs:
+      C1: Qté
+      D1: Prix
+      E1: Brut
+      F1: Avec taux
+      I1: Taux
+      C2: '12'
+      D2: 4,90
+      E2: 58,80 €
+      I2: 10 %
+    note: F2 = E2 × (1 + I2)
+  - a: mot:vaut
+    valeurs:
+      C1: Qté
+      D1: Prix
+      E1: Brut
+      F1: Avec taux
+      I1: Taux
+      C2: '12'
+      D2: 4,90
+      E2: 58,80 €
+      F2: 64,68 €
+      I2: 10 %
+    note: E2 = 58,80 € · F2 = 64,68 €
+  apres: 1.8
   voix: 'Appliquons au classeur : dans Calculs, C contient la quantité, D le prix unitaire, E le montant brut, F le montant
     avec taux ; I2 contient 10 %. En E2, saisissons =C2*D2 ; en F2, =E2*(1+$I$2). Pour la première ligne, E2 vaut 58,80 €
     et F2 64,68 €. Cette disposition diffère de l''exemple autonome.'
