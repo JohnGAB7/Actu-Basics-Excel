@@ -275,8 +275,9 @@ def check_lesson_assessments_and_sheets() -> None:
             check_sheet_images(index, language, content)
             if "github.com" in content.lower() or "github.io" in content.lower():
                 fail(f"Fiche {index} ({language}) : aucun lien GitHub ne doit être présenté à l’apprenant.")
-            if "../studio.html" not in content:
-                fail(f"Fiche {index} ({language}) : lien vers Excel Studio absent.")
+            practice = "../pratique-en.html" if language == "en" else "../pratique.html"
+            if practice not in content:
+                fail(f"Fiche {index} ({language}) : lien vers le guide de pratique dans Excel absent ({practice}).")
             if "full-tab-display-in-excel.png" in content:
                 fail(f"Fiche {index} ({language}) : l'ancienne capture générique répétée doit être remplacée.")
         legacy = (ROOT / f"fiches/fiche-{index:02d}.html").read_text(encoding="utf-8")
@@ -356,19 +357,7 @@ def check_sheet_images(index: int, language: str, content: str) -> None:
             if image_size(asset) is None:
                 fail(f"Fiche {index} ({language}) : capture illisible ({image_path}).")
             continue
-        if not image_path.startswith("../assets/study-sheets/") or not image_path.endswith(f"-{language}.svg"):
-            fail(f"Fiche {index} ({language}) : le visuel doit être une capture Excel de la langue de la fiche ou un schéma SVG localisé ({image_path}).")
-            continue
-        svg = asset.read_text(encoding="utf-8")
-        try:
-            ET.fromstring(svg)
-        except ET.ParseError as exc:
-            fail(f"Fiche {index} ({language}) : SVG invalide, l'image ne s'affichera pas ({image_path} : {exc}).")
-        if 'marker-end="url(#arrow)"' not in svg:
-            fail(f"Fiche {index} ({language}) : flèches explicatives absentes ({image_path}).")
-        language_marker = (("Imprimer" if "print" in image_path else "Fichier") if language == "fr" else ("Print" if "print" in image_path else "File")) if index == 7 else ("Accueil" if language == "fr" else "Home")
-        if language_marker not in svg:
-            fail(f"Fiche {index} ({language}) : les repères du visuel ne correspondent pas à la langue de la fiche.")
+        fail(f"Fiche {index} ({language}) : seules les vraies captures d'Excel (et le logo) sont admises, pas de schéma reconstitué ({image_path}).")
     for figure in re.findall(r'<figure class="annotated-shot".*?</figure>', content, re.S):
         if MS_PERMISSION not in figure:
             fail(f"Fiche {index} ({language}) : mention « {MS_PERMISSION} » absente d'une capture.")
