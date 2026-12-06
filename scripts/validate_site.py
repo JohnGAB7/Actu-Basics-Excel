@@ -198,6 +198,10 @@ def check_workbook_practice_guide() -> None:
         fail("Chaque leçon doit proposer un accès au classeur réel du Niveau 1.")
     if 'href="./pratique.html"' not in (ROOT / "index.html").read_text(encoding="utf-8"):
         fail("La page d'accueil doit diriger vers le guide de pratique Excel.")
+    pages_workflow = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+    for page_name in ("pratique.html", "pratique-en.html"):
+        if page_name not in pages_workflow:
+            fail(f"Le workflow GitHub Pages doit publier {page_name}.")
 
 
 def check_lesson_assessments_and_sheets() -> None:
