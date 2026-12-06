@@ -88,4 +88,15 @@ dessinés par-dessus. À confirmer par John.
   sans symbole €. Résultats identiques : 58.80 et 64.68.
 - **F01-04 EN** : après le format Pourcentage, la barre de formule affiche 15% (Excel l'affiche ainsi) ; la valeur
   stockée reste 0.15, comme le dit la voix.
-- Édition française : prises à faire dans un Excel en français (celui de John est en anglais).
+- Édition française : prises faites le même jour (voir section 11).
+
+## 11. Prises réelles FR (6/12/2026, sur le PC de John)
+
+- Excel a été passé temporairement en affichage français pour ces prises, puis remis sur « Identique à Microsoft
+  Windows [Anglais] » (le changement prend effet au prochain redémarrage d'Excel).
+- Les 11 schémas de l'édition française sont remplacés par 21 prises réelles, rangées dans `prises/fr/`.
+- Prises faites sur des feuilles neuves (Feuil1 à Feuil5, classeurs Classeur1 et Classeur2), pas sur des feuilles
+  nommées « Données » ou « Calculs » ; **F01-06 FR** : mêmes écarts qu'en anglais (feuille neuve, pas de symbole €),
+  résultats identiques : 58,80 et 64,68.
+- L'indicateur « Verr. maj. » (verrouillage des majuscules) est visible dans la barre d'état de toutes les prises FR.
+- Les colonnes sont plus larges en FR (police Body Font) : `prises_reelles.py` a une géométrie par langue.

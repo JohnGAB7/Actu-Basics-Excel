@@ -1,14 +1,18 @@
 # Projet de montage éditable — F01-03 — édition FR.
 # Voix : copie exacte du script FR de F01-03-production-pack.md.
 # Images : vraies captures Excel des fiches (assets/screenshots/), montrées entières (charte Microsoft :
-# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sans capture sont des
-# schémas animés marqués « Schéma ». Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
+# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sont montrés par des
+# prises réelles faites dans Excel (prises/<langue>/). Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
 langue: fr
 nom_fichier: actu-basics-f01-03-fr-v01
 logo: ../brand/logo-dark-fr.png
 sources:
   c03_saisie_en_cours: ../../../assets/screenshots/excel-fr/03-saisie-en-cours.png
   c03_annuler: ../../../assets/screenshots/excel-fr/03-annuler.png
+  f01-03-b2: ../prises/fr/f01-03-b2.jpg
+  f01-03-saisie: ../prises/fr/f01-03-saisie.jpg
+  f01-03-entree: ../prises/fr/f01-03-entree.jpg
+  f01-03-tab: ../prises/fr/f01-03-tab.jpg
 textes:
   prise_titre: PRISE EXCEL RÉELLE À INTÉGRER — non simulée
   prise_resultat: Ce que la prise doit montrer
@@ -62,6 +66,21 @@ geometrie:
   - 256
   - 122
   - 281
+  f01-03-02-schema-fb:
+  - 250
+  - 256
+  - 1445
+  - 280
+  f01-03-02-schema-b3:
+  - 162
+  - 378
+  - 271
+  - 402
+  f01-03-02-schema-c2:
+  - 271
+  - 355
+  - 380
+  - 378
 sequences:
 - id: f01-03-00-titre
   type: titre
@@ -111,35 +130,57 @@ sequences:
     Produit, Quantité ou Prix unitaire. Chaque ligne représente une opération. La première ligne contient des en-têtes descriptifs.
     Évitons les colonnes sans nom, les lignes vides au milieu des données et les cellules fusionnées dans la zone de données.
 - id: f01-03-02-schema
-  type: schema
-  titre: Valider avec Entrée ou Tab
-  colonnes: 5
-  lignes: 4
-  etats:
-  - actif: B2
-    zone_nom: B2
-  - a: voix:0.3
-    formule: Liège
-    valeurs:
-      B2: Liège
-    hl: formule
-    note: Saisie d'un texte
-  - a: mot:entrée
-    actif: B3
-    zone_nom: B3
-    formule: ''
-    hl: zone_nom
-    note: 'Entrée : la sélection descend'
-  - a: mot:tab
-    actif: C2
-    zone_nom: C2
-    valeurs:
-      B2: Liège
-      C2: Stylo
-    note: 'Tab : la sélection avance vers la droite'
-  apres: 1.8
+  type: capture
+  source: f01-03-b2
+  images:
+  - source: f01-03-b2
+    a: 0
+  - source: f01-03-saisie
+    a: voix:0.3
+  - source: f01-03-entree
+    a: mot:entrée
+  - source: f01-03-tab
+    a: mot:tab
+  annotations:
+  - type: cadre
+    zone: f01-03-02-schema-fb
+    de: voix:0.3
+    a: mot:entrée
+    focus: true
+    etiquette: Saisie d'un texte
+    etiquette_pos:
+    - 700
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-03-02-schema-b3
+    de: mot:entrée
+    a: mot:tab
+    focus: true
+    etiquette: 'Entrée : la sélection descend'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-03-02-schema-c2
+    de: mot:tab
+    a: fin
+    focus: true
+    etiquette: 'Tab : la sélection avance vers la droite'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
   voix: Pour saisir une valeur, sélectionnons une cellule, tapons un texte, un nombre ou une date, puis validons avec Entrée.
     Tab valide également et avance vers la droite.
+  apres: 1.8
 - id: f01-03-03-03-saisie-en-cours
   type: capture
   source: c03_saisie_en_cours

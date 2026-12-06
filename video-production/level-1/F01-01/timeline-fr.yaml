@@ -9,6 +9,12 @@ nom_fichier: actu-basics-f01-01-fr-v01
 logo: ../brand/logo-dark-fr.png
 sources:
   interface: ../../../assets/01-interface-fr.webp.webp
+  f01-01-a1: ../prises/fr/f01-01-a1.jpg
+  f01-01-b3: ../prises/fr/f01-01-b3.jpg
+  f01-01-saisie-hello: ../prises/fr/f01-01-saisie-hello.jpg
+  f01-01-b4: ../prises/fr/f01-01-b4.jpg
+  f01-01-b3-hello: ../prises/fr/f01-01-b3-hello.jpg
+  f01-01-d5: ../prises/fr/f01-01-d5.jpg
 textes:
   prise_titre: PRISE EXCEL RÉELLE À INTÉGRER — non simulée
   prise_resultat: Ce que la prise doit montrer
@@ -122,6 +128,38 @@ geometrie:
   - 1110
   - 1914
   - 1135
+  f01-01-08-cap03-selection-b3-b3:
+  - 162
+  - 378
+  - 271
+  - 402
+  f01-01-08-cap03-selection-b3-nb: &id002
+  - 8
+  - 256
+  - 124
+  - 280
+  f01-01-10-cap04-saisie-bonjour-fb: &id001
+  - 250
+  - 256
+  - 1445
+  - 280
+  f01-01-10-cap04-saisie-bonjour-b4:
+  - 162
+  - 402
+  - 271
+  - 425
+  f01-01-11-cap05-barre-formule-bonjour-fb: *id001
+  f01-01-11-cap05-barre-formule-bonjour-b3:
+  - 162
+  - 378
+  - 271
+  - 402
+  f01-01-14-cap06-d5-d5:
+  - 380
+  - 425
+  - 489
+  - 449
+  f01-01-14-cap06-d5-nb: *id002
 sequences:
 - id: f01-01-00-titre
   type: titre
@@ -135,9 +173,9 @@ sequences:
   surtitre: BIENVENUE
   texte: Découvrir l'interface d'Excel
   detail: Parcours Excel · Actu-Basics
-  voix: Bienvenue dans le parcours Excel de la chaîne Actu-Basics ! C'est un plaisir de t'accompagner dans tes premiers pas. Dans
-    quelques minutes, tu sauras te repérer sur l'écran d'Excel et retrouver n'importe quelle cellule. C'est la base de tout
-    ce qui suit, alors installe-toi, on commence.
+  voix: Bienvenue dans le parcours Excel de la chaîne Actu-Basics ! C'est un plaisir de t'accompagner dans tes premiers pas.
+    Dans quelques minutes, tu sauras te repérer sur l'écran d'Excel et retrouver n'importe quelle cellule. C'est la base de
+    tout ce qui suit, alors installe-toi, on commence.
   apres: 0.8
 - id: f01-01-01-bienvenue
   type: capture
@@ -365,21 +403,40 @@ sequences:
     ancre: tl
     fleche: true
 - id: f01-01-08-cap03-selection-b3
-  type: schema
+  type: capture
+  source: f01-01-a1
+  images:
+  - source: f01-01-a1
+    a: 0
+  - source: f01-01-b3
+    a: mot:sélectionnons+0.4
+  annotations:
+  - type: cadre
+    zone: f01-01-08-cap03-selection-b3-b3
+    de: mot:sélectionnons+0.4
+    a: mot:affiche
+    focus: true
+    etiquette: Colonne B + ligne 3 = B3
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-01-08-cap03-selection-b3-nb
+    de: mot:affiche
+    a: fin
+    focus: true
+    etiquette: 'Zone de nom : B3'
+    etiquette_pos:
+    - 420
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
   voix: 'Sélectionnons B3 : la colonne B et la ligne 3 se croisent ici. La zone de nom affiche B3.'
-  titre: Sélectionner la cellule B3
-  etats:
-  - actif: A1
-    zone_nom: A1
-  - a: mot:sélectionnons+0.4
-    actif: B3
-    zone_nom: B3
-    colonne: B
-    ligne: 3
-    note: Colonne B + ligne 3 = B3
-  - a: mot:affiche
-    hl: zone_nom
-    note: La zone de nom affiche B3
+  apres: 1.8
 - id: f01-01-09-zone-nom-navigation
   type: capture
   source: interface
@@ -399,39 +456,70 @@ sequences:
     ancre: tl
     fleche: true
 - id: f01-01-10-cap04-saisie-bonjour
-  type: schema
+  type: capture
+  source: f01-01-b3
+  images:
+  - source: f01-01-b3
+    a: 0
+  - source: f01-01-saisie-hello
+    a: mot:saisissons+0.4
+  - source: f01-01-b4
+    a: mot:entrée+0.3
+  annotations:
+  - type: cadre
+    zone: f01-01-10-cap04-saisie-bonjour-fb
+    de: mot:saisissons+0.4
+    a: mot:entrée+0.3
+    focus: true
+    etiquette: 'Saisie en cours : Bonjour'
+    etiquette_pos:
+    - 700
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-01-10-cap04-saisie-bonjour-b4
+    de: mot:entrée+0.3
+    a: fin
+    focus: true
+    etiquette: 'Entrée : la sélection descend en B4'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
   voix: Saisissons Bonjour dans B3, puis validons avec Entrée. Excel déplace généralement la sélection vers la cellule suivante.
-  titre: Saisir Bonjour dans B3
-  etats:
-  - actif: B3
-    zone_nom: B3
-  - a: mot:saisissons+0.4
-    formule: Bonjour
-    valeurs:
-      B3: Bonjour
-    hl: formule
-    note: Saisie en cours
-  - a: mot:entrée
-    actif: B4
-    zone_nom: B4
-    formule: ''
-    hl: zone_nom
-    note: 'Entrée : la sélection descend en B4'
+  apres: 1.8
 - id: f01-01-11-cap05-barre-formule-bonjour
-  type: schema
+  type: capture
+  source: f01-01-b4
+  images:
+  - source: f01-01-b4
+    a: 0
+  - source: f01-01-b3-hello
+    a: mot:sélectionnons+0.4
+  annotations:
+  - type: cadre
+    zone: f01-01-11-cap05-barre-formule-bonjour-fb
+    de: mot:sélectionnons+0.4
+    a: fin
+    focus: true
+    etiquette: 'Bonjour : dans la cellule et dans la barre de formule'
+    etiquette_pos:
+    - 700
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-01-11-cap05-barre-formule-bonjour-b3
+    de: mot:sélectionnons+0.4
+    a: fin
+    focus: false
   voix: 'Sélectionnons de nouveau B3 : Bonjour apparaît dans la cellule et dans la barre de formule.'
-  titre: Relire le contenu de B3
-  etats:
-  - actif: B4
-    zone_nom: B4
-    valeurs:
-      B3: Bonjour
-  - a: mot:sélectionnons+0.4
-    actif: B3
-    zone_nom: B3
-    formule: Bonjour
-    hl: formule
-    note: 'Bonjour : dans la cellule et dans la barre de formule'
+  apres: 1.8
 - id: f01-01-12-onglets-barre-etat
   type: capture
   source: interface
@@ -469,19 +557,33 @@ sequences:
   duree_min: 6
   compte_a_rebours: true
 - id: f01-01-14-cap06-d5
-  type: schema
+  type: capture
+  source: f01-01-a1
+  images:
+  - source: f01-01-a1
+    a: 0
+  - source: f01-01-d5
+    a: 1.2
+  annotations:
+  - type: cadre
+    zone: f01-01-14-cap06-d5-d5
+    de: 1.2
+    a: fin
+    focus: false
+    etiquette: 'Zone de nom : D5'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-01-14-cap06-d5-nb
+    de: 1.2
+    a: fin
+    focus: true
   duree_min: 5.5
-  titre: 'Correction : D5'
-  etats:
-  - actif: A1
-    zone_nom: A1
-  - a: 1.2
-    actif: D5
-    zone_nom: D5
-    colonne: D
-    ligne: 5
-    hl: zone_nom
-    note: La zone de nom affiche D5
+  apres: 1.8
 - id: f01-01-15-recap
   type: capture
   source: interface

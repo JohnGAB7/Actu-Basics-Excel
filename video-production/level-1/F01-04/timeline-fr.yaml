@@ -1,8 +1,8 @@
 # Projet de montage éditable — F01-04 — édition FR.
 # Voix : copie exacte du script FR de F01-04-production-pack.md.
 # Images : vraies captures Excel des fiches (assets/screenshots/), montrées entières (charte Microsoft :
-# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sans capture sont des
-# schémas animés marqués « Schéma ». Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
+# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sont montrés par des
+# prises réelles faites dans Excel (prises/<langue>/). Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
 langue: fr
 nom_fichier: actu-basics-f01-04-fr-v01
 logo: ../brand/logo-dark-fr.png
@@ -10,6 +10,10 @@ sources:
   c04_liste_formats: ../../../assets/screenshots/excel-fr/04-liste-formats.png
   c04_format_cellule: ../../../assets/screenshots/excel-fr/04-format-cellule.png
   c04_valeur_affichage: ../../../assets/screenshots/excel-fr/04-valeur-affichage.png
+  f01-04-015: ../prises/fr/f01-04-015.jpg
+  f01-04-15pct: ../prises/fr/f01-04-15pct.jpg
+  f01-04-saisie5: ../prises/fr/f01-04-saisie5.jpg
+  f01-04-500pct: ../prises/fr/f01-04-500pct.jpg
 textes:
   prise_titre: PRISE EXCEL RÉELLE À INTÉGRER — non simulée
   prise_resultat: Ce que la prise doit montrer
@@ -68,6 +72,16 @@ geometrie:
   - 355
   - 708
   - 425
+  f01-04-01-schema-b2:
+  - 162
+  - 355
+  - 271
+  - 378
+  f01-04-03-schema-b5:
+  - 162
+  - 425
+  - 271
+  - 449
 sequences:
 - id: f01-04-00-titre
   type: titre
@@ -85,25 +99,42 @@ sequences:
     pourquoi, et éviter un piège qui surprend même des utilisateurs confirmés.
   apres: 0.8
 - id: f01-04-01-schema
-  type: schema
-  titre: Valeur stockée et affichage
-  colonnes: 4
-  lignes: 3
-  etats:
-  - actif: B2
-    zone_nom: B2
-    valeurs:
-      B2: 0,15
-    formule: 0,15
-  - a: mot:pourcentage
-    valeurs:
-      B2: 15 %
-    hl: formule
-    note: Affichage 15 % ; valeur stockée 0,15
-  apres: 1.8
+  type: capture
+  source: f01-04-015
+  images:
+  - source: f01-04-015
+    a: 0
+  - source: f01-04-15pct
+    a: mot:pourcentage
+  annotations:
+  - type: cadre
+    zone: f01-04-01-schema-b2
+    de: 0.4
+    a: mot:pourcentage
+    focus: true
+    etiquette: 'Valeur : 0,15'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-04-01-schema-b2
+    de: mot:pourcentage
+    a: fin
+    focus: true
+    etiquette: 'Format Pourcentage : 15 %'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
   voix: Dans Excel, la valeur stockée dans une cellule et son affichage sont deux choses différentes. La valeur numérique
     0,15 peut apparaître comme 0,15 ou comme 15 % avec le format Pourcentage. Le format modifie la présentation, pas automatiquement
     la valeur stockée.
+  apres: 1.8
 - id: f01-04-02-04-liste-formats
   type: capture
   source: c04_liste_formats
@@ -147,26 +178,43 @@ sequences:
     taille: 30
   voix: Les formats courants sont Standard, Nombre, Monétaire, Pourcentage, Date et Texte.
 - id: f01-04-03-schema
-  type: schema
-  titre: Le piège du pourcentage
-  colonnes: 4
-  lignes: 3
-  etats:
-  - actif: B2
-    zone_nom: B2
-  - a: mot:saisissons
-    formule: '5'
-    valeurs:
-      B2: '5'
-    hl: formule
-    note: 'Saisie : 5'
-  - a: mot:affiche
-    valeurs:
-      B2: 500 %
-    note: 'Format Pourcentage : 500 %'
-  apres: 1.8
+  type: capture
+  source: f01-04-15pct
+  images:
+  - source: f01-04-15pct
+    a: 0
+  - source: f01-04-saisie5
+    a: mot:saisissons
+  - source: f01-04-500pct
+    a: mot:affiche
+  annotations:
+  - type: cadre
+    zone: f01-04-03-schema-b5
+    de: mot:saisissons
+    a: mot:affiche
+    focus: true
+    etiquette: 'Saisie : 5'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-04-03-schema-b5
+    de: mot:affiche
+    a: fin
+    focus: true
+    etiquette: 'Format Pourcentage : 500 %'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
   voix: 'Attention au piège du pourcentage : une remise de 5 % correspond généralement à 0,05. Si nous saisissons 5 puis appliquons
     le format Pourcentage, Excel affiche 500 %.'
+  apres: 1.8
 - id: f01-04-04-04-format-cellule
   type: capture
   source: c04_format_cellule

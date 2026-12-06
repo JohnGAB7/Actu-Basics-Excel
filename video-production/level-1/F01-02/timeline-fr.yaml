@@ -1,14 +1,17 @@
 # Projet de montage éditable — F01-02 — édition FR.
 # Voix : copie exacte du script FR de F01-02-production-pack.md.
 # Images : vraies captures Excel des fiches (assets/screenshots/), montrées entières (charte Microsoft :
-# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sans capture sont des
-# schémas animés marqués « Schéma ». Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
+# ni recadrage ni zoom) ; repères repris de data/study-sheet-shots.json. Les gestes sont montrés par des
+# prises réelles faites dans Excel (prises/<langue>/). Rendu : python3 ../tools/montage.py timeline-xx.yaml --sortie DOSSIER --voix DOSSIER
 langue: fr
 nom_fichier: actu-basics-f01-02-fr-v01
 logo: ../brand/logo-dark-fr.png
 sources:
   interface: ../../../assets/01-interface-fr.webp.webp
   c02_structure: ../../../assets/screenshots/excel-fr/02-structure.png
+  f01-02-a1: ../prises/fr/f01-02-a1.jpg
+  f01-02-a1b2: ../prises/fr/f01-02-a1b2.jpg
+  f01-02-a1g10: ../prises/fr/f01-02-a1g10.jpg
 textes:
   prise_titre: PRISE EXCEL RÉELLE À INTÉGRER — non simulée
   prise_resultat: Ce que la prise doit montrer
@@ -62,6 +65,21 @@ geometrie:
   - 331
   - 272
   - 378
+  f01-02-06-schema-r:
+  - 53
+  - 331
+  - 271
+  - 378
+  f01-02-06-schema-nb:
+  - 8
+  - 256
+  - 124
+  - 280
+  f01-02-08-schema-r:
+  - 53
+  - 331
+  - 817
+  - 567
 sequences:
 - id: f01-02-00-titre
   type: titre
@@ -208,24 +226,40 @@ sequences:
     taille: 30
   voix: 'Construisons un mini-tableau : A1 Produit, B1 Quantité, A2 Cahier, B2 12.'
 - id: f01-02-06-schema
-  type: schema
-  titre: Sélectionner A1:B2
-  colonnes: 5
-  lignes: 4
-  etats:
-  - actif: A1
-    zone_nom: A1
-    valeurs:
-      A1: Produit
-      B1: Quantité
-      A2: Cahier
-      B2: '12'
-  - a: voix:0.25
-    selection: A1:B2
-    note: 'Plage A1:B2 : 2 colonnes × 2 lignes ; la zone de nom affiche A1'
-    hl: zone_nom
-  apres: 1.8
+  type: capture
+  source: f01-02-a1
+  images:
+  - source: f01-02-a1
+    a: 0
+  - source: f01-02-a1b2
+    a: voix:0.25
+  annotations:
+  - type: cadre
+    zone: f01-02-06-schema-r
+    de: voix:0.25
+    a: voix:0.6
+    focus: true
+    etiquette: 'A1:B2 : 2 colonnes × 2 lignes'
+    etiquette_pos:
+    - 860
+    - 560
+    ancre: ml
+    fleche: true
+    taille: 30
+  - type: cadre
+    zone: f01-02-06-schema-nb
+    de: voix:0.6
+    a: fin
+    focus: true
+    etiquette: 'Zone de nom : cellule active A1'
+    etiquette_pos:
+    - 420
+    - 470
+    ancre: ml
+    fleche: true
+    taille: 30
   voix: Sélectionnons A1:B2 et observons la plage dans la zone de nom.
+  apres: 1.8
 - id: f01-02-07-02-structure
   type: capture
   source: c02_structure
@@ -243,22 +277,29 @@ sequences:
     taille: 30
   voix: Ajoutons une feuille avec le bouton plus et renommons-la Synthèse.
 - id: f01-02-08-schema
-  type: schema
-  titre: La plage A1:G10
-  colonnes: 7
-  lignes: 10
-  largeur_cellule: 150
-  hauteur_cellule: 52
-  barre_formule: false
-  etats:
-  - actif: A1
-    zone_nom: A1
-  - a: voix:0.15
-    selection: A1:G10
-    note: 7 colonnes × 10 lignes = 70 cellules
-  apres: 1.8
+  type: capture
+  source: f01-02-a1
+  images:
+  - source: f01-02-a1
+    a: 0
+  - source: f01-02-a1g10
+    a: voix:0.15
+  annotations:
+  - type: cadre
+    zone: f01-02-08-schema-r
+    de: voix:0.15
+    a: fin
+    focus: true
+    etiquette: 7 colonnes × 10 lignes = 70 cellules
+    etiquette_pos:
+    - 860
+    - 640
+    ancre: ml
+    fleche: true
+    taille: 30
   voix: Pour pratiquer, sélectionnons A1:G10. La première cellule est A1, la dernière G10 ; la plage contient sept colonnes
     et dix lignes, soit soixante-dix cellules.
+  apres: 1.8
 - id: f01-02-99-fin
   type: fin
   texte: Poursuivez avec la leçon F01-02 et son exercice.

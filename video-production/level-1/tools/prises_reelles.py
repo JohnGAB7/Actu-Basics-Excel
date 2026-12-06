@@ -12,13 +12,27 @@ import yaml
 COLS = "ABCDEFGHIJ"
 
 
+# Géométrie de la grille selon la langue d'Excel (la police par défaut diffère : colonnes plus larges en FR).
+GEO = {
+    "en": dict(x0=50, w=79, y0=333, h=24.3, nb=[8, 258, 124, 282], fb=[250, 258, 1445, 282]),
+    "fr": dict(x0=53, w=109.1, y0=331, h=23.6, nb=[8, 256, 124, 280], fb=[250, 256, 1445, 280]),
+}
+G = GEO["en"]
+
+
+def langue(L):
+    global G, NB, FB
+    G = GEO[L]
+    NB, FB = G["nb"], G["fb"]
+
+
 def col(c):
     i = COLS.index(c)
-    return 50 + 79 * i, 50 + 79 * (i + 1)
+    return G["x0"] + G["w"] * i, G["x0"] + G["w"] * (i + 1)
 
 
 def row(r):
-    return 333 + 24.3 * (r - 1), 333 + 24.3 * r
+    return G["y0"] + G["h"] * (r - 1), G["y0"] + G["h"] * r
 
 
 def cell(ref):
@@ -29,8 +43,7 @@ def cell(ref):
     return [round(x0), round(y0), round(x1), round(y1)]
 
 
-NB = [8, 258, 124, 282]
-FB = [250, 258, 1445, 282]
+NB, FB = G["nb"], G["fb"]
 
 T = {
     "en": dict(nb="Name Box", fb="Formula bar"),
@@ -113,8 +126,8 @@ def specs(L):
             images=[("f01-06-e2", 0), ("f01-06-f2", "mot:f2")],
             zones={"h": cell("C1:I2"), "fb": FB, "ef": cell("E2:F2")},
             ann=[cadre("h", 0.4, "mot:e2", "Quantity · Price · Gross · With rate · Rate" if en else "Quantité · Prix · Brut · Avec taux · Taux", pos=(700, 520)),
-                 cadre("fb", "mot:e2", "mot:f2", "E2: =C2*D2", pos=(700, 470)),
-                 cadre("fb", "mot:f2", "mot:is" if en else "mot:vaut", "F2: =E2*(1+$I$2)", pos=(700, 470)),
+                 cadre("fb", "mot:e2", "mot:f2", "E2: =C2*D2" if en else "E2 : =C2*D2", pos=(700, 470)),
+                 cadre("fb", "mot:f2", "mot:is" if en else "mot:vaut", "F2: =E2*(1+$I$2)" if en else "F2 : =E2*(1+$I$2)", pos=(700, 470)),
                  cadre("ef", "mot:is" if en else "mot:vaut", "fin", "E2 = 58.80 · F2 = 64.68" if en else "E2 = 58,80 · F2 = 64,68", pos=(700, 520))]),
     }
 
@@ -124,6 +137,7 @@ def main(path):
     L = re.search(r"timeline-(\w+)\.yaml", p.name).group(1)
     head = "".join(l for l in p.read_text(encoding="utf-8").splitlines(True) if l.startswith("#"))
     tl = yaml.safe_load(p.read_text(encoding="utf-8"))
+    langue(L)
     sp = specs(L)
     n = 0
     for i, s in enumerate(tl["sequences"]):
