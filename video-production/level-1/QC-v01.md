@@ -17,8 +17,8 @@ Microsoft. » sur l'écran de fin. Chaque vidéo commence par une séquence d'ac
 | actu-basics-f01-04-en-v01.mp4 | 1 min 31 s | 1920×1080 H.264 / AAC 48 kHz | -16.8 LUFS | 18 | 2 | conforme | vérifiée conforme (visionnée par John) | oui (6/12/2026) |
 | actu-basics-f01-04-fr-v01.mp4 | 1 min 35 s | 1920×1080 H.264 / AAC 48 kHz | -17.1 LUFS | 21 | 2 | conforme | vérifiée conforme (visionnée par John) | oui (6/12/2026) |
 | actu-basics-f01-05-en-v01.mp4 | 1 min 25 s | 1920×1080 H.264 / AAC 48 kHz | -17.0 LUFS | 20 | 1 | conforme | vérifiée conforme (visionnée par John) | oui (6/12/2026) |
-| actu-basics-f01-05-fr-v01.mp4 | 1 min 30 s | 1920×1080 H.264 / AAC 48 kHz | -17.0 LUFS | 23 | 1 | conforme | anomalie constatée | non |
-| actu-basics-f01-06-en-v01.mp4 | 2 min 07 s | 1920×1080 H.264 / AAC 48 kHz | -17.0 LUFS | 25 | 1 | conforme | anomalie constatée | non |
+| actu-basics-f01-05-fr-v01.mp4 | 1 min 30 s | 1920×1080 H.264 / AAC 48 kHz | -17.0 LUFS | 23 | 1 | conforme | laissée telle quelle par décision de John (6/12/2026) | oui (6/12/2026) |
+| actu-basics-f01-06-en-v01.mp4 | 2 min 07 s | 1920×1080 H.264 / AAC 48 kHz | -17.0 LUFS | 25 | 1 | conforme | laissée telle quelle par décision de John (6/12/2026) | oui (6/12/2026) |
 | actu-basics-f01-06-fr-v01.mp4 | 2 min 03 s | 1920×1080 H.264 / AAC 48 kHz | -17.0 LUFS | 26 | 1 | conforme | vérifiée conforme (visionnée par John) | oui (6/12/2026) |
 | actu-basics-f01-07-en-v01.mp4 | 1 min 49 s | 1920×1080 H.264 / AAC 48 kHz | -16.7 LUFS | 24 | 0 | conforme | vérifiée conforme (visionnée par John) | oui (6/12/2026) |
 | actu-basics-f01-07-fr-v01.mp4 | 1 min 52 s | 1920×1080 H.264 / AAC 48 kHz | -16.8 LUFS | 27 | 0 | conforme | vérifiée conforme (visionnée par John) | oui (6/12/2026) |

@@ -131,3 +131,7 @@ le nom d'onglet `Donnees`. Corrections :
   page Pratique et documentation alignés ;
 - F01-03 FR : « dans la feuille Ventes » ; F01-03 EN : « on the Sales worksheet, find the Liège and Pen row » ;
 - projet Niveau 1 : `Synthese` → `Synthèse`.
+
+## 14. Décision de John (6/12/2026)
+
+F01-05 FR (vouvoiement) et F01-06 EN (onglet « Calculs ») restent tels quels. Les 14 vidéos v01 sont validées par John.
