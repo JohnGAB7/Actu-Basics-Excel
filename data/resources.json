@@ -190,7 +190,8 @@
       },
       "format": "XLSX",
       "path": "exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx",
-      "action": "download"
+      "action": "download",
+      "guide_href": "./pratique.html"
     },
     {
       "id": "video-foundations",
