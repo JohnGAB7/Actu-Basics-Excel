@@ -128,7 +128,7 @@ def specs(L):
             ann=[cadre("h", 0.4, "mot:e2", "Quantity · Price · Gross · With rate · Rate" if en else "Quantité · Prix · Brut · Avec taux · Taux", pos=(700, 520)),
                  cadre("fb", "mot:e2", "mot:f2", "E2: =C2*D2" if en else "E2 : =C2*D2", pos=(700, 470)),
                  cadre("fb", "mot:f2", "mot:is" if en else "mot:vaut", "F2: =E2*(1+$I$2)" if en else "F2 : =E2*(1+$I$2)", pos=(700, 470)),
-                 cadre("ef", "mot:is" if en else "mot:vaut", "fin", "E2 = 58.80 · F2 = 64.68" if en else "E2 = 58,80 · F2 = 64,68", pos=(700, 520))]),
+                 cadre("ef", "mot:is" if en else "mot:vaut", "fin", "E2 = €58.80 · F2 = €64.68" if en else "E2 = 58,80 € · F2 = 64,68 €", pos=(700, 520))]),
     }
 
 
