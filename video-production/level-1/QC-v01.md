@@ -12,8 +12,8 @@ Microsoft. » sur l'écran de fin. Chaque vidéo commence par une séquence d'ac
 | actu-basics-f01-01-fr-v01.mp4 | 2 min 13 s | 1920×1080 H.264 / AAC 48 kHz | -17.2 LUFS | 27 | 4 | conforme | à vérifier | non |
 | actu-basics-f01-02-en-v01.mp4 | 1 min 33 s | 1920×1080 H.264 / AAC 48 kHz | -16.5 LUFS | 21 | 2 | conforme | à vérifier | non |
 | actu-basics-f01-02-fr-v01.mp4 | 1 min 36 s | 1920×1080 H.264 / AAC 48 kHz | -17.1 LUFS | 21 | 2 | conforme | à vérifier | non |
-| actu-basics-f01-03-en-v01.mp4 | 1 min 33 s | 1920×1080 H.264 / AAC 48 kHz | -16.8 LUFS | 23 | 1 | conforme | anomalie constatée | non |
-| actu-basics-f01-03-fr-v01.mp4 | 1 min 37 s | 1920×1080 H.264 / AAC 48 kHz | -16.9 LUFS | 26 | 1 | conforme | anomalie constatée | non |
+| actu-basics-f01-03-en-v01.mp4 | 1 min 33 s | 1920×1080 H.264 / AAC 48 kHz | -16.9 LUFS | 23 | 1 | conforme | vérifiée conforme (rendu 47668522064, narration « Sales worksheet ») | oui (6/12/2026) |
+| actu-basics-f01-03-fr-v01.mp4 | 1 min 37 s | 1920×1080 H.264 / AAC 48 kHz | -16.9 LUFS | 26 | 1 | conforme | vérifiée conforme (rendu 47668522064, narration « feuille Ventes ») | oui (6/12/2026) |
 | actu-basics-f01-04-en-v01.mp4 | 1 min 31 s | 1920×1080 H.264 / AAC 48 kHz | -16.8 LUFS | 18 | 2 | conforme | à vérifier | non |
 | actu-basics-f01-04-fr-v01.mp4 | 1 min 35 s | 1920×1080 H.264 / AAC 48 kHz | -17.1 LUFS | 21 | 2 | conforme | à vérifier | non |
 | actu-basics-f01-05-en-v01.mp4 | 1 min 25 s | 1920×1080 H.264 / AAC 48 kHz | -17.0 LUFS | 20 | 1 | conforme | à vérifier | non |
