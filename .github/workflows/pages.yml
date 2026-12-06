@@ -29,12 +29,13 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Prepare static website
         run: |
+          npm install --no-audit --no-fund
+          npm run build
           mkdir -p _site
           cp index.html index-en.html parcours.html parcours-en.html fondations.html fondations-en.html bibliotheque.html bibliotheque-en.html laboratoires.html laboratoires-en.html studio.html studio-en.html robots.txt sitemap.xml _site/
           cp -R assets data courses exercises projects fiches _site/
-          npm install --no-audit --no-fund
-          npm run build
           cp -R dist/. _site/
+          node scripts/prerender_english.mjs --root _site
           touch _site/.nojekyll
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
