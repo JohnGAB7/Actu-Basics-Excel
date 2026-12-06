@@ -23,7 +23,7 @@ Une remise de 5 % correspond généralement à la valeur numérique 0,05. Si tu 
 
 ## 4. Démonstration
 
-Dans la feuille Donnees :
+Dans la feuille Ventes :
 1. Sélectionne la colonne A et applique un format de date.
 2. Sélectionne la colonne E et applique un format monétaire en euros.
 3. Sélectionne la colonne F et applique le format Pourcentage.

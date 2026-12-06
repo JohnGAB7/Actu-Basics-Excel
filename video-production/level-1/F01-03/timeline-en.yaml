@@ -281,7 +281,7 @@ sequences:
     ancre: ml
     fleche: true
     taille: 30
-  voix: 'Let''s practise: on the Donnees worksheet, find the Liège and Stylo row. Its quantity is 45. Temporarily change it
+  voix: 'Let''s practise: on the Sales worksheet, find the Liège and Pen row. Its quantity is 45. Temporarily change it
     to 46, then press Ctrl+Z.'
 - id: f01-03-06-03-annuler
   type: capture

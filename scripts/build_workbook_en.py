@@ -20,8 +20,8 @@ EN_BOOK = ROOT / "exercises/workbooks/Actu-Basics-Excel-Level1.xlsx"
 FR_CSV = ROOT / "exercises/datasets/ventes_fictives.csv"
 EN_CSV = ROOT / "exercises/datasets/sales_fictional.csv"
 
-SHEETS = {"Lisez-moi": "Read me", "Donnees": "Sales", "Calculs": "Calculations", "Exercices": "Exercises",
-          "Corrige": "Solutions"}
+SHEETS = {"Lisez-moi": "Read me", "Ventes": "Sales", "Calculs": "Calculations", "Exercices": "Exercises",
+          "Corrigé": "Solutions"}
 
 WORDS = {  # valeurs des données
     "Bruxelles": "Brussels", "Liège": "Liège", "Namur": "Namur", "Charleroi": "Charleroi",
@@ -48,7 +48,7 @@ TEXT = {
         "A10": "Compatibility",
         "B10": "Designed for macro-free Excel .xlsx. Display formats may vary with your regional settings.",
     },
-    "Donnees": {
+    "Ventes": {
         "A1": "Date", "B1": "Branch", "C1": "Product", "D1": "Quantity", "E1": "Unit price (€)",
         "F1": "Discount (%)", "G1": "Sales rep",
     },
@@ -75,7 +75,7 @@ TEXT = {
         "C12": "In Calculations!F2, calculate the amount increased by the rate in I2 with an absolute reference.",
         "C13": "Save an .xlsx copy with a clear name and check the print preview.",
     },
-    "Corrige": {
+    "Corrigé": {
         "A1": "EXPLAINED SOLUTIONS — LEVEL 1",
         "A2": "Open this sheet after trying the exercises.",
         "A4": "No.", "B4": "Expected answer / result", "C4": "Explanation",
@@ -96,7 +96,7 @@ TEXT = {
     },
 }
 
-CSV_HEADERS = {"Date": "Date", "Agence": "Branch", "Produit": "Product", "Quantite": "Quantity",
+CSV_HEADERS = {"Date": "Date", "Agence": "Branch", "Produit": "Product", "Quantité": "Quantity",
                "Prix unitaire (€)": "Unit price (€)", "Remise (%)": "Discount (%)", "Commercial": "Sales rep"}
 
 
@@ -106,7 +106,7 @@ def build_book():
         fr = ws.title
         for ref, value in TEXT.get(fr, {}).items():
             ws[ref].value = value
-        if fr in ("Donnees", "Calculs"):
+        if fr in ("Ventes", "Calculs"):
             for row in ws.iter_rows(min_row=2, max_row=10):
                 for c in row:
                     if isinstance(c.value, str) and c.value in WORDS:
@@ -119,7 +119,7 @@ def build_book():
     for ws in wb.worksheets:
         for row in ws.iter_rows():
             for c in row:
-                if isinstance(c.value, str) and any(w in c.value.replace("Liège", "") for w in ("Donnees", "Calculs", "Corrige", "Stylo",
+                if isinstance(c.value, str) and any(w in c.value.replace("Liège", "") for w in ("Ventes", "Calculs", "Corrigé", "Stylo",
                                                                             "Cahier", "Agence", "é", "è", "à ")):
                     leftovers.append(f"{ws.title}!{c.coordinate}: {c.value[:60]}")
     if leftovers:
@@ -135,7 +135,7 @@ def build_csv():
     for r in rows:
         d, m, y = r["Date"].split("/")
         w.writerow([f"{y}-{m}-{d}", WORDS.get(r["Agence"], r["Agence"]), WORDS.get(r["Produit"], r["Produit"]),
-                    r["Quantite"], r["Prix unitaire (€)"], r["Remise (%)"], r["Commercial"]])
+                    r["Quantité"], r["Prix unitaire (€)"], r["Remise (%)"], r["Commercial"]])
     return out.getvalue()
 
 

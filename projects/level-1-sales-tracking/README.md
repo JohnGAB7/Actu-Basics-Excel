@@ -17,7 +17,7 @@ Une petite entreprise souhaite organiser un relevé de ventes de fournitures de 
 ### Travail demandé
 
 1. Créer une copie de travail et conserver les données sources.
-2. Créer une feuille `Donnees` avec les sept colonnes d'origine et les neuf observations.
+2. Créer une feuille `Ventes` avec les sept colonnes d'origine et les neuf observations.
 3. Vérifier les en-têtes, les types de données et l'absence de lignes vides internes.
 4. Convertir la plage en tableau Excel, activer les filtres et figer la ligne d'en-tête.
 5. Appliquer les formats : date, euro pour le prix unitaire et pourcentage pour la remise.
@@ -25,7 +25,7 @@ Une petite entreprise souhaite organiser un relevé de ventes de fournitures de 
 7. Créer une feuille `Calculs` avec les colonnes : Date, Agence, Produit, Quantité, Prix unitaire, Remise, Montant brut et Montant net.
 8. En G2, calculer le montant brut avec `=D2*E2`. En H2, calculer le montant net après remise avec `=G2*(1-F2)`.
 9. Recopier les deux formules jusqu'à la dernière observation et vérifier que les références relatives s'adaptent à chaque ligne.
-10. Créer une feuille `Lisez-moi` ou `Synthese` décrivant l'objectif, les feuilles, les unités et les hypothèses.
+10. Créer une feuille `Lisez-moi` ou `Synthèse` décrivant l'objectif, les feuilles, les unités et les hypothèses.
 11. Enregistrer une copie au format `.xlsx`, puis contrôler l'aperçu avant impression.
 
 ### Résultats de contrôle
@@ -42,7 +42,7 @@ Les montants sont calculés à partir des quantités, prix unitaires et remises 
 
 ### Livrables
 
-- Un classeur `.xlsx` final avec au minimum les feuilles `Lisez-moi`, `Donnees` et `Calculs`.
+- Un classeur `.xlsx` final avec au minimum les feuilles `Lisez-moi`, `Ventes` et `Calculs`.
 - Une présentation lisible et une zone d'impression contrôlée.
 - Une courte explication des formules utilisées et des contrôles réalisés.
 

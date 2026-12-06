@@ -472,7 +472,7 @@ def check_workbook_and_dataset() -> None:
                 package_rel_ns = {"p": "http://schemas.openxmlformats.org/package/2006/relationships"}
                 sheet_nodes = xml.findall(".//m:sheet", ns)
                 sheets = {node.attrib.get("name") for node in sheet_nodes}
-                expected = {"Lisez-moi", "Donnees", "Calculs", "Exercices", "Corrige"}
+                expected = {"Lisez-moi", "Ventes", "Calculs", "Exercices", "Corrigé"}
                 if sheets != expected:
                     fail(f"Feuilles XLSX inattendues : {sorted(sheets)}")
                 relationships = ET.fromstring(archive.read("xl/_rels/workbook.xml.rels"))
@@ -529,7 +529,7 @@ def check_workbook_and_dataset() -> None:
             records = list(csv.DictReader(stream))
         if len(records) != 9:
             fail(f"Le jeu de données doit contenir exactement 9 observations (actuellement {len(records)}).")
-        required = {"Date", "Agence", "Produit", "Quantite", "Prix unitaire (€)", "Remise (%)", "Commercial"}
+        required = {"Date", "Agence", "Produit", "Quantité", "Prix unitaire (€)", "Remise (%)", "Commercial"}
         if not records or not required.issubset(records[0]):
             fail("Les colonnes du jeu de données ne correspondent pas au brief du projet de Niveau 1.")
             return
@@ -540,7 +540,7 @@ def check_workbook_and_dataset() -> None:
         ]
         for index, (expected_gross, expected_net) in enumerate(expected_checks):
             row = records[index]
-            quantity = Decimal(row["Quantite"])
+            quantity = Decimal(row["Quantité"])
             unit_price = Decimal(row["Prix unitaire (€)"])
             discount = Decimal(row["Remise (%)"].replace("%", "").replace(",", ".")) / Decimal("100")
             gross = (quantity * unit_price).quantize(Decimal("0.01"))

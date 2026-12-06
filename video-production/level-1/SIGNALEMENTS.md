@@ -119,3 +119,15 @@ Narration comparée à l'image des vidéos en ligne (run 47637442790). Aucune co
   Les noms suivent les captures anglaises (onglet Sales). Le classeur français garde l'onglet `Donnees` alors que
   ses captures montrent `Ventes` : à trancher.
 - Les autres vidéos restent « à vérifier » jusqu'à un visionnage complet ; aucune n'est validée éditorialement.
+
+## 13. Accents et orthographe (6/12/2026, demande de JG)
+
+JG : les mots sans accent (« Donnees ») sont mal lus par la voix off. Relevé automatique (dictionnaire français)
+des narrations, sous-titres, leçons, fiches, classeur et CSV français. Les narrations sont accentuées partout, sauf
+le nom d'onglet `Donnees`. Corrections :
+
+- classeur français : onglets `Donnees` → `Ventes` (nom visible dans les captures), `Corrige` → `Corrigé` ;
+  en-tête `Quantite` → `Quantité` (classeur et `ventes_fictives.csv`) ; textes du classeur, leçons, fiches,
+  page Pratique et documentation alignés ;
+- F01-03 FR : « dans la feuille Ventes » ; F01-03 EN : « on the Sales worksheet, find the Liège and Pen row » ;
+- projet Niveau 1 : `Synthese` → `Synthèse`.

@@ -133,7 +133,7 @@ La bibliothèque pédagogique est alimentée par `data/resources.json`. Les leç
 
 Les liens Markdown relatifs sont résolus depuis le fichier source afin que les références vers les données, cours et documentation restent correctes sur GitHub Pages. Les laboratoires interactifs restent accessibles depuis la bibliothèque et depuis leur page dédiée.
 
-Le classeur `exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx` est présent dans le dépôt et proposé en téléchargement depuis la bibliothèque. Il contient les feuilles Lisez-moi, Donnees, Calculs, Exercices et Corrige. Le fichier a été ouvert et relu avec une bibliothèque XLSX ; les tests dans Excel Desktop et Excel Web restent à effectuer.
+Le classeur `exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx` est présent dans le dépôt et proposé en téléchargement depuis la bibliothèque. Il contient les feuilles Lisez-moi, Ventes, Calculs, Exercices et Corrigé. Le fichier a été ouvert et relu avec une bibliothèque XLSX ; les tests dans Excel Desktop et Excel Web restent à effectuer.
 
 ## Publication GitHub Pages
 
@@ -365,7 +365,7 @@ La direction produit est désormais confirmée : Actu-Basics enseigne Excel et g
 ### Audit et exactitude pédagogique
 - Les sept ateliers intégrés existent déjà ; ils sont conservés et réutilisés, plutôt que de créer un second moteur d'exercices.
 - L'atelier 03 est une simulation de compréhension et ne modifie pas le classeur XLSX. Son feedback le précise désormais et renvoie à la vraie manipulation dans Excel.
-- Le classeur contient les feuilles Lisez-moi, Donnees, Calculs, Exercices et Corrige. Les tests d'ouverture réelle dans Excel Desktop et Excel pour le Web restent à effectuer.
+- Le classeur contient les feuilles Lisez-moi, Ventes, Calculs, Exercices et Corrigé. Les tests d'ouverture réelle dans Excel Desktop et Excel pour le Web restent à effectuer.
 - La QA navigateur de la nouvelle navigation et des deux versions linguistiques reste à effectuer après CI et déploiement.
 
 ### Portée de cette étape
