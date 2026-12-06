@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101d2d">
+  <meta name="description" content="An interactive spreadsheet to practise Excel formulas in your browser.">
+  <title>Excel Studio — Actu-Basics</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png">
+  <link rel="canonical" href="https://johngab7.github.io/Actu-Basics-Excel/studio-en.html"><link rel="alternate" hreflang="fr" href="https://johngab7.github.io/Actu-Basics-Excel/studio.html"><link rel="alternate" hreflang="en" href="https://johngab7.github.io/Actu-Basics-Excel/studio-en.html"><link rel="alternate" hreflang="x-default" href="https://johngab7.github.io/Actu-Basics-Excel/studio.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Actu-Basics Excel">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:title" content="Excel Studio — Actu-Basics">
+  <meta property="og:description" content="An interactive spreadsheet to practise Excel formulas in your browser.">
+  <meta property="og:url" content="https://johngab7.github.io/Actu-Basics-Excel/studio-en.html">
+  <meta property="og:image" content="https://johngab7.github.io/Actu-Basics-Excel/assets/brand/partage-logo-light.jpg">
+  <meta property="og:image:width" content="600">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="Logo ACTU-BASICS : Éveiller par les chiffres.">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="studio-page" data-lang-default="en">
+  <header class="studio-header">
+    <a class="studio-brand" href="./index.html" aria-label="Actu-Basics Excel — Accueil"><img class="studio-logo" src="./assets/brand/logo-dark.webp" width="40" height="40" alt="ACTU-BASICS"><span>actu-basics <small>EXCEL</small></span></a>
+    <nav class="studio-nav" aria-label="Navigation principale" data-aria-fr="Navigation principale" data-aria-en="Main navigation">
+      <a href="./index.html" data-fr="Accueil" data-en="Home">Accueil</a><a class="current" href="./studio.html">Excel Studio</a>
+      <details class="studio-explore"><summary data-fr="Explorer" data-en="Explore">Explorer</summary><div><a href="./parcours.html" data-fr="Parcours" data-en="Learning path">Parcours</a><a href="./bibliotheque.html" data-fr="Bibliothèque" data-en="Library">Bibliothèque</a></div></details>
+    </nav>
+    <div class="studio-header-actions"><button id="languageToggle" class="language-toggle" type="button" aria-label="Switch language">EN</button><a class="studio-exit" href="./index.html"><span data-fr="Quitter le Studio" data-en="Exit Studio">Quitter le Studio</span> <span>↗</span></a></div>
+  </header>
+  <main class="studio-main">
+    <section class="studio-intro"><div>
+      <p class="studio-eyebrow" data-fr="ESPACE DE PRATIQUE INTERACTIF" data-en="INTERACTIVE PRACTICE SPACE">ESPACE DE PRATIQUE INTERACTIF</p>
+      <h1 data-fr="Excel Studio<span>.</span>" data-en="Excel Studio<span>.</span>">Excel Studio<span>.</span></h1>
+      <p data-fr="Un vrai tableur dans votre navigateur. Saisissez des données, écrivez vos formules et observez les résultats se recalculer." data-en="A real spreadsheet in your browser. Enter data, write formulas and watch results recalculate.">Un vrai tableur dans votre navigateur. Saisissez des données, écrivez vos formules et observez les résultats se recalculer.</p>
+    </div><div class="studio-actions">
+      <button id="saveWorkbook" class="save-button" type="button">↥ <span data-fr="Sauvegarder" data-en="Save">Sauvegarder</span></button>
+      <button id="resetWorkbook" class="reset-button" type="button"><span data-fr="Réinitialiser l’exemple" data-en="Reset example">Réinitialiser l’exemple</span></button>
+    </div></section>
+    <section class="studio-learning-bar" aria-label="Consigne d’apprentissage" data-aria-fr="Consigne d’apprentissage" data-aria-en="Learning prompt">
+      <div class="learning-icon">✳</div><div class="learning-copy">
+        <strong data-fr="Essayez maintenant" data-en="Try it now">Essayez maintenant</strong>
+        <span data-fr="Dans la feuille Ventes, modifiez une quantité ou un prix. Les formules de la colonne Total se recalculent automatiquement. Vous pouvez aussi saisir =B2*C2 dans une cellule vide." data-en="In the Sales sheet, change a quantity or price. Formulas in the Total column recalculate automatically. You can also enter =B2*C2 in an empty cell.">Dans la feuille Ventes, modifiez une quantité ou un prix. Les formules de la colonne Total se recalculent automatiquement. Vous pouvez aussi saisir =B2*C2 dans une cellule vide.</span>
+      </div><div class="formula-hints"><code>=B2*C2</code><code>=SUM(D2:D4)</code><code>=AVERAGE(D2:D4)</code></div>
+    </section>
+    <section class="studio-workspace" aria-label="Éditeur de tableur" data-aria-fr="Éditeur de tableur" data-aria-en="Spreadsheet editor">
+      <div class="workspace-topline"><div><span class="live-dot"></span><span data-fr="CLASSEUR ACTIF" data-en="ACTIVE WORKBOOK">CLASSEUR ACTIF</span><b id="workbookTitle" data-fr="Actu-Basics — Classeur de pratique" data-en="Actu-Basics — Practice workbook">Actu-Basics — Classeur de pratique</b></div>
+        <span class="local-note" id="saveStatus" role="status" aria-live="polite">Classeur en cours de chargement…</span>
+      </div>
+      <div id="univer-container" aria-label="Tableur interactif"><div class="studio-loading" data-fr="Chargement du tableur…" data-en="Loading spreadsheet…">Chargement du tableur…</div></div>
+    </section>
+    <section class="studio-bottom-grid">
+      <article class="studio-tip"><span class="studio-card-kicker" data-fr="LES BONS RÉFLEXES" data-en="GOOD HABITS">LES BONS RÉFLEXES</span>
+        <h2 data-fr="Une formule commence par =" data-en="A formula starts with =">Une formule commence par =</h2>
+        <p data-fr="Sélectionnez une cellule, tapez = puis construisez votre calcul avec des références. Validez avec Entrée. La barre de formule vous permet de relire et modifier l’expression." data-en="Select a cell, type = and build your calculation with cell references. Press Enter. The formula bar lets you review and edit the expression.">Sélectionnez une cellule, tapez = puis construisez votre calcul avec des références. Validez avec Entrée. La barre de formule vous permet de relire et modifier l’expression.</p>
+      </article>
+      <article class="studio-tip studio-tip-muted"><span class="studio-card-kicker" data-fr="PÉRIMÈTRE ACTUEL" data-en="CURRENT SCOPE">PÉRIMÈTRE ACTUEL</span>
+        <h2 data-fr="Un espace pour apprendre en faisant" data-en="A workspace to learn by doing">Un espace pour apprendre en faisant</h2>
+        <p data-fr="Le moteur gère les formules et l’édition de cellules. Cette première version sauvegarde un instantané local dans votre navigateur ; elle ne lit ni n’exporte encore les fichiers XLSX." data-en="The engine handles formulas and cell editing. This first version saves a local snapshot in your browser; it does not yet read or export XLSX files.">Le moteur gère les formules et l’édition de cellules. Cette première version sauvegarde un instantané local dans votre navigateur ; elle ne lit ni n’exporte encore les fichiers XLSX.</p>
+      </article>
+    </section>
+  </main>
+  <script type="module" src="./src/studio/loader.js"></script>
+</body></html>

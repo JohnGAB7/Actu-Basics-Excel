@@ -20,3 +20,14 @@
 .studio-bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}.studio-tip{background:#fff;border:1px solid #e3eae5;border-radius:9px;padding:17px 19px}.studio-tip-muted{background:#f0f3f1}.studio-card-kicker{font-size:8px;display:block;margin-bottom:8px}.studio-tip h2{font:700 14px Manrope;margin:0 0 7px;color:#243b3d}.studio-tip p{font-size:10px;color:#72817c;line-height:1.7;margin:0;max-width:720px}
 @media(max-width:900px){.studio-header{padding:0 18px}.studio-nav{gap:15px}.studio-learning-bar{align-items:flex-start;flex-wrap:wrap}.formula-hints{margin-left:45px}}
 @media(max-width:640px){.studio-header{height:auto;min-height:64px;flex-wrap:wrap;padding:13px 16px;gap:12px}.studio-nav{order:3;width:100%;height:auto;justify-content:center;padding-top:8px;border-top:1px solid #263d50}.studio-header-actions{margin-left:auto}.studio-exit{display:none}.studio-main{padding:25px 12px 32px}.studio-intro{align-items:flex-start;flex-direction:column}.studio-actions{width:100%}.studio-actions button{flex:1}.studio-learning-bar{padding:12px}.formula-hints{margin-left:0}.workspace-topline{align-items:flex-start;flex-direction:column;padding:10px 12px}.local-note{line-height:1.4}#univer-container{height:65vh;min-height:420px}.studio-bottom-grid{grid-template-columns:1fr}}
+
+/* Readability pass for Excel Studio. */
+.studio-brand small{font-size:9px}
+.studio-nav>a,.studio-explore>summary,.studio-explore>div a,.studio-exit,.language-toggle{font-size:12px}
+.studio-intro p:last-child,.learning-copy span,.studio-tip p,.local-note{font-size:12px}
+.learning-copy strong,.workspace-topline b{font-size:12px}
+.studio-card-kicker{font-size:10px}
+.studio-tip h2{font-size:16px}
+.formula-hints code{font-size:11px}
+.studio-logo{display:block;width:40px;height:40px;object-fit:contain;flex:none}
+.studio-load-button{margin:24px;padding:13px 18px;border:1px solid #147d63;border-radius:7px;background:#147d63;color:#fff;font:700 13px "DM Sans",sans-serif;cursor:pointer}.studio-load-button:focus-visible{outline:3px solid #8de0bc;outline-offset:3px}.studio-load-button:disabled{opacity:.7;cursor:wait}

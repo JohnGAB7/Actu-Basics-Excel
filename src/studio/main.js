@@ -42,6 +42,8 @@ let univer;
 let univerAPI;
 
 function readPreferredLanguage() {
+  const routeLanguage = new URLSearchParams(location.search).get('lang') || document.body.dataset.langDefault;
+  if (routeLanguage === 'en' || routeLanguage === 'fr') return routeLanguage;
   try {
     const preference = localStorage.getItem(LANGUAGE_KEY);
     if (preference === 'en' || preference === 'fr') return preference;

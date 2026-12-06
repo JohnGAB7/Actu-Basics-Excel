@@ -42,3 +42,11 @@
 .page-toolbar a{color:#17664d;font-weight:700}
 @media(max-width:720px){.portal-grid{grid-template-columns:1fr}.portal-card{min-height:160px}.page-intro{margin-top:30px;padding:0 20px}.page-content{padding:0 20px 44px}}
 .brand-logo{display:block;width:44px;height:44px;flex:none;margin:-6px 0}
+
+/* Readability pass: improve small labels while preserving hierarchy. */
+.side-label,.eyebrow,.kicker{font-size:10px}
+.sidebar nav a,.side-menu summary{font-size:13px}
+.side-note p,.lesson-list small,.lesson-list article>span,.lesson-list .state,.levels p,.levels footer,.resource-card>small,.resource-card .resource-tag,.resource-list small,.page-footer,.resource-controls label,.resource-loading,.resource-empty{font-size:11px}
+.lesson-list strong,.resource-list b,.resource-card>b{font-size:12px}
+.resource-card{min-height:200px}
+@media(max-width:760px){.side-note p,.lesson-list small,.levels p,.resource-card>small,.resource-list small{font-size:12px}}
