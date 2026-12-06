@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import csv
 import json
+import posixpath
 import re
+from decimal import Decimal, InvalidOperation
 import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -394,6 +396,7 @@ def check_no_github_learner_links() -> None:
 
 def check_workbook_and_dataset() -> None:
     workbook = ROOT / "exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx"
+    workbook_cells: dict[str, dict[str, tuple[str, str]]] = {}
     if not workbook.is_file():
         fail("Classeur du Niveau 1 absent du dépôt.")
     else:
@@ -404,20 +407,101 @@ def check_workbook_and_dataset() -> None:
                     fail(f"Archive XLSX corrompue : {bad_member}")
                 xml = ET.fromstring(archive.read("xl/workbook.xml"))
                 ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
-                sheets = {node.attrib.get("name") for node in xml.findall(".//m:sheet", ns)}
+                rel_ns = {"r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships"}
+                package_rel_ns = {"p": "http://schemas.openxmlformats.org/package/2006/relationships"}
+                sheet_nodes = xml.findall(".//m:sheet", ns)
+                sheets = {node.attrib.get("name") for node in sheet_nodes}
                 expected = {"Lisez-moi", "Donnees", "Calculs", "Exercices", "Corrige"}
                 if sheets != expected:
                     fail(f"Feuilles XLSX inattendues : {sorted(sheets)}")
+                relationships = ET.fromstring(archive.read("xl/_rels/workbook.xml.rels"))
+                targets = {
+                    node.attrib["Id"]: node.attrib["Target"]
+                    for node in relationships.findall("p:Relationship", package_rel_ns)
+                }
+                for sheet in sheet_nodes:
+                    if sheet.attrib.get("name") != "Calculs":
+                        continue
+                    relation_id = sheet.attrib.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id")
+                    target = targets.get(relation_id or "")
+                    if not target:
+                        fail("Feuille Calculs : relation XML introuvable.")
+                        break
+                    sheet_path = target.lstrip("/") if target.startswith("/") else posixpath.normpath(posixpath.join("xl", target))
+                    sheet_xml = ET.fromstring(archive.read(sheet_path))
+                    workbook_cells["Calculs"] = {}
+                    for cell in sheet_xml.findall(".//m:c", ns):
+                        address = cell.attrib.get("r")
+                        if not address:
+                            continue
+                        formula_node = cell.find("m:f", ns)
+                        value_node = cell.find("m:v", ns)
+                        formula = (formula_node.text or "") if formula_node is not None else ""
+                        value = (value_node.text or "") if value_node is not None else ""
+                        workbook_cells["Calculs"][address] = (formula, value)
+                    break
         except Exception as exc:
             fail(f"Classeur XLSX illisible : {exc}")
+
+    calculations = workbook_cells.get("Calculs", {})
+    if not calculations:
+        fail("Feuille Calculs : cellules de référence introuvables dans le classeur.")
+    else:
+        for address in ("E2", "F2"):
+            formula, value = calculations.get(address, ("", ""))
+            if formula or value:
+                fail(f"Feuille Calculs : {address} doit rester vide dans le fichier d'exercice pour que l'apprenant saisisse la formule.")
+
+        for address, expected_value in (("C2", Decimal("12")), ("D2", Decimal("4.9")), ("I2", Decimal("0.1"))):
+            raw_value = calculations.get(address, ("", ""))[1]
+            try:
+                actual_value = Decimal(raw_value)
+            except (InvalidOperation, TypeError):
+                fail(f"Feuille Calculs : valeur de référence {address} absente ou non numérique.")
+                continue
+            if actual_value != expected_value:
+                fail(f"Feuille Calculs : valeur {address} inattendue ({actual_value} ; attendu {expected_value}).")
+
     dataset = ROOT / "exercises/datasets/ventes_fictives.csv"
     try:
         with dataset.open(encoding="utf-8-sig", newline="") as stream:
-            rows = list(csv.reader(stream))
-        if len(rows) < 2 or not rows[0] or any(len(row) != len(rows[0]) for row in rows[1:]):
-            fail("Le CSV des ventes doit avoir un en-tête et des lignes de largeur cohérente.")
+            records = list(csv.DictReader(stream))
+        if len(records) != 9:
+            fail(f"Le jeu de données doit contenir exactement 9 observations (actuellement {len(records)}).")
+        required = {"Date", "Agence", "Produit", "Quantite", "Prix unitaire (€)", "Remise (%)", "Commercial"}
+        if not records or not required.issubset(records[0]):
+            fail("Les colonnes du jeu de données ne correspondent pas au brief du projet de Niveau 1.")
+            return
+        expected_checks = [
+            (Decimal("58.80"), Decimal("55.86")),
+            (Decimal("54.00"), Decimal("54.00")),
+            (Decimal("77.00"), Decimal("69.30")),
+        ]
+        for index, (expected_gross, expected_net) in enumerate(expected_checks):
+            row = records[index]
+            quantity = Decimal(row["Quantite"])
+            unit_price = Decimal(row["Prix unitaire (€)"])
+            discount = Decimal(row["Remise (%)"].replace("%", "").replace(",", ".")) / Decimal("100")
+            gross = (quantity * unit_price).quantize(Decimal("0.01"))
+            net = (gross * (Decimal("1") - discount)).quantize(Decimal("0.01"))
+            if (gross, net) != (expected_gross, expected_net):
+                fail(f"Jeu de données : montants de contrôle incorrects à la ligne {index + 2} ({gross} / {net}).")
+        project = (ROOT / "projects/level-1-sales-tracking/README.md").read_text(encoding="utf-8")
+        for amount in ("58,80 €", "55,86 €", "54,00 €", "77,00 €", "69,30 €"):
+            if amount not in project:
+                fail(f"Brief du projet de Niveau 1 : montant de contrôle absent ({amount}).")
+        expected_formula_docs = (
+            ROOT / "courses/01-foundations/fr/F01-06-references.md",
+            ROOT / "courses/01-foundations/en/F01-06-references.md",
+            ROOT / "exercises/solutions/Niveau1-Corrige.md",
+        )
+        for document in expected_formula_docs:
+            content = document.read_text(encoding="utf-8")
+            for formula in ("=C2*D2", "=E2*(1+$I$2)"):
+                if formula not in content:
+                    fail(f"{document.relative_to(ROOT)} : formule attendue absente ({formula}).")
     except Exception as exc:
-        fail(f"Jeu de données CSV illisible : {exc}")
+        fail(f"Jeu de données ou contrôles du projet illisibles : {exc}")
 
 
 def main() -> int:
