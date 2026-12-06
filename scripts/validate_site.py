@@ -304,6 +304,11 @@ def check_sheet_images(index: int, language: str, content: str) -> None:
         if not asset.is_file():
             fail(f"Fiche {index} ({language}) : visuel introuvable ({image_path}).")
             continue
+        brand_logo = "../assets/brand/logo-light-en.webp" if language == "en" else "../assets/brand/logo-light.webp"
+        if image_path.startswith("../assets/brand/"):
+            if image_path != brand_logo:
+                fail(f"Fiche {index} ({language}) : logo de la mauvaise langue ou variante ({image_path}).")
+            continue
         capture = AUTHENTIC_CAPTURE.match(image_path)
         if capture:
             if (capture.group(1) or capture.group(2)) != language:

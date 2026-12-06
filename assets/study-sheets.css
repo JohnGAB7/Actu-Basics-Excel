@@ -40,8 +40,9 @@
 @media print{.annotated-shot{background:#fff;padding:0;border:0}.shot-hint{display:none}.shot-scroll{overflow:visible}.shot-frame{min-width:0}.shot-pin b,.shot-pin span,.shot-legend li:before{-webkit-print-color-adjust:exact;print-color-adjust:exact}.shot-legend{grid-template-columns:1fr 1fr}}
 @media print{.panel.ui-crosswalk{break-inside:auto}.term-table tr{break-inside:avoid}}
 
-/* Filigrane : logo officiel ACTU-BASICS (variante claire, langue de la fiche), presque invisible, à l'écran et à l'impression ; jamais par-dessus les captures Microsoft (non modifiées) */
-.sheet{position:relative;isolation:isolate}
-.sheet::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:url("brand/filigrane-logo-light-fr.svg") 0 0/760px 760px repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-html[lang="en"] .sheet::after{background-image:url("brand/filigrane-logo-light-en.svg")}
-.annotated-shot .shot-frame{z-index:4;background:#fff}
+/* Signature de marque : logo officiel ACTU-BASICS (variante claire, fond blanc), net, sans effet, en pied de fiche avec sa zone de protection */
+.sheet-footer{align-items:center}
+.footer-brand{display:flex;align-items:center;gap:14px}
+.footer-brand img{display:block;flex:none;width:64px;height:64px;margin:6px 4px}
+.footer-brand small{display:block;margin-top:2px;font-size:9.5px;color:#71808a}
+@media print{.footer-brand img{-webkit-print-color-adjust:exact;print-color-adjust:exact}.sheet-footer{break-inside:avoid}}
