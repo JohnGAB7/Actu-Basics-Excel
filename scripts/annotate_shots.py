@@ -79,7 +79,7 @@ def render(shot_id, shot):
         f'<p class="shot-hint">{HINT[lang]}</p>',
         f'<div class="shot-scroll" tabindex="0" role="region" aria-label="{REGION[lang]}">'
         f'<div class="shot-frame" style="aspect-ratio:{w}/{h}">',
-        f'<img src="{esc(shot["src"])}" width="{w}" height="{h}" alt="{esc(shot["alt"])}">',
+        f'<img src="{esc(shot["src"])}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{esc(shot["alt"])}">',
         "".join(svg),
         "".join(pins),
         "</div></div>",

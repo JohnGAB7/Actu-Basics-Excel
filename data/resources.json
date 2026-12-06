@@ -190,7 +190,8 @@
       },
       "format": "XLSX",
       "path": "exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx",
-      "action": "download"
+      "action": "download",
+      "guide_href": "./pratique.html"
     },
     {
       "id": "video-foundations",
@@ -206,24 +207,6 @@
         "fr": "Les vidéos seront associées aux leçons dès que leurs URL seront confirmées.",
         "en": "Videos will be linked to lessons once their URLs are confirmed."
       }
-    },
-    {
-      "id": "excel-studio",
-      "type": "practice",
-      "level": 1,
-      "language": "fr-en",
-      "status": "available",
-      "title": {
-        "fr": "Excel Studio — tableur interactif",
-        "en": "Excel Studio — interactive spreadsheet"
-      },
-      "description": {
-        "fr": "Saisissez des données, écrivez vos formules et observez les résultats se recalculer directement dans le navigateur.",
-        "en": "Enter data, write formulas and watch results recalculate directly in your browser."
-      },
-      "format": "Web application",
-      "href": "./studio.html",
-      "action": "open"
     }
   ]
 }

@@ -238,7 +238,7 @@
   },
   "f02-structure-en": {
     "sheet": "fiches/fiche-02-en.html",
-    "src": "../assets/screenshots/excel-en/02-structure.png",
+    "src": "../assets/screenshots/excel-en/02-structure.webp",
     "size": [
       1456,
       819
@@ -311,7 +311,7 @@
   },
   "f03-saisie-en-cours-en": {
     "sheet": "fiches/fiche-03-en.html",
-    "src": "../assets/screenshots/excel-en/03-saisie-en-cours.png",
+    "src": "../assets/screenshots/excel-en/03-saisie-en-cours.webp",
     "size": [
       1456,
       819
@@ -399,7 +399,7 @@
   },
   "f03-annuler-en": {
     "sheet": "fiches/fiche-03-en.html",
-    "src": "../assets/screenshots/excel-en/03-annuler.png",
+    "src": "../assets/screenshots/excel-en/03-annuler.webp",
     "size": [
       1456,
       819
@@ -457,7 +457,7 @@
   },
   "f04-liste-formats-en": {
     "sheet": "fiches/fiche-04-en.html",
-    "src": "../assets/screenshots/excel-en/04-liste-formats.png",
+    "src": "../assets/screenshots/excel-en/04-liste-formats.webp",
     "size": [
       1456,
       819
@@ -545,7 +545,7 @@
   },
   "f04-format-cellule-en": {
     "sheet": "fiches/fiche-04-en.html",
-    "src": "../assets/screenshots/excel-en/04-format-cellule.png",
+    "src": "../assets/screenshots/excel-en/04-format-cellule.webp",
     "size": [
       1456,
       819
@@ -633,7 +633,7 @@
   },
   "f04-valeur-affichage-en": {
     "sheet": "fiches/fiche-04-en.html",
-    "src": "../assets/screenshots/excel-en/04-valeur-affichage.png",
+    "src": "../assets/screenshots/excel-en/04-valeur-affichage.webp",
     "size": [
       1456,
       819
@@ -706,7 +706,7 @@
   },
   "f05-ajuster-largeur-en": {
     "sheet": "fiches/fiche-05-en.html",
-    "src": "../assets/screenshots/excel-en/05-ajuster-largeur.png",
+    "src": "../assets/screenshots/excel-en/05-ajuster-largeur.webp",
     "size": [
       1456,
       819
@@ -780,7 +780,7 @@
   },
   "f05-poignee-recopie-en": {
     "sheet": "fiches/fiche-05-en.html",
-    "src": "../assets/screenshots/excel-en/05-poignee-recopie.png",
+    "src": "../assets/screenshots/excel-en/05-poignee-recopie.webp",
     "size": [
       1456,
       819
@@ -838,7 +838,7 @@
   },
   "f05-trier-filtrer-en": {
     "sheet": "fiches/fiche-05-en.html",
-    "src": "../assets/screenshots/excel-en/05-trier-filtrer.png",
+    "src": "../assets/screenshots/excel-en/05-trier-filtrer.webp",
     "size": [
       1456,
       819
@@ -911,7 +911,7 @@
   },
   "f05-figer-volets-en": {
     "sheet": "fiches/fiche-05-en.html",
-    "src": "../assets/screenshots/excel-en/05-figer-volets.png",
+    "src": "../assets/screenshots/excel-en/05-figer-volets.webp",
     "size": [
       1456,
       819
@@ -969,7 +969,7 @@
   },
   "f06-saisie-formule-en": {
     "sheet": "fiches/fiche-06-en.html",
-    "src": "../assets/screenshots/excel-en/06-saisie-formule.png",
+    "src": "../assets/screenshots/excel-en/06-saisie-formule.webp",
     "size": [
       1456,
       819
@@ -1042,7 +1042,7 @@
   },
   "f06-recopie-relative-en": {
     "sheet": "fiches/fiche-06-en.html",
-    "src": "../assets/screenshots/excel-en/06-recopie-relative.png",
+    "src": "../assets/screenshots/excel-en/06-recopie-relative.webp",
     "size": [
       1456,
       819
@@ -1100,7 +1100,7 @@
   },
   "f06-reference-absolue-en": {
     "sheet": "fiches/fiche-06-en.html",
-    "src": "../assets/screenshots/excel-en/06-reference-absolue.png",
+    "src": "../assets/screenshots/excel-en/06-reference-absolue.webp",
     "size": [
       1456,
       819
@@ -1158,7 +1158,7 @@
   },
   "f07-enregistrer-sous-en": {
     "sheet": "fiches/fiche-07-en.html",
-    "src": "../assets/screenshots/excel-en/07-enregistrer-sous.png",
+    "src": "../assets/screenshots/excel-en/07-enregistrer-sous.webp",
     "size": [
       1456,
       819
@@ -1201,7 +1201,7 @@
   },
   "f07-zone-impression-en": {
     "sheet": "fiches/fiche-07-en.html",
-    "src": "../assets/screenshots/excel-en/07-zone-impression.png",
+    "src": "../assets/screenshots/excel-en/07-zone-impression.webp",
     "size": [
       1456,
       819
@@ -1259,7 +1259,7 @@
   },
   "f07-apercu-en": {
     "sheet": "fiches/fiche-07-en.html",
-    "src": "../assets/screenshots/excel-en/07-apercu.png",
+    "src": "../assets/screenshots/excel-en/07-apercu.webp",
     "size": [
       1456,
       819
@@ -1362,7 +1362,7 @@
   },
   "f02-structure-fr": {
     "sheet": "fiches/fiche-02.html",
-    "src": "../assets/screenshots/excel-fr/02-structure.png",
+    "src": "../assets/screenshots/excel-fr/02-structure.webp",
     "size": [
       1456,
       819
@@ -1435,7 +1435,7 @@
   },
   "f03-saisie-en-cours-fr": {
     "sheet": "fiches/fiche-03.html",
-    "src": "../assets/screenshots/excel-fr/03-saisie-en-cours.png",
+    "src": "../assets/screenshots/excel-fr/03-saisie-en-cours.webp",
     "size": [
       1456,
       819
@@ -1523,7 +1523,7 @@
   },
   "f03-annuler-fr": {
     "sheet": "fiches/fiche-03.html",
-    "src": "../assets/screenshots/excel-fr/03-annuler.png",
+    "src": "../assets/screenshots/excel-fr/03-annuler.webp",
     "size": [
       1456,
       819
@@ -1581,7 +1581,7 @@
   },
   "f04-liste-formats-fr": {
     "sheet": "fiches/fiche-04.html",
-    "src": "../assets/screenshots/excel-fr/04-liste-formats.png",
+    "src": "../assets/screenshots/excel-fr/04-liste-formats.webp",
     "size": [
       1456,
       819
@@ -1669,7 +1669,7 @@
   },
   "f04-format-cellule-fr": {
     "sheet": "fiches/fiche-04.html",
-    "src": "../assets/screenshots/excel-fr/04-format-cellule.png",
+    "src": "../assets/screenshots/excel-fr/04-format-cellule.webp",
     "size": [
       1456,
       819
@@ -1757,7 +1757,7 @@
   },
   "f04-valeur-affichage-fr": {
     "sheet": "fiches/fiche-04.html",
-    "src": "../assets/screenshots/excel-fr/04-valeur-affichage.png",
+    "src": "../assets/screenshots/excel-fr/04-valeur-affichage.webp",
     "size": [
       1456,
       819
@@ -1830,7 +1830,7 @@
   },
   "f05-ajuster-largeur-fr": {
     "sheet": "fiches/fiche-05.html",
-    "src": "../assets/screenshots/excel-fr/05-ajuster-largeur.png",
+    "src": "../assets/screenshots/excel-fr/05-ajuster-largeur.webp",
     "size": [
       1456,
       819
@@ -1904,7 +1904,7 @@
   },
   "f05-poignee-recopie-fr": {
     "sheet": "fiches/fiche-05.html",
-    "src": "../assets/screenshots/excel-fr/05-poignee-recopie.png",
+    "src": "../assets/screenshots/excel-fr/05-poignee-recopie.webp",
     "size": [
       1456,
       819
@@ -1962,7 +1962,7 @@
   },
   "f05-trier-filtrer-fr": {
     "sheet": "fiches/fiche-05.html",
-    "src": "../assets/screenshots/excel-fr/05-trier-filtrer.png",
+    "src": "../assets/screenshots/excel-fr/05-trier-filtrer.webp",
     "size": [
       1456,
       819
@@ -2035,7 +2035,7 @@
   },
   "f05-figer-volets-fr": {
     "sheet": "fiches/fiche-05.html",
-    "src": "../assets/screenshots/excel-fr/05-figer-volets.png",
+    "src": "../assets/screenshots/excel-fr/05-figer-volets.webp",
     "size": [
       1456,
       819
@@ -2093,7 +2093,7 @@
   },
   "f06-saisie-formule-fr": {
     "sheet": "fiches/fiche-06.html",
-    "src": "../assets/screenshots/excel-fr/06-saisie-formule.png",
+    "src": "../assets/screenshots/excel-fr/06-saisie-formule.webp",
     "size": [
       1456,
       819
@@ -2166,7 +2166,7 @@
   },
   "f06-recopie-relative-fr": {
     "sheet": "fiches/fiche-06.html",
-    "src": "../assets/screenshots/excel-fr/06-recopie-relative.png",
+    "src": "../assets/screenshots/excel-fr/06-recopie-relative.webp",
     "size": [
       1456,
       819
@@ -2224,7 +2224,7 @@
   },
   "f06-reference-absolue-fr": {
     "sheet": "fiches/fiche-06.html",
-    "src": "../assets/screenshots/excel-fr/06-reference-absolue.png",
+    "src": "../assets/screenshots/excel-fr/06-reference-absolue.webp",
     "size": [
       1456,
       819
@@ -2282,7 +2282,7 @@
   },
   "f07-enregistrer-sous-fr": {
     "sheet": "fiches/fiche-07.html",
-    "src": "../assets/screenshots/excel-fr/07-enregistrer-sous.png",
+    "src": "../assets/screenshots/excel-fr/07-enregistrer-sous.webp",
     "size": [
       1456,
       819
@@ -2340,7 +2340,7 @@
   },
   "f07-zone-impression-fr": {
     "sheet": "fiches/fiche-07.html",
-    "src": "../assets/screenshots/excel-fr/07-zone-impression.png",
+    "src": "../assets/screenshots/excel-fr/07-zone-impression.webp",
     "size": [
       1456,
       819
@@ -2398,7 +2398,7 @@
   },
   "f07-apercu-fr": {
     "sheet": "fiches/fiche-07.html",
-    "src": "../assets/screenshots/excel-fr/07-apercu.png",
+    "src": "../assets/screenshots/excel-fr/07-apercu.webp",
     "size": [
       1456,
       819

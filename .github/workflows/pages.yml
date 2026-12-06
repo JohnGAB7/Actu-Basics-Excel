@@ -29,12 +29,11 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Prepare static website
         run: |
-          mkdir -p _site
-          cp index.html parcours.html fondations.html bibliotheque.html laboratoires.html studio.html _site/
-          cp -R assets data courses exercises projects fiches _site/
           npm install --no-audit --no-fund
-          npm run build
-          cp -R dist/. _site/
+          mkdir -p _site
+          cp index.html index-en.html parcours.html parcours-en.html fondations.html fondations-en.html bibliotheque.html bibliotheque-en.html laboratoires.html laboratoires-en.html studio.html studio-en.html pratique.html pratique-en.html robots.txt sitemap.xml _site/
+          cp -R assets data courses exercises projects fiches _site/
+          node scripts/prerender_english.mjs --root _site
           touch _site/.nojekyll
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
