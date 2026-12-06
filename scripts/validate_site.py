@@ -144,6 +144,8 @@ def check_homepage_is_high_level() -> None:
     for page in ("parcours.html", "fondations.html", "bibliotheque.html", "pratique.html"):
         if f'href="./{page}"' not in home:
             fail(f"La page d'accueil doit proposer un lien vers {page}.")
+    if 'href="./studio.html"' in home:
+        fail("Excel Studio ne doit plus être une destination principale sur la page d'accueil.")
 
 def check_lesson_labs() -> None:
     page = (ROOT / "fondations.html").read_text(encoding="utf-8")
