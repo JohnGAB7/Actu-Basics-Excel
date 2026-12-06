@@ -105,6 +105,13 @@ function setLanguage(next, persist = true) {
   document.documentElement.lang = language;
   document.title = labels[language].pageTitle;
   const routeNames = { 'index.html': 'index', 'index-en.html': 'index', 'parcours.html': 'parcours', 'parcours-en.html': 'parcours', 'fondations.html': 'fondations', 'fondations-en.html': 'fondations', 'bibliotheque.html': 'bibliotheque', 'bibliotheque-en.html': 'bibliotheque', 'laboratoires.html': 'laboratoires', 'laboratoires-en.html': 'laboratoires', 'studio.html': 'studio', 'studio-en.html': 'studio' };
+  const currentFile = location.pathname.split('/').pop() || 'studio.html';
+  const currentPage = routeNames[currentFile] || 'studio';
+  const nextFile = `${currentPage}${language === 'en' ? '-en' : ''}.html`;
+  const nextPath = location.pathname.replace(/[^/]*$/, nextFile);
+  if (nextPath !== location.pathname && window.history?.replaceState) {
+    window.history.replaceState(null, '', nextPath + location.search + location.hash);
+  }
   document.querySelectorAll('.studio-header a[href]').forEach((link) => {
     const raw = link.getAttribute('href');
     if (!raw || /^(https?:|mailto:|tel:|#)/i.test(raw)) return;

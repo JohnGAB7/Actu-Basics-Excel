@@ -63,3 +63,10 @@ If a Pages deployment run fails and is rerun, the same workflow run may accumula
 - The grand total is explicitly assigned to D9 with `=SUM(D6:D8)`; a TOTAL label is placed in A9.
 - French and English exercise copy is centralized in `src/studio/workbook-content.js` and checked by `scripts/test_studio.mjs`.
 - This is a content/layout consistency improvement. It does not replace browser QA of formula recalculation, save/restore, reset, keyboard navigation or responsive behavior.
+
+
+## Bilingual route synchronization — 6 December 2026
+
+- Switching FR/EN now updates the current page URL to its matching localized route without a full reload, including the home-page root route.
+- The same behavior is applied in Excel Studio, so reloading or sharing the page keeps the selected language.
+- Regression assertions are included in the learning and Studio test scripts.
