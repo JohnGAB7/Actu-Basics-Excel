@@ -140,6 +140,9 @@ function prerender(html, english, fileName) {
       if (node.tagName === "button" && attr(node, "data-lang")) {
         setClass(node, "selected", attr(node, "data-lang") === "en");
       }
+      if (node.tagName === "button" && attr(node, "id") === "languageToggle") {
+        replaceChildren(node, "FR");
+      }
     }
     for (const child of node.childNodes || []) visit(child);
   }
