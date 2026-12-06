@@ -10,7 +10,7 @@ for (const language of ['fr', 'en']) {
   assert.match(copy.task1, /=B6\*C6/);
   assert.match(copy.task1, /D8/);
   assert.match(copy.task2, /D9/);
-  assert.match(copy.task2, /=SUM\(D6:D8\)/);
+  assert.match(copy.task2, /=D6\+D7\+D8/);
   assert.match(copy.hint, /=B6\*C6/);
   assert.match(copy.hint, /D8/);
   assert.ok(copy.exercises && copy.sales && copy.workbook, language + ': workbook labels must be defined');
