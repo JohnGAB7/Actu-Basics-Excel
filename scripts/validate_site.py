@@ -256,7 +256,7 @@ def check_lesson_assessments_and_sheets() -> None:
             fail(f"English summary « In brief » missing: {path.name}")
 
 
-AUTHENTIC_CAPTURE = re.compile(r"^\.\./assets/(?:01-interface-(fr|en)\.webp|screenshots/excel-(fr|en)/[a-z0-9-]+\.png)$")
+AUTHENTIC_CAPTURE = re.compile(r"^\.\./assets/(?:01-interface-(fr|en)\.webp|screenshots/excel-(fr|en)/[a-z0-9-]+\.(?:png|webp))$")
 MS_PERMISSION = "Used with permission from Microsoft."
 
 

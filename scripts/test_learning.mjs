@@ -170,7 +170,7 @@ function testDedicatedStudySheets() {
       const imageTags = html.match(/<img\b[^>]*>/g) || [];
       assert.ok(imageTags.length >= 1, "Each language sheet must include at least one visual");
       for (const tag of imageTags) {
-        const capture = tag.match(/src="\.\.\/assets\/(?:01-interface-(fr|en)\.webp|screenshots\/excel-(fr|en)\/[a-z0-9-]+\.png)"/);
+        const capture = tag.match(/src="\.\.\/assets\/(?:01-interface-(fr|en)\.webp|screenshots\/excel-(fr|en)\/[a-z0-9-]+\.(?:png|webp))"/);
         if (capture) assert.equal(capture[1] || capture[2], language, "Excel screenshot must match the sheet language");
         else assert.ok(tag.includes("../assets/study-sheets/") && tag.includes("-" + language + ".svg"), "Image path must match sheet language");
         assert.ok(/\balt="[^"]{20,}"/.test(tag), "Every visual needs descriptive language-specific alt text");
