@@ -1,0 +1,95 @@
+WEBVTT
+
+1
+00:00:05.500 --> 00:00:06.802
+Welcome to lesson two!
+
+2
+00:00:07.442 --> 00:00:09.353
+Workbook, worksheet, cell, range:
+
+3
+00:00:09.843 --> 00:00:11.989
+these four words come
+up everywhere in Excel.
+
+4
+00:00:12.779 --> 00:00:16.350
+By the end of this video, you'll know
+exactly what each one means, and you won't
+
+5
+00:00:16.390 --> 00:00:17.163
+mix them up again.
+
+6
+00:00:18.503 --> 00:00:20.968
+In Excel, distinguish four concepts.
+
+7
+00:00:21.758 --> 00:00:25.520
+A workbook is the file,
+usually saved as .xlsx.
+
+8
+00:00:26.310 --> 00:00:27.961
+It can contain several worksheets.
+
+9
+00:00:30.301 --> 00:00:31.968
+Each worksheet has a grid of cells.
+
+10
+00:00:32.758 --> 00:00:36.024
+A cell is one location at the
+intersection of a column and a row.
+
+11
+00:00:36.814 --> 00:00:39.093
+A range is one or more
+cells considered together.
+
+12
+00:00:40.833 --> 00:00:43.559
+Address C4 means column C and row 4.
+
+13
+00:00:45.299 --> 00:00:49.131
+Range A1:C4 starts at A1 and ends at C4:
+
+14
+00:00:49.621 --> 00:00:52.731
+it contains three columns and four
+rows, which gives twelve cells.
+
+15
+00:00:55.071 --> 00:00:56.090
+Let's build a small table:
+
+16
+00:00:56.580 --> 00:01:00.800
+A1 Product, B1 Quantity,
+A2 Notebook, B2 12.
+
+17
+00:01:03.140 --> 00:01:06.871
+Select A1:B2 and inspect
+the range in the Name Box.
+
+18
+00:01:09.211 --> 00:01:11.793
+Add a worksheet with the plus
+button and rename it Summary.
+
+19
+00:01:14.133 --> 00:01:16.652
+Now practise by selecting A1:G10.
+
+20
+00:01:17.442 --> 00:01:20.411
+The first cell is A1, the last is G10;
+
+21
+00:01:20.951 --> 00:01:25.203
+the range contains seven columns and
+ten rows, for a total of seventy cells.

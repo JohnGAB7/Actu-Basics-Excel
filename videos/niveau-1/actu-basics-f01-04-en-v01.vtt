@@ -1,0 +1,84 @@
+WEBVTT
+
+1
+00:00:05.500 --> 00:00:06.077
+Welcome!
+
+2
+00:00:06.717 --> 00:00:10.540
+Have you ever seen Excel show a strange
+percentage or an odd-looking date?
+
+3
+00:00:11.480 --> 00:00:16.085
+In this lesson, you'll understand why, and
+avoid a trap that catches even experienced
+
+4
+00:00:16.125 --> 00:00:16.413
+users.
+
+5
+00:00:17.753 --> 00:00:21.882
+In Excel, the value stored in a cell and
+the way it is displayed are different
+
+6
+00:00:21.922 --> 00:00:22.256
+things.
+
+7
+00:00:23.046 --> 00:00:29.377
+The numeric value 0.15 can appear as
+0.15 or as 15% with Percentage format.
+
+8
+00:00:30.167 --> 00:00:33.861
+Formatting changes the presentation,
+not automatically the stored value.
+
+9
+00:00:36.201 --> 00:00:40.498
+Common formats include General, Number,
+Currency, Percentage, Date and Text.
+
+10
+00:00:42.838 --> 00:00:44.435
+Be careful with the percentage trap:
+
+11
+00:00:44.925 --> 00:00:48.138
+a 5% discount is usually stored as 0.05.
+
+12
+00:00:48.928 --> 00:00:53.608
+If you type 5 and apply Percentage
+format, Excel displays 500%.
+
+13
+00:00:55.948 --> 00:01:02.078
+To get 5%, type 5% directly or enter
+0.05 and apply Percentage format.
+
+14
+00:01:04.418 --> 00:01:09.920
+In the dataset, column A contains dates,
+column E contains unit prices in euros and
+
+15
+00:01:09.960 --> 00:01:11.790
+column F contains discounts.
+
+16
+00:01:12.580 --> 00:01:16.442
+Apply Date to A, Euro Currency
+to E and Percentage to F.
+
+17
+00:01:18.782 --> 00:01:22.922
+Regional settings can change decimal
+separators, formula separators and
+
+18
+00:01:22.962 --> 00:01:23.805
+function names.

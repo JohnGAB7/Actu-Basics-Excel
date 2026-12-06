@@ -1,0 +1,126 @@
+WEBVTT
+
+1
+00:00:05.500 --> 00:00:08.472
+Bienvenue dans le parcours
+Excel de la chaîne Actu-Basics !
+
+2
+00:00:09.112 --> 00:00:11.238
+C'est un plaisir de t'accompagner
+dans tes premiers pas.
+
+3
+00:00:12.028 --> 00:00:15.535
+Dans quelques minutes, tu sauras te
+repérer sur l'écran d'Excel et retrouver
+
+4
+00:00:15.575 --> 00:00:16.702
+n'importe quelle cellule.
+
+5
+00:00:17.492 --> 00:00:20.583
+C'est la base de tout ce qui suit,
+alors installe-toi, on commence.
+
+6
+00:00:21.923 --> 00:00:24.716
+Avant de saisir des données ou
+de calculer, comprenons l'écran.
+
+7
+00:00:26.456 --> 00:00:29.270
+En haut, la barre de titre
+indique le nom du classeur.
+
+8
+00:00:31.610 --> 00:00:35.660
+Le ruban regroupe les commandes dans des
+onglets comme Accueil, Insertion, Formules
+
+9
+00:00:35.700 --> 00:00:36.202
+et Données.
+
+10
+00:00:45.942 --> 00:00:49.546
+Sous le ruban, la zone de nom affiche
+l'adresse de la cellule active ;
+
+11
+00:00:51.586 --> 00:00:54.843
+la barre de formule affiche son
+contenu et permet de le modifier.
+
+12
+00:00:57.183 --> 00:00:58.767
+La grille est l'espace de travail :
+
+13
+00:00:59.257 --> 00:01:01.852
+les colonnes portent des lettres
+et les lignes des nombres.
+
+14
+00:01:04.192 --> 00:01:05.943
+Leur intersection forme une cellule.
+
+15
+00:01:08.483 --> 00:01:09.461
+Sélectionnons B3 :
+
+16
+00:01:09.951 --> 00:01:12.266
+la colonne B et la
+ligne 3 se croisent ici.
+
+17
+00:01:13.056 --> 00:01:14.613
+La zone de nom affiche B3.
+
+18
+00:01:16.953 --> 00:01:20.738
+Elle permet aussi de rejoindre une cellule
+ou une plage en saisissant sa référence.
+
+19
+00:01:23.078 --> 00:01:25.780
+Saisissons Bonjour dans B3,
+puis validons avec Entrée.
+
+20
+00:01:26.570 --> 00:01:29.688
+Excel déplace généralement la
+sélection vers la cellule suivante.
+
+21
+00:01:32.028 --> 00:01:33.441
+Sélectionnons de nouveau B3 :
+
+22
+00:01:33.931 --> 00:01:36.444
+Bonjour apparaît dans la cellule
+et dans la barre de formule.
+
+23
+00:01:38.784 --> 00:01:42.493
+En bas, les onglets permettent de changer
+de feuille et la barre d'état donne des
+
+24
+00:01:42.533 --> 00:01:43.928
+informations selon le contexte.
+
+25
+00:01:57.768 --> 00:01:59.028
+Retenons les sept repères :
+
+26
+00:01:59.518 --> 00:02:04.168
+barre de titre, ruban, zone de nom, barre
+de formule, grille, onglets de feuilles et
+
+27
+00:02:04.208 --> 00:02:04.894
+barre d'état.

@@ -1,0 +1,98 @@
+WEBVTT
+
+1
+00:00:05.500 --> 00:00:06.994
+Bienvenue dans cette deuxième leçon !
+
+2
+00:00:07.634 --> 00:00:10.953
+Classeur, feuille, cellule, plage :
+
+3
+00:00:11.443 --> 00:00:13.558
+ces quatre mots reviennent
+partout dans Excel.
+
+4
+00:00:14.348 --> 00:00:17.775
+À la fin de cette vidéo, tu sauras
+exactement ce que chacun désigne, et tu ne
+
+5
+00:00:17.815 --> 00:00:18.675
+les confondras plus.
+
+6
+00:00:20.015 --> 00:00:22.286
+Dans Excel, distinguons quatre notions.
+
+7
+00:00:23.076 --> 00:00:27.389
+Le classeur est le fichier,
+généralement enregistré au format .xlsx.
+
+8
+00:00:28.179 --> 00:00:29.738
+Il peut contenir plusieurs feuilles.
+
+9
+00:00:32.078 --> 00:00:33.967
+Chaque feuille possède
+une grille de cellules.
+
+10
+00:00:34.757 --> 00:00:38.014
+Une cellule est une case à l’intersection
+d’une colonne et d’une ligne.
+
+11
+00:00:38.804 --> 00:00:40.975
+Une plage est un ensemble
+d’une ou plusieurs cellules.
+
+12
+00:00:42.715 --> 00:00:45.974
+L’adresse C4 désigne la
+colonne C et la ligne 4.
+
+13
+00:00:47.714 --> 00:00:51.783
+La plage A1:C4 commence en
+A1 et se termine en C4 :
+
+14
+00:00:52.273 --> 00:00:55.519
+elle contient trois colonnes et
+quatre lignes, donc douze cellules.
+
+15
+00:00:57.859 --> 00:00:59.249
+Construisons un mini-tableau :
+
+16
+00:00:59.739 --> 00:01:03.238
+A1 Produit, B1 Quantité, A2 Cahier, B2 12.
+
+17
+00:01:05.578 --> 00:01:09.480
+Sélectionnons A1:B2 et observons
+la plage dans la zone de nom.
+
+18
+00:01:11.820 --> 00:01:14.941
+Ajoutons une feuille avec le bouton
+plus et renommons-la Synthèse.
+
+19
+00:01:17.281 --> 00:01:20.042
+Pour pratiquer, sélectionnons A1:G10.
+
+20
+00:01:20.832 --> 00:01:23.421
+La première cellule est
+A1, la dernière G10 ;
+
+21
+00:01:23.961 --> 00:01:27.791
+la plage contient sept colonnes et dix
+lignes, soit soixante-dix cellules.
