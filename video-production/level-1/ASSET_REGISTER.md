@@ -33,7 +33,7 @@ Ce registre est le manifeste des prises sources à enregistrer avant le montage.
 | F01-03 | CAP-04 | Ligne Liège / Stylo : 45 → 46 → Ctrl+Z → 45 | `F01-03-CAP-04-fr/en.mp4` |
 | F01-04 | CAP-01 | Valeur 0,05 affichée 5 % et valeur 5 affichée 500 % | `F01-04-CAP-01-fr/en.mp4` |
 | F01-04 | CAP-02 | Menus de formats General/Standard, Number/Nombre, Currency/Monétaire, Percentage/Pourcentage, Date, Text/Texte | `F01-04-CAP-02-fr/en.mp4` |
-| F01-04 | CAP-03 | Appliquer Date à A, Euro à E, Pourcentage à F dans Donnees | `F01-04-CAP-03-fr/en.mp4` |
+| F01-04 | CAP-03 | Appliquer Date à A, Euro à E, Pourcentage à F dans Ventes | `F01-04-CAP-03-fr/en.mp4` |
 | F01-05 | CAP-01 | Sélectionner une colonne et une ligne ; masquer puis réafficher une colonne | `F01-05-CAP-01-fr/en.mp4` |
 | F01-05 | CAP-02 | AutoFit par double-clic sur la limite droite de l'en-tête | `F01-05-CAP-02-fr/en.mp4` |
 | F01-05 | CAP-03 | Figer la ligne supérieure et faire défiler la feuille | `F01-05-CAP-03-fr/en.mp4` |

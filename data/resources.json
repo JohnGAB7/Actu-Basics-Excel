@@ -126,7 +126,7 @@
       "id": "data-sales",
       "type": "dataset",
       "level": 1,
-      "language": "fr",
+      "language": "fr-en",
       "status": "available",
       "title": {
         "fr": "Données fictives de ventes",
@@ -138,7 +138,10 @@
       },
       "format": "CSV",
       "action": "download",
-      "path": "exercises/datasets/ventes_fictives.csv"
+      "path": {
+        "fr": "exercises/datasets/ventes_fictives.csv",
+        "en": "exercises/datasets/sales_fictional.csv"
+      }
     },
     {
       "id": "capstone-sales",
@@ -178,7 +181,7 @@
       "id": "workbook-level1",
       "type": "workbook",
       "level": 1,
-      "language": "fr",
+      "language": "fr-en",
       "status": "available",
       "title": {
         "fr": "Classeur d’exercices du Niveau 1",
@@ -189,7 +192,10 @@
         "en": "Level 1 practice workbook: data, calculations, exercises and explained solutions. Macro-free."
       },
       "format": "XLSX",
-      "path": "exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx",
+      "path": {
+        "fr": "exercises/workbooks/Actu-Basics-Excel-Niveau1.xlsx",
+        "en": "exercises/workbooks/Actu-Basics-Excel-Level1.xlsx"
+      },
       "action": "download",
       "guide_href": "./pratique.html"
     },

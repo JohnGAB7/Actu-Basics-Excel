@@ -17,7 +17,7 @@ Une petite entreprise souhaite organiser un relevé de ventes de fournitures de 
 ### Travail demandé
 
 1. Créer une copie de travail et conserver les données sources.
-2. Créer une feuille `Donnees` avec les sept colonnes d'origine et les neuf observations.
+2. Créer une feuille `Ventes` avec les sept colonnes d'origine et les neuf observations.
 3. Vérifier les en-têtes, les types de données et l'absence de lignes vides internes.
 4. Convertir la plage en tableau Excel, activer les filtres et figer la ligne d'en-tête.
 5. Appliquer les formats : date, euro pour le prix unitaire et pourcentage pour la remise.
@@ -25,7 +25,7 @@ Une petite entreprise souhaite organiser un relevé de ventes de fournitures de 
 7. Créer une feuille `Calculs` avec les colonnes : Date, Agence, Produit, Quantité, Prix unitaire, Remise, Montant brut et Montant net.
 8. En G2, calculer le montant brut avec `=D2*E2`. En H2, calculer le montant net après remise avec `=G2*(1-F2)`.
 9. Recopier les deux formules jusqu'à la dernière observation et vérifier que les références relatives s'adaptent à chaque ligne.
-10. Créer une feuille `Lisez-moi` ou `Synthese` décrivant l'objectif, les feuilles, les unités et les hypothèses.
+10. Créer une feuille `Lisez-moi` ou `Synthèse` décrivant l'objectif, les feuilles, les unités et les hypothèses.
 11. Enregistrer une copie au format `.xlsx`, puis contrôler l'aperçu avant impression.
 
 ### Résultats de contrôle
@@ -42,7 +42,7 @@ Les montants sont calculés à partir des quantités, prix unitaires et remises 
 
 ### Livrables
 
-- Un classeur `.xlsx` final avec au minimum les feuilles `Lisez-moi`, `Donnees` et `Calculs`.
+- Un classeur `.xlsx` final avec au minimum les feuilles `Lisez-moi`, `Ventes` et `Calculs`.
 - Une présentation lisible et une zone d'impression contrôlée.
 - Une courte explication des formules utilisées et des contrôles réalisés.
 
@@ -70,22 +70,22 @@ A small business wants to organize a record of office-supply sales. The provided
 
 ### Starting resources
 
-- Dataset: [`ventes_fictives.csv`](../../exercises/datasets/ventes_fictives.csv)
+- Dataset: [`sales_fictional.csv`](../../exercises/datasets/sales_fictional.csv)
 - Lessons: [Level 1 — Foundations](../../courses/01-foundations/README.md)
 - Exercise workbook: [workbook documentation](../../exercises/workbooks/README.md)
 
 ### Tasks
 
 1. Create a working copy and preserve the source data.
-2. Create a `Donnees` worksheet with the original seven columns and nine records.
+2. Create a `Sales` worksheet with the original seven columns and nine records.
 3. Check headers, data types and the absence of blank rows inside the data.
 4. Convert the range into an Excel table, enable filters and freeze the header row.
 5. Apply date, Euro currency and percentage formats.
 6. Adjust column widths and use restrained, consistent formatting.
-7. Create a `Calculs` worksheet with: Date, Branch, Product, Quantity, Unit price, Discount, Gross amount and Net amount.
+7. Create a `Calculations` worksheet with: Date, Branch, Product, Quantity, Unit price, Discount, Gross amount and Net amount.
 8. In G2, calculate gross amount with `=D2*E2`. In H2, calculate net amount after discount with `=G2*(1-F2)`.
 9. Copy both formulas down to the last record and check how relative references adjust.
-10. Create a `Lisez-moi` or `Summary` worksheet describing the purpose, worksheets, units and assumptions.
+10. Create a `Read me` or `Summary` worksheet describing the purpose, worksheets, units and assumptions.
 11. Save a copy as `.xlsx` and review Print Preview.
 
 ### Check figures
@@ -100,7 +100,7 @@ Amounts are calculated from the quantities, unit prices and discounts in the fic
 
 ### Deliverables
 
-- A final `.xlsx` workbook with at least `Lisez-moi`, `Donnees` and `Calculs` worksheets.
+- A final `.xlsx` workbook with at least `Read me`, `Sales` and `Calculations` worksheets.
 - Readable formatting and a checked print area.
 - A short explanation of the formulas and checks performed.
 

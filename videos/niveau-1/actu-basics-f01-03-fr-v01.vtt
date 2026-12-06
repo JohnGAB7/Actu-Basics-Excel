@@ -102,19 +102,19 @@ permet de revenir en arrière.
 Pratiquons :
 
 23
-00:01:16.481 --> 00:01:19.639
-dans la feuille Donnees,
-retrouvons la ligne Liège et Stylo.
+00:01:16.481 --> 00:01:19.332
+dans la feuille Ventes, retrouvons
+la ligne Liège et Stylo.
 
 24
-00:01:20.429 --> 00:01:21.879
+00:01:20.122 --> 00:01:21.572
 La quantité est 45.
 
 25
-00:01:22.669 --> 00:01:26.073
+00:01:22.362 --> 00:01:25.766
 Remplaçons-la temporairement
 par 46, puis faisons Ctrl+Z.
 
 26
-00:01:28.413 --> 00:01:29.627
+00:01:28.106 --> 00:01:29.320
 Elle doit revenir à 45.

@@ -281,7 +281,7 @@ sequences:
     ancre: ml
     fleche: true
     taille: 30
-  voix: 'Pratiquons : dans la feuille Donnees, retrouvons la ligne Liège et Stylo. La quantité est 45. Remplaçons-la temporairement
+  voix: 'Pratiquons : dans la feuille Ventes, retrouvons la ligne Liège et Stylo. La quantité est 45. Remplaçons-la temporairement
     par 46, puis faisons Ctrl+Z.'
 - id: f01-03-06-03-annuler
   type: capture

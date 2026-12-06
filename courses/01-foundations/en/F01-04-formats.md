@@ -23,7 +23,7 @@ A 5% discount is usually stored as the numeric value 0.05. If you type 5 and the
 
 ## 4. Walkthrough
 
-On the Donnees worksheet:
+On the Sales worksheet:
 1. Select column A and apply a date format.
 2. Select column E and apply Euro currency format.
 3. Select column F and apply Percentage format.

@@ -1,0 +1,10 @@
+Date,Branch,Product,Quantity,Unit price (€),Discount (%),Sales rep
+2026-01-05,Brussels,Binder,12,4.90,5%,Nora
+2026-01-07,Liège,Pen,45,1.20,0%,Amine
+2026-01-08,Namur,Notebook,28,2.75,10%,Sarah
+2026-01-12,Brussels,Pen,60,1.20,5%,Nora
+2026-01-15,Charleroi,Binder,9,4.90,0%,Lucas
+2026-01-19,Liège,Notebook,31,2.75,5%,Amine
+2026-01-22,Namur,Binder,14,4.90,10%,Sarah
+2026-01-26,Charleroi,Pen,52,1.20,0%,Lucas
+2026-01-29,Brussels,Notebook,24,2.75,5%,Nora

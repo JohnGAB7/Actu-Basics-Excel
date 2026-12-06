@@ -26,7 +26,7 @@ To edit a value, select the cell and type a replacement, or use the formula bar.
 
 ## 4. Practice
 
-On the Donnees worksheet, find the Liège / Stylo record. Temporarily change its quantity from 45 to 46, undo the change with Ctrl+Z, and confirm that the value is back to 45.
+On the Sales worksheet, find the Liège / Pen record. Temporarily change its quantity from 45 to 46, undo the change with Ctrl+Z, and confirm that the value is back to 45.
 
 ## 5. Quality check
 

@@ -26,7 +26,7 @@ Pour modifier une valeur, sélectionne la cellule et saisis la nouvelle valeur, 
 
 ## 4. Exercice
 
-Dans la feuille Donnees, repère la ligne de Liège avec le produit Stylo. Modifie temporairement la quantité de 45 à 46, puis annule avec Ctrl+Z. Vérifie que la valeur est revenue à 45.
+Dans la feuille Ventes, repère la ligne de Liège avec le produit Stylo. Modifie temporairement la quantité de 45 à 46, puis annule avec Ctrl+Z. Vérifie que la valeur est revenue à 45.
 
 ## 5. Contrôle qualité
 
