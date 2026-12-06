@@ -8,7 +8,7 @@ export default defineConfig({
     emptyOutDir: true,
     assetsDir: 'studio-assets',
     rollupOptions: {
-      input: { studio: resolve(process.cwd(), 'studio.html') },
+      input: { studio: resolve(process.cwd(), 'studio.html'), studioEn: resolve(process.cwd(), 'studio-en.html') },
     },
   },
 });

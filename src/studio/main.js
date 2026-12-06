@@ -143,6 +143,17 @@ function setLanguage(next, persist = true) {
   const locale = language === 'en' ? LocaleType.EN_US : LocaleType.FR_FR;
   document.documentElement.lang = language;
   document.title = labels[language].pageTitle;
+  const routeNames = { 'index.html': 'index', 'index-en.html': 'index', 'parcours.html': 'parcours', 'parcours-en.html': 'parcours', 'fondations.html': 'fondations', 'fondations-en.html': 'fondations', 'bibliotheque.html': 'bibliotheque', 'bibliotheque-en.html': 'bibliotheque', 'laboratoires.html': 'laboratoires', 'laboratoires-en.html': 'laboratoires', 'studio.html': 'studio', 'studio-en.html': 'studio' };
+  document.querySelectorAll('.studio-header a[href]').forEach((link) => {
+    const raw = link.getAttribute('href');
+    if (!raw || /^(https?:|mailto:|tel:|#)/i.test(raw)) return;
+    const url = new URL(raw, location.href);
+    const page = routeNames[url.pathname.split('/').pop()];
+    if (page) {
+      url.pathname = url.pathname.replace(/[^/]+$/, `${page}${language === 'en' ? '-en' : ''}.html`);
+      link.setAttribute('href', url.pathname + url.search + url.hash);
+    }
+  });
 
   document.querySelectorAll('[data-fr][data-en]').forEach((node) => {
     node.innerHTML = node.dataset[language];
