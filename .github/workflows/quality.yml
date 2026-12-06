@@ -35,6 +35,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Build Excel Studio
         run: npm run build
+      - name: Check screenshot annotations are up to date
+        run: python scripts/annotate_shots.py --check
       - name: Validate content, links and workbook
         run: python scripts/validate_site.py
       - name: Check site JavaScript
