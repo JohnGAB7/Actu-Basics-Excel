@@ -76,6 +76,14 @@ sequences:
   soustitre: Valeur stockée et affichage
   duree_min: 5
   fondu: 0
+- id: f01-04-00b-accueil
+  type: carton
+  surtitre: BIENVENUE
+  texte: Types de données et formats
+  detail: Parcours Excel · Actu-Basics
+  voix: Bienvenue ! As-tu déjà vu Excel afficher un pourcentage étrange ou une date bizarre ? Dans cette leçon, tu vas comprendre
+    pourquoi, et éviter un piège qui surprend même des utilisateurs confirmés.
+  apres: 0.8
 - id: f01-04-01-schema
   type: schema
   titre: Valeur stockée et affichage

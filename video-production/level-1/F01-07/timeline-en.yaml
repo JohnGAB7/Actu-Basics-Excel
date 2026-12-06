@@ -71,6 +71,14 @@ sequences:
   soustitre: Formats, naming, review, printing
   duree_min: 5
   fondu: 0
+- id: f01-07-00b-accueil
+  type: carton
+  surtitre: WELCOME
+  texte: Saving, sharing and printing
+  detail: Excel course · Actu-Basics
+  voix: Welcome to the last lesson of this level! You've built your workbook; now it's time to finish it. You'll learn to
+    save it in the right format, check it and print it cleanly.
+  apres: 0.8
 - id: f01-07-01-carton
   type: carton
   surtitre: KEY IDEA

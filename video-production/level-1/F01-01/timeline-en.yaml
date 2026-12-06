@@ -168,10 +168,19 @@ sequences:
   soustitre: The seven landmarks of the screen
   duree_min: 5
   fondu: 0
+- id: f01-01-00b-accueil
+  type: carton
+  surtitre: WELCOME
+  texte: Discover the Excel interface
+  detail: Excel course · Actu-Basics
+  voix: Welcome to the Excel course on the Actu-Basics channel! I'm glad to guide you through your very first steps. In a
+    few minutes, you'll find your way around the Excel screen and locate any cell. Everything else builds on this, so get
+    comfortable and let's begin.
+  apres: 0.8
 - id: f01-01-01-bienvenue
   type: capture
   source: interface
-  voix: Welcome to Actu-Basics Excel. Before entering data or calculating, let's understand the screen.
+  voix: Before entering data or calculating, let's understand the screen.
   derive: 0.03
   fondu: 0.6
 - id: f01-01-02-barre-titre

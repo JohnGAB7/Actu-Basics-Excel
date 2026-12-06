@@ -88,6 +88,14 @@ sequences:
   soustitre: The four basic concepts
   duree_min: 5
   fondu: 0
+- id: f01-02-00b-accueil
+  type: carton
+  surtitre: WELCOME
+  texte: Workbook, worksheet, cell and range
+  detail: Excel course · Actu-Basics
+  voix: 'Welcome to lesson two! Workbook, worksheet, cell, range: these four words come up everywhere in Excel. By the end
+    of this video, you''ll know exactly what each one means, and you won''t mix them up again.'
+  apres: 0.8
 - id: f01-02-01-02-structure
   type: capture
   source: c02_structure

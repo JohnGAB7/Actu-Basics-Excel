@@ -130,10 +130,19 @@ sequences:
   soustitre: Les sept repères de l'écran
   duree_min: 5
   fondu: 0
+- id: f01-01-00b-accueil
+  type: carton
+  surtitre: BIENVENUE
+  texte: Découvrir l'interface d'Excel
+  detail: Parcours Excel · Actu-Basics
+  voix: Bienvenue dans le parcours Excel de la chaîne Actu-Basics ! Je suis ravi de t'accompagner dans tes premiers pas. Dans
+    quelques minutes, tu sauras te repérer sur l'écran d'Excel et retrouver n'importe quelle cellule. C'est la base de tout
+    ce qui suit, alors installe-toi, on commence.
+  apres: 0.8
 - id: f01-01-01-bienvenue
   type: capture
   source: interface
-  voix: Bienvenue dans Actu-Basics Excel. Avant de saisir des données ou de calculer, comprenons l'écran.
+  voix: Avant de saisir des données ou de calculer, comprenons l'écran.
   derive: 0.03
   fondu: 0.6
 - id: f01-01-02-barre-titre

@@ -70,6 +70,14 @@ sequences:
   soustitre: Les quatre notions de base
   duree_min: 5
   fondu: 0
+- id: f01-02-00b-accueil
+  type: carton
+  surtitre: BIENVENUE
+  texte: Classeur, feuille, cellule et plage
+  detail: Parcours Excel · Actu-Basics
+  voix: 'Bienvenue dans cette deuxième leçon ! Classeur, feuille, cellule, plage : ces quatre mots reviennent partout dans
+    Excel. À la fin de cette vidéo, tu sauras exactement ce que chacun désigne, et tu ne les confondras plus.'
+  apres: 0.8
 - id: f01-02-01-02-structure
   type: capture
   source: c02_structure

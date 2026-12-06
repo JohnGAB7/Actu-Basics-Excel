@@ -90,6 +90,14 @@ sequences:
   soustitre: Stored value and display
   duree_min: 5
   fondu: 0
+- id: f01-04-00b-accueil
+  type: carton
+  surtitre: WELCOME
+  texte: Data types and number formats
+  detail: Excel course · Actu-Basics
+  voix: Welcome! Have you ever seen Excel show a strange percentage or an odd-looking date? In this lesson, you'll understand
+    why, and avoid a trap that catches even experienced users.
+  apres: 0.8
 - id: f01-04-01-schema
   type: capture
   source: f01-04-015

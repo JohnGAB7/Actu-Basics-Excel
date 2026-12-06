@@ -71,6 +71,14 @@ sequences:
   soustitre: Formats, nommage, vérification, impression
   duree_min: 5
   fondu: 0
+- id: f01-07-00b-accueil
+  type: carton
+  surtitre: BIENVENUE
+  texte: Enregistrer, partager et imprimer
+  detail: Parcours Excel · Actu-Basics
+  voix: Bienvenue dans la dernière leçon de ce niveau ! Tu as construit ton classeur ; il reste à le finaliser. Tu vas apprendre
+    à l'enregistrer dans le bon format, à le vérifier et à l'imprimer proprement.
+  apres: 0.8
 - id: f01-07-01-carton
   type: carton
   surtitre: À RETENIR

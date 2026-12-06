@@ -73,6 +73,14 @@ sequences:
   soustitre: Columns, panes, fill handle, table
   duree_min: 5
   fondu: 0
+- id: f01-05-00b-accueil
+  type: carton
+  surtitre: WELCOME
+  texte: Organizing a worksheet
+  detail: Excel course · Actu-Basics
+  voix: Welcome! A clear worksheet is one you can read at a glance, where mistakes stand out. In this video, you'll learn
+    the moves that make your work neat and professional.
+  apres: 0.8
 - id: f01-05-01-carton
   type: carton
   surtitre: KEY IDEA

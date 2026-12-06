@@ -89,6 +89,14 @@ sequences:
   soustitre: Structure, entry, editing, undo
   duree_min: 5
   fondu: 0
+- id: f01-03-00b-accueil
+  type: carton
+  surtitre: WELCOME
+  texte: Entering and editing data
+  detail: Excel course · Actu-Basics
+  voix: 'Welcome! Today you get hands-on: you''ll enter your first data, correct it, and undo a mistake in one move. Well-entered
+    data means correct calculations later.'
+  apres: 0.8
 - id: f01-03-01-03-saisie-en-cours
   type: capture
   source: c03_saisie_en_cours

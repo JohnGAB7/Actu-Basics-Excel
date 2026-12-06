@@ -70,6 +70,14 @@ sequences:
   soustitre: Structure, saisie, modification, annulation
   duree_min: 5
   fondu: 0
+- id: f01-03-00b-accueil
+  type: carton
+  surtitre: BIENVENUE
+  texte: Saisir et modifier des données
+  detail: Parcours Excel · Actu-Basics
+  voix: 'Bienvenue ! Aujourd''hui, tu passes à l''action : tu vas saisir tes premières données, les corriger et annuler une
+    erreur en un geste. Des données bien saisies, ce sont des calculs justes ensuite.'
+  apres: 0.8
 - id: f01-03-01-03-saisie-en-cours
   type: capture
   source: c03_saisie_en_cours

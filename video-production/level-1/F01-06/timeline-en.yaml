@@ -78,6 +78,14 @@ sequences:
   soustitre: Formulas, relative and absolute references
   duree_min: 5
   fondu: 0
+- id: f01-06-00b-accueil
+  type: carton
+  surtitre: WELCOME
+  texte: Cell references and your first calculation
+  detail: Excel course · Actu-Basics
+  voix: 'Welcome! This is the moment many people wait for: your first calculation in Excel. You''ll write a formula, copy
+    it down, and understand why some references must stay fixed.'
+  apres: 0.8
 - id: f01-06-01-carton
   type: carton
   surtitre: KEY IDEA
