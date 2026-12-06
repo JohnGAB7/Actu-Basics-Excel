@@ -473,13 +473,13 @@ class Montage:
         a = ease(lt / 0.6)
         set_font(ctx, 32, bold=True)
         ctx.set_source_rgba(*GOLD, a)
-        ctx.move_to(220, 380)
+        ctx.move_to(262, 380)
         ctx.show_text(d.get("surtitre", ""))
         set_font(ctx, 66, bold=True)
         ctx.set_source_rgba(*WHITE, a)
         y = 470
         for line in wrap(ctx, d["texte"], 1480):
-            ctx.move_to(220, y)
+            ctx.move_to(262, y)
             ctx.show_text(line)
             y += 84
         if d.get("detail"):
@@ -487,7 +487,7 @@ class Montage:
             ctx.set_source_rgba(0.85, 0.92, 0.95, ease((lt - 0.5) / 0.6))
             for line in wrap(ctx, d["detail"], 1480):
                 y += 10
-                ctx.move_to(220, y + 20)
+                ctx.move_to(262, y + 20)
                 ctx.show_text(line)
                 y += 52
         ctx.set_source_rgba(*TURQ, a)
@@ -948,7 +948,7 @@ class Montage:
                 words, cur = p.split(), ""
                 for w_ in words:
                     t = (cur + " " + w_).strip()
-                    if len(t) > 80 and cur:
+                    if not self._tient(t) and cur:
                         chunks.append(cur)
                         cur = w_
                     else:
@@ -964,11 +964,19 @@ class Montage:
         return out
 
     @staticmethod
-    def _chunks(p):
+    def _tient(t):
+        """Vrai si le texte tient sur 2 lignes de 42 caractères au plus."""
+        if len(t) <= 42:
+            return True
+        w = t.split()
+        return any(max(len(" ".join(w[:i])), len(" ".join(w[i:]))) <= 42 for i in range(1, len(w)))
+
+    @classmethod
+    def _chunks(cls, p):
         chunks, cur = [], ""
         for w_ in p.split():
             t = (cur + " " + w_).strip()
-            if len(t) > 80 and cur:
+            if not cls._tient(t) and cur:
                 chunks.append(cur)
                 cur = w_
             else:
