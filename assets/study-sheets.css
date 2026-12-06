@@ -46,3 +46,6 @@
 .footer-brand img{display:block;flex:none;width:64px;height:64px;margin:6px 4px}
 .footer-brand small{display:block;margin-top:2px;font-size:9.5px;color:#71808a}
 @media print{.footer-brand img{-webkit-print-color-adjust:exact;print-color-adjust:exact}.sheet-footer{break-inside:avoid}}
+
+/* Sans schéma en tête, la fiche enchaîne le chapeau et le glossaire */
+.sheet .lead{margin-bottom:24px}

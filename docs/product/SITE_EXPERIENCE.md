@@ -371,3 +371,7 @@ La direction produit est désormais confirmée : Actu-Basics enseigne Excel et g
 - Aucune modification des branches de production vidéo ou des contributions ouvertes d'autres agents.
 - Les prochaines étapes sont la QA FR/EN, le test réel du classeur dans les applications Excel, puis une décision informée sur la place finale du Studio.
 - Branche : `feat/level1-excel-practice-path`. Intégration et publication à confirmer après CI.
+
+## Fiches : vraies captures d'Excel uniquement (6 décembre 2026)
+
+Décision de JG : l'enseignement des fiches porte sur l'interface réelle d'Excel. Les 16 schémas SVG reconstitués (`assets/study-sheets/`) ont été retirés des fiches 02 à 07 puis déplacés dans `archive/study-sheets/assets/study-sheets/`, où les fiches archivées v1 continuent de les afficher. Ils ne sont plus publiés sur le site. Le validateur et les tests refusent tout schéma reconstitué dans une fiche. Le pied de fiche renvoie vers le guide « Pratiquer dans Excel » au lieu d'Excel Studio.

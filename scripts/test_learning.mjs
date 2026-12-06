@@ -176,7 +176,7 @@ function testDedicatedStudySheets() {
         const logo = tag.match(/src="\.\.\/assets\/brand\/([a-z-]+\.webp)"/);
         if (capture) assert.equal(capture[1] || capture[2], language, "Excel screenshot must match the sheet language");
         else if (logo) assert.equal(logo[1], language === "en" ? "logo-light-en.webp" : "logo-light.webp", "Brand logo must be the light variant in the sheet language");
-        else assert.ok(tag.includes("../assets/study-sheets/") && tag.includes("-" + language + ".svg"), "Image path must match sheet language");
+        else assert.fail("Study sheets teach on real Excel screenshots only: no reconstructed interface diagram (" + tag.slice(0, 80) + ")");
         assert.ok(/\balt="[^"]{20,}"/.test(tag), "Every visual needs descriptive language-specific alt text");
       }
       assert.equal((html.match(/src="\.\.\/assets\/brand\//g) || []).length, 1, "Each study sheet carries the brand logo once, in its footer");
@@ -189,20 +189,6 @@ function testDedicatedStudySheets() {
     }
     const pairs = (html) => [...html.matchAll(/<tr><th>(.*?)<\/th><td>(.*?)<\/td><\/tr>/g)].map((m) => [m[1], m[2]]);
     assert.deepEqual(pairs(en), pairs(fr).map(([a, b]) => [b, a]), "English glossary must list English terms first, mirroring the French glossary");
-    if (i < 7) {
-      const frSvg = read("assets/study-sheets/" + String(i).padStart(2, "0") + "-study-fr.svg");
-      const enSvg = read("assets/study-sheets/" + String(i).padStart(2, "0") + "-study-en.svg");
-      assert.ok(frSvg.includes('marker-end="url(#arrow)"') && frSvg.includes("Accueil"), "French diagram must include French arrows and labels");
-      assert.ok(enSvg.includes('marker-end="url(#arrow)"') && enSvg.includes("Home"), "English diagram must include English arrows and labels");
-      for (const frenchLabel of ["Fichier", "Accueil", "Barre de formule", "Pourcentage", "Enregistrer sous", "Imprimer"]) assert.ok(!enSvg.includes(frenchLabel), "English diagram must not retain French interface label: " + frenchLabel);
-    }
-  }
-  for (const language of ["fr", "en"]) {
-    for (const scene of ["save", "print"]) {
-      const svg = read("assets/study-sheets/study-sheet-07-" + scene + "-" + language + ".svg");
-      assert.ok(svg.includes('marker-end="url(#arrow)"'), "Lesson 7 diagrams must contain explanatory arrows");
-      assert.ok(svg.includes(language === "fr" ? (scene === "save" ? "Fichier" : "Imprimer") : (scene === "save" ? "File" : "Print")), "Lesson 7 save/print diagram must use the matching UI language");
-    }
   }
 }
 
