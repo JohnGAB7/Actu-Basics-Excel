@@ -104,7 +104,7 @@ function setLanguage(next, persist = true) {
   const locale = language === 'en' ? LocaleType.EN_US : LocaleType.FR_FR;
   document.documentElement.lang = language;
   document.title = labels[language].pageTitle;
-  const routeNames = { 'index.html': 'index', 'index-en.html': 'index', 'parcours.html': 'parcours', 'parcours-en.html': 'parcours', 'fondations.html': 'fondations', 'fondations-en.html': 'fondations', 'bibliotheque.html': 'bibliotheque', 'bibliotheque-en.html': 'bibliotheque', 'laboratoires.html': 'laboratoires', 'laboratoires-en.html': 'laboratoires', 'studio.html': 'studio', 'studio-en.html': 'studio' };
+  const routeNames = { 'index.html': 'index', 'index-en.html': 'index', 'parcours.html': 'parcours', 'parcours-en.html': 'parcours', 'fondations.html': 'fondations', 'fondations-en.html': 'fondations', 'bibliotheque.html': 'bibliotheque', 'bibliotheque-en.html': 'bibliotheque', 'laboratoires.html': 'laboratoires', 'laboratoires-en.html': 'laboratoires', 'studio.html': 'studio', 'studio-en.html': 'studio', 'pratique.html': 'pratique', 'pratique-en.html': 'pratique' };
   const currentFile = location.pathname.split('/').pop() || 'studio.html';
   const currentPage = routeNames[currentFile] || 'studio';
   const nextFile = `${currentPage}${language === 'en' ? '-en' : ''}.html`;
