@@ -302,6 +302,10 @@ class Montage:
             if txt and idx is not None:
                 # Voix par phrase (index.json) : chaque phrase écrite retrouve son enregistrement.
                 parts = [p for p in re.split(r"(?<=[.!?…;:])\s+(?=\S)", re.sub(r"\s+", " ", txt).strip()) if p.strip()]
+                if not all(p in idx for p in parts):          # voix Qwen3 découpée selon DEC-044 (. ! ? … seulement)
+                    sys.path.insert(0, str(Path(__file__).resolve().parent))
+                    from voix_chatterbox import decouper_dec044
+                    parts = decouper_dec044(txt)
                 if all(p in idx for p in parts):
                     s.phrases, t_new = [], 0.0
                     for k, p in enumerate(parts):

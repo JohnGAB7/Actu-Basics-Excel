@@ -84,6 +84,8 @@ def main():
     ap.add_argument("--ouverture", type=Path, required=True)
     ap.add_argument("--exercices", type=Path, required=True)
     ap.add_argument("--sortie", type=Path, required=True)
+    ap.add_argument("--lecons", type=Path, help="leçons revoicées (Qwen3, choix de JG du 14/12) : F01-0k/*.mp4 + .srt ;"
+                    " sinon les leçons validées de videos/niveau-1")
     a = ap.parse_args()
     lg = a.langue
     intro_ch, ex_ch, fin_ch, nom = NOMS[lg]
@@ -97,9 +99,14 @@ def main():
     else:
         parts.append((ouv, duree(ouv), lire_sous_titres(unique(a.ouverture, "*.srt")), [(0.0, intro_ch)]))
     for k in range(1, 8):
-        v = LECONS / f"actu-basics-f01-{k:02}-{lg}-v01.mp4"
+        if a.lecons:
+            v = unique(a.lecons / f"F01-{k:02}", "*.mp4")
+            sous_titres = unique(a.lecons / f"F01-{k:02}", "*.srt")
+        else:
+            v = LECONS / f"actu-basics-f01-{k:02}-{lg}-v01.mp4"
+            sous_titres = v.with_suffix(".vtt")
         garde = duree(v) - FIN_LECON_S
-        st = [c for c in lire_sous_titres(v.with_suffix(".vtt")) if c[0] < garde]
+        st = [c for c in lire_sous_titres(sous_titres) if c[0] < garde]
         parts.append((v, garde, st, [(0.0, f"{k}. {TITRES[lg][k - 1]}")]))
     exo = unique(a.exercices, "*.mp4")
     ch_ex = []

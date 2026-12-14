@@ -42,6 +42,33 @@ def decouper(texte: str) -> list[str]:
     return [p for p in re.split(r"(?<=[.!?…;:])\s+(?=\S)", texte) if p.strip()]
 
 
+def decouper_dec044(texte: str) -> list[str]:
+    """Règle DEC-044 (voix Qwen3) : coupure seulement après . ! ? … (jamais après : ou ;), et chaque morceau
+    d'au moins quatre mots (un morceau plus court est joint au suivant, ou au précédent en fin de texte)."""
+    texte = re.sub(r"\s+", " ", texte).strip()
+    bruts = [p for p in re.split(r"(?<=[.!?…])\s+(?=\S)", texte) if p.strip()]
+    out = []
+    for p in bruts:
+        if out and len(out[-1].split()) < 4:
+            out[-1] += " " + p
+        else:
+            out.append(p)
+    if len(out) > 1 and len(out[-1].split()) < 4:
+        fin = out.pop()
+        out[-1] += " " + fin
+    return out
+
+
+def majuscule(dite: str) -> str:
+    """Le texte prononcé commence toujours par une majuscule (JG, 14/12 : sinon le début est mal dit)."""
+    for i, c in enumerate(dite):
+        if c.isalpha():
+            return dite[:i] + c.upper() + dite[i + 1:]
+        if c.isdigit():
+            return dite
+    return dite
+
+
 def wav_info(p: Path):
     with wave.open(str(p)) as w:
         return w.getnframes() / w.getframerate()
@@ -103,11 +130,13 @@ def synthese(args):
         if not texte:
             continue
         parties, phrases, t = [], [], 0.0
-        for k, phrase in enumerate(decouper(texte)):
+        for k, phrase in enumerate(decouper_dec044(texte) if qwen else decouper(texte)):
             dite = lire(seq.get("voix_dite", {}).get(phrase, phrase) if isinstance(seq.get("voix_dite"), dict) else phrase,
                         langue, lexique)
             if qwen:
-                cle = hashlib.sha256(json.dumps(["qwen3", dite, langue, qwen, ref_hash], ensure_ascii=False,
+                dite = majuscule(dite)
+            if qwen:
+                cle = hashlib.sha256(json.dumps(["qwen3-v3", dite, langue, qwen, ref_hash], ensure_ascii=False,
                                                 sort_keys=True).encode()).hexdigest()[:20]
             else:
                 cle = hashlib.sha256(json.dumps([dite, langue, reglages["expressivite"], reglages["cfg"],
@@ -127,9 +156,12 @@ def synthese(args):
                 # 48 kHz mono, silences de début/fin retirés (Chatterbox : aucun changement de vitesse ;
                 # Qwen3 : débit 0,9 sans changer la hauteur, comme le Parcours statistique, DEC-058)
                 tempo = f"atempo={qwen['debit']}," if qwen and float(qwen.get("debit", 1)) != 1 else ""
-                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(brut), "-af",
-                                tempo + "silenceremove=start_periods=1:start_threshold=-50dB,areverse,"
-                                "silenceremove=start_periods=1:start_threshold=-50dB,areverse",
+                # Qwen3 (JG, 14/12 : débuts de phrase avalés) : comme le moteur Actu-Basics, la sortie de Qwen3 n'est
+                # jamais rognée (son attaque naturelle reste entière) ; seul le débit 0,9 est appliqué.
+                filtre = (tempo.rstrip(",") or "anull") if qwen else (
+                    "silenceremove=start_periods=1:start_threshold=-50dB,areverse,"
+                    "silenceremove=start_periods=1:start_threshold=-50dB,areverse")
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(brut), "-af", filtre,
                                 "-ar", str(TAUX), "-ac", "1", "-sample_fmt", "s16", str(wav)], check=True)
                 brut.unlink(missing_ok=True)
             d = wav_info(wav)
