@@ -168,8 +168,11 @@ jobs:
           git checkout -q --orphan "$BRANCHE"
           mkdir -p niveau-1-cours-complet
           for lg in fr en; do cp -r "../telecharges/cours-complet-niveau1-$lg" "niveau-1-cours-complet/$lg"; done
-          find . -path ./.git -prune -o -type f -size +95M -print | tee /tmp/trop-gros
-          test ! -s /tmp/trop-gros
+          # GitHub refuse les fichiers de plus de 100 Mo : les gros fichiers sont coupés en morceaux de 90 Mo
+          # (à recoller avec « cat fichier.mp4.part-* > fichier.mp4 »).
+          find . -path ./.git -prune -o -type f -size +95M -print | while read -r f; do
+            split -b 90M -d "$f" "$f.part-" && rm "$f"
+          done
           git add -A
           git commit -qm "Livrables du cours complet Niveau 1 (run ${{ github.run_id }}), pour relecture ; rien n'est publié"
           git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/$BRANCHE"

@@ -1,0 +1,48 @@
+# Reprise des livrables d'un rendu du cours complet Niveau 1 déjà terminé (sans rien rendre à nouveau).
+# Utilisé le 14/12/2026 : le run 49357690603 a réussi, mais ses vidéos longues (> 100 Mo) n'ont pas pu être
+# poussées telles quelles. Déclenché par un push qui modifie ce fichier ; RUN_SOURCE dit quel rendu reprendre.
+name: Livrables Niveau 1 (reprise)
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths:
+      - ".github/workflows/livrables-niveau1.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  RUN_SOURCE: "49357690603"
+
+jobs:
+  livrables:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cours-complet-niveau1-*
+          path: telecharges
+          run-id: ${{ env.RUN_SOURCE }}
+          github-token: ${{ github.token }}
+      - name: Pousser les livrables sur la branche de relecture (gros fichiers coupés en morceaux)
+        env:
+          BRANCHE: ${{ github.ref_name }}-livrables
+          TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          git init -q depot && cd depot
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan "$BRANCHE"
+          mkdir -p niveau-1-cours-complet
+          for lg in fr en; do cp -r "../telecharges/cours-complet-niveau1-$lg" "niveau-1-cours-complet/$lg"; done
+          find . -path ./.git -prune -o -type f -size +95M -print | while read -r f; do
+            split -b 90M -d "$f" "$f.part-" && rm "$f"
+          done
+          git add -A
+          git commit -qm "Livrables du cours complet Niveau 1 (run $RUN_SOURCE), pour relecture ; rien n'est publié"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/$BRANCHE"
+          echo "Poussé sur $BRANCHE"
