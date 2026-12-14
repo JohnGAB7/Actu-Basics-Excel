@@ -92,6 +92,8 @@ def fond(marque: str, titre: str) -> Image.Image:
     if y + 14 > Y_VIDEO - 20:
         raise SystemExit(f"Titre trop long : {titre!r}")
     d.rectangle([20 - 3, Y_VIDEO - 3, 20 + LARG_VIDEO + 2, Y_VIDEO + H_VIDEO + 2], outline=TURQ + (255,), width=3)
+    im = im.convert("RGBA")                             # fenêtre transparente : la vidéo passe dessous
+    ImageDraw.Draw(im).rectangle([20, Y_VIDEO, 20 + LARG_VIDEO - 1, Y_VIDEO + H_VIDEO - 1], fill=(0, 0, 0, 0))
     return im
 
 
@@ -128,6 +130,11 @@ def ts(x: float, ass=False) -> str:
         return f"{cs // 360000}:{cs // 6000 % 60:02}:{cs // 100 % 60:02}.{cs % 100:02}"
     ms = int(round(x * 1000))
     return f"{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02},{ms % 1000:03}"
+
+
+def ffmpeg(args: list[str]) -> None:
+    """ffmpeg sans clavier, avec un délai : une commande bloquée échoue au lieu de retenir tout le rendu."""
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-hide_banner", "-loglevel", "error", *args], check=True, timeout=900)
 
 
 def unique(dossier: Path, motif: str) -> Path:
@@ -179,16 +186,21 @@ def main():
                 + "".join(f"Dialogue: 0,{ts(x, True)},{ts(y, True)},ST,,0,0,0,,{c}\n" for x, y, c in mes),
                 encoding="utf-8")
             brut = tmp / f"{nom}.mkv"
-            filtre = (f"[0:v]crop={CROP_L}:1080:{CROP_X}:0,scale={LARG_VIDEO}:{H_VIDEO}:flags=lanczos,setsar=1[v];[1:v][v]overlay=20:{Y_VIDEO},"
-                      f"ass={ass}:fontsdir={DOSSIER_POLICE},format=yuv420p,fps=30[c];"
-                      f"[2:v]format=yuv420p,fps=30,trim=0:{FIN_S}[f];"
-                      f"[0:a]aresample=48000,aformat=channel_layouts=mono,apad,atrim=0:{d:.3f}[a];"
-                      f"anullsrc=r=48000:cl=mono,atrim=0:{FIN_S}[sa];[c][a][f][sa]concat=n=2:v=1:a=1[vo][ao]")
-            subprocess.run(["ffmpeg", "-nostdin", "-y", "-hide_banner", "-loglevel", "error", "-ss", f"{t0:.3f}", "-t", f"{d:.3f}",
-                            "-i", str(video), "-loop", "1", "-t", f"{d:.3f}", "-i", str(tmp / f"fond{k}.png"),
-                            "-loop", "1", "-t", f"{FIN_S}", "-i", str(tmp / "fin.png"), "-filter_complex", filtre,
-                            "-map", "[vo]", "-map", "[ao]", "-c:v", "libx264", "-crf", "18", "-preset", "medium",
-                            "-c:a", "pcm_s16le", str(brut)], check=True, timeout=900)
+            # Trois commandes simples, chacune bornée par -t en sortie (ffmpeg 8 de GitHub bloquait sur l'ancienne
+            # commande unique : images en boucle, superposition et concaténation dans le même graphe).
+            x264 = ["-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-r", "30",
+                    "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "1"]
+            corps, carte = tmp / f"{nom}-corps.mkv", tmp / f"{nom}-fin.mkv"
+            ffmpeg(["-ss", f"{t0:.3f}", "-i", str(video), "-i", str(tmp / f"fond{k}.png"), "-filter_complex",
+                    f"[0:v]crop={CROP_L}:1080:{CROP_X}:0,scale={LARG_VIDEO}:{H_VIDEO}:flags=lanczos,setsar=1,"
+                    f"pad={L}:{H}:20:{Y_VIDEO}:color=0x0B1F33,fps=30[v];[v][1:v]overlay=0:0:eof_action=repeat,"
+                    f"ass={ass}:fontsdir={DOSSIER_POLICE},format=yuv420p[c];[0:a]apad[a]",
+                    "-map", "[c]", "-map", "[a]", "-t", f"{d:.3f}", *x264, str(corps)])
+            ffmpeg(["-loop", "1", "-framerate", "30", "-i", str(tmp / "fin.png"), "-f", "lavfi", "-i",
+                    "anullsrc=r=48000:cl=mono", "-map", "0:v", "-map", "1:a", "-t", f"{FIN_S}", *x264, str(carte)])
+            liste = tmp / f"{nom}.txt"
+            liste.write_text(f"file '{corps}'\nfile '{carte}'\n", encoding="utf-8")
+            ffmpeg(["-f", "concat", "-safe", "0", "-i", str(liste), "-c", "copy", str(brut)])
             mesure = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-nostats", "-i", str(brut), "-af",
                                      "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
                                     capture_output=True, text=True, timeout=900).stderr
