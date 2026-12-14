@@ -36,6 +36,15 @@ NAVY, TURQ, GOLD, BLANC = (11, 31, 51), (19, 184, 176), (214, 169, 74), (255, 25
 FIN_S = 3.0
 
 
+def dossier_police() -> str:
+    """Dossier d'Inter seulement : libass charge chaque fichier du dossier donné à chaque Short."""
+    r = subprocess.run(["fc-match", "-f", "%{file}", "Inter"], capture_output=True, text=True)
+    return str(Path(r.stdout.strip()).parent) if r.stdout.strip() else "/usr/share/fonts"
+
+
+DOSSIER_POLICE = dossier_police()
+
+
 def police(gras: bool, taille: int) -> ImageFont.FreeTypeFont:
     for nom in (["Inter-Bold.otf", "Inter-Bold.ttf", "Inter Bold"] if gras else ["Inter-Regular.otf", "Inter-Regular.ttf"]):
         try:
@@ -171,31 +180,31 @@ def main():
                 encoding="utf-8")
             brut = tmp / f"{nom}.mkv"
             filtre = (f"[0:v]crop={CROP_L}:1080:{CROP_X}:0,scale={LARG_VIDEO}:{H_VIDEO}:flags=lanczos,setsar=1[v];[1:v][v]overlay=20:{Y_VIDEO},"
-                      f"ass={ass}:fontsdir=/usr/share/fonts,format=yuv420p,fps=30[c];"
+                      f"ass={ass}:fontsdir={DOSSIER_POLICE},format=yuv420p,fps=30[c];"
                       f"[2:v]format=yuv420p,fps=30,trim=0:{FIN_S}[f];"
                       f"[0:a]aresample=48000,aformat=channel_layouts=mono,apad,atrim=0:{d:.3f}[a];"
                       f"anullsrc=r=48000:cl=mono,atrim=0:{FIN_S}[sa];[c][a][f][sa]concat=n=2:v=1:a=1[vo][ao]")
-            subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", f"{t0:.3f}", "-t", f"{d:.3f}",
+            subprocess.run(["ffmpeg", "-nostdin", "-y", "-hide_banner", "-loglevel", "error", "-ss", f"{t0:.3f}", "-t", f"{d:.3f}",
                             "-i", str(video), "-loop", "1", "-t", f"{d:.3f}", "-i", str(tmp / f"fond{k}.png"),
                             "-loop", "1", "-t", f"{FIN_S}", "-i", str(tmp / "fin.png"), "-filter_complex", filtre,
                             "-map", "[vo]", "-map", "[ao]", "-c:v", "libx264", "-crf", "18", "-preset", "medium",
-                            "-c:a", "pcm_s16le", str(brut)], check=True)
-            mesure = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(brut), "-af",
+                            "-c:a", "pcm_s16le", str(brut)], check=True, timeout=900)
+            mesure = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-nostats", "-i", str(brut), "-af",
                                      "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
-                                    capture_output=True, text=True).stderr
+                                    capture_output=True, text=True, timeout=900).stderr
             m = json.loads(mesure[mesure.rindex("{"):mesure.rindex("}") + 1])
             ln = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
                   f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:"
                   "linear=true,aresample=48000")
             if m["input_i"] in ("-inf", "inf"):      # aperçu sans voix : rien à normaliser
                 ln = "aresample=48000"
-            subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(brut), "-af", ln,
+            subprocess.run(["ffmpeg", "-nostdin", "-y", "-hide_banner", "-loglevel", "error", "-i", str(brut), "-af", ln,
                             "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
-                            str(a.sortie / f"{nom}.mp4")], check=True)
+                            str(a.sortie / f"{nom}.mp4")], check=True, timeout=900)
             # image de contrôle (milieu de la correction)
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{d * 0.7:.2f}", "-i",
+            subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-ss", f"{d * 0.7:.2f}", "-i",
                             str(a.sortie / f"{nom}.mp4"), "-frames:v", "1", str(a.sortie / f"{nom}-controle.jpg")],
-                           check=True)
+                           check=True, timeout=900)
             fiche += [f"## Short {k} ({jours[k - 1]}) — {s['titre'][lg]}", "",
                       f"- Fichier : `{nom}.mp4` ({d + FIN_S:.0f} s), sous-titres `{nom}.srt`",
                       f"- Légende : {s['legende'][lg]} {' '.join(s['hashtags'][lg])}", ""]

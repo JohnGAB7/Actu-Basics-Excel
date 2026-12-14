@@ -101,7 +101,8 @@ jobs:
           uv pip install -q --python /tmp/venv-voix/bin/python torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           uv pip install -q --python /tmp/venv-voix/bin/python "qwen-tts==0.1.1" soundfile
       - name: Cache des phrases déjà synthétisées
-        uses: actions/cache@v4
+        id: cache-voix
+        uses: actions/cache/restore@v4
         with:
           path: .cache-voix
           key: voix-n1-cours-complet-${{ matrix.langue }}-${{ env.MOTEUR }}-${{ hashFiles('video-production/level-1/N1-cours-complet/*.yaml', 'video-production/level-1/voix/voix.yaml', 'video-production/level-1/tools/lecture_excel.py') }}
@@ -113,6 +114,12 @@ jobs:
               --reference /tmp/reference.wav --python-chatterbox /tmp/venv-voix/bin/python --moteur $MOTEUR \
               --sortie "voix/$p" --cache .cache-voix
           done
+      - name: Sauver les voix tout de suite (un échec plus loin ne les perd pas)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .cache-voix
+          key: voix-n1-cours-complet-${{ matrix.langue }}-${{ env.MOTEUR }}-${{ hashFiles('video-production/level-1/N1-cours-complet/*.yaml', 'video-production/level-1/voix/voix.yaml', 'video-production/level-1/tools/lecture_excel.py') }}-${{ github.run_id }}
       - name: Montage de l'ouverture et des exercices
         run: |
           for p in ouverture exercices; do
@@ -121,8 +128,11 @@ jobs:
       - name: Assemblage de la vidéo longue
         run: python3 $DOSSIER/assembler.py ${{ matrix.langue }} --ouverture rendu/ouverture --exercices rendu/exercices --sortie livrables/${{ matrix.langue }}
       - name: Shorts
+        timeout-minutes: 40          # moins de 3 min en local ; un blocage ne doit pas retenir la vidéo longue
+        continue-on-error: true
         run: python3 $DOSSIER/shorts.py ${{ matrix.langue }} --exercices rendu/exercices --sortie livrables/${{ matrix.langue }}/shorts
       - name: Contrôles joints
+        if: always()
         run: |
           mkdir -p livrables/${{ matrix.langue }}/controle
           cp rendu/exercices/controle/planche.jpg livrables/${{ matrix.langue }}/controle/planche-exercices.jpg
@@ -130,6 +140,7 @@ jobs:
           cat voix/ouverture/texte-dit.txt voix/exercices/texte-dit.txt > livrables/${{ matrix.langue }}/controle/texte-dit.txt
           ls -laR livrables
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: cours-complet-niveau1-${{ matrix.langue }}
           path: livrables/${{ matrix.langue }}
