@@ -1,7 +1,9 @@
 # Cours complet Excel Niveau 1 (vidéo longue FR et EN) et ses Shorts TikTok / YouTube Shorts.
 # Demande de JG du 14/12/2026 : une vidéo longue qui groupe les sept leçons validées du Niveau 1 (PR #53),
 # suivie d'exercices résolus, et des Shorts pour TikTok.
-# Voix : Chatterbox, mêmes réglages que les leçons (voix/voix.yaml), pour que la voix reste la même d'un bout à l'autre.
+# Voix des parties nouvelles (ouverture, exercices, fin) : Qwen3-TTS en français, Chatterbox en anglais (DEC-077,
+# JG 14/12/2026 : « tu arrêtes ceux en cours et relances avec ces voix pour les voix qui changent »).
+# Les sept leçons gardent leur voix validée (Chatterbox).
 # Ne publie rien : artefacts téléchargeables, et livrables poussés sur la branche <branche>-livrables pour relecture.
 # Déclenchement : à la main (workflow_dispatch), ou par un push dont le message contient [compilation].
 name: Cours complet Niveau 1
@@ -25,13 +27,14 @@ jobs:
   rendu:
     if: contains(github.event.head_commit.message, '[compilation]') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 355   # Qwen3 est lent sur processeur (vidéo 5 du Parcours statistique : plus de 4 h pour 24 min)
     strategy:
       fail-fast: false
       matrix:
         langue: [fr, en]
     env:
       DOSSIER: video-production/level-1/N1-cours-complet
+      MOTEUR: ${{ matrix.langue == 'fr' && 'qwen3' || 'chatterbox' }}
     steps:
       - uses: actions/checkout@v4
       - name: Outils système
@@ -66,33 +69,48 @@ jobs:
               print("ok", nom)
           PY
       - name: Référence de timbre
-        run: python3 video-production/level-1/tools/voix_chatterbox.py reference --langue ${{ matrix.langue }} --modeles ~/kokoro --sortie /tmp/reference.wav
+        run: python3 video-production/level-1/tools/voix_chatterbox.py reference --langue ${{ matrix.langue }} --modeles ~/kokoro --sortie /tmp/reference.wav --moteur $MOTEUR
       - uses: actions/setup-python@v5
         id: py311
         with:
           python-version: "3.11"
           update-environment: false
       - name: Modèle Chatterbox (cache Hugging Face)
+        if: matrix.langue == 'en'
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
           key: chatterbox-hf-v3
       - name: Chatterbox (processeur, licence MIT)
+        if: matrix.langue == 'en'
         run: |
-          "${{ steps.py311.outputs.python-path }}" -m venv /tmp/venv-chatterbox
-          /tmp/venv-chatterbox/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          /tmp/venv-chatterbox/bin/pip install -q "git+https://github.com/resemble-ai/chatterbox.git"
+          "${{ steps.py311.outputs.python-path }}" -m venv /tmp/venv-voix
+          /tmp/venv-voix/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          /tmp/venv-voix/bin/pip install -q "git+https://github.com/resemble-ai/chatterbox.git"
+      - name: Modèle Qwen3-TTS (cache Hugging Face)
+        if: matrix.langue == 'fr'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: qwen3-tts-hf-1.7b-base-v1
+      - name: Qwen3-TTS (processeur, qwen-tts 0.1.1, licence Apache 2.0, comme le Parcours statistique)
+        if: matrix.langue == 'fr'
+        run: |
+          pip install -q uv
+          uv venv -q /tmp/venv-voix --python 3.12
+          uv pip install -q --python /tmp/venv-voix/bin/python torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          uv pip install -q --python /tmp/venv-voix/bin/python "qwen-tts==0.1.1" soundfile
       - name: Cache des phrases déjà synthétisées
         uses: actions/cache@v4
         with:
           path: .cache-voix
-          key: voix-n1-cours-complet-${{ matrix.langue }}-${{ hashFiles('video-production/level-1/N1-cours-complet/*.yaml', 'video-production/level-1/voix/voix.yaml', 'video-production/level-1/tools/lecture_excel.py') }}
-          restore-keys: voix-n1-cours-complet-${{ matrix.langue }}-
+          key: voix-n1-cours-complet-${{ matrix.langue }}-${{ env.MOTEUR }}-${{ hashFiles('video-production/level-1/N1-cours-complet/*.yaml', 'video-production/level-1/voix/voix.yaml', 'video-production/level-1/tools/lecture_excel.py') }}
+          restore-keys: voix-n1-cours-complet-${{ matrix.langue }}-${{ env.MOTEUR }}-
       - name: Voix de l'ouverture et des exercices
         run: |
           for p in ouverture exercices; do
             python3 video-production/level-1/tools/voix_chatterbox.py synthese "$DOSSIER/$p-${{ matrix.langue }}.yaml" \
-              --reference /tmp/reference.wav --python-chatterbox /tmp/venv-chatterbox/bin/python \
+              --reference /tmp/reference.wav --python-chatterbox /tmp/venv-voix/bin/python --moteur $MOTEUR \
               --sortie "voix/$p" --cache .cache-voix
           done
       - name: Montage de l'ouverture et des exercices

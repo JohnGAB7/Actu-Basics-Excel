@@ -49,3 +49,15 @@ prononciation:
     Sales_Tracking_2026-01_v01.xlsx: "Sales Tracking, twenty twenty-six, zero one, version zero one, dot X L S X"
     final_final2: "final final two"
     Donnees: "Données"
+
+# Qwen3-TTS : voix française des vidéos Excel à venir (DEC-077, JG 14/12/2026 : « pour les vidéos suivantes on va
+# utiliser Qwen3 comme les vidéos du parcours statistique »). Mêmes réglages que le Parcours statistique
+# (le-monde-en-chiffres/production/tts.yaml, DEC-043, DEC-058). Les 14 leçons déjà validées gardent Chatterbox.
+# Utilisé par : voix_chatterbox.py --moteur qwen3 (premier usage : ouverture et exercices du cours complet N1, FR).
+qwen3:
+  fr:
+    modele: Qwen/Qwen3-TTS-12Hz-1.7B-Base
+    kokoro_voix: ff_siwis
+    kokoro_langue: fr-fr
+    reference: "Bonjour et bienvenue. Aujourd'hui, nous allons apprendre ensemble à lire les chiffres avec calme et précision."
+    debit: 0.9

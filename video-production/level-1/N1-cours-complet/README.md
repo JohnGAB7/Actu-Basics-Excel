@@ -15,7 +15,7 @@ résolus à la fin, et des Shorts pour TikTok. Rien n'est publié : la publicati
 4. Résumé, appel à l'action avec une question au public, suite (Niveau 2), mot de fin, carte de fin avec la mention
    « Used with permission from Microsoft. ».
 
-Voix : Chatterbox, mêmes réglages que les leçons (`../voix/voix.yaml`), pour une voix identique de bout en bout.
+Voix des parties nouvelles : Qwen3-TTS en français (DEC-077, consigne de JG du 14/12), Chatterbox en anglais. Les leçons gardent leur voix validée (Chatterbox).
 Volume final : -14 LUFS. Chapitres calculés automatiquement.
 
 ## Shorts (`shorts.yaml`)
