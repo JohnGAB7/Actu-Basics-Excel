@@ -1,0 +1,29 @@
+# Diagnostic provisoire (14/12/2026) : la fabrication des Shorts bloque sur GitHub, pas en local.
+# Essaie la même commande ffmpeg sur des entrées synthétiques, avec et sans sous-titres ASS. À retirer ensuite.
+name: Diagnostic Shorts
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths:
+      - ".github/workflows/diagnostic-shorts.yml"
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter >/dev/null
+          ffmpeg -version | head -1; nproc; fc-match Inter; ls /usr/share/fonts | head; du -sh /usr/share/fonts
+          ffmpeg -nostdin -v error -f lavfi -i testsrc2=s=1920x1080:r=30:d=60 -f lavfi -i sine=d=60 -c:v libx264 -preset fast -c:a aac src.mp4
+          ffmpeg -nostdin -v error -f lavfi -i color=c=0x0B1F33:s=1080x1920 -frames:v 1 fond.png
+          cp fond.png fin.png
+          printf '[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: ST,Inter,48,&H00FFFFFF,&H00FFFFFF,&H00331F0B,&H00331F0B,-1,0,0,0,100,100,0,0,1,4,0,8,60,170,1304,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:01.00,0:00:20.00,ST,,0,0,0,,Bonjour tout le monde\n' > st.ass
+          essai() { echo "== $1"; /usr/bin/time -f "%e s" timeout 300 ffmpeg -nostdin -y -hide_banner -loglevel error -ss 5 -t 50 -i src.mp4 -loop 1 -t 50 -i fond.png -loop 1 -t 3 -i fin.png -filter_complex "$2" -map "[vo]" -map "[ao]" -c:v libx264 -crf 18 -preset medium -c:a pcm_s16le out.mkv; echo "code $?"; }
+          BASE="[0:v]crop=1800:1080:60:0,scale=1040:624:flags=lanczos,setsar=1[v];[1:v][v]overlay=20:640"
+          FIN="[2:v]format=yuv420p,fps=30,trim=0:3[f];[0:a]aresample=48000,aformat=channel_layouts=mono,apad,atrim=0:50[a];anullsrc=r=48000:cl=mono,atrim=0:3[sa];[c][a][f][sa]concat=n=2:v=1:a=1[vo][ao]"
+          essai "sans ASS" "$BASE,format=yuv420p,fps=30[c];$FIN"
+          essai "ASS dossier Inter" "$BASE,ass=st.ass:fontsdir=/usr/share/fonts/opentype/inter,format=yuv420p,fps=30[c];$FIN"
+          essai "ASS sans fontsdir" "$BASE,ass=st.ass,format=yuv420p,fps=30[c];$FIN"
+          essai "overlay shortest" "[0:v]crop=1800:1080:60:0,scale=1040:624,setsar=1[v];[1:v][v]overlay=20:640:shortest=1,ass=st.ass:fontsdir=/usr/share/fonts/opentype/inter,format=yuv420p,fps=30[c];$FIN"
