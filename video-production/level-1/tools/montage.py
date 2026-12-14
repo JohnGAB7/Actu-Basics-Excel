@@ -53,6 +53,13 @@ PAUSE_PHRASE = {".": 0.75, "?": 0.9, "!": 0.6, "…": 0.8, ":": 0.45, ";": 0.5}
 # Valeur prudente pour une narration posée ; remplacée par la durée réelle dès qu'un WAV existe.
 DEBIT_ESTIME = {"fr": 13.5, "en": 14.0}
 
+# Parties nouvelles (ouverture, exercices) : mise en scène inspirée du Parcours statistique (accord de JG, 14/12/2026).
+# Tout est facultatif : une timeline qui n'emploie pas ces champs (les 14 leçons validées) est rendue à l'identique.
+ORANGE = (230 / 255, 96 / 255, 0)
+CREME = (245 / 255, 243 / 255, 238 / 255)
+COULEURS_REF = [(0.27, 0.45, 0.85), (0.86, 0.22, 0.22), (0.55, 0.30, 0.78), (0.12, 0.62, 0.32)]  # comme Excel
+PERSO_ZONE = (1440, 1760)         # le personnage reste dans la zone gardée par les Shorts (x 160 → 1760)
+
 
 # --------------------------------------------------------------------------- outils
 
@@ -127,7 +134,7 @@ def text_w(ctx, s):
 
 def wrap(ctx, s, maxw):
     lines, cur = [], ""
-    for word in s.split():
+    for word in re.split(r"[ \t\n]+", s.strip()):   # l'espace insécable lie deux mots
         t = (cur + " " + word).strip()
         if text_w(ctx, t) <= maxw or not cur:
             cur = t
@@ -391,10 +398,49 @@ class Montage:
         s = self.segs[seg_i]
         surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
         ctx = cairo.Context(surf)
-        self.draw_seg(ctx, s, t - s.start)
+        lt = t - s.start
+        if s.data.get("zoom_continu"):           # léger zoom continu de la caméra (+1,8 % sur la séquence)
+            k = 1 + 0.018 * min(1.0, lt / max(1.0, s.dur))
+            inner = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+            self.draw_seg(cairo.Context(inner), s, lt)
+            ctx.translate(W / 2, H / 2)
+            ctx.scale(k, k)
+            ctx.translate(-W / 2, -H / 2)
+            ctx.set_source_surface(inner, 0, 0)
+            ctx.get_source().set_filter(cairo.FILTER_GOOD)
+            ctx.paint()
+            ctx.identity_matrix()
+        else:
+            self.draw_seg(ctx, s, lt)
+        # coup de pinceau oblique (or et encre) qui découvre la séquence
+        if seg_i > 0 and s.data.get("transition") == "pinceau" and lt < 0.7:
+            prev = self.segs[seg_i - 1]
+            ps = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+            self.draw_seg(cairo.Context(ps), prev, prev.dur - 1 / FPS)
+            u = ease_io(lt / 0.7)
+            xb = -500 + (W + 1000) * u               # bord du pinceau
+            ctx.save()
+            ctx.move_to(xb, 0)
+            ctx.line_to(W + 600, 0)
+            ctx.line_to(W + 600, H)
+            ctx.line_to(xb - 420, H)
+            ctx.close_path()
+            ctx.clip()
+            ctx.set_source_surface(ps, 0, 0)
+            ctx.paint()
+            ctx.restore()
+            for dx, col, lw in ((-34, GOLD, 26), (0, NAVY, 40)):
+                ctx.save()
+                ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+                ctx.set_source_rgba(*col, 0.95)
+                ctx.set_line_width(lw)
+                ctx.move_to(xb + dx, -20)
+                ctx.line_to(xb + dx - 420, H + 20)
+                ctx.stroke()
+                ctx.restore()
+            return surf
         # fondu enchaîné court avec la séquence précédente
         xf = float(s.data.get("fondu", 0.35))
-        lt = t - s.start
         if seg_i > 0 and lt < xf:
             prev = self.segs[seg_i - 1]
             ps = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
@@ -471,6 +517,7 @@ class Montage:
         d = s.data
         self.bg(ctx, lt)
         a = ease(lt / 0.6)
+        largeur = 1060 if d.get("perso") else 1480
         set_font(ctx, 32, bold=True)
         ctx.set_source_rgba(*GOLD, a)
         ctx.move_to(262, 380)
@@ -478,14 +525,14 @@ class Montage:
         set_font(ctx, 66, bold=True)
         ctx.set_source_rgba(*WHITE, a)
         y = 470
-        for line in wrap(ctx, d["texte"], 1480):
+        for line in wrap(ctx, d["texte"], largeur):
             ctx.move_to(262, y)
             ctx.show_text(line)
             y += 84
         if d.get("detail"):
             set_font(ctx, 38)
             ctx.set_source_rgba(0.85, 0.92, 0.95, ease((lt - 0.5) / 0.6))
-            for line in wrap(ctx, d["detail"], 1480):
+            for line in wrap(ctx, d["detail"], largeur):
                 y += 10
                 ctx.move_to(262, y + 20)
                 ctx.show_text(line)
@@ -499,6 +546,7 @@ class Montage:
             ctx.set_source_rgba(*TURQ, a)
             ctx.move_to(220, 920)
             ctx.show_text(f"{math.ceil(rem)} s")
+        self.draw_perso(ctx, s, lt)
 
     def draw_prise(self, ctx, s, lt):
         """Emplacement réservé à une prise Excel réelle non encore enregistrée."""
@@ -570,6 +618,150 @@ class Montage:
             ctx.move_to(W / 2 - tw / 2, 990 + i * 32)
             ctx.show_text(line)
 
+    # ---- personnage, bulle, bandeau, tampon, carte résultat (parties nouvelles)
+    def _sprite(self, nom):
+        if not hasattr(self, "_sprites"):
+            self._sprites = {}
+        if nom not in self._sprites:
+            dossier = (self.base / self.tl.get("personnages", "../personnages")).resolve()
+            self._sprites[nom] = self._load_image(dossier / f"{nom}.png")
+        return self._sprites[nom]
+
+    def draw_perso(self, ctx, s, lt):
+        """Personnage en buste, posé sur le bord bas, à droite ; il change d'attitude aux repères donnés."""
+        p = s.data.get("perso")
+        if not p:
+            return
+        nom = p["image"]
+        for ch in p.get("poses", []):
+            if lt >= self.at(s, ch["a"]):
+                nom = ch["image"]
+        img = self._sprite(nom)
+        h = float(p.get("hauteur", 440))
+        sc = h / img.get_height()
+        w = img.get_width() * sc
+        x = PERSO_ZONE[1] - w
+        a = ease((lt - 0.15) / 0.5)
+        dy = 40 * (1 - a) + 4 * math.sin(lt * 2.2)        # entrée par le bas, puis respiration légère
+        ctx.save()
+        ctx.translate(x, H - h + dy)
+        ctx.scale(sc, sc)
+        ctx.set_source_surface(img, 0, 0)
+        ctx.get_source().set_filter(cairo.FILTER_BEST)
+        ctx.paint_with_alpha(a)
+        ctx.restore()
+        b = p.get("bulle")
+        if b:
+            t0 = self.at(s, p.get("a_bulle", 0.6))
+            t1 = self.at(s, p.get("fin_bulle", "fin"))
+            if t0 <= lt <= t1:
+                self.draw_bulle(ctx, x + w * 0.45, H - h - 10, b, lt - t0, min(1.0, (t1 - lt) / 0.25))
+
+    def draw_bulle(self, ctx, cx, bas, texte, t, alpha=1.0):
+        """Bulle blanche à rebond ; sa pointe vise le haut du personnage."""
+        set_font(ctx, 34, bold=True)
+        lignes = wrap(ctx, texte, 330)
+        if len(lignes) > 1 and len(lignes[-1]) <= 2:          # jamais un « ! » ou un « ? » seul sur sa ligne
+            fin = lignes.pop()
+            lignes[-1] += "\u00a0" + fin
+        tw = max(text_w(ctx, l) for l in lignes)
+        bw, bh = tw + 56, 46 * len(lignes) + 34
+        k = 1.0 + 0.18 * math.sin(min(1.0, t / 0.35) * math.pi) if t < 0.35 else 1.0
+        a = min(1.0, t / 0.12) * alpha
+        x0 = min(max(cx - bw / 2, 40), W - bw - 30)
+        y0 = bas - bh - 40
+        ctx.save()
+        ctx.translate(cx, bas)
+        ctx.scale(k, k)
+        ctx.translate(-cx, -bas)
+        rrect(ctx, x0, y0, bw, bh, 26)
+        ctx.move_to(cx - 18, y0 + bh - 2)
+        ctx.line_to(cx + 4, bas - 2)
+        ctx.line_to(cx + 22, y0 + bh - 2)
+        ctx.close_path()
+        ctx.set_source_rgba(*WHITE, a)
+        ctx.fill_preserve()
+        ctx.set_source_rgba(*NAVY, a)
+        ctx.set_line_width(4)
+        ctx.stroke()
+        rrect(ctx, x0 + 2, y0 + bh - 6, bw - 4, 6, 3)      # efface le trait sous la pointe
+        ctx.set_source_rgba(*WHITE, a)
+        ctx.fill()
+        set_font(ctx, 34, bold=True)
+        ctx.set_source_rgba(*NAVY, a)
+        for i, l in enumerate(lignes):
+            ctx.move_to(x0 + (bw - text_w(ctx, l)) / 2, y0 + 50 + i * 46)
+            ctx.show_text(l)
+        ctx.restore()
+
+    def draw_bandeau(self, ctx, texte, etiquette, couleur, lt):
+        """Bandeau du haut : étiquette colorée (EXERCICE 5 · TYPE EXAMEN…), puis le titre."""
+        col = {"or": GOLD, "orange": ORANGE, "turquoise": TURQ}.get(couleur, GOLD)
+        a = ease(lt / 0.4)
+        ctx.save()
+        ctx.rectangle(0, 0, W * a, 92)
+        ctx.set_source_rgba(0.03, 0.10, 0.18, 1)
+        ctx.fill()
+        ctx.rectangle(0, 88, W * a, 4)
+        ctx.set_source_rgba(*col, 1)
+        ctx.fill()
+        set_font(ctx, 30, bold=True)
+        ew = text_w(ctx, etiquette) + 44
+        rrect(ctx, 70, 22, ew, 50, 10)
+        ctx.set_source_rgba(*col, a)
+        ctx.fill()
+        ctx.set_source_rgba(*NAVY, a)
+        ctx.move_to(92, 58)
+        ctx.show_text(etiquette)
+        set_font(ctx, 36, bold=True)
+        ctx.set_source_rgba(*WHITE, a)
+        ctx.move_to(70 + ew + 28, 60)
+        ctx.show_text(texte)
+        ctx.restore()
+
+    def draw_tampon(self, ctx, cx, cy, texte, t, petit=False):
+        """Tampon orange « FAUX ! » : grossit puis se pose, légèrement penché."""
+        if t < 0:
+            return
+        k = 1.0 + 0.9 * (1 - ease(t / 0.25))
+        a = min(1.0, t / 0.1)
+        ctx.save()
+        ctx.translate(cx, cy)
+        ctx.rotate(-0.21)
+        ctx.scale(k * (0.62 if petit else 1.0), k * (0.62 if petit else 1.0))
+        set_font(ctx, 64, bold=True)
+        tw = text_w(ctx, texte)
+        rrect(ctx, -tw / 2 - 30, -56, tw + 60, 92, 12)
+        ctx.set_source_rgba(1, 1, 1, 0.92 * a)
+        ctx.fill_preserve()
+        ctx.set_source_rgba(*ORANGE, a)
+        ctx.set_line_width(7)
+        ctx.stroke()
+        ctx.move_to(-tw / 2, 12)
+        ctx.show_text(texte)
+        ctx.restore()
+
+    def draw_carte(self, ctx, cx, y, texte, t):
+        """Carte jaune du résultat final : tampon et léger rebond."""
+        if t < 0:
+            return
+        k = 1.0 + 0.25 * (1 - ease(t / 0.3))
+        a = min(1.0, t / 0.12)
+        set_font(ctx, 40, bold=True)
+        tw = text_w(ctx, texte)
+        ctx.save()
+        ctx.translate(cx, y + 34)
+        ctx.scale(k, k)
+        rrect(ctx, -tw / 2 - 34, -36, tw + 68, 76, 14)
+        ctx.set_source_rgba(*GOLD, a)
+        ctx.fill_preserve()
+        ctx.set_source_rgba(*NAVY, a)
+        ctx.set_line_width(4)
+        ctx.stroke()
+        ctx.move_to(-tw / 2, 14)
+        ctx.show_text(texte)
+        ctx.restore()
+
     # ---- schéma animé (gestes non capturés) : grille stylisée Actu-Basics, jamais une fausse interface Excel
     @staticmethod
     def _ref(ref):
@@ -579,6 +771,11 @@ class Montage:
             col = col * 26 + ord(ch) - 64
         return col - 1, int(m.group(2)) - 1
 
+    def _etats(self, s):
+        """États du schéma avec leur instant de départ (relatif à la séquence)."""
+        etats = s.data["etats"]
+        return [(0.0, etats[0])] + [(self.at(s, e["a"]), e) for e in etats[1:]]
+
     def draw_schema(self, ctx, s, lt):
         d = s.data
         txt = self.tl["textes"]
@@ -586,29 +783,61 @@ class Montage:
         ncol, nrow = int(d.get("colonnes", 6)), int(d.get("lignes", 6))
         cw, ch = float(d.get("largeur_cellule", 170)), float(d.get("hauteur_cellule", 62))
         hw, hh = 64, 46
+        if d.get("perso"):                                   # la grille reste à gauche du personnage
+            cw = min(cw, (2 * (PERSO_ZONE[0] - 90 - (160 + PERSO_ZONE[0]) / 2) - hw) / ncol)
         gw, gh = hw + ncol * cw, hh + nrow * ch
-        x0, y0 = (W - gw) / 2, 350 + max(0, (600 - gh) / 2)
-        # états successifs
-        etats = d["etats"]
-        cur, prev, t_cur = etats[0], None, 0.0
-        for e in etats[1:]:
-            te = self.at(s, e["a"])
+        etats_t = self._etats(s)
+        # états successifs (chaque état complète le précédent)
+        cur, prev, t_cur = etats_t[0][1], None, 0.0
+        for te, e in etats_t[1:]:
             if lt >= te:
                 prev, cur, t_cur = cur, {**cur, **e}, te
         k = ease((lt - t_cur) / 0.5) if prev else 1.0
         a_in = ease(lt / 0.5)
-        # étiquette « Schéma »
-        set_font(ctx, 26, bold=True)
-        ctx.set_source_rgba(*GOLD, a_in)
-        ctx.move_to(90, 100)
-        ctx.show_text(txt.get("schema", "SCHÉMA"))
-        if d.get("titre"):
-            set_font(ctx, 44, bold=True)
-            ctx.set_source_rgba(*WHITE, a_in)
-            ctx.move_to(90, 160)
-            ctx.show_text(d["titre"])
-        # cartouches zone de nom / barre de formule
-        def pill(x, y, w, label, value, hl):
+        calculs = [(te, e["calcul"]) for te, e in etats_t if e.get("calcul")]
+        resultats = [(te, e["resultat"]) for te, e in etats_t if e.get("resultat")]
+        sous = (64 if any(e.get("note") for _, e in etats_t) else 0) + 58 * len(calculs) + (96 if resultats else 0)
+        cx = (160 + PERSO_ZONE[0]) / 2 if d.get("perso") else W / 2
+        x0 = cx - gw / 2
+        if d.get("bandeau"):
+            y0 = 330 + max(0.0, (700 - gh - sous) / 2)
+        else:
+            y0 = 350 + max(0, (600 - gh) / 2)
+        # en-tête : bandeau (parties nouvelles) ou titre simple ; l'étiquette « Schéma » reste toujours visible
+        if d.get("bandeau"):
+            b = d["bandeau"]
+            self.draw_bandeau(ctx, b.get("titre", ""), b["etiquette"], b.get("couleur", "or"), lt)
+            set_font(ctx, 24, bold=True)
+            ctx.set_source_rgba(*GOLD, a_in)
+            ctx.move_to(200, 140)
+            ctx.show_text(txt.get("schema", "SCHÉMA"))
+        else:
+            set_font(ctx, 26, bold=True)
+            ctx.set_source_rgba(*GOLD, a_in)
+            ctx.move_to(90, 100)
+            ctx.show_text(txt.get("schema", "SCHÉMA"))
+            if d.get("titre"):
+                set_font(ctx, 44, bold=True)
+                ctx.set_source_rgba(*WHITE, a_in)
+                ctx.move_to(90, 160)
+                ctx.show_text(d["titre"])
+        # formule affichée : tapée caractère par caractère si l'état le demande
+        formule = cur.get("formule", "") or ""
+        if cur.get("taper") and prev is not None:
+            n = int(len(formule) * min(1.0, (lt - t_cur) / max(0.6, 0.07 * len(formule))))
+            formule_vue = formule[:n]
+            curseur = (lt * 2) % 1 < 0.6
+        else:
+            formule_vue, curseur = formule, False
+        refs = []
+        if formule_vue.startswith("="):
+            for m in re.finditer(r"\$?([A-Z]{1,3})\$?(\d{1,4})", formule_vue):
+                r = m.group(1) + m.group(2)
+                if r not in refs:
+                    refs.append(r)
+        couleur_ref = {r: COULEURS_REF[i % len(COULEURS_REF)] for i, r in enumerate(refs)}
+
+        def pill(x, y, w, label, value, hl, colore=False):
             ctx.save()
             rrect(ctx, x, y, w, 70, 12)
             ctx.set_source_rgba(1, 1, 1, 0.08 * a_in)
@@ -621,15 +850,28 @@ class Montage:
             ctx.move_to(x + 18, y - 12)
             ctx.show_text(label)
             set_font(ctx, 36, bold=True)
-            ctx.set_source_rgba(*WHITE, a_in)
-            ctx.move_to(x + 20, y + 47)
-            ctx.show_text(value or "")
+            xx = x + 20
+            # références en couleur dans la barre de formule, comme Excel pendant la saisie
+            morceaux = re.split(r"(\$?[A-Z]{1,3}\$?\d{1,4})", value or "") if colore else [value or ""]
+            for mo in morceaux:
+                m = re.fullmatch(r"\$?([A-Z]{1,3})\$?(\d{1,4})", mo) if colore else None
+                c = couleur_ref.get(m.group(1) + m.group(2)) if m else None
+                if c:
+                    c = tuple(min(1.0, v + 0.25) for v in c)
+                ctx.set_source_rgba(*(c or WHITE), a_in)
+                ctx.move_to(xx, y + 47)
+                ctx.show_text(mo)
+                xx += text_w(ctx, mo)
+            if curseur:
+                ctx.set_source_rgba(*WHITE, a_in)
+                ctx.rectangle(xx + 3, y + 16, 3, 40)
+                ctx.fill()
             ctx.restore()
         if d.get("zone_nom", True):
             pill(x0, 215, 230, txt.get("zone_nom", "Zone de nom"), cur.get("zone_nom", ""), cur.get("hl") == "zone_nom")
         if d.get("barre_formule", True):
-            pill(x0 + 260, 215, gw - 260, txt.get("barre_formule", "Barre de formule"), cur.get("formule", ""),
-                 cur.get("hl") == "formule")
+            pill(x0 + 260, 215, gw - 260, txt.get("barre_formule", "Barre de formule"), formule_vue,
+                 cur.get("hl") == "formule", colore=bool(d.get("bandeau")))
         # grille
         ctx.save()
         rrect(ctx, x0, y0, gw, gh, 10)
@@ -677,6 +919,10 @@ class Montage:
             c, r = self._ref(ref)
             return x0 + hw + (c - c0) * cw, y0 + hh + (r - r0) * ch
 
+        def dans_grille(ref):
+            c, r = self._ref(ref)
+            return 0 <= c - c0 < ncol and 0 <= r - r0 < nrow
+
         # bandes colonne / ligne
         if cur.get("colonne"):
             ci = ord(cur["colonne"]) - 65 - c0
@@ -694,9 +940,19 @@ class Montage:
             ctx.set_source_rgba(*TURQ, 0.22 * a_in)
             ctx.rectangle(xa, ya, xb + cw - xa, yb + ch - ya)
             ctx.fill()
+        # cellules dont la valeur vient de changer : éclair doré
+        vals = cur.get("valeurs") or {}
+        anciennes = (prev or {}).get("valeurs") or {}
+        if prev is not None and lt - t_cur < 0.8:
+            for ref, v in vals.items():
+                if anciennes.get(ref) != v and dans_grille(ref):
+                    x, y = cell_rect(ref)
+                    ctx.set_source_rgba(*GOLD, 0.55 * (1 - (lt - t_cur) / 0.8) * a_in)
+                    ctx.rectangle(x, y, cw, ch)
+                    ctx.fill()
         # valeurs
         set_font(ctx, 30)
-        for ref, v in (cur.get("valeurs") or {}).items():
+        for ref, v in vals.items():
             x, y = cell_rect(ref)
             ctx.set_source_rgba(*NAVY, a_in)
             vs = str(v)
@@ -704,6 +960,37 @@ class Montage:
             num = bool(re.fullmatch(r"[-\d.,  %€]+", vs))
             ctx.move_to(x + (cw - e.x_advance - 14 if num else 14), y + ch / 2 + 11)
             ctx.show_text(vs)
+        # cellules citées par la formule : cadres de couleur, comme Excel
+        for r, col in couleur_ref.items():
+            if dans_grille(r):
+                x, y = cell_rect(r)
+                ctx.set_source_rgba(*col, a_in)
+                ctx.set_line_width(4)
+                ctx.rectangle(x + 2, y + 2, cw - 4, ch - 4)
+                ctx.stroke()
+        # recopie vers le bas : la sélection s'étire avec la poignée de recopie
+        rec = cur.get("recopie")
+        if rec and ":" in rec:
+            xa, ya = cell_rect(rec.split(":")[0])
+            xb, yb = cell_rect(rec.split(":")[1])
+            u = ease_io(min(1.0, (lt - t_cur) / 1.0))
+            yb2 = ya + (yb - ya) * u
+            ctx.set_source_rgba(*TURQ, a_in)
+            ctx.set_line_width(4)
+            ctx.set_dash([12, 8], -lt * 40)
+            ctx.rectangle(xa, ya, xb + cw - xa, yb2 + ch - ya)
+            ctx.stroke()
+            ctx.set_dash([])
+            hx, hy = xb + cw, yb2 + ch
+            ctx.rectangle(hx - 7, hy - 7, 14, 14)
+            ctx.fill()
+            ctx.set_source_rgba(*NAVY, a_in)                # curseur « + » de recopie
+            ctx.set_line_width(5)
+            ctx.move_to(hx + 14, hy + 28)
+            ctx.line_to(hx + 46, hy + 28)
+            ctx.move_to(hx + 30, hy + 12)
+            ctx.line_to(hx + 30, hy + 44)
+            ctx.stroke()
         # cellule active (se déplace entre deux états)
         act = cur.get("actif")
         if act:
@@ -723,10 +1010,37 @@ class Montage:
             rrect(ctx, xa - 2, ya - 2, xb + cw - xa + 4, yb + ch - ya + 4, 6)
             ctx.stroke()
         ctx.restore()
-        # légende de l'état
+        # sous la grille : la note de l'état, puis les lignes de calcul et la carte du résultat
+        y = y0 + gh + 30
         if cur.get("note"):
             lb_a = ease((lt - t_cur) / 0.4) if prev else a_in
-            draw_label(ctx, W / 2, y0 + gh + 40, cur["note"], lb_a, size=34, anchor="tc")
+            taille = 32 if d.get("bandeau") else 34
+            set_font(ctx, taille, bold=True)
+            dispo = (PERSO_ZONE[0] - 100 - cx) * 2 - 44 if d.get("perso") else W - 200
+            if text_w(ctx, cur["note"]) > dispo:              # note longue : police réduite pour rester lisible
+                taille = taille * dispo / text_w(ctx, cur["note"])
+            draw_label(ctx, cx, y, cur["note"], lb_a, size=taille, anchor="tc")
+            set_font(ctx, taille, bold=True)
+            note_g = cx - (text_w(ctx, cur["note"]) + 44) / 2
+        if d.get("bandeau") and any(e.get("note") for _, e in etats_t):
+            y += 64
+        for te, c in calculs:
+            if lt >= te:
+                u = ease((lt - te) / 0.35)
+                set_font(ctx, 36, bold=True)
+                tw = text_w(ctx, c)
+                ctx.set_source_rgba(*WHITE, u)
+                ctx.move_to(cx - tw / 2 - 30 * (1 - u), y + 40)
+                ctx.show_text(c)
+            y += 58
+        for te, r in resultats:
+            self.draw_carte(ctx, cx, y + 8, r, lt - te)
+        # tampon « FAUX ! » sur l'erreur fréquente
+        if cur.get("faux"):
+            # à gauche de la note de l'erreur, pour ne cacher aucune cellule
+            gx = max(150.0, (note_g if cur.get("note") else x0) - 130)
+            self.draw_tampon(ctx, gx, y0 + gh + 58, txt.get("faux", "FAUX !"), lt - t_cur, petit=True)
+        self.draw_perso(ctx, s, lt)
 
     def camera_at(self, s, lt, img_w, img_h):
         cams = s.data.get("camera") or [{"a": 0, "cadre": "plein"}]
@@ -909,6 +1223,70 @@ class Montage:
         if p.wait() != 0:
             raise SystemExit("ffmpeg a échoué")
 
+    # ---- bruitages des parties nouvelles (jingle du dépôt ACTU-BASICS ; pop, carillon, tampon et clics synthétisés ici)
+    @staticmethod
+    def _bruit(nom: str) -> np.ndarray:
+        r = AUDIO_RATE
+        def env(n, att, dec):
+            t = np.arange(n) / r
+            return np.minimum(1, t / att) * np.exp(-t / dec)
+        if nom == "pop":
+            n = int(0.16 * r); t = np.arange(n) / r
+            return (0.5 * np.sin(2 * np.pi * (620 + 900 * t) * t) * env(n, 0.004, 0.045)).astype(np.float32)
+        if nom == "carillon":
+            n = int(0.9 * r); t = np.arange(n) / r
+            x = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t / dd)
+                    for f, a, dd in ((1046.5, 0.35, 0.35), (1568.0, 0.25, 0.28), (2093.0, 0.12, 0.2)))
+            x[int(0.09 * r):] += 0.3 * np.sin(2 * np.pi * 1318.5 * t[: n - int(0.09 * r)]) * np.exp(-t[: n - int(0.09 * r)] / 0.3)
+            return (x * np.minimum(1, t / 0.003)).astype(np.float32)
+        if nom == "faux":
+            n = int(0.35 * r); t = np.arange(n) / r
+            rng = np.random.default_rng(3)
+            x = 0.7 * np.sin(2 * np.pi * 85 * t) * np.exp(-t / 0.09) + 0.25 * rng.standard_normal(n) * np.exp(-t / 0.03)
+            return x.astype(np.float32)
+        if nom == "clic":
+            n = int(0.03 * r)
+            rng = np.random.default_rng(5)
+            return (0.35 * rng.standard_normal(n) * env(n, 0.0005, 0.006)).astype(np.float32)
+        if nom == "glisse":
+            n = int(0.6 * r); t = np.arange(n) / r
+            rng = np.random.default_rng(7)
+            return (0.12 * rng.standard_normal(n) * np.sin(np.pi * t / 0.6)).astype(np.float32)
+        f = Path(__file__).resolve().parent.parent / "sons" / f"{nom}.mp3"
+        brut = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ac", "1", "-ar", str(r), "-f", "f32le", "-"],
+                              capture_output=True, check=True).stdout
+        return np.frombuffer(brut, np.float32).copy()
+
+    def effets(self):
+        """Instants des bruitages : (temps absolu, nom, gain). Vide pour les timelines qui ne les demandent pas."""
+        ev = []
+        for s in self.segs:
+            d = s.data
+            if d.get("son"):
+                ev.append((s.start, d["son"], float(d.get("son_gain", 0.5))))
+            if not d.get("bruitages"):
+                continue
+            p = d.get("perso") or {}
+            if p.get("bulle"):
+                ev.append((s.start + self.at(s, p.get("a_bulle", 0.6)), "pop", 0.35))
+            if d["type"] == "schema":
+                etats = self._etats(s)
+                for i, (te, e) in enumerate(etats[1:], 1):
+                    t = s.start + te
+                    if e.get("resultat"):
+                        ev.append((t, "carillon", 0.30))
+                    elif e.get("faux"):
+                        ev.append((t + 0.02, "faux", 0.45))
+                    elif e.get("recopie"):
+                        ev.append((t, "glisse", 0.5))
+                    elif e.get("taper"):
+                        n = len(e.get("formule") or "")
+                        dt = max(0.6, 0.07 * n) / max(1, n)
+                        ev += [(t + j * dt, "clic", 0.22) for j in range(n)]
+                    elif e.get("calcul") or e.get("valeurs"):
+                        ev.append((t, "pop", 0.22))
+        return ev
+
     def build_audio(self, out_wav: Path):
         n = int(math.ceil(self.total * AUDIO_RATE)) + AUDIO_RATE
         mix = np.zeros(n, dtype=np.float32)
@@ -926,6 +1304,14 @@ class Montage:
                     y = x[int(a * AUDIO_RATE):int(b * AUDIO_RATE)]
                     i0 = int((s.voice_start + dst) * AUDIO_RATE)
                     mix[i0:i0 + len(y)] += y[: n - i0]
+        cache = {}
+        for t0, nom, gain in self.effets():
+            if nom not in cache:
+                cache[nom] = self._bruit(nom)
+            y = cache[nom] * gain
+            i0 = int(t0 * AUDIO_RATE)
+            if 0 <= i0 < n:
+                mix[i0:i0 + len(y)] += y[: n - i0]
         mix = mix[: int(self.total * AUDIO_RATE)]
         with wave.open(str(out_wav), "wb") as w:
             w.setnchannels(1)

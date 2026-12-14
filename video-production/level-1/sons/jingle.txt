@@ -1,0 +1,5 @@
+Son « jingle » créé par ElevenLabs (text to sound effects, modèle eleven_text_to_sound_v2) le 2026-12-13, via le workflow sons.yml.
+Description : Short bright educational channel logo sting, warm kalimba and marimba with a soft shaker, African-inspired, joyful, rising melody ending on a clear high note, no voice
+Durée demandée : 3.0 s ; boucle : non.
+Licence : usage commercial couvert par la formule payante de JG (Starter ou plus).
+Copié sans modification depuis le dépôt ACTU-BASICS (assets/sons/manga/jingle.mp3).

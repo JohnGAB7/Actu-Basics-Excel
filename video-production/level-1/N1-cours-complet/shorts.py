@@ -29,8 +29,9 @@ HAUT, BAS, GAUCHE, DROITE = 160, 480, 60, 170
 X0, X1 = GAUCHE, L - DROITE                         # 60 → 910 : texte hors des boutons de droite
 Y_MARQUE, Y_TITRE = HAUT + 40, HAUT + 100
 Y_VIDEO, LARG_VIDEO = 640, 1040
-H_VIDEO = LARG_VIDEO * 9 // 16                      # 585
-Y_ST = Y_VIDEO + H_VIDEO + 40                       # 1265 → 1440 au plus
+CROP_X, CROP_L = 60, 1800                          # marges de la source retirées : texte plus grand
+H_VIDEO = LARG_VIDEO * 1080 // CROP_L               # 624
+Y_ST = Y_VIDEO + H_VIDEO + 40                       # 1304 → 1440 au plus
 NAVY, TURQ, GOLD, BLANC = (11, 31, 51), (19, 184, 176), (214, 169, 74), (255, 255, 255)
 FIN_S = 3.0
 
@@ -169,7 +170,7 @@ def main():
                 + "".join(f"Dialogue: 0,{ts(x, True)},{ts(y, True)},ST,,0,0,0,,{c}\n" for x, y, c in mes),
                 encoding="utf-8")
             brut = tmp / f"{nom}.mkv"
-            filtre = (f"[0:v]scale={LARG_VIDEO}:{H_VIDEO}:flags=lanczos,setsar=1[v];[1:v][v]overlay=20:{Y_VIDEO},"
+            filtre = (f"[0:v]crop={CROP_L}:1080:{CROP_X}:0,scale={LARG_VIDEO}:{H_VIDEO}:flags=lanczos,setsar=1[v];[1:v][v]overlay=20:{Y_VIDEO},"
                       f"ass={ass}:fontsdir=/usr/share/fonts,format=yuv420p,fps=30[c];"
                       f"[2:v]format=yuv420p,fps=30,trim=0:{FIN_S}[f];"
                       f"[0:a]aresample=48000,aformat=channel_layouts=mono,apad,atrim=0:{d:.3f}[a];"

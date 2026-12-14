@@ -23,6 +23,12 @@ sequences:
   voix: Hello and welcome to Actu-Basics! In this video, you'll follow all of Excel Level 1 in one go.
     Then you'll practise with six fully worked exercises.
   apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+    bulle: Welcome!
+    a_bulle: 0.6
 - id: n1-02-accroche
   type: carton
   surtitre: THE EXAM QUESTION
@@ -31,14 +37,26 @@ sequences:
   voix: Let's start with an exam question. You type 8 in a cell, then apply the Percentage format.
     What does Excel display? Keep your answer in mind. By the end of this video, you'll be able to explain it.
   apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-determine
+    bulle: Your answer?
+    a_bulle: 1.0
 - id: n1-03-programme
   type: carton
   surtitre: WHAT'S AHEAD
   texte: Seven lessons, then six worked exercises
-  detail: 1. The interface · 2. Workbook, worksheet, cell and range · 3. Entering and editing data · 4. Data types and
-    number formats · 5. Organizing a worksheet · 6. Cell references and your first calculation · 7. Saving, sharing
+  detail: 1. The interface · 2. Workbook, worksheet, cell and range · 3. Entering and editing data · 4. Data types and
+    number formats · 5. Organizing a worksheet · 6. Cell references and your first calculation · 7. Saving, sharing
     and printing
   voix: Here's the plan for this video. First you'll discover the interface, then the workbook vocabulary, data entry, number formats and
     how to organize a worksheet. Next come cell references with your first calculation, and finally saving and
     printing. The example data is fictional. The chapters are in the description, so go at your own pace.
   apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+    bulle: Your own pace!
+    a_bulle: 1.0

@@ -75,8 +75,11 @@ for nom in ("ouverture", "exercices"):
                 ok(mots(p) >= 4, f"{f.name} {s['id']} : moins de quatre mots « {p} »")
                 ok(not p.rstrip().endswith((":", ";")), f"{f.name} {s['id']} : coupure après : ou ; « {p[:40]} »")
             # repères mot:… présents dans la voix
-            for e in s.get("etats", [])[1:]:
-                m = re.match(r"mot:(.+?)(?:#(\d+))?$", str(e.get("a", "")))
+            pr = s.get("perso") or {}
+            reperes = [e.get("a", "") for e in s.get("etats", [])[1:]] + [c.get("a", "") for c in pr.get("poses", [])] \
+                + [pr.get("a_bulle", ""), pr.get("fin_bulle", "")]
+            for r in reperes:
+                m = re.match(r"mot:(.+?)(?:#(\d+))?$", str(r))
                 if m:
                     toks = [t.lower().strip(".") for t in re.findall(r"\w[\w'’.-]*", v)]
                     ok(m.group(1).lower() in toks, f"{f.name} {s['id']} : repère {m.group(1)!r} absent de la voix")

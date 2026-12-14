@@ -31,3 +31,8 @@ YouTube (DEC-071). Sous-titres incrustés et fichier `.srt` à part. Mêmes fich
 - `shorts.py` : fabrique les Shorts à partir du rendu des exercices.
 - Workflow `.github/workflows/compilation-niveau1.yml` : voix, montage, assemblage, Shorts ; livrables en artefacts
   et sur la branche `<branche>-livrables` pour relecture.
+
+## Ouverture et mise en scène (14/12/2026)
+- Plan animé `../clips/ouverture-bureau.mp4` (DEC-078 : commun à toutes les vidéos Excel), placé par `assembler.py` avant le titre, jingle par-dessus.
+- Parties nouvelles : John enseignant (`../personnages/john-prof-*`), bandeaux d'exercice, formule tapée, références en couleur, recopie animée, calculs ligne par ligne, carte du résultat, tampon FAUX !, bruitages. Les sept leçons validées ne changent pas.
+- `verifier.py` contrôle aussi les repères `mot:` des personnages (poses, bulles).

@@ -23,6 +23,7 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parents[2]
 LECONS = RACINE / "videos" / "niveau-1"
+CLIP_OUVERTURE = Path(__file__).resolve().parent.parent / "clips" / "ouverture-bureau.mp4"
 FIN_LECON_S = 6.0   # carton « fin » des leçons : duree_min 6, sans voix (vérifié dans les 14 timelines)
 TITRES = {
     "fr": ["Découvrir l'interface d'Excel", "Classeur, feuille, cellule et plage", "Saisir et modifier des données",
@@ -90,7 +91,11 @@ def main():
 
     parts = []   # (fichier, durée gardée, sous-titres, chapitres [(t relatif, titre)])
     ouv = unique(a.ouverture, "*.mp4")
-    parts.append((ouv, duree(ouv), lire_sous_titres(unique(a.ouverture, "*.srt")), [(0.0, intro_ch)]))
+    if CLIP_OUVERTURE.exists():     # plan animé commun à toutes les vidéos Excel (choix de JG, 14/12/2026)
+        parts.append((CLIP_OUVERTURE, duree(CLIP_OUVERTURE), [], [(0.0, intro_ch)]))
+        parts.append((ouv, duree(ouv), lire_sous_titres(unique(a.ouverture, "*.srt")), []))
+    else:
+        parts.append((ouv, duree(ouv), lire_sous_titres(unique(a.ouverture, "*.srt")), [(0.0, intro_ch)]))
     for k in range(1, 8):
         v = LECONS / f"actu-basics-f01-{k:02}-{lg}-v01.mp4"
         garde = duree(v) - FIN_LECON_S
