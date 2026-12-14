@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Shorts verticaux (TikTok, YouTube Shorts) tirés des exercices résolus du cours complet Niveau 1.
+
+    python3 shorts.py LANGUE --exercices DOSSIER_RENDU --sortie DOSSIER [--config shorts.yaml]
+
+Image 1080 × 1920 : fond bleu nuit de la charte ; en haut « Actu-Basics · Excel Niveau 1 » en petit et effacé
+(jamais de logo, DEC-071), puis le titre du Short ; au centre l'image 16:9 de l'exercice, entière (aucun recadrage) ;
+dessous les sous-titres incrustés ; carte de fin « lien dans la bio » de 3 s (aucune mention de YouTube).
+Marges : zone_ui TikTok du projet ACTU-BASICS (haut 160, bas 480, gauche 60, droite 170).
+Chaque Short = séquences ex-0N-enonce + ex-0N-correction du script minuté. Volume -14 LUFS.
+Sorties : short-N-<langue>.mp4, .srt (sous-titres seuls), et shorts-<langue>.md (titres, légendes, hashtags).
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import re
+import subprocess
+import tempfile
+from pathlib import Path
+
+import yaml
+from PIL import Image, ImageDraw, ImageFont
+
+ICI = Path(__file__).resolve().parent
+L, H = 1080, 1920
+HAUT, BAS, GAUCHE, DROITE = 160, 480, 60, 170
+X0, X1 = GAUCHE, L - DROITE                         # 60 → 910 : texte hors des boutons de droite
+Y_MARQUE, Y_TITRE = HAUT + 40, HAUT + 100
+Y_VIDEO, LARG_VIDEO = 640, 1040
+H_VIDEO = LARG_VIDEO * 9 // 16                      # 585
+Y_ST = Y_VIDEO + H_VIDEO + 40                       # 1265 → 1440 au plus
+NAVY, TURQ, GOLD, BLANC = (11, 31, 51), (19, 184, 176), (214, 169, 74), (255, 255, 255)
+FIN_S = 3.0
+
+
+def police(gras: bool, taille: int) -> ImageFont.FreeTypeFont:
+    for nom in (["Inter-Bold.otf", "Inter-Bold.ttf", "Inter Bold"] if gras else ["Inter-Regular.otf", "Inter-Regular.ttf"]):
+        try:
+            return ImageFont.truetype(nom, taille)
+        except OSError:
+            pass
+    r = subprocess.run(["fc-match", "-f", "%{file}", "Inter:bold" if gras else "Inter"], capture_output=True, text=True)
+    return ImageFont.truetype(r.stdout.strip(), taille)
+
+
+def couper(texte: str, f, largeur: int) -> list[str]:
+    texte = re.sub(r"\s+([?!:;»%])", " \\1", texte).replace("« ", "« ")
+    lignes, cour = [], ""
+    for m in texte.split(" "):
+        essai = (cour + " " + m).strip()
+        if f.getlength(essai) <= largeur or not cour:
+            cour = essai
+        else:
+            lignes.append(cour)
+            cour = m
+    return lignes + ([cour] if cour else [])
+
+
+def fond(marque: str, titre: str) -> Image.Image:
+    im = Image.new("RGB", (L, H), NAVY)
+    d = ImageDraw.Draw(im, "RGBA")
+    for x in range(0, L, 64):                           # quadrillage discret de la charte
+        d.line([(x, 0), (x, H)], fill=TURQ + (14,))
+    for y in range(0, H, 64):
+        d.line([(0, y), (L, y)], fill=TURQ + (14,))
+    fm = police(False, 26)
+    d.text(((X0 + X1 - fm.getlength(marque)) / 2, Y_MARQUE), marque, font=fm, fill=(255, 255, 255, 105))
+    taille = 70
+    while True:
+        ft = police(True, taille)
+        lignes = couper(titre, ft, X1 - X0)
+        if len(lignes) <= 3 or taille <= 48:
+            break
+        taille -= 4
+    y = Y_TITRE
+    for li in lignes:
+        d.text(((X0 + X1 - ft.getlength(li)) / 2, y), li, font=ft, fill=BLANC)
+        y += int(taille * 1.18)
+    d.rectangle([(X0 + X1) / 2 - 80, y + 8, (X0 + X1) / 2 + 80, y + 14], fill=GOLD)
+    if y + 14 > Y_VIDEO - 20:
+        raise SystemExit(f"Titre trop long : {titre!r}")
+    d.rectangle([20 - 3, Y_VIDEO - 3, 20 + LARG_VIDEO + 2, Y_VIDEO + H_VIDEO + 2], outline=TURQ + (255,), width=3)
+    return im
+
+
+def carte_fin(titre: str, lien: str, marque: str) -> Image.Image:
+    im = Image.new("RGB", (L, H), NAVY)
+    d = ImageDraw.Draw(im)
+    f1, f2, f3 = police(True, 64), police(True, 54), police(False, 30)
+    y = 760
+    for li in couper(titre, f1, X1 - X0):
+        d.text(((X0 + X1 - f1.getlength(li)) / 2, y), li, font=f1, fill=BLANC)
+        y += 78
+    y += 30
+    d.text(((X0 + X1 - f2.getlength(lien)) / 2, y), lien, font=f2, fill=TURQ)
+    d.text(((X0 + X1 - f3.getlength(marque)) / 2, y + 120), marque, font=f3, fill=(170, 185, 200))
+    return im
+
+
+def lire_srt(f: Path):
+    def sec(t):
+        h, m, s = t.replace(",", ".").split(":")
+        return int(h) * 3600 + int(m) * 60 + float(s)
+    out = []
+    for b in re.split(r"\n\s*\n", f.read_text(encoding="utf-8-sig").strip()):
+        l = b.strip().splitlines()
+        if len(l) >= 3 and "-->" in l[1]:
+            a, z = (x.strip() for x in l[1].split("-->"))
+            out.append((sec(a), sec(z), " ".join(l[2:])))
+    return out
+
+
+def ts(x: float, ass=False) -> str:
+    cs = int(round(x * 100))
+    if ass:
+        return f"{cs // 360000}:{cs // 6000 % 60:02}:{cs // 100 % 60:02}.{cs % 100:02}"
+    ms = int(round(x * 1000))
+    return f"{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02},{ms % 1000:03}"
+
+
+def unique(dossier: Path, motif: str) -> Path:
+    r = sorted(p for p in dossier.glob(motif) if "voix" not in p.name)
+    if len(r) != 1:
+        raise SystemExit(f"{dossier}/{motif} : {len(r)} fichiers")
+    return r[0]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("langue", choices=["fr", "en"])
+    ap.add_argument("--exercices", type=Path, required=True)
+    ap.add_argument("--sortie", type=Path, required=True)
+    ap.add_argument("--config", type=Path, default=ICI / "shorts.yaml")
+    a = ap.parse_args()
+    lg, conf = a.langue, yaml.safe_load(a.config.read_text(encoding="utf-8"))
+    a.sortie.mkdir(parents=True, exist_ok=True)
+    video = unique(a.exercices, "*.mp4")
+    cues = lire_srt(unique(a.exercices, "*.srt"))
+    seqs = {r["sequence"]: r for r in csv.DictReader(unique(a.exercices, "*-script-minute.csv").open(encoding="utf-8"))}
+    marque, fin = conf["marque"][lg], conf["fin"][lg]
+    fiche = [f"# Shorts — Excel Niveau 1 ({lg.upper()})", "",
+             "Publication manuelle par JG (DEC-072) : mardi → vendredi, FR 18 h, EN minuit (heure de Bruxelles).", ""]
+    jours = {"fr": ["mardi", "mercredi", "jeudi", "vendredi"], "en": ["Tuesday", "Wednesday", "Thursday", "Friday"]}[lg]
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        carte_fin(fin["titre"], fin["lien"], marque).save(tmp / "fin.png")
+        for k, s in enumerate(conf["shorts"], 1):
+            n = s["exercice"]
+            t0 = float(seqs[f"ex-0{n}-enonce"]["debut_s"])
+            t1 = float(seqs[f"ex-0{n}-correction"]["fin_s"])
+            d = t1 - t0
+            fond(marque, s["titre"][lg]).save(tmp / f"fond{k}.png")
+            mes = [(max(x, t0) - t0, min(y, t1) - t0, c) for x, y, c in cues if y > t0 and x < t1]
+            nom = f"short-{k}-exercice-{n}-{lg}"
+            with (a.sortie / f"{nom}.srt").open("w", encoding="utf-8") as fo:
+                for i, (x, y, c) in enumerate(mes, 1):
+                    fo.write(f"{i}\n{ts(x)} --> {ts(y)}\n{c}\n\n")
+            ass = tmp / f"st{k}.ass"
+            ass.write_text(
+                "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 0\n\n"
+                "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour,"
+                " Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow,"
+                " Alignment, MarginL, MarginR, MarginV, Encoding\n"
+                f"Style: ST,Inter,48,&H00FFFFFF,&H00FFFFFF,&H00331F0B,&H00331F0B,-1,0,0,0,100,100,0,0,1,4,0,8,"
+                f"{X0},{DROITE},{Y_ST},1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV,"
+                " Effect, Text\n"
+                + "".join(f"Dialogue: 0,{ts(x, True)},{ts(y, True)},ST,,0,0,0,,{c}\n" for x, y, c in mes),
+                encoding="utf-8")
+            brut = tmp / f"{nom}.mkv"
+            filtre = (f"[0:v]scale={LARG_VIDEO}:{H_VIDEO}:flags=lanczos,setsar=1[v];[1:v][v]overlay=20:{Y_VIDEO},"
+                      f"ass={ass}:fontsdir=/usr/share/fonts,format=yuv420p,fps=30[c];"
+                      f"[2:v]format=yuv420p,fps=30,trim=0:{FIN_S}[f];"
+                      f"[0:a]aresample=48000,aformat=channel_layouts=mono,apad,atrim=0:{d:.3f}[a];"
+                      f"anullsrc=r=48000:cl=mono,atrim=0:{FIN_S}[sa];[c][a][f][sa]concat=n=2:v=1:a=1[vo][ao]")
+            subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", f"{t0:.3f}", "-t", f"{d:.3f}",
+                            "-i", str(video), "-loop", "1", "-t", f"{d:.3f}", "-i", str(tmp / f"fond{k}.png"),
+                            "-loop", "1", "-t", f"{FIN_S}", "-i", str(tmp / "fin.png"), "-filter_complex", filtre,
+                            "-map", "[vo]", "-map", "[ao]", "-c:v", "libx264", "-crf", "18", "-preset", "medium",
+                            "-c:a", "pcm_s16le", str(brut)], check=True)
+            mesure = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(brut), "-af",
+                                     "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+                                    capture_output=True, text=True).stderr
+            m = json.loads(mesure[mesure.rindex("{"):mesure.rindex("}") + 1])
+            ln = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
+                  f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:"
+                  "linear=true,aresample=48000")
+            if m["input_i"] in ("-inf", "inf"):      # aperçu sans voix : rien à normaliser
+                ln = "aresample=48000"
+            subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(brut), "-af", ln,
+                            "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
+                            str(a.sortie / f"{nom}.mp4")], check=True)
+            # image de contrôle (milieu de la correction)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{d * 0.7:.2f}", "-i",
+                            str(a.sortie / f"{nom}.mp4"), "-frames:v", "1", str(a.sortie / f"{nom}-controle.jpg")],
+                           check=True)
+            fiche += [f"## Short {k} ({jours[k - 1]}) — {s['titre'][lg]}", "",
+                      f"- Fichier : `{nom}.mp4` ({d + FIN_S:.0f} s), sous-titres `{nom}.srt`",
+                      f"- Légende : {s['legende'][lg]} {' '.join(s['hashtags'][lg])}", ""]
+            print(f"{nom} : {d + FIN_S:.1f} s")
+    (a.sortie / f"shorts-{lg}.md").write_text("\n".join(fiche), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,33 @@
+# Cours complet Excel Niveau 1 (vidéo longue FR et EN, Shorts)
+
+Demande de JG (14/12/2026) : une vidéo longue par langue qui groupe les sept leçons du Niveau 1, avec des exercices
+résolus à la fin, et des Shorts pour TikTok. Rien n'est publié : la publication reste manuelle, par JG.
+
+## Contenu de la vidéo longue (environ 20 min)
+
+1. Ouverture nouvelle (`ouverture-<langue>.yaml`) : salutations, question d'examen (accroche), programme.
+2. Les sept leçons validées par JG le 06/12 (PR #53), prises telles quelles dans `videos/niveau-1/`.
+   Seul leur carton de fin de 6 s (« Poursuivez avec la leçon… ») est retiré, remplacé par une fin unique.
+3. Exercices résolus (`exercices-<langue>.yaml`) : six exercices gradués, du plus simple au type examen, un par
+   compétence (plage, formats, organisation, premier calcul, recopie et référence absolue, enregistrement).
+   Énoncé entier à l'écran, compte à rebours pour chercher, puis correction pas à pas (DEC-058). Les grilles sont des
+   schémas marqués comme tels, jamais une fausse interface Excel. Données fictives.
+4. Résumé, appel à l'action avec une question au public, suite (Niveau 2), mot de fin, carte de fin avec la mention
+   « Used with permission from Microsoft. ».
+
+Voix : Chatterbox, mêmes réglages que les leçons (`../voix/voix.yaml`), pour une voix identique de bout en bout.
+Volume final : -14 LUFS. Chapitres calculés automatiquement.
+
+## Shorts (`shorts.yaml`)
+
+Quatre Shorts par langue (DEC-072 : mardi à vendredi), chacun = un exercice (énoncé puis correction).
+1080 × 1920, sans logo, « Actu-Basics » en petit et discret, carte de fin « lien dans la bio », sans mention de
+YouTube (DEC-071). Sous-titres incrustés et fichier `.srt` à part. Mêmes fichiers pour YouTube Shorts.
+
+## Outils
+
+- `verifier.py` : recalcule chaque nombre des corrections, contrôle le découpage de la voix (DEC-044) et la cohérence FR/EN.
+- `assembler.py` : assemble la vidéo longue, ses sous-titres et ses chapitres.
+- `shorts.py` : fabrique les Shorts à partir du rendu des exercices.
+- Workflow `.github/workflows/compilation-niveau1.yml` : voix, montage, assemblage, Shorts ; livrables en artefacts
+  et sur la branche `<branche>-livrables` pour relecture.

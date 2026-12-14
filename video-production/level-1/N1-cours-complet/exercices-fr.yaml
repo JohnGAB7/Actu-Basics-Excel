@@ -1,0 +1,350 @@
+# Cours complet Niveau 1 — exercices résolus, résumé et clôture (FR).
+# Placés après les sept leçons validées. Chaque énoncé est entier à l'écran avant la correction (DEC-058),
+# la correction ne complète que la partie manquante. Tous les nombres sont vérifiés dans verifier.py.
+# Les grilles sont des schémas marqués comme tels, jamais une fausse interface Excel. Données fictives.
+langue: fr
+nom_fichier: actu-basics-n1-cours-complet-exercices-fr
+logo: ../brand/logo-dark-fr.png
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+sequences:
+- id: ex-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · NIVEAU 1
+  titre: Exercices résolus
+  soustitre: Six exercices, du plus simple au type examen
+  duree_min: 4
+- id: ex-00-methode
+  type: carton
+  surtitre: MÉTHODE
+  texte: Lis l'énoncé, mets pause, cherche, puis compare
+  detail: Six exercices, du plus simple au type examen. Toutes les données sont fictives.
+  voix: Place aux exercices résolus. Il y en a six, du plus simple au type examen. Pour chacun, lis l'énoncé, mets la
+    vidéo en pause et cherche avant de regarder la correction.
+  apres: 0.8
+
+# ---------------------------------------------------------------- Exercice 1 (leçon 2)
+- id: ex-01-enonce
+  type: carton
+  surtitre: EXERCICE 1 · ÉCHAUFFEMENT · CLASSEUR, FEUILLE, CELLULE ET PLAGE
+  texte: Combien de colonnes, de lignes et de cellules compte la plage B3:E8 ?
+  compte_a_rebours: true
+  voix: Premier exercice, pour t'échauffer. Combien de colonnes, de lignes et de cellules compte la plage B3:E8 ?
+    Mets la vidéo en pause et cherche.
+  apres: 5
+- id: ex-01-correction
+  type: schema
+  titre: 'Correction · plage B3:E8'
+  colonnes: 6
+  lignes: 9
+  largeur_cellule: 150
+  hauteur_cellule: 52
+  barre_formule: false
+  etats:
+  - zone_nom: ''
+    note: 'Colonnes ?  ·  Lignes ?  ·  Cellules ?'
+  - a: mot:colonnes
+    selection: B3:E8
+    actif: B3
+    zone_nom: B3
+    note: 'Colonnes : de B à E  ·  Lignes ?  ·  Cellules ?'
+  - a: mot:cinq
+    note: 'Colonnes : 5 − 2 + 1 = 4  ·  Lignes ?  ·  Cellules ?'
+  - a: mot:huit
+    note: 'Colonnes : 4  ·  Lignes : 8 − 3 + 1 = 6  ·  Cellules ?'
+  - a: mot:attention
+    note: 'Piège : 8 − 3 = 5 oublie la ligne de départ'
+  - a: mot:donc
+    note: 'Colonnes : 4  ·  Lignes : 6  ·  Cellules : 4 × 6 = 24'
+  voix: Voici maintenant la correction. Les colonnes vont de la colonne B à la colonne E. B est la deuxième lettre de
+    l'alphabet et E la cinquième. Cinq moins deux plus un, cela fait quatre colonnes. Les lignes vont de la ligne 3 à la
+    ligne 8. Huit moins trois plus un, cela fait six lignes. Attention au piège classique, huit moins trois ne donne que
+    cinq, car on oublie la ligne de départ. La plage compte donc quatre fois six, soit vingt-quatre cellules.
+  apres: 2.0
+
+# ---------------------------------------------------------------- Exercice 2 (leçon 4)
+- id: ex-02-enonce
+  type: carton
+  surtitre: EXERCICE 2 · TYPES DE DONNÉES ET FORMATS
+  texte: En B2, tu tapes 0,08. En C2, tu tapes 8. Puis tu appliques le format Pourcentage aux deux cellules. Qu'affiche Excel ?
+  compte_a_rebours: true
+  voix: Deuxième exercice, sur les formats. En B2, tu tapes 0,08. En C2, tu tapes 8. Puis tu appliques le format
+    Pourcentage aux deux cellules. Qu'affiche Excel dans chacune ? Mets la vidéo en pause et cherche.
+  apres: 5
+- id: ex-02-correction
+  type: schema
+  titre: Correction · format Pourcentage appliqué après la saisie
+  colonnes: 3
+  lignes: 2
+  largeur_cellule: 260
+  hauteur_cellule: 70
+  barre_formule: false
+  etats:
+  - zone_nom: ''
+    valeurs: {B1: Saisie 1, C1: Saisie 2, B2: '0,08', C2: '8'}
+    note: 'Après le format Pourcentage :  B2 ?  ·  C2 ?'
+  - a: mot:b2
+    actif: B2
+    zone_nom: B2
+    valeurs: {B1: Saisie 1, C1: Saisie 2, B2: 8 %, C2: '8'}
+    note: 'B2 : 0,08 × 100 = 8   →   8 %  (valeur stockée : 0,08)'
+  - a: mot:c2
+    actif: C2
+    zone_nom: C2
+    valeurs: {B1: Saisie 1, C1: Saisie 2, B2: 8 %, C2: 800 %}
+    note: 'C2 : 8 × 100 = 800   →   800 %  (valeur stockée : 8)'
+  - a: mot:fallait
+    note: 'Pour afficher 8 %, il faut saisir 0,08'
+  voix: Voici maintenant la correction. Le format Pourcentage multiplie l'affichage par cent, sans changer la valeur
+    stockée. En B2, zéro virgule zéro huit fois cent donne huit. Excel affiche donc 8 %. En C2, huit fois cent donne
+    huit cents. Excel affiche donc 800 %, et non 8 %. Pour obtenir 8 %, il fallait saisir 0,08. C'est la réponse à la
+    question posée au début de la vidéo.
+  apres: 2.0
+
+# ---------------------------------------------------------------- Exercice 3 (leçon 5)
+- id: ex-03-enonce
+  type: schema
+  titre: Exercice 3 · trouve les deux défauts d'organisation
+  colonnes: 4
+  lignes: 5
+  largeur_cellule: 230
+  hauteur_cellule: 62
+  zone_nom: false
+  barre_formule: false
+  etats:
+  - valeurs: {A1: Date, B1: Agence, C1: Produit, D1: Produit, A2: 05/01/2026, B2: Bruxelles, C2: Classeur, D2: '12',
+              A3: 07/01/2026, B3: Liège, C3: Stylo, D3: '45', A5: 08/01/2026, B5: Namur, C5: Cahier, D5: '28'}
+    note: 'Ce tableau contient deux défauts d''organisation. Lesquels ?'
+  voix: Troisième exercice, sur l'organisation d'une feuille. Ce tableau de ventes fictives contient deux défauts
+    d'organisation. Lesquels sont-ils, à ton avis ? Mets la vidéo en pause et cherche.
+  apres: 6
+- id: ex-03-correction
+  type: schema
+  titre: Correction · deux défauts d'organisation
+  colonnes: 4
+  lignes: 5
+  largeur_cellule: 230
+  hauteur_cellule: 62
+  zone_nom: false
+  barre_formule: false
+  fondu: 0
+  etats:
+  - valeurs: &ex3_avant {A1: Date, B1: Agence, C1: Produit, D1: Produit, A2: 05/01/2026, B2: Bruxelles, C2: Classeur,
+              D2: '12', A3: 07/01/2026, B3: Liège, C3: Stylo, D3: '45', A5: 08/01/2026, B5: Namur, C5: Cahier, D5: '28'}
+    note: 'Défaut 1 ?  ·  Défaut 2 ?'
+  - a: mot:premier
+    actif: D1
+    note: 'Défaut 1 : deux en-têtes « Produit »'
+  - a: mot:devient
+    valeurs: {A1: Date, B1: Agence, C1: Produit, D1: Quantité, A2: 05/01/2026, B2: Bruxelles, C2: Classeur, D2: '12',
+              A3: 07/01/2026, B3: Liège, C3: Stylo, D3: '45', A5: 08/01/2026, B5: Namur, C5: Cahier, D5: '28'}
+    note: 'Défaut 1 corrigé : D1 devient « Quantité »'
+  - a: mot:deuxième
+    actif: null
+    ligne: 4
+    note: 'Défaut 2 : la ligne 4 est vide au milieu des données'
+  - a: mot:supprime
+    ligne: null
+    valeurs: {A1: Date, B1: Agence, C1: Produit, D1: Quantité, A2: 05/01/2026, B2: Bruxelles, C2: Classeur, D2: '12',
+              A3: 07/01/2026, B3: Liège, C3: Stylo, D3: '45', A4: 08/01/2026, B4: Namur, C4: Cahier, D4: '28'}
+    selection: A1:D4
+    note: 'Plage continue A1:D4 : en-têtes uniques, aucune ligne vide'
+  voix: Voici maintenant la correction. Premier défaut, deux colonnes portent le même en-tête, Produit. Chaque en-tête
+    doit être unique, donc l'en-tête de la colonne D devient Quantité. Deuxième défaut, la ligne 4 est vide au milieu des
+    données. Une ligne vide coupe la plage en deux, et le tri ou les filtres risquent d'ignorer les lignes qui suivent.
+    On supprime donc la ligne vide. Le tableau forme maintenant une plage continue, de A1 à D4.
+  apres: 2.0
+
+# ---------------------------------------------------------------- Exercice 4 (leçon 6)
+- id: ex-04-enonce
+  type: schema
+  titre: Exercice 4 · ton premier calcul
+  colonnes: 4
+  lignes: 2
+  largeur_cellule: 250
+  hauteur_cellule: 70
+  etats:
+  - valeurs: {A1: Produit, B1: Quantité, C1: Prix unitaire, D1: Total, A2: Stylo, B2: '6', C2: '2,50 €'}
+    actif: D2
+    zone_nom: D2
+    formule: ''
+    note: 'Quelle formule écrire en D2, et quel total obtiens-tu ?'
+  voix: Quatrième exercice, ton premier calcul. En B2, la quantité vaut 6. En C2, le prix unitaire vaut 2,50 €. Quelle
+    formule écrire en D2 pour obtenir le total, et quel résultat obtiens-tu ? Mets la vidéo en pause et cherche.
+  apres: 5
+- id: ex-04-correction
+  type: schema
+  titre: Correction · premier calcul
+  colonnes: 4
+  lignes: 2
+  largeur_cellule: 250
+  hauteur_cellule: 70
+  fondu: 0
+  etats:
+  - valeurs: {A1: Produit, B1: Quantité, C1: Prix unitaire, D1: Total, A2: Stylo, B2: '6', C2: '2,50 €'}
+    actif: D2
+    zone_nom: D2
+    formule: ''
+    note: 'D2 : formule ?  ·  total ?'
+  - a: mot:écrit
+    valeurs: {A1: Produit, B1: Quantité, C1: Prix unitaire, D1: Total, A2: Stylo, B2: '6', C2: '2,50 €', D2: '=B2*C2'}
+    formule: '=B2*C2'
+    hl: formule
+    note: 'D2 : =B2*C2  ·  total ?'
+  - a: mot:six
+    hl: null
+    note: '6 × 2 = 12   puis   6 × 0,50 = 3   puis   12 + 3 = 15'
+  - a: mot:donc
+    valeurs: {A1: Produit, B1: Quantité, C1: Prix unitaire, D1: Total, A2: Stylo, B2: '6', C2: '2,50 €', D2: '15,00 €'}
+    note: 'D2 : =B2*C2  ·  total : 15,00 €'
+  voix: Voici maintenant la correction. Une formule commence toujours par le signe égal. En D2, on écrit =B2*C2. Vérifions
+    le résultat à la main. Six fois deux font douze. Six fois zéro virgule cinquante font trois. Douze plus trois font
+    quinze. Le total vaut donc 15 euros. Si tu modifies la quantité en B2, le total se recalcule tout seul.
+  apres: 2.0
+
+# ---------------------------------------------------------------- Exercice 5 (leçon 6, type examen)
+- id: ex-05-enonce
+  type: schema
+  titre: Exercice 5 · type examen · recopie et référence absolue
+  colonnes: 6
+  lignes: 4
+  largeur_cellule: 190
+  hauteur_cellule: 62
+  etats:
+  - valeurs: &ex5_enonce {A1: Produit, B1: Quantité, C1: Prix unit., D1: Montant, E1: Taux, F1: 20 %, A2: Stylo, B2: '6',
+              C2: '2,50 €', A3: Cahier, B3: '8', C3: '1,25 €', A4: Classeur, B4: '3', C4: '4,00 €'}
+    actif: D2
+    zone_nom: D2
+    formule: '=B2*C2*(1+$F$1)'
+    note: 'On recopie D2 jusqu''à D4. Formules en D3 et D4 ? Montants en D2, D3, D4 ?'
+  voix: Cinquième exercice, de type examen. Le taux d'ajustement fictif de 20 % est en F1. En D2, on a écrit
+    =B2*C2*(1+$F$1). On recopie cette formule jusqu'à D4. Quelles formules obtient-on en D3 et en D4, et quels montants
+    en D2, D3 et D4 ? Mets la vidéo en pause et cherche.
+  apres: 6
+- id: ex-05-correction
+  type: schema
+  titre: Correction · recopie et référence absolue
+  colonnes: 6
+  lignes: 4
+  largeur_cellule: 190
+  hauteur_cellule: 62
+  fondu: 0
+  etats:
+  - valeurs: *ex5_enonce
+    actif: D2
+    zone_nom: D2
+    formule: '=B2*C2*(1+$F$1)'
+    note: '1 + 20 % = 1,2'
+  - a: mot:quinze
+    valeurs: {A1: Produit, B1: Quantité, C1: Prix unit., D1: Montant, E1: Taux, F1: 20 %, A2: Stylo, B2: '6',
+              C2: '2,50 €', D2: '18,00 €', A3: Cahier, B3: '8', C3: '1,25 €', A4: Classeur, B4: '3', C4: '4,00 €'}
+    note: 'D2 : 6 × 2,50 = 15   puis   15 × 1,2 = 18,00 €'
+  - a: mot:recopiant
+    note: 'À la recopie, B2 et C2 avancent d''une ligne, $F$1 reste fixe'
+  - a: mot:huit
+    actif: D3
+    zone_nom: D3
+    formule: '=B3*C3*(1+$F$1)'
+    valeurs: {A1: Produit, B1: Quantité, C1: Prix unit., D1: Montant, E1: Taux, F1: 20 %, A2: Stylo, B2: '6',
+              C2: '2,50 €', D2: '18,00 €', A3: Cahier, B3: '8', C3: '1,25 €', D3: '12,00 €', A4: Classeur, B4: '3',
+              C4: '4,00 €'}
+    note: 'D3 : 8 × 1,25 = 10   puis   10 × 1,2 = 12,00 €'
+  - a: mot:trois
+    actif: D4
+    zone_nom: D4
+    formule: '=B4*C4*(1+$F$1)'
+    valeurs: &ex5_final {A1: Produit, B1: Quantité, C1: Prix unit., D1: Montant, E1: Taux, F1: 20 %, A2: Stylo, B2: '6',
+              C2: '2,50 €', D2: '18,00 €', A3: Cahier, B3: '8', C3: '1,25 €', D3: '12,00 €', A4: Classeur, B4: '3',
+              C4: '4,00 €', D4: '14,40 €'}
+    note: 'D4 : 3 × 4 = 12   puis   12 × 1,2 = 14,40 €'
+  - a: mot:sans
+    actif: D3
+    zone_nom: D3
+    formule: '=B3*C3*(1+F2)'
+    hl: formule
+    valeurs: {A1: Produit, B1: Quantité, C1: Prix unit., D1: Montant, E1: Taux, F1: 20 %, A2: Stylo, B2: '6',
+              C2: '2,50 €', D2: '18,00 €', A3: Cahier, B3: '8', C3: '1,25 €', D3: '10,00 €', A4: Classeur, B4: '3',
+              C4: '4,00 €', D4: '14,40 €'}
+    note: 'Erreur fréquente : sans dollars, F2 est vide, D3 = 10,00 € au lieu de 12,00 €'
+  - a: mot:protège
+    formule: '=B3*C3*(1+$F$1)'
+    hl: null
+    valeurs: *ex5_final
+    note: 'Avec $F$1, le taux reste fixe : D2 = 18,00 €, D3 = 12,00 €, D4 = 14,40 €'
+  voix: Voici maintenant la correction. Un plus vingt pour cent, cela fait un virgule deux. En D2, six fois deux virgule
+    cinquante font quinze, et quinze fois un virgule deux font dix-huit. D2 vaut donc 18 euros. En recopiant vers le
+    bas, les références relatives avancent d'une ligne, mais $F$1 reste fixe. En D3, on obtient =B3*C3*(1+$F$1). Huit
+    fois un virgule vingt-cinq font dix, et dix fois un virgule deux font douze. D3 vaut donc 12 euros. En D4, on obtient
+    =B4*C4*(1+$F$1). Trois fois quatre font douze, et douze fois un virgule deux font quatorze virgule quatre. D4 vaut
+    donc 14,40 €. Voici maintenant l'erreur fréquente. Sans les dollars, D3 contiendrait =B3*C3*(1+F2). La cellule F2
+    est vide, donc Excel compte zéro, et D3 afficherait 10 euros au lieu de 12. Le dollar protège la cellule du taux.
+  apres: 2.0
+
+# ---------------------------------------------------------------- Exercice 6 (leçon 7)
+- id: ex-06-enonce
+  type: carton
+  surtitre: EXERCICE 6 · ENREGISTRER, PARTAGER ET IMPRIMER
+  texte: Ton classeur a deux feuilles, des formules et une macro VBA. Quel format choisir ?
+  detail: 'Format : .xlsx, .xlsm ou .csv ? Et quel nom lui donner, final_final2 ou Suivi_Ventes_2026-01_v01 ?'
+  compte_a_rebours: true
+  voix: Sixième et dernier exercice. Ton classeur contient deux feuilles, des formules et une macro VBA. Dans quel format
+    l'enregistrer, .xlsx, .xlsm ou .csv ? Et quel nom lui donner, parmi les deux proposés à l'écran ? Mets la vidéo en
+    pause et cherche.
+  apres: 5
+- id: ex-06-correction
+  type: carton
+  surtitre: CORRECTION
+  texte: Format .xlsm, nom Suivi_Ventes_2026-01_v01.xlsm
+  detail: .xlsm garde la macro · .xlsx perdrait la macro · .csv ne garderait qu'une feuille, sans formules ni mise en
+    forme · le nom indique projet, période et version.
+  voix: Voici maintenant la correction. Le bon format est .xlsm, car c'est lui qui conserve la macro. Le format .xlsx
+    garderait les feuilles et les formules, mais pas la macro. Le CSV ne garderait qu'une seule feuille, sans les
+    formules ni la mise en forme. Pour le nom, choisis celui qui indique le projet, la période et la version. Évite les
+    noms comme final final deux, qui ne disent rien.
+  apres: 1.5
+
+# ---------------------------------------------------------------- Résumé, appel à l'action, suite, fin
+- id: ex-90-resume
+  type: carton
+  surtitre: RÉSUMÉ DU NIVEAU 1
+  texte: Ce qu'il faut retenir
+  detail: Une cellule = une colonne + une ligne · une plage se compte bornes incluses · valeur stockée et affichage
+    diffèrent · en-têtes uniques, aucune ligne vide · une formule commence par = · $F$1 reste fixe à la recopie · le
+    format d'enregistrement dépend du contenu.
+  voix: Résumons ce qu'il faut retenir. Une cellule se repère par sa colonne et sa ligne, et une plage se compte bornes incluses. La valeur
+    stockée et son affichage sont deux choses différentes. Un tableau propre a des en-têtes uniques et aucune ligne vide.
+    Une formule commence par le signe égal, et le dollar fixe une référence quand on recopie. Enfin, on choisit le format
+    d'enregistrement selon ce que contient le classeur.
+  apres: 1.5
+- id: ex-91-action
+  type: carton
+  surtitre: À TOI DE JOUER
+  texte: Combien d'exercices as-tu réussis sur six ?
+  detail: Réponds en commentaire · clique sur j'aime · partage la vidéo · abonne-toi
+  voix: Si cette vidéo t'a aidé, clique sur j'aime, partage-la et abonne-toi. Et dis-moi en commentaire combien
+    d'exercices tu as réussis sur six, et lequel t'a donné le plus de fil à retordre !
+  apres: 1.0
+- id: ex-92-suite
+  type: carton
+  surtitre: LA SUITE
+  texte: 'Niveau 2 : Formules essentielles'
+  detail: Calculs, logique, références et fonctions courantes. Bientôt sur la chaîne.
+  voix: La suite, ce sera le Niveau 2, Formules essentielles. Tu y découvriras les calculs, la logique et les fonctions
+    courantes d'Excel.
+  apres: 0.8
+- id: ex-93-merci
+  type: carton
+  surtitre: MERCI
+  texte: Bravo, tu as terminé le Niveau 1 !
+  detail: Parcours Excel · Actu-Basics
+  voix: Merci d'avoir suivi tout le Niveau 1 avec moi. Bravo pour ton travail, et à très bientôt sur Actu-Basics !
+  apres: 1.0
+- id: ex-99-fin
+  type: fin
+  texte: Merci et à bientôt !
+  lien: Actu-Basics Excel · Niveau 1 · Fondations
+  mentions:
+  - 'Captures d''écran Microsoft Excel : Used with permission from Microsoft.'
+  duree_min: 6

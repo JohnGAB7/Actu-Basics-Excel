@@ -1,0 +1,36 @@
+# Shorts TikTok / YouTube Shorts tirés des exercices résolus (DEC-071, DEC-072).
+# Un Short = l'énoncé puis la correction d'un exercice. Ordre de publication : mardi → vendredi.
+# Jamais de logo ; « Actu-Basics » en petit et discret ; carte de fin « lien dans la bio », sans mention de YouTube.
+marque: {fr: "Actu-Basics · Excel Niveau 1", en: "Actu-Basics · Excel Level 1"}
+fin:
+  fr: {titre: "Le cours complet du Niveau 1", lien: "lien dans la bio"}
+  en: {titre: "The full Level 1 course", lien: "link in bio"}
+shorts:
+- exercice: 2
+  titre: {fr: "8 ou 800 % ? Le piège du format Pourcentage", en: "8% or 800%? The Percentage format trap"}
+  legende:
+    fr: "Tu tapes 8 puis tu appliques le format Pourcentage : qu'affiche Excel ? Réponds avant la correction !"
+    en: "You type 8, then apply the Percentage format: what does Excel show? Answer before the solution!"
+  hashtags: {fr: ["#Excel", "#ExcelAstuces", "#Bureautique", "#Apprendre", "#Pourcentage"],
+             en: ["#Excel", "#ExcelTips", "#Spreadsheet", "#LearnExcel", "#Percentage"]}
+- exercice: 5
+  titre: {fr: "Le dollar qui sauve ta formule Excel", en: "The dollar sign that saves your Excel formula"}
+  legende:
+    fr: "Recopie de formule et référence absolue $F$1 : un exercice type examen corrigé pas à pas."
+    en: "Copying a formula and the absolute reference $F$1: an exam-style exercise solved step by step."
+  hashtags: {fr: ["#Excel", "#FormuleExcel", "#ReferenceAbsolue", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#ExcelFormula", "#AbsoluteReference", "#LearnExcel", "#Spreadsheet"]}
+- exercice: 3
+  titre: {fr: "2 erreurs dans ce tableau Excel. Tu les vois ?", en: "2 mistakes in this Excel table. Can you spot them?"}
+  legende:
+    fr: "En-têtes en double, ligne vide au milieu : les deux défauts qui faussent tri et filtres."
+    en: "A duplicate header and an empty row: the two mistakes that break sorting and filtering."
+  hashtags: {fr: ["#Excel", "#ExcelAstuces", "#Tableau", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#ExcelTips", "#DataCleaning", "#LearnExcel", "#Spreadsheet"]}
+- exercice: 1
+  titre: {fr: "Combien de cellules dans B3:E8 ?", en: "How many cells are in B3:E8?"}
+  legende:
+    fr: "Le piège classique du comptage d'une plage Excel : pense à la ligne de départ !"
+    en: "The classic trap when counting an Excel range: don't forget the first row!"
+  hashtags: {fr: ["#Excel", "#ExcelDebutant", "#Apprendre", "#Bureautique", "#Astuce"],
+             en: ["#Excel", "#ExcelForBeginners", "#LearnExcel", "#Spreadsheet", "#Tips"]}
