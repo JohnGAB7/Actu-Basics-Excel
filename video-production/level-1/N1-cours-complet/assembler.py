@@ -5,8 +5,8 @@
 
 Ordre : ouverture (rendue par montage.py) → les sept leçons validées de videos/niveau-1/ (PR #53), sans leur
 carton de fin de 6 s (« Poursuivez avec la leçon… », remplacé par une seule fin) → exercices résolus, résumé,
-appel à l'action, suite et fin (rendus par montage.py). Le contenu des leçons n'est pas modifié : seule leur
-carte de fin est retirée. Volume final à -14 LUFS (DEC-067), mesuré en deux passes.
+appel à l'action, suite et fin (rendus par montage.py). Le contenu des leçons n'est pas modifié : leur carte de fin
+est retirée, et leur carton titre est redessiné sans le gros logo (gardé une seule fois au début, JG 15/12/2026). Volume final à -14 LUFS (DEC-067), mesuré en deux passes.
 
 Sorties : MP4 1920×1080 H.264/AAC, SRT complet (sous-titres des leçons repris de leurs VTT validés),
 chapitres (texte prêt à coller dans la description) et cours-complet.json (durées, chapitres).
@@ -19,6 +19,8 @@ import json
 import re
 import subprocess
 from pathlib import Path
+
+from retouches import retoucher
 
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parents[2]
@@ -105,6 +107,12 @@ def main():
         else:
             v = LECONS / f"actu-basics-f01-{k:02}-{lg}-v01.mp4"
             sous_titres = v.with_suffix(".vtt")
+        # retours de JG (15/12/2026) : gros logo seulement au début, pastille 7 sur la barre d'état (retouches.py)
+        retouchee = a.sortie.parent / f"_lecons-retouchees-{lg}" / f"F01-{k:02}.mp4"   # hors livrables
+        retouchee.parent.mkdir(parents=True, exist_ok=True)
+        print(f"Leçon {k} :", retoucher(v, ICI.parent / f"F01-{k:02}" / f"timeline-{lg}.yaml", retouchee,
+                                        pastille=(k == 1 and not a.lecons)), flush=True)
+        v = retouchee
         garde = duree(v) - FIN_LECON_S
         st = [c for c in lire_sous_titres(sous_titres) if c[0] < garde]
         parts.append((v, garde, st, [(0.0, f"{k}. {TITRES[lg][k - 1]}")]))

@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Shorts verticaux (TikTok, YouTube Shorts) tirés des exercices résolus du cours complet Niveau 1.
+"""Shorts verticaux (TikTok, YouTube Shorts) du cours complet Niveau 1 : un par leçon, puis les exercices résolus.
 
-    python3 shorts.py LANGUE --exercices DOSSIER_RENDU --sortie DOSSIER [--config shorts.yaml]
+    python3 shorts.py LANGUE --cours DOSSIER_VIDEO_LONGUE --exercices DOSSIER_RENDU --sortie DOSSIER [--config shorts.yaml]
+
+Short de leçon (JG, 15/12/2026 : « chaque leçon forme un short ») : la leçon telle qu'elle est dans la vidéo longue
+sans son carton titre (le titre du Short est en haut), bornée par ses chapitres ; moins de 3 min, carte de fin comprise.
 
 Image 1080 × 1920 : fond bleu nuit de la charte ; en haut « Actu-Basics · Excel Niveau 1 » en petit et effacé
 (jamais de logo, DEC-071), puis le titre du Short ; au centre l'image 16:9 de l'exercice, entière (aucun recadrage) ;
 dessous les sous-titres incrustés ; carte de fin « lien dans la bio » de 3 s (aucune mention de YouTube).
 Marges : zone_ui TikTok du projet ACTU-BASICS (haut 160, bas 480, gauche 60, droite 170).
-Chaque Short = séquences ex-0N-enonce + ex-0N-correction du script minuté. Volume -14 LUFS.
+Short d'exercice = séquences ex-0N-enonce + ex-0N-correction du script minuté. Volume -14 LUFS.
 Sorties : short-N-<langue>.mp4, .srt (sous-titres seuls), et shorts-<langue>.md (titres, légendes, hashtags).
 """
 from __future__ import annotations
@@ -147,30 +150,47 @@ def unique(dossier: Path, motif: str) -> Path:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("langue", choices=["fr", "en"])
-    ap.add_argument("--exercices", type=Path, required=True)
+    ap.add_argument("--exercices", type=Path)
+    ap.add_argument("--cours", type=Path, help="dossier de la vidéo longue (mp4, srt, cours-complet.json)")
     ap.add_argument("--sortie", type=Path, required=True)
     ap.add_argument("--config", type=Path, default=ICI / "shorts.yaml")
     a = ap.parse_args()
     lg, conf = a.langue, yaml.safe_load(a.config.read_text(encoding="utf-8"))
     a.sortie.mkdir(parents=True, exist_ok=True)
-    video = unique(a.exercices, "*.mp4")
-    cues = lire_srt(unique(a.exercices, "*.srt"))
-    seqs = {r["sequence"]: r for r in csv.DictReader(unique(a.exercices, "*-script-minute.csv").open(encoding="utf-8"))}
+    if any("exercice" in s for s in conf["shorts"]):
+        video_ex = unique(a.exercices, "*.mp4")
+        cues_ex = lire_srt(unique(a.exercices, "*.srt"))
+        seqs = {r["sequence"]: r for r in csv.DictReader(unique(a.exercices, "*-script-minute.csv").open(encoding="utf-8"))}
+    if a.cours:
+        video_cours = unique(a.cours, "*.mp4")
+        cues_cours = lire_srt(unique(a.cours, "*.srt"))
+        chap = json.loads((a.cours / "cours-complet.json").read_text(encoding="utf-8"))["chapitres"]
     marque, fin = conf["marque"][lg], conf["fin"][lg]
     fiche = [f"# Shorts — Excel Niveau 1 ({lg.upper()})", "",
-             "Publication manuelle par JG (DEC-072) : mardi → vendredi, FR 18 h, EN minuit (heure de Bruxelles).", ""]
+             "Publication manuelle par JG (DEC-072) : mardi → vendredi, FR 18 h, EN minuit (heure de Bruxelles),"
+             " dans l'ordre ci-dessous, semaine après semaine.", ""]
     jours = {"fr": ["mardi", "mercredi", "jeudi", "vendredi"], "en": ["Tuesday", "Wednesday", "Thursday", "Friday"]}[lg]
+    semaine = {"fr": "semaine", "en": "week"}[lg]
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         carte_fin(fin["titre"], fin["lien"], marque).save(tmp / "fin.png")
-        for k, s in enumerate(conf["shorts"], 1):
-            n = s["exercice"]
-            t0 = float(seqs[f"ex-0{n}-enonce"]["debut_s"])
-            t1 = float(seqs[f"ex-0{n}-correction"]["fin_s"])
+        shorts = [s for s in conf["shorts"] if "exercice" in s or a.cours]
+        for k, s in enumerate(shorts, 1):
+            if "lecon" in s:
+                n = s["lecon"]
+                i = next(j for j, c in enumerate(chap) if c["titre"].startswith(f"{n}. "))
+                t0, t1 = chap[i]["t"] + 5.4, chap[i + 1]["t"]   # sans le carton titre de 5 s : le titre est en haut
+                video, cues, nom = video_cours, cues_cours, f"short-{k:02}-lecon-{n}-{lg}"
+                if t1 - t0 + FIN_S > 180:
+                    raise SystemExit(f"Leçon {n} : {t1 - t0 + FIN_S:.0f} s, plus de 3 min")
+            else:
+                n = s["exercice"]
+                t0 = float(seqs[f"ex-0{n}-enonce"]["debut_s"])
+                t1 = float(seqs[f"ex-0{n}-correction"]["fin_s"])
+                video, cues, nom = video_ex, cues_ex, f"short-{k:02}-exercice-{n}-{lg}"
             d = t1 - t0
             fond(marque, s["titre"][lg]).save(tmp / f"fond{k}.png")
             mes = [(max(x, t0) - t0, min(y, t1) - t0, c) for x, y, c in cues if y > t0 and x < t1]
-            nom = f"short-{k}-exercice-{n}-{lg}"
             with (a.sortie / f"{nom}.srt").open("w", encoding="utf-8") as fo:
                 for i, (x, y, c) in enumerate(mes, 1):
                     fo.write(f"{i}\n{ts(x)} --> {ts(y)}\n{c}\n\n")
@@ -217,7 +237,7 @@ def main():
             subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-ss", f"{d * 0.7:.2f}", "-i",
                             str(a.sortie / f"{nom}.mp4"), "-frames:v", "1", str(a.sortie / f"{nom}-controle.jpg")],
                            check=True, timeout=900)
-            fiche += [f"## Short {k} ({jours[k - 1]}) — {s['titre'][lg]}", "",
+            fiche += [f"## Short {k} ({semaine} {(k - 1) // 4 + 1}, {jours[(k - 1) % 4]}) — {s['titre'][lg]}", "",
                       f"- Fichier : `{nom}.mp4` ({d + FIN_S:.0f} s), sous-titres `{nom}.srt`",
                       f"- Légende : {s['legende'][lg]} {' '.join(s['hashtags'][lg])}", ""]
             print(f"{nom} : {d + FIN_S:.1f} s")

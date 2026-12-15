@@ -20,7 +20,8 @@ Volume final : -14 LUFS. Chapitres calculés automatiquement.
 
 ## Shorts (`shorts.yaml`)
 
-Quatre Shorts par langue (DEC-072 : mardi à vendredi), chacun = un exercice (énoncé puis correction).
+Onze Shorts par langue (DEC-072 : mardi à vendredi, semaine après semaine) : d'abord un par leçon (JG, 15/12/2026 :
+« chaque leçon forme un short », leçon sans son carton titre, moins de 3 min), puis quatre exercices (énoncé puis correction).
 1080 × 1920, sans logo, « Actu-Basics » en petit et discret, carte de fin « lien dans la bio », sans mention de
 YouTube (DEC-071). Sous-titres incrustés et fichier `.srt` à part. Mêmes fichiers pour YouTube Shorts.
 
@@ -28,7 +29,10 @@ YouTube (DEC-071). Sous-titres incrustés et fichier `.srt` à part. Mêmes fich
 
 - `verifier.py` : recalcule chaque nombre des corrections, contrôle le découpage de la voix (DEC-044) et la cohérence FR/EN.
 - `assembler.py` : assemble la vidéo longue, ses sous-titres et ses chapitres.
-- `shorts.py` : fabrique les Shorts à partir du rendu des exercices.
+- `shorts.py` : fabrique les Shorts à partir de la vidéo longue (leçons) et du rendu des exercices.
+- `retouches.py` : retours de JG du 15/12/2026 sur les leçons dans la vidéo longue : carton titre redessiné sans le
+  gros logo (gardé une seule fois, au début) ; pastille 7 de la leçon 1 replacée sur la barre d'état dans les vidéos
+  validées (timelines corrigées pour les rendus à venir). John est désormais à gauche, main tendue vers le contenu.
 - Workflow `.github/workflows/compilation-niveau1.yml` : voix, montage, assemblage, Shorts ; livrables en artefacts
   et sur la branche `<branche>-livrables` pour relecture.
 

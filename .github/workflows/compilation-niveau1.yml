@@ -249,7 +249,7 @@ jobs:
       - name: Shorts
         timeout-minutes: 40          # moins de 3 min en local ; un blocage ne doit pas retenir la vidéo longue
         continue-on-error: true
-        run: python3 $DOSSIER/shorts.py ${{ matrix.langue }} --exercices rendu/exercices --sortie livrables/${{ matrix.langue }}/shorts
+        run: python3 $DOSSIER/shorts.py ${{ matrix.langue }} --cours livrables/${{ matrix.langue }} --exercices rendu/exercices --sortie livrables/${{ matrix.langue }}/shorts
       - name: Contrôles joints
         if: always()
         run: |

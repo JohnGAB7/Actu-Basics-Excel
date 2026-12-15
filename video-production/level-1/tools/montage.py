@@ -58,7 +58,8 @@ DEBIT_ESTIME = {"fr": 13.5, "en": 14.0}
 ORANGE = (230 / 255, 96 / 255, 0)
 CREME = (245 / 255, 243 / 255, 238 / 255)
 COULEURS_REF = [(0.27, 0.45, 0.85), (0.86, 0.22, 0.22), (0.55, 0.30, 0.78), (0.12, 0.62, 0.32)]  # comme Excel
-PERSO_ZONE = (1440, 1760)         # le personnage reste dans la zone gardée par les Shorts (x 160 → 1760)
+PERSO_ZONE = (160, 660)          # John à gauche (retour de JG, 15/12/2026) : sa main tendue vise le contenu, à droite
+CONTENU = (700, 1760)            # zone du contenu quand le personnage est là (gardée par les Shorts : x 160 → 1760)
 
 
 # --------------------------------------------------------------------------- outils
@@ -493,9 +494,11 @@ class Montage:
         d = s.data
         self.bg(ctx, lt)
         a1 = ease(lt / 0.8)
-        self.draw_logo(ctx, 430, 540, 520 * (0.94 + 0.06 * a1), a1)
+        sans_logo = getattr(self, "titre_sans_logo", False)    # vidéo longue : gros logo une seule fois (JG, 15/12)
+        if not sans_logo:
+            self.draw_logo(ctx, 430, 540, 520 * (0.94 + 0.06 * a1), a1)
         a2 = ease((lt - 0.4) / 0.8)
-        x = 800 + 40 * (1 - a2)
+        x = (262 if sans_logo else 800) + 40 * (1 - a2)
         set_font(ctx, 30, bold=True)
         ctx.set_source_rgba(*TURQ, a2)
         ctx.move_to(x, 380)
@@ -503,7 +506,7 @@ class Montage:
         set_font(ctx, 84, bold=True)
         ctx.set_source_rgba(*WHITE, a2)
         y = 480
-        for line in wrap(ctx, d["titre"], 1000):
+        for line in wrap(ctx, d["titre"], 1400 if sans_logo else 1000):
             ctx.move_to(x, y)
             ctx.show_text(line)
             y += 100
@@ -521,16 +524,17 @@ class Montage:
         d = s.data
         self.bg(ctx, lt)
         a = ease(lt / 0.6)
-        largeur = 1060 if d.get("perso") else 1480
+        gx = CONTENU[0] + 42 if d.get("perso") else 262        # texte à droite de John
+        largeur = CONTENU[1] - 40 - gx if d.get("perso") else 1480
         set_font(ctx, 32, bold=True)
         ctx.set_source_rgba(*GOLD, a)
-        ctx.move_to(262, 380)
+        ctx.move_to(gx, 380)
         ctx.show_text(d.get("surtitre", ""))
         set_font(ctx, 66, bold=True)
         ctx.set_source_rgba(*WHITE, a)
         y = 470
         for line in wrap(ctx, d["texte"], largeur):
-            ctx.move_to(262, y)
+            ctx.move_to(gx, y)
             ctx.show_text(line)
             y += 84
         if d.get("detail"):
@@ -538,17 +542,17 @@ class Montage:
             ctx.set_source_rgba(0.85, 0.92, 0.95, ease((lt - 0.5) / 0.6))
             for line in wrap(ctx, d["detail"], largeur):
                 y += 10
-                ctx.move_to(262, y + 20)
+                ctx.move_to(gx, y + 20)
                 ctx.show_text(line)
                 y += 52
         ctx.set_source_rgba(*TURQ, a)
-        ctx.rectangle(220, 300, 8, y - 260)
+        ctx.rectangle(gx - 42, 300, 8, y - 260)
         ctx.fill()
         if d.get("compte_a_rebours"):
             rem = max(0, s.dur - lt)
             set_font(ctx, 30)
             ctx.set_source_rgba(*TURQ, a)
-            ctx.move_to(220, 920)
+            ctx.move_to(gx - 42, 920)
             ctx.show_text(f"{math.ceil(rem)} s")
         self.draw_perso(ctx, s, lt)
 
@@ -644,7 +648,7 @@ class Montage:
         h = float(p.get("hauteur", 440))
         sc = h / img.get_height()
         w = img.get_width() * sc
-        x = PERSO_ZONE[1] - w
+        x = PERSO_ZONE[0]
         a = ease((lt - 0.15) / 0.5)
         dy = 40 * (1 - a) + 4 * math.sin(lt * 2.2)        # entrée par le bas, puis respiration légère
         ctx.save()
@@ -788,7 +792,7 @@ class Montage:
         cw, ch = float(d.get("largeur_cellule", 170)), float(d.get("hauteur_cellule", 62))
         hw, hh = 64, 46
         if d.get("perso"):                                   # la grille reste à gauche du personnage
-            cw = min(cw, (2 * (PERSO_ZONE[0] - 90 - (160 + PERSO_ZONE[0]) / 2) - hw) / ncol)
+            cw = min(cw, ((CONTENU[1] - CONTENU[0]) - hw) / ncol)
         gw, gh = hw + ncol * cw, hh + nrow * ch
         etats_t = self._etats(s)
         # états successifs (chaque état complète le précédent)
@@ -801,7 +805,7 @@ class Montage:
         calculs = [(te, e["calcul"]) for te, e in etats_t if e.get("calcul")]
         resultats = [(te, e["resultat"]) for te, e in etats_t if e.get("resultat")]
         sous = (64 if any(e.get("note") for _, e in etats_t) else 0) + 58 * len(calculs) + (96 if resultats else 0)
-        cx = (160 + PERSO_ZONE[0]) / 2 if d.get("perso") else W / 2
+        cx = sum(CONTENU) / 2 if d.get("perso") else W / 2
         x0 = cx - gw / 2
         if d.get("bandeau"):
             y0 = 330 + max(0.0, (700 - gh - sous) / 2)
@@ -1020,7 +1024,9 @@ class Montage:
             lb_a = ease((lt - t_cur) / 0.4) if prev else a_in
             taille = 32 if d.get("bandeau") else 34
             set_font(ctx, taille, bold=True)
-            dispo = (PERSO_ZONE[0] - 100 - cx) * 2 - 44 if d.get("perso") else W - 200
+            dispo = (CONTENU[1] - CONTENU[0]) - 64 if d.get("perso") else W - 200
+            if d.get("perso") and cur.get("faux"):           # place pour le tampon à droite de la note
+                dispo -= 300
             if text_w(ctx, cur["note"]) > dispo:              # note longue : police réduite pour rester lisible
                 taille = taille * dispo / text_w(ctx, cur["note"])
             draw_label(ctx, cx, y, cur["note"], lb_a, size=taille, anchor="tc")
@@ -1042,7 +1048,11 @@ class Montage:
         # tampon « FAUX ! » sur l'erreur fréquente
         if cur.get("faux"):
             # à gauche de la note de l'erreur, pour ne cacher aucune cellule
-            gx = max(150.0, (note_g if cur.get("note") else x0) - 130)
+            if d.get("perso"):                              # John à gauche : le tampon va à droite de la note
+                note_d = 2 * cx - note_g if cur.get("note") else x0 + gw
+                gx = min(CONTENU[1] - 60.0, note_d + 100)
+            else:
+                gx = max(150.0, (note_g if cur.get("note") else x0) - 130)
             self.draw_tampon(ctx, gx, y0 + gh + 58, txt.get("faux", "FAUX !"), lt - t_cur, petit=True)
         self.draw_perso(ctx, s, lt)
 
