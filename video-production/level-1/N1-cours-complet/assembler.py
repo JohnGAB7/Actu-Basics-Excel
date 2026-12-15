@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Assemble la vidéo longue « Excel Niveau 1, cours complet » d'une langue.
 
-    python3 assembler.py LANGUE --ouverture DOSSIER --exercices DOSSIER --sortie DOSSIER
+    python3 assembler.py LANGUE --ouverture DOSSIER --chapitres DOSSIER --exercices DOSSIER --sortie DOSSIER [--lecons DOSSIER]
 
-Ordre : ouverture (rendue par montage.py) → les sept leçons validées de videos/niveau-1/ (PR #53), sans leur
-carton de fin de 6 s (« Poursuivez avec la leçon… », remplacé par une seule fin) → exercices résolus, résumé,
-appel à l'action, suite et fin (rendus par montage.py). Le contenu des leçons n'est pas modifié : leur carte de fin
-est retirée, et leur carton titre est redessiné sans le gros logo (gardé une seule fois au début, JG 15/12/2026). Volume final à -14 LUFS (DEC-067), mesuré en deux passes.
+Ordre : clip d'ouverture (DEC-078) → ouverture (seule salutation) → pour chaque leçon, une carte de chapitre animée
+(parcours des sept leçons et des exercices, phrase de liaison) puis la leçon sans son titre ni son accueil, et sans sa
+carte de fin → exercices résolus, résumé, appel à l'action, suite et fin. Entre les parties, passage bref par le bleu
+nuit de la charte (fondus). Retour de JG du 15/12/2026 : pas de « Bienvenue » à chaque leçon, de vraies transitions.
+Le contenu des leçons n'est pas modifié. Volume final à -14 LUFS (DEC-067), mesuré en deux passes.
 
-Sorties : MP4 1920×1080 H.264/AAC, SRT complet (sous-titres des leçons repris de leurs VTT validés),
-chapitres (texte prêt à coller dans la description) et cours-complet.json (durées, chapitres).
+Sorties : MP4 1920×1080 H.264/AAC, SRT complet, chapitres (texte prêt à coller dans la description) et
+cours-complet.json (durées, parties avec leur rôle, chapitres).
 """
 from __future__ import annotations
 
@@ -19,6 +20,8 @@ import json
 import re
 import subprocess
 from pathlib import Path
+
+import yaml
 
 from retouches import retoucher
 
@@ -73,6 +76,25 @@ def hms(x: float) -> str:
     return f"{s // 3600}:{s // 60 % 60:02}:{s % 60:02}" if s >= 3600 else f"{s // 60}:{s % 60:02}"
 
 
+def debut_apres_accueil(st, timeline: Path) -> float:
+    """Instant où commence la leçon proprement dite, après son titre et son accueil (« Bienvenue… »).
+
+    L'accueil est la 2e séquence de chaque leçon (vérifié dans les 14 timelines). Sa voix est retrouvée dans les
+    sous-titres ; la séquence suivante commence 0,5 s avant sa première phrase (fondu de 0,35 s compris) : on coupe
+    0,15 s avant cette phrase, une fois le fondu terminé."""
+    seqs = yaml.safe_load(timeline.read_text(encoding="utf-8"))["sequences"]
+    assert seqs[0]["type"] == "titre" and seqs[1]["id"].endswith("-accueil"), timeline
+    norm = lambda x: re.sub(r"\W+", "", x.lower())
+    accueil = norm(seqs[1]["voix"])
+    vu = False
+    for x, _, txt in st:
+        if norm(txt) and norm(txt) in accueil:
+            vu = True
+        elif vu:
+            return x - 0.15
+    raise SystemExit(f"{timeline} : fin de l'accueil introuvable dans les sous-titres")
+
+
 def unique(dossier: Path, motif: str) -> Path:
     r = sorted(p for p in dossier.glob(motif) if "voix" not in p.name)
     if len(r) != 1:
@@ -85,6 +107,7 @@ def main():
     ap.add_argument("langue", choices=["fr", "en"])
     ap.add_argument("--ouverture", type=Path, required=True)
     ap.add_argument("--exercices", type=Path, required=True)
+    ap.add_argument("--chapitres", type=Path, required=True, help="rendu de chapitres-<langue>.yaml (cartes de chapitre)")
     ap.add_argument("--sortie", type=Path, required=True)
     ap.add_argument("--lecons", type=Path, help="leçons revoicées (Qwen3, choix de JG du 14/12) : F01-0k/*.mp4 + .srt ;"
                     " sinon les leçons validées de videos/niveau-1")
@@ -93,13 +116,26 @@ def main():
     intro_ch, ex_ch, fin_ch, nom = NOMS[lg]
     a.sortie.mkdir(parents=True, exist_ok=True)
 
-    parts = []   # (fichier, durée gardée, sous-titres, chapitres [(t relatif, titre)])
+    # Une partie = un morceau de fichier : (fichier, début dans le fichier, durée gardée, sous-titres, chapitres,
+    # fondus {"in": s, "out": s}, rôle). Retour de JG (15/12/2026) : une seule salutation, au début ; de vraies transitions.
+    # Chaque leçon commence donc après son titre et son accueil (« Bienvenue… »), précédée d'une carte de chapitre animée
+    # (chapitres-<langue>.yaml) dont la voix relie la leçon précédente à la suivante ; passage par le bleu nuit entre les deux.
+    parts = []
+    def partie(f, debut, d, st, ch, fin=None, ouv=None, role=""):
+        st = [(x - debut, y - debut, txt) for x, y, txt in st if y > debut + 0.05 and x < debut + d - 0.05]
+        st = [(max(0.0, x), min(d, y), txt) for x, y, txt in st]
+        parts.append((f, debut, d, st, ch, {"in": ouv or 0.0, "out": fin or 0.0}, role))
     ouv = unique(a.ouverture, "*.mp4")
     if CLIP_OUVERTURE.exists():     # plan animé commun à toutes les vidéos Excel (choix de JG, 14/12/2026)
-        parts.append((CLIP_OUVERTURE, duree(CLIP_OUVERTURE), [], [(0.0, intro_ch)]))
-        parts.append((ouv, duree(ouv), lire_sous_titres(unique(a.ouverture, "*.srt")), []))
+        partie(CLIP_OUVERTURE, 0.0, duree(CLIP_OUVERTURE), [], [(0.0, intro_ch)], role="clip")
+        partie(ouv, 0.0, duree(ouv), lire_sous_titres(unique(a.ouverture, "*.srt")), [], fin=0.3, role="ouverture")
     else:
-        parts.append((ouv, duree(ouv), lire_sous_titres(unique(a.ouverture, "*.srt")), [(0.0, intro_ch)]))
+        partie(ouv, 0.0, duree(ouv), lire_sous_titres(unique(a.ouverture, "*.srt")), [(0.0, intro_ch)], fin=0.3,
+               role="ouverture")
+    chap = unique(a.chapitres, "*.mp4")
+    chap_st = lire_sous_titres(unique(a.chapitres, "*.srt"))
+    with unique(a.chapitres, "*-script-minute.csv").open(encoding="utf-8") as f:
+        chap_t = {r["sequence"]: (float(r["debut_s"]), float(r["fin_s"])) for r in csv.DictReader(f)}
     for k in range(1, 8):
         if a.lecons:
             v = unique(a.lecons / f"F01-{k:02}", "*.mp4")
@@ -107,15 +143,19 @@ def main():
         else:
             v = LECONS / f"actu-basics-f01-{k:02}-{lg}-v01.mp4"
             sous_titres = v.with_suffix(".vtt")
-        # retours de JG (15/12/2026) : gros logo seulement au début, pastille 7 sur la barre d'état (retouches.py)
-        retouchee = a.sortie.parent / f"_lecons-retouchees-{lg}" / f"F01-{k:02}.mp4"   # hors livrables
-        retouchee.parent.mkdir(parents=True, exist_ok=True)
-        print(f"Leçon {k} :", retoucher(v, ICI.parent / f"F01-{k:02}" / f"timeline-{lg}.yaml", retouchee,
-                                        pastille=(k == 1 and not a.lecons)), flush=True)
-        v = retouchee
-        garde = duree(v) - FIN_LECON_S
-        st = [c for c in lire_sous_titres(sous_titres) if c[0] < garde]
-        parts.append((v, garde, st, [(0.0, f"{k}. {TITRES[lg][k - 1]}")]))
+        if k == 1 and not a.lecons:
+            # leçon 1 validée : pastille 7 replacée sur la barre d'état (retour de JG, 15/12/2026 ; retouches.py)
+            retouchee = a.sortie.parent / f"_lecons-retouchees-{lg}" / f"F01-{k:02}.mp4"   # hors livrables
+            retouchee.parent.mkdir(parents=True, exist_ok=True)
+            print(f"Leçon {k} :", retoucher(v, ICI.parent / f"F01-{k:02}" / f"timeline-{lg}.yaml", retouchee,
+                                            pastille=True), flush=True)
+            v = retouchee
+        c0, c1 = chap_t[f"ch-0{k}"]
+        partie(chap, c0, c1 - c0, chap_st, [(0.0, f"{k}. {TITRES[lg][k - 1]}")], ouv=0.3, fin=0.25, role=f"chapitre-{k}")
+        st = lire_sous_titres(sous_titres)
+        coupe = debut_apres_accueil(st, ICI.parent / f"F01-{k:02}" / f"timeline-{lg}.yaml")
+        garde = duree(v) - FIN_LECON_S - coupe
+        partie(v, coupe, garde, st, [], ouv=0.25, fin=0.3, role=f"lecon-{k}")
     exo = unique(a.exercices, "*.mp4")
     ch_ex = []
     with unique(a.exercices, "*-script-minute.csv").open(encoding="utf-8") as f:
@@ -127,13 +167,14 @@ def main():
                 ch_ex.append((float(r["debut_s"]), f"{ex_ch} {m.group(1)}"))
             elif r["sequence"] == "ex-90-resume":
                 ch_ex.append((float(r["debut_s"]), fin_ch))
-    parts.append((exo, duree(exo), lire_sous_titres(unique(a.exercices, "*.srt")), ch_ex))
+    partie(exo, 0.0, duree(exo), lire_sous_titres(unique(a.exercices, "*.srt")), ch_ex, ouv=0.3, role="exercices")
 
     # sous-titres et chapitres décalés
     t, srt, chapitres, bornes = 0.0, [], [], []
-    for f, d, st, ch in parts:
-        bornes.append({"fichier": f.name, "debut_s": round(t, 3), "duree_s": round(d, 3)})
-        srt += [(t + x, t + min(y, d), txt) for x, y, txt in st]
+    for f, debut, d, st, ch, _, role in parts:
+        bornes.append({"fichier": f.name, "role": role, "debut_s": round(t, 3), "duree_s": round(d, 3),
+                       "source_debut_s": round(debut, 3)})
+        srt += [(t + x, t + y, txt) for x, y, txt in st]
         chapitres += [(t + c, titre) for c, titre in ch]
         t += d
     total = t
@@ -148,10 +189,17 @@ def main():
 
     # audio : concaténation, mesure (passe 1), puis encodage final avec la correction (passe 2)
     entrees, filtres = [], []
-    for i, (f, d, _, _) in enumerate(parts):
-        entrees += ["-t", f"{d:.3f}", "-i", str(f)]
-        filtres.append(f"[{i}:v]fps=30,scale=1920:1080,setsar=1,format=yuv420p[v{i}];"
-                       f"[{i}:a]aresample=48000,aformat=channel_layouts=mono,apad,atrim=0:{d:.3f}[a{i}]")
+    for i, (f, debut, d, _, _, fondu, _) in enumerate(parts):
+        entrees += ["-ss", f"{debut:.3f}", "-t", f"{d:.3f}", "-i", str(f)]
+        fv, fa = "", ""
+        if fondu["in"]:
+            fv += f",fade=t=in:st=0:d={fondu['in']}:color=0x0B1F33"
+            fa += f",afade=t=in:st=0:d={fondu['in']}"
+        if fondu["out"]:
+            fv += f",fade=t=out:st={d - fondu['out']:.3f}:d={fondu['out']}:color=0x0B1F33"
+            fa += f",afade=t=out:st={d - fondu['out']:.3f}:d={fondu['out']}"
+        filtres.append(f"[{i}:v]fps=30,scale=1920:1080,setsar=1,format=yuv420p,trim=0:{d:.3f},setpts=PTS-STARTPTS{fv}[v{i}];"
+                       f"[{i}:a]aresample=48000,aformat=channel_layouts=mono,apad,atrim=0:{d:.3f}{fa}[a{i}]")
     n = len(parts)
     concat = ";".join(filtres) + ";" + "".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[v][a]"
     mesure = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", *entrees, "-filter_complex",

@@ -64,7 +64,7 @@ def mots(p: str) -> int:
 
 
 tl = {}
-for nom in ("ouverture", "exercices"):
+for nom in ("ouverture", "chapitres", "exercices"):
     for lg in ("fr", "en"):
         f = ICI / f"{nom}-{lg}.yaml"
         tl[(nom, lg)] = yaml.safe_load(f.read_text(encoding="utf-8"))
@@ -92,6 +92,12 @@ for nom in ("ouverture", "exercices"):
                 vx, vy = ex.get("valeurs"), ey.get("valeurs")
                 ok((vx is None) == (vy is None) and (vx is None or set(vx) == set(vy)),
                    f"{nom} {x['id']} : cellules FR/EN différentes")
+
+# cartes de chapitre : aucune salutation (retour de JG du 15/12/2026 : une seule, au début de la vidéo)
+for lg in ("fr", "en"):
+    for s in tl[("chapitres", lg)]["sequences"]:
+        ok(not re.search(r"bienvenue|bonjour|welcome|hello", s["voix"], re.I), f"chapitres-{lg} {s['id']} : salutation")
+        ok(":" not in s["voix"] and ";" not in s["voix"], f"chapitres-{lg} {s['id']} : deux-points ou point-virgule")
 
 if erreurs:
     print("\n".join("ÉCART : " + e for e in erreurs))

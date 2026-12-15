@@ -14,12 +14,18 @@ textes:
   faux: WRONG!
 sequences:
 - id: ex-00-titre
-  type: titre
-  surtitre: ACTU-BASICS EXCEL · LEVEL 1
+  type: chapitre
+  numero: 8
+  etapes: ['1', '2', '3', '4', '5', '6', '7', EX]
+  surtitre: FINAL STEP
   titre: Worked exercises
-  soustitre: Six exercises, from warm-up to exam level
+  detail: Six exercises, from warm-up to exam level
   duree_min: 4
+  fondu: 0
   son: jingle
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
 - id: ex-00-methode
   type: carton
   surtitre: METHOD

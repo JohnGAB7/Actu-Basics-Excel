@@ -3,7 +3,7 @@
 # suivie d'exercices résolus, et des Shorts pour TikTok.
 # Voix des parties nouvelles (ouverture, exercices, fin) : Qwen3-TTS en français, Chatterbox en anglais (DEC-077,
 # JG 14/12/2026 : « tu arrêtes ceux en cours et relances avec ces voix pour les voix qui changent »).
-# Les sept leçons gardent leur voix validée (Chatterbox).
+# Leçons : revoicées en Qwen3 en français (DEC-079), vidéos validées en anglais ; sans leur accueil, après une carte de chapitre (JG, 15/12).
 # Ne publie rien : artefacts téléchargeables, et livrables poussés sur la branche <branche>-livrables pour relecture.
 # Déclenchement : à la main (workflow_dispatch), ou par un push dont le message contient [compilation].
 name: Cours complet Niveau 1
@@ -215,7 +215,7 @@ jobs:
           restore-keys: voix-n1-cours-complet-${{ matrix.langue }}-${{ env.MOTEUR }}-
       - name: Voix de l'ouverture et des exercices
         run: |
-          for p in ouverture exercices; do
+          for p in ouverture chapitres exercices; do
             python3 video-production/level-1/tools/voix_chatterbox.py synthese "$DOSSIER/$p-${{ matrix.langue }}.yaml" \
               --reference /tmp/reference.wav --python-chatterbox /tmp/venv-voix/bin/python --moteur $MOTEUR \
               --sortie "voix/$p" --cache .cache-voix
@@ -228,7 +228,7 @@ jobs:
           key: voix-n1-cours-complet-${{ matrix.langue }}-${{ env.MOTEUR }}-${{ hashFiles('video-production/level-1/N1-cours-complet/*.yaml', 'video-production/level-1/voix/voix.yaml', 'video-production/level-1/tools/lecture_excel.py', 'video-production/level-1/tools/voix_chatterbox.py') }}-${{ github.run_id }}
       - name: Montage de l'ouverture et des exercices
         run: |
-          for p in ouverture exercices; do
+          for p in ouverture chapitres exercices; do
             python3 video-production/level-1/tools/montage.py "$DOSSIER/$p-${{ matrix.langue }}.yaml" --voix "voix/$p" --sortie "rendu/$p"
           done
       - uses: actions/download-artifact@v4
@@ -245,7 +245,7 @@ jobs:
         run: |
           LECONS=""
           if [ "${{ matrix.langue }}" = fr ]; then LECONS="--lecons rendu/lecons"; fi
-          python3 $DOSSIER/assembler.py ${{ matrix.langue }} --ouverture rendu/ouverture --exercices rendu/exercices --sortie livrables/${{ matrix.langue }} $LECONS
+          python3 $DOSSIER/assembler.py ${{ matrix.langue }} --ouverture rendu/ouverture --chapitres rendu/chapitres --exercices rendu/exercices --sortie livrables/${{ matrix.langue }} $LECONS
       - name: Shorts
         timeout-minutes: 40          # moins de 3 min en local ; un blocage ne doit pas retenir la vidéo longue
         continue-on-error: true

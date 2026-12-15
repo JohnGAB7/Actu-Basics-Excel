@@ -14,12 +14,18 @@ textes:
   faux: FAUX !
 sequences:
 - id: ex-00-titre
-  type: titre
-  surtitre: ACTU-BASICS EXCEL · NIVEAU 1
+  type: chapitre
+  numero: 8
+  etapes: ['1', '2', '3', '4', '5', '6', '7', EX]
+  surtitre: DERNIÈRE ÉTAPE
   titre: Exercices résolus
-  soustitre: Six exercices, du plus simple au type examen
+  detail: Six exercices, du plus simple au type examen
   duree_min: 4
+  fondu: 0
   son: jingle
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
 - id: ex-00-methode
   type: carton
   surtitre: MÉTHODE

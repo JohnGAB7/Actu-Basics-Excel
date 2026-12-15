@@ -4,7 +4,7 @@
     python3 shorts.py LANGUE --cours DOSSIER_VIDEO_LONGUE --exercices DOSSIER_RENDU --sortie DOSSIER [--config shorts.yaml]
 
 Short de leçon (JG, 15/12/2026 : « chaque leçon forme un short ») : la leçon telle qu'elle est dans la vidéo longue
-sans son carton titre (le titre du Short est en haut), bornée par ses chapitres ; moins de 3 min, carte de fin comprise.
+sans sa carte de chapitre (le titre du Short est en haut) ; moins de 3 min, carte de fin comprise.
 
 Image 1080 × 1920 : fond bleu nuit de la charte ; en haut « Actu-Basics · Excel Niveau 1 » en petit et effacé
 (jamais de logo, DEC-071), puis le titre du Short ; au centre l'image 16:9 de l'exercice, entière (aucun recadrage) ;
@@ -164,7 +164,7 @@ def main():
     if a.cours:
         video_cours = unique(a.cours, "*.mp4")
         cues_cours = lire_srt(unique(a.cours, "*.srt"))
-        chap = json.loads((a.cours / "cours-complet.json").read_text(encoding="utf-8"))["chapitres"]
+        parties = json.loads((a.cours / "cours-complet.json").read_text(encoding="utf-8"))["parties"]
     marque, fin = conf["marque"][lg], conf["fin"][lg]
     fiche = [f"# Shorts — Excel Niveau 1 ({lg.upper()})", "",
              "Publication manuelle par JG (DEC-072) : mardi → vendredi, FR 18 h, EN minuit (heure de Bruxelles),"
@@ -178,8 +178,8 @@ def main():
         for k, s in enumerate(shorts, 1):
             if "lecon" in s:
                 n = s["lecon"]
-                i = next(j for j, c in enumerate(chap) if c["titre"].startswith(f"{n}. "))
-                t0, t1 = chap[i]["t"] + 5.4, chap[i + 1]["t"]   # sans le carton titre de 5 s : le titre est en haut
+                lec = next(p for p in parties if p.get("role") == f"lecon-{n}")    # la leçon, sans sa carte de chapitre
+                t0, t1 = lec["debut_s"], lec["debut_s"] + lec["duree_s"]
                 video, cues, nom = video_cours, cues_cours, f"short-{k:02}-lecon-{n}-{lg}"
                 if t1 - t0 + FIN_S > 180:
                     raise SystemExit(f"Leçon {n} : {t1 - t0 + FIN_S:.0f} s, plus de 3 min")

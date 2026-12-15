@@ -40,3 +40,9 @@ YouTube (DEC-071). Sous-titres incrustés et fichier `.srt` à part. Mêmes fich
 - Plan animé `../clips/ouverture-bureau.mp4` (DEC-078 : commun à toutes les vidéos Excel), placé par `assembler.py` avant le titre, jingle par-dessus.
 - Parties nouvelles : John enseignant (`../personnages/john-prof-*`), bandeaux d'exercice, formule tapée, références en couleur, recopie animée, calculs ligne par ligne, carte du résultat, tampon FAUX !, bruitages. Les sept leçons validées ne changent pas.
 - `verifier.py` contrôle aussi les repères `mot:` des personnages (poses, bulles).
+
+## Enchaînement des leçons (retour de JG, 15/12/2026)
+« Ça doit être une vidéo de haut niveau » : une seule salutation, au début. Chaque leçon est précédée d'une carte de
+chapitre animée (`chapitres-<langue>.yaml`, type `chapitre` du moteur : parcours des 7 leçons et des exercices, numéro
+en filigrane, John) dont la voix relie la leçon précédente à la suivante ; l'assemblage retire le titre et l'accueil
+(« Bienvenue… ») de chaque leçon (coupe calée sur les sous-titres) et passe brièvement par le bleu nuit entre les parties.

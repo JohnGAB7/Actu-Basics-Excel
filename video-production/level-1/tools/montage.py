@@ -626,6 +626,97 @@ class Montage:
             ctx.move_to(W / 2 - tw / 2, 990 + i * 32)
             ctx.show_text(line)
 
+
+    def draw_chapitre(self, ctx, s, lt):
+        """Carte de chapitre de la vidéo longue (JG, 15/12/2026 : de vraies transitions entre les leçons) : parcours des
+        étapes en haut (faites, en cours, à venir), puis le numéro, le titre et l'objectif ; John à gauche."""
+        d = s.data
+        self.bg(ctx, lt)
+        etapes = d["etapes"]                       # libellés courts des étapes (1 … 7, EX)
+        k = int(d["numero"]) - 1                   # étape en cours (indice)
+        n = len(etapes)
+        x0, x1, yl = CONTENU[0] + 60, CONTENU[1] - 40, 230
+        pas = (x1 - x0) / (n - 1)
+        a0 = ease(lt / 0.5)
+        # grand numéro en filigrane, à droite (« 02 », « EX »)
+        num = etapes[k] if not etapes[k].isdigit() else f"{int(etapes[k]):02d}"
+        set_font(ctx, 520, bold=True)
+        ctx.set_source_rgba(*TURQ, 0.07 * ease((lt - 0.2) / 0.8))
+        ctx.move_to(CONTENU[1] - text_w(ctx, num) + 20 + 30 * (1 - ease(lt / 1.2)), 1040)
+        ctx.show_text(num)
+        # ligne grise, puis partie parcourue en or qui avance jusqu'à l'étape en cours
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.set_line_width(6)
+        ctx.set_source_rgba(1, 1, 1, 0.16 * a0)
+        ctx.move_to(x0, yl)
+        ctx.line_to(x1, yl)
+        ctx.stroke()
+        av = ease((lt - 0.3) / 0.9)
+        xa = x0 + pas * max(0.0, k - 1 + av) if k > 0 else x0
+        if k > 0:
+            ctx.set_source_rgba(*GOLD, a0)
+            ctx.move_to(x0, yl)
+            ctx.line_to(xa, yl)
+            ctx.stroke()
+        for i, lab in enumerate(etapes):
+            x = x0 + pas * i
+            fait = i < k
+            en_cours = i == k
+            r = 30
+            if en_cours:
+                arr = ease((lt - 1.0) / 0.4)
+                r = 30 + 10 * arr + 3 * math.sin(lt * 3.0) * arr
+                ctx.set_source_rgba(*TURQ, 0.22 * arr)
+                ctx.arc(x, yl, r + 14, 0, 2 * math.pi)
+                ctx.fill()
+                col, txt_col = (TURQ, NAVY) if arr > 0.5 else ((0.18, 0.27, 0.36), (0.7, 0.78, 0.85))
+            elif fait:
+                col, txt_col = GOLD, NAVY
+            else:
+                col, txt_col = (0.18, 0.27, 0.36), (0.7, 0.78, 0.85)
+            ctx.set_source_rgba(*col, a0)
+            ctx.arc(x, yl, r, 0, 2 * math.pi)
+            ctx.fill()
+            if fait and not en_cours:              # coche des étapes faites
+                ctx.set_source_rgba(*NAVY, a0)
+                ctx.set_line_width(5)
+                ctx.move_to(x - 11, yl + 1)
+                ctx.line_to(x - 3, yl + 9)
+                ctx.line_to(x + 12, yl - 8)
+                ctx.stroke()
+            else:
+                set_font(ctx, 26 if len(lab) < 2 else 21, bold=True)
+                ctx.set_source_rgba(*txt_col, a0)
+                ctx.move_to(x - text_w(ctx, lab) / 2, yl + 8)
+                ctx.show_text(lab)
+        # numéro, titre, objectif
+        gx = CONTENU[0] + 42
+        a1 = ease((lt - 0.5) / 0.6)
+        set_font(ctx, 34, bold=True)
+        ctx.set_source_rgba(*GOLD, a1)
+        ctx.move_to(gx + 30 * (1 - a1), 440)
+        ctx.show_text(d.get("surtitre", ""))
+        a2 = ease((lt - 0.8) / 0.6)
+        set_font(ctx, 76, bold=True)
+        ctx.set_source_rgba(*WHITE, a2)
+        y = 540
+        for line in wrap(ctx, d["titre"], CONTENU[1] - 40 - gx):
+            ctx.move_to(gx + 40 * (1 - a2), y)
+            ctx.show_text(line)
+            y += 90
+        a3 = ease((lt - 1.3) / 0.6)
+        ctx.set_source_rgba(*GOLD, a3)
+        ctx.rectangle(gx, y - 50, 180 * a3, 7)
+        ctx.fill()
+        if d.get("detail"):
+            set_font(ctx, 38)
+            ctx.set_source_rgba(0.85, 0.92, 0.95, a3)
+            for line in wrap(ctx, d["detail"], CONTENU[1] - 40 - gx):
+                ctx.move_to(gx, y + 20)
+                ctx.show_text(line)
+                y += 52
+        self.draw_perso(ctx, s, lt)
+
     # ---- personnage, bulle, bandeau, tampon, carte résultat (parties nouvelles)
     def _sprite(self, nom):
         if not hasattr(self, "_sprites"):

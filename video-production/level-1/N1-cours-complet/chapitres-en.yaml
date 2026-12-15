@@ -1,0 +1,143 @@
+# Cours complet Niveau 1 — cartes de chapitre (EN), placées avant chaque leçon dans la vidéo longue.
+# Retour de JG (15/12/2026) : une seule salutation, au début ; de vraies transitions entre les leçons. L'accueil des
+# leçons (« Bienvenue… ») est retiré par l'assemblage ; chaque carte relie la leçon précédente à la suivante.
+# Pas de deux-points ni de point-virgule dans la voix (découpage DEC-044, Chatterbox en anglais).
+langue: en
+nom_fichier: actu-basics-n1-cours-complet-chapitres-en
+logo: ../brand/logo-dark-en.png
+textes: {}
+sequences:
+- id: ch-01
+  type: chapitre
+  numero: 1
+  etapes: &id001
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - EX
+  surtitre: CHAPTER 1 OF 7
+  titre: Discover the Excel interface
+  detail: The seven landmarks of the screen
+  voix: Let's start with the first chapter, discovering the Excel interface. Before typing anything, let's learn to find our
+    way around the screen with seven simple landmarks.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+- id: ch-02
+  type: chapitre
+  numero: 2
+  etapes: *id001
+  surtitre: CHAPTER 2 OF 7
+  titre: Workbook, worksheet, cell and range
+  detail: The four basic concepts
+  voix: You can now find your way around the screen. On to chapter two, with the four words that come up everywhere in Excel,
+    workbook, worksheet, cell and range.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: ch-03
+  type: chapitre
+  numero: 3
+  etapes: *id001
+  surtitre: CHAPTER 3 OF 7
+  titre: Entering and editing data
+  detail: Structure, entry, editing, undo
+  voix: These four ideas are now clear. In chapter three, you get hands-on, entering your first data, correcting it and undoing
+    a mistake.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+- id: ch-04
+  type: chapitre
+  numero: 4
+  etapes: *id001
+  surtitre: CHAPTER 4 OF 7
+  titre: Data types and number formats
+  detail: Stored value and display
+  voix: Your first data is now in place. Chapter four explains why Excel sometimes shows a strange percentage or an odd date,
+    and how to avoid it.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-determine
+- id: ch-05
+  type: chapitre
+  numero: 5
+  etapes: *id001
+  surtitre: CHAPTER 5 OF 7
+  titre: Organizing a worksheet
+  detail: Columns, panes, fill handle, table
+  voix: Now you understand number formats. In chapter five, we organize a clean worksheet that you can read at a glance, where
+    mistakes stand out.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: ch-06
+  type: chapitre
+  numero: 6
+  etapes: *id001
+  surtitre: CHAPTER 6 OF 7
+  titre: Cell references and your first calculation
+  detail: Formulas, relative and absolute references
+  voix: Your worksheet is now well organized. Here is chapter six, the one many people wait for, your first calculation with
+    cell references.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+- id: ch-07
+  type: chapitre
+  numero: 7
+  etapes: *id001
+  surtitre: CHAPTER 7 OF 7
+  titre: Saving, sharing and printing
+  detail: Formats, file name, sharing, printing
+  voix: You can now write a formula. In the last chapter, you'll save your workbook in the right format, share it and print
+    it cleanly.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
