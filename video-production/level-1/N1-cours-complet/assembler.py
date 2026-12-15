@@ -88,7 +88,9 @@ def debut_apres_accueil(st, timeline: Path) -> float:
     accueil = norm(seqs[1]["voix"])
     vu = False
     for x, _, txt in st:
-        if norm(txt) and norm(txt) in accueil:
+        if not norm(txt):                    # bloc de ponctuation seule (« ? ») : il appartient à la phrase en cours
+            continue
+        if norm(txt) in accueil:
             vu = True
         elif vu:
             return x - 0.15
