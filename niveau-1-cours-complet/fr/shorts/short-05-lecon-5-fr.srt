@@ -1,0 +1,68 @@
+1
+00:00:00,150 --> 00:00:03,915
+Une feuille bien organisée est plus facile à lire et réduit les erreurs.
+
+2
+00:00:04,705 --> 00:00:08,987
+Les en-têtes doivent être clairs, les colonnes assez larges et les données
+
+3
+00:00:09,027 --> 00:00:09,629
+cohérentes.
+
+4
+00:00:11,669 --> 00:00:16,420
+Cliquez sur la lettre d'une colonne ou le numéro d'une ligne pour la sélectionner.
+
+5
+00:00:17,210 --> 00:00:21,960
+Vous pouvez l'insérer, la supprimer, la masquer ou ajuster sa taille.
+
+6
+00:00:22,750 --> 00:00:26,959
+Masquer ne signifie pas supprimer : les données restent dans le classeur.
+
+7
+00:00:29,299 --> 00:00:34,151
+Pour ajuster automatiquement une colonne, placez le curseur sur la limite droite de
+
+8
+00:00:34,191 --> 00:00:35,919
+son en-tête et double-cliquez.
+
+9
+00:00:38,259 --> 00:00:41,959
+Si la feuille est longue, utilisez Affichage puis Figer les volets pour
+
+10
+00:00:41,999 --> 00:00:44,434
+garder l'en-tête visible pendant le défilement.
+
+11
+00:00:46,774 --> 00:00:50,878
+La poignée de recopie est le petit carré en bas à droite d'une sélection.
+
+12
+00:00:51,668 --> 00:00:56,150
+Elle permet de copier une valeur ou une formule et de prolonger certaines séries.
+
+13
+00:00:58,490 --> 00:01:02,934
+Saisissons 1 et 2 dans deux cellules, sélectionnons-les et tirons la poignée :
+
+14
+00:01:02,974 --> 00:01:04,314
+Excel prolonge la série.
+
+15
+00:01:05,104 --> 00:01:07,100
+Vérifions toujours le résultat.
+
+16
+00:01:09,440 --> 00:01:14,538
+Sur une copie du classeur, transformons enfin la plage en tableau avec Insertion
+
+17
+00:01:14,578 --> 00:01:16,915
+puis Tableau, ou Ctrl+T sous Windows.
+

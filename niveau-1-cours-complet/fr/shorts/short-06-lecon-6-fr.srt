@@ -1,0 +1,64 @@
+1
+00:00:00,150 --> 00:00:03,028
+Une formule Excel commence par le signe égal.
+
+2
+00:00:08,568 --> 00:00:14,654
+Dans notre exemple autonome, B1 contient Quantité, C1 Prix unitaire et D1 Total.
+
+3
+00:00:15,444 --> 00:00:19,030
+Saisissons 3 en B2 et 4,50 en C2.
+
+4
+00:00:19,820 --> 00:00:25,273
+En D2, écrivons =B2*C2 : le résultat est 13,50.
+
+5
+00:00:27,613 --> 00:00:30,499
+B2 et C2 sont des références relatives.
+
+6
+00:00:31,289 --> 00:00:36,662
+En recopiant la formule vers D3, elle devient =B3*C3.
+
+7
+00:00:39,002 --> 00:00:50,139
+Pour garder une hypothèse fixe, saisissons 10 % en F1 et utilisons =B2*C2*(1+$F$1).
+
+8
+00:00:50,929 --> 00:00:54,526
+Les deux signes dollar bloquent colonne et ligne de F1.
+
+9
+00:00:55,316 --> 00:00:59,962
+En recopiant, B2 et C2 évoluent mais F1 reste fixe.
+
+10
+00:01:02,302 --> 00:01:06,771
+F$1 bloque seulement la ligne ; $F1 bloque seulement la colonne.
+
+11
+00:01:07,561 --> 00:01:11,306
+Sous Windows, F4 permet souvent de faire défiler ces formes.
+
+12
+00:01:16,846 --> 00:01:23,023
+Appliquons au classeur : dans Calculs, C contient la quantité, D le prix unitaire,
+
+13
+00:01:23,063 --> 00:01:27,648
+E le montant brut, F le montant avec taux ; I2 contient 10 %.
+
+14
+00:01:28,438 --> 00:01:38,689
+En E2, saisissons =C2*D2 ; en F2, =E2*(1+$I$2).
+
+15
+00:01:39,479 --> 00:01:45,636
+Pour la première ligne, E2 vaut 58,80 € et F2 64,68 €.
+
+16
+00:01:46,426 --> 00:01:49,130
+Cette disposition diffère de l'exemple autonome.
+

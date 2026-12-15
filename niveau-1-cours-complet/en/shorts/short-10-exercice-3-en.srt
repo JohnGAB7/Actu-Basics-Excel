@@ -1,0 +1,48 @@
+1
+00:00:00,495 --> 00:00:02,911
+Third exercise, on organizing a worksheet.
+
+2
+00:00:03,701 --> 00:00:06,370
+This table of fictional sales has two layout mistakes.
+
+3
+00:00:07,160 --> 00:00:07,916
+Which ones are they?
+
+4
+00:00:08,856 --> 00:00:10,405
+Pause the video and work it out.
+
+5
+00:00:16,945 --> 00:00:17,951
+Here is the solution.
+
+6
+00:00:18,741 --> 00:00:21,851
+The first mistake is that two columns share the same header, Product.
+
+7
+00:00:22,641 --> 00:00:26,600
+Every header must be unique, so the header of column D becomes Quantity.
+
+8
+00:00:27,390 --> 00:00:30,730
+The second mistake is that row 4 is empty in the middle of the data.
+
+9
+00:00:31,520 --> 00:00:35,565
+An empty row splits the range in two, and sorting or filtering may skip the rows
+
+10
+00:00:35,605 --> 00:00:36,025
+below it.
+
+11
+00:00:36,815 --> 00:00:38,103
+So we delete the empty row.
+
+12
+00:00:38,893 --> 00:00:42,766
+The table is now one continuous range, from A1 to D4.
+

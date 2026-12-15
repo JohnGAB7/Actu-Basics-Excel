@@ -1,0 +1,68 @@
+1
+00:00:00,150 --> 00:00:04,039
+A well-organised worksheet is easier to read and less prone to errors.
+
+2
+00:00:04,829 --> 00:00:07,802
+Headers should be clear, columns wide enough and data consistent.
+
+3
+00:00:09,842 --> 00:00:12,054
+Click a column letter or row number to select it.
+
+4
+00:00:12,844 --> 00:00:15,533
+You can insert, delete, hide or resize it.
+
+5
+00:00:16,323 --> 00:00:17,681
+Hiding does not mean deleting:
+
+6
+00:00:18,171 --> 00:00:19,522
+the data remains in the workbook.
+
+7
+00:00:21,862 --> 00:00:25,437
+To AutoFit a column, move the pointer to the right edge of its header and
+
+8
+00:00:25,477 --> 00:00:26,081
+double-click.
+
+9
+00:00:28,421 --> 00:00:32,424
+If the worksheet is long, use View, then Freeze Panes, to keep the header visible
+
+10
+00:00:32,464 --> 00:00:33,223
+while scrolling.
+
+11
+00:00:35,563 --> 00:00:39,112
+The fill handle is the small square at the bottom-right corner of a selection.
+
+12
+00:00:39,902 --> 00:00:43,167
+It can copy a value or formula and extend some series.
+
+13
+00:00:45,507 --> 00:00:49,218
+Enter 1 and 2 in two cells, select both and drag the fill handle:
+
+14
+00:00:49,708 --> 00:00:51,342
+Excel extends the series.
+
+15
+00:00:52,132 --> 00:00:53,277
+Always check the result.
+
+16
+00:00:55,617 --> 00:01:00,343
+On a copy of the workbook, convert the range into an Excel table using Insert,
+
+17
+00:01:00,383 --> 00:01:02,359
+then Table, or Ctrl+T on Windows.
+

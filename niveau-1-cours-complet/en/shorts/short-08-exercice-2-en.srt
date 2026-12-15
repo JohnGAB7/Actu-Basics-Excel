@@ -1,0 +1,60 @@
+1
+00:00:00,503 --> 00:00:02,861
+Second exercise, on number formats.
+
+2
+00:00:03,651 --> 00:00:06,429
+In B2, you type 0.08.
+
+3
+00:00:07,219 --> 00:00:08,806
+In C2, you type 8.
+
+4
+00:00:09,596 --> 00:00:11,963
+Then you apply the Percentage format to both cells.
+
+5
+00:00:12,753 --> 00:00:14,681
+What does Excel display in each one?
+
+6
+00:00:15,621 --> 00:00:17,170
+Pause the video and work it out.
+
+7
+00:00:22,710 --> 00:00:23,716
+Here is the solution.
+
+8
+00:00:24,506 --> 00:00:28,486
+The Percentage format multiplies the display by one hundred, without changing
+
+9
+00:00:28,526 --> 00:00:29,374
+the stored value.
+
+10
+00:00:30,164 --> 00:00:33,781
+In B2, zero point zero eight times one hundred gives eight.
+
+11
+00:00:34,571 --> 00:00:36,558
+So Excel displays 8%.
+
+12
+00:00:37,348 --> 00:00:40,367
+In C2, eight times one hundred gives eight hundred.
+
+13
+00:00:41,157 --> 00:00:44,595
+So Excel displays 800%, not 8%.
+
+14
+00:00:45,385 --> 00:00:48,805
+To get 8%, you needed to type 0.08.
+
+15
+00:00:49,595 --> 00:00:51,985
+That's the answer to the question from the start of the video.
+

@@ -1,0 +1,80 @@
+1
+00:00:00,150 --> 00:00:03,299
+Une liste fiable commence par une structure claire.
+
+2
+00:00:04,089 --> 00:00:09,951
+Chaque colonne représente un champ, par exemple Date, Agence, Produit, Quantité ou
+
+3
+00:00:09,991 --> 00:00:10,959
+Prix unitaire.
+
+4
+00:00:11,749 --> 00:00:13,923
+Chaque ligne représente une opération.
+
+5
+00:00:14,713 --> 00:00:17,588
+La première ligne contient des en-têtes descriptifs.
+
+6
+00:00:18,378 --> 00:00:22,496
+Évitons les colonnes sans nom, les lignes vides au milieu des données et les
+
+7
+00:00:22,536 --> 00:00:24,904
+cellules fusionnées dans la zone de données.
+
+8
+00:00:27,244 --> 00:00:32,857
+Pour saisir une valeur, sélectionnons une cellule, tapons un texte, un nombre ou une
+
+9
+00:00:32,897 --> 00:00:35,011
+date, puis validons avec Entrée.
+
+10
+00:00:35,801 --> 00:00:38,581
+Tab valide également et avance vers la droite.
+
+11
+00:00:40,921 --> 00:00:46,171
+Pour modifier une valeur, sélectionnons la cellule et saisissons la nouvelle valeur,
+
+12
+00:00:46,211 --> 00:00:48,249
+ou utilisons la barre de formule.
+
+13
+00:00:49,039 --> 00:00:53,382
+Sous Windows, F2 permet souvent de modifier directement la cellule ; le
+
+14
+00:00:53,422 --> 00:00:56,099
+raccourci peut varier sur Mac et sur le Web.
+
+15
+00:00:58,439 --> 00:01:03,619
+Si une action vient d'être faite par erreur, Annuler, ou Ctrl+Z sous Windows,
+
+16
+00:01:03,659 --> 00:01:05,585
+permet de revenir en arrière.
+
+17
+00:01:07,925 --> 00:01:12,317
+Pratiquons : dans la feuille Ventes, retrouvons la ligne Liège et Stylo.
+
+18
+00:01:13,107 --> 00:01:15,181
+La quantité est 45.
+
+19
+00:01:15,971 --> 00:01:20,008
+Remplaçons-la temporairement par 46, puis faisons Ctrl+Z.
+
+20
+00:01:22,348 --> 00:01:24,239
+Elle doit revenir à 45.
+

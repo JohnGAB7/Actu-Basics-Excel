@@ -1,0 +1,80 @@
+1
+00:00:00,150 --> 00:00:02,388
+An Excel formula starts with an equals sign.
+
+2
+00:00:07,928 --> 00:00:14,255
+In our standalone example, B1 is Quantity, C1 is Unit price and D1 is Total.
+
+3
+00:00:15,045 --> 00:00:18,511
+Enter 3 in B2 and 4.50 in C2.
+
+4
+00:00:19,301 --> 00:00:22,637
+In D2, type =B2*C2:
+
+5
+00:00:23,127 --> 00:00:25,016
+the result is 13.50.
+
+6
+00:00:27,356 --> 00:00:29,810
+B2 and C2 are relative references.
+
+7
+00:00:30,600 --> 00:00:34,971
+When copied to D3, the formula becomes =B3*C3.
+
+8
+00:00:37,311 --> 00:00:47,437
+To keep an assumption fixed, enter 10% in F1 and use =B2*C2*(1+$F$1).
+
+9
+00:00:48,227 --> 00:00:50,713
+The two dollar signs lock the F1 column and row.
+
+10
+00:00:51,503 --> 00:00:55,889
+When copied, B2 and C2 change but F1 stays fixed.
+
+11
+00:00:58,229 --> 00:00:59,875
+F$1 locks only the row;
+
+12
+00:01:00,415 --> 00:01:02,708
+$F1 locks only the column.
+
+13
+00:01:03,498 --> 00:01:07,048
+On Windows, F4 often cycles through these forms.
+
+14
+00:01:12,588 --> 00:01:13,935
+Now apply this to the workbook:
+
+15
+00:01:14,425 --> 00:01:19,615
+on Calculs, C contains quantity, D unit price, E gross amount, F amount with rate;
+
+16
+00:01:20,155 --> 00:01:21,866
+I2 contains 10%.
+
+17
+00:01:22,656 --> 00:01:25,949
+In E2, enter =C2*D2;
+
+18
+00:01:26,489 --> 00:01:32,917
+in F2, enter =E2*(1+$I$2).
+
+19
+00:01:33,707 --> 00:01:39,144
+On the first data row, E2 is €58.80 and F2 is €64.68.
+
+20
+00:01:39,934 --> 00:01:42,312
+This layout differs from the standalone example.
+

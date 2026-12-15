@@ -1,0 +1,100 @@
+1
+00:00:00,499 --> 00:00:02,848
+Cinquième exercice, de type examen.
+
+2
+00:00:03,638 --> 00:00:07,217
+Le taux d'ajustement fictif de 20 % est en F1.
+
+3
+00:00:08,007 --> 00:00:15,941
+En D2, on a écrit =B2*C2*(1+$F$1).
+
+4
+00:00:16,731 --> 00:00:19,349
+On recopie cette formule jusqu'à D4.
+
+5
+00:00:20,139 --> 00:00:26,302
+Quelles formules obtient-on en D3 et en D4, et quels montants en D2, D3 et D4 ?
+
+6
+00:00:27,242 --> 00:00:29,491
+Mets la vidéo en pause et cherche.
+
+7
+00:00:36,031 --> 00:00:38,028
+Voici maintenant la correction.
+
+8
+00:00:38,818 --> 00:00:41,796
+Un plus vingt pour cent, cela fait un virgule deux.
+
+9
+00:00:42,586 --> 00:00:47,310
+En D2, six fois deux virgule cinquante font quinze, et quinze fois un virgule
+
+10
+00:00:47,350 --> 00:00:48,486
+deux font dix-huit.
+
+11
+00:00:49,276 --> 00:00:51,183
+D2 vaut donc 18 euros.
+
+12
+00:00:51,973 --> 00:00:58,194
+En recopiant vers le bas, les références relatives avancent d'une ligne, mais $F$1
+
+13
+00:00:58,234 --> 00:00:59,034
+reste fixe.
+
+14
+00:00:59,824 --> 00:01:08,026
+En D3, on obtient =B3*C3*(1+$F$1).
+
+15
+00:01:08,816 --> 00:01:14,100
+Huit fois un virgule vingt-cinq font dix, et dix fois un virgule deux font douze.
+
+16
+00:01:14,890 --> 00:01:16,710
+D3 vaut donc 12 euros.
+
+17
+00:01:17,500 --> 00:01:25,892
+En D4, on obtient =B4*C4*(1+$F$1).
+
+18
+00:01:26,682 --> 00:01:31,133
+Trois fois quatre font douze, et douze fois un virgule deux font quatorze virgule
+
+19
+00:01:31,173 --> 00:01:31,521
+quatre.
+
+20
+00:01:32,311 --> 00:01:34,915
+D4 vaut donc 14,40 €.
+
+21
+00:01:35,705 --> 00:01:37,863
+Voici maintenant l'erreur fréquente.
+
+22
+00:01:38,653 --> 00:01:46,686
+Sans les dollars, D3 contiendrait =B3*C3*(1+F2).
+
+23
+00:01:47,476 --> 00:01:53,546
+La cellule F2 est vide, donc Excel compte zéro, et D3 afficherait 10 euros au lieu
+
+24
+00:01:53,586 --> 00:01:53,993
+de 12.
+
+25
+00:01:54,783 --> 00:01:57,135
+Le dollar protège la cellule du taux.
+

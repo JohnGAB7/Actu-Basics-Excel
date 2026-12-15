@@ -1,0 +1,205 @@
+{
+ "langue": "fr",
+ "fichier": "actu-basics-excel-niveau-1-cours-complet-fr.mp4",
+ "duree_s": 1312.6,
+ "duree_prevue_s": 1312.565,
+ "volume_lufs": -14.22,
+ "parties": [
+  {
+   "fichier": "ouverture-bureau.mp4",
+   "role": "clip",
+   "debut_s": 0.0,
+   "duree_s": 5.167,
+   "source_debut_s": 0.0
+  },
+  {
+   "fichier": "actu-basics-n1-cours-complet-ouverture-fr.mp4",
+   "role": "ouverture",
+   "debut_s": 5.167,
+   "duree_s": 65.478,
+   "source_debut_s": 0.0
+  },
+  {
+   "fichier": "actu-basics-n1-cours-complet-chapitres-fr.mp4",
+   "role": "chapitre-1",
+   "debut_s": 70.645,
+   "duree_s": 13.78,
+   "source_debut_s": 0.0
+  },
+  {
+   "fichier": "actu-basics-f01-01-fr-v01.mp4",
+   "role": "lecon-1",
+   "debut_s": 84.425,
+   "duree_s": 118.139,
+   "source_debut_s": 24.869
+  },
+  {
+   "fichier": "actu-basics-n1-cours-complet-chapitres-fr.mp4",
+   "role": "chapitre-2",
+   "debut_s": 202.564,
+   "duree_s": 13.14,
+   "source_debut_s": 13.78
+  },
+  {
+   "fichier": "actu-basics-f01-02-fr-v01.mp4",
+   "role": "lecon-2",
+   "debut_s": 215.704,
+   "duree_s": 79.717,
+   "source_debut_s": 22.877
+  },
+  {
+   "fichier": "actu-basics-n1-cours-complet-chapitres-fr.mp4",
+   "role": "chapitre-3",
+   "debut_s": 295.421,
+   "duree_s": 12.42,
+   "source_debut_s": 26.92
+  },
+  {
+   "fichier": "actu-basics-f01-03-fr-v01.mp4",
+   "role": "lecon-3",
+   "debut_s": 307.841,
+   "duree_s": 86.028,
+   "source_debut_s": 19.47
+  },
+  {
+   "fichier": "actu-basics-n1-cours-complet-chapitres-fr.mp4",
+   "role": "chapitre-4",
+   "debut_s": 393.869,
+   "duree_s": 12.7,
+   "source_debut_s": 39.34
+  },
+  {
+   "fichier": "actu-basics-f01-04-fr-v01.mp4",
+   "role": "lecon-4",
+   "debut_s": 406.569,
+   "duree_s": 82.684,
+   "source_debut_s": 19.53
+  },
+  {
+   "fichier": "actu-basics-n1-cours-complet-chapitres-fr.mp4",
+   "role": "chapitre-5",
+   "debut_s": 489.253,
+   "duree_s": 11.74,
+   "source_debut_s": 52.04
+  },
+  {
+   "fichier": "actu-basics-f01-05-fr-v01.mp4",
+   "role": "lecon-5",
+   "debut_s": 500.993,
+   "duree_s": 78.454,
+   "source_debut_s": 18.844
+  },
+  {
+   "fichier": "actu-basics-n1-cours-complet-chapitres-fr.mp4",
+   "role": "chapitre-6",
+   "debut_s": 579.447,
+   "duree_s": 11.89,
+   "source_debut_s": 63.78
+  },
+  {
+   "fichier": "actu-basics-f01-06-fr-v01.mp4",
+   "role": "lecon-6",
+   "debut_s": 591.337,
+   "duree_s": 110.936,
+   "source_debut_s": 19.096
+  },
+  {
+   "fichier": "actu-basics-n1-cours-complet-chapitres-fr.mp4",
+   "role": "chapitre-7",
+   "debut_s": 702.273,
+   "duree_s": 12.44,
+   "source_debut_s": 75.67
+  },
+  {
+   "fichier": "actu-basics-f01-07-fr-v01.mp4",
+   "role": "lecon-7",
+   "debut_s": 714.713,
+   "duree_s": 102.964,
+   "source_debut_s": 19.344
+  },
+  {
+   "fichier": "actu-basics-n1-cours-complet-exercices-fr.mp4",
+   "role": "exercices",
+   "debut_s": 817.677,
+   "duree_s": 494.888,
+   "source_debut_s": 0.0
+  }
+ ],
+ "chapitres": [
+  {
+   "t": 0.0,
+   "hms": "0:00",
+   "titre": "Introduction et question d'examen"
+  },
+  {
+   "t": 70.64,
+   "hms": "1:10",
+   "titre": "1. Découvrir l'interface d'Excel"
+  },
+  {
+   "t": 202.56,
+   "hms": "3:22",
+   "titre": "2. Classeur, feuille, cellule et plage"
+  },
+  {
+   "t": 295.42,
+   "hms": "4:55",
+   "titre": "3. Saisir et modifier des données"
+  },
+  {
+   "t": 393.87,
+   "hms": "6:33",
+   "titre": "4. Types de données et formats"
+  },
+  {
+   "t": 489.25,
+   "hms": "8:09",
+   "titre": "5. Organiser une feuille de calcul"
+  },
+  {
+   "t": 579.45,
+   "hms": "9:39",
+   "titre": "6. Références de cellules et premier calcul"
+  },
+  {
+   "t": 702.27,
+   "hms": "11:42",
+   "titre": "7. Enregistrer, partager et imprimer"
+  },
+  {
+   "t": 817.68,
+   "hms": "13:37",
+   "titre": "Exercices résolus"
+  },
+  {
+   "t": 888.54,
+   "hms": "14:48",
+   "titre": "Exercice 2"
+  },
+  {
+   "t": 948.36,
+   "hms": "15:48",
+   "titre": "Exercice 3"
+  },
+  {
+   "t": 1002.49,
+   "hms": "16:42",
+   "titre": "Exercice 4"
+  },
+  {
+   "t": 1059.31,
+   "hms": "17:39",
+   "titre": "Exercice 5"
+  },
+  {
+   "t": 1178.49,
+   "hms": "19:38",
+   "titre": "Exercice 6"
+  },
+  {
+   "t": 1242.21,
+   "hms": "20:42",
+   "titre": "Résumé, défi et suite"
+  }
+ ]
+}

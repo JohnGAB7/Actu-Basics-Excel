@@ -1,0 +1,60 @@
+1
+00:00:00,496 --> 00:00:03,110
+Deuxième exercice, sur les formats.
+
+2
+00:00:03,900 --> 00:00:06,958
+En B2, tu tapes 0,08.
+
+3
+00:00:07,748 --> 00:00:09,823
+En C2, tu tapes 8.
+
+4
+00:00:10,613 --> 00:00:13,824
+Puis tu appliques le format Pourcentage aux deux cellules.
+
+5
+00:00:14,614 --> 00:00:16,514
+Qu'affiche Excel dans chacune ?
+
+6
+00:00:17,454 --> 00:00:19,703
+Mets la vidéo en pause et cherche.
+
+7
+00:00:25,243 --> 00:00:27,240
+Voici maintenant la correction.
+
+8
+00:00:28,030 --> 00:00:32,431
+Le format Pourcentage multiplie l'affichage par cent, sans changer la
+
+9
+00:00:32,471 --> 00:00:33,397
+valeur stockée.
+
+10
+00:00:34,187 --> 00:00:37,856
+En B2, zéro virgule zéro huit fois cent donne huit.
+
+11
+00:00:38,646 --> 00:00:40,633
+Excel affiche donc 8 %.
+
+12
+00:00:41,423 --> 00:00:44,132
+En C2, huit fois cent donne huit cents.
+
+13
+00:00:44,922 --> 00:00:48,516
+Excel affiche donc 800 %, et non 8 %.
+
+14
+00:00:49,306 --> 00:00:54,044
+Pour obtenir 8 %, il fallait saisir 0,08.
+
+15
+00:00:54,834 --> 00:00:57,783
+C'est la réponse à la question posée au début de la vidéo.
+

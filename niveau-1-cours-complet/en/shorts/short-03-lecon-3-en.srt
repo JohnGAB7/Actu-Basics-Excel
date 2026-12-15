@@ -1,0 +1,76 @@
+1
+00:00:00,150 --> 00:00:02,281
+A reliable list starts with a clear structure.
+
+2
+00:00:03,071 --> 00:00:07,863
+Each column represents one field, such as Date, Branch, Product, Quantity or Unit
+
+3
+00:00:07,903 --> 00:00:08,221
+price.
+
+4
+00:00:09,011 --> 00:00:11,194
+Each row represents one transaction.
+
+5
+00:00:11,984 --> 00:00:14,230
+The first row contains descriptive headers.
+
+6
+00:00:15,020 --> 00:00:20,051
+Avoid unnamed columns, blank rows inside the data and merged cells in the data
+
+7
+00:00:20,091 --> 00:00:20,376
+area.
+
+8
+00:00:22,716 --> 00:00:27,494
+To enter a value, select a cell, type text, a number or a date, then press
+
+9
+00:00:27,534 --> 00:00:27,885
+Enter.
+
+10
+00:00:28,675 --> 00:00:31,508
+Tab also confirms the entry and moves to the right.
+
+11
+00:00:33,848 --> 00:00:38,303
+To edit a value, select the cell and type a replacement, or use the formula bar.
+
+12
+00:00:39,093 --> 00:00:42,375
+On many Windows versions, F2 edits the active cell;
+
+13
+00:00:42,915 --> 00:00:44,796
+the shortcut may differ on Mac and the Web.
+
+14
+00:00:47,136 --> 00:00:51,800
+If you have just made a mistake, use Undo, or Ctrl+Z on Windows, to reverse it.
+
+15
+00:00:54,140 --> 00:00:54,956
+Let's practise:
+
+16
+00:00:55,446 --> 00:00:58,305
+on the Sales worksheet, find the Liège and Pen row.
+
+17
+00:00:59,095 --> 00:01:00,436
+Its quantity is 45.
+
+18
+00:01:01,226 --> 00:01:04,458
+Temporarily change it to 46, then press Ctrl+Z.
+
+19
+00:01:06,798 --> 00:01:08,212
+It should return to 45.
+

@@ -1,0 +1,110 @@
+n1-01-accueil	0.00-2.74	Bonjour et bienvenue sur Actu Bèyssixe !
+n1-01-accueil	3.14-7.22	Dans cette vidéo, tu suis tout le Niveau 1 d'Excel d'un seul trait.
+n1-01-accueil	7.62-11.79	Ensuite, tu t'entraînes avec six exercices entièrement corrigés.
+n1-02-accroche	0.00-2.21	Commençons par une question d'examen.
+n1-02-accroche	2.61-7.04	Tu tapes 8 dans une cellule, puis tu appliques le format Pourcentage.
+n1-02-accroche	7.44-9.48	Qu'affiche alors Excel à l'écran ?
+n1-02-accroche	10.08-11.85	Garde ta réponse en tête.
+n1-02-accroche	12.25-15.53	À la fin de cette vidéo, tu sauras la justifier.
+n1-03-programme	0.00-1.93	Voici le programme de la vidéo.
+n1-03-programme	2.33-10.59	Tu découvriras d'abord l'interface, puis le vocabulaire du classeur, la saisie, les formats et l'organisation d'une feuille.
+n1-03-programme	10.99-17.55	Viendront ensuite les références de cellules avec ton premier calcul, puis l'enregistrement et l'impression.
+n1-03-programme	17.95-20.35	Les données des exemples sont fictives.
+n1-03-programme	20.75-25.36	Les chapitres sont dans la description, alors avance à ton rythme.
+ex-00-methode	0.00-1.92	Place aux exercices résolus.
+ex-00-methode	2.31-5.50	Il y en a six, du plus simple au type examen.
+ex-00-methode	5.90-11.76	Pour chacun, lis l'énoncé, mets la vidéo en pause et cherche avant de regarder la correction.
+ex-01-enonce	0.00-2.29	Premier exercice, pour t'échauffer.
+ex-01-enonce	2.69-8.00	Combien de colonnes, de lignes et de cellules compte la plage bé trois deux-points eu huit ?
+ex-01-enonce	8.60-10.89	Mets la vidéo en pause et cherche.
+ex-01-correction	0.00-2.04	Voici maintenant la correction.
+ex-01-correction	2.44-5.51	Les colonnes vont de la colonne B à la colonne E.
+ex-01-correction	5.91-10.08	B est la deuxième lettre de l'alphabet et E la cinquième.
+ex-01-correction	10.48-13.48	Cinq moins deux plus un, cela fait quatre colonnes.
+ex-01-correction	13.88-16.52	Les lignes vont de la ligne 3 à la ligne 8.
+ex-01-correction	16.92-19.84	Huit moins trois plus un, cela fait six lignes.
+ex-01-correction	20.25-26.46	Attention au piège classique, huit moins trois ne donne que cinq, car on oublie la ligne de départ.
+ex-01-correction	26.86-31.11	La plage compte donc quatre fois six, soit vingt-quatre cellules.
+ex-02-enonce	0.00-2.65	Deuxième exercice, sur les formats.
+ex-02-enonce	3.05-6.15	En bé deux, tu tapes zéro virgule zéro huit.
+ex-02-enonce	6.55-8.67	En cé deux, tu tapes 8.
+ex-02-enonce	9.07-12.32	Puis tu appliques le format Pourcentage aux deux cellules.
+ex-02-enonce	12.72-14.66	Qu'affiche Excel dans chacune ?
+ex-02-enonce	15.26-17.55	Mets la vidéo en pause et cherche.
+ex-02-correction	0.00-2.04	Voici maintenant la correction.
+ex-02-correction	2.44-7.84	Le format Pourcentage multiplie l'affichage par cent, sans changer la valeur stockée.
+ex-02-correction	8.24-11.95	En bé deux, zéro virgule zéro huit fois cent donne huit.
+ex-02-correction	12.35-14.38	Excel affiche donc 8 pour cent.
+ex-02-correction	14.78-17.53	En cé deux, huit fois cent donne huit cents.
+ex-02-correction	17.93-21.56	Excel affiche donc 800 pour cent, et non 8 pour cent.
+ex-02-correction	21.96-26.74	Pour obtenir 8 pour cent, il fallait saisir zéro virgule zéro huit.
+ex-02-correction	27.14-30.13	C'est la réponse à la question posée au début de la vidéo.
+ex-03-enonce	0.00-3.18	Troisième exercice, sur l'organisation d'une feuille.
+ex-03-enonce	3.58-7.22	Ce tableau de ventes fictives contient deux défauts d'organisation.
+ex-03-enonce	7.62-9.73	Lesquels sont-ils, à ton avis ?
+ex-03-enonce	10.34-12.62	Mets la vidéo en pause et cherche.
+ex-03-correction	0.00-2.04	Voici maintenant la correction.
+ex-03-correction	2.44-6.60	Premier défaut, deux colonnes portent le même en-tête, Produit.
+ex-03-correction	7.00-11.59	Chaque en-tête doit être unique, donc l'en-tête de la colonne D devient Quantité.
+ex-03-correction	11.99-15.89	Deuxième défaut, la ligne 4 est vide au milieu des données.
+ex-03-correction	16.29-22.15	Une ligne vide coupe la plage en deux, et le tri ou les filtres risquent d'ignorer les lignes qui suivent.
+ex-03-correction	22.55-24.39	On supprime donc la ligne vide.
+ex-03-correction	24.80-29.41	Le tableau forme maintenant une plage continue, de a un à dé quatre.
+ex-04-enonce	0.00-3.55	Quatrième exercice, ton premier calcul.
+ex-04-enonce	3.95-6.42	En bé deux, la quantité vaut 6.
+ex-04-enonce	6.82-10.26	En cé deux, le prix unitaire vaut 2 euros 50.
+ex-04-enonce	10.66-15.81	Quelle formule écrire en dé deux pour obtenir le total, et quel résultat obtiens-tu ?
+ex-04-enonce	16.41-18.70	Mets la vidéo en pause et cherche.
+ex-04-correction	0.00-2.04	Voici maintenant la correction.
+ex-04-correction	2.44-5.51	Une formule commence toujours par le signe égal.
+ex-04-correction	5.91-9.09	En dé deux, on écrit égal bé deux fois cé deux.
+ex-04-correction	9.49-11.62	Vérifions le résultat à la main.
+ex-04-correction	12.02-13.42	Six fois deux font douze.
+ex-04-correction	13.82-16.45	Six fois zéro virgule cinquante font trois.
+ex-04-correction	16.85-18.69	Douze plus trois font quinze.
+ex-04-correction	19.09-21.13	Le total vaut donc 15 euros.
+ex-04-correction	21.53-25.96	Si tu modifies la quantité en bé deux, le total se recalcule tout seul.
+ex-05-enonce	0.00-2.39	Cinquième exercice, de type examen.
+ex-05-enonce	2.79-6.41	Le taux d'ajustement fictif de 20 pour cent est en èf un.
+ex-05-enonce	6.81-14.78	En dé deux, on a écrit égal bé deux fois cé deux fois parenthèse ouvrante, 1 plus dollar èf dollar un, parenthèse fermante.
+ex-05-enonce	15.18-17.84	On recopie cette formule jusqu'à dé quatre.
+ex-05-enonce	18.24-24.44	Quelles formules obtient-on en dé trois et en dé quatre, et quels montants en dé deux, dé trois et dé quatre ?
+ex-05-enonce	25.04-27.33	Mets la vidéo en pause et cherche.
+ex-05-correction	0.00-2.04	Voici maintenant la correction.
+ex-05-correction	2.44-5.46	Un plus vingt pour cent, cela fait un virgule deux.
+ex-05-correction	5.86-11.79	En dé deux, six fois deux virgule cinquante font quinze, et quinze fois un virgule deux font dix-huit.
+ex-05-correction	12.20-14.14	Dé deux vaut donc 18 euros.
+ex-05-correction	14.54-21.64	En recopiant vers le bas, les références relatives avancent d'une ligne, mais dollar èf dollar un reste fixe.
+ex-05-correction	22.04-30.29	En dé trois, on obtient égal bé trois fois cé trois fois parenthèse ouvrante, 1 plus dollar èf dollar un, parenthèse fermante.
+ex-05-correction	30.68-36.01	Huit fois un virgule vingt-cinq font dix, et dix fois un virgule deux font douze.
+ex-05-correction	36.41-38.27	Dé trois vaut donc 12 euros.
+ex-05-correction	38.67-47.10	En dé quatre, on obtient égal bé quatre fois cé quatre fois parenthèse ouvrante, 1 plus dollar èf dollar un, parenthèse fermante.
+ex-05-correction	47.50-52.38	Trois fois quatre font douze, et douze fois un virgule deux font quatorze virgule quatre.
+ex-05-correction	52.78-55.42	Dé quatre vaut donc 14 euros 40.
+ex-05-correction	55.82-58.02	Voici maintenant l'erreur fréquente.
+ex-05-correction	58.42-66.50	Sans les dollars, dé trois contiendrait égal bé trois fois cé trois fois parenthèse ouvrante, 1 plus èf deux, parenthèse fermante.
+ex-05-correction	66.89-73.45	La cellule èf deux est vide, donc Excel compte zéro, et dé trois afficherait 10 euros au lieu de 12.
+ex-05-correction	73.85-76.24	Le dollar protège la cellule du taux.
+ex-06-enonce	0.00-1.93	Sixième et dernier exercice.
+ex-06-enonce	2.33-8.36	Ton classeur contient deux feuilles, des formules et une macro Visual Basic pour Applications.
+ex-06-enonce	8.76-15.69	Dans quel format l'enregistrer, point iks èl èss iks, point iks èl èss èm ou point cé èss vé ?
+ex-06-enonce	16.29-19.72	Et quel nom lui donner, parmi les deux proposés à l'écran ?
+ex-06-enonce	20.32-22.61	Mets la vidéo en pause et cherche.
+ex-06-correction	0.00-2.04	Voici maintenant la correction.
+ex-06-correction	2.44-7.57	Le bon format est point iks èl èss èm, car c'est lui qui conserve la macro.
+ex-06-correction	7.97-13.83	Le format point iks èl èss iks garderait les feuilles et les formules, mais pas la macro.
+ex-06-correction	14.23-21.25	Le format texte à valeurs séparées par des virgules ne garderait qu'une seule feuille, sans les formules ni la mise en forme.
+ex-06-correction	21.65-26.61	Pour le nom, choisis celui qui indique le projet, la période et la version.
+ex-06-correction	27.01-30.56	Évite les noms comme final final deux, qui ne disent rien.
+ex-90-resume	0.00-1.92	Résumons ce qu'il faut retenir.
+ex-90-resume	2.32-8.16	Une cellule se repère par sa colonne et sa ligne, et une plage se compte bornes incluses.
+ex-90-resume	8.56-12.10	La valeur stockée et son affichage sont deux choses différentes.
+ex-90-resume	12.50-16.05	Un tableau propre a des en-têtes uniques et aucune ligne vide.
+ex-90-resume	16.45-22.11	Une formule commence par le signe égal, et le dollar fixe une référence quand on recopie.
+ex-90-resume	22.51-27.40	Enfin, on choisit le format d'enregistrement selon ce que contient le classeur.
+ex-91-action	0.00-4.61	Si cette vidéo t'a aidé, clique sur j'aime, partage-la et abonne-toi.
+ex-91-action	5.01-11.83	Et dis-moi en commentaire combien d'exercices tu as réussis sur six, et lequel t'a donné le plus de fil à retordre !
+ex-92-suite	0.00-3.82	La suite, ce sera le Niveau 2, Formules essentielles.
+ex-92-suite	4.22-8.65	Tu y découvriras les calculs, la logique et les fonctions courantes d'Excel.
+ex-93-merci	0.00-2.82	Merci d'avoir suivi tout le Niveau 1 avec moi.
+ex-93-merci	3.22-7.39	Bravo pour ton travail, et à très bientôt sur Actu Bèyssixe !

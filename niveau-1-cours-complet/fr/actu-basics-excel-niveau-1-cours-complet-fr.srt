@@ -1,0 +1,1252 @@
+1
+00:00:10,667 --> 00:00:13,364
+Bonjour et bienvenue sur Actu-Basics !
+
+2
+00:00:14,004 --> 00:00:18,046
+Dans cette vidéo, tu suis tout le
+Niveau 1 d'Excel d'un seul trait.
+
+3
+00:00:18,836 --> 00:00:22,972
+Ensuite, tu t'entraînes avec six
+exercices entièrement corrigés.
+
+4
+00:00:24,312 --> 00:00:26,482
+Commençons par une question d'examen.
+
+5
+00:00:27,272 --> 00:00:31,662
+Tu tapes 8 dans une cellule, puis
+tu appliques le format Pourcentage.
+
+6
+00:00:32,452 --> 00:00:34,452
+Qu'affiche alors Excel à l'écran ?
+
+7
+00:00:35,392 --> 00:00:37,117
+Garde ta réponse en tête.
+
+8
+00:00:37,907 --> 00:00:41,152
+À la fin de cette vidéo,
+tu sauras la justifier.
+
+9
+00:00:42,892 --> 00:00:44,785
+Voici le programme de la vidéo.
+
+10
+00:00:45,575 --> 00:00:51,106
+Tu découvriras d'abord l'interface, puis
+le vocabulaire du classeur, la saisie, les
+
+11
+00:00:51,146 --> 00:00:53,791
+formats et l'organisation d'une feuille.
+
+12
+00:00:54,581 --> 00:00:59,079
+Viendront ensuite les références de
+cellules avec ton premier calcul, puis
+
+13
+00:00:59,119 --> 00:01:01,103
+l'enregistrement et l'impression.
+
+14
+00:01:01,893 --> 00:01:04,251
+Les données des exemples sont fictives.
+
+15
+00:01:05,041 --> 00:01:09,616
+Les chapitres sont dans la
+description, alors avance à ton rythme.
+
+16
+00:01:11,845 --> 00:01:16,069
+Commençons par le premier chapitre,
+découvrir l'interface d'Excel.
+
+17
+00:01:16,859 --> 00:01:21,859
+Avant de saisir quoi que ce soit,
+apprenons à nous repérer sur l'écran grâce
+
+18
+00:01:21,899 --> 00:01:23,384
+à sept repères simples.
+
+19
+00:01:24,575 --> 00:01:28,599
+Avant de saisir des données ou
+de calculer, comprenons l'écran.
+
+20
+00:01:30,339 --> 00:01:33,729
+En haut, la barre de titre
+indique le nom du classeur.
+
+21
+00:01:36,069 --> 00:01:41,177
+Le ruban regroupe les commandes dans des
+onglets comme Accueil, Insertion, Formules
+
+22
+00:01:41,217 --> 00:01:41,859
+et Données.
+
+23
+00:01:51,599 --> 00:01:55,547
+Sous le ruban, la zone de nom affiche
+l'adresse de la cellule active ;
+
+24
+00:01:57,587 --> 00:02:01,183
+la barre de formule affiche son
+contenu et permet de le modifier.
+
+25
+00:02:03,523 --> 00:02:07,968
+La grille est l'espace de travail : les
+colonnes portent des lettres et les lignes
+
+26
+00:02:08,008 --> 00:02:08,624
+des nombres.
+
+27
+00:02:10,964 --> 00:02:13,227
+Leur intersection forme une cellule.
+
+28
+00:02:15,767 --> 00:02:20,953
+Sélectionnons B3 : la colonne B
+et la ligne 3 se croisent ici.
+
+29
+00:02:21,743 --> 00:02:23,912
+La zone de nom affiche B3.
+
+30
+00:02:26,252 --> 00:02:30,898
+Elle permet aussi de rejoindre une cellule
+ou une plage en saisissant sa référence.
+
+31
+00:02:33,238 --> 00:02:36,922
+Saisissons Bonjour dans B3,
+puis validons avec Entrée.
+
+32
+00:02:37,712 --> 00:02:41,392
+Excel déplace généralement la
+sélection vers la cellule suivante.
+
+33
+00:02:43,732 --> 00:02:48,134
+Sélectionnons de nouveau B3 : Bonjour
+apparaît dans la cellule et dans la barre
+
+34
+00:02:48,174 --> 00:02:48,752
+de formule.
+
+35
+00:02:51,092 --> 00:02:55,414
+En bas, les onglets permettent de changer
+de feuille et la barre d'état donne des
+
+36
+00:02:55,454 --> 00:02:57,084
+informations selon le contexte.
+
+37
+00:03:10,924 --> 00:03:16,204
+Retenons les sept repères : barre de
+titre, ruban, zone de nom, barre de
+
+38
+00:03:16,244 --> 00:03:20,120
+formule, grille, onglets de
+feuilles et barre d'état.
+
+39
+00:03:23,763 --> 00:03:26,109
+Tu sais maintenant te repérer sur l'écran.
+
+40
+00:03:26,899 --> 00:03:31,892
+Passons au deuxième chapitre, avec les
+quatre mots qui reviennent partout dans
+
+41
+00:03:31,932 --> 00:03:34,666
+Excel, classeur, feuille,
+cellule et plage.
+
+42
+00:03:35,854 --> 00:03:38,653
+Dans Excel, distinguons quatre notions.
+
+43
+00:03:39,443 --> 00:03:45,423
+Le classeur est le fichier,
+généralement enregistré au format .xlsx.
+
+44
+00:03:46,213 --> 00:03:48,123
+Il peut contenir plusieurs feuilles.
+
+45
+00:03:50,463 --> 00:03:52,639
+Chaque feuille possède
+une grille de cellules.
+
+46
+00:03:53,429 --> 00:03:57,380
+Une cellule est une case à l’intersection
+d’une colonne et d’une ligne.
+
+47
+00:03:58,170 --> 00:04:01,235
+Une plage est un ensemble
+d’une ou plusieurs cellules.
+
+48
+00:04:02,975 --> 00:04:06,832
+L’adresse C4 désigne la
+colonne C et la ligne 4.
+
+49
+00:04:08,572 --> 00:04:13,875
+La plage A1:C4 commence en A1 et se
+termine en C4 : elle contient trois
+
+50
+00:04:13,915 --> 00:04:17,412
+colonnes et quatre lignes,
+donc douze cellules.
+
+51
+00:04:19,752 --> 00:04:26,443
+Construisons un mini-tableau : A1
+Produit, B1 Quantité, A2 Cahier, B2 12.
+
+52
+00:04:28,783 --> 00:04:33,254
+Sélectionnons A1:B2 et observons
+la plage dans la zone de nom.
+
+53
+00:04:35,594 --> 00:04:39,345
+Ajoutons une feuille avec le bouton
+plus et renommons-la Synthèse.
+
+54
+00:04:41,685 --> 00:04:45,087
+Pour pratiquer, sélectionnons A1:G10.
+
+55
+00:04:45,877 --> 00:04:51,079
+La première cellule est A1, la dernière
+G10 ; la plage contient sept colonnes et
+
+56
+00:04:51,119 --> 00:04:53,634
+dix lignes, soit soixante-dix cellules.
+
+57
+00:04:56,623 --> 00:04:58,959
+Ces quatre notions sont désormais claires.
+
+58
+00:04:59,749 --> 00:05:04,182
+Dans le troisième chapitre, tu passes
+à l'action, pour saisir tes premières
+
+59
+00:05:04,222 --> 00:05:06,806
+données, les corriger
+et annuler une erreur.
+
+60
+00:05:07,991 --> 00:05:11,140
+Une liste fiable commence
+par une structure claire.
+
+61
+00:05:11,930 --> 00:05:17,792
+Chaque colonne représente un champ, par
+exemple Date, Agence, Produit, Quantité ou
+
+62
+00:05:17,832 --> 00:05:18,800
+Prix unitaire.
+
+63
+00:05:19,590 --> 00:05:21,764
+Chaque ligne représente une opération.
+
+64
+00:05:22,554 --> 00:05:25,429
+La première ligne contient
+des en-têtes descriptifs.
+
+65
+00:05:26,219 --> 00:05:30,337
+Évitons les colonnes sans nom, les
+lignes vides au milieu des données et les
+
+66
+00:05:30,377 --> 00:05:32,745
+cellules fusionnées
+dans la zone de données.
+
+67
+00:05:35,085 --> 00:05:40,698
+Pour saisir une valeur, sélectionnons une
+cellule, tapons un texte, un nombre ou une
+
+68
+00:05:40,738 --> 00:05:42,852
+date, puis validons avec Entrée.
+
+69
+00:05:43,642 --> 00:05:46,422
+Tab valide également et
+avance vers la droite.
+
+70
+00:05:48,762 --> 00:05:54,012
+Pour modifier une valeur, sélectionnons la
+cellule et saisissons la nouvelle valeur,
+
+71
+00:05:54,052 --> 00:05:56,090
+ou utilisons la barre de formule.
+
+72
+00:05:56,880 --> 00:06:01,223
+Sous Windows, F2 permet souvent de
+modifier directement la cellule ; le
+
+73
+00:06:01,263 --> 00:06:03,940
+raccourci peut varier
+sur Mac et sur le Web.
+
+74
+00:06:06,280 --> 00:06:11,460
+Si une action vient d'être faite par
+erreur, Annuler, ou Ctrl+Z sous Windows,
+
+75
+00:06:11,500 --> 00:06:13,426
+permet de revenir en arrière.
+
+76
+00:06:15,766 --> 00:06:20,158
+Pratiquons : dans la feuille Ventes,
+retrouvons la ligne Liège et Stylo.
+
+77
+00:06:20,948 --> 00:06:23,022
+La quantité est 45.
+
+78
+00:06:23,812 --> 00:06:27,849
+Remplaçons-la temporairement
+par 46, puis faisons Ctrl+Z.
+
+79
+00:06:30,189 --> 00:06:32,080
+Elle doit revenir à 45.
+
+80
+00:06:35,074 --> 00:06:36,980
+Tes premières données sont saisies.
+
+81
+00:06:37,770 --> 00:06:42,472
+Le quatrième chapitre explique pourquoi
+Excel affiche parfois un pourcentage
+
+82
+00:06:42,512 --> 00:06:45,530
+étrange ou une date bizarre,
+et comment l'éviter.
+
+83
+00:06:46,719 --> 00:06:51,610
+Dans Excel, la valeur stockée dans une
+cellule et son affichage sont deux choses
+
+84
+00:06:51,650 --> 00:06:52,350
+différentes.
+
+85
+00:06:53,140 --> 00:06:59,803
+La valeur numérique 0,15 peut apparaître
+comme 0,15 ou comme 15 % avec le format
+
+86
+00:06:59,843 --> 00:07:00,809
+Pourcentage.
+
+87
+00:07:01,599 --> 00:07:06,078
+Le format modifie la présentation,
+pas automatiquement la valeur stockée.
+
+88
+00:07:08,418 --> 00:07:14,205
+Les formats courants sont Standard,
+Nombre, Monétaire, Pourcentage, Date et
+
+89
+00:07:14,245 --> 00:07:14,671
+Texte.
+
+90
+00:07:17,011 --> 00:07:23,560
+Attention au piège du pourcentage : une
+remise de 5 % correspond généralement à
+
+91
+00:07:23,600 --> 00:07:23,977
+0,05.
+
+92
+00:07:24,767 --> 00:07:30,401
+Si nous saisissons 5 puis appliquons le
+format Pourcentage, Excel affiche 500 %.
+
+93
+00:07:32,741 --> 00:07:39,962
+Pour obtenir 5 %, saisissons directement
+5 % ou saisissons 0,05 puis appliquons le
+
+94
+00:07:40,002 --> 00:07:41,644
+format Pourcentage.
+
+95
+00:07:43,984 --> 00:07:49,039
+Dans le jeu de données, la colonne A
+contient les dates, la colonne E les prix
+
+96
+00:07:49,079 --> 00:07:52,109
+unitaires en euros et la
+colonne F les remises.
+
+97
+00:07:52,899 --> 00:07:58,000
+Appliquons le format Date à A, Monétaire
+en euros à E et Pourcentage à F.
+
+98
+00:08:00,340 --> 00:08:05,571
+Les paramètres régionaux peuvent changer
+le séparateur décimal, les séparateurs de
+
+99
+00:08:05,611 --> 00:08:07,756
+formules et les noms de fonctions.
+
+100
+00:08:10,454 --> 00:08:12,093
+Tu comprends maintenant les formats.
+
+101
+00:08:12,883 --> 00:08:16,995
+Dans le cinquième chapitre, nous
+organisons une feuille claire, qu'on lit
+
+102
+00:08:17,035 --> 00:08:19,952
+en un coup d'œil et où les
+erreurs sautent aux yeux.
+
+103
+00:08:21,143 --> 00:08:24,908
+Une feuille bien organisée est plus
+facile à lire et réduit les erreurs.
+
+104
+00:08:25,698 --> 00:08:29,980
+Les en-têtes doivent être clairs, les
+colonnes assez larges et les données
+
+105
+00:08:30,020 --> 00:08:30,622
+cohérentes.
+
+106
+00:08:32,662 --> 00:08:37,413
+Cliquez sur la lettre d'une colonne ou le
+numéro d'une ligne pour la sélectionner.
+
+107
+00:08:38,203 --> 00:08:42,953
+Vous pouvez l'insérer, la supprimer,
+la masquer ou ajuster sa taille.
+
+108
+00:08:43,743 --> 00:08:47,952
+Masquer ne signifie pas supprimer :
+les données restent dans le classeur.
+
+109
+00:08:50,292 --> 00:08:55,144
+Pour ajuster automatiquement une colonne,
+placez le curseur sur la limite droite de
+
+110
+00:08:55,184 --> 00:08:56,912
+son en-tête et double-cliquez.
+
+111
+00:08:59,252 --> 00:09:02,952
+Si la feuille est longue, utilisez
+Affichage puis Figer les volets pour
+
+112
+00:09:02,992 --> 00:09:05,427
+garder l'en-tête visible
+pendant le défilement.
+
+113
+00:09:07,767 --> 00:09:11,871
+La poignée de recopie est le petit
+carré en bas à droite d'une sélection.
+
+114
+00:09:12,661 --> 00:09:17,143
+Elle permet de copier une valeur ou une
+formule et de prolonger certaines séries.
+
+115
+00:09:19,483 --> 00:09:23,927
+Saisissons 1 et 2 dans deux cellules,
+sélectionnons-les et tirons la poignée :
+
+116
+00:09:23,967 --> 00:09:25,307
+Excel prolonge la série.
+
+117
+00:09:26,097 --> 00:09:28,093
+Vérifions toujours le résultat.
+
+118
+00:09:30,433 --> 00:09:35,531
+Sur une copie du classeur, transformons
+enfin la plage en tableau avec Insertion
+
+119
+00:09:35,571 --> 00:09:37,908
+puis Tableau, ou Ctrl+T sous Windows.
+
+120
+00:09:40,646 --> 00:09:42,982
+Ta feuille est maintenant bien organisée.
+
+121
+00:09:43,772 --> 00:09:48,334
+Voici le sixième chapitre, celui que
+beaucoup attendent, ton premier calcul
+
+122
+00:09:48,374 --> 00:09:50,298
+avec les références de cellules.
+
+123
+00:09:51,487 --> 00:09:54,365
+Une formule Excel commence
+par le signe égal.
+
+124
+00:09:59,905 --> 00:10:05,991
+Dans notre exemple autonome, B1 contient
+Quantité, C1 Prix unitaire et D1 Total.
+
+125
+00:10:06,781 --> 00:10:10,367
+Saisissons 3 en B2 et 4,50 en C2.
+
+126
+00:10:11,157 --> 00:10:16,610
+En D2, écrivons =B2*C2
+: le résultat est 13,50.
+
+127
+00:10:18,950 --> 00:10:21,836
+B2 et C2 sont des références relatives.
+
+128
+00:10:22,626 --> 00:10:27,999
+En recopiant la formule vers
+D3, elle devient =B3*C3.
+
+129
+00:10:30,339 --> 00:10:41,476
+Pour garder une hypothèse fixe, saisissons
+10 % en F1 et utilisons =B2*C2*(1+$F$1).
+
+130
+00:10:42,266 --> 00:10:45,863
+Les deux signes dollar bloquent
+colonne et ligne de F1.
+
+131
+00:10:46,653 --> 00:10:51,299
+En recopiant, B2 et C2
+évoluent mais F1 reste fixe.
+
+132
+00:10:53,639 --> 00:10:58,108
+F$1 bloque seulement la ligne ;
+$F1 bloque seulement la colonne.
+
+133
+00:10:58,898 --> 00:11:02,643
+Sous Windows, F4 permet souvent
+de faire défiler ces formes.
+
+134
+00:11:08,183 --> 00:11:14,360
+Appliquons au classeur : dans Calculs, C
+contient la quantité, D le prix unitaire,
+
+135
+00:11:14,400 --> 00:11:18,985
+E le montant brut, F le montant
+avec taux ; I2 contient 10 %.
+
+136
+00:11:19,775 --> 00:11:30,026
+En E2, saisissons =C2*D2
+; en F2, =E2*(1+$I$2).
+
+137
+00:11:30,816 --> 00:11:36,973
+Pour la première ligne, E2
+vaut 58,80 € et F2 64,68 €.
+
+138
+00:11:37,763 --> 00:11:40,467
+Cette disposition diffère
+de l'exemple autonome.
+
+139
+00:11:43,474 --> 00:11:45,651
+Tu sais maintenant écrire une formule.
+
+140
+00:11:46,441 --> 00:11:50,805
+Dans le dernier chapitre, tu vas
+enregistrer ton classeur dans le bon
+
+141
+00:11:50,845 --> 00:11:53,677
+format, le partager et
+l'imprimer proprement.
+
+142
+00:11:54,863 --> 00:11:58,012
+Un classeur n'est pas terminé
+lorsque les données sont saisies.
+
+143
+00:11:58,802 --> 00:12:03,620
+Il faut l'enregistrer dans le bon format,
+le nommer clairement et le vérifier avant
+
+144
+00:12:03,660 --> 00:12:05,493
+de le partager ou de l'imprimer.
+
+145
+00:12:07,533 --> 00:12:10,235
+Le format courant est .xlsx.
+
+146
+00:12:11,025 --> 00:12:17,539
+Le format .xlsm sert aux classeurs
+contenant des macros VBA.
+
+147
+00:12:18,329 --> 00:12:23,758
+Le CSV stocke des données tabulaires en
+texte, mais ne conserve pas plusieurs
+
+148
+00:12:23,798 --> 00:12:27,878
+feuilles, les formules comme
+formules ni la mise en forme.
+
+149
+00:12:30,218 --> 00:12:34,627
+Utilisons Enregistrer sous pour créer
+une copie de travail et garder un fichier
+
+150
+00:12:34,667 --> 00:12:35,416
+source propre.
+
+151
+00:12:36,206 --> 00:12:42,080
+Un nom clair peut inclure
+projet, période et version :
+
+152
+00:12:42,120 --> 00:12:47,774
+Suivi_Ventes_2026-01_v01.xlsx.
+Évitons final_final2.
+
+153
+00:12:50,114 --> 00:12:55,519
+Avant le partage, vérifions feuilles,
+données masquées, commentaires, liens
+
+154
+00:12:55,559 --> 00:12:58,495
+externes et informations confidentielles.
+
+155
+00:12:59,285 --> 00:13:01,443
+N'utilisons que des données autorisées.
+
+156
+00:13:03,483 --> 00:13:08,042
+Pour imprimer, ouvrons Mise en page,
+vérifions orientation et marges,
+
+157
+00:13:08,082 --> 00:13:12,775
+définissons une zone d'impression si
+nécessaire et consultons l'aperçu.
+
+158
+00:13:15,115 --> 00:13:17,895
+Les titres et colonnes ne
+doivent pas être coupés.
+
+159
+00:13:20,235 --> 00:13:25,114
+Le projet final consiste à conserver
+les en-têtes, appliquer les formats
+
+160
+00:13:25,154 --> 00:13:30,239
+date/euro/pourcentage, ajuster les
+colonnes, convertir la plage en tableau,
+
+161
+00:13:30,279 --> 00:13:35,568
+ajouter une feuille de consignes ou
+synthèse, enregistrer en .xlsx et vérifier
+
+162
+00:13:35,608 --> 00:13:36,183
+l'aperçu.
+
+163
+00:13:42,177 --> 00:13:44,052
+Place aux exercices résolus.
+
+164
+00:13:44,842 --> 00:13:47,983
+Il y en a six, du plus
+simple au type examen.
+
+165
+00:13:48,773 --> 00:13:53,892
+Pour chacun, lis l'énoncé, mets la vidéo
+en pause et cherche avant de regarder la
+
+166
+00:13:53,932 --> 00:13:54,593
+correction.
+
+167
+00:13:55,933 --> 00:13:58,182
+Premier exercice, pour t'échauffer.
+
+168
+00:13:58,972 --> 00:14:04,247
+Combien de colonnes, de lignes et
+de cellules compte la plage B3:E8 ?
+
+169
+00:14:05,187 --> 00:14:07,436
+Mets la vidéo en pause et cherche.
+
+170
+00:14:12,976 --> 00:14:14,973
+Voici maintenant la correction.
+
+171
+00:14:15,763 --> 00:14:18,794
+Les colonnes vont de la
+colonne B à la colonne E.
+
+172
+00:14:19,584 --> 00:14:23,714
+B est la deuxième lettre de
+l'alphabet et E la cinquième.
+
+173
+00:14:24,504 --> 00:14:27,467
+Cinq moins deux plus un,
+cela fait quatre colonnes.
+
+174
+00:14:28,257 --> 00:14:30,854
+Les lignes vont de la
+ligne 3 à la ligne 8.
+
+175
+00:14:31,644 --> 00:14:34,530
+Huit moins trois plus
+un, cela fait six lignes.
+
+176
+00:14:35,320 --> 00:14:40,477
+Attention au piège classique, huit moins
+trois ne donne que cinq, car on oublie la
+
+177
+00:14:40,517 --> 00:14:41,491
+ligne de départ.
+
+178
+00:14:42,281 --> 00:14:46,493
+La plage compte donc quatre fois
+six, soit vingt-quatre cellules.
+
+179
+00:14:49,033 --> 00:14:51,647
+Deuxième exercice, sur les formats.
+
+180
+00:14:52,437 --> 00:14:55,495
+En B2, tu tapes 0,08.
+
+181
+00:14:56,285 --> 00:14:58,360
+En C2, tu tapes 8.
+
+182
+00:14:59,150 --> 00:15:02,361
+Puis tu appliques le format
+Pourcentage aux deux cellules.
+
+183
+00:15:03,151 --> 00:15:05,051
+Qu'affiche Excel dans chacune ?
+
+184
+00:15:05,991 --> 00:15:08,240
+Mets la vidéo en pause et cherche.
+
+185
+00:15:13,780 --> 00:15:15,777
+Voici maintenant la correction.
+
+186
+00:15:16,567 --> 00:15:20,968
+Le format Pourcentage multiplie
+l'affichage par cent, sans changer la
+
+187
+00:15:21,008 --> 00:15:21,934
+valeur stockée.
+
+188
+00:15:22,724 --> 00:15:26,393
+En B2, zéro virgule zéro
+huit fois cent donne huit.
+
+189
+00:15:27,183 --> 00:15:29,170
+Excel affiche donc 8 %.
+
+190
+00:15:29,960 --> 00:15:32,669
+En C2, huit fois cent donne huit cents.
+
+191
+00:15:33,459 --> 00:15:37,053
+Excel affiche donc 800 %, et non 8 %.
+
+192
+00:15:37,843 --> 00:15:42,581
+Pour obtenir 8 %, il fallait saisir 0,08.
+
+193
+00:15:43,371 --> 00:15:46,320
+C'est la réponse à la question
+posée au début de la vidéo.
+
+194
+00:15:48,860 --> 00:15:52,004
+Troisième exercice, sur
+l'organisation d'une feuille.
+
+195
+00:15:52,794 --> 00:15:56,395
+Ce tableau de ventes fictives
+contient deux défauts d'organisation.
+
+196
+00:15:57,185 --> 00:15:59,255
+Lesquels sont-ils, à ton avis ?
+
+197
+00:16:00,195 --> 00:16:02,444
+Mets la vidéo en pause et cherche.
+
+198
+00:16:08,984 --> 00:16:10,981
+Voici maintenant la correction.
+
+199
+00:16:11,771 --> 00:16:15,899
+Premier défaut, deux colonnes
+portent le même en-tête, Produit.
+
+200
+00:16:16,689 --> 00:16:20,719
+Chaque en-tête doit être unique, donc
+l'en-tête de la colonne D devient
+
+201
+00:16:20,759 --> 00:16:21,235
+Quantité.
+
+202
+00:16:22,025 --> 00:16:25,888
+Deuxième défaut, la ligne 4
+est vide au milieu des données.
+
+203
+00:16:26,678 --> 00:16:31,214
+Une ligne vide coupe la plage en deux, et
+le tri ou les filtres risquent d'ignorer
+
+204
+00:16:31,254 --> 00:16:32,498
+les lignes qui suivent.
+
+205
+00:16:33,288 --> 00:16:35,090
+On supprime donc la ligne vide.
+
+206
+00:16:35,880 --> 00:16:40,450
+Le tableau forme maintenant
+une plage continue, de A1 à D4.
+
+207
+00:16:42,990 --> 00:16:46,498
+Quatrième exercice, ton premier calcul.
+
+208
+00:16:47,288 --> 00:16:49,723
+En B2, la quantité vaut 6.
+
+209
+00:16:50,513 --> 00:16:53,915
+En C2, le prix unitaire vaut 2,50 €.
+
+210
+00:16:54,705 --> 00:16:59,814
+Quelle formule écrire en D2 pour obtenir
+le total, et quel résultat obtiens-tu ?
+
+211
+00:17:00,754 --> 00:17:03,003
+Mets la vidéo en pause et cherche.
+
+212
+00:17:08,543 --> 00:17:10,540
+Voici maintenant la correction.
+
+213
+00:17:11,330 --> 00:17:14,363
+Une formule commence
+toujours par le signe égal.
+
+214
+00:17:15,153 --> 00:17:18,291
+En D2, on écrit =B2*C2.
+
+215
+00:17:19,081 --> 00:17:21,171
+Vérifions le résultat à la main.
+
+216
+00:17:21,961 --> 00:17:23,326
+Six fois deux font douze.
+
+217
+00:17:24,116 --> 00:17:26,705
+Six fois zéro virgule
+cinquante font trois.
+
+218
+00:17:27,495 --> 00:17:29,297
+Douze plus trois font quinze.
+
+219
+00:17:30,087 --> 00:17:32,080
+Le total vaut donc 15 euros.
+
+220
+00:17:32,870 --> 00:17:37,266
+Si tu modifies la quantité en B2,
+le total se recalcule tout seul.
+
+221
+00:17:39,806 --> 00:17:42,155
+Cinquième exercice, de type examen.
+
+222
+00:17:42,945 --> 00:17:46,524
+Le taux d'ajustement
+fictif de 20 % est en F1.
+
+223
+00:17:47,314 --> 00:17:55,248
+En D2, on a écrit =B2*C2*(1+$F$1).
+
+224
+00:17:56,038 --> 00:17:58,656
+On recopie cette formule jusqu'à D4.
+
+225
+00:17:59,446 --> 00:18:05,609
+Quelles formules obtient-on en D3 et en
+D4, et quels montants en D2, D3 et D4 ?
+
+226
+00:18:06,549 --> 00:18:08,798
+Mets la vidéo en pause et cherche.
+
+227
+00:18:15,338 --> 00:18:17,335
+Voici maintenant la correction.
+
+228
+00:18:18,125 --> 00:18:21,103
+Un plus vingt pour cent,
+cela fait un virgule deux.
+
+229
+00:18:21,893 --> 00:18:26,617
+En D2, six fois deux virgule cinquante
+font quinze, et quinze fois un virgule
+
+230
+00:18:26,657 --> 00:18:27,793
+deux font dix-huit.
+
+231
+00:18:28,583 --> 00:18:30,490
+D2 vaut donc 18 euros.
+
+232
+00:18:31,280 --> 00:18:37,501
+En recopiant vers le bas, les références
+relatives avancent d'une ligne, mais $F$1
+
+233
+00:18:37,541 --> 00:18:38,341
+reste fixe.
+
+234
+00:18:39,131 --> 00:18:47,333
+En D3, on obtient =B3*C3*(1+$F$1).
+
+235
+00:18:48,123 --> 00:18:53,407
+Huit fois un virgule vingt-cinq font dix,
+et dix fois un virgule deux font douze.
+
+236
+00:18:54,197 --> 00:18:56,017
+D3 vaut donc 12 euros.
+
+237
+00:18:56,807 --> 00:19:05,199
+En D4, on obtient =B4*C4*(1+$F$1).
+
+238
+00:19:05,989 --> 00:19:10,440
+Trois fois quatre font douze, et douze
+fois un virgule deux font quatorze virgule
+
+239
+00:19:10,480 --> 00:19:10,828
+quatre.
+
+240
+00:19:11,618 --> 00:19:14,222
+D4 vaut donc 14,40 €.
+
+241
+00:19:15,012 --> 00:19:17,170
+Voici maintenant l'erreur fréquente.
+
+242
+00:19:17,960 --> 00:19:25,993
+Sans les dollars, D3
+contiendrait =B3*C3*(1+F2).
+
+243
+00:19:26,783 --> 00:19:32,853
+La cellule F2 est vide, donc Excel compte
+zéro, et D3 afficherait 10 euros au lieu
+
+244
+00:19:32,893 --> 00:19:33,300
+de 12.
+
+245
+00:19:34,090 --> 00:19:36,442
+Le dollar protège la cellule du taux.
+
+246
+00:19:38,982 --> 00:19:40,873
+Sixième et dernier exercice.
+
+247
+00:19:41,663 --> 00:19:47,653
+Ton classeur contient deux feuilles,
+des formules et une macro VBA.
+
+248
+00:19:48,443 --> 00:19:55,328
+Dans quel format l'enregistrer,
+.xlsx, .xlsm ou .csv ?
+
+249
+00:19:56,268 --> 00:19:59,659
+Et quel nom lui donner, parmi
+les deux proposés à l'écran ?
+
+250
+00:20:00,599 --> 00:20:02,848
+Mets la vidéo en pause et cherche.
+
+251
+00:20:08,388 --> 00:20:10,385
+Voici maintenant la correction.
+
+252
+00:20:11,175 --> 00:20:16,272
+Le bon format est .xlsm, car
+c'est lui qui conserve la macro.
+
+253
+00:20:17,062 --> 00:20:22,880
+Le format .xlsx garderait les feuilles
+et les formules, mais pas la macro.
+
+254
+00:20:23,670 --> 00:20:30,645
+Le CSV ne garderait qu'une seule feuille,
+sans les formules ni la mise en forme.
+
+255
+00:20:31,435 --> 00:20:36,361
+Pour le nom, choisis celui qui indique
+le projet, la période et la version.
+
+256
+00:20:37,151 --> 00:20:40,662
+Évite les noms comme final
+final deux, qui ne disent rien.
+
+257
+00:20:42,702 --> 00:20:44,582
+Résumons ce qu'il faut retenir.
+
+258
+00:20:45,372 --> 00:20:50,577
+Une cellule se repère par sa colonne et
+sa ligne, et une plage se compte bornes
+
+259
+00:20:50,617 --> 00:20:51,175
+incluses.
+
+260
+00:20:51,965 --> 00:20:55,461
+La valeur stockée et son affichage
+sont deux choses différentes.
+
+261
+00:20:56,251 --> 00:20:59,761
+Un tableau propre a des en-têtes
+uniques et aucune ligne vide.
+
+262
+00:21:00,551 --> 00:21:05,660
+Une formule commence par le signe égal,
+et le dollar fixe une référence quand on
+
+263
+00:21:05,700 --> 00:21:06,175
+recopie.
+
+264
+00:21:06,965 --> 00:21:11,245
+Enfin, on choisit le format
+d'enregistrement selon ce que contient le
+
+265
+00:21:11,285 --> 00:21:11,808
+classeur.
+
+266
+00:21:13,848 --> 00:21:18,421
+Si cette vidéo t'a aidé, clique sur
+j'aime, partage-la et abonne-toi.
+
+267
+00:21:19,211 --> 00:21:23,380
+Et dis-moi en commentaire combien
+d'exercices tu as réussis sur six, et
+
+268
+00:21:23,420 --> 00:21:25,988
+lequel t'a donné le
+plus de fil à retordre !
+
+269
+00:21:27,528 --> 00:21:31,305
+La suite, ce sera le Niveau
+2, Formules essentielles.
+
+270
+00:21:32,095 --> 00:21:36,490
+Tu y découvriras les calculs, la logique
+et les fonctions courantes d'Excel.
+
+271
+00:21:37,830 --> 00:21:40,610
+Merci d'avoir suivi tout
+le Niveau 1 avec moi.
+
+272
+00:21:41,400 --> 00:21:45,531
+Bravo pour ton travail, et à
+très bientôt sur Actu-Basics !
+

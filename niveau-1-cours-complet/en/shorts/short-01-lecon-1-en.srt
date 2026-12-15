@@ -1,0 +1,80 @@
+1
+00:00:00,150 --> 00:00:03,137
+Before entering data or calculating, let's understand the screen.
+
+2
+00:00:04,877 --> 00:00:07,430
+At the top, the title bar shows the workbook name.
+
+3
+00:00:09,770 --> 00:00:13,974
+The ribbon groups commands into tabs such as Home, Insert, Formulas and Data.
+
+4
+00:00:23,714 --> 00:00:27,044
+Below the ribbon, the Name Box displays the active cell address;
+
+5
+00:00:29,084 --> 00:00:31,673
+the formula bar displays its content and lets you edit it.
+
+6
+00:00:34,013 --> 00:00:35,478
+The worksheet grid is where you work:
+
+7
+00:00:35,968 --> 00:00:38,126
+columns use letters and rows use numbers.
+
+8
+00:00:40,466 --> 00:00:42,017
+Their intersection forms a cell.
+
+9
+00:00:44,557 --> 00:00:45,678
+Select B3:
+
+10
+00:00:46,168 --> 00:00:48,157
+column B and row 3 meet here.
+
+11
+00:00:48,947 --> 00:00:50,544
+The Name Box displays B3.
+
+12
+00:00:52,884 --> 00:00:56,222
+You can also type a reference there to go directly to a cell or range.
+
+13
+00:00:58,562 --> 00:01:00,712
+Type Hello in B3 and press Enter.
+
+14
+00:01:01,502 --> 00:01:04,497
+Excel will usually move the selection to the next cell.
+
+15
+00:01:06,837 --> 00:01:08,139
+Select B3 again:
+
+16
+00:01:08,629 --> 00:01:11,150
+Hello appears in the cell and in the formula bar.
+
+17
+00:01:13,490 --> 00:01:17,367
+At the bottom, sheet tabs let you switch worksheets and the status bar provides
+
+18
+00:01:17,407 --> 00:01:19,202
+information depending on the context.
+
+19
+00:01:33,042 --> 00:01:34,363
+Remember the seven landmarks:
+
+20
+00:01:34,853 --> 00:01:39,757
+title bar, ribbon, Name Box, formula bar, worksheet grid, sheet tabs and status bar.
+

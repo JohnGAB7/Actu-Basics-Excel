@@ -1,0 +1,60 @@
+1
+00:00:00,150 --> 00:00:02,949
+Dans Excel, distinguons quatre notions.
+
+2
+00:00:03,739 --> 00:00:09,719
+Le classeur est le fichier, généralement enregistré au format .xlsx.
+
+3
+00:00:10,509 --> 00:00:12,419
+Il peut contenir plusieurs feuilles.
+
+4
+00:00:14,759 --> 00:00:16,935
+Chaque feuille possède une grille de cellules.
+
+5
+00:00:17,725 --> 00:00:21,676
+Une cellule est une case à l’intersection d’une colonne et d’une ligne.
+
+6
+00:00:22,466 --> 00:00:25,531
+Une plage est un ensemble d’une ou plusieurs cellules.
+
+7
+00:00:27,271 --> 00:00:31,128
+L’adresse C4 désigne la colonne C et la ligne 4.
+
+8
+00:00:32,868 --> 00:00:38,171
+La plage A1:C4 commence en A1 et se termine en C4 : elle contient trois
+
+9
+00:00:38,211 --> 00:00:41,708
+colonnes et quatre lignes, donc douze cellules.
+
+10
+00:00:44,048 --> 00:00:50,739
+Construisons un mini-tableau : A1 Produit, B1 Quantité, A2 Cahier, B2 12.
+
+11
+00:00:53,079 --> 00:00:57,550
+Sélectionnons A1:B2 et observons la plage dans la zone de nom.
+
+12
+00:00:59,890 --> 00:01:03,641
+Ajoutons une feuille avec le bouton plus et renommons-la Synthèse.
+
+13
+00:01:05,981 --> 00:01:09,383
+Pour pratiquer, sélectionnons A1:G10.
+
+14
+00:01:10,173 --> 00:01:15,375
+La première cellule est A1, la dernière G10 ; la plage contient sept colonnes et
+
+15
+00:01:15,415 --> 00:01:17,930
+dix lignes, soit soixante-dix cellules.
+

@@ -1,0 +1,48 @@
+1
+00:00:00,502 --> 00:00:02,342
+First exercise, to warm up.
+
+2
+00:00:03,132 --> 00:00:07,131
+How many columns, rows and cells are in the range B3:E8?
+
+3
+00:00:08,071 --> 00:00:09,620
+Pause the video and work it out.
+
+4
+00:00:15,160 --> 00:00:16,166
+Here is the solution.
+
+5
+00:00:16,956 --> 00:00:19,155
+The columns run from column B to column E.
+
+6
+00:00:19,945 --> 00:00:23,383
+B is the second letter of the alphabet, and E is the fifth.
+
+7
+00:00:24,173 --> 00:00:27,087
+Five minus two plus one gives four columns.
+
+8
+00:00:27,877 --> 00:00:30,227
+The rows run from row 3 to row 8.
+
+9
+00:00:31,017 --> 00:00:33,394
+Eight minus three plus one gives six rows.
+
+10
+00:00:34,184 --> 00:00:38,222
+Watch out for the classic trap, because eight minus three only gives five, which
+
+11
+00:00:38,262 --> 00:00:39,344
+forgets the first row.
+
+12
+00:00:40,134 --> 00:00:43,263
+The range therefore has four times six, or twenty-four cells.
+

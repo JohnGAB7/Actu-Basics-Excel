@@ -1,0 +1,52 @@
+1
+00:00:00,503 --> 00:00:03,647
+Troisième exercice, sur l'organisation d'une feuille.
+
+2
+00:00:04,437 --> 00:00:08,038
+Ce tableau de ventes fictives contient deux défauts d'organisation.
+
+3
+00:00:08,828 --> 00:00:10,898
+Lesquels sont-ils, à ton avis ?
+
+4
+00:00:11,838 --> 00:00:14,087
+Mets la vidéo en pause et cherche.
+
+5
+00:00:20,627 --> 00:00:22,624
+Voici maintenant la correction.
+
+6
+00:00:23,414 --> 00:00:27,542
+Premier défaut, deux colonnes portent le même en-tête, Produit.
+
+7
+00:00:28,332 --> 00:00:32,362
+Chaque en-tête doit être unique, donc l'en-tête de la colonne D devient
+
+8
+00:00:32,402 --> 00:00:32,878
+Quantité.
+
+9
+00:00:33,668 --> 00:00:37,531
+Deuxième défaut, la ligne 4 est vide au milieu des données.
+
+10
+00:00:38,321 --> 00:00:42,857
+Une ligne vide coupe la plage en deux, et le tri ou les filtres risquent d'ignorer
+
+11
+00:00:42,897 --> 00:00:44,141
+les lignes qui suivent.
+
+12
+00:00:44,931 --> 00:00:46,733
+On supprime donc la ligne vide.
+
+13
+00:00:47,523 --> 00:00:52,093
+Le tableau forme maintenant une plage continue, de A1 à D4.
+

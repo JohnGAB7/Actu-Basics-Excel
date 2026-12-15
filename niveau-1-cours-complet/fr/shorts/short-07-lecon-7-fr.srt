@@ -1,0 +1,84 @@
+1
+00:00:00,150 --> 00:00:03,299
+Un classeur n'est pas terminé lorsque les données sont saisies.
+
+2
+00:00:04,089 --> 00:00:08,907
+Il faut l'enregistrer dans le bon format, le nommer clairement et le vérifier avant
+
+3
+00:00:08,947 --> 00:00:10,780
+de le partager ou de l'imprimer.
+
+4
+00:00:12,820 --> 00:00:15,522
+Le format courant est .xlsx.
+
+5
+00:00:16,312 --> 00:00:22,826
+Le format .xlsm sert aux classeurs contenant des macros VBA.
+
+6
+00:00:23,616 --> 00:00:29,045
+Le CSV stocke des données tabulaires en texte, mais ne conserve pas plusieurs
+
+7
+00:00:29,085 --> 00:00:33,165
+feuilles, les formules comme formules ni la mise en forme.
+
+8
+00:00:35,505 --> 00:00:39,914
+Utilisons Enregistrer sous pour créer une copie de travail et garder un fichier
+
+9
+00:00:39,954 --> 00:00:40,703
+source propre.
+
+10
+00:00:41,493 --> 00:00:47,367
+Un nom clair peut inclure projet, période et version :
+
+11
+00:00:47,407 --> 00:00:53,061
+Suivi_Ventes_2026-01_v01.xlsx. Évitons final_final2.
+
+12
+00:00:55,401 --> 00:01:00,806
+Avant le partage, vérifions feuilles, données masquées, commentaires, liens
+
+13
+00:01:00,846 --> 00:01:03,782
+externes et informations confidentielles.
+
+14
+00:01:04,572 --> 00:01:06,730
+N'utilisons que des données autorisées.
+
+15
+00:01:08,770 --> 00:01:13,329
+Pour imprimer, ouvrons Mise en page, vérifions orientation et marges,
+
+16
+00:01:13,369 --> 00:01:18,062
+définissons une zone d'impression si nécessaire et consultons l'aperçu.
+
+17
+00:01:20,402 --> 00:01:23,182
+Les titres et colonnes ne doivent pas être coupés.
+
+18
+00:01:25,522 --> 00:01:30,401
+Le projet final consiste à conserver les en-têtes, appliquer les formats
+
+19
+00:01:30,441 --> 00:01:35,526
+date/euro/pourcentage, ajuster les colonnes, convertir la plage en tableau,
+
+20
+00:01:35,566 --> 00:01:40,855
+ajouter une feuille de consignes ou synthèse, enregistrer en .xlsx et vérifier
+
+21
+00:01:40,895 --> 00:01:41,470
+l'aperçu.
+

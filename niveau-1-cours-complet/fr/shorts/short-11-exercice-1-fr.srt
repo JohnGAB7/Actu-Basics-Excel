@@ -1,0 +1,48 @@
+1
+00:00:00,496 --> 00:00:02,745
+Premier exercice, pour t'échauffer.
+
+2
+00:00:03,535 --> 00:00:08,810
+Combien de colonnes, de lignes et de cellules compte la plage B3:E8 ?
+
+3
+00:00:09,750 --> 00:00:11,999
+Mets la vidéo en pause et cherche.
+
+4
+00:00:17,539 --> 00:00:19,536
+Voici maintenant la correction.
+
+5
+00:00:20,326 --> 00:00:23,357
+Les colonnes vont de la colonne B à la colonne E.
+
+6
+00:00:24,147 --> 00:00:28,277
+B est la deuxième lettre de l'alphabet et E la cinquième.
+
+7
+00:00:29,067 --> 00:00:32,030
+Cinq moins deux plus un, cela fait quatre colonnes.
+
+8
+00:00:32,820 --> 00:00:35,417
+Les lignes vont de la ligne 3 à la ligne 8.
+
+9
+00:00:36,207 --> 00:00:39,093
+Huit moins trois plus un, cela fait six lignes.
+
+10
+00:00:39,883 --> 00:00:45,040
+Attention au piège classique, huit moins trois ne donne que cinq, car on oublie la
+
+11
+00:00:45,080 --> 00:00:46,054
+ligne de départ.
+
+12
+00:00:46,844 --> 00:00:51,056
+La plage compte donc quatre fois six, soit vingt-quatre cellules.
+

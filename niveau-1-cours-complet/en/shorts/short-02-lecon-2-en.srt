@@ -1,0 +1,64 @@
+1
+00:00:00,150 --> 00:00:02,615
+In Excel, distinguish four concepts.
+
+2
+00:00:03,405 --> 00:00:07,167
+A workbook is the file, usually saved as .xlsx.
+
+3
+00:00:07,957 --> 00:00:09,608
+It can contain several worksheets.
+
+4
+00:00:11,948 --> 00:00:13,615
+Each worksheet has a grid of cells.
+
+5
+00:00:14,405 --> 00:00:17,671
+A cell is one location at the intersection of a column and a row.
+
+6
+00:00:18,461 --> 00:00:20,740
+A range is one or more cells considered together.
+
+7
+00:00:22,480 --> 00:00:25,206
+Address C4 means column C and row 4.
+
+8
+00:00:26,946 --> 00:00:30,778
+Range A1:C4 starts at A1 and ends at C4:
+
+9
+00:00:31,268 --> 00:00:34,378
+it contains three columns and four rows, which gives twelve cells.
+
+10
+00:00:36,718 --> 00:00:37,737
+Let's build a small table:
+
+11
+00:00:38,227 --> 00:00:42,447
+A1 Product, B1 Quantity, A2 Notebook, B2 12.
+
+12
+00:00:44,787 --> 00:00:48,518
+Select A1:B2 and inspect the range in the Name Box.
+
+13
+00:00:50,858 --> 00:00:53,440
+Add a worksheet with the plus button and rename it Summary.
+
+14
+00:00:55,780 --> 00:00:58,299
+Now practise by selecting A1:G10.
+
+15
+00:00:59,089 --> 00:01:02,058
+The first cell is A1, the last is G10;
+
+16
+00:01:02,598 --> 00:01:06,850
+the range contains seven columns and ten rows, for a total of seventy cells.
+

@@ -1,0 +1,1210 @@
+1
+00:00:10,667 --> 00:00:12,973
+Hello and welcome to Actu-Basics!
+
+2
+00:00:13,613 --> 00:00:17,047
+In this video, you'll follow
+all of Excel Level 1 in one go.
+
+3
+00:00:17,837 --> 00:00:20,792
+Then you'll practise with
+six fully worked exercises.
+
+4
+00:00:22,132 --> 00:00:23,441
+Let's start with an exam question.
+
+5
+00:00:24,231 --> 00:00:27,179
+You type 8 in a cell, then
+apply the Percentage format.
+
+6
+00:00:27,969 --> 00:00:29,013
+What does Excel display?
+
+7
+00:00:29,953 --> 00:00:31,112
+Keep your answer in mind.
+
+8
+00:00:31,902 --> 00:00:34,172
+By the end of this video,
+you'll be able to explain it.
+
+9
+00:00:35,912 --> 00:00:37,211
+Here's the plan for this video.
+
+10
+00:00:38,001 --> 00:00:42,098
+First you'll discover the interface,
+then the workbook vocabulary, data entry,
+
+11
+00:00:42,138 --> 00:00:44,591
+number formats and how
+to organize a worksheet.
+
+12
+00:00:45,381 --> 00:00:49,560
+Next come cell references with your
+first calculation, and finally saving and
+
+13
+00:00:49,600 --> 00:00:50,053
+printing.
+
+14
+00:00:50,843 --> 00:00:52,632
+The example data is fictional.
+
+15
+00:00:53,422 --> 00:00:56,502
+The chapters are in the
+description, so go at your own pace.
+
+16
+00:00:58,717 --> 00:01:02,145
+Let's start with the first chapter,
+discovering the Excel interface.
+
+17
+00:01:02,935 --> 00:01:06,596
+Before typing anything, let's learn to
+find our way around the screen with seven
+
+18
+00:01:06,636 --> 00:01:07,383
+simple landmarks.
+
+19
+00:01:08,577 --> 00:01:11,564
+Before entering data or calculating,
+let's understand the screen.
+
+20
+00:01:13,304 --> 00:01:15,857
+At the top, the title bar
+shows the workbook name.
+
+21
+00:01:18,197 --> 00:01:22,401
+The ribbon groups commands into tabs
+such as Home, Insert, Formulas and Data.
+
+22
+00:01:32,141 --> 00:01:35,471
+Below the ribbon, the Name Box
+displays the active cell address;
+
+23
+00:01:37,511 --> 00:01:40,100
+the formula bar displays its
+content and lets you edit it.
+
+24
+00:01:42,440 --> 00:01:43,905
+The worksheet grid is where you work:
+
+25
+00:01:44,395 --> 00:01:46,553
+columns use letters and rows use numbers.
+
+26
+00:01:48,893 --> 00:01:50,444
+Their intersection forms a cell.
+
+27
+00:01:52,984 --> 00:01:54,105
+Select B3:
+
+28
+00:01:54,595 --> 00:01:56,584
+column B and row 3 meet here.
+
+29
+00:01:57,374 --> 00:01:58,971
+The Name Box displays B3.
+
+30
+00:02:01,311 --> 00:02:04,649
+You can also type a reference there
+to go directly to a cell or range.
+
+31
+00:02:06,989 --> 00:02:09,139
+Type Hello in B3 and press Enter.
+
+32
+00:02:09,929 --> 00:02:12,924
+Excel will usually move the
+selection to the next cell.
+
+33
+00:02:15,264 --> 00:02:16,566
+Select B3 again:
+
+34
+00:02:17,056 --> 00:02:19,577
+Hello appears in the cell
+and in the formula bar.
+
+35
+00:02:21,917 --> 00:02:25,794
+At the bottom, sheet tabs let you switch
+worksheets and the status bar provides
+
+36
+00:02:25,834 --> 00:02:27,629
+information depending on the context.
+
+37
+00:02:41,469 --> 00:02:42,790
+Remember the seven landmarks:
+
+38
+00:02:43,280 --> 00:02:48,184
+title bar, ribbon, Name Box, formula bar,
+worksheet grid, sheet tabs and status bar.
+
+39
+00:02:51,839 --> 00:02:53,421
+You can now find your
+way around the screen.
+
+40
+00:02:54,211 --> 00:02:58,237
+On to chapter two, with the four words
+that come up everywhere in Excel,
+
+41
+00:02:58,277 --> 00:03:00,270
+workbook, worksheet, cell and range.
+
+42
+00:03:01,463 --> 00:03:03,928
+In Excel, distinguish four concepts.
+
+43
+00:03:04,718 --> 00:03:08,480
+A workbook is the file,
+usually saved as .xlsx.
+
+44
+00:03:09,270 --> 00:03:10,921
+It can contain several worksheets.
+
+45
+00:03:13,261 --> 00:03:14,928
+Each worksheet has a grid of cells.
+
+46
+00:03:15,718 --> 00:03:18,984
+A cell is one location at the
+intersection of a column and a row.
+
+47
+00:03:19,774 --> 00:03:22,053
+A range is one or more
+cells considered together.
+
+48
+00:03:23,793 --> 00:03:26,519
+Address C4 means column C and row 4.
+
+49
+00:03:28,259 --> 00:03:32,091
+Range A1:C4 starts at A1 and ends at C4:
+
+50
+00:03:32,581 --> 00:03:35,691
+it contains three columns and four
+rows, which gives twelve cells.
+
+51
+00:03:38,031 --> 00:03:39,050
+Let's build a small table:
+
+52
+00:03:39,540 --> 00:03:43,760
+A1 Product, B1 Quantity,
+A2 Notebook, B2 12.
+
+53
+00:03:46,100 --> 00:03:49,831
+Select A1:B2 and inspect
+the range in the Name Box.
+
+54
+00:03:52,171 --> 00:03:54,753
+Add a worksheet with the plus
+button and rename it Summary.
+
+55
+00:03:57,093 --> 00:03:59,612
+Now practise by selecting A1:G10.
+
+56
+00:04:00,402 --> 00:04:03,371
+The first cell is A1, the last is G10;
+
+57
+00:04:03,911 --> 00:04:08,163
+the range contains seven columns and
+ten rows, for a total of seventy cells.
+
+58
+00:04:11,143 --> 00:04:12,778
+These four ideas are now clear.
+
+59
+00:04:13,568 --> 00:04:16,895
+In chapter three, you get hands-on,
+entering your first data, correcting it
+
+60
+00:04:16,935 --> 00:04:17,883
+and undoing a mistake.
+
+61
+00:04:19,076 --> 00:04:21,207
+A reliable list starts
+with a clear structure.
+
+62
+00:04:21,997 --> 00:04:26,789
+Each column represents one field, such as
+Date, Branch, Product, Quantity or Unit
+
+63
+00:04:26,829 --> 00:04:27,147
+price.
+
+64
+00:04:27,937 --> 00:04:30,120
+Each row represents one transaction.
+
+65
+00:04:30,910 --> 00:04:33,156
+The first row contains
+descriptive headers.
+
+66
+00:04:33,946 --> 00:04:38,977
+Avoid unnamed columns, blank rows inside
+the data and merged cells in the data
+
+67
+00:04:39,017 --> 00:04:39,302
+area.
+
+68
+00:04:41,642 --> 00:04:46,420
+To enter a value, select a cell, type
+text, a number or a date, then press
+
+69
+00:04:46,460 --> 00:04:46,811
+Enter.
+
+70
+00:04:47,601 --> 00:04:50,434
+Tab also confirms the entry
+and moves to the right.
+
+71
+00:04:52,774 --> 00:04:57,229
+To edit a value, select the cell and type
+a replacement, or use the formula bar.
+
+72
+00:04:58,019 --> 00:05:01,301
+On many Windows versions,
+F2 edits the active cell;
+
+73
+00:05:01,841 --> 00:05:03,722
+the shortcut may differ
+on Mac and the Web.
+
+74
+00:05:06,062 --> 00:05:10,726
+If you have just made a mistake, use
+Undo, or Ctrl+Z on Windows, to reverse it.
+
+75
+00:05:13,066 --> 00:05:13,882
+Let's practise:
+
+76
+00:05:14,372 --> 00:05:17,231
+on the Sales worksheet,
+find the Liège and Pen row.
+
+77
+00:05:18,021 --> 00:05:19,362
+Its quantity is 45.
+
+78
+00:05:20,152 --> 00:05:23,384
+Temporarily change it to
+46, then press Ctrl+Z.
+
+79
+00:05:25,724 --> 00:05:27,138
+It should return to 45.
+
+80
+00:05:30,108 --> 00:05:31,672
+Your first data is now in place.
+
+81
+00:05:32,462 --> 00:05:37,565
+Chapter four explains why Excel sometimes
+shows a strange percentage or an odd date,
+
+82
+00:05:37,605 --> 00:05:38,789
+and how to avoid it.
+
+83
+00:05:39,981 --> 00:05:44,110
+In Excel, the value stored in a cell and
+the way it is displayed are different
+
+84
+00:05:44,150 --> 00:05:44,484
+things.
+
+85
+00:05:45,274 --> 00:05:51,605
+The numeric value 0.15 can appear as
+0.15 or as 15% with Percentage format.
+
+86
+00:05:52,395 --> 00:05:56,089
+Formatting changes the presentation,
+not automatically the stored value.
+
+87
+00:05:58,429 --> 00:06:02,726
+Common formats include General, Number,
+Currency, Percentage, Date and Text.
+
+88
+00:06:05,066 --> 00:06:06,663
+Be careful with the percentage trap:
+
+89
+00:06:07,153 --> 00:06:10,366
+a 5% discount is usually stored as 0.05.
+
+90
+00:06:11,156 --> 00:06:15,836
+If you type 5 and apply Percentage
+format, Excel displays 500%.
+
+91
+00:06:18,176 --> 00:06:24,306
+To get 5%, type 5% directly or enter
+0.05 and apply Percentage format.
+
+92
+00:06:26,646 --> 00:06:32,148
+In the dataset, column A contains dates,
+column E contains unit prices in euros and
+
+93
+00:06:32,188 --> 00:06:34,018
+column F contains discounts.
+
+94
+00:06:34,808 --> 00:06:38,670
+Apply Date to A, Euro Currency
+to E and Percentage to F.
+
+95
+00:06:41,010 --> 00:06:45,150
+Regional settings can change decimal
+separators, formula separators and
+
+96
+00:06:45,190 --> 00:06:46,033
+function names.
+
+97
+00:06:48,716 --> 00:06:50,710
+Now you understand number formats.
+
+98
+00:06:51,500 --> 00:06:55,188
+In chapter five, we organize a clean
+worksheet that you can read at a glance,
+
+99
+00:06:55,228 --> 00:06:56,398
+where mistakes stand out.
+
+100
+00:06:57,588 --> 00:07:01,477
+A well-organised worksheet is easier
+to read and less prone to errors.
+
+101
+00:07:02,267 --> 00:07:05,240
+Headers should be clear, columns
+wide enough and data consistent.
+
+102
+00:07:07,280 --> 00:07:09,492
+Click a column letter or
+row number to select it.
+
+103
+00:07:10,282 --> 00:07:12,971
+You can insert, delete, hide or resize it.
+
+104
+00:07:13,761 --> 00:07:15,119
+Hiding does not mean deleting:
+
+105
+00:07:15,609 --> 00:07:16,960
+the data remains in the workbook.
+
+106
+00:07:19,300 --> 00:07:22,875
+To AutoFit a column, move the pointer
+to the right edge of its header and
+
+107
+00:07:22,915 --> 00:07:23,519
+double-click.
+
+108
+00:07:25,859 --> 00:07:29,862
+If the worksheet is long, use View, then
+Freeze Panes, to keep the header visible
+
+109
+00:07:29,902 --> 00:07:30,661
+while scrolling.
+
+110
+00:07:33,001 --> 00:07:36,550
+The fill handle is the small square at
+the bottom-right corner of a selection.
+
+111
+00:07:37,340 --> 00:07:40,605
+It can copy a value or formula
+and extend some series.
+
+112
+00:07:42,945 --> 00:07:46,656
+Enter 1 and 2 in two cells, select
+both and drag the fill handle:
+
+113
+00:07:47,146 --> 00:07:48,780
+Excel extends the series.
+
+114
+00:07:49,570 --> 00:07:50,715
+Always check the result.
+
+115
+00:07:53,055 --> 00:07:57,781
+On a copy of the workbook, convert the
+range into an Excel table using Insert,
+
+116
+00:07:57,821 --> 00:07:59,797
+then Table, or Ctrl+T on Windows.
+
+117
+00:08:02,479 --> 00:08:04,211
+Your worksheet is now well organized.
+
+118
+00:08:05,001 --> 00:08:09,230
+Here is chapter six, the one many people
+wait for, your first calculation with cell
+
+119
+00:08:09,270 --> 00:08:09,796
+references.
+
+120
+00:08:10,989 --> 00:08:13,227
+An Excel formula starts
+with an equals sign.
+
+121
+00:08:18,767 --> 00:08:25,094
+In our standalone example, B1 is Quantity,
+C1 is Unit price and D1 is Total.
+
+122
+00:08:25,884 --> 00:08:29,350
+Enter 3 in B2 and 4.50 in C2.
+
+123
+00:08:30,140 --> 00:08:33,476
+In D2, type =B2*C2:
+
+124
+00:08:33,966 --> 00:08:35,855
+the result is 13.50.
+
+125
+00:08:38,195 --> 00:08:40,649
+B2 and C2 are relative references.
+
+126
+00:08:41,439 --> 00:08:45,810
+When copied to D3, the
+formula becomes =B3*C3.
+
+127
+00:08:48,150 --> 00:08:58,276
+To keep an assumption fixed, enter
+10% in F1 and use =B2*C2*(1+$F$1).
+
+128
+00:08:59,066 --> 00:09:01,552
+The two dollar signs lock
+the F1 column and row.
+
+129
+00:09:02,342 --> 00:09:06,728
+When copied, B2 and C2
+change but F1 stays fixed.
+
+130
+00:09:09,068 --> 00:09:10,714
+F$1 locks only the row;
+
+131
+00:09:11,254 --> 00:09:13,547
+$F1 locks only the column.
+
+132
+00:09:14,337 --> 00:09:17,887
+On Windows, F4 often
+cycles through these forms.
+
+133
+00:09:23,427 --> 00:09:24,774
+Now apply this to the workbook:
+
+134
+00:09:25,264 --> 00:09:30,454
+on Calculs, C contains quantity, D unit
+price, E gross amount, F amount with rate;
+
+135
+00:09:30,994 --> 00:09:32,705
+I2 contains 10%.
+
+136
+00:09:33,495 --> 00:09:36,788
+In E2, enter =C2*D2;
+
+137
+00:09:37,328 --> 00:09:43,756
+in F2, enter =E2*(1+$I$2).
+
+138
+00:09:44,546 --> 00:09:49,983
+On the first data row, E2
+is €58.80 and F2 is €64.68.
+
+139
+00:09:50,773 --> 00:09:53,151
+This layout differs from
+the standalone example.
+
+140
+00:09:56,113 --> 00:09:57,343
+You can now write a formula.
+
+141
+00:09:58,133 --> 00:10:01,544
+In the last chapter, you'll save your
+workbook in the right format, share it and
+
+142
+00:10:01,584 --> 00:10:02,277
+print it cleanly.
+
+143
+00:10:03,466 --> 00:10:05,931
+A workbook is not finished
+when the data has been entered.
+
+144
+00:10:06,721 --> 00:10:10,780
+Save it in the right format, give it a
+clear name and review it before sharing or
+
+145
+00:10:10,820 --> 00:10:11,235
+printing.
+
+146
+00:10:13,275 --> 00:10:15,830
+The common format is .xlsx.
+
+147
+00:10:16,620 --> 00:10:21,465
+Use .xlsm for workbooks
+containing VBA macros.
+
+148
+00:10:22,255 --> 00:10:28,217
+CSV stores tabular data as text, but does
+not preserve multiple worksheets, formulas
+
+149
+00:10:28,257 --> 00:10:30,718
+as formulas or workbook formatting.
+
+150
+00:10:33,058 --> 00:10:36,309
+Use Save As to create a working
+copy and keep a clean source file.
+
+151
+00:10:37,099 --> 00:10:39,885
+A clear name can include
+project, period and version:
+
+152
+00:10:40,375 --> 00:10:46,649
+Sales_Tracking_2026-01_v01.xlsx.
+
+153
+00:10:47,439 --> 00:10:50,109
+Avoid names such as final_final2.
+
+154
+00:10:52,449 --> 00:10:56,294
+Before sharing, review worksheets,
+hidden data, comments, external links and
+
+155
+00:10:56,334 --> 00:10:57,572
+confidential information.
+
+156
+00:10:58,362 --> 00:11:00,435
+Share only data you are
+authorised to share.
+
+157
+00:11:02,475 --> 00:11:06,720
+To print, open Page Layout, check
+orientation and margins, set a print area
+
+158
+00:11:06,760 --> 00:11:08,720
+if needed and review Print Preview.
+
+159
+00:11:11,060 --> 00:11:13,033
+Titles and columns must not be cut off.
+
+160
+00:11:15,373 --> 00:11:20,792
+The capstone project is to keep headers,
+apply date/Euro/percentage formats, adjust
+
+161
+00:11:20,832 --> 00:11:26,120
+columns, convert the range into a table,
+add an instruction or summary worksheet,
+
+162
+00:11:26,160 --> 00:11:28,619
+save as .xlsx and check Print Preview.
+
+163
+00:11:34,566 --> 00:11:36,155
+Time for the worked exercises.
+
+164
+00:11:36,945 --> 00:11:39,545
+There are six of them, from
+a warm-up to exam level.
+
+165
+00:11:40,335 --> 00:11:44,444
+For each one, read the problem, pause the
+video and work it out before you watch the
+
+166
+00:11:44,484 --> 00:11:44,888
+solution.
+
+167
+00:11:46,228 --> 00:11:48,068
+First exercise, to warm up.
+
+168
+00:11:48,858 --> 00:11:52,857
+How many columns, rows and
+cells are in the range B3:E8?
+
+169
+00:11:53,797 --> 00:11:55,346
+Pause the video and work it out.
+
+170
+00:12:00,886 --> 00:12:01,892
+Here is the solution.
+
+171
+00:12:02,682 --> 00:12:04,881
+The columns run from column B to column E.
+
+172
+00:12:05,671 --> 00:12:09,109
+B is the second letter of the
+alphabet, and E is the fifth.
+
+173
+00:12:09,899 --> 00:12:12,813
+Five minus two plus
+one gives four columns.
+
+174
+00:12:13,603 --> 00:12:15,953
+The rows run from row 3 to row 8.
+
+175
+00:12:16,743 --> 00:12:19,120
+Eight minus three plus one gives six rows.
+
+176
+00:12:19,910 --> 00:12:23,948
+Watch out for the classic trap, because
+eight minus three only gives five, which
+
+177
+00:12:23,988 --> 00:12:25,070
+forgets the first row.
+
+178
+00:12:25,860 --> 00:12:28,989
+The range therefore has four
+times six, or twenty-four cells.
+
+179
+00:12:31,529 --> 00:12:33,887
+Second exercise, on number formats.
+
+180
+00:12:34,677 --> 00:12:37,455
+In B2, you type 0.08.
+
+181
+00:12:38,245 --> 00:12:39,832
+In C2, you type 8.
+
+182
+00:12:40,622 --> 00:12:42,989
+Then you apply the Percentage
+format to both cells.
+
+183
+00:12:43,779 --> 00:12:45,707
+What does Excel display in each one?
+
+184
+00:12:46,647 --> 00:12:48,196
+Pause the video and work it out.
+
+185
+00:12:53,736 --> 00:12:54,742
+Here is the solution.
+
+186
+00:12:55,532 --> 00:12:59,512
+The Percentage format multiplies the
+display by one hundred, without changing
+
+187
+00:12:59,552 --> 00:13:00,400
+the stored value.
+
+188
+00:13:01,190 --> 00:13:04,807
+In B2, zero point zero eight
+times one hundred gives eight.
+
+189
+00:13:05,597 --> 00:13:07,584
+So Excel displays 8%.
+
+190
+00:13:08,374 --> 00:13:11,393
+In C2, eight times one
+hundred gives eight hundred.
+
+191
+00:13:12,183 --> 00:13:15,621
+So Excel displays 800%, not 8%.
+
+192
+00:13:16,411 --> 00:13:19,831
+To get 8%, you needed to type 0.08.
+
+193
+00:13:20,621 --> 00:13:23,011
+That's the answer to the question
+from the start of the video.
+
+194
+00:13:25,551 --> 00:13:27,967
+Third exercise, on organizing a worksheet.
+
+195
+00:13:28,757 --> 00:13:31,426
+This table of fictional sales
+has two layout mistakes.
+
+196
+00:13:32,216 --> 00:13:32,972
+Which ones are they?
+
+197
+00:13:33,912 --> 00:13:35,461
+Pause the video and work it out.
+
+198
+00:13:42,001 --> 00:13:43,007
+Here is the solution.
+
+199
+00:13:43,797 --> 00:13:46,907
+The first mistake is that two columns
+share the same header, Product.
+
+200
+00:13:47,697 --> 00:13:51,656
+Every header must be unique, so the
+header of column D becomes Quantity.
+
+201
+00:13:52,446 --> 00:13:55,786
+The second mistake is that row 4
+is empty in the middle of the data.
+
+202
+00:13:56,576 --> 00:14:00,621
+An empty row splits the range in two, and
+sorting or filtering may skip the rows
+
+203
+00:14:00,661 --> 00:14:01,081
+below it.
+
+204
+00:14:01,871 --> 00:14:03,159
+So we delete the empty row.
+
+205
+00:14:03,949 --> 00:14:07,822
+The table is now one continuous
+range, from A1 to D4.
+
+206
+00:14:10,362 --> 00:14:13,025
+Fourth exercise, your first calculation.
+
+207
+00:14:13,815 --> 00:14:15,787
+In B2, the quantity is 6.
+
+208
+00:14:16,577 --> 00:14:19,398
+In C2, the unit price is €2.50.
+
+209
+00:14:20,188 --> 00:14:24,238
+Which formula should you enter in D2 to
+get the total, and what result do you get?
+
+210
+00:14:25,178 --> 00:14:26,727
+Pause the video and work it out.
+
+211
+00:14:32,267 --> 00:14:33,273
+Here is the solution.
+
+212
+00:14:34,063 --> 00:14:36,180
+A formula always starts
+with an equals sign.
+
+213
+00:14:36,970 --> 00:14:40,662
+In D2, we enter =B2*C2.
+
+214
+00:14:41,452 --> 00:14:42,812
+Let's check the result by hand.
+
+215
+00:14:43,602 --> 00:14:45,025
+Six times two is twelve.
+
+216
+00:14:45,815 --> 00:14:48,249
+Six times zero point five zero is three.
+
+217
+00:14:49,039 --> 00:14:50,880
+Twelve plus three is fifteen.
+
+218
+00:14:51,670 --> 00:14:53,056
+So the total is 15 euros.
+
+219
+00:14:53,846 --> 00:14:57,247
+If you change the quantity in
+B2, the total updates by itself.
+
+220
+00:14:59,787 --> 00:15:01,734
+Fifth exercise, at exam level.
+
+221
+00:15:02,524 --> 00:15:05,530
+The fictional adjustment
+rate of 20% is in F1.
+
+222
+00:15:06,320 --> 00:15:13,613
+In D2, we entered =B2*C2*(1+$F$1).
+
+223
+00:15:14,403 --> 00:15:16,168
+We copy this formula down to D4.
+
+224
+00:15:16,958 --> 00:15:22,225
+Which formulas do we get in D3 and D4,
+and which amounts in D2, D3 and D4?
+
+225
+00:15:23,165 --> 00:15:24,714
+Pause the video and work it out.
+
+226
+00:15:31,254 --> 00:15:32,260
+Here is the solution.
+
+227
+00:15:33,050 --> 00:15:35,176
+One plus twenty percent is one point two.
+
+228
+00:15:35,966 --> 00:15:41,382
+In D2, six times two point five zero is
+fifteen, and fifteen times one point two
+
+229
+00:15:41,422 --> 00:15:42,200
+is eighteen.
+
+230
+00:15:42,990 --> 00:15:45,078
+So D2 is 18 euros.
+
+231
+00:15:45,868 --> 00:15:51,427
+When copying down, the relative references
+move down one row, but $F$1 stays fixed.
+
+232
+00:15:52,217 --> 00:15:59,431
+In D3, we get =B3*C3*(1+$F$1).
+
+233
+00:16:00,221 --> 00:16:04,756
+Eight times one point two five is ten,
+and ten times one point two is twelve.
+
+234
+00:16:05,546 --> 00:16:07,373
+So D3 is 12 euros.
+
+235
+00:16:08,163 --> 00:16:14,785
+In D4, we get =B4*C4*(1+$F$1).
+
+236
+00:16:15,575 --> 00:16:19,871
+Three times four is twelve, and twelve
+times one point two is fourteen point
+
+237
+00:16:19,911 --> 00:16:20,156
+four.
+
+238
+00:16:20,946 --> 00:16:23,037
+So D4 is €14.40.
+
+239
+00:16:23,827 --> 00:16:24,927
+Now for the common mistake.
+
+240
+00:16:25,717 --> 00:16:33,639
+Without the dollar signs, D3
+would contain =B3*C3*(1+F2).
+
+241
+00:16:34,429 --> 00:16:39,649
+Cell F2 is empty, so Excel counts it as
+zero, and D3 would show 10 euros instead
+
+242
+00:16:39,689 --> 00:16:40,043
+of 12.
+
+243
+00:16:40,833 --> 00:16:42,522
+The dollar sign protects the rate cell.
+
+244
+00:16:45,062 --> 00:16:46,686
+Sixth and last exercise.
+
+245
+00:16:47,476 --> 00:16:51,718
+Your workbook contains two
+sheets, formulas and a VBA macro.
+
+246
+00:16:52,508 --> 00:16:57,552
+Which format should you save
+it in, .xlsx, .xlsm or .csv?
+
+247
+00:16:58,492 --> 00:17:00,607
+And which of the two names
+on screen should you give it?
+
+248
+00:17:01,547 --> 00:17:03,096
+Pause the video and work it out.
+
+249
+00:17:08,636 --> 00:17:09,642
+Here is the solution.
+
+250
+00:17:10,432 --> 00:17:14,800
+The right format is .xlsm, because
+it is the one that keeps the macro.
+
+251
+00:17:15,590 --> 00:17:19,808
+The .xlsx format would keep the sheets
+and formulas, but not the macro.
+
+252
+00:17:20,598 --> 00:17:25,686
+CSV would keep only one sheet,
+with no formulas and no formatting.
+
+253
+00:17:26,476 --> 00:17:30,266
+For the name, choose the one that gives
+the project, the period and the version.
+
+254
+00:17:31,056 --> 00:17:34,291
+Avoid names like final final
+two, which say nothing.
+
+255
+00:17:36,331 --> 00:17:37,513
+Let's sum up what to remember.
+
+256
+00:17:38,303 --> 00:17:43,284
+A cell is identified by its column and its
+row, and you count a range including both
+
+257
+00:17:43,324 --> 00:17:43,583
+ends.
+
+258
+00:17:44,373 --> 00:17:47,015
+The stored value and its display
+are two different things.
+
+259
+00:17:47,805 --> 00:17:50,602
+A clean table has unique
+headers and no empty row.
+
+260
+00:17:51,392 --> 00:17:55,457
+A formula starts with an equals sign, and
+the dollar sign locks a reference when you
+
+261
+00:17:55,497 --> 00:17:55,848
+copy it.
+
+262
+00:17:56,638 --> 00:18:00,624
+Finally, you choose the save format
+according to what the workbook contains.
+
+263
+00:18:02,664 --> 00:18:05,811
+If this video helped you, like
+it, share it and subscribe.
+
+264
+00:18:06,601 --> 00:18:10,774
+And tell me in the comments how many of
+the six exercises you got right, and which
+
+265
+00:18:10,814 --> 00:18:12,316
+one gave you the most trouble!
+
+266
+00:18:13,856 --> 00:18:16,530
+Next up will be Level
+2, Essential formulas.
+
+267
+00:18:17,320 --> 00:18:20,705
+You'll discover calculations, logic
+and the common functions of Excel.
+
+268
+00:18:22,045 --> 00:18:24,085
+Thank you for following
+all of Level 1 with me.
+
+269
+00:18:24,875 --> 00:18:28,260
+Well done for your work, and see
+you very soon on Actu-Basics!
+
