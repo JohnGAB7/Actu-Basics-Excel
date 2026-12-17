@@ -1,0 +1,300 @@
+# Excel Niveau 2 — leçon 6 : gérer les erreurs courantes (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Toute voix qui cite un code d'erreur (#…) est en bloc « >- » : en YAML, « # » après une espace ouvre un commentaire.
+langue: fr
+nom_fichier: actu-basics-n2-lecon-6-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+sequences:
+- id: l6-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Une valeur d'erreur signale un calcul impossible
+  points:
+  - {texte: "#DIV/0! · division par zéro ou par une case vide", a: "mot:zéro"}
+  - {texte: "#NOM? · nom inconnu ou texte sans guillemets", a: "mot:nom"}
+  - {texte: "#VALEUR! · texte utilisé dans un calcul", a: "mot:calcul"}
+  - {texte: "#REF! · cellule citée supprimée", a: "mot:supprimée"}
+  voix: >-
+    Voici d'abord la définition. Une valeur d'erreur est le message qu'Excel affiche dans une cellule quand sa formule ne peut pas
+    être calculée. Il en existe quatre très courantes. La première est l'erreur #DIV/0! Elle signale une division par
+    zéro, ou par une cellule vide. La deuxième est l'erreur #NOM? Elle signale un nom de fonction mal écrit, ou un texte
+    sans guillemets. La troisième est l'erreur #VALEUR! Elle signale un texte utilisé dans un calcul. La quatrième est
+    l'erreur #REF! Elle signale une référence vers une cellule supprimée.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l6-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: L'erreur est un indice, pas une catastrophe
+  points:
+  - {texte: "Lis le code, il indique la cause", a: "mot:code"}
+  - {texte: "Corrige la cause, pas le symptôme", a: "mot:cause#2"}
+  - {texte: "##### n'est pas une erreur, la colonne est trop étroite", a: "mot:étroite"}
+  voix: >-
+    En clair, une valeur d'erreur est un indice. Le code te dit où chercher la cause. On corrige donc la cause, et non le
+    symptôme. Et attention, une cellule remplie de dièses n'est pas une erreur. La colonne est simplement trop étroite
+    pour afficher le nombre.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l6-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 5
+  largeur_cellule: 240
+  hauteur_cellule: 56
+  etats:
+  - valeurs: &l6v
+      A1: Conseiller
+      B1: Contrats
+      C1: Rendez-vous
+      D1: Transformation
+      A2: Awa
+      B2: '12'
+      C2: '30'
+      A3: Bruno
+      B3: '8'
+      C3: '20'
+      A4: Chloé
+      B4: '15'
+      C4: '25'
+      A5: Daniel
+      B5: '0'
+      C5: '0'
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: "mot:écrit"
+    formule: "=B2/C2"
+    taper: true
+    hl: formule
+  - a: "mot:douze"
+    taper: false
+    hl: null
+    calcul: "Awa : 12 ÷ 30 = 0,4 = 40 %"
+    valeurs: &l6w
+      <<: *l6v
+      D2: 40 %
+      D3: 40 %
+      D4: 60 %
+  - a: "mot:daniel"
+    actif: D5
+    zone_nom: D5
+    formule: "=B5/C5"
+    faux: true
+    calcul: "Daniel : 0 ÷ 0 est impossible"
+    valeurs:
+      <<: *l6w
+      D5: "#DIV/0!"
+  - a: "mot:teste"
+    faux: false
+    formule: '=SI(C5=0;"";B5/C5)'
+    valeurs:
+      <<: *l6w
+      D5: ''
+    resultat: Si C5 = 0, la cellule reste vide
+  voix: >-
+    Voici un premier exemple. Le taux de transformation fictif est le nombre de contrats divisé par le nombre de rendez-vous. En
+    D2, on écrit =B2/C2. Pour Awa, douze divisé par trente font zéro virgule quatre, soit 40 pour cent. Mais Daniel,
+    absent tout le mois, n'a eu aucun rendez-vous. Excel divise par zéro et affiche #DIV/0! La bonne correction teste
+    d'abord le dénominateur. Avec =SI(C5=0;"";B5/C5), la cellule reste vide quand il n'y a aucun rendez-vous.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Une division par zéro
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-determine
+      a: "mot:daniel"
+    - image: john-prof-pouce
+      a: "mot:teste"
+- id: l6-exemple-2
+  type: schema
+  colonnes: 3
+  lignes: 3
+  largeur_cellule: 300
+  hauteur_cellule: 64
+  etats:
+  - valeurs: &l6x
+      A1: Conseiller
+      B1: Primes
+      C1: Bonus 5 %
+      A2: Awa
+      B2: 3600 euros
+      A3: Bruno
+      B3: 2 400 €
+    actif: C2
+    zone_nom: C2
+    formule: "=B2*5%"
+    note: B2 a été tapé comme du texte
+  - a: "mot:valeur"
+    faux: true
+    valeurs:
+      <<: *l6x
+      C2: "#VALEUR!"
+      C3: 120 €
+    calcul: "Bruno : 2 400 × 5 % = 120 €"
+    note: Du texte ne se multiplie pas
+  - a: "mot:retape"
+    faux: false
+    valeurs:
+      <<: *l6x
+      B2: 3 600 €
+      C2: 180 €
+      C3: 120 €
+    calcul: "Awa : 3 600 × 5 % = 180 €"
+    note: Le nombre seul, puis le format monétaire
+    resultat: C2 = 180 €
+  voix: >-
+    Passons au deuxième exemple. En B2, quelqu'un a tapé 3600 euros, en toutes lettres après le nombre. Pour Excel, ce n'est pas un
+    nombre, c'est un texte. La formule =B2*5% renvoie donc #VALEUR! Pour Bruno, la prime est un vrai nombre, et deux mille
+    quatre cents fois cinq pour cent font cent vingt euros. On retape la prime d'Awa comme un nombre seul, puis on applique
+    le format monétaire. Trois mille six cents fois cinq pour cent font alors cent quatre-vingts euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Du texte dans un calcul
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:retape"
+- id: l6-exemple-3
+  type: schema
+  colonnes: 2
+  lignes: 7
+  largeur_cellule: 320
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &l6n
+      A1: Conseiller
+      B1: Contrats
+      A2: Awa
+      B2: '12'
+      A3: Bruno
+      B3: '8'
+      A4: Chloé
+      B4: '15'
+      A5: Daniel
+      B5: '6'
+      A6: Emma
+      B6: '9'
+      A7: Total
+    actif: B7
+    zone_nom: B7
+    formule: "=SOMM(B2:B6)"
+    note: Une lettre manque dans le nom de la fonction
+  - a: "mot:nom"
+    faux: true
+    valeurs:
+      <<: *l6n
+      B7: "#NOM?"
+  - a: "mot:corrige"
+    faux: false
+    formule: "=SOMME(B2:B6)"
+    valeurs:
+      <<: *l6n
+      B7: '50'
+    note: "#REF! · cellule citée supprimée, refaire la référence"
+    resultat: Nom corrigé, total = 50
+  voix: >-
+    Passons au troisième exemple. On a tapé =SOMM(B2:B6), sans le dernier E. Excel ne connaît pas cette fonction et affiche #NOM?
+    On corrige le nom en SOMME, et le total revient à cinquante. Astuce, tape le début du nom et choisis la fonction dans
+    la liste proposée par Excel. Enfin, quand on supprime une ligne ou une colonne citée par une formule, Excel affiche
+    #REF! Il faut alors refaire la référence.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Un nom mal écrit
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:corrige"
+- id: l6-erreur
+  type: schema
+  colonnes: 2
+  lignes: 7
+  largeur_cellule: 320
+  hauteur_cellule: 50
+  etats:
+  - valeurs: *l6n
+    actif: B7
+    zone_nom: B7
+    formule: "=SIERREUR(SOMM(B2:B6);0)"
+    note: SIERREUR(valeur ; valeur si erreur)
+  - a: "mot:zéro"
+    faux: true
+    valeurs:
+      <<: *l6n
+      B7: '0'
+    note: L'erreur de nom est cachée, le total affiche 0
+  - a: "mot:réserve"
+    faux: false
+    formule: "=SOMME(B2:B6)"
+    valeurs:
+      <<: *l6n
+      B7: '50'
+    note: SIERREUR seulement pour une erreur prévue
+    resultat: Corrige d'abord la formule
+  voix: >-
+    Voici maintenant l'erreur fréquente. La fonction SIERREUR renvoie une valeur de secours quand une formule produit une erreur. Elle
+    est pratique, mais elle cache tout. Ici, =SIERREUR(SOMM(B2:B6);0) masque le nom mal écrit, et le total affiche zéro
+    sans alerte. Personne ne voit le problème. On réserve donc SIERREUR aux erreurs prévues, comme un rendez-vous manquant,
+    et on corrige toujours d'abord la formule.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: SIERREUR qui cache tout
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:réserve"
+    bulle: Cause d'abord !
+    a_bulle: "mot:réserve"
+- id: l6-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Chaque code d'erreur indique sa cause
+  points:
+  - {texte: "#DIV/0! zéro · #NOM? nom · #VALEUR! texte · #REF! référence", a: "mot:quatre"}
+  - {texte: "Teste le dénominateur avec SI", a: "mot:dénominateur"}
+  - {texte: "SIERREUR seulement pour une erreur prévue", a: "mot:prévue"}
+  voix: >-
+    Retenons l'essentiel de cette leçon. Les quatre codes d'erreur indiquent leur cause, une division par zéro, un nom inconnu, un texte
+    dans un calcul ou une référence supprimée. Pour éviter une division par zéro, teste d'abord le dénominateur avec la
+    fonction SI. Et n'utilise SIERREUR que pour une erreur prévue.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

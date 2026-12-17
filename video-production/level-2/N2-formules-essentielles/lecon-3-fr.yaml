@@ -1,0 +1,260 @@
+# Excel Niveau 2 — leçon 3 : NB et NBVAL (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+langue: fr
+nom_fichier: actu-basics-n2-lecon-3-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+sequences:
+- id: l3-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Compter des cellules, sans rien additionner
+  points:
+  - {texte: "=NB(plage) compte les cellules qui contiennent un nombre", a: "mot:nb"}
+  - {texte: "=NBVAL(plage) compte les cellules non vides", a: "mot:nbval"}
+  - {texte: "Nombres, dates, textes : NBVAL les compte tous", a: "mot:texte"}
+  voix: Voici d'abord les définitions. La fonction NB compte les cellules d'une plage qui contiennent un nombre. Les dates
+    comptent aussi, car Excel les enregistre comme des nombres. La fonction NBVAL compte les cellules non vides, quel
+    que soit leur contenu. Un nombre, une date ou un texte, NBVAL les compte tous.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l3-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Deux questions différentes
+  points:
+  - {texte: "NB · combien de nombres ?", a: "mot:combien"}
+  - {texte: "NBVAL · combien de cases remplies ?", a: "mot:combien#2"}
+  - {texte: "Cases vides = total des cases − NBVAL", a: "mot:vides"}
+  voix: En clair, ces deux fonctions répondent à deux questions différentes. NB répond à la question, combien de nombres ?
+    NBVAL répond à la question, combien de cases remplies ? Et le nombre de cases vides s'obtient par différence.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l3-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 240
+  hauteur_cellule: 52
+  etats:
+  - valeurs: &l3v
+      A1: Conseiller
+      B1: Contrats
+      C1: Indicateur
+      D1: Résultat
+      A2: Awa
+      B2: '12'
+      A3: Bruno
+      B3: '8'
+      A4: Chloé
+      B4: en congé
+      A5: Daniel
+      B5: '6'
+      A6: Emma
+      A7: Farid
+      B7: '9'
+      C2: Nombres
+      C3: Non vides
+      C4: Vides
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: "mot:écrit"
+    formule: "=NB(B2:B7)"
+    taper: true
+    hl: formule
+  - a: "mot:quatre"
+    taper: false
+    hl: null
+    calcul: "Nombres : 12, 8, 6 et 9, soit 4"
+    valeurs:
+      <<: *l3v
+      D2: '4'
+  - a: "mot:d3"
+    actif: D3
+    zone_nom: D3
+    formule: "=NBVAL(B2:B7)"
+    taper: true
+    hl: formule
+  - a: "mot:cinq"
+    taper: false
+    hl: null
+    calcul: "Non vides : 4 nombres + 1 texte = 5"
+    valeurs:
+      <<: *l3v
+      D2: '4'
+      D3: '5'
+  - a: "mot:six#3"
+    actif: D4
+    zone_nom: D4
+    formule: "=6-D3"
+    calcul: "Vides : 6 − 5 = 1 (Emma)"
+    valeurs:
+      <<: *l3v
+      D2: '4'
+      D3: '5'
+      D4: '1'
+    resultat: NB = 4 · NBVAL = 5 · 1 vide
+  voix: Voici un premier exemple. La plage B2:B7 contient les contrats de six conseillers. En D2, on écrit =NB(B2:B7). Excel
+    compte les nombres douze, huit, six et neuf, soit quatre. Le texte en congé n'est pas un nombre, et la cellule
+    d'Emma est vide. En D3, on écrit =NBVAL(B2:B7). Cette fois, le texte compte aussi, ce qui fait cinq cellules non
+    vides. La plage a six cellules, donc six moins cinq donne une seule cellule vide.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: NB et NBVAL sur la même plage
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:seule"
+- id: l3-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 240
+  hauteur_cellule: 52
+  etats:
+  - valeurs: &l3w
+      <<: *l3v
+      C2: Conseillers
+      C3: Saisis
+      C4: Taux de saisie
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: "mot:écrit"
+    formule: "=NBVAL(A2:A7)"
+    taper: true
+    hl: formule
+  - a: "mot:noms"
+    taper: false
+    hl: null
+    calcul: "Six noms en colonne A, donc 6 conseillers"
+    valeurs:
+      <<: *l3w
+      D2: '6'
+  - a: "mot:d3"
+    actif: D3
+    zone_nom: D3
+    formule: "=NB(B2:B7)"
+    valeurs:
+      <<: *l3w
+      D2: '6'
+      D3: '4'
+  - a: "mot:d4"
+    actif: D4
+    zone_nom: D4
+    formule: "=D3/D2"
+    taper: true
+    hl: formule
+  - a: "mot:divisé"
+    taper: false
+    hl: null
+    calcul: 4 ÷ 6 = 0,666… soit 66,7 %
+    valeurs:
+      <<: *l3w
+      D2: '6'
+      D3: '4'
+      D4: 66,7 %
+    resultat: 4 saisies sur 6 = 66,7 %
+  voix: Passons au deuxième exemple. Combien de conseillers compte l'équipe ? En D2, on écrit =NBVAL(A2:A7). Il y a six noms, donc
+    six conseillers. En D3, la fonction NB compte les ventes saisies en nombre, soit quatre. En D4, on écrit =D3/D2 pour
+    obtenir le taux de saisie. Quatre divisé par six font environ zéro virgule six six sept. Au format pourcentage,
+    Excel affiche 66,7 pour cent.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Un taux de saisie
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:affiche"
+- id: l3-erreur
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 240
+  hauteur_cellule: 52
+  etats:
+  - valeurs: &l3e
+      <<: *l3v
+      B4: '15'
+      B6: '10'
+      B5: "'6"
+      C2: Nombres
+      C3: null
+      C4: null
+    actif: D2
+    zone_nom: D2
+    formule: "=NB(B2:B7)"
+    note: Six ventes saisies… NB devrait donner 6
+  - a: "mot:cinq"
+    faux: true
+    valeurs:
+      <<: *l3e
+      D2: '5'
+    note: "'6 est un texte, aligné à gauche"
+  - a: "mot:convertir"
+    faux: false
+    valeurs:
+      <<: *l3e
+      B5: '6'
+      D2: '6'
+    note: Converti en nombre, il est compté
+    resultat: NB = 6
+  voix: Voici maintenant l'erreur fréquente. Ici, les six ventes sont saisies, mais la fonction NB n'en compte que cinq. Regarde la
+    cellule B5. Le six a été saisi avec une apostrophe, ou importé d'un autre logiciel. C'est donc un texte, aligné à
+    gauche, et NB l'ignore. Il faut le convertir en nombre. Alors NB compte bien six ventes.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Un nombre stocké comme du texte
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-pouce
+      a: "mot:convertir"
+    bulle: Aligné à gauche ?
+    a_bulle: "mot:regarde"
+- id: l3-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: NB compte les nombres, NBVAL les cases remplies
+  points:
+  - {texte: "Les dates comptent comme des nombres", a: "mot:dates"}
+  - {texte: "Cases vides = total − NBVAL", a: "mot:vides"}
+  - {texte: "Un nombre aligné à gauche est peut-être du texte", a: "mot:gauche"}
+  voix: Retenons l'essentiel de cette leçon. NB compte les cellules qui contiennent un nombre, et les dates en font partie. NBVAL compte
+    toutes les cellules non vides. Le nombre de cases vides s'obtient par différence. Et un nombre aligné à gauche est
+    peut-être un texte, que NB ne compte pas.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

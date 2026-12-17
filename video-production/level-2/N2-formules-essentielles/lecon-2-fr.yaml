@@ -1,0 +1,299 @@
+# Excel Niveau 2 — leçon 2 : SOMME, MOYENNE, MIN, MAX (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+langue: fr
+nom_fichier: actu-basics-n2-lecon-2-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+sequences:
+- id: l2-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Une fonction est un calcul prêt à l'emploi
+  points:
+  - {texte: "=SOMME(plage) additionne les nombres", a: "mot:somme"}
+  - {texte: "=MOYENNE(plage) = somme ÷ nombre de valeurs", a: "mot:moyenne"}
+  - {texte: "=MIN(plage) la plus petite, =MAX(plage) la plus grande", a: "mot:min"}
+  voix: Voici d'abord les définitions. Une fonction est un calcul prêt à l'emploi, que l'on appelle par son nom, suivi de ses
+    arguments entre parenthèses. La fonction SOMME additionne toutes les valeurs numériques d'une plage. La fonction
+    MOYENNE divise cette somme par le nombre de valeurs numériques. Enfin, MIN renvoie la plus petite valeur, et MAX
+    la plus grande.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l2-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Une seule formule pour résumer toute une colonne
+  points:
+  - {texte: "Au lieu de =B2+B3+B4+B5+B6", a: "mot:lieu"}
+  - {texte: "on écrit =SOMME(B2:B6)", a: "mot:simplement", gras: true}
+  - {texte: "Plus court, et juste même si on insère une ligne dans la plage", a: "mot:courte"}
+  voix: En clair, au lieu d'additionner les cellules une par une, avec =B2+B3+B4+B5+B6, on écrit simplement
+    =SOMME(B2:B6). La formule est plus courte. Et elle reste juste si l'on insère une ligne au milieu de la plage.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l2-exemple-1
+  type: schema
+  colonnes: 3
+  lignes: 8
+  largeur_cellule: 300
+  hauteur_cellule: 48
+  etats:
+  - valeurs: &l2v
+      A1: Conseiller
+      B1: Contrats
+      C1: Primes
+      A2: Awa
+      B2: '12'
+      C2: 3 600 €
+      A3: Bruno
+      B3: '8'
+      C3: 2 400 €
+      A4: Chloé
+      B4: '15'
+      C4: 4 500 €
+      A5: Daniel
+      B5: '6'
+      C5: 1 800 €
+      A6: Emma
+      B6: '9'
+      C6: 2 700 €
+      A7: Total
+      A8: Moyenne
+    actif: B7
+    zone_nom: B7
+    formule: ''
+  - a: "mot:écrit"
+    formule: "=SOMME(B2:B6)"
+    taper: true
+    hl: formule
+  - a: "mot:douze"
+    taper: false
+    hl: null
+    selection: B2:B6
+    calcul: 12 + 8 + 15 + 6 + 9 = 50
+    valeurs:
+      <<: *l2v
+      B7: '50'
+  - a: "mot:b8"
+    selection: null
+    actif: B8
+    zone_nom: B8
+    formule: "=MOYENNE(B2:B6)"
+    taper: true
+    hl: formule
+  - a: "mot:cinquante#3"
+    taper: false
+    hl: null
+    calcul: 50 ÷ 5 = 10
+    valeurs:
+      <<: *l2v
+      B7: '50'
+      B8: '10'
+  - a: "mot:donc"
+    resultat: 50 contrats · 10 en moyenne
+  voix: Premier exemple, avec les ventes fictives de cinq conseillers d'Actu-Basics Assurance. En B7, on écrit
+    =SOMME(B2:B6). Excel additionne douze, huit, quinze, six et neuf, ce qui fait cinquante contrats. En B8, on écrit
+    =MOYENNE(B2:B6). Les cinq conseillers ont vendu cinquante contrats. Cinquante divisé par cinq font dix. La moyenne
+    est donc de 10 contrats par conseiller.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: SOMME et MOYENNE
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:donc"
+- id: l2-exemple-2
+  type: schema
+  colonnes: 3
+  lignes: 8
+  largeur_cellule: 300
+  hauteur_cellule: 48
+  etats:
+  - valeurs: &l2w
+      <<: *l2v
+      A7: Min
+      A8: Max
+    actif: C7
+    zone_nom: C7
+    formule: ''
+  - a: "mot:écrit"
+    formule: "=MIN(C2:C6)"
+    taper: true
+    hl: formule
+  - a: "mot:daniel"
+    taper: false
+    hl: null
+    calcul: Plus petite prime = 1 800 € (Daniel)
+    valeurs:
+      <<: *l2w
+      C7: 1 800 €
+  - a: "mot:c8"
+    actif: C8
+    zone_nom: C8
+    formule: "=MAX(C2:C6)"
+    taper: true
+    hl: formule
+  - a: "mot:chloé"
+    taper: false
+    hl: null
+    calcul: Plus grande prime = 4 500 € (Chloé)
+    valeurs:
+      <<: *l2w
+      C7: 1 800 €
+      C8: 4 500 €
+  - a: "mot:l'écart"
+    resultat: Écart = 4 500 − 1 800 = 2 700 €
+  voix: Deuxième exemple, sur les primes encaissées. En C7, on écrit =MIN(C2:C6). Excel renvoie 1 800 euros, la prime de
+    Daniel. En C8, on écrit =MAX(C2:C6). Excel renvoie 4 500 euros, la prime de Chloé. L'écart entre la plus grande et la
+    plus petite prime vaut 4 500 moins 1 800, soit 2 700 euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: MIN et MAX
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:l'écart"
+- id: l2-erreur
+  type: schema
+  colonnes: 3
+  lignes: 7
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &l2e
+      <<: *l2v
+      A8: null
+    actif: B7
+    zone_nom: B7
+    formule: ''
+    note: La plage doit couvrir toutes les lignes
+  - a: "mot:écrit"
+    formule: "=SOMME(B2:B5)"
+    taper: true
+    hl: formule
+  - a: "mot:d'emma"
+    taper: false
+    hl: null
+    selection: B2:B5
+    faux: true
+    calcul: 12 + 8 + 15 + 6 = 41
+    valeurs:
+      <<: *l2e
+      B7: '41'
+    note: La ligne 6 d'Emma est oubliée
+  - a: "mot:corrige"
+    faux: false
+    selection: B2:B6
+    formule: "=SOMME(B2:B6)"
+    valeurs:
+      <<: *l2e
+      B7: '50'
+    note: Correction avec la plage complète
+    resultat: =SOMME(B2:B6) donne 50
+  voix: Voici maintenant l'erreur fréquente. En B7, on écrit =SOMME(B2:B5). La plage s'arrête à la ligne 5 et oublie les neuf contrats
+    d'Emma. Excel affiche quarante et un, sans aucun message d'erreur. On corrige la plage en B2:B6, et le total revient
+    à cinquante. Vérifie toujours le cadre de couleur qui entoure la plage.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Une plage trop courte
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:corrige"
+    bulle: Vérifie le cadre !
+    a_bulle: "mot:vérifie"
+- id: l2-piege
+  type: schema
+  colonnes: 3
+  lignes: 7
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &l2p
+      <<: *l2v
+      B5: null
+      A7: Moyenne
+      A8: null
+    actif: B7
+    zone_nom: B7
+    formule: "=MOYENNE(B2:B6)"
+    note: B5 est vide, pas encore saisie
+  - a: "mot:ignore"
+    calcul: (12 + 8 + 15 + 9) ÷ 4 = 44 ÷ 4 = 11
+    valeurs:
+      <<: *l2p
+      B7: '11'
+  - a: "mot:zéro"
+    calcul: (12 + 8 + 15 + 0 + 9) ÷ 5 = 44 ÷ 5 = 8,8
+    valeurs:
+      <<: *l2p
+      B5: '0'
+      B7: '8,8'
+    note: Avec un zéro saisi en B5
+  - a: "mot:retiens"
+    resultat: Cellule vide ignorée, zéro compté
+  voix: Passons à un piège d'examen. Les contrats de Daniel ne sont pas encore saisis, donc la cellule B5 est vide. La
+    fonction MOYENNE ignore les cellules vides. Elle calcule douze plus huit plus quinze plus neuf, soit quarante-quatre,
+    divisé par quatre, ce qui donne onze. Si l'on tape un zéro en B5, le zéro est une vraie valeur. On obtient alors
+    quarante-quatre divisé par cinq, soit huit virgule huit. Retiens bien la règle. Une cellule vide est ignorée, mais
+    un zéro compte.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: PIÈGE D'EXAMEN
+    titre: Cellule vide ou zéro ?
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-pouce
+      a: "mot:retiens"
+    bulle: Vide ≠ zéro
+    a_bulle: "mot:retiens"
+- id: l2-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: SOMME, MOYENNE, MIN et MAX résument une plage
+  points:
+  - {texte: "Une fonction = un nom + des arguments entre parenthèses", a: "mot:nom"}
+  - {texte: "Vérifie que la plage couvre toutes les lignes", a: "mot:vérifie"}
+  - {texte: "MOYENNE ignore les cellules vides, pas les zéros", a: "mot:ignore"}
+  voix: Retenons l'essentiel de cette leçon. Une fonction s'écrit avec son nom, puis ses arguments entre parenthèses. Vérifie toujours
+    que la plage couvre toutes les lignes du tableau. Et souviens-toi que la fonction MOYENNE ignore les cellules vides,
+    mais pas les zéros.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

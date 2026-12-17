@@ -58,6 +58,7 @@ DEBIT_ESTIME = {"fr": 13.5, "en": 14.0}
 ORANGE = (230 / 255, 96 / 255, 0)
 CREME = (245 / 255, 243 / 255, 238 / 255)
 COULEURS_REF = [(0.27, 0.45, 0.85), (0.86, 0.22, 0.22), (0.55, 0.30, 0.78), (0.12, 0.62, 0.32)]  # comme Excel
+REF_PLAGE = r"\$?[A-Z]{1,3}\$?\d{1,4}(?::\$?[A-Z]{1,3}\$?\d{1,4})?"   # B2, $F$1 ou B2:B6
 PERSO_ZONE = (160, 660)          # John à gauche (retour de JG, 15/12/2026) : sa main tendue vise le contenu, à droite
 CONTENU = (700, 1760)            # zone du contenu quand le personnage est là (gardée par les Shorts : x 160 → 1760)
 
@@ -545,6 +546,26 @@ class Montage:
                 ctx.move_to(gx, y + 20)
                 ctx.show_text(line)
                 y += 52
+        # points qui apparaissent un à un, calés sur la voix (Niveau 2, opt-in : « points: [{texte, a}] »)
+        if d.get("points"):
+            y += 24
+            for p in d["points"]:
+                t0 = self.at(s, p.get("a", 0.8))
+                u = ease((lt - t0) / 0.45)
+                set_font(ctx, int(d.get("taille_points", 40)), bold=bool(p.get("gras")))
+                lignes = wrap(ctx, p["texte"], largeur - 56)
+                if u > 0:
+                    col = GOLD if p.get("gras") else TURQ
+                    ctx.set_source_rgba(*col, u)
+                    rrect(ctx, gx + 4 - 30 * (1 - u), y + 2, 20, 20, 4)
+                    ctx.fill()
+                    ctx.set_source_rgba(*(WHITE if p.get("gras") else (0.88, 0.94, 0.97)), u)
+                    yy = y + 22
+                    for line in lignes:
+                        ctx.move_to(gx + 50 + 40 * (1 - u), yy)
+                        ctx.show_text(line)
+                        yy += 52
+                y += 52 * len(lignes) + 14
         ctx.set_source_rgba(*TURQ, a)
         ctx.rectangle(gx - 42, 300, 8, y - 260)
         ctx.fill()
@@ -930,8 +951,8 @@ class Montage:
             formule_vue, curseur = formule, False
         refs = []
         if formule_vue.startswith("="):
-            for m in re.finditer(r"\$?([A-Z]{1,3})\$?(\d{1,4})", formule_vue):
-                r = m.group(1) + m.group(2)
+            for m in re.finditer(REF_PLAGE, formule_vue):     # une plage B2:B6 = un seul cadre (Niveau 2)
+                r = m.group(0).replace("$", "")
                 if r not in refs:
                     refs.append(r)
         couleur_ref = {r: COULEURS_REF[i % len(COULEURS_REF)] for i, r in enumerate(refs)}
@@ -951,10 +972,10 @@ class Montage:
             set_font(ctx, 36, bold=True)
             xx = x + 20
             # références en couleur dans la barre de formule, comme Excel pendant la saisie
-            morceaux = re.split(r"(\$?[A-Z]{1,3}\$?\d{1,4})", value or "") if colore else [value or ""]
+            morceaux = re.split(f"({REF_PLAGE})", value or "") if colore else [value or ""]
             for mo in morceaux:
-                m = re.fullmatch(r"\$?([A-Z]{1,3})\$?(\d{1,4})", mo) if colore else None
-                c = couleur_ref.get(m.group(1) + m.group(2)) if m else None
+                m = re.fullmatch(REF_PLAGE, mo) if colore else None
+                c = couleur_ref.get(mo.replace("$", "")) if m else None
                 if c:
                     c = tuple(min(1.0, v + 0.25) for v in c)
                 ctx.set_source_rgba(*(c or WHITE), a_in)
@@ -1040,7 +1061,7 @@ class Montage:
             ctx.rectangle(xa, ya, xb + cw - xa, yb + ch - ya)
             ctx.fill()
         # cellules dont la valeur vient de changer : éclair doré
-        vals = cur.get("valeurs") or {}
+        vals = {k_: v_ for k_, v_ in (cur.get("valeurs") or {}).items() if v_ is not None}   # null = cellule vide
         anciennes = (prev or {}).get("valeurs") or {}
         if prev is not None and lt - t_cur < 0.8:
             for ref, v in vals.items():
@@ -1061,11 +1082,13 @@ class Montage:
             ctx.show_text(vs)
         # cellules citées par la formule : cadres de couleur, comme Excel
         for r, col in couleur_ref.items():
-            if dans_grille(r):
-                x, y = cell_rect(r)
+            r1, r2 = r.split(":") if ":" in r else (r, r)
+            if dans_grille(r1) and dans_grille(r2):
+                x, y = cell_rect(r1)
+                x2, y2 = cell_rect(r2)
                 ctx.set_source_rgba(*col, a_in)
                 ctx.set_line_width(4)
-                ctx.rectangle(x + 2, y + 2, cw - 4, ch - 4)
+                ctx.rectangle(x + 2, y + 2, x2 + cw - x - 4, y2 + ch - y - 4)
                 ctx.stroke()
         # recopie vers le bas : la sélection s'étire avec la poignée de recopie
         rec = cur.get("recopie")
@@ -1374,6 +1397,8 @@ class Montage:
             p = d.get("perso") or {}
             if p.get("bulle"):
                 ev.append((s.start + self.at(s, p.get("a_bulle", 0.6)), "pop", 0.35))
+            for pt in d.get("points") or []:
+                ev.append((s.start + self.at(s, pt.get("a", 0.8)), "pop", 0.18))
             if d["type"] == "schema":
                 etats = self._etats(s)
                 for i, (te, e) in enumerate(etats[1:], 1):

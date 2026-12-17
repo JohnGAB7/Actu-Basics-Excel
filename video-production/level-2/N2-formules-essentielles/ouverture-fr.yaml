@@ -1,0 +1,76 @@
+# Excel Niveau 2 « Formules essentielles » — ouverture (FR) : seule salutation de la vidéo (DEC-057, DEC-080).
+# Le clip du bureau (DEC-078) est placé avant par assembler.py. Données des exemples fictives.
+langue: fr
+nom_fichier: actu-basics-n2-ouverture-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+sequences:
+- id: n2-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · NIVEAU 2 · COURS COMPLET
+  titre: Excel, les formules essentielles
+  soustitre: 6 leçons, 6 exercices résolus et un projet
+  duree_min: 5
+  fondu: 0
+- id: n2-01-accueil
+  type: carton
+  surtitre: BONJOUR ET BIENVENUE
+  texte: Tout le Niveau 2 d'Excel en une seule vidéo
+  points:
+  - {texte: "Six leçons, avec définitions et exemples résolus", a: "mot:leçons"}
+  - {texte: "Six exercices, du plus simple au type examen", a: "mot:exercices"}
+  - {texte: "Un projet complet pour tout réunir", a: "mot:projet"}
+  voix: Bonjour et bienvenue sur Actu-Basics ! Dans cette vidéo, tu suis tout le Niveau 2 d'Excel, les formules
+    essentielles. Il y a six leçons, puis six exercices entièrement corrigés, et enfin un projet qui réunit tout.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+    bulle: Bienvenue !
+    a_bulle: 0.6
+- id: n2-02-accroche
+  type: schema
+  colonnes: 2
+  lignes: 1
+  largeur_cellule: 300
+  hauteur_cellule: 70
+  etats:
+  - actif: A1
+    zone_nom: A1
+    formule: "=-2^2"
+    note: Que renvoie Excel ? 4 ou −4 ?
+  voix: Commençons par une question d'examen. Dans une cellule, tu tapes la formule =-2^2. Excel affiche-t-il quatre, ou
+    moins quatre ? Garde ta réponse en tête. Dès la première leçon, tu sauras la justifier.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: LA QUESTION D'EXAMEN
+    titre: Un calcul qui piège même les habitués
+    couleur: or
+  perso:
+    image: john-prof-determine
+    bulle: Ta réponse ?
+    a_bulle: 1.0
+- id: n2-03-programme
+  type: carton
+  surtitre: AU PROGRAMME
+  texte: Six leçons, puis les exercices et le projet
+  detail: 1. Opérateurs et priorité · 2. SOMME, MOYENNE, MIN, MAX · 3. NB et NBVAL · 4. SI, ET, OU · 5. Références
+    absolues et recopie · 6. Les erreurs courantes
+  voix: Voici le programme de la vidéo. Tu verras d'abord les opérateurs et la priorité des calculs. Puis les fonctions SOMME,
+    MOYENNE, MIN et MAX, et les fonctions de comptage NB et NBVAL. Viendront ensuite la logique avec SI, ET et OU, les
+    références absolues et la recopie, et enfin les erreurs courantes. Les exemples suivent les ventes d'Actu-Basics
+    Assurance, une entreprise fictive. Les chapitres sont dans la description, alors avance à ton rythme.
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+    bulle: À ton rythme !
+    a_bulle: 1.0

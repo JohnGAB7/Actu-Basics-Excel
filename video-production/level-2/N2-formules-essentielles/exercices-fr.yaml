@@ -1,0 +1,685 @@
+# Excel Niveau 2 — exercices gradués, projet de niveau, résumé et clôture (FR).
+# DEC-058 : énoncé complet à l'écran d'abord (colonnes de réponse vides), puis la correction ne complète que la partie
+# manquante. Tous les nombres sont recalculés dans verifier.py. Données fictives (entreprise fictive Actu-Basics Assurance).
+langue: fr
+nom_fichier: actu-basics-n2-exercices-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+sequences:
+- id: ex-00-titre
+  type: chapitre
+  numero: 7
+  etapes: ['1', '2', '3', '4', '5', '6', EX]
+  surtitre: DERNIÈRE ÉTAPE
+  titre: Exercices et projet de niveau
+  detail: Six exercices du plus simple au type examen, puis un projet complet
+  duree_min: 4
+  fondu: 0
+  son: jingle
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+- id: ex-00-methode
+  type: carton
+  surtitre: MÉTHODE
+  texte: Lis l'énoncé, mets pause, cherche, puis compare
+  detail: Six exercices gradués, puis le projet du Niveau 2. Toutes les données sont fictives.
+  voix: Place maintenant aux exercices. Il y en a six, du plus simple au type examen, puis un projet qui reprend tout le niveau.
+    Pour chacun, lis l'énoncé, mets la vidéo en pause et cherche avant de regarder la correction.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-neutre
+# ---------------------------------------------------------------- exercice 1 : priorité
+- id: ex-01-enonce
+  type: schema
+  colonnes: 2
+  lignes: 2
+  largeur_cellule: 300
+  hauteur_cellule: 66
+  etats:
+  - valeurs: {A1: '=10-4/2*3', A2: '=(10-4)/2*3'}
+    actif: B1
+    zone_nom: B1
+    formule: ''
+    note: Que renvoie chaque formule ?
+  voix: Premier exercice, pour t'échauffer. Que renvoie la formule =10-4/2*3 ? Et la formule =(10-4)/2*3 ? Mets la vidéo
+    en pause et cherche.
+  apres: 5
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 1 · ÉCHAUFFEMENT
+    titre: Opérateurs et priorité
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: "mot:pause"
+- id: ex-01-correction
+  type: schema
+  colonnes: 2
+  lignes: 2
+  largeur_cellule: 300
+  hauteur_cellule: 66
+  fondu: 0
+  etats:
+  - valeurs: &e1
+      A1: '=10-4/2*3'
+      A2: '=(10-4)/2*3'
+    actif: B1
+    zone_nom: B1
+    formule: ''
+  - a: "mot:divise"
+    calcul: "4 ÷ 2 = 2   puis   2 × 3 = 6"
+  - a: "mot:dix"
+    calcul: 10 − 6 = 4
+    valeurs: {<<: *e1, B1: '4'}
+  - a: "mot:parenthèses"
+    actif: B2
+    zone_nom: B2
+    calcul: "(10 − 4) = 6   puis   6 ÷ 2 = 3"
+  - a: "mot:gauche"
+    calcul: 3 × 3 = 9
+    valeurs: {<<: *e1, B1: '4', B2: '9'}
+    resultat: 4 puis 9
+  voix: Voici maintenant la correction. Dans la première formule, la division et la multiplication passent avant la soustraction.
+    Excel divise quatre par deux, ce qui fait deux, puis multiplie par trois, ce qui fait six. Enfin, dix moins six font
+    quatre. Dans la seconde, les parenthèses passent d'abord, et dix moins quatre font six. Puis Excel va de gauche à
+    droite. Six divisé par deux font trois, et trois fois trois font neuf.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCICE 1
+    titre: Correction · priorité des opérateurs
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:gauche"
+# ---------------------------------------------------------------- exercice 2 : SOMME, MOYENNE, MIN, MAX
+- id: ex-02-enonce
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 240
+  hauteur_cellule: 54
+  etats:
+  - valeurs: &e2
+      A1: Semaine
+      B1: Contrats
+      C1: Sur B2:B6
+      D1: Résultat
+      A2: S1
+      B2: '14'
+      A3: S2
+      B3: '9'
+      A4: S3
+      A5: S4
+      B5: '11'
+      A6: S5
+      B6: '6'
+      C2: SOMME
+      C3: MOYENNE
+      C4: MIN
+      C5: MAX
+    actif: D2
+    zone_nom: D2
+    formule: ''
+    note: B4 est vide. Complète la colonne D.
+  voix: Passons au deuxième exercice. La cellule B4 est vide, car la semaine 3 n'est pas encore saisie. Que renvoient SOMME, MOYENNE,
+    MIN et MAX sur la plage B2:B6 ? Mets la vidéo en pause et cherche.
+  apres: 6
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 2
+    titre: SOMME, MOYENNE, MIN et MAX
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: "mot:pause"
+- id: ex-02-correction
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 240
+  hauteur_cellule: 54
+  fondu: 0
+  etats:
+  - valeurs: *e2
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: "mot:quatorze"
+    calcul: 14 + 9 + 11 + 6 = 40
+    valeurs: {<<: *e2, D2: '40'}
+  - a: "mot:quatre"
+    actif: D3
+    zone_nom: D3
+    calcul: "40 ÷ 4 = 10   (la case vide est ignorée)"
+    valeurs: {<<: *e2, D2: '40', D3: '10'}
+  - a: "mot:min"
+    actif: D5
+    zone_nom: D5
+    valeurs: {<<: *e2, D2: '40', D3: '10', D4: '6', D5: '14'}
+  - a: "mot:huit"
+    faux: true
+    note: "Piège : diviser par 5 donnerait 8"
+  - a: "mot:zéro"
+    faux: false
+    note: Un zéro saisi en B4 donnerait MIN = 0
+    resultat: 40 · 10 · 6 · 14
+  voix: Voici maintenant la correction. La somme vaut quatorze plus neuf plus onze plus six, soit quarante. La moyenne ignore la case
+    vide. Elle divise donc quarante par quatre, et non par cinq, ce qui donne dix. MIN renvoie six, et MAX renvoie
+    quatorze. Diviser par cinq aurait donné huit, ce qui est faux. Et si l'on avait saisi un zéro en B4, MIN aurait
+    renvoyé zéro.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCICE 2
+    titre: Correction · la case vide est ignorée
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-determine
+      a: "mot:huit"
+    - image: john-prof-pouce
+      a: "mot:zéro"
+# ---------------------------------------------------------------- exercice 3 : NB, NBVAL
+- id: ex-03-enonce
+  type: schema
+  colonnes: 3
+  lignes: 7
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &e3
+      A1: Agence
+      B1: Contrats
+      A2: Nord
+      B2: '25'
+      A3: Sud
+      B3: n.c.
+      A4: Est
+      B4: '18'
+      A5: Ouest
+      A6: Centre
+      B6: '30'
+      A7: Port
+      B7: "'12"
+      C2: =NB(B2:B7)
+      C4: =NBVAL(B2:B7)
+    actif: C3
+    zone_nom: C3
+    formule: ''
+    note: Que renvoient NB et NBVAL ?
+  voix: Passons au troisième exercice. La plage B2:B7 contient des nombres, un texte qui signifie non communiqué, une case vide et un
+    douze saisi avec une apostrophe. Que renvoient =NB(B2:B7) et =NBVAL(B2:B7) ? Mets la vidéo en pause et cherche.
+  apres: 6
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 3
+    titre: NB et NBVAL
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: "mot:pause"
+- id: ex-03-correction
+  type: schema
+  colonnes: 3
+  lignes: 7
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs: *e3
+    actif: C3
+    zone_nom: C3
+    formule: ''
+  - a: "mot:vingt-cinq"
+    calcul: "Nombres : 25, 18 et 30, soit NB = 3"
+    valeurs: {<<: *e3, C3: '3'}
+  - a: "mot:apostrophe"
+    faux: true
+    note: "'12 est un texte, NB l'ignore"
+  - a: "mot:remplies"
+    faux: false
+    actif: C5
+    zone_nom: C5
+    calcul: "Remplies : 6 − 1 vide = 5, soit NBVAL = 5"
+    valeurs: {<<: *e3, C3: '3', C5: '5'}
+    resultat: NB = 3 · NBVAL = 5
+  voix: Voici maintenant la correction. NB ne compte que les vrais nombres, vingt-cinq, dix-huit et trente, soit trois. Le douze
+    saisi avec une apostrophe est un texte, il n'est donc pas compté. NBVAL compte toutes les cases remplies. Six cases
+    moins une vide, cela fait cinq.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCICE 3
+    titre: Correction · nombres ou cases remplies
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:remplies"
+# ---------------------------------------------------------------- exercice 4 : SI, ET, OU
+- id: ex-04-enonce
+  type: schema
+  colonnes: 5
+  lignes: 4
+  largeur_cellule: 196
+  hauteur_cellule: 60
+  etats:
+  - valeurs: &e4
+      A1: Conseiller
+      B1: Contrats
+      C1: Primes
+      D1: Avec ET
+      E1: Avec OU
+      A2: Gaël
+      B2: '12'
+      C2: 3 600 €
+      A3: Hana
+      B3: '10'
+      C3: 2 950 €
+      A4: Ilan
+      B4: '7'
+      C4: 2 100 €
+    actif: D2
+    zone_nom: D2
+    formule: '=SI(ET(B2>=10;C2>=3000);"Bonus";"Non")'
+    note: Complète D2:D4, puis E2:E4 avec OU à la place de ET
+  voix: Passons au quatrième exercice. En D2, on écrit =SI(ET(B2>=10;C2>=3000);"Bonus";"Non"), puis on recopie jusqu'en D4. Que
+    renvoie la formule pour chaque conseiller ? Et que renvoie-t-elle si l'on remplace ET par OU ? Mets la vidéo en
+    pause et cherche.
+  apres: 7
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 4
+    titre: SI, ET et OU
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: "mot:pause"
+- id: ex-04-correction
+  type: schema
+  colonnes: 5
+  lignes: 4
+  largeur_cellule: 196
+  hauteur_cellule: 60
+  fondu: 0
+  etats:
+  - valeurs: *e4
+    actif: D2
+    zone_nom: D2
+    formule: '=SI(ET(B2>=10;C2>=3000);"Bonus";"Non")'
+  - a: "mot:gaël"
+    calcul: "Gaël : 12 ≥ 10 et 3 600 ≥ 3 000, donc Bonus"
+    valeurs: {<<: *e4, D2: Bonus}
+  - a: "mot:hana"
+    calcul: "Hana : 10 ≥ 10, mais 2 950 < 3 000, donc Non"
+    valeurs: {<<: *e4, D2: Bonus, D3: Non, D4: Non}
+  - a: "mot:ou"
+    actif: E3
+    zone_nom: E3
+    formule: '=SI(OU(B3>=10;C3>=3000);"Bonus";"Non")'
+    calcul: "Avec OU, Hana obtient Bonus, Ilan reste à Non"
+    valeurs: {<<: *e4, D2: Bonus, D3: Non, D4: Non, E2: Bonus, E3: Bonus, E4: Non}
+    resultat: "ET : Bonus, Non, Non  ·  OU : Bonus, Bonus, Non"
+  voix: Voici maintenant la correction. Pour Gaël, les deux tests sont vrais, donc ET renvoie VRAI et la formule affiche Bonus. Pour
+    Hana, dix est bien supérieur ou égal à dix, mais deux mille neuf cent cinquante est inférieur à trois mille. Un test
+    est faux, donc la formule affiche Non. Ilan échoue aux deux tests. Avec OU, un seul test vrai suffit. Hana obtient
+    donc Bonus, et Ilan reste à Non.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCICE 4
+    titre: Correction · toutes ou au moins une
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:ou"
+# ---------------------------------------------------------------- exercice 5 : références mixtes (type examen)
+- id: ex-05-enonce
+  type: schema
+  colonnes: 3
+  lignes: 3
+  largeur_cellule: 300
+  hauteur_cellule: 66
+  etats:
+  - valeurs: &e5
+      A1: Prime \ Taux
+      B1: 2 %
+      C1: 3 %
+      A2: 1 000 €
+      A3: 2 500 €
+    actif: B2
+    zone_nom: B2
+    formule: ''
+    note: Une formule en B2, recopiée dans B2:C3. Laquelle ? Quels résultats ?
+  voix: Cinquième exercice, de type examen. On veut remplir le tableau B2:C3 avec une seule formule écrite en B2, puis
+    recopiée à droite et vers le bas. Chaque case vaut la prime de la ligne fois le taux de la colonne. Quelle formule
+    écrire en B2, et quels résultats obtient-on ? Mets la vidéo en pause et cherche.
+  apres: 7
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 5 · TYPE EXAMEN
+    titre: Références mixtes
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: "mot:pause"
+- id: ex-05-correction
+  type: schema
+  colonnes: 3
+  lignes: 3
+  largeur_cellule: 300
+  hauteur_cellule: 66
+  fondu: 0
+  etats:
+  - valeurs: *e5
+    actif: B2
+    zone_nom: B2
+    formule: ''
+  - a: "mot:écrit"
+    formule: "=$A2*B$1"
+    taper: true
+    hl: formule
+  - a: "mot:vingt"
+    taper: false
+    hl: null
+    calcul: "1 000 × 2 % = 20   ·   1 000 × 3 % = 30"
+    valeurs: {<<: *e5, B2: 20 €, C2: 30 €}
+  - a: "mot:cinquante"
+    recopie: B2:B3
+    calcul: "2 500 × 2 % = 50   ·   2 500 × 3 % = 75"
+    valeurs: {<<: *e5, B2: 20 €, C2: 30 €, B3: 50 €, C3: 75 €}
+  - a: "mot:c2"
+    recopie: null
+    faux: true
+    note: "Avec =A2*B1, C2 deviendrait =B2*C1"
+  - a: "mot:faut"
+    faux: false
+    actif: C3
+    zone_nom: C3
+    formule: "=$A3*C$1"
+    note: "En C3 : =$A3*C$1"
+    resultat: 20 · 30 · 50 · 75 €
+  voix: Voici maintenant la correction. En B2, on écrit =$A2*B$1. Le dollar devant A garde la colonne des primes, et le dollar
+    devant 1 garde la ligne des taux. Mille fois deux pour cent font vingt euros, et mille fois trois pour cent font
+    trente euros. Deux mille cinq cents fois deux pour cent font cinquante euros, et fois trois pour cent, soixante-quinze
+    euros. Sans les dollars, la formule recopiée en C2 deviendrait =B2*C1, ce qui est faux. Il faut donc les deux
+    références mixtes.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCICE 5
+    titre: Correction · références mixtes
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-determine
+      a: "mot:c2"
+    - image: john-prof-pouce
+      a: "mot:faut"
+# ---------------------------------------------------------------- exercice 6 : diagnostic des erreurs (type examen)
+- id: ex-06-enonce
+  type: carton
+  surtitre: EXERCICE 6 · TYPE EXAMEN · LES ERREURS
+  texte: Quelle erreur affiche chaque cellule, et pourquoi ?
+  points:
+  - {texte: "1.  =B2/C2, avec C2 vide", a: 0.6}
+  - {texte: "2.  =MOYENE(B2:B6)", a: 0.9}
+  - {texte: "3.  =B2+C2, avec C2 qui contient n.c.", a: 1.2}
+  - {texte: "4.  1 234 567 dans une colonne très étroite", a: 1.5}
+  compte_a_rebours: true
+  voix: Sixième et dernier exercice, de type examen. Pour chacune des quatre situations à l'écran, quelle valeur
+    d'erreur affiche Excel, et pourquoi ? Mets la vidéo en pause et cherche.
+  apres: 8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: "mot:pause"
+- id: ex-06-correction
+  type: carton
+  surtitre: CORRECTION
+  texte: Le code donne la cause
+  points:
+  - {texte: "1.  #DIV/0!  · division par une cellule vide", a: "mot:première"}
+  - {texte: "2.  #NOM?  · fonction inconnue, il manque un N", a: "mot:deuxième"}
+  - {texte: "3.  #VALEUR!  · du texte dans une addition", a: "mot:troisième"}
+  - {texte: "4.  #####  · pas une erreur, élargis la colonne", a: "mot:quatrième", gras: true}
+  voix: >-
+    Voici maintenant la correction. La première cellule divise par une cellule vide, comptée comme zéro. Excel affiche alors l'erreur #DIV/0!
+    La deuxième contient un nom de fonction mal écrit, car il manque un N à MOYENNE. Excel affiche alors l'erreur #NOM? La troisième
+    additionne un nombre et un texte. Excel affiche alors l'erreur #VALEUR! Enfin, la quatrième n'est pas une erreur. La colonne est
+    trop étroite, et il suffit de l'élargir.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+    bulle: Bien joué !
+    a_bulle: "mot:enfin"
+# ---------------------------------------------------------------- projet de niveau
+- id: ex-07-projet-enonce
+  type: schema
+  colonnes: 5
+  lignes: 8
+  largeur_cellule: 196
+  hauteur_cellule: 48
+  etats:
+  - valeurs: &p0
+      A1: Conseiller
+      B1: Contrats
+      C1: Primes
+      D1: Atteint
+      E1: Part
+      A2: Gaël
+      B2: '11'
+      C2: 3 300 €
+      A3: Hana
+      B3: '7'
+      C3: 2 100 €
+      A4: Ilan
+      B4: '14'
+      C4: 4 200 €
+      A5: Jade
+      B5: '10'
+      C5: 3 000 €
+      A6: Kofi
+      B6: '8'
+      C6: 2 400 €
+      A7: Total
+      A8: Objectif
+      B8: '10'
+    actif: B7
+    zone_nom: B7
+    formule: ''
+    note: Totaux, objectif atteint (1 ou 0), part des primes, nombre d'objectifs atteints
+  voix: Place au projet du Niveau 2, un tableau de suivi fictif pour l'équipe Sud d'Actu-Basics Assurance. L'objectif,
+    dix contrats, est en B8. Calcule d'abord les totaux de la ligne 7. Puis, en colonne D, affiche 1 si l'objectif est
+    atteint, et 0 sinon. En colonne E, calcule la part de chaque conseiller dans le total des primes. Enfin, combien de
+    conseillers atteignent l'objectif ? Écris des formules que l'on peut recopier. Mets la vidéo en pause et lance-toi.
+  apres: 8
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: PROJET DU NIVEAU 2
+    titre: Le tableau de suivi de l'équipe Sud
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: À toi !
+    a_bulle: "mot:pause"
+- id: ex-07-projet-correction
+  type: schema
+  colonnes: 5
+  lignes: 8
+  largeur_cellule: 196
+  hauteur_cellule: 48
+  fondu: 0
+  etats:
+  - valeurs: *p0
+    actif: B7
+    zone_nom: B7
+    formule: ''
+  - a: "mot:b7"
+    formule: "=SOMME(B2:B6)"
+    calcul: "Contrats : 11 + 7 + 14 + 10 + 8 = 50  ·  primes : 15 000 €"
+    valeurs: &p1 {<<: *p0, B7: '50', C7: 15 000 €}
+  - a: "mot:d2"
+    actif: D2
+    zone_nom: D2
+    formule: "=SI(B2>=$B$8;1;0)"
+    recopie: D2:D6
+    valeurs: &p2 {<<: *p1, D2: '1', D3: '0', D4: '1', D5: '1', D6: '0'}
+  - a: "mot:jade"
+    recopie: null
+    actif: D5
+    zone_nom: D5
+    formule: "=SI(B5>=$B$8;1;0)"
+    calcul: "Jade : 10 ≥ 10, donc 1 (frontière incluse)"
+  - a: "mot:e2"
+    actif: E2
+    zone_nom: E2
+    formule: "=C2/$C$7"
+    recopie: E2:E6
+    calcul: "Gaël : 3 300 ÷ 15 000 = 22 %"
+    valeurs: &p3 {<<: *p2, E2: 22 %, E3: 14 %, E4: 28 %, E5: 20 %, E6: 16 %}
+  - a: "mot:trois#3"
+    recopie: null
+    actif: D7
+    zone_nom: D7
+    formule: "=SOMME(D2:D6)"
+    valeurs: {<<: *p3, D7: '3', E7: 100 %}
+    resultat: 50 contrats · 15 000 € · 3 objectifs atteints
+  voix: Voici maintenant la correction. En B7, on écrit =SOMME(B2:B6). Onze plus sept plus quatorze plus dix plus huit font cinquante
+    contrats, et de la même façon, les primes totalisent 15 000 euros. En D2, on écrit =SI(B2>=$B$8;1;0), puis on
+    recopie. Le dollar garde l'objectif fixe en B8. Attention à Jade, qui a exactement dix contrats. Avec supérieur ou
+    égal, elle atteint bien l'objectif. En E2, on écrit =C2/$C$7. Trois mille trois cents divisé par quinze mille font
+    22 pour cent, et les cinq parts font bien cent pour cent. Enfin, la somme de la colonne D donne trois objectifs
+    atteints.
+  apres: 2.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: PROJET DU NIVEAU 2
+    titre: Correction complète
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-determine
+      a: "mot:jade"
+    - image: john-prof-pouce
+      a: "mot:trois#3"
+    bulle: Projet réussi !
+    a_bulle: "mot:trois#3"
+# ---------------------------------------------------------------- clôture (DEC-057, DEC-029, résumé)
+- id: ex-90-resume
+  type: carton
+  surtitre: RÉSUMÉ DU NIVEAU 2
+  texte: Ce qu'il faut retenir
+  points:
+  - {texte: "Priorité : ( ), ^, × et /, + et −", a: "mot:parenthèses"}
+  - {texte: "SOMME, MOYENNE, MIN, MAX · NB et NBVAL", a: "mot:somme"}
+  - {texte: "SI teste, ET exige tout, OU une seule condition", a: "mot:si"}
+  - {texte: "$ fixe ce qui ne doit pas bouger à la recopie", a: "mot:dollar"}
+  - {texte: "Chaque code d'erreur indique sa cause", a: "mot:code"}
+  voix: Résumons le Niveau 2. Excel calcule d'abord les parenthèses, puis les puissances, puis les multiplications et
+    les divisions, et enfin les additions et les soustractions. SOMME, MOYENNE, MIN et MAX résument une plage, tandis que
+    NB et NBVAL comptent ses cellules. La fonction SI teste une condition, ET les exige toutes, et OU en demande une
+    seule. Le dollar fixe ce qui ne doit pas bouger quand on recopie. Enfin, chaque code d'erreur indique sa cause.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre
+- id: ex-91-action
+  type: carton
+  surtitre: À TOI DE JOUER
+  texte: Combien d'exercices as-tu réussis sur six ?
+  detail: Réponds en commentaire · clique sur j'aime · partage la vidéo · abonne-toi
+  voix: Si cette vidéo t'a aidé, clique sur j'aime, partage-la et abonne-toi. Et dis-moi en commentaire combien
+    d'exercices tu as réussis sur six, et si tu as réussi le projet du premier coup !
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-joie
+    bulle: Ton score ?
+    a_bulle: 1.0
+- id: ex-92-suite
+  type: carton
+  surtitre: LA SUITE
+  texte: 'Niveau 3 : Analyse de données'
+  detail: Trier, filtrer, tableaux structurés, mise en forme conditionnelle et graphiques. Bientôt sur la chaîne.
+  voix: La suite, ce sera le Niveau 3, Analyse de données. Tu y apprendras à trier, filtrer et mettre en valeur tes
+    données, et à construire des graphiques qui parlent.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+- id: ex-93-merci
+  type: carton
+  surtitre: MERCI
+  texte: Bravo, tu as terminé le Niveau 2 !
+  detail: Parcours Excel · Actu-Basics
+  voix: Merci d'avoir suivi tout le Niveau 2. Bravo pour ton travail, et à très bientôt sur Actu-Basics !
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+    bulle: À bientôt !
+    a_bulle: 1.0
+- id: ex-99-fin
+  type: fin
+  texte: Merci et à bientôt !
+  lien: Actu-Basics Excel · Niveau 2 · Formules essentielles
+  mentions:
+  - 'Données fictives · Actu-Basics Assurance est une entreprise fictive'
+  duree_min: 6

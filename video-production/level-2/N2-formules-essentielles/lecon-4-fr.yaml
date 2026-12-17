@@ -1,0 +1,338 @@
+# Excel Niveau 2 — leçon 4 : SI, ET, OU (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+langue: fr
+nom_fichier: actu-basics-n2-lecon-4-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+sequences:
+- id: l4-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: =SI(test ; valeur si vrai ; valeur si faux)
+  points:
+  - {texte: "Un test logique renvoie VRAI ou FAUX", a: "mot:test"}
+  - {texte: "Comparaisons :   =   <>   <   >   <=   >=", a: "mot:comparaison"}
+  - {texte: "Le texte d'une réponse s'écrit entre guillemets", a: "mot:guillemets"}
+  voix: Voici d'abord la définition. La fonction SI effectue un test logique, puis renvoie une valeur si le test est vrai, et une
+    autre valeur s'il est faux. Un test logique est une comparaison, qui renvoie VRAI ou FAUX. On compare avec égal,
+    différent, inférieur, supérieur, inférieur ou égal, et supérieur ou égal. Les séparateurs sont des points-virgules
+    dans Excel en français. Et une réponse en texte s'écrit toujours entre guillemets.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l4-et-ou
+  type: carton
+  surtitre: DÉFINITION · ET, OU
+  texte: Combiner plusieurs tests
+  points:
+  - {texte: "=ET(test1 ; test2) renvoie VRAI si tous les tests sont vrais", a: "mot:tous"}
+  - {texte: "=OU(test1 ; test2) renvoie VRAI si au moins un test est vrai", a: "mot:moins"}
+  - {texte: "On les place dans le test de SI", a: "mot:place"}
+  voix: Pour combiner plusieurs conditions, on utilise ET et OU. La fonction ET renvoie VRAI seulement si tous les tests
+    sont vrais. La fonction OU renvoie VRAI dès qu'au moins un test est vrai. On les place ensuite dans le test de la
+    fonction SI.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-cahier
+- id: l4-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: SI, c'est un aiguillage
+  points:
+  - {texte: "Si la condition est remplie, on prend la première voie", a: "mot:remplie"}
+  - {texte: "Sinon, on prend la seconde", a: "mot:sinon"}
+  voix: En clair, la fonction SI est un aiguillage. Si la condition est remplie, Excel prend la première voie. Sinon, il
+    prend la seconde. C'est exactement une phrase comme, si tu as vendu au moins dix contrats, alors objectif atteint.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-neutre
+- id: l4-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 240
+  hauteur_cellule: 54
+  etats:
+  - valeurs: &l4v
+      A1: Conseiller
+      B1: Contrats
+      C1: Primes
+      D1: Objectif
+      A2: Awa
+      B2: '12'
+      C2: 3 600 €
+      A3: Bruno
+      B3: '8'
+      C3: 2 400 €
+      A4: Chloé
+      B4: '15'
+      C4: 4 500 €
+      A5: Daniel
+      B5: '6'
+      C5: 1 800 €
+      A6: Emma
+      B6: '9'
+      C6: 2 700 €
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: "mot:écrit"
+    formule: '=SI(B2>=10;"Atteint";"Relancer")'
+    taper: true
+    hl: formule
+  - a: "mot:vrai"
+    taper: false
+    hl: null
+    calcul: "Awa : 12 ≥ 10 est VRAI, donc Atteint"
+    valeurs:
+      <<: *l4v
+      D2: Atteint
+  - a: "mot:recopie"
+    recopie: D2:D6
+    calcul: "Bruno : 8 ≥ 10 est FAUX, donc Relancer"
+    valeurs: &l4r
+      <<: *l4v
+      D2: Atteint
+      D3: Relancer
+      D4: Atteint
+      D5: Relancer
+      D6: Relancer
+  - a: "mot:deux"
+    recopie: null
+    resultat: 2 objectifs atteints sur 5
+  voix: Voici un premier exemple. L'objectif fictif est de dix contrats. En D2, on écrit =SI(B2>=10;"Atteint";"Relancer"). Pour
+    Awa, douze est supérieur ou égal à dix. Le test est vrai, donc Excel affiche Atteint. On recopie la formule vers le
+    bas. Pour Bruno, huit n'atteint pas dix, le test est faux, donc Excel affiche Relancer. Au total, deux conseillers
+    sur cinq atteignent l'objectif.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Objectif atteint ?
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:deux"
+- id: l4-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 240
+  hauteur_cellule: 54
+  etats:
+  - valeurs: &l4b
+      <<: *l4v
+      D1: Bonus
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: "mot:écrit"
+    formule: "=SI(B2>=10;C2*5%;0)"
+    taper: true
+    hl: formule
+  - a: "mot:quatre-vingts"
+    taper: false
+    hl: null
+    calcul: "Awa : 3 600 × 5 % = 180 €"
+    valeurs:
+      <<: *l4b
+      D2: 180 €
+  - a: "mot:recopiant"
+    recopie: D2:D6
+    calcul: "Chloé : 4 500 × 5 % = 225 €"
+    valeurs:
+      <<: *l4b
+      D2: 180 €
+      D3: 0 €
+      D4: 225 €
+      D5: 0 €
+      D6: 0 €
+  - a: "mot:autres"
+    recopie: null
+    calcul: Les trois autres reçoivent 0 €
+    resultat: Bonus versés = 180 + 225 = 405 €
+  voix: Passons au deuxième exemple. Le résultat de SI peut être un calcul. On accorde un bonus fictif de 5 pour cent des primes aux
+    conseillers qui atteignent l'objectif. En D2, on écrit =SI(B2>=10;C2*5%;0). Pour Awa, trois mille six cents fois
+    cinq pour cent font cent quatre-vingts euros. En recopiant, Chloé obtient quatre mille cinq cents fois cinq pour cent,
+    soit deux cent vingt-cinq euros. Les autres reçoivent zéro. Les bonus versés totalisent 405 euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Un bonus calculé
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:totalisent"
+- id: l4-exemple-3
+  type: schema
+  colonnes: 5
+  lignes: 4
+  largeur_cellule: 196
+  hauteur_cellule: 60
+  etats:
+  - valeurs: &l4c
+      A1: Conseiller
+      B1: Contrats
+      C1: Primes
+      D1: ET
+      E1: OU
+      A2: Awa
+      B2: '12'
+      C2: 3 600 €
+      A3: Bruno
+      B3: '8'
+      C3: 2 400 €
+      A4: Chloé
+      B4: '15'
+      C4: 4 500 €
+    actif: D2
+    zone_nom: D2
+    formule: ''
+    note: "Conditions : au moins 10 contrats, au moins 4 000 € de primes"
+  - a: "mot:écrit"
+    formule: "=ET(B2>=10;C2>=4000)"
+    taper: true
+    hl: formule
+  - a: "mot:awa"
+    taper: false
+    hl: null
+    calcul: "Awa : VRAI et FAUX, donc ET = FAUX"
+    valeurs:
+      <<: *l4c
+      D2: FAUX
+      D3: FAUX
+      D4: VRAI
+  - a: "mot:e2"
+    actif: E2
+    zone_nom: E2
+    formule: "=OU(B2>=10;C2>=4000)"
+    taper: true
+    hl: formule
+  - a: "mot:suffit"
+    taper: false
+    hl: null
+    calcul: "Awa : VRAI ou FAUX, donc OU = VRAI"
+    valeurs:
+      <<: *l4c
+      D2: FAUX
+      D3: FAUX
+      D4: VRAI
+      E2: VRAI
+      E3: FAUX
+      E4: VRAI
+  - a: "mot:bruno"
+    resultat: Bruno échoue aux deux tests
+  voix: Passons au troisième exemple, avec deux conditions. Au moins dix contrats, et au moins 4 000 euros de primes. En D2, on écrit
+    =ET(B2>=10;C2>=4000). Pour Awa, le premier test est vrai, mais le second est faux, car trois mille six cents est
+    inférieur à quatre mille. ET renvoie donc FAUX. Seule Chloé remplit les deux conditions. En E2, on écrit
+    =OU(B2>=10;C2>=4000). Pour Awa, un seul test vrai suffit, donc OU renvoie VRAI. Bruno, lui, échoue aux deux tests.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: ET et OU
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:bruno"
+- id: l4-erreur
+  type: schema
+  colonnes: 4
+  lignes: 2
+  largeur_cellule: 240
+  hauteur_cellule: 66
+  etats:
+  - valeurs: &l4e
+      A1: Conseiller
+      B1: Contrats
+      C1: Primes
+      D1: Objectif
+      A2: Farid
+      B2: '10'
+      C2: 3 000 €
+    actif: D2
+    zone_nom: D2
+    formule: ''
+    note: "Objectif : au moins 10 contrats"
+  - a: "mot:écrit"
+    formule: '=SI(B2>10;"Atteint";"Relancer")'
+    taper: true
+    hl: formule
+  - a: "mot:faux"
+    taper: false
+    hl: null
+    faux: true
+    calcul: 10 > 10 est FAUX
+    valeurs:
+      <<: *l4e
+      D2: Relancer
+    note: Au moins 10 se traduit par >=
+  - a: "mot:correction"
+    faux: false
+    formule: '=SI(B2>=10;"Atteint";"Relancer")'
+    calcul: 10 ≥ 10 est VRAI
+    valeurs:
+      <<: *l4e
+      D2: Atteint
+    note: "Et sans guillemets, Excel affiche alors l'erreur #NOM?"
+    resultat: Au moins = >=   ·   texte entre guillemets
+  voix: >-
+    Voici maintenant l'erreur fréquente. Farid a vendu exactement dix contrats, et l'objectif est d'au moins dix. Si l'on écrit
+    =SI(B2>10;"Atteint";"Relancer"), le test dix strictement supérieur à dix est faux. Farid est donc noté Relancer, à
+    tort. La correction consiste à écrire supérieur ou égal. Autre piège, si tu oublies les guillemets autour d'un texte,
+    Excel affiche l'erreur #NOM?
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: La frontière et les guillemets
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:correction"
+    bulle: Au moins = >=
+    a_bulle: "mot:correction"
+- id: l4-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: SI teste, puis choisit entre deux réponses
+  points:
+  - {texte: "ET : toutes les conditions · OU : au moins une", a: "mot:toutes"}
+  - {texte: "« Au moins » s'écrit >=, « plus de » s'écrit >", a: "mot:moins"}
+  - {texte: "Texte entre guillemets, sinon #NOM?", a: "mot:guillemets"}
+  voix: Retenons l'essentiel de cette leçon. La fonction SI teste une condition, puis choisit entre deux réponses. ET exige toutes les
+    conditions, et OU en demande au moins une. Traduis bien la frontière, car au moins s'écrit supérieur ou égal. Enfin,
+    un texte s'écrit entre guillemets.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre
