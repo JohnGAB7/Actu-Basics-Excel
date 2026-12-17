@@ -1,0 +1,677 @@
+# Excel Level 2 — graded exercises, level project, summary and closing (EN). Mirrors exercices-fr.yaml.
+# DEC-058: full statement on screen first (empty answer columns), then the solution only fills in what is missing.
+langue: en
+nom_fichier: actu-basics-n2-exercises-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+sequences:
+- id: ex-00-titre
+  type: chapitre
+  numero: 7
+  etapes: ['1', '2', '3', '4', '5', '6', EX]
+  surtitre: LAST STEP
+  titre: Exercises and level project
+  detail: Six exercises from warm-up to exam level, then a full project
+  duree_min: 4
+  fondu: 0
+  son: jingle
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+- id: ex-00-methode
+  type: carton
+  surtitre: METHOD
+  texte: Read the question, pause, work it out, then compare
+  detail: Six graded exercises, then the Level 2 project. All data is fictional.
+  voix: Now it's time for the exercises. There are six of them, from warm-up to exam level, then a project that brings the
+    whole level together. For each one, read the question, pause the video and work it out before watching the solution.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-neutre
+- id: ex-01-enonce
+  type: schema
+  colonnes: 2
+  lignes: 2
+  largeur_cellule: 300
+  hauteur_cellule: 66
+  etats:
+  - valeurs: {A1: '=10-4/2*3', A2: '=(10-4)/2*3'}
+    actif: B1
+    zone_nom: B1
+    formule: ''
+    note: What does each formula return?
+  voix: Here is the first exercise, as a warm-up. What does the formula =10-4/2*3 return? And the formula =(10-4)/2*3?
+    Pause the video and work it out.
+  apres: 5
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 1 · WARM-UP
+    titre: Operators and precedence
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: "mot:pause"
+- id: ex-01-correction
+  type: schema
+  colonnes: 2
+  lignes: 2
+  largeur_cellule: 300
+  hauteur_cellule: 66
+  fondu: 0
+  etats:
+  - valeurs: &e1
+      A1: '=10-4/2*3'
+      A2: '=(10-4)/2*3'
+    actif: B1
+    zone_nom: B1
+    formule: ''
+  - a: "mot:divides"
+    calcul: "4 ÷ 2 = 2   then   2 × 3 = 6"
+  - a: "mot:ten"
+    calcul: 10 − 6 = 4
+    valeurs: {<<: *e1, B1: '4'}
+  - a: "mot:parentheses"
+    actif: B2
+    zone_nom: B2
+    calcul: "(10 − 4) = 6   then   6 ÷ 2 = 3"
+  - a: "mot:left"
+    calcul: 3 × 3 = 9
+    valeurs: {<<: *e1, B1: '4', B2: '9'}
+    resultat: 4 then 9
+  voix: Here is the solution. In the first formula, division and multiplication come before subtraction. Excel divides
+    four by two, which gives two, then multiplies by three, which gives six. Finally, ten minus six is four. In the
+    second one, the parentheses come first, and ten minus four is six. Then Excel works from left to right. Six divided
+    by two is three, and three times three is nine.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCISE 1
+    titre: Solution · operator precedence
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:left"
+- id: ex-02-enonce
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 240
+  hauteur_cellule: 54
+  etats:
+  - valeurs: &e2
+      A1: Week
+      B1: Policies
+      C1: On B2:B6
+      D1: Result
+      A2: W1
+      B2: '14'
+      A3: W2
+      B3: '9'
+      A4: W3
+      A5: W4
+      B5: '11'
+      A6: W5
+      B6: '6'
+      C2: SUM
+      C3: AVERAGE
+      C4: MIN
+      C5: MAX
+    actif: D2
+    zone_nom: D2
+    formule: ''
+    note: B4 is empty. Fill in column D.
+  voix: Let's move on to the second exercise. Cell B4 is empty, because week 3 has not been entered yet. What do SUM,
+    AVERAGE, MIN and MAX return on the range B2:B6? Pause the video and work it out.
+  apres: 6
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 2
+    titre: SUM, AVERAGE, MIN and MAX
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: "mot:pause"
+- id: ex-02-correction
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 240
+  hauteur_cellule: 54
+  fondu: 0
+  etats:
+  - valeurs: *e2
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: "mot:fourteen"
+    calcul: 14 + 9 + 11 + 6 = 40
+    valeurs: {<<: *e2, D2: '40'}
+  - a: "mot:four"
+    actif: D3
+    zone_nom: D3
+    calcul: "40 ÷ 4 = 10   (the empty cell is ignored)"
+    valeurs: {<<: *e2, D2: '40', D3: '10'}
+  - a: "mot:min"
+    actif: D5
+    zone_nom: D5
+    valeurs: {<<: *e2, D2: '40', D3: '10', D4: '6', D5: '14'}
+  - a: "mot:eight"
+    faux: true
+    note: "Trap: dividing by 5 would give 8"
+  - a: "mot:zero"
+    faux: false
+    note: A zero typed in B4 would make MIN = 0
+    resultat: 40 · 10 · 6 · 14
+  voix: Here is the solution. The sum is fourteen plus nine plus eleven plus six, which is forty. The average ignores the
+    empty cell. So it divides forty by four, not by five, which gives ten. MIN returns six, and MAX returns fourteen.
+    Dividing by five would have given eight, which is wrong. And if a zero had been typed in B4, MIN would have returned
+    zero.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCISE 2
+    titre: Solution · the empty cell is ignored
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-determine
+      a: "mot:eight"
+    - image: john-prof-pouce
+      a: "mot:zero"
+- id: ex-03-enonce
+  type: schema
+  colonnes: 3
+  lignes: 7
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &e3
+      A1: Branch
+      B1: Policies
+      A2: North
+      B2: '25'
+      A3: South
+      B3: n/a
+      A4: East
+      B4: '18'
+      A5: West
+      A6: Center
+      B6: '30'
+      A7: Harbor
+      B7: "'12"
+      C2: =COUNT(B2:B7)
+      C4: =COUNTA(B2:B7)
+    actif: C3
+    zone_nom: C3
+    formule: ''
+    note: What do COUNT and COUNTA return?
+  voix: Let's move on to the third exercise. The range B2:B7 contains numbers, a text meaning not available, an empty
+    cell and a twelve typed with an apostrophe. What do =COUNT(B2:B7) and =COUNTA(B2:B7) return? Pause the video and work
+    it out.
+  apres: 6
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 3
+    titre: COUNT and COUNTA
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: "mot:pause"
+- id: ex-03-correction
+  type: schema
+  colonnes: 3
+  lignes: 7
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs: *e3
+    actif: C3
+    zone_nom: C3
+    formule: ''
+  - a: "mot:twenty-five"
+    calcul: "Numbers: 25, 18 and 30, so COUNT = 3"
+    valeurs: {<<: *e3, C3: '3'}
+  - a: "mot:apostrophe"
+    faux: true
+    note: "'12 is text, COUNT ignores it"
+  - a: "mot:filled"
+    faux: false
+    actif: C5
+    zone_nom: C5
+    calcul: "Filled: 6 − 1 empty = 5, so COUNTA = 5"
+    valeurs: {<<: *e3, C3: '3', C5: '5'}
+    resultat: COUNT = 3 · COUNTA = 5
+  voix: Here is the solution. COUNT only counts real numbers, twenty-five, eighteen and thirty, so three. The twelve typed
+    with an apostrophe is text, so it is not counted. COUNTA counts every filled cell. Six cells minus one empty cell
+    makes five.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCISE 3
+    titre: Solution · numbers or filled cells
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:filled"
+- id: ex-04-enonce
+  type: schema
+  colonnes: 5
+  lignes: 4
+  largeur_cellule: 196
+  hauteur_cellule: 60
+  etats:
+  - valeurs: &e4
+      A1: Advisor
+      B1: Policies
+      C1: Premiums
+      D1: With AND
+      E1: With OR
+      A2: Gaël
+      B2: '12'
+      C2: €3,600
+      A3: Hana
+      B3: '10'
+      C3: €2,950
+      A4: Ilan
+      B4: '7'
+      C4: €2,100
+    actif: D2
+    zone_nom: D2
+    formule: '=IF(AND(B2>=10,C2>=3000),"Bonus","No")'
+    note: Fill in D2:D4, then E2:E4 with OR instead of AND
+  voix: Let's move on to the fourth exercise. In D2, we type =IF(AND(B2>=10,C2>=3000),"Bonus","No"), then copy it down to
+    D4. What does the formula return for each advisor? And what does it return if we replace AND with OR? Pause the video
+    and work it out.
+  apres: 7
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 4
+    titre: IF, AND and OR
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: "mot:pause"
+- id: ex-04-correction
+  type: schema
+  colonnes: 5
+  lignes: 4
+  largeur_cellule: 196
+  hauteur_cellule: 60
+  fondu: 0
+  etats:
+  - valeurs: *e4
+    actif: D2
+    zone_nom: D2
+    formule: '=IF(AND(B2>=10,C2>=3000),"Bonus","No")'
+  - a: "mot:gaël"
+    calcul: "Gaël: 12 ≥ 10 and 3,600 ≥ 3,000, so Bonus"
+    valeurs: {<<: *e4, D2: Bonus}
+  - a: "mot:hana"
+    calcul: "Hana: 10 ≥ 10, but 2,950 < 3,000, so No"
+    valeurs: {<<: *e4, D2: Bonus, D3: 'No', D4: 'No'}
+  - a: "mot:or"
+    actif: E3
+    zone_nom: E3
+    formule: '=IF(OR(B3>=10,C3>=3000),"Bonus","No")'
+    calcul: "With OR, Hana gets Bonus, Ilan stays at No"
+    valeurs: {<<: *e4, D2: Bonus, D3: 'No', D4: 'No', E2: Bonus, E3: Bonus, E4: 'No'}
+    resultat: "AND: Bonus, No, No  ·  OR: Bonus, Bonus, No"
+  voix: Here is the solution. For Gaël, both tests are true, so AND returns TRUE and the formula displays Bonus. For Hana,
+    ten is indeed greater than or equal to ten, but two thousand nine hundred and fifty is less than three thousand. One
+    test is false, so the formula displays No. Ilan fails both tests. With OR, one true test is enough. So Hana gets
+    Bonus, and Ilan stays at No.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCISE 4
+    titre: Solution · all or at least one
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:or"
+- id: ex-05-enonce
+  type: schema
+  colonnes: 3
+  lignes: 3
+  largeur_cellule: 300
+  hauteur_cellule: 66
+  etats:
+  - valeurs: &e5
+      A1: Premium \ Rate
+      B1: 2%
+      C1: 3%
+      A2: €1,000
+      A3: €2,500
+    actif: B2
+    zone_nom: B2
+    formule: ''
+    note: One formula in B2, copied into B2:C3. Which one? What results?
+  voix: Let's move on to the fifth exercise, at exam level. We want to fill the table B2:C3 with a single formula typed in
+    B2, then copied to the right and down. Each cell equals the premium of its row times the rate of its column. Which
+    formula should you type in B2, and what results do you get? Pause the video and work it out.
+  apres: 7
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 5 · EXAM LEVEL
+    titre: Mixed references
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: "mot:pause"
+- id: ex-05-correction
+  type: schema
+  colonnes: 3
+  lignes: 3
+  largeur_cellule: 300
+  hauteur_cellule: 66
+  fondu: 0
+  etats:
+  - valeurs: *e5
+    actif: B2
+    zone_nom: B2
+    formule: ''
+  - a: "mot:type"
+    formule: "=$A2*B$1"
+    taper: true
+    hl: formule
+  - a: "mot:twenty"
+    taper: false
+    hl: null
+    calcul: "1,000 × 2% = 20   ·   1,000 × 3% = 30"
+    valeurs: {<<: *e5, B2: €20, C2: €30}
+  - a: "mot:fifty"
+    recopie: B2:B3
+    calcul: "2,500 × 2% = 50   ·   2,500 × 3% = 75"
+    valeurs: {<<: *e5, B2: €20, C2: €30, B3: €50, C3: €75}
+  - a: "mot:c2"
+    recopie: null
+    faux: true
+    note: "With =A2*B1, C2 would become =B2*C1"
+  - a: "mot:need"
+    faux: false
+    actif: C3
+    zone_nom: C3
+    formule: "=$A3*C$1"
+    note: "In C3: =$A3*C$1"
+    resultat: €20 · €30 · €50 · €75
+  voix: Here is the solution. In B2, we type =$A2*B$1. The dollar before A keeps the column of premiums, and the dollar
+    before 1 keeps the row of rates. One thousand times two percent is twenty euros, and one thousand times three percent
+    is thirty euros. Two thousand five hundred times two percent is fifty euros, and times three percent, seventy-five
+    euros. Without the dollar signs, the formula copied into C2 would become =B2*C1, which is wrong. So you need both
+    mixed references.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCISE 5
+    titre: Solution · mixed references
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-determine
+      a: "mot:c2"
+    - image: john-prof-pouce
+      a: "mot:need"
+- id: ex-06-enonce
+  type: carton
+  surtitre: EXERCISE 6 · EXAM LEVEL · ERRORS
+  texte: Which error does each cell show, and why?
+  points:
+  - {texte: "1.  =B2/C2, with C2 empty", a: 0.6}
+  - {texte: "2.  =AVERGE(B2:B6)", a: 0.9}
+  - {texte: "3.  =B2+C2, with C2 containing n/a", a: 1.2}
+  - {texte: "4.  1,234,567 in a very narrow column", a: 1.5}
+  compte_a_rebours: true
+  voix: Here is the sixth and last exercise, at exam level. For each of the four situations on screen, which error value
+    does Excel show, and why? Pause the video and work it out.
+  apres: 8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: "mot:pause"
+- id: ex-06-correction
+  type: carton
+  surtitre: SOLUTION
+  texte: The code gives the cause
+  points:
+  - {texte: "1.  #DIV/0!  · division by an empty cell", a: "mot:first"}
+  - {texte: "2.  #NAME?  · unknown function, an A is missing", a: "mot:second"}
+  - {texte: "3.  #VALUE!  · text in an addition", a: "mot:third"}
+  - {texte: "4.  #####  · not an error, widen the column", a: "mot:fourth", gras: true}
+  voix: >-
+    Here is the solution. The first cell divides by an empty cell, treated as zero. Excel then shows the error #DIV/0!
+    The second one contains a misspelled function name, because an A is missing from AVERAGE. Excel then shows the error
+    #NAME? The third one adds a number and some text. Excel then shows the error #VALUE! Finally, the fourth one is not
+    an error. The column is too narrow, and you just need to widen it.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+    bulle: Well done!
+    a_bulle: "mot:finally"
+- id: ex-07-projet-enonce
+  type: schema
+  colonnes: 5
+  lignes: 8
+  largeur_cellule: 196
+  hauteur_cellule: 48
+  etats:
+  - valeurs: &p0
+      A1: Advisor
+      B1: Policies
+      C1: Premiums
+      D1: Reached
+      E1: Share
+      A2: Gaël
+      B2: '11'
+      C2: €3,300
+      A3: Hana
+      B3: '7'
+      C3: €2,100
+      A4: Ilan
+      B4: '14'
+      C4: €4,200
+      A5: Jade
+      B5: '10'
+      C5: €3,000
+      A6: Kofi
+      B6: '8'
+      C6: €2,400
+      A7: Total
+      A8: Target
+      B8: '10'
+    actif: B7
+    zone_nom: B7
+    formule: ''
+    note: Totals, target reached (1 or 0), share of premiums, number of targets reached
+  voix: Now it's time for the Level 2 project, a fictional tracking table for the South team of Actu-Basics Insurance.
+    The target, ten policies, is in B8. First, calculate the totals in row 7. Then, in column D, display 1 if the target
+    is reached, and 0 otherwise. In column E, calculate each advisor's share of the total premiums. Finally, how many
+    advisors reach the target? Write formulas that can be copied. Pause the video and give it a try.
+  apres: 8
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: LEVEL 2 PROJECT
+    titre: The South team's tracking table
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Your turn!
+    a_bulle: "mot:pause"
+- id: ex-07-projet-correction
+  type: schema
+  colonnes: 5
+  lignes: 8
+  largeur_cellule: 196
+  hauteur_cellule: 48
+  fondu: 0
+  etats:
+  - valeurs: *p0
+    actif: B7
+    zone_nom: B7
+    formule: ''
+  - a: "mot:b7"
+    formule: "=SUM(B2:B6)"
+    calcul: "Policies: 11 + 7 + 14 + 10 + 8 = 50  ·  premiums: €15,000"
+    valeurs: &p1 {<<: *p0, B7: '50', C7: '€15,000'}
+  - a: "mot:d2"
+    actif: D2
+    zone_nom: D2
+    formule: "=IF(B2>=$B$8,1,0)"
+    recopie: D2:D6
+    valeurs: &p2 {<<: *p1, D2: '1', D3: '0', D4: '1', D5: '1', D6: '0'}
+  - a: "mot:jade"
+    recopie: null
+    actif: D5
+    zone_nom: D5
+    formule: "=IF(B5>=$B$8,1,0)"
+    calcul: "Jade: 10 ≥ 10, so 1 (boundary included)"
+  - a: "mot:e2"
+    actif: E2
+    zone_nom: E2
+    formule: "=C2/$C$7"
+    recopie: E2:E6
+    calcul: "Gaël: 3,300 ÷ 15,000 = 22%"
+    valeurs: &p3 {<<: *p2, E2: 22%, E3: 14%, E4: 28%, E5: 20%, E6: 16%}
+  - a: "mot:three#3"
+    recopie: null
+    actif: D7
+    zone_nom: D7
+    formule: "=SUM(D2:D6)"
+    valeurs: {<<: *p3, D7: '3', E7: 100%}
+    resultat: 50 policies · €15,000 · 3 targets reached
+  voix: Here is the solution. In B7, we type =SUM(B2:B6). Eleven plus seven plus fourteen plus ten plus eight makes fifty
+    policies, and in the same way, the premiums add up to 15,000 euros. In D2, we type =IF(B2>=$B$8,1,0), then copy it
+    down. The dollar signs keep the target fixed in B8. Watch out for Jade, who has exactly ten policies. With greater
+    than or equal to, she does reach the target. In E2, we type =C2/$C$7. Three thousand three hundred divided by fifteen
+    thousand is 22 percent, and the five shares add up to one hundred percent. Finally, the sum of column D gives three
+    targets reached.
+  apres: 2.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: LEVEL 2 PROJECT
+    titre: Full solution
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-determine
+      a: "mot:jade"
+    - image: john-prof-pouce
+      a: "mot:three#3"
+    bulle: Project done!
+    a_bulle: "mot:three#3"
+- id: ex-90-resume
+  type: carton
+  surtitre: LEVEL 2 SUMMARY
+  texte: What to remember
+  points:
+  - {texte: "Precedence: ( ), ^, × and /, + and −", a: "mot:parentheses"}
+  - {texte: "SUM, AVERAGE, MIN, MAX · COUNT and COUNTA", a: "mot:sum"}
+  - {texte: "IF tests, AND needs all, OR needs one condition", a: "mot:if"}
+  - {texte: "$ locks what must not move when copied", a: "mot:dollar"}
+  - {texte: "Each error code points to its cause", a: "mot:code"}
+  voix: Let's sum up Level 2. Excel calculates parentheses first, then exponents, then multiplication and division, and
+    finally addition and subtraction. SUM, AVERAGE, MIN and MAX sum up a range, while COUNT and COUNTA count its cells.
+    The IF function tests a condition, AND requires all of them, and OR requires just one. The dollar sign locks what must
+    not move when you copy. Finally, each error code points to its cause.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre
+- id: ex-91-action
+  type: carton
+  surtitre: YOUR TURN
+  texte: How many exercises did you get right out of six?
+  detail: Answer in the comments · like · share the video · subscribe
+  voix: If this video helped you, like it, share it and subscribe. And tell me in the comments how many exercises you got
+    right out of six, and whether you nailed the project on the first try!
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-joie
+    bulle: Your score?
+    a_bulle: 1.0
+- id: ex-92-suite
+  type: carton
+  surtitre: WHAT'S NEXT
+  texte: 'Level 3: Data analysis'
+  detail: Sorting, filtering, structured tables, conditional formatting and charts. Coming soon to the channel.
+  voix: Next up is Level 3, Data analysis. You will learn how to sort, filter and highlight your data, and how to build
+    charts that speak for themselves.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+- id: ex-93-merci
+  type: carton
+  surtitre: THANK YOU
+  texte: Well done, you have finished Level 2!
+  detail: Excel course · Actu-Basics
+  voix: Thank you for following all of Level 2. Well done for your work, and see you very soon on Actu-Basics!
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+    bulle: See you soon!
+    a_bulle: 1.0
+- id: ex-99-fin
+  type: fin
+  texte: Thank you, see you soon!
+  lien: Actu-Basics Excel · Level 2 · Essential formulas
+  mentions:
+  - 'Fictional data · Actu-Basics Insurance is a fictional company'
+  duree_min: 6

@@ -1,0 +1,277 @@
+# Excel Level 2 "Essential formulas" — lesson 1: operators and order of calculation (EN). Mirrors lecon-1-fr.yaml.
+langue: en
+nom_fichier: actu-basics-n2-lesson-1-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+sequences:
+- id: l1-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: An operator tells Excel which calculation to perform between two values
+  points:
+  - {texte: "+ addition  ·  − subtraction", a: "mot:plus"}
+  - {texte: "* multiplication  ·  / division", a: "mot:asterisk"}
+  - {texte: "^ exponent  ·  % divides by 100", a: "mot:caret"}
+  voix: Let's start with the definition. An arithmetic operator is a symbol that tells Excel which calculation to perform
+    between two values. The plus sign adds and the minus sign subtracts. The asterisk multiplies and the forward slash
+    divides. The caret raises a number to a power, and the percent sign divides by one hundred.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l1-priorite
+  type: carton
+  surtitre: THE RULE · OPERATOR PRECEDENCE
+  texte: Excel always calculates in the same order
+  points:
+  - {texte: "1. Parentheses ( )", a: "mot:first"}
+  - {texte: "2. Exponents ^", a: "mot:next"}
+  - {texte: "3. Multiplication * and division /", a: "mot:then"}
+  - {texte: "4. Addition + and subtraction −", a: "mot:finally"}
+  - {texte: "Same precedence, left to right", a: "mot:when#2", gras: true}
+  voix: When a formula contains several operators, Excel follows a fixed order, called operator precedence. First, it
+    calculates what is inside parentheses. Next in line come the exponents. Then multiplication and division. Finally, addition and
+    subtraction. And when two operators have the same precedence, Excel works from left to right.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-cahier
+- id: l1-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: It's the math rule you learned in school
+  points:
+  - {texte: "Parentheses are in charge", a: "mot:parentheses"}
+  - {texte: "When in doubt, add parentheses", a: "mot:doubt"}
+  voix: In plain words, it's the same rule as in high school math. Parentheses come before everything else. So, when in
+    doubt, add parentheses. They cost nothing and make the formula easier to read.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-neutre
+    bulle: Parentheses!
+    a_bulle: "mot:doubt"
+- id: l1-exemple-1
+  type: schema
+  colonnes: 2
+  lignes: 2
+  largeur_cellule: 300
+  hauteur_cellule: 66
+  etats:
+  - actif: A1
+    zone_nom: A1
+    formule: ''
+    note: Same numbers, different parentheses
+  - a: "mot:type"
+    formule: "=2+3*4"
+    taper: true
+    hl: formule
+  - a: "mot:three"
+    taper: false
+    hl: null
+    calcul: "3 × 4 = 12   (multiplication first)"
+  - a: "mot:adds"
+    calcul: 2 + 12 = 14
+  - a: "mot:displays"
+    valeurs: {A1: '14'}
+  - a: "mot:a2"
+    actif: A2
+    zone_nom: A2
+    formule: "=(2+3)*4"
+    taper: true
+  - a: "mot:come"
+    taper: false
+    calcul: "2 + 3 = 5   (parentheses first)"
+  - a: "mot:twenty"
+    calcul: 5 × 4 = 20
+    valeurs: {A1: '14', A2: '20'}
+  - a: "mot:same"
+    resultat: A1 = 14   ·   A2 = 20
+  voix: Here is a first example. In cell A1, we type =2+3*4. Excel starts with the multiplication. Three times four is
+    twelve. Then it adds two, and two plus twelve is fourteen. So cell A1 displays 14. In cell A2, we type =(2+3)*4. This
+    time, the parentheses come first. Two plus three is five. Then five times four is twenty. With the same numbers, we
+    get 14 or 20, depending on the parentheses.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: With or without parentheses
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:same"
+- id: l1-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 2
+  largeur_cellule: 240
+  hauteur_cellule: 66
+  etats:
+  - valeurs: &l1v
+      A1: Policy
+      B1: Base premium
+      C1: Loading
+      D1: Final premium
+      A2: Car
+      B2: €80
+      C2: 20%
+    actif: D2
+    zone_nom: D2
+    formule: ''
+    note: Actu-Basics Insurance, a fictional company
+  - a: "mot:type"
+    formule: "=B2*(1+C2)"
+    taper: true
+    hl: formule
+  - a: "mot:come"
+    taper: false
+    hl: null
+    calcul: 1 + 20% = 1.2
+  - a: "mot:eighty"
+    calcul: 80 × 1.2 = 96
+  - a: "mot:ninety-six"
+    valeurs:
+      <<: *l1v
+      D2: €96
+    resultat: D2 = €96
+  voix: Let's move on to a second example, at Actu-Basics Insurance, a fictional company. The base premium of a car policy
+    is 80 euros, in B2. It carries a loading of 20 percent, in C2. In D2, we want the final premium. So we type the
+    formula =B2*(1+C2). The parentheses come first. One plus twenty percent gives one point two. Then eighty times one
+    point two is ninety-six. The final premium is 96 euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: A loaded premium
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:ninety-six"
+- id: l1-erreur
+  type: schema
+  colonnes: 4
+  lignes: 2
+  largeur_cellule: 240
+  hauteur_cellule: 66
+  etats:
+  - valeurs: *l1v
+    actif: D2
+    zone_nom: D2
+    formule: ''
+    note: What if we forget the parentheses?
+  - a: "mot:type"
+    formule: "=B2*1+C2"
+    taper: true
+    hl: formule
+  - a: "mot:multiplies"
+    taper: false
+    hl: null
+    calcul: 80 × 1 = 80   (multiplication first)
+  - a: "mot:adds"
+    calcul: 80 + 0.2 = 80.2
+  - a: "mot:wrong"
+    faux: true
+    valeurs:
+      <<: *l1v
+      D2: €80.20
+    note: Without parentheses, × comes before +
+  - a: "mot:check"
+    faux: false
+    valeurs:
+      <<: *l1v
+      D2: €96
+    formule: "=B2*(1+C2)"
+    note: Fixed with parentheses
+    resultat: =B2*(1+C2) gives €96
+  voix: Now here is the common mistake. If we forget the parentheses and type =B2*1+C2, Excel multiplies first. Eighty
+    times one is eighty. Then it adds zero point two, which gives eighty point two. We get 80.20 euros instead of 96 euros.
+    That's wrong, and Excel shows no error message at all. So always check the order of the calculations.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: Forgotten parentheses
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:check"
+    bulle: Check the order!
+    a_bulle: "mot:check"
+- id: l1-piege
+  type: schema
+  colonnes: 2
+  lignes: 1
+  largeur_cellule: 300
+  hauteur_cellule: 70
+  etats:
+  - actif: A1
+    zone_nom: A1
+    formule: ''
+    note: "In math, −2² = −4. And in Excel?"
+  - a: "mot:applies"
+    formule: "=-2^2"
+    taper: true
+    hl: formule
+  - a: "mot:squared"
+    taper: false
+    hl: null
+    calcul: "Negation first: (−2) × (−2) = 4"
+    valeurs: {A1: '4'}
+  - a: "mot:get"
+    calcul: "=-(2^2) or =0-2^2 give −4"
+    resultat: In Excel, =-2^2 gives 4
+  voix: Let's look at an exam trap. What does the formula =-2^2 return in Excel? In math, we would expect minus four. But
+    Excel applies the minus sign of the number before the exponent. So it calculates minus two squared, which is four.
+    To get minus four, you type =-(2^2), or =0-2^2.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXAM TRAP
+    titre: The minus sign and the exponent
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-pouce
+      a: "mot:get"
+    bulle: Trap!
+    a_bulle: 1.0
+- id: l1-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: Parentheses, exponents, × and /, then + and −
+  points:
+  - {texte: "Same precedence, left to right", a: "mot:precedence"}
+  - {texte: "A number's minus sign comes before ^", a: "mot:sign"}
+  - {texte: "When in doubt, add parentheses", a: "mot:doubt"}
+  voix: Let's sum up this lesson. Excel calculates parentheses first, then exponents, then multiplication and division,
+    and finally addition and subtraction. With the same precedence, it works from left to right. The minus sign in front
+    of a number even comes before the exponent. And when in doubt, add parentheses.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

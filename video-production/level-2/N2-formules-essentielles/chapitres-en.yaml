@@ -1,0 +1,118 @@
+# Excel Level 2 — chapter cards (EN), placed before each lesson (DEC-080: no greeting, no ":" or ";" in the voice).
+langue: en
+nom_fichier: actu-basics-n2-chapters-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes: {}
+sequences:
+- id: ch-01
+  type: chapitre
+  numero: 1
+  etapes: &id001
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPTER 1 OF 6
+  titre: Operators and order of calculation
+  detail: In what order does Excel calculate?
+  voix: Let's begin with the first chapter, operators and the order of calculation. Before writing richer formulas, you need
+    to know in what order Excel calculates them.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+- id: ch-02
+  type: chapitre
+  numero: 2
+  etapes: *id001
+  surtitre: CHAPTER 2 OF 6
+  titre: SUM, AVERAGE, MIN and MAX
+  detail: Summarise a range in one formula
+  voix: You now know in what order Excel calculates. Chapter two covers the four functions that summarise a range of numbers,
+    SUM, AVERAGE, MIN and MAX.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: ch-03
+  type: chapitre
+  numero: 3
+  etapes: *id001
+  surtitre: CHAPTER 3 OF 6
+  titre: COUNT and COUNTA
+  detail: Count numbers and filled cells
+  voix: After summarising values, let's learn to count them. Chapter three covers the COUNT and COUNTA functions.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+- id: ch-04
+  type: chapitre
+  numero: 4
+  etapes: *id001
+  surtitre: CHAPTER 4 OF 6
+  titre: IF, AND and OR
+  detail: Let Excel make decisions
+  voix: You know how to calculate and count. Chapter four is about letting Excel decide with the IF, AND and OR functions.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-determine
+- id: ch-05
+  type: chapitre
+  numero: 5
+  etapes: *id001
+  surtitre: CHAPTER 5 OF 6
+  titre: Absolute references and copying
+  detail: The dollar sign that locks a reference
+  voix: A formula is only truly useful if you can copy it. Chapter five covers relative, absolute and mixed references.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-neutre
+- id: ch-06
+  type: chapitre
+  numero: 6
+  etapes: *id001
+  surtitre: CHAPTER 6 OF 6
+  titre: Common errors
+  detail: Read an error code and fix it
+  voix: Last chapter before the exercises, the common errors. They happen to everyone, so let's learn to read and fix them.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-livre

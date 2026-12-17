@@ -59,10 +59,10 @@ prononciation:
     Donnees: "Données"
     "TRUE": "true"
     "FALSE": "false"
-    "#DIV/0!": "div zero error"
-    "#NAME?": "name error"
-    "#VALUE!": "value error"
-    "#REF!": "ref error"
+    "#DIV/0!": "hash div zero"
+    "#NAME?": "hash name"
+    "#VALUE!": "hash value"
+    "#REF!": "hash ref"
     "#####": "a row of hash signs"
 
 # Qwen3-TTS : voix française des vidéos Excel à venir (DEC-077, JG 14/12/2026 : « pour les vidéos suivantes on va

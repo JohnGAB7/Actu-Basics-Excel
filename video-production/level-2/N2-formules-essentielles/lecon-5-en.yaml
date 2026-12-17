@@ -1,0 +1,260 @@
+# Excel Level 2 — lesson 5: relative, absolute and mixed references, copying formulas (EN). Fictional data.
+langue: en
+nom_fichier: actu-basics-n2-lesson-5-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+sequences:
+- id: l5-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: When copied, a reference shifts, except the part locked by $
+  points:
+  - {texte: "C2 · relative, column and row both shift", a: "mot:relative"}
+  - {texte: "$C$7 · absolute, nothing moves", a: "mot:absolute"}
+  - {texte: "$A2 or B$1 · mixed, only one part locked", a: "mot:mixed"}
+  - {texte: "F4 cycles through the four forms (Windows)", a: "mot:f4", gras: true}
+  voix: Let's start with the definitions. When you copy a formula, Excel shifts its references by the same number of rows
+    and columns. A relative reference, like C2, shifts completely. An absolute reference, like $C$7, does not move,
+    because the dollar sign locks both the column and the row. A mixed reference locks only one part, the column in $A2,
+    or the row in B$1. On Windows, the F4 key cycles through these four forms.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l5-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: The dollar sign is a padlock
+  points:
+  - {texte: "Before the letter, it locks the column", a: "mot:letter"}
+  - {texte: "Before the number, it locks the row", a: "mot:number"}
+  - {texte: "A parameter cell (rate, total) is locked with $", a: "mot:parameter"}
+  voix: In plain words, the dollar sign is a padlock. Placed before the letter, it locks the column. Placed before the
+    number, it locks the row. You use it whenever a copied formula must always point to the same parameter cell, such as
+    a rate or a total.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+    bulle: A padlock!
+    a_bulle: "mot:padlock"
+- id: l5-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 240
+  hauteur_cellule: 52
+  etats:
+  - valeurs: &l5v
+      A1: Advisor
+      B1: Policies
+      C1: Premiums
+      D1: Share
+      A2: Awa
+      B2: '12'
+      C2: €3,600
+      A3: Bruno
+      B3: '8'
+      C3: €2,400
+      A4: Chloé
+      B4: '15'
+      C4: €4,500
+      A5: Daniel
+      B5: '6'
+      C5: €1,800
+      A6: Emma
+      B6: '9'
+      C6: €2,700
+      A7: Total
+      C7: €15,000
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: "mot:type"
+    formule: "=C2/$C$7"
+    taper: true
+    hl: formule
+  - a: "mot:divided"
+    taper: false
+    hl: null
+    calcul: "Awa: 3,600 ÷ 15,000 = 0.24 = 24%"
+    valeurs:
+      <<: *l5v
+      D2: 24%
+  - a: "mot:copy"
+    recopie: D2:D6
+    valeurs:
+      <<: *l5v
+      D2: 24%
+      D3: 16%
+      D4: 30%
+      D5: 12%
+      D6: 18%
+  - a: "mot:d3"
+    recopie: null
+    actif: D3
+    zone_nom: D3
+    formule: "=C3/$C$7"
+    calcul: "Bruno: 2,400 ÷ 15,000 = 16%"
+  - a: "mot:check"
+    calcul: 24 + 16 + 30 + 12 + 18 = 100%
+    resultat: The shares add up to 100%
+  voix: Here is a first example. The total of the fictional premiums, 15,000 euros, is in C7. We want each advisor's
+    share. In D2, we type =C2/$C$7. Three thousand six hundred divided by fifteen thousand is zero point two four, so 24
+    percent. We copy the formula down to D6. In D3, Excel has written =C3/$C$7. The reference C2 has become C3, but the
+    total stays locked in C7. A quick check, the five shares add up to one hundred percent.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: Each advisor's share of the total
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:check"
+- id: l5-erreur
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 240
+  hauteur_cellule: 52
+  etats:
+  - actif: D2
+    zone_nom: D2
+    formule: "=C2/C7"
+    note: Without a dollar sign, what does the copied formula become?
+    valeurs:
+      <<: *l5v
+      D2: 24%
+  - a: "mot:copy"
+    recopie: D2:D3
+  - a: "mot:c8"
+    recopie: null
+    actif: D3
+    zone_nom: D3
+    formule: "=C3/C8"
+    faux: true
+    valeurs:
+      <<: *l5v
+      D2: 24%
+      D3: "#DIV/0!"
+    note: C8 is empty, Excel divides by zero
+  - a: "mot:locked"
+    faux: false
+    formule: "=C3/$C$7"
+    valeurs:
+      <<: *l5v
+      D2: 24%
+      D3: 16%
+    note: With $C$7, the total stays fixed
+    resultat: =C3/$C$7 gives 16%
+  voix: >-
+    Now here is the common mistake. In D2, we typed =C2/C7, without a dollar sign. The result in D2 is correct. But we
+    copy down, and the total shifts too. In D3, the formula becomes =C3/C8. Cell C8 is empty, and Excel treats an empty
+    cell as zero. So it divides by zero, and Excel shows the error #DIV/0! The total should have been locked with $C$7.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: The total that shifts
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:locked"
+    bulle: Lock the total!
+    a_bulle: "mot:locked"
+- id: l5-exemple-2
+  type: schema
+  colonnes: 3
+  lignes: 3
+  largeur_cellule: 300
+  hauteur_cellule: 66
+  etats:
+  - valeurs: &l5m
+      A1: Premium \ Rate
+      B1: 5%
+      C1: 10%
+      A2: €2,000
+      A3: €3,000
+    actif: B2
+    zone_nom: B2
+    formule: ''
+    note: One formula in B2, copied across the whole table
+  - a: "mot:type"
+    formule: "=$A2*B$1"
+    taper: true
+    hl: formule
+  - a: "mot:hundred"
+    taper: false
+    hl: null
+    calcul: "B2: 2,000 × 5% = €100"
+    valeurs:
+      <<: *l5m
+      B2: €100
+  - a: "mot:right"
+    recopie: B2:B3
+    actif: C3
+    zone_nom: C3
+    formule: "=$A3*C$1"
+    calcul: "C3: 3,000 × 10% = €300"
+    valeurs:
+      <<: *l5m
+      B2: €100
+      C2: €200
+      B3: €150
+      C3: €300
+  - a: "mot:column"
+    recopie: null
+    calcul: $A stays in column A, $1 stays in row 1
+    resultat: €100 · €200 · €150 · €300
+  voix: Let's move on to a second example, at exam level, with a mixed reference. We want a table of fictional
+    commissions, with premiums in rows and rates in columns. In B2, we type =$A2*B$1. Two thousand times five percent is
+    one hundred euros. We copy to the right, then down. In C3, the formula becomes =$A3*C$1, and three thousand times ten
+    percent is three hundred euros. The dollar before A keeps the column of premiums, and the dollar before 1 keeps the
+    row of rates.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXAMPLE 2 · EXAM LEVEL
+    titre: A mixed reference
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:keeps"
+- id: l5-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: The dollar sign locks what must not move
+  points:
+  - {texte: "C2 relative · $C$7 absolute · $A2 and B$1 mixed", a: "mot:relative"}
+  - {texte: "Total or rate as a parameter: absolute reference", a: "mot:total"}
+  - {texte: "Two-way table: mixed references", a: "mot:two-way"}
+  voix: Let's sum up this lesson. A relative reference shifts when copied, an absolute reference stays fixed, and a mixed
+    reference locks only the column or the row. To point to a total or a rate, use an absolute reference. For a two-way
+    table, use mixed references.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

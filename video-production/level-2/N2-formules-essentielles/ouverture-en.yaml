@@ -1,0 +1,76 @@
+# Excel Level 2 "Essential formulas" — opening (EN): the only greeting of the video (DEC-057, DEC-080). Mirrors ouverture-fr.yaml.
+# The office clip (DEC-078) is placed before it by assembler.py. Example data are fictitious.
+langue: en
+nom_fichier: actu-basics-n2-opening-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+sequences:
+- id: n2-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · LEVEL 2 · FULL COURSE
+  titre: Excel, the essential formulas
+  soustitre: 6 lessons, 6 solved exercises and a project
+  duree_min: 5
+  fondu: 0
+- id: n2-01-accueil
+  type: carton
+  surtitre: HELLO AND WELCOME
+  texte: All of Excel Level 2 in a single video
+  points:
+  - {texte: "Six lessons, with definitions and solved examples", a: "mot:lessons"}
+  - {texte: "Six exercises, from simple to exam style", a: "mot:exercises"}
+  - {texte: "A complete project to bring it all together", a: "mot:project"}
+  voix: Hello and welcome to Actu-Basics! In this video, you follow all of Excel Level 2, the essential formulas. There
+    are six lessons, then six fully corrected exercises, and finally a project that brings everything together.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+    bulle: Welcome!
+    a_bulle: 0.6
+- id: n2-02-accroche
+  type: schema
+  colonnes: 2
+  lignes: 1
+  largeur_cellule: 300
+  hauteur_cellule: 70
+  etats:
+  - actif: A1
+    zone_nom: A1
+    formule: "=-2^2"
+    note: What does Excel return? 4 or −4?
+  voix: Let's start with an exam question. In a cell, you type the formula =-2^2. Does Excel display four, or minus four?
+    Keep your answer in mind. By the first lesson, you will be able to justify it.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: THE EXAM QUESTION
+    titre: A calculation that traps even regular users
+    couleur: or
+  perso:
+    image: john-prof-determine
+    bulle: Your answer?
+    a_bulle: 1.0
+- id: n2-03-programme
+  type: carton
+  surtitre: WHAT'S AHEAD
+  texte: Six lessons, then the exercises and the project
+  detail: 1. Operators and order · 2. SUM, AVERAGE, MIN, MAX · 3. COUNT and COUNTA · 4. IF, AND, OR · 5. Absolute
+    references and copying · 6. Common errors
+  voix: Here is the plan for this video. First, you will see operators and the order of calculation. Then the SUM, AVERAGE,
+    MIN and MAX functions, and the counting functions COUNT and COUNTA. Next comes logic with IF, AND and OR, absolute
+    references and copying, and finally the common errors. The examples follow the sales of Actu-Basics Insurance, a
+    fictitious company. The chapters are in the description, so go at your own pace.
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+    bulle: Your own pace!
+    a_bulle: 1.0
