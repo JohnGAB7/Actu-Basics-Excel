@@ -1,0 +1,110 @@
+n1-01-accueil	0.00-2.35	Hello and welcome to Actu Basics!
+n1-01-accueil	2.75-6.22	In this video, you'll follow all of Excel Level 1 in one go.
+n1-01-accueil	6.62-9.61	Then you'll practise with six fully worked exercises.
+n1-02-accroche	0.00-1.35	Let's start with an exam question.
+n1-02-accroche	1.75-4.74	You type 8 in a cell, then apply the Percentage format.
+n1-02-accroche	5.14-6.22	What does Excel display?
+n1-02-accroche	6.82-8.02	Keep your answer in mind.
+n1-02-accroche	8.42-10.73	By the end of this video, you'll be able to explain it.
+n1-03-programme	0.00-1.34	Here's the plan for this video.
+n1-03-programme	1.74-8.37	First you'll discover the interface, then the workbook vocabulary, data entry, number formats and how to organize a worksheet.
+n1-03-programme	8.77-13.48	Next come cell references with your first calculation, and finally saving and printing.
+n1-03-programme	13.88-15.71	The example data is fictional.
+n1-03-programme	16.11-19.23	The chapters are in the description, so go at your own pace.
+ex-00-methode	0.00-1.63	Time for the worked exercises.
+ex-00-methode	2.03-4.67	There are six of them, from a warm-up to exam level.
+ex-00-methode	5.07-9.66	For each one, read the problem, pause the video and work it out before you watch the solution.
+ex-01-enonce	0.00-1.88	First exercise, to warm up.
+ex-01-enonce	2.28-6.32	How many columns, rows and cells are in the range B three to E eight?
+ex-01-enonce	6.92-8.51	Pause the video and work it out.
+ex-01-correction	0.00-1.05	Here is the solution.
+ex-01-correction	1.45-3.69	The columns run from column B to column E.
+ex-01-correction	4.08-7.56	B is the second letter of the alphabet, and E is the fifth.
+ex-01-correction	7.96-10.92	Five minus two plus one gives four columns.
+ex-01-correction	11.32-13.71	The rows run from row 3 to row 8.
+ex-01-correction	14.11-16.52	Eight minus three plus one gives six rows.
+ex-01-correction	16.92-22.12	Watch out for the classic trap, because eight minus three only gives five, which forgets the first row.
+ex-01-correction	22.52-25.69	The range therefore has four times six, or twenty-four cells.
+ex-02-enonce	0.00-2.40	Second exercise, on number formats.
+ex-02-enonce	2.80-5.62	In B two, you type zero point zero eight.
+ex-02-enonce	6.02-7.64	In C two, you type 8.
+ex-02-enonce	8.04-10.45	Then you apply the Percentage format to both cells.
+ex-02-enonce	10.85-12.82	What does Excel display in each one?
+ex-02-enonce	13.42-15.01	Pause the video and work it out.
+ex-02-correction	0.00-1.05	Here is the solution.
+ex-02-correction	1.45-6.35	The Percentage format multiplies the display by one hundred, without changing the stored value.
+ex-02-correction	6.75-10.41	In B two, zero point zero eight times one hundred gives eight.
+ex-02-correction	10.81-12.84	So Excel displays 8 percent.
+ex-02-correction	13.24-16.30	In C two, eight times one hundred gives eight hundred.
+ex-02-correction	16.70-20.18	So Excel displays 800 percent, not 8 percent.
+ex-02-correction	20.58-24.04	To get 8 percent, you needed to type zero point zero eight.
+ex-02-correction	24.44-26.87	That's the answer to the question from the start of the video.
+ex-03-enonce	0.00-2.46	Third exercise, on organizing a worksheet.
+ex-03-enonce	2.86-5.57	This table of fictional sales has two layout mistakes.
+ex-03-enonce	5.96-6.76	Which ones are they?
+ex-03-enonce	7.36-8.95	Pause the video and work it out.
+ex-03-correction	0.00-1.05	Here is the solution.
+ex-03-correction	1.45-4.60	The first mistake is that two columns share the same header, Product.
+ex-03-correction	5.00-9.00	Every header must be unique, so the header of column D becomes Quantity.
+ex-03-correction	9.40-12.78	The second mistake is that row 4 is empty in the middle of the data.
+ex-03-correction	13.18-17.72	An empty row splits the range in two, and sorting or filtering may skip the rows below it.
+ex-03-correction	18.12-19.45	So we delete the empty row.
+ex-03-correction	19.85-23.76	The table is now one continuous range, from ay one to D four.
+ex-04-enonce	0.00-2.70	Fourth exercise, your first calculation.
+ex-04-enonce	3.10-5.12	In B two, the quantity is 6.
+ex-04-enonce	5.51-8.38	In C two, the unit price is 2 euros 50.
+ex-04-enonce	8.78-12.87	Which formula should you enter in D two to get the total, and what result do you get?
+ex-04-enonce	13.47-15.05	Pause the video and work it out.
+ex-04-correction	0.00-1.05	Here is the solution.
+ex-04-correction	1.45-3.60	A formula always starts with an equals sign.
+ex-04-correction	4.00-7.74	In D two, we enter equals B two times C two.
+ex-04-correction	8.13-9.54	Let's check the result by hand.
+ex-04-correction	9.94-11.40	Six times two is twelve.
+ex-04-correction	11.80-14.27	Six times zero point five zero is three.
+ex-04-correction	14.67-16.55	Twelve plus three is fifteen.
+ex-04-correction	16.95-18.38	So the total is 15 euros.
+ex-04-correction	18.78-22.22	If you change the quantity in B two, the total updates by itself.
+ex-05-enonce	0.00-1.99	Fifth exercise, at exam level.
+ex-05-enonce	2.39-5.43	The fictional adjustment rate of 20 percent is in F one.
+ex-05-enonce	5.83-13.17	In D two, we entered equals B two times C two times open bracket, 1 plus dollar F dollar one, close bracket.
+ex-05-enonce	13.57-15.37	We copy this formula down to D four.
+ex-05-enonce	15.77-21.08	Which formulas do we get in D three and D four, and which amounts in D two, D three and D four?
+ex-05-enonce	21.68-23.27	Pause the video and work it out.
+ex-05-correction	0.00-1.05	Here is the solution.
+ex-05-correction	1.45-3.61	One plus twenty percent is one point two.
+ex-05-correction	4.01-10.29	In D two, six times two point five zero is fifteen, and fifteen times one point two is eighteen.
+ex-05-correction	10.69-12.81	So D two is 18 euros.
+ex-05-correction	13.21-18.81	When copying down, the relative references move down one row, but dollar F dollar one stays fixed.
+ex-05-correction	19.21-26.47	In D three, we get equals B three times C three times open bracket, 1 plus dollar F dollar one, close bracket.
+ex-05-correction	26.87-31.44	Eight times one point two five is ten, and ten times one point two is twelve.
+ex-05-correction	31.84-33.71	So D three is 12 euros.
+ex-05-correction	34.11-40.77	In D four, we get equals B four times C four times open bracket, 1 plus dollar F dollar one, close bracket.
+ex-05-correction	41.17-45.79	Three times four is twelve, and twelve times one point two is fourteen point four.
+ex-05-correction	46.19-48.32	So D four is 14 euros 40.
+ex-05-correction	48.72-49.86	Now for the common mistake.
+ex-05-correction	50.26-58.22	Without the dollar signs, D three would contain equals B three times C three times open bracket, 1 plus F two, close bracket.
+ex-05-correction	58.62-64.28	Cell F two is empty, so Excel counts it as zero, and D three would show 10 euros instead of 12.
+ex-05-correction	64.68-66.41	The dollar sign protects the rate cell.
+ex-06-enonce	0.00-1.66	Sixth and last exercise.
+ex-06-enonce	2.06-6.35	Your workbook contains two sheets, formulas and a Visual Basic for Applications macro.
+ex-06-enonce	6.75-11.83	Which format should you save it in, dot X L S X, dot X L S M or dot C S V?
+ex-06-enonce	12.43-14.58	And which of the two names on screen should you give it?
+ex-06-enonce	15.18-16.77	Pause the video and work it out.
+ex-06-correction	0.00-1.05	Here is the solution.
+ex-06-correction	1.45-5.85	The right format is dot X L S M, because it is the one that keeps the macro.
+ex-06-correction	6.25-10.51	The dot X L S X format would keep the sheets and formulas, but not the macro.
+ex-06-correction	10.91-16.04	The comma-separated values format would keep only one sheet, with no formulas and no formatting.
+ex-06-correction	16.44-20.27	For the name, choose the one that gives the project, the period and the version.
+ex-06-correction	20.67-23.95	Avoid names like final final two, which say nothing.
+ex-90-resume	0.00-1.22	Let's sum up what to remember.
+ex-90-resume	1.62-6.94	A cell is identified by its column and its row, and you count a range including both ends.
+ex-90-resume	7.34-10.02	The stored value and its display are two different things.
+ex-90-resume	10.42-13.26	A clean table has unique headers and no empty row.
+ex-90-resume	13.66-18.16	A formula starts with an equals sign, and the dollar sign locks a reference when you copy it.
+ex-90-resume	18.56-22.58	Finally, you choose the save format according to what the workbook contains.
+ex-91-action	0.00-3.19	If this video helped you, like it, share it and subscribe.
+ex-91-action	3.59-9.34	And tell me in the comments how many of the six exercises you got right, and which one gave you the most trouble!
+ex-92-suite	0.00-2.71	Next up will be Level 2, Essential formulas.
+ex-92-suite	3.11-6.54	You'll discover calculations, logic and the common functions of Excel.
+ex-93-merci	0.00-2.08	Thank you for following all of Level 1 with me.
+ex-93-merci	2.48-5.91	Well done for your work, and see you very soon on Actu Basics!

@@ -1,0 +1,136 @@
+{
+ "langue": "fr",
+ "fichier": "actu-basics-excel-niveau-1-cours-complet-fr.mp4",
+ "duree_s": 1241.8,
+ "duree_prevue_s": 1241.685,
+ "volume_lufs": -14.46,
+ "parties": [
+  {
+   "fichier": "ouverture-bureau.mp4",
+   "debut_s": 0.0,
+   "duree_s": 5.167
+  },
+  {
+   "fichier": "actu-basics-n1-cours-complet-ouverture-fr.mp4",
+   "debut_s": 5.167,
+   "duree_s": 61.254
+  },
+  {
+   "fichier": "actu-basics-f01-01-fr-v01.mp4",
+   "debut_s": 66.421,
+   "duree_s": 127.368
+  },
+  {
+   "fichier": "actu-basics-f01-02-fr-v01.mp4",
+   "debut_s": 193.789,
+   "duree_s": 89.562
+  },
+  {
+   "fichier": "actu-basics-f01-03-fr-v01.mp4",
+   "debut_s": 283.351,
+   "duree_s": 91.12
+  },
+  {
+   "fichier": "actu-basics-f01-04-fr-v01.mp4",
+   "debut_s": 374.471,
+   "duree_s": 89.074
+  },
+  {
+   "fichier": "actu-basics-f01-05-fr-v01.mp4",
+   "debut_s": 463.545,
+   "duree_s": 84.424
+  },
+  {
+   "fichier": "actu-basics-f01-06-fr-v01.mp4",
+   "debut_s": 547.969,
+   "duree_s": 116.832
+  },
+  {
+   "fichier": "actu-basics-f01-07-fr-v01.mp4",
+   "debut_s": 664.801,
+   "duree_s": 106.356
+  },
+  {
+   "fichier": "actu-basics-n1-cours-complet-exercices-fr.mp4",
+   "debut_s": 771.157,
+   "duree_s": 470.528
+  }
+ ],
+ "chapitres": [
+  {
+   "t": 0.0,
+   "hms": "0:00",
+   "titre": "Introduction et question d'examen"
+  },
+  {
+   "t": 66.42,
+   "hms": "1:06",
+   "titre": "1. Découvrir l'interface d'Excel"
+  },
+  {
+   "t": 193.79,
+   "hms": "3:13",
+   "titre": "2. Classeur, feuille, cellule et plage"
+  },
+  {
+   "t": 283.35,
+   "hms": "4:43",
+   "titre": "3. Saisir et modifier des données"
+  },
+  {
+   "t": 374.47,
+   "hms": "6:14",
+   "titre": "4. Types de données et formats"
+  },
+  {
+   "t": 463.54,
+   "hms": "7:43",
+   "titre": "5. Organiser une feuille de calcul"
+  },
+  {
+   "t": 547.97,
+   "hms": "9:07",
+   "titre": "6. Références de cellules et premier calcul"
+  },
+  {
+   "t": 664.8,
+   "hms": "11:04",
+   "titre": "7. Enregistrer, partager et imprimer"
+  },
+  {
+   "t": 771.16,
+   "hms": "12:51",
+   "titre": "Exercices résolus"
+  },
+  {
+   "t": 838.5,
+   "hms": "13:58",
+   "titre": "Exercice 2"
+  },
+  {
+   "t": 894.51,
+   "hms": "14:54",
+   "titre": "Exercice 3"
+  },
+  {
+   "t": 946.29,
+   "hms": "15:46",
+   "titre": "Exercice 4"
+  },
+  {
+   "t": 999.23,
+   "hms": "16:39",
+   "titre": "Exercice 5"
+  },
+  {
+   "t": 1113.1,
+   "hms": "18:33",
+   "titre": "Exercice 6"
+  },
+  {
+   "t": 1174.31,
+   "hms": "19:34",
+   "titre": "Résumé, défi et suite"
+  }
+ ]
+}

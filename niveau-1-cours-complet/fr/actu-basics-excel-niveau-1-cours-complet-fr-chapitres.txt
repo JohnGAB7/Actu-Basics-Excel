@@ -1,0 +1,15 @@
+0:00 Introduction et question d'examen
+1:06 1. Découvrir l'interface d'Excel
+3:13 2. Classeur, feuille, cellule et plage
+4:43 3. Saisir et modifier des données
+6:14 4. Types de données et formats
+7:43 5. Organiser une feuille de calcul
+9:07 6. Références de cellules et premier calcul
+11:04 7. Enregistrer, partager et imprimer
+12:51 Exercices résolus
+13:58 Exercice 2
+14:54 Exercice 3
+15:46 Exercice 4
+16:39 Exercice 5
+18:33 Exercice 6
+19:34 Résumé, défi et suite

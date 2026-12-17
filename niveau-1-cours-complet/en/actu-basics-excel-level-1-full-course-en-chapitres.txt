@@ -1,0 +1,15 @@
+0:00 Introduction and exam question
+0:57 1. Discover the Excel interface
+3:00 2. Workbook, worksheet, cell and range
+4:27 3. Entering and editing data
+5:54 4. Data types and number formats
+7:19 5. Organizing a worksheet
+8:38 6. Cell references and your first calculation
+10:39 7. Saving, sharing and printing
+12:22 Worked exercises
+13:23 Exercise 2
+14:17 Exercise 3
+15:02 Exercise 4
+15:52 Exercise 5
+17:37 Exercise 6
+18:28 Summary, challenge and what's next

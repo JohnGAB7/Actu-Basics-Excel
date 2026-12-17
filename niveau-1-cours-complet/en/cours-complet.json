@@ -1,0 +1,136 @@
+{
+ "langue": "en",
+ "fichier": "actu-basics-excel-level-1-full-course-en.mp4",
+ "duree_s": 1168.2,
+ "duree_prevue_s": 1168.013,
+ "volume_lufs": -14.61,
+ "parties": [
+  {
+   "fichier": "ouverture-bureau.mp4",
+   "debut_s": 0.0,
+   "duree_s": 5.167
+  },
+  {
+   "fichier": "actu-basics-n1-full-course-opening-en.mp4",
+   "debut_s": 5.167,
+   "duree_s": 52.35
+  },
+  {
+   "fichier": "actu-basics-f01-01-en-v01.mp4",
+   "debut_s": 57.517,
+   "duree_s": 123.238
+  },
+  {
+   "fichier": "actu-basics-f01-02-en-v01.mp4",
+   "debut_s": 180.755,
+   "duree_s": 86.986
+  },
+  {
+   "fichier": "actu-basics-f01-03-en-v01.mp4",
+   "debut_s": 267.741,
+   "duree_s": 86.566
+  },
+  {
+   "fichier": "actu-basics-f01-04-en-v01.mp4",
+   "debut_s": 354.307,
+   "duree_s": 85.29
+  },
+  {
+   "fichier": "actu-basics-f01-05-en-v01.mp4",
+   "debut_s": 439.597,
+   "duree_s": 78.984
+  },
+  {
+   "fichier": "actu-basics-f01-06-en-v01.mp4",
+   "debut_s": 518.581,
+   "duree_s": 121.35
+  },
+  {
+   "fichier": "actu-basics-f01-07-en-v01.mp4",
+   "debut_s": 639.931,
+   "duree_s": 102.914
+  },
+  {
+   "fichier": "actu-basics-n1-full-course-exercises-en.mp4",
+   "debut_s": 742.845,
+   "duree_s": 425.168
+  }
+ ],
+ "chapitres": [
+  {
+   "t": 0.0,
+   "hms": "0:00",
+   "titre": "Introduction and exam question"
+  },
+  {
+   "t": 57.52,
+   "hms": "0:57",
+   "titre": "1. Discover the Excel interface"
+  },
+  {
+   "t": 180.75,
+   "hms": "3:00",
+   "titre": "2. Workbook, worksheet, cell and range"
+  },
+  {
+   "t": 267.74,
+   "hms": "4:27",
+   "titre": "3. Entering and editing data"
+  },
+  {
+   "t": 354.31,
+   "hms": "5:54",
+   "titre": "4. Data types and number formats"
+  },
+  {
+   "t": 439.6,
+   "hms": "7:19",
+   "titre": "5. Organizing a worksheet"
+  },
+  {
+   "t": 518.58,
+   "hms": "8:38",
+   "titre": "6. Cell references and your first calculation"
+  },
+  {
+   "t": 639.93,
+   "hms": "10:39",
+   "titre": "7. Saving, sharing and printing"
+  },
+  {
+   "t": 742.84,
+   "hms": "12:22",
+   "titre": "Worked exercises"
+  },
+  {
+   "t": 803.8,
+   "hms": "13:23",
+   "titre": "Exercise 2"
+  },
+  {
+   "t": 857.83,
+   "hms": "14:17",
+   "titre": "Exercise 3"
+  },
+  {
+   "t": 902.64,
+   "hms": "15:02",
+   "titre": "Exercise 4"
+  },
+  {
+   "t": 952.06,
+   "hms": "15:52",
+   "titre": "Exercise 5"
+  },
+  {
+   "t": 1057.34,
+   "hms": "17:37",
+   "titre": "Exercise 6"
+  },
+  {
+   "t": 1108.6,
+   "hms": "18:28",
+   "titre": "Summary, challenge and what's next"
+  }
+ ]
+}
