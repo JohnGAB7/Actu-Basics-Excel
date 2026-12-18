@@ -1,0 +1,164 @@
+1
+00:00:00,500 --> 00:00:01,858
+Let's start with the definition.
+
+2
+00:00:02,648 --> 00:00:07,167
+The IF function performs a logical test, then returns one value if the test is
+
+3
+00:00:07,207 --> 00:00:09,447
+true, and another value if it is false.
+
+4
+00:00:10,237 --> 00:00:13,971
+A logical test is a comparison, which returns TRUE or FALSE.
+
+5
+00:00:14,761 --> 00:00:19,726
+We compare with equal to, not equal to, less than, greater than, less than or
+
+6
+00:00:19,766 --> 00:00:22,261
+equal to, and greater than or equal to.
+
+7
+00:00:23,051 --> 00:00:25,704
+The separators are commas in English versions of Excel.
+
+8
+00:00:26,494 --> 00:00:29,145
+And a text answer always goes between quotation marks.
+
+9
+00:00:30,485 --> 00:00:34,084
+To combine several conditions, we use AND and OR.
+
+10
+00:00:34,874 --> 00:00:38,686
+The AND function returns TRUE only if all the tests are true.
+
+11
+00:00:39,476 --> 00:00:43,533
+The OR function returns TRUE as soon as at least one test is true.
+
+12
+00:00:44,323 --> 00:00:46,823
+We then place them inside the test of the IF function.
+
+13
+00:00:48,163 --> 00:00:51,343
+In plain words, the IF function is a railway switch.
+
+14
+00:00:52,133 --> 00:00:55,050
+If the condition is met, Excel takes the first track.
+
+15
+00:00:55,840 --> 00:00:57,434
+Otherwise, it takes the second one.
+
+16
+00:00:58,224 --> 00:01:02,335
+It is exactly a sentence like, if you sold at least ten policies, then the target is
+
+17
+00:01:02,375 --> 00:01:02,730
+reached.
+
+18
+00:01:04,070 --> 00:01:05,274
+Here is a first example.
+
+19
+00:01:06,064 --> 00:01:08,066
+The fictional target is ten policies.
+
+20
+00:01:08,856 --> 00:01:19,299
+In D2, we type =IF(B2>=10,"Reached","Follow-up").
+
+21
+00:01:20,089 --> 00:01:23,329
+For Awa, twelve is greater than or equal to ten.
+
+22
+00:01:24,119 --> 00:01:26,779
+The test is true, so Excel displays Reached.
+
+23
+00:01:27,569 --> 00:01:28,899
+We copy the formula down.
+
+24
+00:01:29,689 --> 00:01:33,872
+For Bruno, eight does not reach ten, the test is false, so Excel displays
+
+25
+00:01:33,912 --> 00:01:34,450
+Follow-up.
+
+26
+00:01:35,240 --> 00:01:38,243
+In total, two advisors out of five reach the target.
+
+27
+00:01:40,283 --> 00:01:43,031
+Let's move on to a third example, with two conditions.
+
+28
+00:01:43,821 --> 00:01:48,175
+At least ten policies, and at least 4,000 euros in premiums.
+
+29
+00:01:48,965 --> 00:01:58,160
+In D2, we type =AND(B2>=10,C2>=4000).
+
+30
+00:01:58,950 --> 00:02:03,354
+For Awa, the first test is true, but the second is false, because three thousand
+
+31
+00:02:03,394 --> 00:02:05,521
+six hundred is less than four thousand.
+
+32
+00:02:06,311 --> 00:02:07,555
+So AND returns FALSE.
+
+33
+00:02:08,345 --> 00:02:10,129
+Only Chloé meets both conditions.
+
+34
+00:02:10,919 --> 00:02:19,705
+In E2, we type =OR(B2>=10,C2>=4000).
+
+35
+00:02:20,495 --> 00:02:24,281
+For Awa, one true test is enough, so OR returns TRUE.
+
+36
+00:02:25,071 --> 00:02:27,044
+Bruno, however, fails both tests.
+
+37
+00:02:29,078 --> 00:02:30,197
+Let's sum up this lesson.
+
+38
+00:02:30,987 --> 00:02:35,360
+The IF function tests a condition, then chooses between two answers.
+
+39
+00:02:36,150 --> 00:02:40,024
+AND requires every condition, and OR requires at least one.
+
+40
+00:02:40,814 --> 00:02:45,061
+Translate the boundary carefully, because at least means greater than or equal to.
+
+41
+00:02:45,851 --> 00:02:48,614
+Finally, text always goes between quotation marks.
+

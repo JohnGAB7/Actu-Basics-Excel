@@ -1,0 +1,15 @@
+0:00 Introduction et question d'examen
+1:20 1. Opérateurs et priorité des calculs
+5:37 2. SOMME, MOYENNE, MIN et MAX
+9:24 3. NB et NBVAL
+12:33 4. SI, ET et OU
+17:18 5. Références absolues et recopie
+20:44 6. Les erreurs courantes
+24:59 Exercices résolus
+26:16 Exercice 2
+27:10 Exercice 3
+28:06 Exercice 4
+29:21 Exercice 5
+30:28 Exercice 6
+31:25 Projet du Niveau 2
+33:15 Résumé, défi et suite

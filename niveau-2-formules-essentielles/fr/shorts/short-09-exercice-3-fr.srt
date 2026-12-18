@@ -1,0 +1,44 @@
+1
+00:00:00,498 --> 00:00:02,486
+Passons au troisième exercice.
+
+2
+00:00:03,276 --> 00:00:08,671
+La plage B2:B7 contient des nombres, un texte qui signifie non communiqué, une
+
+3
+00:00:08,711 --> 00:00:12,015
+case vide et un douze saisi avec une apostrophe.
+
+4
+00:00:12,805 --> 00:00:24,829
+Que renvoient =NB(B2:B7) et =NBVAL(B2:B7) ?
+
+5
+00:00:25,769 --> 00:00:28,018
+Mets la vidéo en pause et cherche.
+
+6
+00:00:34,558 --> 00:00:36,555
+Voici maintenant la correction.
+
+7
+00:00:37,345 --> 00:00:42,207
+NB ne compte que les vrais nombres, vingt-cinq, dix-huit et trente, soit
+
+8
+00:00:42,247 --> 00:00:42,615
+trois.
+
+9
+00:00:43,405 --> 00:00:48,062
+Le douze saisi avec une apostrophe est un texte, il n'est donc pas compté.
+
+10
+00:00:48,852 --> 00:00:51,205
+NBVAL compte toutes les cases remplies.
+
+11
+00:00:51,995 --> 00:00:54,522
+Six cases moins une vide, cela fait cinq.
+

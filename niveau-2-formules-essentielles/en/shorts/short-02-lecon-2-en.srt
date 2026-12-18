@@ -1,0 +1,152 @@
+1
+00:00:00,500 --> 00:00:01,813
+Let's start with the definitions.
+
+2
+00:00:02,603 --> 00:00:06,620
+A function is a ready-made calculation, called by its name, followed by its
+
+3
+00:00:06,660 --> 00:00:07,973
+arguments in parentheses.
+
+4
+00:00:08,763 --> 00:00:11,551
+The SUM function adds all the numeric values of a range.
+
+5
+00:00:12,341 --> 00:00:15,989
+The AVERAGE function divides that sum by the number of numeric values.
+
+6
+00:00:16,779 --> 00:00:20,778
+Finally, MIN returns the smallest value, and MAX the largest.
+
+7
+00:00:22,118 --> 00:00:31,001
+In plain words, instead of adding the cells one by one, with =B2+B3+B4+B5+B6,
+
+8
+00:00:31,041 --> 00:00:34,246
+you simply type =SUM(B2:B6).
+
+9
+00:00:35,036 --> 00:00:36,149
+The formula is shorter.
+
+10
+00:00:36,939 --> 00:00:39,949
+And it stays right if you insert a row in the middle of the range.
+
+11
+00:00:41,289 --> 00:00:44,663
+Here is a first example, with the fictional sales of five advisors at
+
+12
+00:00:44,703 --> 00:00:45,752
+Actu-Basics Insurance.
+
+13
+00:00:46,542 --> 00:00:51,276
+In B7, we type =SUM(B2:B6).
+
+14
+00:00:52,066 --> 00:00:57,303
+Excel adds twelve, eight, fifteen, six and nine, which makes fifty policies.
+
+15
+00:00:58,093 --> 00:01:03,283
+In B8, we type =AVERAGE(B2:B6).
+
+16
+00:01:04,073 --> 00:01:06,350
+The five advisors sold fifty policies.
+
+17
+00:01:07,140 --> 00:01:09,036
+Fifty divided by five is ten.
+
+18
+00:01:09,826 --> 00:01:12,359
+So the average is 10 policies per advisor.
+
+19
+00:01:14,399 --> 00:01:17,446
+Let's move on to a second example, on the premiums collected.
+
+20
+00:01:18,236 --> 00:01:23,082
+In C7, we type =MIN(C2:C6).
+
+21
+00:01:23,872 --> 00:01:27,498
+Excel returns 1,800 euros, Daniel's premium.
+
+22
+00:01:28,288 --> 00:01:33,725
+In C8, we type =MAX(C2:C6).
+
+23
+00:01:34,515 --> 00:01:37,536
+Excel returns 4,500 euros, Chloé's premium.
+
+24
+00:01:38,326 --> 00:01:43,781
+The gap between the largest and the smallest premium is 4,500 minus 1,800,
+
+25
+00:01:43,821 --> 00:01:45,341
+which is 2,700 euros.
+
+26
+00:01:47,382 --> 00:01:48,544
+Let's look at an exam trap.
+
+27
+00:01:49,334 --> 00:01:52,901
+Daniel's policies have not been entered yet, so cell B5 is empty.
+
+28
+00:01:53,691 --> 00:01:56,022
+The AVERAGE function ignores empty cells.
+
+29
+00:01:56,812 --> 00:02:00,932
+It calculates twelve plus eight plus fifteen plus nine, which is forty-four,
+
+30
+00:02:00,972 --> 00:02:02,903
+divided by four, which gives eleven.
+
+31
+00:02:03,693 --> 00:02:06,919
+If you type a zero in B5, the zero is a real value.
+
+32
+00:02:07,709 --> 00:02:10,669
+You then get forty-four divided by five, which is eight point eight.
+
+33
+00:02:11,459 --> 00:02:12,838
+So remember this simple rule.
+
+34
+00:02:13,628 --> 00:02:15,886
+An empty cell is ignored, but a zero counts.
+
+35
+00:02:17,926 --> 00:02:19,045
+Let's sum up this lesson.
+
+36
+00:02:19,835 --> 00:02:23,140
+A function is written with its name, then its arguments in parentheses.
+
+37
+00:02:23,930 --> 00:02:26,653
+Always check that the range covers every row of the table.
+
+38
+00:02:27,443 --> 00:02:31,126
+And remember that the AVERAGE function ignores empty cells, but not zeros.
+

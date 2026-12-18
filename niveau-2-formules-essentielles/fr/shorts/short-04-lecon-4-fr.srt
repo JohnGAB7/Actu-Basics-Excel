@@ -1,0 +1,144 @@
+1
+00:00:00,500 --> 00:00:02,481
+Voici d'abord la définition.
+
+2
+00:00:03,271 --> 00:00:08,007
+La fonction SI effectue un test logique, puis renvoie une valeur si le test est
+
+3
+00:00:08,047 --> 00:00:10,425
+vrai, et une autre valeur s'il est faux.
+
+4
+00:00:11,215 --> 00:00:15,071
+Un test logique est une comparaison, qui renvoie VRAI ou FAUX.
+
+5
+00:00:15,861 --> 00:00:22,028
+On compare avec égal, différent, inférieur, supérieur, inférieur ou égal,
+
+6
+00:00:22,068 --> 00:00:23,814
+et supérieur ou égal.
+
+7
+00:00:24,604 --> 00:00:28,109
+Les séparateurs sont des points-virgules dans Excel en français.
+
+8
+00:00:28,899 --> 00:00:32,138
+Et une réponse en texte s'écrit toujours entre guillemets.
+
+9
+00:00:33,478 --> 00:00:37,152
+Pour combiner plusieurs conditions, on utilise ET et OU.
+
+10
+00:00:37,942 --> 00:00:41,537
+La fonction ET renvoie VRAI seulement si tous les tests sont vrais.
+
+11
+00:00:42,327 --> 00:00:45,655
+La fonction OU renvoie VRAI dès qu'au moins un test est vrai.
+
+12
+00:00:46,445 --> 00:00:49,477
+On les place ensuite dans le test de la fonction SI.
+
+13
+00:00:50,824 --> 00:00:52,626
+Voici un premier exemple.
+
+14
+00:00:53,416 --> 00:00:56,034
+L'objectif fictif est de dix contrats.
+
+15
+00:00:56,824 --> 00:01:11,255
+En D2, on écrit =SI(B2>=10;"Atteint";"Relancer").
+
+16
+00:01:12,045 --> 00:01:15,368
+Pour Awa, douze est supérieur ou égal à dix.
+
+17
+00:01:16,158 --> 00:01:19,297
+Le test est vrai, donc Excel affiche Atteint.
+
+18
+00:01:20,087 --> 00:01:22,348
+On recopie la formule vers le bas.
+
+19
+00:01:23,138 --> 00:01:28,147
+Pour Bruno, huit n'atteint pas dix, le test est faux, donc Excel affiche
+
+20
+00:01:28,187 --> 00:01:28,778
+Relancer.
+
+21
+00:01:29,568 --> 00:01:33,422
+Au total, deux conseillers sur cinq atteignent l'objectif.
+
+22
+00:01:35,463 --> 00:01:39,064
+Passons au troisième exemple, avec deux conditions.
+
+23
+00:01:39,854 --> 00:01:43,627
+Au moins dix contrats, et au moins 4 000 euros de primes.
+
+24
+00:01:44,417 --> 00:01:55,207
+En D2, on écrit =ET(B2>=10;C2>=4000).
+
+25
+00:01:55,997 --> 00:02:00,753
+Pour Awa, le premier test est vrai, mais le second est faux, car trois mille six
+
+26
+00:02:00,793 --> 00:02:02,851
+cents est inférieur à quatre mille.
+
+27
+00:02:03,641 --> 00:02:04,834
+ET renvoie donc FAUX.
+
+28
+00:02:05,624 --> 00:02:07,713
+Seule Chloé remplit les deux conditions.
+
+29
+00:02:08,503 --> 00:02:19,744
+En E2, on écrit =OU(B2>=10;C2>=4000).
+
+30
+00:02:20,534 --> 00:02:25,005
+Pour Awa, un seul test vrai suffit, donc OU renvoie VRAI.
+
+31
+00:02:25,795 --> 00:02:28,664
+Bruno, lui, échoue aux deux tests.
+
+32
+00:02:30,696 --> 00:02:32,956
+Retenons l'essentiel de cette leçon.
+
+33
+00:02:33,746 --> 00:02:38,224
+La fonction SI teste une condition, puis choisit entre deux réponses.
+
+34
+00:02:39,014 --> 00:02:42,610
+ET exige toutes les conditions, et OU en demande au moins une.
+
+35
+00:02:43,400 --> 00:02:47,799
+Traduis bien la frontière, car au moins s'écrit supérieur ou égal.
+
+36
+00:02:48,589 --> 00:02:51,213
+Enfin, un texte s'écrit entre guillemets.
+

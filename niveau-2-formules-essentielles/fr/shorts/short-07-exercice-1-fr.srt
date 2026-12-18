@@ -1,0 +1,52 @@
+1
+00:00:00,496 --> 00:00:02,745
+Premier exercice, pour t'échauffer.
+
+2
+00:00:03,535 --> 00:00:07,738
+Que renvoie la formule =10-4/2*3 ?
+
+3
+00:00:08,678 --> 00:00:14,855
+Et la formule =(10-4)/2*3 ?
+
+4
+00:00:15,795 --> 00:00:18,044
+Mets la vidéo en pause et cherche.
+
+5
+00:00:23,584 --> 00:00:25,581
+Voici maintenant la correction.
+
+6
+00:00:26,371 --> 00:00:30,949
+Dans la première formule, la division et la multiplication passent avant la
+
+7
+00:00:30,989 --> 00:00:31,750
+soustraction.
+
+8
+00:00:32,540 --> 00:00:37,593
+Excel divise quatre par deux, ce qui fait deux, puis multiplie par trois, ce qui
+
+9
+00:00:37,633 --> 00:00:38,166
+fait six.
+
+10
+00:00:38,956 --> 00:00:41,563
+Enfin, dix moins six font quatre.
+
+11
+00:00:42,353 --> 00:00:47,366
+Dans la seconde, les parenthèses passent d'abord, et dix moins quatre font six.
+
+12
+00:00:48,156 --> 00:00:50,226
+Puis Excel va de gauche à droite.
+
+13
+00:00:51,016 --> 00:00:54,515
+Six divisé par deux font trois, et trois fois trois font neuf.
+

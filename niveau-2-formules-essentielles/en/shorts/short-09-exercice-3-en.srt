@@ -1,0 +1,44 @@
+1
+00:00:00,499 --> 00:00:02,260
+Let's move on to the third exercise.
+
+2
+00:00:03,050 --> 00:00:08,240
+The range B2:B7 contains numbers, a text meaning not available, an empty cell and a
+
+3
+00:00:08,280 --> 00:00:10,256
+twelve typed with an apostrophe.
+
+4
+00:00:11,046 --> 00:00:18,309
+What do =COUNT(B2:B7) and =COUNTA(B2:B7) return?
+
+5
+00:00:19,249 --> 00:00:20,798
+Pause the video and work it out.
+
+6
+00:00:27,338 --> 00:00:28,344
+Here is the solution.
+
+7
+00:00:29,134 --> 00:00:32,917
+COUNT only counts real numbers, twenty-five, eighteen and thirty, so
+
+8
+00:00:32,957 --> 00:00:33,254
+three.
+
+9
+00:00:34,044 --> 00:00:37,450
+The twelve typed with an apostrophe is text, so it is not counted.
+
+10
+00:00:38,240 --> 00:00:40,085
+COUNTA counts every filled cell.
+
+11
+00:00:40,875 --> 00:00:43,223
+Six cells minus one empty cell makes five.
+

@@ -1,0 +1,409 @@
+### chapitres
+ch-01	0.00-3.64	Let's begin with the first chapter, operators and the order of calculation.
+ch-01	4.04-8.23	Before writing richer formulas, you need to know in what order Excel calculates them.
+ch-02	0.00-2.50	You now know in what order Excel calculates.
+ch-02	2.90-9.08	Chapter two covers the four functions that summarise a range of numbers, sum, average, min and max.
+ch-03	0.00-2.81	After summarising values, let's learn to count them.
+ch-03	3.21-6.71	Chapter three covers the count and count A functions.
+ch-04	0.00-1.73	You know how to calculate and count.
+ch-04	2.13-6.98	Chapter four is about letting Excel decide with the if, and and or functions.
+ch-05	0.00-2.66	A formula is only truly useful if you can copy it.
+ch-05	3.06-7.07	Chapter five covers relative, absolute and mixed references.
+ch-06	0.00-3.41	Last chapter before the exercises, the common errors.
+ch-06	3.81-6.83	They happen to everyone, so let's learn to read and fix them.
+
+### exercices
+ex-00-methode	0.00-1.67	Now it's time for the exercises.
+ex-00-methode	2.07-7.24	There are six of them, from warm-up to exam level, then a project that brings the whole level together.
+ex-00-methode	7.64-11.95	For each one, read the question, pause the video and work it out before watching the solution.
+ex-01-enonce	0.00-2.03	Here is the first exercise, as a warm-up.
+ex-01-enonce	2.43-6.41	What does the formula equals 10 minus 4 divided by 2 times 3 return?
+ex-01-enonce	7.01-11.86	And the formula equals open bracket, 10 minus 4, close bracket divided by 2 times 3?
+ex-01-enonce	12.46-14.05	Pause the video and work it out.
+ex-01-correction	0.00-1.05	Here is the solution.
+ex-01-correction	1.45-5.12	In the first formula, division and multiplication come before subtraction.
+ex-01-correction	5.52-10.80	Excel divides four by two, which gives two, then multiplies by three, which gives six.
+ex-01-correction	11.20-13.08	Finally, ten minus six is four.
+ex-01-correction	13.48-17.94	In the second one, the parentheses come first, and ten minus four is six.
+ex-01-correction	18.34-20.23	Then Excel works from left to right.
+ex-01-correction	20.63-23.97	Six divided by two is three, and three times three is nine.
+ex-02-enonce	0.00-1.79	Let's move on to the second exercise.
+ex-02-enonce	2.19-5.80	Cell B four is empty, because week 3 has not been entered yet.
+ex-02-enonce	6.20-10.62	What do sum, average, min and max return on the range B two to B six?
+ex-02-enonce	11.22-12.80	Pause the video and work it out.
+ex-02-correction	0.00-1.05	Here is the solution.
+ex-02-correction	1.45-5.27	The sum is fourteen plus nine plus eleven plus six, which is forty.
+ex-02-correction	5.67-7.20	The average ignores the empty cell.
+ex-02-correction	7.60-11.26	So it divides forty by four, not by five, which gives ten.
+ex-02-correction	11.66-14.55	min returns six, and max returns fourteen.
+ex-02-correction	14.95-17.78	Dividing by five would have given eight, which is wrong.
+ex-02-correction	18.18-21.70	And if a zero had been typed in B four, min would have returned zero.
+ex-03-enonce	0.00-1.80	Let's move on to the third exercise.
+ex-03-enonce	2.20-9.45	The range B two to B seven contains numbers, a text meaning not available, an empty cell and a twelve typed with an apostrophe.
+ex-03-enonce	9.85-17.15	What do equals count open bracket, B two to B seven, close bracket and equals count A open bracket, B two to B seven, close bracket return?
+ex-03-enonce	17.75-19.34	Pause the video and work it out.
+ex-03-correction	0.00-1.05	Here is the solution.
+ex-03-correction	1.45-5.61	count only counts real numbers, twenty-five, eighteen and thirty, so three.
+ex-03-correction	6.01-9.45	The twelve typed with an apostrophe is text, so it is not counted.
+ex-03-correction	9.85-11.74	count A counts every filled cell.
+ex-03-correction	12.14-14.53	Six cells minus one empty cell makes five.
+ex-04-enonce	0.00-1.80	Let's move on to the fourth exercise.
+ex-04-enonce	2.20-19.03	In D two, we type equals if open bracket, and open bracket, B two greater than or equal to 10, comma, C two greater than or equal to 3000, close bracket, comma, quote, Bonus, quote, comma, quote, No, quote, close bracket, then copy it down to D four.
+ex-04-enonce	19.43-21.63	What does the formula return for each advisor?
+ex-04-enonce	22.23-24.93	And what does it return if we replace and with or?
+ex-04-enonce	25.54-27.12	Pause the video and work it out.
+ex-04-correction	0.00-1.05	Here is the solution.
+ex-04-correction	1.45-6.29	For Gaël, both tests are true, so and returns true and the formula displays Bonus.
+ex-04-correction	6.69-12.66	For Hana, ten is indeed greater than or equal to ten, but two thousand nine hundred and fifty is less than three thousand.
+ex-04-correction	13.06-15.49	One test is false, so the formula displays No.
+ex-04-correction	15.89-17.32	Ilan fails both tests.
+ex-04-correction	17.72-19.75	With or, one true test is enough.
+ex-04-correction	20.15-23.10	So Hana gets Bonus, and Ilan stays at No.
+ex-05-enonce	0.00-2.91	Let's move on to the fifth exercise, at exam level.
+ex-05-enonce	3.31-9.57	We want to fill the table B two to C three with a single formula typed in B two, then copied to the right and down.
+ex-05-enonce	9.97-13.26	Each cell equals the premium of its row times the rate of its column.
+ex-05-enonce	13.66-17.38	Which formula should you type in B two, and what results do you get?
+ex-05-enonce	17.98-19.57	Pause the video and work it out.
+ex-05-correction	0.00-1.05	Here is the solution.
+ex-05-correction	1.45-5.33	In B two, we type equals dollar ay two times B dollar one.
+ex-05-correction	5.73-10.65	The dollar before A keeps the column of premiums, and the dollar before 1 keeps the row of rates.
+ex-05-correction	11.05-16.66	One thousand times two percent is twenty euros, and one thousand times three percent is thirty euros.
+ex-05-correction	17.06-22.49	Two thousand five hundred times two percent is fifty euros, and times three percent, seventy-five euros.
+ex-05-correction	22.89-29.08	Without the dollar signs, the formula copied into C two would become equals B two times C one, which is wrong.
+ex-05-correction	29.48-31.59	So you need both mixed references.
+ex-06-enonce	0.00-2.87	Here is the sixth and last exercise, at exam level.
+ex-06-enonce	3.27-7.97	For each of the four situations on screen, which error value does Excel show, and why?
+ex-06-enonce	8.57-10.16	Pause the video and work it out.
+ex-06-correction	0.00-1.05	Here is the solution.
+ex-06-correction	1.45-4.33	The first cell divides by an empty cell, treated as zero.
+ex-06-correction	4.73-7.27	Excel then shows the error hash div zero
+ex-06-correction	7.67-12.87	The second one contains a misspelled function name, because an A is missing from average.
+ex-06-correction	13.27-15.10	Excel then shows the error hash name
+ex-06-correction	15.70-17.78	The third one adds a number and some text.
+ex-06-correction	18.18-20.21	Excel then shows the error hash value
+ex-06-correction	20.61-22.83	Finally, the fourth one is not an error.
+ex-06-correction	23.23-25.77	The column is too narrow, and you just need to widen it.
+ex-07-projet-enonce	0.00-5.98	Now it's time for the Level 2 project, a fictional tracking table for the South team of Actu Basics Insurance.
+ex-07-projet-enonce	6.38-9.24	The target, ten policies, is in B eight.
+ex-07-projet-enonce	9.64-11.92	First, calculate the totals in row 7.
+ex-07-projet-enonce	12.32-17.05	Then, in column D, display 1 if the target is reached, and 0 otherwise.
+ex-07-projet-enonce	17.45-21.07	In column E, calculate each advisor's share of the total premiums.
+ex-07-projet-enonce	21.47-23.73	Finally, how many advisors reach the target?
+ex-07-projet-enonce	24.32-26.13	Write formulas that can be copied.
+ex-07-projet-enonce	26.53-28.23	Pause the video and give it a try.
+ex-07-projet-correction	0.00-1.05	Here is the solution.
+ex-07-projet-correction	1.45-6.22	In B seven, we type equals sum open bracket, B two to B six, close bracket.
+ex-07-projet-correction	6.62-14.31	Eleven plus seven plus fourteen plus ten plus eight makes fifty policies, and in the same way, the premiums add up to 15,000 euros.
+ex-07-projet-correction	14.71-24.36	In D two, we type equals if open bracket, B two greater than or equal to dollar B dollar eight, comma, 1,0, close bracket, then copy it down.
+ex-07-projet-correction	24.77-27.18	The dollar signs keep the target fixed in B eight.
+ex-07-projet-correction	27.59-30.21	Watch out for Jade, who has exactly ten policies.
+ex-07-projet-correction	30.61-33.69	With greater than or equal to, she does reach the target.
+ex-07-projet-correction	34.09-39.27	In E two, we type equals C two divided by dollar C dollar seven.
+ex-07-projet-correction	39.67-45.92	Three thousand three hundred divided by fifteen thousand is 22 percent, and the five shares add up to one hundred percent.
+ex-07-projet-correction	46.32-48.98	Finally, the sum of column D gives three targets reached.
+ex-90-resume	0.00-1.33	Let's sum up Level 2.
+ex-90-resume	1.73-8.46	Excel calculates parentheses first, then exponents, then multiplication and division, and finally addition and subtraction.
+ex-90-resume	8.86-13.79	sum, average, min and max sum up a range, while count and count A count its cells.
+ex-90-resume	14.19-19.38	The if function tests a condition, and requires all of them, and or requires just one.
+ex-90-resume	19.78-22.26	The dollar sign locks what must not move when you copy.
+ex-90-resume	22.66-25.23	Finally, each error code points to its cause.
+ex-91-action	0.00-3.19	If this video helped you, like it, share it and subscribe.
+ex-91-action	3.59-9.81	And tell me in the comments how many exercises you got right out of six, and whether you nailed the project on the first try!
+ex-92-suite	0.00-2.27	Next up is Level 3, Data analysis.
+ex-92-suite	2.67-7.83	You will learn how to sort, filter and highlight your data, and how to build charts that speak for themselves.
+ex-93-merci	0.00-1.93	Thank you for following all of Level 2.
+ex-93-merci	2.33-5.76	Well done for your work, and see you very soon on Actu Basics!
+
+### lecon-1
+l1-definition	0.00-1.40	Let's start with the definition.
+l1-definition	1.80-7.07	An arithmetic operator is a symbol that tells Excel which calculation to perform between two values.
+l1-definition	7.47-10.09	The plus sign adds and the minus sign subtracts.
+l1-definition	10.49-13.40	The asterisk multiplies and the forward slash divides.
+l1-definition	13.80-18.07	The caret raises a number to a power, and the percent sign divides by one hundred.
+l1-priorite	0.00-5.75	When a formula contains several operators, Excel follows a fixed order, called operator precedence.
+l1-priorite	6.14-9.43	First, it calculates what is inside parentheses.
+l1-priorite	9.83-11.67	Next in line come the exponents.
+l1-priorite	12.07-13.61	Then multiplication and division.
+l1-priorite	14.01-16.26	Finally, addition and subtraction.
+l1-priorite	16.66-20.62	And when two operators have the same precedence, Excel works from left to right.
+l1-intuition	0.00-3.04	In plain words, it's the same rule as in high school math.
+l1-intuition	3.44-5.44	Parentheses come before everything else.
+l1-intuition	5.84-7.72	So, when in doubt, add parentheses.
+l1-intuition	8.12-11.31	They cost nothing and make the formula easier to read.
+l1-exemple-1	0.00-1.24	Here is a first example.
+l1-exemple-1	1.64-5.43	In cell ay one, we type equals 2 plus 3 times 4.
+l1-exemple-1	5.83-7.77	Excel starts with the multiplication.
+l1-exemple-1	8.17-9.69	Three times four is twelve.
+l1-exemple-1	10.09-12.82	Then it adds two, and two plus twelve is fourteen.
+l1-exemple-1	13.22-15.74	So cell ay one displays 14.
+l1-exemple-1	16.14-21.45	In cell ay two, we type equals open bracket, 2 plus 3, close bracket times 4.
+l1-exemple-1	21.85-23.92	This time, the parentheses come first.
+l1-exemple-1	24.32-25.59	Two plus three is five.
+l1-exemple-1	25.99-27.66	Then five times four is twenty.
+l1-exemple-1	28.06-31.87	With the same numbers, we get 14 or 20, depending on the parentheses.
+l1-exemple-2	0.00-4.63	Let's move on to a second example, at Actu Basics Insurance, a fictional company.
+l1-exemple-2	5.04-8.52	The base premium of a car policy is 80 euros, in B two.
+l1-exemple-2	8.92-11.46	It carries a loading of 20 percent, in C two.
+l1-exemple-2	11.86-14.07	In D two, we want the final premium.
+l1-exemple-2	14.47-19.80	So we type the formula equals B two times open bracket, 1 plus C two, close bracket.
+l1-exemple-2	20.20-21.52	The parentheses come first.
+l1-exemple-2	21.92-24.54	One plus twenty percent gives one point two.
+l1-exemple-2	24.94-27.47	Then eighty times one point two is ninety-six.
+l1-exemple-2	27.87-30.46	The final premium is 96 euros.
+l1-erreur	0.00-1.78	Now here is the common mistake.
+l1-erreur	2.19-7.87	If we forget the parentheses and type equals B two times 1 plus C two, Excel multiplies first.
+l1-erreur	8.27-9.77	Eighty times one is eighty.
+l1-erreur	10.17-12.89	Then it adds zero point two, which gives eighty point two.
+l1-erreur	13.29-16.93	We get eighty point two zero euros instead of 96 euros.
+l1-erreur	17.33-20.42	That's wrong, and Excel shows no error message at all.
+l1-erreur	20.82-23.21	So always check the order of the calculations.
+l1-piege	0.00-1.20	Let's look at an exam trap.
+l1-piege	1.60-6.23	What does the formula equals minus 2 to the power of 2 return in Excel?
+l1-piege	6.83-9.36	In math, we would expect minus four.
+l1-piege	9.76-13.29	But Excel applies the minus sign of the number before the exponent.
+l1-piege	13.69-16.51	So it calculates minus two squared, which is four.
+l1-piege	16.91-25.06	To get minus four, you type equals minus open bracket, 2 to the power of 2, close bracket, or equals 0 minus 2 to the power of 2.
+l1-retenir	0.00-1.16	Let's sum up this lesson.
+l1-retenir	1.56-8.29	Excel calculates parentheses first, then exponents, then multiplication and division, and finally addition and subtraction.
+l1-retenir	8.69-11.41	With the same precedence, it works from left to right.
+l1-retenir	11.81-15.31	The minus sign in front of a number even comes before the exponent.
+l1-retenir	15.71-17.41	And when in doubt, add parentheses.
+
+### lecon-2
+l2-definition	0.00-1.35	Let's start with the definitions.
+l2-definition	1.75-7.16	A function is a ready-made calculation, called by its name, followed by its arguments in parentheses.
+l2-definition	7.56-10.39	The sum function adds all the numeric values of a range.
+l2-definition	10.79-14.48	The average function divides that sum by the number of numeric values.
+l2-definition	14.88-18.92	Finally, min returns the smallest value, and max the largest.
+l2-intuition	0.00-12.17	In plain words, instead of adding the cells one by one, with equals B two plus B three plus B four plus B five plus B six, you simply type equals sum open bracket, B two to B six, close bracket.
+l2-intuition	12.57-13.72	The formula is shorter.
+l2-intuition	14.12-17.17	And it stays right if you insert a row in the middle of the range.
+l2-exemple-1	0.00-4.50	Here is a first example, with the fictional sales of five advisors at Actu Basics Insurance.
+l2-exemple-1	4.90-9.68	In B seven, we type equals sum open bracket, B two to B six, close bracket.
+l2-exemple-1	10.08-15.35	Excel adds twelve, eight, fifteen, six and nine, which makes fifty policies.
+l2-exemple-1	15.75-20.98	In B eight, we type equals average open bracket, B two to B six, close bracket.
+l2-exemple-1	21.38-23.70	The five advisors sold fifty policies.
+l2-exemple-1	24.10-26.04	Fifty divided by five is ten.
+l2-exemple-1	26.44-29.01	So the average is 10 policies per advisor.
+l2-exemple-2	0.00-3.09	Let's move on to a second example, on the premiums collected.
+l2-exemple-2	3.49-8.37	In C seven, we type equals min open bracket, C two to C six, close bracket.
+l2-exemple-2	8.77-12.44	Excel returns 1,800 euros, Daniel's premium.
+l2-exemple-2	12.84-18.32	In C eight, we type equals max open bracket, C two to C six, close bracket.
+l2-exemple-2	18.72-21.78	Excel returns 4,500 euros, Chloé's premium.
+l2-exemple-2	22.18-29.23	The gap between the largest and the smallest premium is 4,500 minus 1,800, which is 2,700 euros.
+l2-erreur	0.00-1.78	Now here is the common mistake.
+l2-erreur	2.19-6.66	In B seven, we type equals sum open bracket, B two to B five, close bracket.
+l2-erreur	7.06-10.62	The range stops at row 5 and leaves out Emma's nine policies.
+l2-erreur	11.02-14.06	Excel displays forty-one, with no error message.
+l2-erreur	14.46-18.55	We fix the range to B two to B six, and the total goes back to fifty.
+l2-erreur	18.95-21.41	Always check the colored frame around the range.
+l2-piege	0.00-1.20	Let's look at an exam trap.
+l2-piege	1.60-5.21	Daniel's policies have not been entered yet, so cell B five is empty.
+l2-piege	5.61-7.98	The average function ignores empty cells.
+l2-piege	8.38-14.51	It calculates twelve plus eight plus fifteen plus nine, which is forty-four, divided by four, which gives eleven.
+l2-piege	14.91-18.18	If you type a zero in B five, the zero is a real value.
+l2-piege	18.58-21.58	You then get forty-four divided by five, which is eight point eight.
+l2-piege	21.98-23.39	So remember this simple rule.
+l2-piege	23.80-26.09	An empty cell is ignored, but a zero counts.
+l2-retenir	0.00-1.16	Let's sum up this lesson.
+l2-retenir	1.56-4.90	A function is written with its name, then its arguments in parentheses.
+l2-retenir	5.30-8.07	Always check that the range covers every row of the table.
+l2-retenir	8.47-12.19	And remember that the average function ignores empty cells, but not zeros.
+
+### lecon-3
+l3-definition	0.00-1.35	Let's start with the definitions.
+l3-definition	1.75-4.62	The count function counts the cells of a range that contain a number.
+l3-definition	5.02-8.26	Dates count too, because Excel stores them as numbers.
+l3-definition	8.65-12.34	The count A function counts the non-empty cells, whatever they contain.
+l3-definition	12.74-16.43	A number, a date or some text, count A counts them all.
+l3-intuition	0.00-3.40	In plain words, these two functions answer two different questions.
+l3-intuition	3.80-6.11	count answers the question, how many numbers?
+l3-intuition	6.71-9.52	count A answers the question, how many filled cells?
+l3-intuition	10.12-12.51	And the number of empty cells is found by subtraction.
+l3-exemple-1	0.00-1.24	Here is a first example.
+l3-exemple-1	1.64-4.99	The range B two to B seven holds the policies of six advisors.
+l3-exemple-1	5.39-10.34	In D two, we type equals count open bracket, B two to B seven, close bracket.
+l3-exemple-1	10.74-14.62	Excel counts the numbers twelve, eight, six and nine, so four.
+l3-exemple-1	15.02-18.62	The text on leave is not a number, and Emma's cell is empty.
+l3-exemple-1	19.02-23.50	In D three, we type equals count A open bracket, B two to B seven, close bracket.
+l3-exemple-1	23.90-27.98	This time, the text counts too, which makes five non-empty cells.
+l3-exemple-1	28.38-32.67	The range has six cells, so six minus five leaves one single empty cell.
+l3-exemple-2	0.00-1.44	Let's move on to a second example.
+l3-exemple-2	1.84-3.53	How many advisors are on the team?
+l3-exemple-2	4.13-9.72	In D two, we type equals count A open bracket, ay two to ay seven, close bracket.
+l3-exemple-2	10.12-12.89	There are six names, so six advisors.
+l3-exemple-2	13.29-18.57	In D three, the count function counts the sales entered as numbers, which is four.
+l3-exemple-2	18.97-22.71	In D four, we type equals D three divided by D two to get the entry rate.
+l3-exemple-2	23.11-26.11	Four divided by six is about zero point six six seven.
+l3-exemple-2	26.52-30.60	In percentage format, Excel displays sixty-six point seven percent.
+l3-erreur	0.00-1.78	Now here is the common mistake.
+l3-erreur	2.19-5.87	Here, all six sales are entered, but the count function only counts five.
+l3-erreur	6.27-7.34	Look at cell B five.
+l3-erreur	7.74-11.60	The six was typed with an apostrophe, or imported from another program.
+l3-erreur	11.99-15.42	So it is text, aligned to the left, and count ignores it.
+l3-erreur	15.82-17.15	You need to convert it to a number.
+l3-erreur	17.55-19.59	Then count finds all six sales.
+l3-retenir	0.00-1.16	Let's sum up this lesson.
+l3-retenir	1.56-4.96	count counts the cells that contain a number, and dates are part of them.
+l3-retenir	5.36-7.66	count A counts every non-empty cell.
+l3-retenir	8.06-10.34	The number of empty cells is found by subtraction.
+l3-retenir	10.73-14.68	And a number aligned to the left may be text, which count does not count.
+
+### lecon-4
+l4-definition	0.00-1.40	Let's start with the definition.
+l4-definition	1.80-8.64	The if function performs a logical test, then returns one value if the test is true, and another value if it is false.
+l4-definition	9.04-12.81	A logical test is a comparison, which returns true or false.
+l4-definition	13.21-20.75	We compare with equal to, not equal to, less than, greater than, less than or equal to, and greater than or equal to.
+l4-definition	21.15-23.84	The separators are commas in English versions of Excel.
+l4-definition	24.24-26.93	And a text answer always goes between quotation marks.
+l4-et-ou	0.00-3.64	To combine several conditions, we use and and or.
+l4-et-ou	4.04-7.89	The and function returns true only if all the tests are true.
+l4-et-ou	8.29-12.39	The or function returns true as soon as at least one test is true.
+l4-et-ou	12.79-15.33	We then place them inside the test of the if function.
+l4-intuition	0.00-3.22	In plain words, the if function is a railway switch.
+l4-intuition	3.62-6.58	If the condition is met, Excel takes the first track.
+l4-intuition	6.98-8.61	Otherwise, it takes the second one.
+l4-intuition	9.01-13.56	It is exactly a sentence like, if you sold at least ten policies, then the target is reached.
+l4-exemple-1	0.00-1.24	Here is a first example.
+l4-exemple-1	1.64-3.69	The fictional target is ten policies.
+l4-exemple-1	4.09-14.57	In D two, we type equals if open bracket, B two greater than or equal to 10, comma, quote, Reached, quote, comma, quote, Follow-up, quote, close bracket.
+l4-exemple-1	14.97-18.25	For Awa, twelve is greater than or equal to ten.
+l4-exemple-1	18.65-21.35	The test is true, so Excel displays Reached.
+l4-exemple-1	21.75-23.12	We copy the formula down.
+l4-exemple-1	23.52-28.32	For Bruno, eight does not reach ten, the test is false, so Excel displays Follow-up.
+l4-exemple-1	28.72-31.76	In total, two advisors out of five reach the target.
+l4-exemple-2	0.00-1.44	Let's move on to a second example.
+l4-exemple-2	1.84-3.89	The result of if can be a calculation.
+l4-exemple-2	4.29-8.90	We give a fictional bonus of 5 percent of the premiums to the advisors who reach the target.
+l4-exemple-2	9.30-19.54	In D two, we type equals if open bracket, B two greater than or equal to 10, comma, C two times 5 percent, comma, 0, close bracket.
+l4-exemple-2	19.94-25.30	For Awa, three thousand six hundred times five percent is one hundred and eighty euros.
+l4-exemple-2	25.70-32.37	By copying down, Chloé gets four thousand five hundred times five percent, which is two hundred and twenty-five euros.
+l4-exemple-2	32.77-33.75	The others get zero.
+l4-exemple-2	34.15-36.79	The bonuses paid add up to 405 euros.
+l4-exemple-3	0.00-2.79	Let's move on to a third example, with two conditions.
+l4-exemple-3	3.19-7.58	At least ten policies, and at least 4,000 euros in premiums.
+l4-exemple-3	7.98-17.22	In D two, we type equals and open bracket, B two greater than or equal to 10, comma, C two greater than or equal to 4000, close bracket.
+l4-exemple-3	17.62-24.23	For Awa, the first test is true, but the second is false, because three thousand six hundred is less than four thousand.
+l4-exemple-3	24.63-25.91	So and returns false.
+l4-exemple-3	26.31-28.14	Only Chloé meets both conditions.
+l4-exemple-3	28.54-37.36	In E two, we type equals or open bracket, B two greater than or equal to 10, comma, C two greater than or equal to 4000, close bracket.
+l4-exemple-3	37.76-41.59	For Awa, one true test is enough, so or returns true.
+l4-exemple-3	41.99-44.00	Bruno, however, fails both tests.
+l4-erreur	0.00-1.78	Now here is the common mistake.
+l4-erreur	2.19-5.97	Farid sold exactly ten policies, and the target is at least ten.
+l4-erreur	6.37-16.53	If you type equals if open bracket, B two greater than 10, comma, quote, Reached, quote, comma, quote, Follow-up, quote, close bracket, the test ten strictly greater than ten is false.
+l4-erreur	16.93-19.38	So Farid is marked Follow-up, by mistake.
+l4-erreur	19.78-21.96	The fix is to write greater than or equal to.
+l4-erreur	22.36-27.90	Another trap, if you forget the quotation marks around a text, Excel shows the error hash name
+l4-retenir	0.00-1.16	Let's sum up this lesson.
+l4-retenir	1.56-5.97	The if function tests a condition, then chooses between two answers.
+l4-retenir	6.37-10.29	and requires every condition, and or requires at least one.
+l4-retenir	10.69-14.97	Translate the boundary carefully, because at least means greater than or equal to.
+l4-retenir	15.37-18.18	Finally, text always goes between quotation marks.
+
+### lecon-5
+l5-definition	0.00-1.35	Let's start with the definitions.
+l5-definition	1.75-7.09	When you copy a formula, Excel shifts its references by the same number of rows and columns.
+l5-definition	7.49-10.58	A relative reference, like C two, shifts completely.
+l5-definition	10.98-17.84	An absolute reference, like dollar C dollar seven, does not move, because the dollar sign locks both the column and the row.
+l5-definition	18.24-23.93	A mixed reference locks only one part, the column in dollar ay two, or the row in B dollar one.
+l5-definition	24.33-28.22	On Windows, the F four key cycles through these four forms.
+l5-intuition	0.00-2.58	In plain words, the dollar sign is a padlock.
+l5-intuition	2.98-5.42	Placed before the letter, it locks the column.
+l5-intuition	5.82-8.27	Placed before the number, it locks the row.
+l5-intuition	8.67-14.26	You use it whenever a copied formula must always point to the same parameter cell, such as a rate or a total.
+l5-exemple-1	0.00-1.24	Here is a first example.
+l5-exemple-1	1.64-6.16	The total of the fictional premiums, 15,000 euros, is in C seven.
+l5-exemple-1	6.56-7.94	We want each advisor's share.
+l5-exemple-1	8.34-12.21	In D two, we type equals C two divided by dollar C dollar seven.
+l5-exemple-1	12.61-18.44	Three thousand six hundred divided by fifteen thousand is zero point two four, so 24 percent.
+l5-exemple-1	18.84-21.00	We copy the formula down to D six.
+l5-exemple-1	21.39-26.39	In D three, Excel has written equals C three divided by dollar C dollar seven.
+l5-exemple-1	26.79-31.27	The reference C two has become C three, but the total stays locked in C seven.
+l5-exemple-1	31.67-35.01	A quick check, the five shares add up to one hundred percent.
+l5-erreur	0.00-1.78	Now here is the common mistake.
+l5-erreur	2.19-6.17	In D two, we typed equals C two divided by C seven, without a dollar sign.
+l5-erreur	6.57-8.23	The result in D two is correct.
+l5-erreur	8.63-10.87	But we copy down, and the total shifts too.
+l5-erreur	11.27-15.65	In D three, the formula becomes equals C three divided by C eight.
+l5-erreur	16.05-20.31	Cell C eight is empty, and Excel treats an empty cell as zero.
+l5-erreur	20.71-24.70	So it divides by zero, and Excel shows the error hash div zero
+l5-erreur	25.10-27.57	The total should have been locked with dollar C dollar seven.
+l5-exemple-2	0.00-4.27	Let's move on to a second example, at exam level, with a mixed reference.
+l5-exemple-2	4.67-9.25	We want a table of fictional commissions, with premiums in rows and rates in columns.
+l5-exemple-2	9.65-13.53	In B two, we type equals dollar ay two times B dollar one.
+l5-exemple-2	13.93-16.83	Two thousand times five percent is one hundred euros.
+l5-exemple-2	17.23-19.24	We copy to the right, then down.
+l5-exemple-2	19.64-27.28	In C three, the formula becomes equals dollar ay three times C dollar one, and three thousand times ten percent is three hundred euros.
+l5-exemple-2	27.68-32.60	The dollar before A keeps the column of premiums, and the dollar before 1 keeps the row of rates.
+l5-retenir	0.00-1.16	Let's sum up this lesson.
+l5-retenir	1.56-8.66	A relative reference shifts when copied, an absolute reference stays fixed, and a mixed reference locks only the column or the row.
+l5-retenir	9.06-12.80	To point to a total or a rate, use an absolute reference.
+l5-retenir	13.20-15.77	For a two-way table, use mixed references.
+
+### lecon-6
+l6-definition	0.00-1.40	Let's start with the definition.
+l6-definition	1.80-7.00	An error value is the message Excel displays in a cell when its formula cannot be calculated.
+l6-definition	7.40-8.74	Four of them are very common.
+l6-definition	9.14-11.52	The first one is the error hash div zero
+l6-definition	11.92-14.70	It signals a division by zero, or by an empty cell.
+l6-definition	15.10-17.07	The second one is the error hash name
+l6-definition	17.67-21.45	It signals a misspelled function name, or text without quotation marks.
+l6-definition	21.85-23.65	The third one is the error hash value
+l6-definition	24.05-26.43	It signals text used in a calculation.
+l6-definition	26.83-28.65	The fourth one is the error hash ref
+l6-definition	29.05-31.08	It signals a reference to a deleted cell.
+l6-intuition	0.00-2.74	In plain words, an error value is a clue.
+l6-intuition	3.14-5.27	The code tells you where to look for the cause.
+l6-intuition	5.67-7.92	So you fix the cause, not the symptom.
+l6-intuition	8.32-11.84	And be careful, a cell filled with hash signs is not an error.
+l6-intuition	12.24-14.71	The column is simply too narrow to display the number.
+l6-exemple-1	0.00-1.24	Here is a first example.
+l6-exemple-1	1.64-5.87	The fictional conversion rate is the number of policies divided by the number of meetings.
+l6-exemple-1	6.27-9.62	In D two, we type equals B two divided by C two.
+l6-exemple-1	10.02-14.66	For Awa, twelve divided by thirty is zero point four, so 40 percent.
+l6-exemple-1	15.06-17.52	But Daniel, away all month, had no meetings at all.
+l6-exemple-1	17.92-21.54	Excel divides by zero and shows the error hash div zero
+l6-exemple-1	21.94-23.95	The right fix tests the denominator first.
+l6-exemple-1	24.34-33.64	With equals if open bracket, C five equals 0, comma, empty quotes, comma, B five divided by C five, close bracket, the cell stays empty when there are no meetings.
+l6-exemple-2	0.00-1.44	Let's move on to a second example.
+l6-exemple-2	1.84-6.59	In B two, someone typed 3600 euros, with the word written after the number.
+l6-exemple-2	6.99-9.58	For Excel, this is not a number, it is text.
+l6-exemple-2	9.98-14.13	So the formula equals B two times 5 percent returns the error hash value
+l6-exemple-2	14.54-20.31	For Bruno, the premium is a real number, and two thousand four hundred times five percent is one hundred and twenty euros.
+l6-exemple-2	20.71-25.02	We retype Awa's premium as a number alone, then apply the currency format.
+l6-exemple-2	25.42-29.94	Three thousand six hundred times five percent then gives one hundred and eighty euros.
+l6-exemple-3	0.00-1.44	Let's move on to a third example.
+l6-exemple-3	1.84-6.94	We typed equals SUN open bracket, B two to B six, close bracket, with an N instead of the M.
+l6-exemple-3	7.34-10.56	Excel does not know this function and shows the error hash name
+l6-exemple-3	11.16-14.11	We fix the name to sum, and the total goes back to fifty.
+l6-exemple-3	14.51-18.82	A tip, type the beginning of the name and pick the function from the list Excel suggests.
+l6-exemple-3	19.23-24.42	Finally, when you delete a row or a column used by a formula, Excel shows the error hash ref
+l6-exemple-3	24.82-26.43	You then have to rebuild the reference.
+l6-erreur	0.00-1.78	Now here is the common mistake.
+l6-erreur	2.19-6.11	The if error function returns a fallback value when a formula produces an error.
+l6-erreur	6.51-8.30	It is handy, but it hides everything.
+l6-erreur	8.70-19.05	Here, equals if error open bracket, SUN open bracket, B two to B six, close bracket, comma, 0, close bracket masks the misspelled name, and the total shows zero without any warning.
+l6-erreur	19.45-20.53	Nobody sees the problem.
+l6-erreur	20.93-25.96	So keep if error for expected errors, such as a missing meeting, and always fix the formula first.
+l6-retenir	0.00-1.16	Let's sum up this lesson.
+l6-retenir	1.56-8.63	The four error codes point to their cause, a division by zero, an unknown name, text in a calculation or a deleted reference.
+l6-retenir	9.03-13.63	To avoid a division by zero, test the denominator first with the if function.
+l6-retenir	14.03-16.47	And only use if error for an expected error.
+
+### ouverture
+n2-01-accueil	0.00-2.35	Hello and welcome to Actu Basics!
+n2-01-accueil	2.75-6.64	In this video, you follow all of Excel Level 2, the essential formulas.
+n2-01-accueil	7.04-13.18	There are six lessons, then six fully corrected exercises, and finally a project that brings everything together.
+n2-02-accroche	0.00-1.35	Let's start with an exam question.
+n2-02-accroche	1.75-5.87	In a cell, you type the formula equals minus 2 to the power of 2.
+n2-02-accroche	6.27-8.92	Does Excel display four, or minus four?
+n2-02-accroche	9.52-10.72	Keep your answer in mind.
+n2-02-accroche	11.12-13.52	By the first lesson, you will be able to justify it.
+n2-03-programme	0.00-1.59	Here is the plan for this video.
+n2-03-programme	2.00-4.70	First, you will see operators and the order of calculation.
+n2-03-programme	5.10-10.21	Then the sum, average, min and max functions, and the counting functions count and count A.
+n2-03-programme	10.61-17.11	Next comes logic with if, and and or, absolute references and copying, and finally the common errors.
+n2-03-programme	17.51-21.23	The examples follow the sales of Actu Basics Insurance, a fictitious company.
+n2-03-programme	21.63-24.75	The chapters are in the description, so go at your own pace.
+

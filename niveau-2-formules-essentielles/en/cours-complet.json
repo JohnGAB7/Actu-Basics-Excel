@@ -1,0 +1,520 @@
+{
+ "langue": "en",
+ "fichier": "actu-basics-excel-level-2-essential-formulas-en.mp4",
+ "duree_s": 1778.0,
+ "duree_prevue_s": 1777.945,
+ "volume_lufs": -14.66,
+ "parties": [
+  {
+   "fichier": "ouverture-bureau.mp4",
+   "role": "clip",
+   "debut_s": 0.0,
+   "duree_s": 5.167,
+   "source_debut_s": 0.0
+  },
+  {
+   "fichier": "actu-basics-n2-opening-en.mp4",
+   "role": "ouverture",
+   "debut_s": 5.167,
+   "duree_s": 64.592,
+   "source_debut_s": 0.0
+  },
+  {
+   "fichier": "actu-basics-n2-chapters-en.mp4",
+   "role": "chapitre-1",
+   "debut_s": 69.759,
+   "duree_s": 10.78,
+   "source_debut_s": 0.0
+  },
+  {
+   "fichier": "actu-basics-n2-lesson-1-en.mp4",
+   "role": "lecon-1",
+   "debut_s": 80.539,
+   "duree_s": 207.208,
+   "source_debut_s": 0.0,
+   "sequences": [
+    {
+     "id": "l1-definition",
+     "debut_s": 80.539,
+     "fin_s": 101.309
+    },
+    {
+     "id": "l1-priorite",
+     "debut_s": 101.309,
+     "fin_s": 124.969
+    },
+    {
+     "id": "l1-intuition",
+     "debut_s": 124.969,
+     "fin_s": 138.639
+    },
+    {
+     "id": "l1-exemple-1",
+     "debut_s": 138.639,
+     "fin_s": 176.009
+    },
+    {
+     "id": "l1-exemple-2",
+     "debut_s": 176.009,
+     "fin_s": 211.269
+    },
+    {
+     "id": "l1-erreur",
+     "debut_s": 211.269,
+     "fin_s": 238.579
+    },
+    {
+     "id": "l1-piege",
+     "debut_s": 238.579,
+     "fin_s": 267.339
+    },
+    {
+     "id": "l1-retenir",
+     "debut_s": 267.339,
+     "fin_s": 287.747
+    }
+   ]
+  },
+  {
+   "fichier": "actu-basics-n2-chapters-en.mp4",
+   "role": "chapitre-2",
+   "debut_s": 287.747,
+   "duree_s": 11.63,
+   "source_debut_s": 10.78
+  },
+  {
+   "fichier": "actu-basics-n2-lesson-2-en.mp4",
+   "role": "lecon-2",
+   "debut_s": 299.377,
+   "duree_s": 177.452,
+   "source_debut_s": 0.0,
+   "sequences": [
+    {
+     "id": "l2-definition",
+     "debut_s": 299.377,
+     "fin_s": 320.997
+    },
+    {
+     "id": "l2-intuition",
+     "debut_s": 320.997,
+     "fin_s": 340.167
+    },
+    {
+     "id": "l2-exemple-1",
+     "debut_s": 340.167,
+     "fin_s": 373.277
+    },
+    {
+     "id": "l2-exemple-2",
+     "debut_s": 373.277,
+     "fin_s": 406.257
+    },
+    {
+     "id": "l2-erreur",
+     "debut_s": 406.257,
+     "fin_s": 431.417
+    },
+    {
+     "id": "l2-piege",
+     "debut_s": 431.417,
+     "fin_s": 461.967
+    },
+    {
+     "id": "l2-retenir",
+     "debut_s": 461.967,
+     "fin_s": 476.829
+    }
+   ]
+  },
+  {
+   "fichier": "actu-basics-n2-chapters-en.mp4",
+   "role": "chapitre-3",
+   "debut_s": 476.829,
+   "duree_s": 9.26,
+   "source_debut_s": 22.41
+  },
+  {
+   "fichier": "actu-basics-n2-lesson-3-en.mp4",
+   "role": "lecon-3",
+   "debut_s": 486.089,
+   "duree_s": 147.436,
+   "source_debut_s": 0.0,
+   "sequences": [
+    {
+     "id": "l3-definition",
+     "debut_s": 486.089,
+     "fin_s": 505.219
+    },
+    {
+     "id": "l3-intuition",
+     "debut_s": 505.219,
+     "fin_s": 519.979
+    },
+    {
+     "id": "l3-exemple-1",
+     "debut_s": 519.979,
+     "fin_s": 557.099
+    },
+    {
+     "id": "l3-exemple-2",
+     "debut_s": 557.099,
+     "fin_s": 592.099
+    },
+    {
+     "id": "l3-erreur",
+     "debut_s": 592.099,
+     "fin_s": 615.779
+    },
+    {
+     "id": "l3-retenir",
+     "debut_s": 615.779,
+     "fin_s": 633.525
+    }
+   ]
+  },
+  {
+   "fichier": "actu-basics-n2-chapters-en.mp4",
+   "role": "chapitre-4",
+   "debut_s": 633.525,
+   "duree_s": 9.53,
+   "source_debut_s": 31.67
+  },
+  {
+   "fichier": "actu-basics-n2-lesson-4-en.mp4",
+   "role": "lecon-4",
+   "debut_s": 643.055,
+   "duree_s": 242.708,
+   "source_debut_s": 0.0,
+   "sequences": [
+    {
+     "id": "l4-definition",
+     "debut_s": 643.055,
+     "fin_s": 673.035
+    },
+    {
+     "id": "l4-et-ou",
+     "debut_s": 673.035,
+     "fin_s": 690.715
+    },
+    {
+     "id": "l4-intuition",
+     "debut_s": 690.715,
+     "fin_s": 706.625
+    },
+    {
+     "id": "l4-exemple-1",
+     "debut_s": 706.625,
+     "fin_s": 742.835
+    },
+    {
+     "id": "l4-exemple-2",
+     "debut_s": 742.835,
+     "fin_s": 784.075
+    },
+    {
+     "id": "l4-exemple-3",
+     "debut_s": 784.075,
+     "fin_s": 832.875
+    },
+    {
+     "id": "l4-erreur",
+     "debut_s": 832.875,
+     "fin_s": 864.535
+    },
+    {
+     "id": "l4-retenir",
+     "debut_s": 864.535,
+     "fin_s": 885.763
+    }
+   ]
+  },
+  {
+   "fichier": "actu-basics-n2-chapters-en.mp4",
+   "role": "chapitre-5",
+   "debut_s": 885.763,
+   "duree_s": 9.61,
+   "source_debut_s": 41.2
+  },
+  {
+   "fichier": "actu-basics-n2-lesson-5-en.mp4",
+   "role": "lecon-5",
+   "debut_s": 895.373,
+   "duree_s": 174.758,
+   "source_debut_s": 0.0,
+   "sequences": [
+    {
+     "id": "l5-definition",
+     "debut_s": 895.373,
+     "fin_s": 926.643
+    },
+    {
+     "id": "l5-intuition",
+     "debut_s": 926.643,
+     "fin_s": 943.253
+    },
+    {
+     "id": "l5-exemple-1",
+     "debut_s": 943.253,
+     "fin_s": 983.063
+    },
+    {
+     "id": "l5-erreur",
+     "debut_s": 983.063,
+     "fin_s": 1014.933
+    },
+    {
+     "id": "l5-exemple-2",
+     "debut_s": 1014.933,
+     "fin_s": 1051.633
+    },
+    {
+     "id": "l5-retenir",
+     "debut_s": 1051.633,
+     "fin_s": 1070.131
+    }
+   ]
+  },
+  {
+   "fichier": "actu-basics-n2-chapters-en.mp4",
+   "role": "chapitre-6",
+   "debut_s": 1070.131,
+   "duree_s": 9.38,
+   "source_debut_s": 50.81
+  },
+  {
+   "fichier": "actu-basics-n2-lesson-6-en.mp4",
+   "role": "lecon-6",
+   "debut_s": 1079.511,
+   "duree_s": 203.846,
+   "source_debut_s": 0.0,
+   "sequences": [
+    {
+     "id": "l6-definition",
+     "debut_s": 1079.511,
+     "fin_s": 1114.891
+    },
+    {
+     "id": "l6-intuition",
+     "debut_s": 1114.891,
+     "fin_s": 1132.301
+    },
+    {
+     "id": "l6-exemple-1",
+     "debut_s": 1132.301,
+     "fin_s": 1170.241
+    },
+    {
+     "id": "l6-exemple-2",
+     "debut_s": 1170.241,
+     "fin_s": 1204.131
+    },
+    {
+     "id": "l6-exemple-3",
+     "debut_s": 1204.131,
+     "fin_s": 1234.461
+    },
+    {
+     "id": "l6-erreur",
+     "debut_s": 1234.461,
+     "fin_s": 1264.161
+    },
+    {
+     "id": "l6-retenir",
+     "debut_s": 1264.161,
+     "fin_s": 1283.357
+    }
+   ]
+  },
+  {
+   "fichier": "actu-basics-n2-exercises-en.mp4",
+   "role": "exercices",
+   "debut_s": 1283.357,
+   "duree_s": 494.588,
+   "source_debut_s": 0.0,
+   "sequences": [
+    {
+     "id": "ex-00-titre",
+     "debut_s": 1283.357,
+     "fin_s": 1287.357
+    },
+    {
+     "id": "ex-00-methode",
+     "debut_s": 1287.357,
+     "fin_s": 1301.307
+    },
+    {
+     "id": "ex-01-enonce",
+     "debut_s": 1301.307,
+     "fin_s": 1321.807
+    },
+    {
+     "id": "ex-01-correction",
+     "debut_s": 1321.807,
+     "fin_s": 1350.377
+    },
+    {
+     "id": "ex-02-enonce",
+     "debut_s": 1350.377,
+     "fin_s": 1370.687
+    },
+    {
+     "id": "ex-02-correction",
+     "debut_s": 1370.687,
+     "fin_s": 1396.987
+    },
+    {
+     "id": "ex-03-enonce",
+     "debut_s": 1396.987,
+     "fin_s": 1423.827
+    },
+    {
+     "id": "ex-03-correction",
+     "debut_s": 1423.827,
+     "fin_s": 1442.247
+    },
+    {
+     "id": "ex-04-enonce",
+     "debut_s": 1442.247,
+     "fin_s": 1478.177
+    },
+    {
+     "id": "ex-04-correction",
+     "debut_s": 1478.177,
+     "fin_s": 1505.877
+    },
+    {
+     "id": "ex-05-enonce",
+     "debut_s": 1505.877,
+     "fin_s": 1534.297
+    },
+    {
+     "id": "ex-05-correction",
+     "debut_s": 1534.297,
+     "fin_s": 1570.487
+    },
+    {
+     "id": "ex-06-enonce",
+     "debut_s": 1570.487,
+     "fin_s": 1589.797
+    },
+    {
+     "id": "ex-06-correction",
+     "debut_s": 1589.797,
+     "fin_s": 1620.017
+    },
+    {
+     "id": "ex-07-projet-enonce",
+     "debut_s": 1620.017,
+     "fin_s": 1659.147
+    },
+    {
+     "id": "ex-07-projet-correction",
+     "debut_s": 1659.147,
+     "fin_s": 1714.267
+    },
+    {
+     "id": "ex-90-resume",
+     "debut_s": 1714.267,
+     "fin_s": 1743.247
+    },
+    {
+     "id": "ex-91-action",
+     "debut_s": 1743.247,
+     "fin_s": 1754.907
+    },
+    {
+     "id": "ex-92-suite",
+     "debut_s": 1754.907,
+     "fin_s": 1764.397
+    },
+    {
+     "id": "ex-93-merci",
+     "debut_s": 1764.397,
+     "fin_s": 1771.997
+    },
+    {
+     "id": "ex-99-fin",
+     "debut_s": 1771.997,
+     "fin_s": 1777.945
+    }
+   ]
+  }
+ ],
+ "chapitres": [
+  {
+   "t": 0.0,
+   "hms": "0:00",
+   "titre": "Introduction and exam question"
+  },
+  {
+   "t": 69.76,
+   "hms": "1:09",
+   "titre": "1. Operators and order of calculation"
+  },
+  {
+   "t": 287.75,
+   "hms": "4:47",
+   "titre": "2. SUM, AVERAGE, MIN and MAX"
+  },
+  {
+   "t": 476.83,
+   "hms": "7:56",
+   "titre": "3. COUNT and COUNTA"
+  },
+  {
+   "t": 633.52,
+   "hms": "10:33",
+   "titre": "4. IF, AND and OR"
+  },
+  {
+   "t": 885.76,
+   "hms": "14:45",
+   "titre": "5. Absolute references and copying"
+  },
+  {
+   "t": 1070.13,
+   "hms": "17:50",
+   "titre": "6. Common errors"
+  },
+  {
+   "t": 1283.36,
+   "hms": "21:23",
+   "titre": "Worked exercises"
+  },
+  {
+   "t": 1350.38,
+   "hms": "22:30",
+   "titre": "Exercise 2"
+  },
+  {
+   "t": 1396.99,
+   "hms": "23:16",
+   "titre": "Exercise 3"
+  },
+  {
+   "t": 1442.25,
+   "hms": "24:02",
+   "titre": "Exercise 4"
+  },
+  {
+   "t": 1505.88,
+   "hms": "25:05",
+   "titre": "Exercise 5"
+  },
+  {
+   "t": 1570.49,
+   "hms": "26:10",
+   "titre": "Exercise 6"
+  },
+  {
+   "t": 1620.02,
+   "hms": "27:00",
+   "titre": "Level 2 project"
+  },
+  {
+   "t": 1714.27,
+   "hms": "28:34",
+   "titre": "Summary, challenge and what's next"
+  }
+ ]
+}

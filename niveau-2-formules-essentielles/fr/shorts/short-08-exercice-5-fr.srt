@@ -1,0 +1,64 @@
+1
+00:00:00,504 --> 00:00:02,853
+Cinquième exercice, de type examen.
+
+2
+00:00:03,643 --> 00:00:09,114
+On veut remplir le tableau B2:C3 avec une seule formule écrite en B2, puis recopiée
+
+3
+00:00:09,154 --> 00:00:10,707
+à droite et vers le bas.
+
+4
+00:00:11,497 --> 00:00:14,740
+Chaque case vaut la prime de la ligne fois le taux de la colonne.
+
+5
+00:00:15,530 --> 00:00:19,125
+Quelle formule écrire en B2, et quels résultats obtient-on ?
+
+6
+00:00:20,065 --> 00:00:22,314
+Mets la vidéo en pause et cherche.
+
+7
+00:00:29,854 --> 00:00:31,851
+Voici maintenant la correction.
+
+8
+00:00:32,641 --> 00:00:36,478
+En B2, on écrit =$A2*B$1.
+
+9
+00:00:37,268 --> 00:00:42,055
+Le dollar devant A garde la colonne des primes, et le dollar devant 1 garde la
+
+10
+00:00:42,095 --> 00:00:42,983
+ligne des taux.
+
+11
+00:00:43,773 --> 00:00:47,917
+Mille fois deux pour cent font vingt euros, et mille fois trois pour cent font
+
+12
+00:00:47,957 --> 00:00:48,614
+trente euros.
+
+13
+00:00:49,404 --> 00:00:53,662
+Deux mille cinq cents fois deux pour cent font cinquante euros, et fois trois pour
+
+14
+00:00:53,702 --> 00:00:55,129
+cent, soixante-quinze euros.
+
+15
+00:00:55,919 --> 00:01:01,899
+Sans les dollars, la formule recopiée en C2 deviendrait =B2*C1, ce qui est faux.
+
+16
+00:01:02,689 --> 00:01:04,772
+Il faut donc les deux références mixtes.
+

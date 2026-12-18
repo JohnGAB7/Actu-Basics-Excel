@@ -1,0 +1,164 @@
+1
+00:00:00,500 --> 00:00:02,412
+Voici d'abord la définition.
+
+2
+00:00:03,202 --> 00:00:07,471
+Une valeur d'erreur est le message qu'Excel affiche dans une cellule quand sa
+
+3
+00:00:07,511 --> 00:00:09,374
+formule ne peut pas être calculée.
+
+4
+00:00:10,164 --> 00:00:12,418
+Il en existe quatre très courantes.
+
+5
+00:00:13,208 --> 00:00:15,649
+La première est l'erreur #DIV/0!
+
+6
+00:00:16,289 --> 00:00:19,870
+Elle signale une division par zéro, ou par une cellule vide.
+
+7
+00:00:20,660 --> 00:00:22,650
+La deuxième est l'erreur #NOM?
+
+8
+00:00:23,590 --> 00:00:27,719
+Elle signale un nom de fonction mal écrit, ou un texte sans guillemets.
+
+9
+00:00:28,509 --> 00:00:30,764
+La troisième est l'erreur #VALEUR!
+
+10
+00:00:31,404 --> 00:00:34,100
+Elle signale un texte utilisé dans un calcul.
+
+11
+00:00:34,890 --> 00:00:37,054
+La quatrième est l'erreur #REF!
+
+12
+00:00:37,694 --> 00:00:40,583
+Elle signale une référence vers une cellule supprimée.
+
+13
+00:00:41,923 --> 00:00:44,890
+En clair, une valeur d'erreur est un indice.
+
+14
+00:00:45,680 --> 00:00:47,941
+Le code te dit où chercher la cause.
+
+15
+00:00:48,731 --> 00:00:51,609
+On corrige donc la cause, et non le symptôme.
+
+16
+00:00:52,399 --> 00:00:56,167
+Et attention, une cellule remplie de dièses n'est pas une erreur.
+
+17
+00:00:56,957 --> 00:01:00,370
+La colonne est simplement trop étroite pour afficher le nombre.
+
+18
+00:01:01,710 --> 00:01:03,425
+Voici un premier exemple.
+
+19
+00:01:04,215 --> 00:01:08,896
+Le taux de transformation fictif est le nombre de contrats divisé par le nombre de
+
+20
+00:01:08,936 --> 00:01:09,587
+rendez-vous.
+
+21
+00:01:10,377 --> 00:01:14,153
+En D2, on écrit =B2/C2.
+
+22
+00:01:14,943 --> 00:01:20,285
+Pour Awa, douze divisé par trente font zéro virgule quatre, soit 40 pour cent.
+
+23
+00:01:21,075 --> 00:01:25,010
+Mais Daniel, absent tout le mois, n'a eu aucun rendez-vous.
+
+24
+00:01:25,800 --> 00:01:28,952
+Excel divise par zéro et affiche #DIV/0!
+
+25
+00:01:29,592 --> 00:01:32,827
+La bonne correction teste d'abord le dénominateur.
+
+26
+00:01:33,617 --> 00:01:47,329
+Avec =SI(C5=0;"";B5/C5), la cellule reste vide quand il n'y a aucun rendez-vous.
+
+27
+00:01:49,369 --> 00:01:51,527
+Voici maintenant l'erreur fréquente.
+
+28
+00:01:52,317 --> 00:01:56,838
+La fonction SIERREUR renvoie une valeur de secours quand une formule produit une
+
+29
+00:01:56,878 --> 00:01:57,237
+erreur.
+
+30
+00:01:58,027 --> 00:02:00,107
+Elle est pratique, mais elle cache tout.
+
+31
+00:02:00,897 --> 00:02:14,192
+Ici, =SIERREUR(SOMM(B2:B6);0) masque le nom mal écrit, et le total affiche zéro
+
+32
+00:02:14,232 --> 00:02:16,218
+sans alerte.
+
+33
+00:02:17,008 --> 00:02:18,650
+Personne ne voit le problème.
+
+34
+00:02:19,440 --> 00:02:23,975
+On réserve donc SIERREUR aux erreurs prévues, comme un rendez-vous manquant, et
+
+35
+00:02:24,015 --> 00:02:26,233
+on corrige toujours d'abord la formule.
+
+36
+00:02:28,273 --> 00:02:30,704
+Retenons l'essentiel de cette leçon.
+
+37
+00:02:31,494 --> 00:02:36,894
+Les quatre codes d'erreur indiquent leur cause, une division par zéro, un nom
+
+38
+00:02:36,934 --> 00:02:41,133
+inconnu, un texte dans un calcul ou une référence supprimée.
+
+39
+00:02:41,923 --> 00:02:46,934
+Pour éviter une division par zéro, teste d'abord le dénominateur avec la fonction
+
+40
+00:02:46,974 --> 00:02:47,121
+SI.
+
+41
+00:02:47,911 --> 00:02:50,706
+Et n'utilise SIERREUR que pour une erreur prévue.
+

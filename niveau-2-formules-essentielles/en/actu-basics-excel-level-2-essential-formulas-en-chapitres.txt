@@ -1,0 +1,15 @@
+0:00 Introduction and exam question
+1:09 1. Operators and order of calculation
+4:47 2. SUM, AVERAGE, MIN and MAX
+7:56 3. COUNT and COUNTA
+10:33 4. IF, AND and OR
+14:45 5. Absolute references and copying
+17:50 6. Common errors
+21:23 Worked exercises
+22:30 Exercise 2
+23:16 Exercise 3
+24:02 Exercise 4
+25:05 Exercise 5
+26:10 Exercise 6
+27:00 Level 2 project
+28:34 Summary, challenge and what's next

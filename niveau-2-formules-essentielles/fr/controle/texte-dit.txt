@@ -1,0 +1,409 @@
+### chapitres
+ch-01	0.00-4.97	Commençons par le premier chapitre, les opérateurs et la priorité des calculs.
+ch-01	5.37-11.20	Avant d'écrire des formules plus riches, il faut savoir dans quel ordre Excel les calcule.
+ch-02	0.00-2.92	Tu sais maintenant dans quel ordre Excel calcule.
+ch-02	3.32-11.21	Deuxième chapitre, les quatre fonctions qui résument une plage de nombres, somme, moyenne, min et max.
+ch-03	0.00-4.24	Après avoir résumé des valeurs, apprenons à les compter.
+ch-03	4.64-8.18	Troisième chapitre, les fonctions èn bé et èn bé val.
+ch-04	0.00-1.58	Tu sais calculer et compter.
+ch-04	1.98-6.93	Quatrième chapitre, faire décider Excel avec les fonctions si, et et ou.
+ch-05	0.00-3.35	Une formule ne sert vraiment que si on peut la recopier.
+ch-05	3.75-7.91	Cinquième chapitre, les références relatives, absolues et mixtes.
+ch-06	0.00-3.81	Dernier chapitre avant les exercices, les erreurs courantes.
+ch-06	4.21-8.38	Elles arrivent à tout le monde, alors apprenons à les lire et à les corriger.
+
+### exercices
+ex-00-methode	0.00-2.03	Place maintenant aux exercices.
+ex-00-methode	2.43-7.93	Il y en a six, du plus simple au type examen, puis un projet qui reprend tout le niveau.
+ex-00-methode	8.33-14.19	Pour chacun, lis l'énoncé, mets la vidéo en pause et cherche avant de regarder la correction.
+ex-01-enonce	0.00-2.29	Premier exercice, pour t'échauffer.
+ex-01-enonce	2.69-6.93	Que renvoie la formule égal 10 moins 4 divisé par 2 fois 3 ?
+ex-01-enonce	7.53-13.75	Et la formule égal parenthèse ouvrante, 10 moins 4, parenthèse fermante divisé par 2 fois 3 ?
+ex-01-enonce	14.35-16.64	Mets la vidéo en pause et cherche.
+ex-01-correction	0.00-2.04	Voici maintenant la correction.
+ex-01-correction	2.44-7.86	Dans la première formule, la division et la multiplication passent avant la soustraction.
+ex-01-correction	8.26-13.92	Excel divise quatre par deux, ce qui fait deux, puis multiplie par trois, ce qui fait six.
+ex-01-correction	14.32-16.97	Enfin, dix moins six font quatre.
+ex-01-correction	17.37-22.42	Dans la seconde, les parenthèses passent d'abord, et dix moins quatre font six.
+ex-01-correction	22.82-24.93	Puis Excel va de gauche à droite.
+ex-01-correction	25.33-28.87	Six divisé par deux font trois, et trois fois trois font neuf.
+ex-02-enonce	0.00-1.94	Passons au deuxième exercice.
+ex-02-enonce	2.34-6.60	La cellule bé quatre est vide, car la semaine 3 n'est pas encore saisie.
+ex-02-enonce	7.00-12.59	Que renvoient somme, moyenne, min et max sur la plage bé deux deux-points bé six ?
+ex-02-enonce	13.19-15.48	Mets la vidéo en pause et cherche.
+ex-02-correction	0.00-2.04	Voici maintenant la correction.
+ex-02-correction	2.44-6.69	La somme vaut quatorze plus neuf plus onze plus six, soit quarante.
+ex-02-correction	7.09-9.22	La moyenne ignore la case vide.
+ex-02-correction	9.62-14.22	Elle divise donc quarante par quatre, et non par cinq, ce qui donne dix.
+ex-02-correction	14.62-17.97	Min renvoie six, et max renvoie quatorze.
+ex-02-correction	18.37-21.83	Diviser par cinq aurait donné huit, ce qui est faux.
+ex-02-correction	22.23-26.39	Et si l'on avait saisi un zéro en bé quatre, min aurait renvoyé zéro.
+ex-03-enonce	0.00-2.03	Passons au troisième exercice.
+ex-03-enonce	2.43-11.21	La plage bé deux deux-points bé sept contient des nombres, un texte qui signifie non communiqué, une case vide et un douze saisi avec une apostrophe.
+ex-03-enonce	11.61-23.67	Que renvoient égal èn bé parenthèse ouvrante, bé deux deux-points bé sept, parenthèse fermante et égal èn bé val parenthèse ouvrante, bé deux deux-points bé sept, parenthèse fermante ?
+ex-03-enonce	24.27-26.56	Mets la vidéo en pause et cherche.
+ex-03-correction	0.00-2.04	Voici maintenant la correction.
+ex-03-correction	2.44-7.75	Èn bé ne compte que les vrais nombres, vingt-cinq, dix-huit et trente, soit trois.
+ex-03-correction	8.15-12.84	Le douze saisi avec une apostrophe est un texte, il n'est donc pas compté.
+ex-03-correction	13.24-15.64	Èn bé val compte toutes les cases remplies.
+ex-03-correction	16.04-18.60	Six cases moins une vide, cela fait cinq.
+ex-04-enonce	0.00-2.03	Passons au quatrième exercice.
+ex-04-enonce	2.43-24.37	En dé deux, on écrit égal si parenthèse ouvrante, et parenthèse ouvrante, bé deux supérieur ou égal à 10, point-virgule, cé deux supérieur ou égal à 3000, parenthèse fermante, point-virgule, guillemets, Bonus, guillemets, point-virgule, guillemets, Non, guillemets, parenthèse fermante, puis on recopie jusqu'en dé quatre.
+ex-04-enonce	24.77-27.43	Que renvoie la formule pour chaque conseiller ?
+ex-04-enonce	28.03-30.60	Et que renvoie-t-elle si l'on remplace et par ou ?
+ex-04-enonce	31.20-33.49	Mets la vidéo en pause et cherche.
+ex-04-correction	0.00-2.04	Voici maintenant la correction.
+ex-04-correction	2.44-8.55	Pour Gaël, les deux tests sont vrais, donc et renvoie vrai et la formule affiche Bonus.
+ex-04-correction	8.95-15.70	Pour Hana, dix est bien supérieur ou égal à dix, mais deux mille neuf cent cinquante est inférieur à trois mille.
+ex-04-correction	16.10-19.17	Un test est faux, donc la formule affiche Non.
+ex-04-correction	19.57-21.24	Ilan échoue aux deux tests.
+ex-04-correction	21.64-24.30	Avec ou, un seul test vrai suffit.
+ex-04-correction	24.70-27.69	Hana obtient donc Bonus, et Ilan reste à Non.
+ex-05-enonce	0.00-2.39	Cinquième exercice, de type examen.
+ex-05-enonce	2.79-9.89	On veut remplir le tableau bé deux deux-points cé trois avec une seule formule écrite en bé deux, puis recopiée à droite et vers le bas.
+ex-05-enonce	10.29-13.57	Chaque case vaut la prime de la ligne fois le taux de la colonne.
+ex-05-enonce	13.97-17.61	Quelle formule écrire en bé deux, et quels résultats obtient-on ?
+ex-05-enonce	18.21-20.50	Mets la vidéo en pause et cherche.
+ex-05-correction	0.00-2.04	Voici maintenant la correction.
+ex-05-correction	2.44-6.31	En bé deux, on écrit égal dollar a deux fois bé dollar un.
+ex-05-correction	6.71-12.47	Le dollar devant A garde la colonne des primes, et le dollar devant 1 garde la ligne des taux.
+ex-05-correction	12.87-17.75	Mille fois deux pour cent font vingt euros, et mille fois trois pour cent font trente euros.
+ex-05-correction	18.15-23.91	Deux mille cinq cents fois deux pour cent font cinquante euros, et fois trois pour cent, soixante-quinze euros.
+ex-05-correction	24.32-30.34	Sans les dollars, la formule recopiée en cé deux deviendrait égal bé deux fois cé un, ce qui est faux.
+ex-05-correction	30.73-32.86	Il faut donc les deux références mixtes.
+ex-06-enonce	0.00-3.09	Sixième et dernier exercice, de type examen.
+ex-06-enonce	3.49-9.60	Pour chacune des quatre situations à l'écran, quelle valeur d'erreur affiche Excel, et pourquoi ?
+ex-06-enonce	10.20-12.49	Mets la vidéo en pause et cherche.
+ex-06-correction	0.00-2.04	Voici maintenant la correction.
+ex-06-correction	2.44-6.70	La première cellule divise par une cellule vide, comptée comme zéro.
+ex-06-correction	7.10-9.73	Excel affiche alors l'erreur dièse div zéro
+ex-06-correction	10.13-15.36	La deuxième contient un nom de fonction mal écrit, car il manque un N à moyenne.
+ex-06-correction	15.76-18.13	Excel affiche alors l'erreur dièse nom
+ex-06-correction	18.73-21.46	La troisième additionne un nombre et un texte.
+ex-06-correction	21.86-24.26	Excel affiche alors l'erreur dièse valeur
+ex-06-correction	24.66-27.40	Enfin, la quatrième n'est pas une erreur.
+ex-06-correction	27.80-31.42	La colonne est trop étroite, et il suffit de l'élargir.
+ex-07-projet-enonce	0.00-6.29	Place au projet du Niveau 2, un tableau de suivi fictif pour l'équipe Sud d'Actu Bèyssixe Assurance.
+ex-07-projet-enonce	6.69-9.95	L'objectif, dix contrats, est en bé huit.
+ex-07-projet-enonce	10.35-13.08	Calcule d'abord les totaux de la ligne 7.
+ex-07-projet-enonce	13.48-18.98	Puis, en colonne D, affiche 1 si l'objectif est atteint, et 0 sinon.
+ex-07-projet-enonce	19.39-24.09	En colonne E, calcule la part de chaque conseiller dans le total des primes.
+ex-07-projet-enonce	24.49-27.86	Enfin, combien de conseillers atteignent l'objectif ?
+ex-07-projet-enonce	28.46-30.85	Écris des formules que l'on peut recopier.
+ex-07-projet-enonce	31.25-33.72	Mets la vidéo en pause et lance-toi.
+ex-07-projet-correction	0.00-2.04	Voici maintenant la correction.
+ex-07-projet-correction	2.44-9.80	En bé sept, on écrit égal somme parenthèse ouvrante, bé deux deux-points bé six, parenthèse fermante.
+ex-07-projet-correction	10.20-17.93	Onze plus sept plus quatorze plus dix plus huit font cinquante contrats, et de la même façon, les primes totalisent 15 000 euros.
+ex-07-projet-correction	18.33-31.45	En dé deux, on écrit égal si parenthèse ouvrante, bé deux supérieur ou égal à dollar bé dollar huit, point-virgule, 1, point-virgule, 0, parenthèse fermante, puis on recopie.
+ex-07-projet-correction	31.85-34.94	Le dollar garde l'objectif fixe en bé huit.
+ex-07-projet-correction	35.34-38.70	Attention à Jade, qui a exactement dix contrats.
+ex-07-projet-correction	39.10-42.55	Avec supérieur ou égal, elle atteint bien l'objectif.
+ex-07-projet-correction	42.95-47.92	En eu deux, on écrit égal cé deux divisé par dollar cé dollar sept.
+ex-07-projet-correction	48.32-54.35	Trois mille trois cents divisé par quinze mille font 22 pour cent, et les cinq parts font bien cent pour cent.
+ex-07-projet-correction	54.76-58.74	Enfin, la somme de la colonne D donne trois objectifs atteints.
+ex-90-resume	0.00-1.49	Résumons le Niveau 2.
+ex-90-resume	1.89-11.48	Excel calcule d'abord les parenthèses, puis les puissances, puis les multiplications et les divisions, et enfin les additions et les soustractions.
+ex-90-resume	11.88-18.79	Somme, moyenne, min et max résument une plage, tandis que èn bé et èn bé val comptent ses cellules.
+ex-90-resume	19.19-24.87	La fonction si teste une condition, et les exige toutes, et ou en demande une seule.
+ex-90-resume	25.27-28.71	Le dollar fixe ce qui ne doit pas bouger quand on recopie.
+ex-90-resume	29.11-32.21	Enfin, chaque code d'erreur indique sa cause.
+ex-91-action	0.00-4.61	Si cette vidéo t'a aidé, clique sur j'aime, partage-la et abonne-toi.
+ex-91-action	5.01-12.10	Et dis-moi en commentaire combien d'exercices tu as réussis sur six, et si tu as réussi le projet du premier coup !
+ex-92-suite	0.00-3.82	La suite, ce sera le Niveau 3, Analyse de données.
+ex-92-suite	4.22-10.70	Tu y apprendras à trier, filtrer et mettre en valeur tes données, et à construire des graphiques qui parlent.
+ex-93-merci	0.00-2.22	Merci d'avoir suivi tout le Niveau 2.
+ex-93-merci	2.62-6.79	Bravo pour ton travail, et à très bientôt sur Actu Bèyssixe !
+
+### lecon-1
+l1-definition	0.00-1.68	Commençons par la définition.
+l1-definition	2.08-8.20	Un opérateur arithmétique est un symbole qui indique à Excel quel calcul effectuer entre deux valeurs.
+l1-definition	8.60-11.79	Le signe plus additionne et le signe moins soustrait.
+l1-definition	12.19-15.56	L'astérisque multiplie et la barre oblique divise.
+l1-definition	15.96-21.02	L'accent circonflexe élève à une puissance, et le signe pour cent divise par cent.
+l1-priorite	0.00-7.71	Quand une formule contient plusieurs opérateurs, Excel suit un ordre fixe, appelé la priorité des opérateurs.
+l1-priorite	8.11-11.47	D'abord, il calcule ce qui est entre parenthèses.
+l1-priorite	11.87-13.73	Ensuite viennent les puissances.
+l1-priorite	14.13-16.66	Puis les multiplications et les divisions.
+l1-priorite	17.06-19.98	Enfin, les additions et les soustractions.
+l1-priorite	20.39-25.44	Et quand deux opérateurs ont la même priorité, Excel calcule de gauche à droite.
+l1-intuition	0.00-3.55	En clair, c'est la même règle qu'en mathématiques au lycée.
+l1-intuition	3.95-6.70	Les parenthèses passent avant tout le reste.
+l1-intuition	7.09-10.19	Alors, dans le doute, ajoute des parenthèses.
+l1-intuition	10.59-14.04	Elles ne coûtent rien et rendent la formule plus facile à relire.
+l1-exemple-1	0.00-1.75	Voici un premier exemple.
+l1-exemple-1	2.15-6.14	Dans la cellule a un, on écrit égal 2 plus 3 fois 4.
+l1-exemple-1	6.54-8.94	Excel commence par la multiplication.
+l1-exemple-1	9.34-10.92	Trois fois quatre font douze.
+l1-exemple-1	11.32-15.13	Puis il ajoute deux, et deux plus douze font quatorze.
+l1-exemple-1	15.53-17.92	La cellule a un affiche donc 14.
+l1-exemple-1	18.32-25.14	Dans la cellule a deux, on écrit égal parenthèse ouvrante, 2 plus 3, parenthèse fermante fois 4.
+l1-exemple-1	25.54-28.03	Cette fois, les parenthèses passent d'abord.
+l1-exemple-1	28.43-30.19	Deux plus trois font cinq.
+l1-exemple-1	30.59-32.97	Puis cinq fois quatre font vingt.
+l1-exemple-1	33.37-38.24	Avec les mêmes nombres, on obtient 14 ou 20, selon les parenthèses.
+l1-exemple-2	0.00-5.83	Deuxième exemple, chez Actu Bèyssixe Assurance, une entreprise fictive.
+l1-exemple-2	6.23-10.40	La prime de base d'un contrat auto vaut 80 euros, en bé deux.
+l1-exemple-2	10.80-13.45	Elle est majorée de 20 pour cent, en cé deux.
+l1-exemple-2	13.85-16.42	En dé deux, on veut la prime majorée.
+l1-exemple-2	16.82-23.11	On écrit alors la formule égal bé deux fois parenthèse ouvrante, 1 plus cé deux, parenthèse fermante.
+l1-exemple-2	23.51-25.53	Les parenthèses passent d'abord.
+l1-exemple-2	25.93-28.95	Un plus vingt pour cent, cela fait un virgule deux.
+l1-exemple-2	29.35-32.80	Puis quatre-vingts fois un virgule deux font quatre-vingt-seize.
+l1-exemple-2	33.20-36.13	La prime majorée vaut donc 96 euros.
+l1-erreur	0.00-2.20	Voici maintenant l'erreur fréquente.
+l1-erreur	2.60-8.90	Si on oublie les parenthèses et qu'on écrit égal bé deux fois 1 plus cé deux, Excel multiplie d'abord.
+l1-erreur	9.30-11.42	Quatre-vingts fois un font quatre-vingts.
+l1-erreur	11.82-16.52	Puis il ajoute zéro virgule deux, ce qui donne quatre-vingts virgule deux.
+l1-erreur	16.92-20.73	On obtient quatre-vingts virgule vingt euros au lieu de 96 euros.
+l1-erreur	21.13-24.50	C'est faux, et Excel n'affiche aucun message d'erreur.
+l1-erreur	24.89-27.55	Il faut donc toujours relire l'ordre des calculs.
+l1-piege	0.00-1.77	Passons à un piège d'examen.
+l1-piege	2.17-5.81	Que donne la formule égal moins 2 puissance 2 dans Excel ?
+l1-piege	6.41-9.32	En mathématiques, on attendrait moins quatre.
+l1-piege	9.72-13.87	Mais Excel applique le signe moins du nombre avant la puissance.
+l1-piege	14.27-17.64	Il calcule donc moins deux au carré, ce qui fait quatre.
+l1-piege	18.04-27.45	Pour obtenir moins quatre, on écrit égal moins parenthèse ouvrante, 2 puissance 2, parenthèse fermante, ou bien égal 0 moins 2 puissance 2.
+l1-retenir	0.00-2.47	Retenons l'essentiel de cette leçon.
+l1-retenir	2.87-12.46	Excel calcule d'abord les parenthèses, puis les puissances, puis les multiplications et les divisions, et enfin les additions et les soustractions.
+l1-retenir	12.86-16.04	À priorité égale, il va de gauche à droite.
+l1-retenir	16.44-20.51	Le signe moins placé devant un nombre passe même avant la puissance.
+l1-retenir	20.91-23.47	Et dans le doute, ajoute des parenthèses.
+
+### lecon-2
+l2-definition	0.00-2.03	Voici d'abord les définitions.
+l2-definition	2.43-9.61	Une fonction est un calcul prêt à l'emploi, que l'on appelle par son nom, suivi de ses arguments entre parenthèses.
+l2-definition	10.01-14.00	La fonction somme additionne toutes les valeurs numériques d'une plage.
+l2-definition	14.40-18.75	La fonction moyenne divise cette somme par le nombre de valeurs numériques.
+l2-definition	19.15-23.32	Enfin, min renvoie la plus petite valeur, et max la plus grande.
+l2-intuition	0.00-14.03	En clair, au lieu d'additionner les cellules une par une, avec égal bé deux plus bé trois plus bé quatre plus bé cinq plus bé six, on écrit simplement égal somme parenthèse ouvrante, bé deux deux-points bé six, parenthèse fermante.
+l2-intuition	14.43-16.09	La formule est plus courte.
+l2-intuition	16.49-20.21	Et elle reste juste si l'on insère une ligne au milieu de la plage.
+l2-exemple-1	0.00-5.22	Premier exemple, avec les ventes fictives de cinq conseillers d'Actu Bèyssixe Assurance.
+l2-exemple-1	5.62-12.35	En bé sept, on écrit égal somme parenthèse ouvrante, bé deux deux-points bé six, parenthèse fermante.
+l2-exemple-1	12.75-18.24	Excel additionne douze, huit, quinze, six et neuf, ce qui fait cinquante contrats.
+l2-exemple-1	18.64-25.91	En bé huit, on écrit égal moyenne parenthèse ouvrante, bé deux deux-points bé six, parenthèse fermante.
+l2-exemple-1	26.32-29.24	Les cinq conseillers ont vendu cinquante contrats.
+l2-exemple-1	29.64-31.94	Cinquante divisé par cinq font dix.
+l2-exemple-1	32.34-35.41	La moyenne est donc de 10 contrats par conseiller.
+l2-exemple-2	0.00-2.93	Deuxième exemple, sur les primes encaissées.
+l2-exemple-2	3.33-10.15	En cé sept, on écrit égal min parenthèse ouvrante, cé deux deux-points cé six, parenthèse fermante.
+l2-exemple-2	10.55-14.09	Excel renvoie 1 800 euros, la prime de Daniel.
+l2-exemple-2	14.49-21.93	En cé huit, on écrit égal max parenthèse ouvrante, cé deux deux-points cé six, parenthèse fermante.
+l2-exemple-2	22.34-26.04	Excel renvoie 4 500 euros, la prime de Chloé.
+l2-exemple-2	26.44-33.27	L'écart entre la plus grande et la plus petite prime vaut 4 500 moins 1 800, soit 2 700 euros.
+l2-erreur	0.00-2.30	Voici maintenant l'erreur fréquente.
+l2-erreur	2.70-9.43	En bé sept, on écrit égal somme parenthèse ouvrante, bé deux deux-points bé cinq, parenthèse fermante.
+l2-erreur	9.83-13.91	La plage s'arrête à la ligne 5 et oublie les neuf contrats d'Emma.
+l2-erreur	14.31-17.94	Excel affiche quarante et un, sans aucun message d'erreur.
+l2-erreur	18.34-23.39	On corrige la plage en bé deux deux-points bé six, et le total revient à cinquante.
+l2-erreur	23.79-27.33	Vérifie toujours le cadre de couleur qui entoure la plage.
+l2-piege	0.00-2.30	Passons à un piège d'examen.
+l2-piege	2.70-7.85	Les contrats de Daniel ne sont pas encore saisis, donc la cellule bé cinq est vide.
+l2-piege	8.25-11.16	La fonction moyenne ignore les cellules vides.
+l2-piege	11.56-18.65	Elle calcule douze plus huit plus quinze plus neuf, soit quarante-quatre, divisé par quatre, ce qui donne onze.
+l2-piege	19.05-22.96	Si l'on tape un zéro en bé cinq, le zéro est une vraie valeur.
+l2-piege	23.36-27.87	On obtient alors quarante-quatre divisé par cinq, soit huit virgule huit.
+l2-piege	28.27-29.86	Retiens bien la règle.
+l2-piege	30.26-33.45	Une cellule vide est ignorée, mais un zéro compte.
+l2-retenir	0.00-2.30	Retenons l'essentiel de cette leçon.
+l2-retenir	2.70-7.30	Une fonction s'écrit avec son nom, puis ses arguments entre parenthèses.
+l2-retenir	7.70-11.43	Vérifie toujours que la plage couvre toutes les lignes du tableau.
+l2-retenir	11.83-16.62	Et souviens-toi que la fonction moyenne ignore les cellules vides, mais pas les zéros.
+
+### lecon-3
+l3-definition	0.00-2.03	Voici d'abord les définitions.
+l3-definition	2.43-6.86	La fonction èn bé compte les cellules d'une plage qui contiennent un nombre.
+l3-definition	7.26-11.25	Les dates comptent aussi, car Excel les enregistre comme des nombres.
+l3-definition	11.65-16.61	La fonction èn bé val compte les cellules non vides, quel que soit leur contenu.
+l3-definition	17.01-21.16	Un nombre, une date ou un texte, èn bé val les compte tous.
+l3-intuition	0.00-4.06	En clair, ces deux fonctions répondent à deux questions différentes.
+l3-intuition	4.46-7.54	Èn bé répond à la question, combien de nombres ?
+l3-intuition	8.14-11.60	Èn bé val répond à la question, combien de cases remplies ?
+l3-intuition	12.20-15.11	Et le nombre de cases vides s'obtient par différence.
+l3-exemple-1	0.00-1.84	Voici un premier exemple.
+l3-exemple-1	2.24-6.86	La plage bé deux deux-points bé sept contient les contrats de six conseillers.
+l3-exemple-1	7.26-14.18	En dé deux, on écrit égal èn bé parenthèse ouvrante, bé deux deux-points bé sept, parenthèse fermante.
+l3-exemple-1	14.58-19.36	Excel compte les nombres douze, huit, six et neuf, soit quatre.
+l3-exemple-1	19.76-23.93	Le texte en congé n'est pas un nombre, et la cellule d'Emma est vide.
+l3-exemple-1	24.33-31.69	En dé trois, on écrit égal èn bé val parenthèse ouvrante, bé deux deux-points bé sept, parenthèse fermante.
+l3-exemple-1	32.09-36.51	Cette fois, le texte compte aussi, ce qui fait cinq cellules non vides.
+l3-exemple-1	36.91-41.53	La plage a six cellules, donc six moins cinq donne une seule cellule vide.
+l3-exemple-2	0.00-2.11	Passons au deuxième exemple.
+l3-exemple-2	2.51-4.81	Combien de conseillers compte l'équipe ?
+l3-exemple-2	5.41-12.42	En dé deux, on écrit égal èn bé val parenthèse ouvrante, a deux deux-points a sept, parenthèse fermante.
+l3-exemple-2	12.82-15.20	Il y a six noms, donc six conseillers.
+l3-exemple-2	15.60-20.74	En dé trois, la fonction èn bé compte les ventes saisies en nombre, soit quatre.
+l3-exemple-2	21.14-26.63	En dé quatre, on écrit égal dé trois divisé par dé deux pour obtenir le taux de saisie.
+l3-exemple-2	27.03-31.18	Quatre divisé par six font environ zéro virgule six six sept.
+l3-exemple-2	31.59-36.38	Au format pourcentage, Excel affiche soixante-six virgule sept pour cent.
+l3-erreur	0.00-2.30	Voici maintenant l'erreur fréquente.
+l3-erreur	2.70-7.75	Ici, les six ventes sont saisies, mais la fonction èn bé n'en compte que cinq.
+l3-erreur	8.15-10.18	Regarde la cellule bé cinq.
+l3-erreur	10.58-15.64	Le six a été saisi avec une apostrophe, ou importé d'un autre logiciel.
+l3-erreur	16.04-19.58	C'est donc un texte, aligné à gauche, et èn bé l'ignore.
+l3-erreur	19.98-21.83	Il faut le convertir en nombre.
+l3-erreur	22.23-24.53	Alors èn bé compte bien six ventes.
+l3-retenir	0.00-2.30	Retenons l'essentiel de cette leçon.
+l3-retenir	2.70-7.47	Èn bé compte les cellules qui contiennent un nombre, et les dates en font partie.
+l3-retenir	7.87-10.54	Èn bé val compte toutes les cellules non vides.
+l3-retenir	10.94-14.12	Le nombre de cases vides s'obtient par différence.
+l3-retenir	14.52-18.86	Et un nombre aligné à gauche est peut-être un texte, que èn bé ne compte pas.
+
+### lecon-4
+l4-definition	0.00-2.02	Voici d'abord la définition.
+l4-definition	2.42-9.62	La fonction si effectue un test logique, puis renvoie une valeur si le test est vrai, et une autre valeur s'il est faux.
+l4-definition	10.02-13.91	Un test logique est une comparaison, qui renvoie vrai ou faux.
+l4-definition	14.31-22.30	On compare avec égal, différent, inférieur, supérieur, inférieur ou égal, et supérieur ou égal.
+l4-definition	22.70-26.25	Les séparateurs sont des points-virgules dans Excel en français.
+l4-definition	26.65-29.93	Et une réponse en texte s'écrit toujours entre guillemets.
+l4-et-ou	0.00-3.71	Pour combiner plusieurs conditions, on utilise et et ou.
+l4-et-ou	4.11-7.75	La fonction et renvoie vrai seulement si tous les tests sont vrais.
+l4-et-ou	8.15-11.52	La fonction ou renvoie vrai dès qu'au moins un test est vrai.
+l4-et-ou	11.92-14.99	On les place ensuite dans le test de la fonction si.
+l4-intuition	0.00-3.18	En clair, la fonction si est un aiguillage.
+l4-intuition	3.58-7.03	Si la condition est remplie, Excel prend la première voie.
+l4-intuition	7.43-9.20	Sinon, il prend la seconde.
+l4-intuition	9.60-15.45	C'est exactement une phrase comme, si tu as vendu au moins dix contrats, alors objectif atteint.
+l4-exemple-1	0.00-1.84	Voici un premier exemple.
+l4-exemple-1	2.24-4.90	L'objectif fictif est de dix contrats.
+l4-exemple-1	5.30-19.77	En dé deux, on écrit égal si parenthèse ouvrante, bé deux supérieur ou égal à 10, point-virgule, guillemets, Atteint, guillemets, point-virgule, guillemets, Relancer, guillemets, parenthèse fermante.
+l4-exemple-1	20.17-23.53	Pour Awa, douze est supérieur ou égal à dix.
+l4-exemple-1	23.93-27.11	Le test est vrai, donc Excel affiche Atteint.
+l4-exemple-1	27.51-29.81	On recopie la formule vers le bas.
+l4-exemple-1	30.21-35.89	Pour Bruno, huit n'atteint pas dix, le test est faux, donc Excel affiche Relancer.
+l4-exemple-1	36.29-40.19	Au total, deux conseillers sur cinq atteignent l'objectif.
+l4-exemple-2	0.00-2.11	Passons au deuxième exemple.
+l4-exemple-2	2.51-5.09	Le résultat de si peut être un calcul.
+l4-exemple-2	5.49-10.54	On accorde un bonus fictif de 5 pour cent des primes aux conseillers qui atteignent l'objectif.
+l4-exemple-2	10.95-22.74	En dé deux, on écrit égal si parenthèse ouvrante, bé deux supérieur ou égal à 10, point-virgule, cé deux fois 5 pour cent, point-virgule, 0, parenthèse fermante.
+l4-exemple-2	23.14-27.40	Pour Awa, trois mille six cents fois cinq pour cent font cent quatre-vingts euros.
+l4-exemple-2	27.80-33.92	En recopiant, Chloé obtient quatre mille cinq cents fois cinq pour cent, soit deux cent vingt-cinq euros.
+l4-exemple-2	34.33-36.19	Les autres reçoivent zéro.
+l4-exemple-2	36.59-39.86	Les bonus versés totalisent 405 euros.
+l4-exemple-3	0.00-3.64	Passons au troisième exemple, avec deux conditions.
+l4-exemple-3	4.04-7.85	Au moins dix contrats, et au moins 4 000 euros de primes.
+l4-exemple-3	8.25-19.08	En dé deux, on écrit égal et parenthèse ouvrante, bé deux supérieur ou égal à 10, point-virgule, cé deux supérieur ou égal à 4000, parenthèse fermante.
+l4-exemple-3	19.48-26.38	Pour Awa, le premier test est vrai, mais le second est faux, car trois mille six cents est inférieur à quatre mille.
+l4-exemple-3	26.78-28.01	Et renvoie donc faux.
+l4-exemple-3	28.41-30.54	Seule Chloé remplit les deux conditions.
+l4-exemple-3	30.94-42.22	En eu deux, on écrit égal ou parenthèse ouvrante, bé deux supérieur ou égal à 10, point-virgule, cé deux supérieur ou égal à 4000, parenthèse fermante.
+l4-exemple-3	42.62-47.13	Pour Awa, un seul test vrai suffit, donc ou renvoie vrai.
+l4-exemple-3	47.53-50.44	Bruno, lui, échoue aux deux tests.
+l4-erreur	0.00-2.30	Voici maintenant l'erreur fréquente.
+l4-erreur	2.70-7.30	Farid a vendu exactement dix contrats, et l'objectif est d'au moins dix.
+l4-erreur	7.70-23.50	Si l'on écrit égal si parenthèse ouvrante, bé deux supérieur à 10, point-virgule, guillemets, Atteint, guillemets, point-virgule, guillemets, Relancer, guillemets, parenthèse fermante, le test dix strictement supérieur à dix est faux.
+l4-erreur	23.90-26.73	Farid est donc noté Relancer, à tort.
+l4-erreur	27.13-30.57	La correction consiste à écrire supérieur ou égal.
+l4-erreur	30.97-37.10	Autre piège, si tu oublies les guillemets autour d'un texte, Excel affiche l'erreur dièse nom
+l4-retenir	0.00-2.30	Retenons l'essentiel de cette leçon.
+l4-retenir	2.70-7.22	La fonction si teste une condition, puis choisit entre deux réponses.
+l4-retenir	7.62-11.25	Et exige toutes les conditions, et ou en demande au moins une.
+l4-retenir	11.65-16.09	Traduis bien la frontière, car au moins s'écrit supérieur ou égal.
+l4-retenir	16.49-19.16	Enfin, un texte s'écrit entre guillemets.
+
+### lecon-5
+l5-definition	0.00-2.03	Voici d'abord les définitions.
+l5-definition	2.43-8.45	Quand on recopie une formule, Excel décale ses références du même nombre de lignes et de colonnes.
+l5-definition	8.85-13.20	Une référence relative, comme cé deux, se décale entièrement.
+l5-definition	13.60-20.26	Une référence absolue, comme dollar cé dollar sept, ne bouge pas, car le dollar fixe la colonne et la ligne.
+l5-definition	20.66-27.12	Une référence mixte ne fixe qu'une partie, la colonne dans dollar a deux, ou la ligne dans bé dollar un.
+l5-definition	27.52-31.34	Sous Windows, la touche èf quatre fait défiler ces quatre formes.
+l5-intuition	0.00-2.39	En clair, le dollar est un cadenas.
+l5-intuition	2.79-5.80	Placé devant la lettre, il bloque la colonne.
+l5-intuition	6.20-9.03	Placé devant le chiffre, il bloque la ligne.
+l5-intuition	9.43-16.01	On l'utilise dès qu'une formule recopiée doit toujours viser la même cellule de paramètre, comme un taux ou un total.
+l5-exemple-1	0.00-1.84	Voici un premier exemple.
+l5-exemple-1	2.24-6.93	Le total des primes fictives, 15 000 euros, est en cé sept.
+l5-exemple-1	7.33-9.28	On veut la part de chaque conseiller.
+l5-exemple-1	9.68-14.27	En dé deux, on écrit égal cé deux divisé par dollar cé dollar sept.
+l5-exemple-1	14.67-20.27	Trois mille six cents divisé par quinze mille font zéro virgule vingt-quatre, soit 24 pour cent.
+l5-exemple-1	20.67-23.31	On recopie la formule jusqu'en dé six.
+l5-exemple-1	23.71-28.94	En dé trois, Excel a écrit égal cé trois divisé par dollar cé dollar sept.
+l5-exemple-1	29.34-34.83	La référence cé deux est devenue cé trois, mais le total reste fixé en cé sept.
+l5-exemple-1	35.23-40.29	Petite vérification, les cinq parts additionnées font bien cent pour cent.
+l5-erreur	0.00-2.30	Voici maintenant l'erreur fréquente.
+l5-erreur	2.70-7.75	En dé deux, on a écrit égal cé deux divisé par cé sept, sans dollar.
+l5-erreur	8.14-10.44	Le résultat de dé deux est juste.
+l5-erreur	10.84-14.92	Mais on recopie vers le bas, et le total se décale aussi.
+l5-erreur	15.32-19.92	En dé trois, la formule devient égal cé trois divisé par cé huit.
+l5-erreur	20.32-25.18	La cellule cé huit est vide, et Excel compte une cellule vide comme un zéro.
+l5-erreur	25.58-29.28	On divise donc par zéro, et Excel affiche dièse div zéro
+l5-erreur	29.68-32.95	Il fallait fixer le total avec dollar cé dollar sept.
+l5-exemple-2	0.00-4.32	Deuxième exemple, de type examen, avec une référence mixte.
+l5-exemple-2	4.72-9.15	On veut une table des commissions fictives, primes en lignes et taux en colonnes.
+l5-exemple-2	9.55-13.37	En bé deux, on écrit égal dollar a deux fois bé dollar un.
+l5-exemple-2	13.77-16.39	Deux mille fois cinq pour cent font cent euros.
+l5-exemple-2	16.80-19.18	On recopie à droite puis vers le bas.
+l5-exemple-2	19.58-26.96	En cé trois, la formule devient égal dollar a trois fois cé dollar un, et trois mille fois dix pour cent font trois cents euros.
+l5-exemple-2	27.36-33.04	Le dollar devant A garde la colonne des primes, et le dollar devant 1 garde la ligne des taux.
+l5-retenir	0.00-2.30	Retenons l'essentiel de cette leçon.
+l5-retenir	2.70-11.49	Une référence relative se décale à la recopie, une référence absolue reste fixe, et une référence mixte ne fixe que la colonne ou la ligne.
+l5-retenir	11.89-16.41	Pour viser un total ou un taux, on utilise une référence absolue.
+l5-retenir	16.82-20.98	Pour un tableau à double entrée, on utilise des références mixtes.
+
+### lecon-6
+l6-definition	0.00-1.95	Voici d'abord la définition.
+l6-definition	2.35-8.56	Une valeur d'erreur est le message qu'Excel affiche dans une cellule quand sa formule ne peut pas être calculée.
+l6-definition	8.96-11.26	Il en existe quatre très courantes.
+l6-definition	11.66-14.14	La première est l'erreur dièse div zéro
+l6-definition	14.54-18.16	Elle signale une division par zéro, ou par une cellule vide.
+l6-definition	18.56-20.59	La deuxième est l'erreur dièse nom
+l6-definition	21.19-25.36	Elle signale un nom de fonction mal écrit, ou un texte sans guillemets.
+l6-definition	25.76-28.05	La troisième est l'erreur dièse valeur
+l6-definition	28.45-31.19	Elle signale un texte utilisé dans un calcul.
+l6-definition	31.59-33.79	La quatrième est l'erreur dièse réf
+l6-definition	34.19-37.12	Elle signale une référence vers une cellule supprimée.
+l6-intuition	0.00-3.01	En clair, une valeur d'erreur est un indice.
+l6-intuition	3.41-5.71	Le code te dit où chercher la cause.
+l6-intuition	6.11-9.03	On corrige donc la cause, et non le symptôme.
+l6-intuition	9.43-13.23	Et attention, une cellule remplie de dièses n'est pas une erreur.
+l6-intuition	13.63-17.09	La colonne est simplement trop étroite pour afficher le nombre.
+l6-exemple-1	0.00-1.75	Voici un premier exemple.
+l6-exemple-1	2.15-7.57	Le taux de transformation fictif est le nombre de contrats divisé par le nombre de rendez-vous.
+l6-exemple-1	7.97-11.78	En dé deux, on écrit égal bé deux divisé par cé deux.
+l6-exemple-1	12.18-17.57	Pour Awa, douze divisé par trente font zéro virgule quatre, soit 40 pour cent.
+l6-exemple-1	17.96-21.94	Mais Daniel, absent tout le mois, n'a eu aucun rendez-vous.
+l6-exemple-1	22.34-25.53	Excel divise par zéro et affiche dièse div zéro
+l6-exemple-1	25.93-29.21	La bonne correction teste d'abord le dénominateur.
+l6-exemple-1	29.61-43.36	Avec égal si parenthèse ouvrante, cé cinq égal à 0, point-virgule, guillemets vides, point-virgule, bé cinq divisé par cé cinq, parenthèse fermante, la cellule reste vide quand il n'y a aucun rendez-vous.
+l6-exemple-2	0.00-1.75	Passons au deuxième exemple.
+l6-exemple-2	2.15-7.39	En bé deux, quelqu'un a tapé 3600 euros, en toutes lettres après le nombre.
+l6-exemple-2	7.79-10.87	Pour Excel, ce n'est pas un nombre, c'est un texte.
+l6-exemple-2	11.27-15.62	La formule égal bé deux fois 5 pour cent renvoie donc dièse valeur
+l6-exemple-2	16.02-22.33	Pour Bruno, la prime est un vrai nombre, et deux mille quatre cents fois cinq pour cent font cent vingt euros.
+l6-exemple-2	22.73-27.69	On retape la prime d'Awa comme un nombre seul, puis on applique le format monétaire.
+l6-exemple-2	28.09-31.80	Trois mille six cents fois cinq pour cent font alors cent quatre-vingts euros.
+l6-exemple-3	0.00-1.85	Passons au troisième exemple.
+l6-exemple-3	2.25-9.54	On a tapé égal SOMM parenthèse ouvrante, bé deux deux-points bé six, parenthèse fermante, sans le dernier E.
+l6-exemple-3	9.94-13.21	Excel ne connaît pas cette fonction et affiche dièse nom
+l6-exemple-3	13.81-17.71	On corrige le nom en somme, et le total revient à cinquante.
+l6-exemple-3	18.11-23.34	Astuce, tape le début du nom et choisis la fonction dans la liste proposée par Excel.
+l6-exemple-3	23.74-29.96	Enfin, quand on supprime une ligne ou une colonne citée par une formule, Excel affiche dièse réf
+l6-exemple-3	30.36-32.39	Il faut alors refaire la référence.
+l6-erreur	0.00-2.20	Voici maintenant l'erreur fréquente.
+l6-erreur	2.60-7.56	La fonction si erreur renvoie une valeur de secours quand une formule produit une erreur.
+l6-erreur	7.96-10.08	Elle est pratique, mais elle cache tout.
+l6-erreur	10.48-25.84	Ici, égal si erreur parenthèse ouvrante, SOMM parenthèse ouvrante, bé deux deux-points bé six, parenthèse fermante, point-virgule, 0, parenthèse fermante masque le nom mal écrit, et le total affiche zéro sans alerte.
+l6-erreur	26.24-27.92	Personne ne voit le problème.
+l6-erreur	28.32-35.16	On réserve donc si erreur aux erreurs prévues, comme un rendez-vous manquant, et on corrige toujours d'abord la formule.
+l6-retenir	0.00-2.47	Retenons l'essentiel de cette leçon.
+l6-retenir	2.87-12.55	Les quatre codes d'erreur indiquent leur cause, une division par zéro, un nom inconnu, un texte dans un calcul ou une référence supprimée.
+l6-retenir	12.95-18.19	Pour éviter une division par zéro, teste d'abord le dénominateur avec la fonction si.
+l6-retenir	18.59-21.42	Et n'utilise si erreur que pour une erreur prévue.
+
+### ouverture
+n2-01-accueil	0.00-2.74	Bonjour et bienvenue sur Actu Bèyssixe !
+n2-01-accueil	3.14-8.20	Dans cette vidéo, tu suis tout le Niveau 2 d'Excel, les formules essentielles.
+n2-01-accueil	8.60-14.63	Il y a six leçons, puis six exercices entièrement corrigés, et enfin un projet qui réunit tout.
+n2-02-accroche	0.00-2.21	Commençons par une question d'examen.
+n2-02-accroche	2.61-6.95	Dans une cellule, tu tapes la formule égal moins 2 puissance 2.
+n2-02-accroche	7.35-10.17	Excel affiche-t-il quatre, ou moins quatre ?
+n2-02-accroche	10.77-12.54	Garde ta réponse en tête.
+n2-02-accroche	12.94-16.29	Dès la première leçon, tu sauras la justifier.
+n2-03-programme	0.00-1.93	Voici le programme de la vidéo.
+n2-03-programme	2.33-5.79	Tu verras d'abord les opérateurs et la priorité des calculs.
+n2-03-programme	6.19-12.84	Puis les fonctions somme, moyenne, min et max, et les fonctions de comptage èn bé et èn bé val.
+n2-03-programme	13.24-20.96	Viendront ensuite la logique avec si, et et ou, les références absolues et la recopie, et enfin les erreurs courantes.
+n2-03-programme	21.36-26.68	Les exemples suivent les ventes d'Actu Bèyssixe Assurance, une entreprise fictive.
+n2-03-programme	27.09-31.70	Les chapitres sont dans la description, alors avance à ton rythme.
+

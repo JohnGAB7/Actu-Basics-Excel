@@ -1,0 +1,56 @@
+1
+00:00:00,499 --> 00:00:03,331
+Here is the sixth and last exercise, at exam level.
+
+2
+00:00:04,121 --> 00:00:08,558
+For each of the four situations on screen, which error value does Excel show, and
+
+3
+00:00:08,598 --> 00:00:08,779
+why?
+
+4
+00:00:09,719 --> 00:00:11,268
+Pause the video and work it out.
+
+5
+00:00:19,808 --> 00:00:20,814
+Here is the solution.
+
+6
+00:00:21,604 --> 00:00:24,448
+The first cell divides by an empty cell, treated as zero.
+
+7
+00:00:25,238 --> 00:00:27,740
+Excel then shows the error #DIV/0!
+
+8
+00:00:28,380 --> 00:00:32,766
+The second one contains a misspelled function name, because an A is missing
+
+9
+00:00:32,806 --> 00:00:33,533
+from AVERAGE.
+
+10
+00:00:34,323 --> 00:00:36,118
+Excel then shows the error #NAME?
+
+11
+00:00:37,058 --> 00:00:39,099
+The third one adds a number and some text.
+
+12
+00:00:39,889 --> 00:00:41,874
+Excel then shows the error #VALUE!
+
+13
+00:00:42,514 --> 00:00:44,694
+Finally, the fourth one is not an error.
+
+14
+00:00:45,484 --> 00:00:47,990
+The column is too narrow, and you just need to widen it.
+

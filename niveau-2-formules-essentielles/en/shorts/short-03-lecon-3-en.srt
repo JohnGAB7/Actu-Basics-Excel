@@ -1,0 +1,148 @@
+1
+00:00:00,500 --> 00:00:01,813
+Let's start with the definitions.
+
+2
+00:00:02,603 --> 00:00:05,431
+The COUNT function counts the cells of a range that contain a number.
+
+3
+00:00:06,221 --> 00:00:09,416
+Dates count too, because Excel stores them as numbers.
+
+4
+00:00:10,206 --> 00:00:13,852
+The COUNTA function counts the non-empty cells, whatever they contain.
+
+5
+00:00:14,642 --> 00:00:18,292
+A number, a date or some text, COUNTA counts them all.
+
+6
+00:00:19,632 --> 00:00:22,989
+In plain words, these two functions answer two different questions.
+
+7
+00:00:23,779 --> 00:00:26,055
+COUNT answers the question, how many numbers?
+
+8
+00:00:26,995 --> 00:00:29,757
+COUNTA answers the question, how many filled cells?
+
+9
+00:00:30,697 --> 00:00:33,050
+And the number of empty cells is found by subtraction.
+
+10
+00:00:34,390 --> 00:00:35,594
+Here is a first example.
+
+11
+00:00:36,384 --> 00:00:39,693
+The range B2:B7 holds the policies of six advisors.
+
+12
+00:00:40,483 --> 00:00:45,393
+In D2, we type =COUNT(B2:B7).
+
+13
+00:00:46,183 --> 00:00:50,018
+Excel counts the numbers twelve, eight, six and nine, so four.
+
+14
+00:00:50,808 --> 00:00:54,368
+The text on leave is not a number, and Emma's cell is empty.
+
+15
+00:00:55,158 --> 00:00:59,602
+In D3, we type =COUNTA(B2:B7).
+
+16
+00:01:00,392 --> 00:01:04,426
+This time, the text counts too, which makes five non-empty cells.
+
+17
+00:01:05,216 --> 00:01:09,468
+The range has six cells, so six minus five leaves one single empty cell.
+
+18
+00:01:11,508 --> 00:01:12,912
+Let's move on to a second example.
+
+19
+00:01:13,702 --> 00:01:15,349
+How many advisors are on the team?
+
+20
+00:01:16,289 --> 00:01:21,836
+In D2, we type =COUNTA(A2:A7).
+
+21
+00:01:22,626 --> 00:01:25,363
+There are six names, so six advisors.
+
+22
+00:01:26,153 --> 00:01:31,384
+In D3, the COUNT function counts the sales entered as numbers, which is four.
+
+23
+00:01:32,174 --> 00:01:35,879
+In D4, we type =D3/D2 to get the entry rate.
+
+24
+00:01:36,669 --> 00:01:39,633
+Four divided by six is about zero point six six seven.
+
+25
+00:01:40,423 --> 00:01:44,466
+In percentage format, Excel displays 66.7 percent.
+
+26
+00:01:46,506 --> 00:01:48,251
+Now here is the common mistake.
+
+27
+00:01:49,041 --> 00:01:52,683
+Here, all six sales are entered, but the COUNT function only counts five.
+
+28
+00:01:53,473 --> 00:01:54,509
+Look at cell B5.
+
+29
+00:01:55,299 --> 00:01:59,112
+The six was typed with an apostrophe, or imported from another program.
+
+30
+00:01:59,902 --> 00:02:03,285
+So it is text, aligned to the left, and COUNT ignores it.
+
+31
+00:02:04,075 --> 00:02:05,363
+You need to convert it to a number.
+
+32
+00:02:06,153 --> 00:02:08,153
+Then COUNT finds all six sales.
+
+33
+00:02:10,193 --> 00:02:11,312
+Let's sum up this lesson.
+
+34
+00:02:12,102 --> 00:02:15,467
+COUNT counts the cells that contain a number, and dates are part of them.
+
+35
+00:02:16,257 --> 00:02:18,512
+COUNTA counts every non-empty cell.
+
+36
+00:02:19,302 --> 00:02:21,537
+The number of empty cells is found by subtraction.
+
+37
+00:02:22,327 --> 00:02:26,228
+And a number aligned to the left may be text, which COUNT does not count.
+

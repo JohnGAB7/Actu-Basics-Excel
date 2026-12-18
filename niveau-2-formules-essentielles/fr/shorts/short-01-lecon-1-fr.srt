@@ -1,0 +1,168 @@
+1
+00:00:00,500 --> 00:00:02,138
+Commençons par la définition.
+
+2
+00:00:02,928 --> 00:00:07,862
+Un opérateur arithmétique est un symbole qui indique à Excel quel calcul effectuer
+
+3
+00:00:07,902 --> 00:00:09,015
+entre deux valeurs.
+
+4
+00:00:09,805 --> 00:00:12,953
+Le signe plus additionne et le signe moins soustrait.
+
+5
+00:00:13,743 --> 00:00:17,075
+L'astérisque multiplie et la barre oblique divise.
+
+6
+00:00:17,865 --> 00:00:22,322
+L'accent circonflexe élève à une puissance, et le signe pour cent divise
+
+7
+00:00:22,362 --> 00:00:22,884
+par cent.
+
+8
+00:00:24,224 --> 00:00:29,466
+Quand une formule contient plusieurs opérateurs, Excel suit un ordre fixe,
+
+9
+00:00:29,506 --> 00:00:31,893
+appelé la priorité des opérateurs.
+
+10
+00:00:32,683 --> 00:00:36,008
+D'abord, il calcule ce qui est entre parenthèses.
+
+11
+00:00:36,798 --> 00:00:38,612
+Ensuite viennent les puissances.
+
+12
+00:00:39,402 --> 00:00:41,898
+Puis les multiplications et les divisions.
+
+13
+00:00:42,688 --> 00:00:45,570
+Enfin, les additions et les soustractions.
+
+14
+00:00:46,360 --> 00:00:50,926
+Et quand deux opérateurs ont la même priorité, Excel calcule de gauche à
+
+15
+00:00:50,966 --> 00:00:51,374
+droite.
+
+16
+00:00:52,714 --> 00:00:56,222
+En clair, c'est la même règle qu'en mathématiques au lycée.
+
+17
+00:00:57,012 --> 00:00:59,719
+Les parenthèses passent avant tout le reste.
+
+18
+00:01:00,509 --> 00:01:03,561
+Alors, dans le doute, ajoute des parenthèses.
+
+19
+00:01:04,351 --> 00:01:07,764
+Elles ne coûtent rien et rendent la formule plus facile à relire.
+
+20
+00:01:09,104 --> 00:01:10,819
+Voici un premier exemple.
+
+21
+00:01:11,609 --> 00:01:15,556
+Dans la cellule A1, on écrit =2+3*4.
+
+22
+00:01:16,346 --> 00:01:18,702
+Excel commence par la multiplication.
+
+23
+00:01:19,492 --> 00:01:21,035
+Trois fois quatre font douze.
+
+24
+00:01:21,825 --> 00:01:25,594
+Puis il ajoute deux, et deux plus douze font quatorze.
+
+25
+00:01:26,384 --> 00:01:28,731
+La cellule A1 affiche donc 14.
+
+26
+00:01:29,521 --> 00:01:36,307
+Dans la cellule A2, on écrit =(2+3)*4.
+
+27
+00:01:37,097 --> 00:01:39,540
+Cette fois, les parenthèses passent d'abord.
+
+28
+00:01:40,330 --> 00:01:42,056
+Deux plus trois font cinq.
+
+29
+00:01:42,846 --> 00:01:45,182
+Puis cinq fois quatre font vingt.
+
+30
+00:01:45,972 --> 00:01:50,799
+Avec les mêmes nombres, on obtient 14 ou 20, selon les parenthèses.
+
+31
+00:01:52,835 --> 00:01:54,565
+Passons à un piège d'examen.
+
+32
+00:01:55,355 --> 00:01:58,954
+Que donne la formule =-2^2 dans Excel ?
+
+33
+00:01:59,894 --> 00:02:02,768
+En mathématiques, on attendrait moins quatre.
+
+34
+00:02:03,558 --> 00:02:07,663
+Mais Excel applique le signe moins du nombre avant la puissance.
+
+35
+00:02:08,453 --> 00:02:11,781
+Il calcule donc moins deux au carré, ce qui fait quatre.
+
+36
+00:02:12,571 --> 00:02:21,947
+Pour obtenir moins quatre, on écrit =-(2^2), ou bien =0-2^2.
+
+37
+00:02:23,987 --> 00:02:26,418
+Retenons l'essentiel de cette leçon.
+
+38
+00:02:27,208 --> 00:02:31,636
+Excel calcule d'abord les parenthèses, puis les puissances, puis les
+
+39
+00:02:31,676 --> 00:02:36,760
+multiplications et les divisions, et enfin les additions et les soustractions.
+
+40
+00:02:37,550 --> 00:02:40,689
+À priorité égale, il va de gauche à droite.
+
+41
+00:02:41,479 --> 00:02:45,512
+Le signe moins placé devant un nombre passe même avant la puissance.
+
+42
+00:02:46,302 --> 00:02:48,819
+Et dans le doute, ajoute des parenthèses.
+

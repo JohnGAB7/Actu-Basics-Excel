@@ -1,0 +1,48 @@
+1
+00:00:00,501 --> 00:00:02,492
+Here is the first exercise, as a warm-up.
+
+2
+00:00:03,282 --> 00:00:07,223
+What does the formula =10-4/2*3 return?
+
+3
+00:00:08,163 --> 00:00:12,968
+And the formula =(10-4)/2*3?
+
+4
+00:00:13,908 --> 00:00:15,457
+Pause the video and work it out.
+
+5
+00:00:20,997 --> 00:00:22,003
+Here is the solution.
+
+6
+00:00:22,793 --> 00:00:26,425
+In the first formula, division and multiplication come before subtraction.
+
+7
+00:00:27,215 --> 00:00:32,207
+Excel divides four by two, which gives two, then multiplies by three, which gives
+
+8
+00:00:32,247 --> 00:00:32,456
+six.
+
+9
+00:00:33,246 --> 00:00:35,092
+Finally, ten minus six is four.
+
+10
+00:00:35,882 --> 00:00:40,294
+In the second one, the parentheses come first, and ten minus four is six.
+
+11
+00:00:41,084 --> 00:00:42,933
+Then Excel works from left to right.
+
+12
+00:00:43,723 --> 00:00:47,032
+Six divided by two is three, and three times three is nine.
+

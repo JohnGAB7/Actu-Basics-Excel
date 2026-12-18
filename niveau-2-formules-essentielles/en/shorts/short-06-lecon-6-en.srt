@@ -1,0 +1,156 @@
+1
+00:00:00,500 --> 00:00:01,858
+Let's start with the definition.
+
+2
+00:00:02,648 --> 00:00:07,019
+An error value is the message Excel displays in a cell when its formula cannot
+
+3
+00:00:07,059 --> 00:00:07,811
+be calculated.
+
+4
+00:00:08,601 --> 00:00:09,903
+Four of them are very common.
+
+5
+00:00:10,693 --> 00:00:13,029
+The first one is the error #DIV/0!
+
+6
+00:00:13,669 --> 00:00:16,408
+It signals a division by zero, or by an empty cell.
+
+7
+00:00:17,198 --> 00:00:19,129
+The second one is the error #NAME?
+
+8
+00:00:20,069 --> 00:00:23,811
+It signals a misspelled function name, or text without quotation marks.
+
+9
+00:00:24,601 --> 00:00:26,362
+The third one is the error #VALUE!
+
+10
+00:00:27,002 --> 00:00:29,344
+It signals text used in a calculation.
+
+11
+00:00:30,134 --> 00:00:31,914
+The fourth one is the error #REF!
+
+12
+00:00:32,554 --> 00:00:34,543
+It signals a reference to a deleted cell.
+
+13
+00:00:35,883 --> 00:00:38,584
+In plain words, an error value is a clue.
+
+14
+00:00:39,374 --> 00:00:41,461
+The code tells you where to look for the cause.
+
+15
+00:00:42,251 --> 00:00:44,466
+So you fix the cause, not the symptom.
+
+16
+00:00:45,256 --> 00:00:48,732
+And be careful, a cell filled with hash signs is not an error.
+
+17
+00:00:49,522 --> 00:00:51,951
+The column is simply too narrow to display the number.
+
+18
+00:00:53,291 --> 00:00:54,495
+Here is a first example.
+
+19
+00:00:55,285 --> 00:00:58,905
+The fictional conversion rate is the number of policies divided by the number
+
+20
+00:00:58,945 --> 00:00:59,475
+of meetings.
+
+21
+00:01:00,265 --> 00:01:03,570
+In D2, we type =B2/C2.
+
+22
+00:01:04,360 --> 00:01:08,959
+For Awa, twelve divided by thirty is zero point four, so 40 percent.
+
+23
+00:01:09,749 --> 00:01:12,167
+But Daniel, away all month, had no meetings at all.
+
+24
+00:01:12,957 --> 00:01:16,539
+Excel divides by zero and shows the error #DIV/0!
+
+25
+00:01:17,179 --> 00:01:19,146
+The right fix tests the denominator first.
+
+26
+00:01:19,936 --> 00:01:29,187
+With =IF(C5=0,"",B5/C5), the cell stays empty when there are no meetings.
+
+27
+00:01:31,226 --> 00:01:32,971
+Now here is the common mistake.
+
+28
+00:01:33,761 --> 00:01:37,641
+The IFERROR function returns a fallback value when a formula produces an error.
+
+29
+00:01:38,431 --> 00:01:40,183
+It is handy, but it hides everything.
+
+30
+00:01:40,973 --> 00:01:49,216
+Here, =IFERROR(SUN(B2:B6),0) masks the misspelled name, and the total shows zero
+
+31
+00:01:49,256 --> 00:01:51,287
+without any warning.
+
+32
+00:01:52,077 --> 00:01:53,113
+Nobody sees the problem.
+
+33
+00:01:53,903 --> 00:01:58,159
+So keep IFERROR for expected errors, such as a missing meeting, and always fix the
+
+34
+00:01:58,199 --> 00:01:58,892
+formula first.
+
+35
+00:02:00,932 --> 00:02:02,051
+Let's sum up this lesson.
+
+36
+00:02:02,841 --> 00:02:07,590
+The four error codes point to their cause, a division by zero, an unknown name, text
+
+37
+00:02:07,630 --> 00:02:09,870
+in a calculation or a deleted reference.
+
+38
+00:02:10,660 --> 00:02:15,225
+To avoid a division by zero, test the denominator first with the IF function.
+
+39
+00:02:16,015 --> 00:02:18,413
+And only use IFERROR for an expected error.
+

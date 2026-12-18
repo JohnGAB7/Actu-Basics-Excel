@@ -1,0 +1,184 @@
+1
+00:00:00,500 --> 00:00:01,813
+Let's start with the definitions.
+
+2
+00:00:02,603 --> 00:00:07,432
+When you copy a formula, Excel shifts its references by the same number of rows and
+
+3
+00:00:07,472 --> 00:00:07,901
+columns.
+
+4
+00:00:08,691 --> 00:00:11,740
+A relative reference, like C2, shifts completely.
+
+5
+00:00:12,530 --> 00:00:17,862
+An absolute reference, like $C$7, does not move, because the dollar sign locks both
+
+6
+00:00:17,902 --> 00:00:19,351
+the column and the row.
+
+7
+00:00:20,141 --> 00:00:25,792
+A mixed reference locks only one part, the column in $A2, or the row in B$1.
+
+8
+00:00:26,582 --> 00:00:30,429
+On Windows, the F4 key cycles through these four forms.
+
+9
+00:00:31,769 --> 00:00:34,307
+In plain words, the dollar sign is a padlock.
+
+10
+00:00:35,097 --> 00:00:37,501
+Placed before the letter, it locks the column.
+
+11
+00:00:38,291 --> 00:00:40,703
+Placed before the number, it locks the row.
+
+12
+00:00:41,493 --> 00:00:45,695
+You use it whenever a copied formula must always point to the same parameter cell,
+
+13
+00:00:45,735 --> 00:00:47,040
+such as a rate or a total.
+
+14
+00:00:48,380 --> 00:00:49,584
+Here is a first example.
+
+15
+00:00:50,374 --> 00:00:54,854
+The total of the fictional premiums, 15,000 euros, is in C7.
+
+16
+00:00:55,644 --> 00:00:56,981
+We want each advisor's share.
+
+17
+00:00:57,771 --> 00:01:01,599
+In D2, we type =C2/$C$7.
+
+18
+00:01:02,389 --> 00:01:07,293
+Three thousand six hundred divided by fifteen thousand is zero point two four,
+
+19
+00:01:07,333 --> 00:01:08,180
+so 24 percent.
+
+20
+00:01:08,970 --> 00:01:11,085
+We copy the formula down to D6.
+
+21
+00:01:11,875 --> 00:01:16,828
+In D3, Excel has written =C3/$C$7.
+
+22
+00:01:17,618 --> 00:01:22,061
+The reference C2 has become C3, but the total stays locked in C7.
+
+23
+00:01:22,851 --> 00:01:26,152
+A quick check, the five shares add up to one hundred percent.
+
+24
+00:01:28,192 --> 00:01:29,937
+Now here is the common mistake.
+
+25
+00:01:30,727 --> 00:01:34,667
+In D2, we typed =C2/C7, without a dollar sign.
+
+26
+00:01:35,457 --> 00:01:37,087
+The result in D2 is correct.
+
+27
+00:01:37,877 --> 00:01:40,075
+But we copy down, and the total shifts too.
+
+28
+00:01:40,865 --> 00:01:45,204
+In D3, the formula becomes =C3/C8.
+
+29
+00:01:45,994 --> 00:01:50,212
+Cell C8 is empty, and Excel treats an empty cell as zero.
+
+30
+00:01:51,002 --> 00:01:54,956
+So it divides by zero, and Excel shows the error #DIV/0!
+
+31
+00:01:55,596 --> 00:01:58,020
+The total should have been locked with $C$7.
+
+32
+00:02:00,060 --> 00:02:04,289
+Let's move on to a second example, at exam level, with a mixed reference.
+
+33
+00:02:05,079 --> 00:02:09,185
+We want a table of fictional commissions, with premiums in rows and rates in
+
+34
+00:02:09,225 --> 00:02:09,621
+columns.
+
+35
+00:02:10,411 --> 00:02:14,255
+In B2, we type =$A2*B$1.
+
+36
+00:02:15,045 --> 00:02:17,898
+Two thousand times five percent is one hundred euros.
+
+37
+00:02:18,688 --> 00:02:20,661
+We copy to the right, then down.
+
+38
+00:02:21,451 --> 00:02:27,937
+In C3, the formula becomes =$A3*C$1, and three thousand times ten percent is three
+
+39
+00:02:27,977 --> 00:02:29,051
+hundred euros.
+
+40
+00:02:29,841 --> 00:02:33,848
+The dollar before A keeps the column of premiums, and the dollar before 1 keeps
+
+41
+00:02:33,888 --> 00:02:34,719
+the row of rates.
+
+42
+00:02:36,759 --> 00:02:37,878
+Let's sum up this lesson.
+
+43
+00:02:38,668 --> 00:02:43,051
+A relative reference shifts when copied, an absolute reference stays fixed, and a
+
+44
+00:02:43,091 --> 00:02:45,727
+mixed reference locks only the column or the row.
+
+45
+00:02:46,517 --> 00:02:50,222
+To point to a total or a rate, use an absolute reference.
+
+46
+00:02:51,012 --> 00:02:53,539
+For a two-way table, use mixed references.
+

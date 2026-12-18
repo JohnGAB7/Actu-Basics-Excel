@@ -1,0 +1,2062 @@
+1
+00:00:10,667 --> 00:00:12,973
+Hello and welcome to Actu-Basics!
+
+2
+00:00:13,613 --> 00:00:17,470
+In this video, you follow all of
+Excel Level 2, the essential formulas.
+
+3
+00:00:18,260 --> 00:00:22,606
+There are six lessons, then six fully
+corrected exercises, and finally a project
+
+4
+00:00:22,646 --> 00:00:24,361
+that brings everything together.
+
+5
+00:00:25,701 --> 00:00:27,010
+Let's start with an exam question.
+
+6
+00:00:27,800 --> 00:00:31,882
+In a cell, you type the formula =-2^2.
+
+7
+00:00:32,672 --> 00:00:35,282
+Does Excel display four, or minus four?
+
+8
+00:00:36,222 --> 00:00:37,381
+Keep your answer in mind.
+
+9
+00:00:38,171 --> 00:00:40,526
+By the first lesson, you
+will be able to justify it.
+
+10
+00:00:42,266 --> 00:00:43,821
+Here is the plan for this video.
+
+11
+00:00:44,611 --> 00:00:47,278
+First, you will see operators
+and the order of calculation.
+
+12
+00:00:48,068 --> 00:00:52,157
+Then the SUM, AVERAGE, MIN and MAX
+functions, and the counting functions
+
+13
+00:00:52,197 --> 00:00:53,132
+COUNT and COUNTA.
+
+14
+00:00:53,922 --> 00:00:58,698
+Next comes logic with IF, AND and OR,
+absolute references and copying, and
+
+15
+00:00:58,738 --> 00:01:00,390
+finally the common errors.
+
+16
+00:01:01,180 --> 00:01:04,462
+The examples follow the sales of
+Actu-Basics Insurance, a fictitious
+
+17
+00:01:04,502 --> 00:01:04,853
+company.
+
+18
+00:01:05,643 --> 00:01:08,723
+The chapters are in the
+description, so go at your own pace.
+
+19
+00:01:10,959 --> 00:01:14,563
+Let's begin with the first chapter,
+operators and the order of calculation.
+
+20
+00:01:15,353 --> 00:01:19,252
+Before writing richer formulas, you need
+to know in what order Excel calculates
+
+21
+00:01:19,292 --> 00:01:19,501
+them.
+
+22
+00:01:21,039 --> 00:01:22,397
+Let's start with the definition.
+
+23
+00:01:23,187 --> 00:01:27,407
+An arithmetic operator is a symbol that
+tells Excel which calculation to perform
+
+24
+00:01:27,447 --> 00:01:28,419
+between two values.
+
+25
+00:01:29,209 --> 00:01:31,793
+The plus sign adds and
+the minus sign subtracts.
+
+26
+00:01:32,583 --> 00:01:35,446
+The asterisk multiplies and
+the forward slash divides.
+
+27
+00:01:36,236 --> 00:01:40,466
+The caret raises a number to a power, and
+the percent sign divides by one hundred.
+
+28
+00:01:41,806 --> 00:01:46,339
+When a formula contains several operators,
+Excel follows a fixed order, called
+
+29
+00:01:46,379 --> 00:01:47,511
+operator precedence.
+
+30
+00:01:48,301 --> 00:01:51,543
+First, it calculates what
+is inside parentheses.
+
+31
+00:01:52,333 --> 00:01:54,131
+Next in line come the exponents.
+
+32
+00:01:54,921 --> 00:01:56,425
+Then multiplication and division.
+
+33
+00:01:57,215 --> 00:01:59,423
+Finally, addition and subtraction.
+
+34
+00:02:00,213 --> 00:02:03,832
+And when two operators have the same
+precedence, Excel works from left to
+
+35
+00:02:03,872 --> 00:02:04,133
+right.
+
+36
+00:02:05,473 --> 00:02:08,476
+In plain words, it's the same
+rule as in high school math.
+
+37
+00:02:09,266 --> 00:02:11,221
+Parentheses come before everything else.
+
+38
+00:02:12,011 --> 00:02:13,857
+So, when in doubt, add parentheses.
+
+39
+00:02:14,647 --> 00:02:17,798
+They cost nothing and make
+the formula easier to read.
+
+40
+00:02:19,138 --> 00:02:20,342
+Here is a first example.
+
+41
+00:02:21,132 --> 00:02:24,876
+In cell A1, we type =2+3*4.
+
+42
+00:02:25,666 --> 00:02:27,568
+Excel starts with the multiplication.
+
+43
+00:02:28,358 --> 00:02:29,839
+Three times four is twelve.
+
+44
+00:02:30,629 --> 00:02:33,319
+Then it adds two, and two
+plus twelve is fourteen.
+
+45
+00:02:34,109 --> 00:02:36,591
+So cell A1 displays 14.
+
+46
+00:02:37,381 --> 00:02:42,649
+In cell A2, we type =(2+3)*4.
+
+47
+00:02:43,439 --> 00:02:45,469
+This time, the parentheses come first.
+
+48
+00:02:46,259 --> 00:02:47,490
+Two plus three is five.
+
+49
+00:02:48,280 --> 00:02:49,906
+Then five times four is twenty.
+
+50
+00:02:50,696 --> 00:02:54,469
+With the same numbers, we get 14 or
+20, depending on the parentheses.
+
+51
+00:02:56,509 --> 00:03:00,640
+Let's move on to a second example,
+at Actu-Basics Insurance, a fictional
+
+52
+00:03:00,681 --> 00:03:01,104
+company.
+
+53
+00:03:01,894 --> 00:03:05,336
+The base premium of a car
+policy is 80 euros, in B2.
+
+54
+00:03:06,126 --> 00:03:08,625
+It carries a loading of 20 percent, in C2.
+
+55
+00:03:09,415 --> 00:03:11,593
+In D2, we want the final premium.
+
+56
+00:03:12,383 --> 00:03:17,669
+So we type the formula =B2*(1+C2).
+
+57
+00:03:18,459 --> 00:03:19,736
+The parentheses come first.
+
+58
+00:03:20,526 --> 00:03:23,114
+One plus twenty percent
+gives one point two.
+
+59
+00:03:23,904 --> 00:03:26,388
+Then eighty times one
+point two is ninety-six.
+
+60
+00:03:27,178 --> 00:03:29,728
+The final premium is 96 euros.
+
+61
+00:03:31,768 --> 00:03:33,513
+Now here is the common mistake.
+
+62
+00:03:34,303 --> 00:03:39,950
+If we forget the parentheses and type
+=B2*1+C2, Excel multiplies first.
+
+63
+00:03:40,740 --> 00:03:42,202
+Eighty times one is eighty.
+
+64
+00:03:42,992 --> 00:03:45,672
+Then it adds zero point two,
+which gives eighty point two.
+
+65
+00:03:46,462 --> 00:03:50,062
+We get 80.20 euros instead of 96 euros.
+
+66
+00:03:50,852 --> 00:03:53,901
+That's wrong, and Excel shows
+no error message at all.
+
+67
+00:03:54,691 --> 00:03:57,041
+So always check the order
+of the calculations.
+
+68
+00:03:59,081 --> 00:04:00,243
+Let's look at an exam trap.
+
+69
+00:04:01,033 --> 00:04:05,625
+What does the formula
+=-2^2 return in Excel?
+
+70
+00:04:06,565 --> 00:04:09,052
+In math, we would expect minus four.
+
+71
+00:04:09,842 --> 00:04:13,328
+But Excel applies the minus sign
+of the number before the exponent.
+
+72
+00:04:14,118 --> 00:04:16,897
+So it calculates minus two
+squared, which is four.
+
+73
+00:04:17,687 --> 00:04:25,797
+To get minus four, you
+type =-(2^2), or =0-2^2.
+
+74
+00:04:27,837 --> 00:04:28,956
+Let's sum up this lesson.
+
+75
+00:04:29,746 --> 00:04:33,842
+Excel calculates parentheses first,
+then exponents, then multiplication and
+
+76
+00:04:33,882 --> 00:04:36,434
+division, and finally
+addition and subtraction.
+
+77
+00:04:37,224 --> 00:04:39,909
+With the same precedence,
+it works from left to right.
+
+78
+00:04:40,699 --> 00:04:44,159
+The minus sign in front of a number
+even comes before the exponent.
+
+79
+00:04:44,949 --> 00:04:46,603
+And when in doubt, add parentheses.
+
+80
+00:04:48,949 --> 00:04:51,414
+You now know in what
+order Excel calculates.
+
+81
+00:04:52,204 --> 00:04:57,015
+Chapter two covers the four functions
+that summarise a range of numbers, SUM,
+
+82
+00:04:57,055 --> 00:04:58,338
+AVERAGE, MIN and MAX.
+
+83
+00:04:59,877 --> 00:05:01,190
+Let's start with the definitions.
+
+84
+00:05:01,980 --> 00:05:05,997
+A function is a ready-made calculation,
+called by its name, followed by its
+
+85
+00:05:06,037 --> 00:05:07,350
+arguments in parentheses.
+
+86
+00:05:08,140 --> 00:05:10,928
+The SUM function adds all the
+numeric values of a range.
+
+87
+00:05:11,718 --> 00:05:15,366
+The AVERAGE function divides that
+sum by the number of numeric values.
+
+88
+00:05:16,156 --> 00:05:20,155
+Finally, MIN returns the smallest
+value, and MAX the largest.
+
+89
+00:05:21,495 --> 00:05:30,378
+In plain words, instead of adding the
+cells one by one, with =B2+B3+B4+B5+B6,
+
+90
+00:05:30,418 --> 00:05:33,623
+you simply type =SUM(B2:B6).
+
+91
+00:05:34,413 --> 00:05:35,526
+The formula is shorter.
+
+92
+00:05:36,316 --> 00:05:39,326
+And it stays right if you insert
+a row in the middle of the range.
+
+93
+00:05:40,666 --> 00:05:44,040
+Here is a first example, with the
+fictional sales of five advisors at
+
+94
+00:05:44,080 --> 00:05:45,129
+Actu-Basics Insurance.
+
+95
+00:05:45,919 --> 00:05:50,653
+In B7, we type =SUM(B2:B6).
+
+96
+00:05:51,443 --> 00:05:56,680
+Excel adds twelve, eight, fifteen, six
+and nine, which makes fifty policies.
+
+97
+00:05:57,470 --> 00:06:02,660
+In B8, we type =AVERAGE(B2:B6).
+
+98
+00:06:03,450 --> 00:06:05,727
+The five advisors sold fifty policies.
+
+99
+00:06:06,517 --> 00:06:08,413
+Fifty divided by five is ten.
+
+100
+00:06:09,203 --> 00:06:11,736
+So the average is 10 policies per advisor.
+
+101
+00:06:13,776 --> 00:06:16,823
+Let's move on to a second example,
+on the premiums collected.
+
+102
+00:06:17,613 --> 00:06:22,459
+In C7, we type =MIN(C2:C6).
+
+103
+00:06:23,249 --> 00:06:26,875
+Excel returns 1,800
+euros, Daniel's premium.
+
+104
+00:06:27,665 --> 00:06:33,102
+In C8, we type =MAX(C2:C6).
+
+105
+00:06:33,892 --> 00:06:36,913
+Excel returns 4,500
+euros, Chloé's premium.
+
+106
+00:06:37,703 --> 00:06:43,158
+The gap between the largest and the
+smallest premium is 4,500 minus 1,800,
+
+107
+00:06:43,198 --> 00:06:44,718
+which is 2,700 euros.
+
+108
+00:06:46,758 --> 00:06:48,503
+Now here is the common mistake.
+
+109
+00:06:49,293 --> 00:06:53,728
+In B7, we type =SUM(B2:B5).
+
+110
+00:06:54,518 --> 00:06:58,033
+The range stops at row 5 and
+leaves out Emma's nine policies.
+
+111
+00:06:58,823 --> 00:07:01,832
+Excel displays forty-one,
+with no error message.
+
+112
+00:07:02,622 --> 00:07:06,664
+We fix the range to B2:B6, and
+the total goes back to fifty.
+
+113
+00:07:07,454 --> 00:07:09,879
+Always check the colored
+frame around the range.
+
+114
+00:07:11,919 --> 00:07:13,081
+Let's look at an exam trap.
+
+115
+00:07:13,871 --> 00:07:17,438
+Daniel's policies have not been
+entered yet, so cell B5 is empty.
+
+116
+00:07:18,228 --> 00:07:20,559
+The AVERAGE function ignores empty cells.
+
+117
+00:07:21,349 --> 00:07:25,469
+It calculates twelve plus eight plus
+fifteen plus nine, which is forty-four,
+
+118
+00:07:25,509 --> 00:07:27,440
+divided by four, which gives eleven.
+
+119
+00:07:28,230 --> 00:07:31,456
+If you type a zero in B5,
+the zero is a real value.
+
+120
+00:07:32,246 --> 00:07:35,206
+You then get forty-four divided by
+five, which is eight point eight.
+
+121
+00:07:35,996 --> 00:07:37,375
+So remember this simple rule.
+
+122
+00:07:38,165 --> 00:07:40,423
+An empty cell is ignored,
+but a zero counts.
+
+123
+00:07:42,463 --> 00:07:43,582
+Let's sum up this lesson.
+
+124
+00:07:44,372 --> 00:07:47,677
+A function is written with its name,
+then its arguments in parentheses.
+
+125
+00:07:48,467 --> 00:07:51,190
+Always check that the range
+covers every row of the table.
+
+126
+00:07:51,980 --> 00:07:55,663
+And remember that the AVERAGE function
+ignores empty cells, but not zeros.
+
+127
+00:07:58,030 --> 00:08:00,797
+After summarising values,
+let's learn to count them.
+
+128
+00:08:01,587 --> 00:08:05,049
+Chapter three covers the
+COUNT and COUNTA functions.
+
+129
+00:08:06,589 --> 00:08:07,902
+Let's start with the definitions.
+
+130
+00:08:08,692 --> 00:08:11,520
+The COUNT function counts the cells
+of a range that contain a number.
+
+131
+00:08:12,310 --> 00:08:15,505
+Dates count too, because
+Excel stores them as numbers.
+
+132
+00:08:16,295 --> 00:08:19,941
+The COUNTA function counts the
+non-empty cells, whatever they contain.
+
+133
+00:08:20,731 --> 00:08:24,381
+A number, a date or some
+text, COUNTA counts them all.
+
+134
+00:08:25,721 --> 00:08:29,078
+In plain words, these two functions
+answer two different questions.
+
+135
+00:08:29,868 --> 00:08:32,144
+COUNT answers the
+question, how many numbers?
+
+136
+00:08:33,084 --> 00:08:35,846
+COUNTA answers the question,
+how many filled cells?
+
+137
+00:08:36,786 --> 00:08:39,139
+And the number of empty cells
+is found by subtraction.
+
+138
+00:08:40,479 --> 00:08:41,683
+Here is a first example.
+
+139
+00:08:42,473 --> 00:08:45,782
+The range B2:B7 holds the
+policies of six advisors.
+
+140
+00:08:46,572 --> 00:08:51,482
+In D2, we type =COUNT(B2:B7).
+
+141
+00:08:52,272 --> 00:08:56,107
+Excel counts the numbers twelve,
+eight, six and nine, so four.
+
+142
+00:08:56,897 --> 00:09:00,457
+The text on leave is not a
+number, and Emma's cell is empty.
+
+143
+00:09:01,247 --> 00:09:05,691
+In D3, we type =COUNTA(B2:B7).
+
+144
+00:09:06,481 --> 00:09:10,515
+This time, the text counts too,
+which makes five non-empty cells.
+
+145
+00:09:11,305 --> 00:09:15,557
+The range has six cells, so six minus
+five leaves one single empty cell.
+
+146
+00:09:17,597 --> 00:09:19,001
+Let's move on to a second example.
+
+147
+00:09:19,791 --> 00:09:21,438
+How many advisors are on the team?
+
+148
+00:09:22,378 --> 00:09:27,925
+In D2, we type =COUNTA(A2:A7).
+
+149
+00:09:28,715 --> 00:09:31,452
+There are six names, so six advisors.
+
+150
+00:09:32,242 --> 00:09:37,473
+In D3, the COUNT function counts the
+sales entered as numbers, which is four.
+
+151
+00:09:38,263 --> 00:09:41,968
+In D4, we type =D3/D2
+to get the entry rate.
+
+152
+00:09:42,758 --> 00:09:45,722
+Four divided by six is about
+zero point six six seven.
+
+153
+00:09:46,512 --> 00:09:50,555
+In percentage format, Excel
+displays 66.7 percent.
+
+154
+00:09:52,595 --> 00:09:54,340
+Now here is the common mistake.
+
+155
+00:09:55,130 --> 00:09:58,772
+Here, all six sales are entered, but
+the COUNT function only counts five.
+
+156
+00:09:59,562 --> 00:10:00,598
+Look at cell B5.
+
+157
+00:10:01,388 --> 00:10:05,201
+The six was typed with an apostrophe,
+or imported from another program.
+
+158
+00:10:05,991 --> 00:10:09,374
+So it is text, aligned to the
+left, and COUNT ignores it.
+
+159
+00:10:10,164 --> 00:10:11,452
+You need to convert it to a number.
+
+160
+00:10:12,242 --> 00:10:14,242
+Then COUNT finds all six sales.
+
+161
+00:10:16,282 --> 00:10:17,401
+Let's sum up this lesson.
+
+162
+00:10:18,191 --> 00:10:21,556
+COUNT counts the cells that contain
+a number, and dates are part of them.
+
+163
+00:10:22,346 --> 00:10:24,601
+COUNTA counts every non-empty cell.
+
+164
+00:10:25,391 --> 00:10:27,626
+The number of empty cells
+is found by subtraction.
+
+165
+00:10:28,416 --> 00:10:32,317
+And a number aligned to the left may
+be text, which COUNT does not count.
+
+166
+00:10:34,725 --> 00:10:36,416
+You know how to calculate and count.
+
+167
+00:10:37,206 --> 00:10:42,012
+Chapter four is about letting Excel
+decide with the IF, AND and OR functions.
+
+168
+00:10:43,555 --> 00:10:44,913
+Let's start with the definition.
+
+169
+00:10:45,703 --> 00:10:50,222
+The IF function performs a logical test,
+then returns one value if the test is
+
+170
+00:10:50,262 --> 00:10:52,502
+true, and another value if it is false.
+
+171
+00:10:53,292 --> 00:10:57,026
+A logical test is a comparison,
+which returns TRUE or FALSE.
+
+172
+00:10:57,816 --> 00:11:02,781
+We compare with equal to, not equal to,
+less than, greater than, less than or
+
+173
+00:11:02,821 --> 00:11:05,316
+equal to, and greater than or equal to.
+
+174
+00:11:06,106 --> 00:11:08,759
+The separators are commas in
+English versions of Excel.
+
+175
+00:11:09,549 --> 00:11:12,200
+And a text answer always
+goes between quotation marks.
+
+176
+00:11:13,540 --> 00:11:17,139
+To combine several
+conditions, we use AND and OR.
+
+177
+00:11:17,929 --> 00:11:21,741
+The AND function returns TRUE
+only if all the tests are true.
+
+178
+00:11:22,531 --> 00:11:26,588
+The OR function returns TRUE as
+soon as at least one test is true.
+
+179
+00:11:27,378 --> 00:11:29,878
+We then place them inside
+the test of the IF function.
+
+180
+00:11:31,218 --> 00:11:34,398
+In plain words, the IF
+function is a railway switch.
+
+181
+00:11:35,188 --> 00:11:38,105
+If the condition is met,
+Excel takes the first track.
+
+182
+00:11:38,895 --> 00:11:40,489
+Otherwise, it takes the second one.
+
+183
+00:11:41,279 --> 00:11:45,390
+It is exactly a sentence like, if you sold
+at least ten policies, then the target is
+
+184
+00:11:45,430 --> 00:11:45,785
+reached.
+
+185
+00:11:47,125 --> 00:11:48,329
+Here is a first example.
+
+186
+00:11:49,119 --> 00:11:51,121
+The fictional target is ten policies.
+
+187
+00:11:51,911 --> 00:12:02,354
+In D2, we type
+=IF(B2>=10,"Reached","Follow-up").
+
+188
+00:12:03,144 --> 00:12:06,384
+For Awa, twelve is greater
+than or equal to ten.
+
+189
+00:12:07,174 --> 00:12:09,834
+The test is true, so
+Excel displays Reached.
+
+190
+00:12:10,624 --> 00:12:11,954
+We copy the formula down.
+
+191
+00:12:12,744 --> 00:12:16,927
+For Bruno, eight does not reach ten,
+the test is false, so Excel displays
+
+192
+00:12:16,967 --> 00:12:17,505
+Follow-up.
+
+193
+00:12:18,295 --> 00:12:21,298
+In total, two advisors out
+of five reach the target.
+
+194
+00:12:23,338 --> 00:12:24,742
+Let's move on to a second example.
+
+195
+00:12:25,532 --> 00:12:27,541
+The result of IF can be a calculation.
+
+196
+00:12:28,331 --> 00:12:32,540
+We give a fictional bonus of 5 percent of
+the premiums to the advisors who reach the
+
+197
+00:12:32,580 --> 00:12:32,894
+target.
+
+198
+00:12:33,684 --> 00:12:43,883
+In D2, we type =IF(B2>=10,C2*5%,0).
+
+199
+00:12:44,673 --> 00:12:49,619
+For Awa, three thousand six hundred times
+five percent is one hundred and eighty
+
+200
+00:12:49,659 --> 00:12:49,993
+euros.
+
+201
+00:12:50,783 --> 00:12:55,479
+By copying down, Chloé gets four thousand
+five hundred times five percent, which is
+
+202
+00:12:55,519 --> 00:12:57,419
+two hundred and twenty-five euros.
+
+203
+00:12:58,209 --> 00:12:59,146
+The others get zero.
+
+204
+00:12:59,936 --> 00:13:02,538
+The bonuses paid add up to 405 euros.
+
+205
+00:13:04,578 --> 00:13:07,326
+Let's move on to a third
+example, with two conditions.
+
+206
+00:13:08,116 --> 00:13:12,470
+At least ten policies, and at
+least 4,000 euros in premiums.
+
+207
+00:13:13,260 --> 00:13:22,455
+In D2, we type =AND(B2>=10,C2>=4000).
+
+208
+00:13:23,245 --> 00:13:27,649
+For Awa, the first test is true, but the
+second is false, because three thousand
+
+209
+00:13:27,689 --> 00:13:29,816
+six hundred is less than four thousand.
+
+210
+00:13:30,606 --> 00:13:31,850
+So AND returns FALSE.
+
+211
+00:13:32,640 --> 00:13:34,424
+Only Chloé meets both conditions.
+
+212
+00:13:35,214 --> 00:13:44,000
+In E2, we type =OR(B2>=10,C2>=4000).
+
+213
+00:13:44,790 --> 00:13:48,576
+For Awa, one true test is
+enough, so OR returns TRUE.
+
+214
+00:13:49,366 --> 00:13:51,339
+Bruno, however, fails both tests.
+
+215
+00:13:53,379 --> 00:13:55,124
+Now here is the common mistake.
+
+216
+00:13:55,914 --> 00:13:59,656
+Farid sold exactly ten policies,
+and the target is at least ten.
+
+217
+00:14:00,446 --> 00:14:06,306
+If you type
+=IF(B2>10,"Reached","Follow-up"), the test
+
+218
+00:14:06,346 --> 00:14:10,567
+ten strictly greater than ten is false.
+
+219
+00:14:11,357 --> 00:14:13,771
+So Farid is marked Follow-up, by mistake.
+
+220
+00:14:14,561 --> 00:14:16,704
+The fix is to write
+greater than or equal to.
+
+221
+00:14:17,494 --> 00:14:22,624
+Another trap, if you forget the quotation
+marks around a text, Excel shows the error
+
+222
+00:14:22,664 --> 00:14:22,993
+#NAME?
+
+223
+00:14:25,033 --> 00:14:26,152
+Let's sum up this lesson.
+
+224
+00:14:26,942 --> 00:14:31,315
+The IF function tests a condition,
+then chooses between two answers.
+
+225
+00:14:32,105 --> 00:14:35,979
+AND requires every condition,
+and OR requires at least one.
+
+226
+00:14:36,769 --> 00:14:41,016
+Translate the boundary carefully, because
+at least means greater than or equal to.
+
+227
+00:14:41,806 --> 00:14:44,569
+Finally, text always goes
+between quotation marks.
+
+228
+00:14:46,960 --> 00:14:49,579
+A formula is only truly
+useful if you can copy it.
+
+229
+00:14:50,369 --> 00:14:54,335
+Chapter five covers relative,
+absolute and mixed references.
+
+230
+00:14:55,873 --> 00:14:57,186
+Let's start with the definitions.
+
+231
+00:14:57,976 --> 00:15:02,805
+When you copy a formula, Excel shifts its
+references by the same number of rows and
+
+232
+00:15:02,845 --> 00:15:03,274
+columns.
+
+233
+00:15:04,064 --> 00:15:07,113
+A relative reference, like
+C2, shifts completely.
+
+234
+00:15:07,903 --> 00:15:13,235
+An absolute reference, like $C$7, does not
+move, because the dollar sign locks both
+
+235
+00:15:13,275 --> 00:15:14,724
+the column and the row.
+
+236
+00:15:15,514 --> 00:15:21,165
+A mixed reference locks only one part,
+the column in $A2, or the row in B$1.
+
+237
+00:15:21,955 --> 00:15:25,802
+On Windows, the F4 key cycles
+through these four forms.
+
+238
+00:15:27,142 --> 00:15:29,680
+In plain words, the
+dollar sign is a padlock.
+
+239
+00:15:30,470 --> 00:15:32,874
+Placed before the letter,
+it locks the column.
+
+240
+00:15:33,664 --> 00:15:36,076
+Placed before the
+number, it locks the row.
+
+241
+00:15:36,866 --> 00:15:41,068
+You use it whenever a copied formula must
+always point to the same parameter cell,
+
+242
+00:15:41,108 --> 00:15:42,413
+such as a rate or a total.
+
+243
+00:15:43,753 --> 00:15:44,957
+Here is a first example.
+
+244
+00:15:45,747 --> 00:15:50,227
+The total of the fictional
+premiums, 15,000 euros, is in C7.
+
+245
+00:15:51,017 --> 00:15:52,354
+We want each advisor's share.
+
+246
+00:15:53,144 --> 00:15:56,972
+In D2, we type =C2/$C$7.
+
+247
+00:15:57,762 --> 00:16:02,666
+Three thousand six hundred divided by
+fifteen thousand is zero point two four,
+
+248
+00:16:02,706 --> 00:16:03,553
+so 24 percent.
+
+249
+00:16:04,343 --> 00:16:06,458
+We copy the formula down to D6.
+
+250
+00:16:07,248 --> 00:16:12,201
+In D3, Excel has written =C3/$C$7.
+
+251
+00:16:12,991 --> 00:16:17,434
+The reference C2 has become C3,
+but the total stays locked in C7.
+
+252
+00:16:18,224 --> 00:16:21,525
+A quick check, the five shares
+add up to one hundred percent.
+
+253
+00:16:23,565 --> 00:16:25,310
+Now here is the common mistake.
+
+254
+00:16:26,100 --> 00:16:30,040
+In D2, we typed =C2/C7,
+without a dollar sign.
+
+255
+00:16:30,830 --> 00:16:32,460
+The result in D2 is correct.
+
+256
+00:16:33,250 --> 00:16:35,448
+But we copy down, and
+the total shifts too.
+
+257
+00:16:36,238 --> 00:16:40,577
+In D3, the formula becomes =C3/C8.
+
+258
+00:16:41,367 --> 00:16:45,585
+Cell C8 is empty, and Excel
+treats an empty cell as zero.
+
+259
+00:16:46,375 --> 00:16:50,329
+So it divides by zero, and
+Excel shows the error #DIV/0!
+
+260
+00:16:50,969 --> 00:16:53,393
+The total should have
+been locked with $C$7.
+
+261
+00:16:55,433 --> 00:16:59,662
+Let's move on to a second example, at
+exam level, with a mixed reference.
+
+262
+00:17:00,452 --> 00:17:04,558
+We want a table of fictional commissions,
+with premiums in rows and rates in
+
+263
+00:17:04,598 --> 00:17:04,994
+columns.
+
+264
+00:17:05,784 --> 00:17:09,628
+In B2, we type =$A2*B$1.
+
+265
+00:17:10,418 --> 00:17:13,271
+Two thousand times five
+percent is one hundred euros.
+
+266
+00:17:14,061 --> 00:17:16,034
+We copy to the right, then down.
+
+267
+00:17:16,824 --> 00:17:23,310
+In C3, the formula becomes =$A3*C$1, and
+three thousand times ten percent is three
+
+268
+00:17:23,350 --> 00:17:24,424
+hundred euros.
+
+269
+00:17:25,214 --> 00:17:29,221
+The dollar before A keeps the column of
+premiums, and the dollar before 1 keeps
+
+270
+00:17:29,261 --> 00:17:30,092
+the row of rates.
+
+271
+00:17:32,132 --> 00:17:33,251
+Let's sum up this lesson.
+
+272
+00:17:34,041 --> 00:17:38,424
+A relative reference shifts when copied,
+an absolute reference stays fixed, and a
+
+273
+00:17:38,464 --> 00:17:41,100
+mixed reference locks only
+the column or the row.
+
+274
+00:17:41,890 --> 00:17:45,595
+To point to a total or a rate,
+use an absolute reference.
+
+275
+00:17:46,385 --> 00:17:48,912
+For a two-way table, use mixed references.
+
+276
+00:17:51,333 --> 00:17:54,706
+Last chapter before the
+exercises, the common errors.
+
+277
+00:17:55,496 --> 00:17:58,471
+They happen to everyone, so
+let's learn to read and fix them.
+
+278
+00:18:00,011 --> 00:18:01,369
+Let's start with the definition.
+
+279
+00:18:02,159 --> 00:18:06,530
+An error value is the message Excel
+displays in a cell when its formula cannot
+
+280
+00:18:06,570 --> 00:18:07,322
+be calculated.
+
+281
+00:18:08,112 --> 00:18:09,414
+Four of them are very common.
+
+282
+00:18:10,204 --> 00:18:12,540
+The first one is the error #DIV/0!
+
+283
+00:18:13,180 --> 00:18:15,919
+It signals a division by
+zero, or by an empty cell.
+
+284
+00:18:16,709 --> 00:18:18,640
+The second one is the error #NAME?
+
+285
+00:18:19,580 --> 00:18:23,322
+It signals a misspelled function
+name, or text without quotation marks.
+
+286
+00:18:24,112 --> 00:18:25,873
+The third one is the error #VALUE!
+
+287
+00:18:26,513 --> 00:18:28,855
+It signals text used in a calculation.
+
+288
+00:18:29,645 --> 00:18:31,425
+The fourth one is the error #REF!
+
+289
+00:18:32,065 --> 00:18:34,054
+It signals a reference to a deleted cell.
+
+290
+00:18:35,394 --> 00:18:38,095
+In plain words, an error value is a clue.
+
+291
+00:18:38,885 --> 00:18:40,972
+The code tells you where
+to look for the cause.
+
+292
+00:18:41,762 --> 00:18:43,977
+So you fix the cause, not the symptom.
+
+293
+00:18:44,767 --> 00:18:48,243
+And be careful, a cell filled
+with hash signs is not an error.
+
+294
+00:18:49,033 --> 00:18:51,462
+The column is simply too
+narrow to display the number.
+
+295
+00:18:52,802 --> 00:18:54,006
+Here is a first example.
+
+296
+00:18:54,796 --> 00:18:58,416
+The fictional conversion rate is the
+number of policies divided by the number
+
+297
+00:18:58,456 --> 00:18:58,986
+of meetings.
+
+298
+00:18:59,776 --> 00:19:03,081
+In D2, we type =B2/C2.
+
+299
+00:19:03,871 --> 00:19:08,470
+For Awa, twelve divided by thirty
+is zero point four, so 40 percent.
+
+300
+00:19:09,260 --> 00:19:11,678
+But Daniel, away all month,
+had no meetings at all.
+
+301
+00:19:12,468 --> 00:19:16,050
+Excel divides by zero and
+shows the error #DIV/0!
+
+302
+00:19:16,690 --> 00:19:18,657
+The right fix tests the denominator first.
+
+303
+00:19:19,447 --> 00:19:28,698
+With =IF(C5=0,"",B5/C5), the cell
+stays empty when there are no meetings.
+
+304
+00:19:30,738 --> 00:19:32,142
+Let's move on to a second example.
+
+305
+00:19:32,932 --> 00:19:37,638
+In B2, someone typed 3600 euros, with
+the word written after the number.
+
+306
+00:19:38,428 --> 00:19:40,980
+For Excel, this is not
+a number, it is text.
+
+307
+00:19:41,770 --> 00:19:45,884
+So the formula =B2*5%
+returns the error #VALUE!
+
+308
+00:19:46,524 --> 00:19:50,352
+For Bruno, the premium is a real number,
+and two thousand four hundred times five
+
+309
+00:19:50,392 --> 00:19:52,262
+percent is one hundred and twenty euros.
+
+310
+00:19:53,052 --> 00:19:57,319
+We retype Awa's premium as a number
+alone, then apply the currency format.
+
+311
+00:19:58,109 --> 00:20:02,272
+Three thousand six hundred times five
+percent then gives one hundred and eighty
+
+312
+00:20:02,312 --> 00:20:02,591
+euros.
+
+313
+00:20:04,631 --> 00:20:06,035
+Let's move on to a third example.
+
+314
+00:20:06,825 --> 00:20:11,879
+We typed =SUN(B2:B6), with
+an N instead of the M.
+
+315
+00:20:12,669 --> 00:20:15,856
+Excel does not know this function
+and shows the error #NAME?
+
+316
+00:20:16,796 --> 00:20:19,705
+We fix the name to SUM, and
+the total goes back to fifty.
+
+317
+00:20:20,495 --> 00:20:24,325
+A tip, type the beginning of the name
+and pick the function from the list Excel
+
+318
+00:20:24,365 --> 00:20:24,766
+suggests.
+
+319
+00:20:25,556 --> 00:20:30,415
+Finally, when you delete a row or a column
+used by a formula, Excel shows the error
+
+320
+00:20:30,455 --> 00:20:30,710
+#REF!
+
+321
+00:20:31,350 --> 00:20:32,917
+You then have to rebuild the reference.
+
+322
+00:20:34,957 --> 00:20:36,702
+Now here is the common mistake.
+
+323
+00:20:37,492 --> 00:20:41,372
+The IFERROR function returns a fallback
+value when a formula produces an error.
+
+324
+00:20:42,162 --> 00:20:43,914
+It is handy, but it hides everything.
+
+325
+00:20:44,704 --> 00:20:52,947
+Here, =IFERROR(SUN(B2:B6),0) masks the
+misspelled name, and the total shows zero
+
+326
+00:20:52,987 --> 00:20:55,018
+without any warning.
+
+327
+00:20:55,808 --> 00:20:56,844
+Nobody sees the problem.
+
+328
+00:20:57,634 --> 00:21:01,890
+So keep IFERROR for expected errors, such
+as a missing meeting, and always fix the
+
+329
+00:21:01,930 --> 00:21:02,623
+formula first.
+
+330
+00:21:04,663 --> 00:21:05,782
+Let's sum up this lesson.
+
+331
+00:21:06,572 --> 00:21:11,321
+The four error codes point to their cause,
+a division by zero, an unknown name, text
+
+332
+00:21:11,361 --> 00:21:13,601
+in a calculation or a deleted reference.
+
+333
+00:21:14,391 --> 00:21:18,956
+To avoid a division by zero, test the
+denominator first with the IF function.
+
+334
+00:21:19,746 --> 00:21:22,144
+And only use IFERROR
+for an expected error.
+
+335
+00:21:27,857 --> 00:21:29,491
+Now it's time for the exercises.
+
+336
+00:21:30,281 --> 00:21:34,343
+There are six of them, from warm-up to
+exam level, then a project that brings the
+
+337
+00:21:34,383 --> 00:21:35,407
+whole level together.
+
+338
+00:21:36,197 --> 00:21:40,051
+For each one, read the question, pause the
+video and work it out before watching the
+
+339
+00:21:40,091 --> 00:21:40,468
+solution.
+
+340
+00:21:41,808 --> 00:21:43,799
+Here is the first exercise, as a warm-up.
+
+341
+00:21:44,589 --> 00:21:48,530
+What does the formula =10-4/2*3 return?
+
+342
+00:21:49,470 --> 00:21:54,275
+And the formula =(10-4)/2*3?
+
+343
+00:21:55,215 --> 00:21:56,764
+Pause the video and work it out.
+
+344
+00:22:02,304 --> 00:22:03,310
+Here is the solution.
+
+345
+00:22:04,100 --> 00:22:07,732
+In the first formula, division and
+multiplication come before subtraction.
+
+346
+00:22:08,522 --> 00:22:13,514
+Excel divides four by two, which gives
+two, then multiplies by three, which gives
+
+347
+00:22:13,554 --> 00:22:13,763
+six.
+
+348
+00:22:14,553 --> 00:22:16,399
+Finally, ten minus six is four.
+
+349
+00:22:17,189 --> 00:22:21,601
+In the second one, the parentheses
+come first, and ten minus four is six.
+
+350
+00:22:22,391 --> 00:22:24,240
+Then Excel works from left to right.
+
+351
+00:22:25,030 --> 00:22:28,339
+Six divided by two is three,
+and three times three is nine.
+
+352
+00:22:30,879 --> 00:22:32,634
+Let's move on to the second exercise.
+
+353
+00:22:33,424 --> 00:22:36,990
+Cell B4 is empty, because week
+3 has not been entered yet.
+
+354
+00:22:37,780 --> 00:22:42,154
+What do SUM, AVERAGE, MIN and
+MAX return on the range B2:B6?
+
+355
+00:22:43,094 --> 00:22:44,643
+Pause the video and work it out.
+
+356
+00:22:51,183 --> 00:22:52,189
+Here is the solution.
+
+357
+00:22:52,979 --> 00:22:56,766
+The sum is fourteen plus nine plus
+eleven plus six, which is forty.
+
+358
+00:22:57,556 --> 00:22:59,044
+The average ignores the empty cell.
+
+359
+00:22:59,834 --> 00:23:03,451
+So it divides forty by four,
+not by five, which gives ten.
+
+360
+00:23:04,241 --> 00:23:07,091
+MIN returns six, and MAX returns fourteen.
+
+361
+00:23:07,881 --> 00:23:10,671
+Dividing by five would have
+given eight, which is wrong.
+
+362
+00:23:11,461 --> 00:23:14,946
+And if a zero had been typed in
+B4, MIN would have returned zero.
+
+363
+00:23:17,486 --> 00:23:19,247
+Let's move on to the third exercise.
+
+364
+00:23:20,037 --> 00:23:25,227
+The range B2:B7 contains numbers, a text
+meaning not available, an empty cell and a
+
+365
+00:23:25,267 --> 00:23:27,243
+twelve typed with an apostrophe.
+
+366
+00:23:28,033 --> 00:23:35,296
+What do =COUNT(B2:B7) and
+=COUNTA(B2:B7) return?
+
+367
+00:23:36,236 --> 00:23:37,785
+Pause the video and work it out.
+
+368
+00:23:44,325 --> 00:23:45,331
+Here is the solution.
+
+369
+00:23:46,121 --> 00:23:49,904
+COUNT only counts real numbers,
+twenty-five, eighteen and thirty, so
+
+370
+00:23:49,944 --> 00:23:50,241
+three.
+
+371
+00:23:51,031 --> 00:23:54,437
+The twelve typed with an apostrophe
+is text, so it is not counted.
+
+372
+00:23:55,227 --> 00:23:57,072
+COUNTA counts every filled cell.
+
+373
+00:23:57,862 --> 00:24:00,210
+Six cells minus one empty cell makes five.
+
+374
+00:24:02,750 --> 00:24:04,506
+Let's move on to the fourth exercise.
+
+375
+00:24:05,296 --> 00:24:16,908
+In D2, we type
+=IF(AND(B2>=10,C2>=3000),"Bonus","No"),
+
+376
+00:24:16,948 --> 00:24:22,086
+then copy it down to D4.
+
+377
+00:24:22,876 --> 00:24:25,038
+What does the formula
+return for each advisor?
+
+378
+00:24:25,978 --> 00:24:28,644
+And what does it return
+if we replace AND with OR?
+
+379
+00:24:29,584 --> 00:24:31,133
+Pause the video and work it out.
+
+380
+00:24:38,673 --> 00:24:39,679
+Here is the solution.
+
+381
+00:24:40,469 --> 00:24:44,916
+For Gaël, both tests are true, so AND
+returns TRUE and the formula displays
+
+382
+00:24:44,956 --> 00:24:45,275
+Bonus.
+
+383
+00:24:46,065 --> 00:24:49,727
+For Hana, ten is indeed greater than
+or equal to ten, but two thousand nine
+
+384
+00:24:49,767 --> 00:24:51,997
+hundred and fifty is
+less than three thousand.
+
+385
+00:24:52,787 --> 00:24:55,173
+One test is false, so
+the formula displays No.
+
+386
+00:24:55,963 --> 00:24:57,352
+Ilan fails both tests.
+
+387
+00:24:58,142 --> 00:25:00,131
+With OR, one true test is enough.
+
+388
+00:25:00,921 --> 00:25:03,836
+So Hana gets Bonus, and Ilan stays at No.
+
+389
+00:25:06,376 --> 00:25:09,248
+Let's move on to the fifth
+exercise, at exam level.
+
+390
+00:25:10,038 --> 00:25:15,068
+We want to fill the table B2:C3 with a
+single formula typed in B2, then copied to
+
+391
+00:25:15,108 --> 00:25:16,257
+the right and down.
+
+392
+00:25:17,047 --> 00:25:20,300
+Each cell equals the premium of its
+row times the rate of its column.
+
+393
+00:25:21,090 --> 00:25:24,768
+Which formula should you type in
+B2, and what results do you get?
+
+394
+00:25:25,708 --> 00:25:27,257
+Pause the video and work it out.
+
+395
+00:25:34,797 --> 00:25:35,803
+Here is the solution.
+
+396
+00:25:36,593 --> 00:25:40,437
+In B2, we type =$A2*B$1.
+
+397
+00:25:41,227 --> 00:25:45,234
+The dollar before A keeps the column of
+premiums, and the dollar before 1 keeps
+
+398
+00:25:45,274 --> 00:25:46,105
+the row of rates.
+
+399
+00:25:46,895 --> 00:25:51,117
+One thousand times two percent is twenty
+euros, and one thousand times three
+
+400
+00:25:51,157 --> 00:25:52,463
+percent is thirty euros.
+
+401
+00:25:53,253 --> 00:25:57,168
+Two thousand five hundred times two
+percent is fifty euros, and times three
+
+402
+00:25:57,208 --> 00:25:58,645
+percent, seventy-five euros.
+
+403
+00:25:59,435 --> 00:26:04,952
+Without the dollar signs, the formula
+copied into C2 would become =B2*C1, which
+
+404
+00:26:04,992 --> 00:26:05,585
+is wrong.
+
+405
+00:26:06,375 --> 00:26:08,446
+So you need both mixed references.
+
+406
+00:26:10,986 --> 00:26:13,818
+Here is the sixth and last
+exercise, at exam level.
+
+407
+00:26:14,608 --> 00:26:19,045
+For each of the four situations on screen,
+which error value does Excel show, and
+
+408
+00:26:19,085 --> 00:26:19,266
+why?
+
+409
+00:26:20,206 --> 00:26:21,755
+Pause the video and work it out.
+
+410
+00:26:30,295 --> 00:26:31,301
+Here is the solution.
+
+411
+00:26:32,091 --> 00:26:34,935
+The first cell divides by an
+empty cell, treated as zero.
+
+412
+00:26:35,725 --> 00:26:38,227
+Excel then shows the error #DIV/0!
+
+413
+00:26:38,867 --> 00:26:43,253
+The second one contains a misspelled
+function name, because an A is missing
+
+414
+00:26:43,293 --> 00:26:44,020
+from AVERAGE.
+
+415
+00:26:44,810 --> 00:26:46,605
+Excel then shows the error #NAME?
+
+416
+00:26:47,545 --> 00:26:49,586
+The third one adds a number and some text.
+
+417
+00:26:50,376 --> 00:26:52,361
+Excel then shows the error #VALUE!
+
+418
+00:26:53,001 --> 00:26:55,181
+Finally, the fourth one is not an error.
+
+419
+00:26:55,971 --> 00:26:58,477
+The column is too narrow, and
+you just need to widen it.
+
+420
+00:27:00,517 --> 00:27:04,814
+Now it's time for the Level 2 project,
+a fictional tracking table for the South
+
+421
+00:27:04,854 --> 00:27:06,461
+team of Actu-Basics Insurance.
+
+422
+00:27:07,251 --> 00:27:10,066
+The target, ten policies, is in B8.
+
+423
+00:27:10,856 --> 00:27:13,098
+First, calculate the totals in row 7.
+
+424
+00:27:13,888 --> 00:27:18,576
+Then, in column D, display 1 if the
+target is reached, and 0 otherwise.
+
+425
+00:27:19,366 --> 00:27:22,947
+In column E, calculate each advisor's
+share of the total premiums.
+
+426
+00:27:23,737 --> 00:27:25,951
+Finally, how many
+advisors reach the target?
+
+427
+00:27:26,891 --> 00:27:28,654
+Write formulas that can be copied.
+
+428
+00:27:29,444 --> 00:27:31,103
+Pause the video and give it a try.
+
+429
+00:27:39,643 --> 00:27:40,649
+Here is the solution.
+
+430
+00:27:41,439 --> 00:27:46,173
+In B7, we type =SUM(B2:B6).
+
+431
+00:27:46,963 --> 00:27:51,653
+Eleven plus seven plus fourteen plus ten
+plus eight makes fifty policies, and in
+
+432
+00:27:51,693 --> 00:27:54,609
+the same way, the premiums
+add up to 15,000 euros.
+
+433
+00:27:55,399 --> 00:28:05,018
+In D2, we type =IF(B2>=$B$8,1,0),
+then copy it down.
+
+434
+00:28:05,808 --> 00:28:08,188
+The dollar signs keep
+the target fixed in B8.
+
+435
+00:28:08,978 --> 00:28:11,561
+Watch out for Jade, who
+has exactly ten policies.
+
+436
+00:28:12,351 --> 00:28:15,392
+With greater than or equal
+to, she does reach the target.
+
+437
+00:28:16,182 --> 00:28:21,325
+In E2, we type =C2/$C$7.
+
+438
+00:28:22,115 --> 00:28:26,154
+Three thousand three hundred divided by
+fifteen thousand is 22 percent, and the
+
+439
+00:28:26,194 --> 00:28:28,323
+five shares add up to one hundred percent.
+
+440
+00:28:29,113 --> 00:28:31,732
+Finally, the sum of column D
+gives three targets reached.
+
+441
+00:28:34,772 --> 00:28:36,063
+Let's sum up Level 2.
+
+442
+00:28:36,853 --> 00:28:40,949
+Excel calculates parentheses first,
+then exponents, then multiplication and
+
+443
+00:28:40,989 --> 00:28:43,541
+division, and finally
+addition and subtraction.
+
+444
+00:28:44,331 --> 00:28:49,221
+SUM, AVERAGE, MIN and MAX sum up a range,
+while COUNT and COUNTA count its cells.
+
+445
+00:28:50,011 --> 00:28:54,918
+The IF function tests a condition, AND
+requires all of them, and OR requires just
+
+446
+00:28:54,958 --> 00:28:55,162
+one.
+
+447
+00:28:55,952 --> 00:28:58,389
+The dollar sign locks what
+must not move when you copy.
+
+448
+00:28:59,179 --> 00:29:01,708
+Finally, each error code
+points to its cause.
+
+449
+00:29:03,748 --> 00:29:06,895
+If this video helped you, like
+it, share it and subscribe.
+
+450
+00:29:07,685 --> 00:29:11,459
+And tell me in the comments how many
+exercises you got right out of six, and
+
+451
+00:29:11,499 --> 00:29:13,868
+whether you nailed the
+project on the first try!
+
+452
+00:29:15,408 --> 00:29:17,636
+Next up is Level 3, Data analysis.
+
+453
+00:29:18,426 --> 00:29:21,989
+You will learn how to sort, filter and
+highlight your data, and how to build
+
+454
+00:29:22,029 --> 00:29:23,553
+charts that speak for themselves.
+
+455
+00:29:24,893 --> 00:29:26,786
+Thank you for following all of Level 2.
+
+456
+00:29:27,576 --> 00:29:30,961
+Well done for your work, and see
+you very soon on Actu-Basics!
+

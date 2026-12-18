@@ -1,0 +1,140 @@
+1
+00:00:00,500 --> 00:00:02,492
+Voici d'abord les définitions.
+
+2
+00:00:03,282 --> 00:00:07,841
+Une fonction est un calcul prêt à l'emploi, que l'on appelle par son nom,
+
+3
+00:00:07,881 --> 00:00:10,424
+suivi de ses arguments entre parenthèses.
+
+4
+00:00:11,214 --> 00:00:15,161
+La fonction SOMME additionne toutes les valeurs numériques d'une plage.
+
+5
+00:00:15,951 --> 00:00:20,257
+La fonction MOYENNE divise cette somme par le nombre de valeurs numériques.
+
+6
+00:00:21,047 --> 00:00:25,178
+Enfin, MIN renvoie la plus petite valeur, et MAX la plus grande.
+
+7
+00:00:26,518 --> 00:00:31,083
+Premier exemple, avec les ventes fictives de cinq conseillers d'Actu-Basics
+
+8
+00:00:31,123 --> 00:00:31,697
+Assurance.
+
+9
+00:00:32,487 --> 00:00:39,178
+En B7, on écrit =SOMME(B2:B6).
+
+10
+00:00:39,968 --> 00:00:45,421
+Excel additionne douze, huit, quinze, six et neuf, ce qui fait cinquante contrats.
+
+11
+00:00:46,211 --> 00:00:53,443
+En B8, on écrit =MOYENNE(B2:B6).
+
+12
+00:00:54,233 --> 00:00:57,116
+Les cinq conseillers ont vendu cinquante contrats.
+
+13
+00:00:57,906 --> 00:01:00,164
+Cinquante divisé par cinq font dix.
+
+14
+00:01:00,954 --> 00:01:03,989
+La moyenne est donc de 10 contrats par conseiller.
+
+15
+00:01:06,029 --> 00:01:08,917
+Deuxième exemple, sur les primes encaissées.
+
+16
+00:01:09,707 --> 00:01:16,486
+En C7, on écrit =MIN(C2:C6).
+
+17
+00:01:17,276 --> 00:01:20,781
+Excel renvoie 1 800 euros, la prime de Daniel.
+
+18
+00:01:21,571 --> 00:01:28,974
+En C8, on écrit =MAX(C2:C6).
+
+19
+00:01:29,764 --> 00:01:33,425
+Excel renvoie 4 500 euros, la prime de Chloé.
+
+20
+00:01:34,215 --> 00:01:40,130
+L'écart entre la plus grande et la plus petite prime vaut 4 500 moins 1 800, soit
+
+21
+00:01:40,170 --> 00:01:41,012
+2 700 euros.
+
+22
+00:01:43,048 --> 00:01:45,310
+Passons à un piège d'examen.
+
+23
+00:01:46,100 --> 00:01:51,211
+Les contrats de Daniel ne sont pas encore saisis, donc la cellule B5 est vide.
+
+24
+00:01:52,001 --> 00:01:54,870
+La fonction MOYENNE ignore les cellules vides.
+
+25
+00:01:55,660 --> 00:02:00,777
+Elle calcule douze plus huit plus quinze plus neuf, soit quarante-quatre, divisé
+
+26
+00:02:00,817 --> 00:02:02,711
+par quatre, ce qui donne onze.
+
+27
+00:02:03,501 --> 00:02:07,366
+Si l'on tape un zéro en B5, le zéro est une vraie valeur.
+
+28
+00:02:08,156 --> 00:02:12,629
+On obtient alors quarante-quatre divisé par cinq, soit huit virgule huit.
+
+29
+00:02:13,419 --> 00:02:14,972
+Retiens bien la règle.
+
+30
+00:02:15,762 --> 00:02:18,913
+Une cellule vide est ignorée, mais un zéro compte.
+
+31
+00:02:20,953 --> 00:02:23,213
+Retenons l'essentiel de cette leçon.
+
+32
+00:02:24,003 --> 00:02:28,566
+Une fonction s'écrit avec son nom, puis ses arguments entre parenthèses.
+
+33
+00:02:29,356 --> 00:02:33,040
+Vérifie toujours que la plage couvre toutes les lignes du tableau.
+
+34
+00:02:33,830 --> 00:02:38,243
+Et souviens-toi que la fonction MOYENNE ignore les cellules vides, mais pas les
+
+35
+00:02:38,283 --> 00:02:38,581
+zéros.
+
