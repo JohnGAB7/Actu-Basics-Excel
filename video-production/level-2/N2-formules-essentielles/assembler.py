@@ -13,26 +13,59 @@ nuit entre les parties. Volume final à -14 LUFS (DEC-067), mesuré en deux pass
 
 Sorties : MP4 1920×1080, SRT complet, chapitres prêts à coller dans la description, et cours-complet.json (durées,
 parties avec leur rôle et, pour chaque leçon, ses séquences : les Shorts de leçon s'en servent).
-Les fonctions de lecture et de calcul viennent de l'assembleur du Niveau 1 (même moteur).
+Fonctions de lecture reprises de l'assembleur du Niveau 1 (copiées : il importe le moteur de retouche, inutile ici).
 """
 from __future__ import annotations
 
 import argparse
 import csv
-import importlib.util
 import json
 import re
 import subprocess
-import sys
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
-N1 = ICI.parents[1] / "level-1" / "N1-cours-complet"
-sys.path.insert(0, str(N1))
-_spec = importlib.util.spec_from_file_location("assembleur_n1", N1 / "assembler.py")
-n1 = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(n1)
-duree, lire_sous_titres, ts, hms, unique = n1.duree, n1.lire_sous_titres, n1.ts, n1.hms, n1.unique
+
+
+def duree(f: Path) -> float:
+    return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                          "-of", "csv=p=0", str(f)]))
+
+
+def lire_sous_titres(f: Path) -> list[tuple[float, float, str]]:
+    def sec(t):
+        t = t.replace(",", ".")
+        p = t.split(":")
+        p = [0] * (3 - len(p)) + p
+        return int(p[0]) * 3600 + int(p[1]) * 60 + float(p[2])
+    out = []
+    for bloc in re.split(r"\n\s*\n", f.read_text(encoding="utf-8-sig").strip()):
+        lignes = [l for l in bloc.strip().splitlines() if l.strip()]
+        for i, l in enumerate(lignes):
+            if "-->" in l:
+                a, b = (x.strip().split(" ")[0] for x in l.split("-->"))
+                out.append((sec(a), sec(b), "\n".join(lignes[i + 1:])))
+                break
+    return out
+
+
+def ts(x: float) -> str:
+    ms = int(round(x * 1000))
+    return f"{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02},{ms % 1000:03}"
+
+
+def hms(x: float) -> str:
+    s = int(x)
+    return f"{s // 3600}:{s // 60 % 60:02}:{s % 60:02}" if s >= 3600 else f"{s // 60}:{s % 60:02}"
+
+
+def unique(dossier: Path, motif: str) -> Path:
+    r = sorted(p for p in dossier.glob(motif) if "voix" not in p.name)
+    if len(r) != 1:
+        raise SystemExit(f"{dossier}/{motif} : {len(r)} fichiers")
+    return r[0]
+
+
 CLIP_OUVERTURE = ICI.parents[1] / "level-1" / "clips" / "ouverture-bureau.mp4"
 
 TITRES = {

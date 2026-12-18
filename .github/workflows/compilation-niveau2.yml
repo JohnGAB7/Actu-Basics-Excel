@@ -14,9 +14,15 @@ on:
       - "video-production/level-2/**"
       - ".github/workflows/compilation-niveau2.yml"
   workflow_dispatch:
+    inputs:
+      reprise:
+        description: "Identifiant d'un run précédent dont les 18 parties ont réussi : on ne refait que l'assemblage et les Shorts"
+        required: false
+        default: ""
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: compilation-niveau2-${{ github.ref }}
@@ -40,6 +46,7 @@ jobs:
 
   parties:
     needs: controles
+    if: github.event_name != 'workflow_dispatch' || inputs.reprise == ''
     runs-on: ubuntu-latest
     timeout-minutes: 355
     strategy:
@@ -144,7 +151,8 @@ jobs:
           retention-days: 7
 
   assemblage:
-    needs: parties
+    needs: [controles, parties]
+    if: always() && needs.controles.result == 'success' && (needs.parties.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.reprise != ''))
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -165,6 +173,8 @@ jobs:
         with:
           pattern: n2-${{ matrix.langue }}-*
           path: telecharges
+          run-id: ${{ inputs.reprise || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Parties rangées
         run: |
           for d in telecharges/n2-${{ matrix.langue }}-*; do mkdir -p rendu; mv "$d" "rendu/${d#telecharges/n2-${{ matrix.langue }}-}"; done
@@ -194,6 +204,7 @@ jobs:
 
   livrables:
     needs: assemblage
+    if: always() && needs.assemblage.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
