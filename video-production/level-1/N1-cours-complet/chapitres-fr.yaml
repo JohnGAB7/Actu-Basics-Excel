@@ -1,0 +1,143 @@
+# Cours complet Niveau 1 — cartes de chapitre (FR), placées avant chaque leçon dans la vidéo longue.
+# Retour de JG (15/12/2026) : une seule salutation, au début ; de vraies transitions entre les leçons. L'accueil des
+# leçons (« Bienvenue… ») est retiré par l'assemblage ; chaque carte relie la leçon précédente à la suivante.
+# Pas de deux-points ni de point-virgule dans la voix (découpage DEC-044, Chatterbox en anglais).
+langue: fr
+nom_fichier: actu-basics-n1-cours-complet-chapitres-fr
+logo: ../brand/logo-dark-fr.png
+textes: {}
+sequences:
+- id: ch-01
+  type: chapitre
+  numero: 1
+  etapes: &id001
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - EX
+  surtitre: CHAPITRE 1 SUR 7
+  titre: Découvrir l'interface d'Excel
+  detail: Les sept repères de l'écran
+  voix: Commençons par le premier chapitre, découvrir l'interface d'Excel. Avant de saisir quoi que ce soit, apprenons à nous
+    repérer sur l'écran grâce à sept repères simples.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+- id: ch-02
+  type: chapitre
+  numero: 2
+  etapes: *id001
+  surtitre: CHAPITRE 2 SUR 7
+  titre: Classeur, feuille, cellule et plage
+  detail: Les quatre notions de base
+  voix: Tu sais maintenant te repérer sur l'écran. Passons au deuxième chapitre, avec les quatre mots qui reviennent partout
+    dans Excel, classeur, feuille, cellule et plage.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: ch-03
+  type: chapitre
+  numero: 3
+  etapes: *id001
+  surtitre: CHAPITRE 3 SUR 7
+  titre: Saisir et modifier des données
+  detail: Structure, saisie, correction, annulation
+  voix: Ces quatre notions sont désormais claires. Dans le troisième chapitre, tu passes à l'action, pour saisir tes premières
+    données, les corriger et annuler une erreur.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+- id: ch-04
+  type: chapitre
+  numero: 4
+  etapes: *id001
+  surtitre: CHAPITRE 4 SUR 7
+  titre: Types de données et formats
+  detail: Valeur stockée et affichage
+  voix: Tes premières données sont saisies. Le quatrième chapitre explique pourquoi Excel affiche parfois un pourcentage étrange
+    ou une date bizarre, et comment l'éviter.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-determine
+- id: ch-05
+  type: chapitre
+  numero: 5
+  etapes: *id001
+  surtitre: CHAPITRE 5 SUR 7
+  titre: Organiser une feuille de calcul
+  detail: Colonnes, volets, poignée de recopie, tableau
+  voix: Tu comprends maintenant les formats. Dans le cinquième chapitre, nous organisons une feuille claire, qu'on lit en
+    un coup d'œil et où les erreurs sautent aux yeux.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: ch-06
+  type: chapitre
+  numero: 6
+  etapes: *id001
+  surtitre: CHAPITRE 6 SUR 7
+  titre: Références de cellules et premier calcul
+  detail: Formules, références relatives et absolues
+  voix: Ta feuille est maintenant bien organisée. Voici le sixième chapitre, celui que beaucoup attendent, ton premier calcul
+    avec les références de cellules.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+- id: ch-07
+  type: chapitre
+  numero: 7
+  etapes: *id001
+  surtitre: CHAPITRE 7 SUR 7
+  titre: Enregistrer, partager et imprimer
+  detail: Formats, nom du fichier, partage, impression
+  voix: Tu sais maintenant écrire une formule. Dans le dernier chapitre, tu vas enregistrer ton classeur dans le bon format,
+    le partager et l'imprimer proprement.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre

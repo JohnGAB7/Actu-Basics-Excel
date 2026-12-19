@@ -1,0 +1,86 @@
+# Shorts TikTok / YouTube Shorts du cours complet (DEC-071, DEC-072).
+# D'abord un Short par leçon (JG, 15/12/2026 : « chaque leçon forme un short »), dans l'ordre du cours ;
+# puis les exercices résolus (énoncé puis correction). Ordre de publication : mardi → vendredi, semaine après semaine.
+# Jamais de logo ; « Actu-Basics » en petit et discret ; carte de fin « lien dans la bio », sans mention de YouTube.
+marque: {fr: "Actu-Basics · Excel Niveau 1", en: "Actu-Basics · Excel Level 1"}
+fin:
+  fr: {titre: "Le cours complet du Niveau 1", lien: "lien dans la bio"}
+  en: {titre: "The full Level 1 course", lien: "link in bio"}
+shorts:
+- lecon: 1
+  titre: {fr: "Les 7 repères de l'écran Excel", en: "The 7 landmarks of the Excel screen"}
+  legende:
+    fr: "Ruban, zone de nom, barre de formule… Les sept repères pour ne plus te perdre dans Excel. Leçon 1 du Niveau 1."
+    en: "Ribbon, Name Box, formula bar… The seven landmarks so you never get lost in Excel. Level 1, lesson 1."
+  hashtags: {fr: ["#Excel", "#ExcelDebutant", "#Apprendre", "#Bureautique", "#Tutoriel"],
+             en: ["#Excel", "#ExcelForBeginners", "#LearnExcel", "#Spreadsheet", "#Tutorial"]}
+- lecon: 2
+  titre: {fr: "Classeur, feuille, cellule, plage : ne confonds plus", en: "Workbook, worksheet, cell, range: never mix them up"}
+  legende:
+    fr: "Les quatre mots de base d'Excel, expliqués simplement. Leçon 2 du Niveau 1."
+    en: "Excel's four basic words, explained simply. Level 1, lesson 2."
+  hashtags: {fr: ["#Excel", "#ExcelDebutant", "#Apprendre", "#Bureautique", "#Tutoriel"],
+             en: ["#Excel", "#ExcelForBeginners", "#LearnExcel", "#Spreadsheet", "#Tutorial"]}
+- lecon: 3
+  titre: {fr: "Saisir, corriger et annuler dans Excel", en: "Enter, edit and undo in Excel"}
+  legende:
+    fr: "Bien saisir ses données, les corriger et annuler une erreur d'un seul geste. Leçon 3 du Niveau 1."
+    en: "Enter your data well, fix it, and undo a mistake in one move. Level 1, lesson 3."
+  hashtags: {fr: ["#Excel", "#ExcelAstuces", "#Apprendre", "#Bureautique", "#Tutoriel"],
+             en: ["#Excel", "#ExcelTips", "#LearnExcel", "#Spreadsheet", "#Tutorial"]}
+- lecon: 4
+  titre: {fr: "Pourquoi Excel affiche ce chiffre bizarre ?", en: "Why does Excel show this strange number?"}
+  legende:
+    fr: "Valeur stockée et affichage : le piège des formats qui surprend même les habitués. Leçon 4 du Niveau 1."
+    en: "Stored value versus display: the format trap that catches even experienced users. Level 1, lesson 4."
+  hashtags: {fr: ["#Excel", "#ExcelAstuces", "#FormatExcel", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#ExcelTips", "#NumberFormat", "#LearnExcel", "#Spreadsheet"]}
+- lecon: 5
+  titre: {fr: "Organise ta feuille Excel comme un pro", en: "Organize your Excel sheet like a pro"}
+  legende:
+    fr: "Colonnes, volets figés, poignée de recopie et tableau : une feuille claire en quelques gestes. Leçon 5 du Niveau 1."
+    en: "Columns, frozen panes, fill handle and tables: a clean sheet in a few moves. Level 1, lesson 5."
+  hashtags: {fr: ["#Excel", "#ExcelAstuces", "#Organisation", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#ExcelTips", "#Productivity", "#LearnExcel", "#Spreadsheet"]}
+- lecon: 6
+  titre: {fr: "Ta première formule Excel", en: "Your first Excel formula"}
+  legende:
+    fr: "Formules, références relatives et absolues : le cœur d'Excel, pas à pas. Leçon 6 du Niveau 1."
+    en: "Formulas, relative and absolute references: the heart of Excel, step by step. Level 1, lesson 6."
+  hashtags: {fr: ["#Excel", "#FormuleExcel", "#ExcelDebutant", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#ExcelFormula", "#ExcelForBeginners", "#LearnExcel", "#Spreadsheet"]}
+- lecon: 7
+  titre: {fr: "Enregistrer, partager et imprimer sans erreur", en: "Save, share and print without mistakes"}
+  legende:
+    fr: "Enregistrer au bon format, partager un classeur et réussir son impression. Leçon 7 du Niveau 1."
+    en: "Save in the right format, share a workbook and get your printout right. Level 1, lesson 7."
+  hashtags: {fr: ["#Excel", "#ExcelAstuces", "#Apprendre", "#Bureautique", "#Tutoriel"],
+             en: ["#Excel", "#ExcelTips", "#LearnExcel", "#Spreadsheet", "#Tutorial"]}
+- exercice: 2
+  titre: {fr: "8 ou 800 % ? Le piège du format Pourcentage", en: "8% or 800%? The Percentage format trap"}
+  legende:
+    fr: "Tu tapes 8 puis tu appliques le format Pourcentage : qu'affiche Excel ? Réponds avant la correction !"
+    en: "You type 8, then apply the Percentage format: what does Excel show? Answer before the solution!"
+  hashtags: {fr: ["#Excel", "#ExcelAstuces", "#Bureautique", "#Apprendre", "#Pourcentage"],
+             en: ["#Excel", "#ExcelTips", "#Spreadsheet", "#LearnExcel", "#Percentage"]}
+- exercice: 5
+  titre: {fr: "Le dollar qui sauve ta formule Excel", en: "The dollar sign that saves your Excel formula"}
+  legende:
+    fr: "Recopie de formule et référence absolue $F$1 : un exercice type examen corrigé pas à pas."
+    en: "Copying a formula and the absolute reference $F$1: an exam-style exercise solved step by step."
+  hashtags: {fr: ["#Excel", "#FormuleExcel", "#ReferenceAbsolue", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#ExcelFormula", "#AbsoluteReference", "#LearnExcel", "#Spreadsheet"]}
+- exercice: 3
+  titre: {fr: "2 erreurs dans ce tableau Excel. Tu les vois ?", en: "2 mistakes in this Excel table. Can you spot them?"}
+  legende:
+    fr: "En-têtes en double, ligne vide au milieu : les deux défauts qui faussent tri et filtres."
+    en: "A duplicate header and an empty row: the two mistakes that break sorting and filtering."
+  hashtags: {fr: ["#Excel", "#ExcelAstuces", "#Tableau", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#ExcelTips", "#DataCleaning", "#LearnExcel", "#Spreadsheet"]}
+- exercice: 1
+  titre: {fr: "Combien de cellules dans B3:E8 ?", en: "How many cells are in B3:E8?"}
+  legende:
+    fr: "Le piège classique du comptage d'une plage Excel : pense à la ligne de départ !"
+    en: "The classic trap when counting an Excel range: don't forget the first row!"
+  hashtags: {fr: ["#Excel", "#ExcelDebutant", "#Apprendre", "#Bureautique", "#Astuce"],
+             en: ["#Excel", "#ExcelForBeginners", "#LearnExcel", "#Spreadsheet", "#Tips"]}

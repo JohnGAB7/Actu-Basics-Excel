@@ -656,7 +656,7 @@ sequences:
     texte: 7
     point:
     - 640
-    - 1162
+    - 1122
     rayon: 22
     zone: barre_etat
     de: mot:status-0.1

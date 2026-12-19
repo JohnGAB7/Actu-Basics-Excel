@@ -1,0 +1,8 @@
+Plan d'ouverture « bureau, l'ordinateur s'ouvre » (5,2 s), commun aux vidéos Excel (choix de JG, 14/12/2026 : « pour tous les débuts »).
+Source : clip généré par JG (application everygen, image vers vidéo), envoyé le 2026-12-14, 1344 × 768, 24 i/s.
+Image de départ : décor « bureau exécutif » du dépôt ACTU-BASICS (prompt fourni par Claude le 14/12/2026).
+Préparation (ffmpeg) : mis à l'échelle 1920 × 1080 (recadrage de 8 px en haut et en bas, rapport 1,75 → 1,78), 30 i/s,
+fondu final de 0,5 s vers le bleu nuit de la charte ; son d'origine remplacé par sons/jingle.mp3 (débute à 2,0 s).
+Contrôle visuel : aucun texte, aucun logo de marque (couvercle de l'ordinateur : simple disque, sans marque), aucun personnage.
+Empreinte SHA-256 du fichier reçu (début) : f9211233989ced3d.
+Licence : usage commercial selon l'abonnement de JG à l'outil de génération (à confirmer par JG).

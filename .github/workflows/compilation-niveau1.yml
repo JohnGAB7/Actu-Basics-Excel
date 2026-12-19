@@ -1,0 +1,298 @@
+# Cours complet Excel Niveau 1 (vidéo longue FR et EN) et ses Shorts TikTok / YouTube Shorts.
+# Demande de JG du 14/12/2026 : une vidéo longue qui groupe les sept leçons validées du Niveau 1 (PR #53),
+# suivie d'exercices résolus, et des Shorts pour TikTok.
+# Voix des parties nouvelles (ouverture, exercices, fin) : Qwen3-TTS en français, Chatterbox en anglais (DEC-077,
+# JG 14/12/2026 : « tu arrêtes ceux en cours et relances avec ces voix pour les voix qui changent »).
+# Leçons : revoicées en Qwen3 en français (DEC-079), vidéos validées en anglais ; sans leur accueil, après une carte de chapitre (JG, 15/12).
+# Ne publie rien : artefacts téléchargeables, et livrables poussés sur la branche <branche>-livrables pour relecture.
+# Déclenchement : à la main (workflow_dispatch), ou par un push dont le message contient [compilation].
+name: Cours complet Niveau 1
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "video-production/level-1/N1-cours-complet/**"
+      - ".github/workflows/compilation-niveau1.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compilation-niveau1-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  lecons-fr:
+    # Choix de JG (14/12/2026, 22 h 40) : « J'ai demandé de faire la vidéo français avec Qwen3 » : les sept leçons
+    # sont revoicées en Qwen3 pour la vidéo longue française (images et captures inchangées). Une leçon par job,
+    # en parallèle. Les vidéos validées de videos/niveau-1/ ne sont pas touchées.
+    if: contains(github.event.head_commit.message, '[compilation]') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        lecon: ["01", "02", "03", "04", "05", "06", "07"]
+    env:
+      DOSSIER: video-production/level-1/N1-cours-complet
+      MOTEUR: qwen3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils système
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng fonts-inter libcairo2-dev pkg-config
+          fc-list | grep -i "inter" | head -2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bibliothèques Python
+        run: pip install -q kokoro-onnx==0.5.0 numpy pyyaml pycairo pillow
+      - name: Modèles Kokoro (cache)
+        uses: actions/cache@v4
+        with:
+          path: ~/kokoro
+          key: kokoro-v1.0
+      - name: Téléchargement vérifié des modèles Kokoro
+        run: |
+          mkdir -p ~/kokoro
+          python3 - <<'PY'
+          import hashlib, urllib.request, yaml, pathlib
+          conf = yaml.safe_load(open("video-production/level-1/voix/voix.yaml", encoding="utf-8"))
+          d = pathlib.Path.home() / "kokoro"
+          for nom, info in conf["kokoro_telechargements"].items():
+              f = d / nom
+              if not f.exists() or hashlib.sha256(f.read_bytes()).hexdigest() != info["sha256"]:
+                  urllib.request.urlretrieve(info["url"], f)
+              assert hashlib.sha256(f.read_bytes()).hexdigest() == info["sha256"], nom
+              print("ok", nom)
+          PY
+      - name: Référence de timbre
+        run: python3 video-production/level-1/tools/voix_chatterbox.py reference --langue fr --modeles ~/kokoro --sortie /tmp/reference.wav --moteur $MOTEUR
+      - uses: actions/setup-python@v5
+        id: py311
+        with:
+          python-version: "3.11"
+          update-environment: false
+      - name: Modèle Chatterbox (cache Hugging Face)
+        if: false
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-hf-v3
+      - name: Chatterbox (processeur, licence MIT)
+        if: false
+        run: |
+          "${{ steps.py311.outputs.python-path }}" -m venv /tmp/venv-voix
+          /tmp/venv-voix/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          /tmp/venv-voix/bin/pip install -q "git+https://github.com/resemble-ai/chatterbox.git"
+      - name: Modèle Qwen3-TTS (cache Hugging Face)
+        if: true
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: qwen3-tts-hf-1.7b-base-v1
+      - name: Qwen3-TTS (processeur, qwen-tts 0.1.1, licence Apache 2.0, comme le Parcours statistique)
+        if: true
+        run: |
+          pip install -q uv
+          uv venv -q /tmp/venv-voix --python 3.12
+          uv pip install -q --python /tmp/venv-voix/bin/python torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          uv pip install -q --python /tmp/venv-voix/bin/python "qwen-tts==0.1.1" soundfile
+      - name: Cache des phrases déjà synthétisées
+        id: cache-voix
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache-voix
+          key: voix-n1-lecon-${{ matrix.lecon }}-fr-qwen3-${{ hashFiles(format('video-production/level-1/F01-{0}/timeline-fr.yaml', matrix.lecon), 'video-production/level-1/voix/voix.yaml', 'video-production/level-1/tools/voix_chatterbox.py') }}
+          restore-keys: voix-n1-lecon-${{ matrix.lecon }}-fr-qwen3-
+      - name: Voix de la leçon
+        run: |
+          python3 video-production/level-1/tools/voix_chatterbox.py synthese "video-production/level-1/F01-${{ matrix.lecon }}/timeline-fr.yaml" \
+            --reference /tmp/reference.wav --python-chatterbox /tmp/venv-voix/bin/python --moteur qwen3 \
+            --sortie voix/lecon --cache .cache-voix
+      - name: Sauver les voix tout de suite
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .cache-voix
+          key: voix-n1-lecon-${{ matrix.lecon }}-fr-qwen3-${{ hashFiles(format('video-production/level-1/F01-{0}/timeline-fr.yaml', matrix.lecon), 'video-production/level-1/voix/voix.yaml', 'video-production/level-1/tools/voix_chatterbox.py') }}-${{ github.run_id }}
+      - name: Montage de la leçon
+        run: python3 video-production/level-1/tools/montage.py "video-production/level-1/F01-${{ matrix.lecon }}/timeline-fr.yaml" --voix voix/lecon --sortie rendu/F01-${{ matrix.lecon }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lecon-fr-${{ matrix.lecon }}
+          path: |
+            rendu/F01-${{ matrix.lecon }}/*.mp4
+            rendu/F01-${{ matrix.lecon }}/*.srt
+          retention-days: 7
+
+  rendu:
+    needs: lecons-fr
+    if: contains(github.event.head_commit.message, '[compilation]') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355   # Qwen3 est lent sur processeur (vidéo 5 du Parcours statistique : plus de 4 h pour 24 min)
+    strategy:
+      fail-fast: false
+      matrix:
+        langue: [fr, en]
+    env:
+      DOSSIER: video-production/level-1/N1-cours-complet
+      MOTEUR: ${{ matrix.langue == 'fr' && 'qwen3' || 'chatterbox' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils système
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng fonts-inter libcairo2-dev pkg-config
+          fc-list | grep -i "inter" | head -2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bibliothèques Python
+        run: pip install -q kokoro-onnx==0.5.0 numpy pyyaml pycairo pillow
+      - name: Contrôles (calculs, voix, FR/EN)
+        run: python3 $DOSSIER/verifier.py
+      - name: Modèles Kokoro (cache)
+        uses: actions/cache@v4
+        with:
+          path: ~/kokoro
+          key: kokoro-v1.0
+      - name: Téléchargement vérifié des modèles Kokoro
+        run: |
+          mkdir -p ~/kokoro
+          python3 - <<'PY'
+          import hashlib, urllib.request, yaml, pathlib
+          conf = yaml.safe_load(open("video-production/level-1/voix/voix.yaml", encoding="utf-8"))
+          d = pathlib.Path.home() / "kokoro"
+          for nom, info in conf["kokoro_telechargements"].items():
+              f = d / nom
+              if not f.exists() or hashlib.sha256(f.read_bytes()).hexdigest() != info["sha256"]:
+                  urllib.request.urlretrieve(info["url"], f)
+              assert hashlib.sha256(f.read_bytes()).hexdigest() == info["sha256"], nom
+              print("ok", nom)
+          PY
+      - name: Référence de timbre
+        run: python3 video-production/level-1/tools/voix_chatterbox.py reference --langue ${{ matrix.langue }} --modeles ~/kokoro --sortie /tmp/reference.wav --moteur $MOTEUR
+      - uses: actions/setup-python@v5
+        id: py311
+        with:
+          python-version: "3.11"
+          update-environment: false
+      - name: Modèle Chatterbox (cache Hugging Face)
+        if: matrix.langue == 'en'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-hf-v3
+      - name: Chatterbox (processeur, licence MIT)
+        if: matrix.langue == 'en'
+        run: |
+          "${{ steps.py311.outputs.python-path }}" -m venv /tmp/venv-voix
+          /tmp/venv-voix/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          /tmp/venv-voix/bin/pip install -q "git+https://github.com/resemble-ai/chatterbox.git"
+      - name: Modèle Qwen3-TTS (cache Hugging Face)
+        if: matrix.langue == 'fr'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: qwen3-tts-hf-1.7b-base-v1
+      - name: Qwen3-TTS (processeur, qwen-tts 0.1.1, licence Apache 2.0, comme le Parcours statistique)
+        if: matrix.langue == 'fr'
+        run: |
+          pip install -q uv
+          uv venv -q /tmp/venv-voix --python 3.12
+          uv pip install -q --python /tmp/venv-voix/bin/python torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          uv pip install -q --python /tmp/venv-voix/bin/python "qwen-tts==0.1.1" soundfile
+      - name: Cache des phrases déjà synthétisées
+        id: cache-voix
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache-voix
+          key: voix-n1-cours-complet-${{ matrix.langue }}-${{ env.MOTEUR }}-${{ hashFiles('video-production/level-1/N1-cours-complet/*.yaml', 'video-production/level-1/voix/voix.yaml', 'video-production/level-1/tools/lecture_excel.py', 'video-production/level-1/tools/voix_chatterbox.py') }}
+          restore-keys: voix-n1-cours-complet-${{ matrix.langue }}-${{ env.MOTEUR }}-
+      - name: Voix de l'ouverture et des exercices
+        run: |
+          for p in ouverture chapitres exercices; do
+            python3 video-production/level-1/tools/voix_chatterbox.py synthese "$DOSSIER/$p-${{ matrix.langue }}.yaml" \
+              --reference /tmp/reference.wav --python-chatterbox /tmp/venv-voix/bin/python --moteur $MOTEUR \
+              --sortie "voix/$p" --cache .cache-voix
+          done
+      - name: Sauver les voix tout de suite (un échec plus loin ne les perd pas)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .cache-voix
+          key: voix-n1-cours-complet-${{ matrix.langue }}-${{ env.MOTEUR }}-${{ hashFiles('video-production/level-1/N1-cours-complet/*.yaml', 'video-production/level-1/voix/voix.yaml', 'video-production/level-1/tools/lecture_excel.py', 'video-production/level-1/tools/voix_chatterbox.py') }}-${{ github.run_id }}
+      - name: Montage de l'ouverture et des exercices
+        run: |
+          for p in ouverture chapitres exercices; do
+            python3 video-production/level-1/tools/montage.py "$DOSSIER/$p-${{ matrix.langue }}.yaml" --voix "voix/$p" --sortie "rendu/$p"
+          done
+      - uses: actions/download-artifact@v4
+        if: matrix.langue == 'fr'
+        with:
+          pattern: lecon-fr-*
+          path: rendu/lecons
+      - name: Leçons revoicées rangées par leçon
+        if: matrix.langue == 'fr'
+        run: |
+          for k in 01 02 03 04 05 06 07; do mv rendu/lecons/lecon-fr-$k rendu/lecons/F01-$k; done
+          ls -R rendu/lecons
+      - name: Assemblage de la vidéo longue
+        run: |
+          LECONS=""
+          if [ "${{ matrix.langue }}" = fr ]; then LECONS="--lecons rendu/lecons"; fi
+          python3 $DOSSIER/assembler.py ${{ matrix.langue }} --ouverture rendu/ouverture --chapitres rendu/chapitres --exercices rendu/exercices --sortie livrables/${{ matrix.langue }} $LECONS
+      - name: Shorts
+        timeout-minutes: 40          # moins de 3 min en local ; un blocage ne doit pas retenir la vidéo longue
+        continue-on-error: true
+        run: python3 $DOSSIER/shorts.py ${{ matrix.langue }} --cours livrables/${{ matrix.langue }} --exercices rendu/exercices --sortie livrables/${{ matrix.langue }}/shorts
+      - name: Contrôles joints
+        if: always()
+        run: |
+          mkdir -p livrables/${{ matrix.langue }}/controle
+          cp rendu/exercices/controle/planche.jpg livrables/${{ matrix.langue }}/controle/planche-exercices.jpg
+          cp rendu/ouverture/controle/planche.jpg livrables/${{ matrix.langue }}/controle/planche-ouverture.jpg
+          cat voix/ouverture/texte-dit.txt voix/exercices/texte-dit.txt > livrables/${{ matrix.langue }}/controle/texte-dit.txt
+          ls -laR livrables
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cours-complet-niveau1-${{ matrix.langue }}
+          path: livrables/${{ matrix.langue }}
+          retention-days: 30
+
+  livrables:
+    needs: rendu
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cours-complet-niveau1-*
+          path: telecharges
+      - name: Pousser les livrables sur la branche de relecture
+        env:
+          BRANCHE: ${{ github.ref_name }}-livrables
+          TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          git init -q depot && cd depot
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan "$BRANCHE"
+          mkdir -p niveau-1-cours-complet
+          for lg in fr en; do cp -r "../telecharges/cours-complet-niveau1-$lg" "niveau-1-cours-complet/$lg"; done
+          # GitHub refuse les fichiers de plus de 100 Mo : les gros fichiers sont coupés en morceaux de 90 Mo
+          # (à recoller avec « cat fichier.mp4.part-* > fichier.mp4 »).
+          find . -path ./.git -prune -o -type f -size +95M -print | while read -r f; do
+            split -b 90M -d "$f" "$f.part-" && rm "$f"
+          done
+          git add -A
+          git commit -qm "Livrables du cours complet Niveau 1 (run ${{ github.run_id }}), pour relecture ; rien n'est publié"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/$BRANCHE"
+          echo "Poussé sur $BRANCHE"

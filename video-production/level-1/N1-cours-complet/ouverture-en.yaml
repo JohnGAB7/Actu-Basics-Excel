@@ -1,0 +1,62 @@
+# Level 1 full course — opening (EN). Placed before the seven validated lessons (PR #53), which stay unchanged.
+# Render: compilation-niveau1.yml workflow (Chatterbox voice, as in the lessons). Example data is fictional.
+langue: en
+nom_fichier: actu-basics-n1-full-course-opening-en
+logo: ../brand/logo-dark-en.png
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+sequences:
+- id: n1-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · LEVEL 1 · FULL COURSE
+  titre: 'Excel foundations'
+  soustitre: All 7 Level 1 lessons and 6 worked exercises
+  duree_min: 5
+  fondu: 0
+- id: n1-01-accueil
+  type: carton
+  surtitre: HELLO AND WELCOME
+  texte: All of Excel Level 1 in a single video
+  detail: Seven lessons · six worked exercises · one summary
+  voix: Hello and welcome to Actu-Basics! In this video, you'll follow all of Excel Level 1 in one go.
+    Then you'll practise with six fully worked exercises.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+    bulle: Welcome!
+    a_bulle: 0.6
+- id: n1-02-accroche
+  type: carton
+  surtitre: THE EXAM QUESTION
+  texte: You type 8 in a cell, then apply the Percentage format. What does Excel display?
+  detail: The answer is explained in the worked exercises at the end of the video.
+  voix: Let's start with an exam question. You type 8 in a cell, then apply the Percentage format.
+    What does Excel display? Keep your answer in mind. By the end of this video, you'll be able to explain it.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-determine
+    bulle: Your answer?
+    a_bulle: 1.0
+- id: n1-03-programme
+  type: carton
+  surtitre: WHAT'S AHEAD
+  texte: Seven lessons, then six worked exercises
+  detail: 1. The interface · 2. Workbook, worksheet, cell and range · 3. Entering and editing data · 4. Data types and
+    number formats · 5. Organizing a worksheet · 6. Cell references and your first calculation · 7. Saving, sharing
+    and printing
+  voix: Here's the plan for this video. First you'll discover the interface, then the workbook vocabulary, data entry, number formats and
+    how to organize a worksheet. Next come cell references with your first calculation, and finally saving and
+    printing. The example data is fictional. The chapters are in the description, so go at your own pace.
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+    bulle: Your own pace!
+    a_bulle: 1.0

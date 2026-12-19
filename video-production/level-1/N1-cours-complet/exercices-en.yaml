@@ -1,0 +1,724 @@
+# Level 1 full course — worked exercises, summary and closing (EN).
+# Placed after the seven validated lessons. Each problem is fully on screen before its solution (DEC-058);
+# the solution only fills in what is missing. Every number is checked in verifier.py.
+# Grids are labelled diagrams, never a fake Excel interface. Fictional data.
+# Mise en scène (accord de JG, 14/12/2026, inspirée du Parcours statistique) : John en enseignant, bandeaux, formule tapée,
+# références en couleur, recopie animée, calculs ligne par ligne, carte du résultat, tampon FAUX !, bruitages, transitions.
+langue: en
+nom_fichier: actu-basics-n1-full-course-exercises-en
+logo: ../brand/logo-dark-en.png
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+sequences:
+- id: ex-00-titre
+  type: chapitre
+  numero: 8
+  etapes: ['1', '2', '3', '4', '5', '6', '7', EX]
+  surtitre: FINAL STEP
+  titre: Worked exercises
+  detail: Six exercises, from warm-up to exam level
+  duree_min: 4
+  fondu: 0
+  son: jingle
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+- id: ex-00-methode
+  type: carton
+  surtitre: METHOD
+  texte: Read the problem, pause, work it out, then compare
+  detail: Six exercises, from warm-up to exam level. All data is fictional.
+  voix: Time for the worked exercises. There are six of them, from a warm-up to exam level. For each one, read the problem,
+    pause the video and work it out before you watch the solution.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-neutre
+- id: ex-01-enonce
+  type: carton
+  surtitre: EXERCISE 1 · WARM-UP · WORKBOOK, WORKSHEET, CELL AND RANGE
+  texte: How many columns, rows and cells are in the range B3:E8?
+  compte_a_rebours: true
+  voix: First exercise, to warm up. How many columns, rows and cells are in the range B3:E8? Pause the video and work it
+    out.
+  apres: 5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+- id: ex-01-correction
+  type: schema
+  colonnes: 6
+  lignes: 8
+  largeur_cellule: 150
+  hauteur_cellule: 48
+  barre_formule: false
+  etats:
+  - zone_nom: ''
+    note: Columns?  ·  Rows?  ·  Cells?
+  - a: mot:columns
+    selection: B3:E8
+    actif: B3
+    zone_nom: B3
+    note: Columns B to E  ·  rows 3 to 8
+  - a: mot:five
+    calcul: 'Columns: 5 − 2 + 1 = 4'
+  - a: mot:eight
+    calcul: 'Rows: 8 − 3 + 1 = 6'
+  - a: mot:watch
+    faux: true
+    note: 'Trap: 8 − 3 = 5 forgets the first row'
+  - a: mot:therefore
+    faux: false
+    note: Both ends included
+    resultat: 4 × 6 = 24 cells
+  voix: Here is the solution. The columns run from column B to column E. B is the second letter of the alphabet, and E is
+    the fifth. Five minus two plus one gives four columns. The rows run from row 3 to row 8. Eight minus three plus one
+    gives six rows. Watch out for the classic trap, because eight minus three only gives five, which forgets the first row.
+    The range therefore has four times six, or twenty-four cells.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCISE 1
+    titre: Solution · range B3:E8
+    couleur: or
+  fondu: 0.35
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-determine
+      a: mot:watch
+    - image: john-prof-pouce
+      a: mot:therefore
+    bulle: Count both ends!
+    a_bulle: mot:therefore
+- id: ex-02-enonce
+  type: carton
+  surtitre: EXERCISE 2 · DATA TYPES AND NUMBER FORMATS
+  texte: In B2, you type 0.08. In C2, you type 8. Then you apply the Percentage format to both cells. What does Excel display?
+  compte_a_rebours: true
+  voix: Second exercise, on number formats. In B2, you type 0.08. In C2, you type 8. Then you apply the Percentage format
+    to both cells. What does Excel display in each one? Pause the video and work it out.
+  apres: 5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+- id: ex-02-correction
+  type: schema
+  colonnes: 3
+  lignes: 2
+  largeur_cellule: 260
+  hauteur_cellule: 70
+  barre_formule: false
+  etats:
+  - zone_nom: ''
+    valeurs:
+      B1: Entry 1
+      C1: Entry 2
+      B2: '0.08'
+      C2: '8'
+    note: The Percentage format multiplies the display by 100
+  - a: mot:b2
+    actif: B2
+    zone_nom: B2
+    valeurs:
+      B1: Entry 1
+      C1: Entry 2
+      B2: 8%
+      C2: '8'
+    calcul: 'B2: 0.08 × 100 = 8   →   8%'
+  - a: mot:c2
+    actif: C2
+    zone_nom: C2
+    valeurs:
+      B1: Entry 1
+      C1: Entry 2
+      B2: 8%
+      C2: 800%
+    calcul: 'C2: 8 × 100 = 800   →   800%'
+  - a: mot:not
+    faux: true
+    note: Typing 8 does not give 8%
+  - a: mot:needed
+    faux: false
+    note: The stored value does not change
+    resultat: To display 8%, type 0.08
+  voix: Here is the solution. The Percentage format multiplies the display by one hundred, without changing the stored value.
+    In B2, zero point zero eight times one hundred gives eight. So Excel displays 8%. In C2, eight times one hundred gives
+    eight hundred. So Excel displays 800%, not 8%. To get 8%, you needed to type 0.08. That's the answer to the question
+    from the start of the video.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCISE 2
+    titre: Solution · Percentage format applied after typing
+    couleur: or
+  fondu: 0.35
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-determine
+      a: mot:not
+    - image: john-prof-pouce
+      a: mot:needed
+    bulle: Display ≠ value!
+    a_bulle: mot:needed
+- id: ex-03-enonce
+  type: schema
+  colonnes: 4
+  lignes: 5
+  largeur_cellule: 230
+  hauteur_cellule: 62
+  zone_nom: false
+  barre_formule: false
+  etats:
+  - valeurs:
+      A1: Date
+      B1: Branch
+      C1: Product
+      D1: Product
+      A2: 2026-01-05
+      B2: Brussels
+      C2: Binder
+      D2: '12'
+      A3: 2026-01-07
+      B3: Liège
+      C3: Pen
+      D3: '45'
+      A5: 2026-01-08
+      B5: Namur
+      C5: Notebook
+      D5: '28'
+    note: This table has two layout mistakes. Which ones?
+  voix: Third exercise, on organizing a worksheet. This table of fictional sales has two layout mistakes. Which ones are
+    they? Pause the video and work it out.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+  bandeau:
+    etiquette: EXERCISE 3
+    titre: Find the two layout mistakes
+    couleur: turquoise
+  fondu: 0.35
+- id: ex-03-correction
+  type: schema
+  colonnes: 4
+  lignes: 5
+  largeur_cellule: 230
+  hauteur_cellule: 62
+  zone_nom: false
+  barre_formule: false
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Date
+      B1: Branch
+      C1: Product
+      D1: Product
+      A2: 2026-01-05
+      B2: Brussels
+      C2: Binder
+      D2: '12'
+      A3: 2026-01-07
+      B3: Liège
+      C3: Pen
+      D3: '45'
+      A5: 2026-01-08
+      B5: Namur
+      C5: Notebook
+      D5: '28'
+    note: Mistake 1?  ·  Mistake 2?
+  - a: mot:first
+    actif: D1
+    note: 'Mistake 1: two “Product” headers'
+    faux: true
+  - a: mot:becomes
+    valeurs:
+      A1: Date
+      B1: Branch
+      C1: Product
+      D1: Quantity
+      A2: 2026-01-05
+      B2: Brussels
+      C2: Binder
+      D2: '12'
+      A3: 2026-01-07
+      B3: Liège
+      C3: Pen
+      D3: '45'
+      A5: 2026-01-08
+      B5: Namur
+      C5: Notebook
+      D5: '28'
+    note: 'Mistake 1 fixed: D1 becomes “Quantity”'
+    faux: false
+  - a: mot:second
+    actif: null
+    ligne: 4
+    note: 'Mistake 2: row 4 is empty in the middle of the data'
+    faux: true
+  - a: mot:delete
+    ligne: null
+    valeurs:
+      A1: Date
+      B1: Branch
+      C1: Product
+      D1: Quantity
+      A2: 2026-01-05
+      B2: Brussels
+      C2: Binder
+      D2: '12'
+      A3: 2026-01-07
+      B3: Liège
+      C3: Pen
+      D3: '45'
+      A4: 2026-01-08
+      B4: Namur
+      C4: Notebook
+      D4: '28'
+    selection: A1:D4
+    note: Unique headers, no empty row
+    faux: false
+    resultat: Continuous range A1:D4
+  voix: Here is the solution. The first mistake is that two columns share the same header, Product. Every header must be
+    unique, so the header of column D becomes Quantity. The second mistake is that row 4 is empty in the middle of the data.
+    An empty row splits the range in two, and sorting or filtering may skip the rows below it. So we delete the empty row.
+    The table is now one continuous range, from A1 to D4.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCISE 3
+    titre: Solution · two layout mistakes
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:delete
+    bulle: One continuous range!
+    a_bulle: mot:delete
+- id: ex-04-enonce
+  type: schema
+  colonnes: 4
+  lignes: 2
+  largeur_cellule: 250
+  hauteur_cellule: 70
+  etats:
+  - valeurs:
+      A1: Product
+      B1: Quantity
+      C1: Unit price
+      D1: Total
+      A2: Pen
+      B2: '6'
+      C2: €2.50
+    actif: D2
+    zone_nom: D2
+    formule: ''
+    note: Which formula goes in D2, and what total do you get?
+  voix: Fourth exercise, your first calculation. In B2, the quantity is 6. In C2, the unit price is €2.50. Which formula
+    should you enter in D2 to get the total, and what result do you get? Pause the video and work it out.
+  apres: 5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+  bandeau:
+    etiquette: EXERCISE 4
+    titre: Your first calculation
+    couleur: turquoise
+  fondu: 0.35
+- id: ex-04-correction
+  type: schema
+  colonnes: 4
+  lignes: 2
+  largeur_cellule: 250
+  hauteur_cellule: 70
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Product
+      B1: Quantity
+      C1: Unit price
+      D1: Total
+      A2: Pen
+      B2: '6'
+      C2: €2.50
+    actif: D2
+    zone_nom: D2
+    formule: ''
+    note: 'D2: formula?  ·  total?'
+  - a: mot:enter
+    formule: =B2*C2
+    taper: true
+    hl: formule
+    note: A formula starts with =
+  - a: mot:six
+    taper: false
+    hl: null
+    calcul: 6 × 2 = 12
+  - a: mot:zero
+    calcul: 6 × 0.50 = 3
+  - a: mot:twelve#2
+    calcul: 12 + 3 = 15
+  - a: mot:so
+    valeurs:
+      A1: Product
+      B1: Quantity
+      C1: Unit price
+      D1: Total
+      A2: Pen
+      B2: '6'
+      C2: €2.50
+      D2: €15.00
+    resultat: D2 = €15.00
+  voix: Here is the solution. A formula always starts with an equals sign. In D2, we enter =B2*C2. Let's check the result
+    by hand. Six times two is twelve. Six times zero point five zero is three. Twelve plus three is fifteen. So the total
+    is 15 euros. If you change the quantity in B2, the total updates by itself.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCISE 4
+    titre: Solution · first calculation
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:so
+    bulle: It updates by itself!
+    a_bulle: mot:so
+- id: ex-05-enonce
+  type: schema
+  colonnes: 6
+  lignes: 4
+  largeur_cellule: 190
+  hauteur_cellule: 62
+  etats:
+  - valeurs:
+      A1: Product
+      B1: Quantity
+      C1: Unit pr.
+      D1: Amount
+      E1: Rate
+      F1: 20%
+      A2: Pen
+      B2: '6'
+      C2: €2.50
+      A3: Notebook
+      B3: '8'
+      C3: €1.25
+      A4: Binder
+      B4: '3'
+      C4: €4.00
+    actif: D2
+    zone_nom: D2
+    formule: =B2*C2*(1+$F$1)
+    note: Copy D2 down to D4. Formulas in D3 and D4? Amounts in D2, D3, D4?
+  voix: Fifth exercise, at exam level. The fictional adjustment rate of 20% is in F1. In D2, we entered =B2*C2*(1+$F$1).
+    We copy this formula down to D4. Which formulas do we get in D3 and D4, and which amounts in D2, D3 and D4? Pause the
+    video and work it out.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+  bandeau:
+    etiquette: EXERCISE 5 · EXAM LEVEL
+    titre: Copying and absolute references
+    couleur: turquoise
+  fondu: 0.35
+- id: ex-05-correction
+  type: schema
+  colonnes: 6
+  lignes: 4
+  largeur_cellule: 190
+  hauteur_cellule: 62
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Product
+      B1: Quantity
+      C1: Unit pr.
+      D1: Amount
+      E1: Rate
+      F1: 20%
+      A2: Pen
+      B2: '6'
+      C2: €2.50
+      A3: Notebook
+      B3: '8'
+      C3: €1.25
+      A4: Binder
+      B4: '3'
+      C4: €4.00
+    actif: D2
+    zone_nom: D2
+    formule: =B2*C2*(1+$F$1)
+    calcul: 1 + 20% = 1.2
+  - a: mot:fifteen
+    valeurs:
+      A1: Product
+      B1: Quantity
+      C1: Unit pr.
+      D1: Amount
+      E1: Rate
+      F1: 20%
+      A2: Pen
+      B2: '6'
+      C2: €2.50
+      D2: €18.00
+      A3: Notebook
+      B3: '8'
+      C3: €1.25
+      A4: Binder
+      B4: '3'
+      C4: €4.00
+    calcul: 'D2: 6 × 2.50 = 15   then   15 × 1.2 = €18.00'
+  - a: mot:copying
+    recopie: D2:D4
+    note: When copied, B2 and C2 move down a row, $F$1 stays fixed
+  - a: mot:eight
+    actif: D3
+    zone_nom: D3
+    formule: =B3*C3*(1+$F$1)
+    valeurs:
+      A1: Product
+      B1: Quantity
+      C1: Unit pr.
+      D1: Amount
+      E1: Rate
+      F1: 20%
+      A2: Pen
+      B2: '6'
+      C2: €2.50
+      D2: €18.00
+      A3: Notebook
+      B3: '8'
+      C3: €1.25
+      D3: €12.00
+      A4: Binder
+      B4: '3'
+      C4: €4.00
+    recopie: null
+    calcul: 'D3: 8 × 1.25 = 10   then   10 × 1.2 = €12.00'
+    note: 'D3: =B3*C3*(1+$F$1)'
+  - a: mot:three
+    actif: D4
+    zone_nom: D4
+    formule: =B4*C4*(1+$F$1)
+    valeurs:
+      A1: Product
+      B1: Quantity
+      C1: Unit pr.
+      D1: Amount
+      E1: Rate
+      F1: 20%
+      A2: Pen
+      B2: '6'
+      C2: €2.50
+      D2: €18.00
+      A3: Notebook
+      B3: '8'
+      C3: €1.25
+      D3: €12.00
+      A4: Binder
+      B4: '3'
+      C4: €4.00
+      D4: €14.40
+    calcul: 'D4: 3 × 4 = 12   then   12 × 1.2 = €14.40'
+    note: 'D4: =B4*C4*(1+$F$1)'
+  - a: mot:without
+    actif: D3
+    zone_nom: D3
+    formule: =B3*C3*(1+F2)
+    hl: formule
+    valeurs:
+      A1: Product
+      B1: Quantity
+      C1: Unit pr.
+      D1: Amount
+      E1: Rate
+      F1: 20%
+      A2: Pen
+      B2: '6'
+      C2: €2.50
+      D2: €18.00
+      A3: Notebook
+      B3: '8'
+      C3: €1.25
+      D3: €10.00
+      A4: Binder
+      B4: '3'
+      C4: €4.00
+      D4: €14.40
+    faux: true
+    note: 'Without dollars: F2 is empty, D3 = €10.00 instead of €12.00'
+  - a: mot:protects
+    formule: =B3*C3*(1+$F$1)
+    hl: null
+    valeurs:
+      A1: Product
+      B1: Quantity
+      C1: Unit pr.
+      D1: Amount
+      E1: Rate
+      F1: 20%
+      A2: Pen
+      B2: '6'
+      C2: €2.50
+      D2: €18.00
+      A3: Notebook
+      B3: '8'
+      C3: €1.25
+      D3: €12.00
+      A4: Binder
+      B4: '3'
+      C4: €4.00
+      D4: €14.40
+    faux: false
+    note: With $F$1, the rate stays fixed
+    resultat: D2 = €18.00  ·  D3 = €12.00  ·  D4 = €14.40
+  voix: Here is the solution. One plus twenty percent is one point two. In D2, six times two point five zero is fifteen,
+    and fifteen times one point two is eighteen. So D2 is 18 euros. When copying down, the relative references move down
+    one row, but $F$1 stays fixed. In D3, we get =B3*C3*(1+$F$1). Eight times one point two five is ten, and ten times one
+    point two is twelve. So D3 is 12 euros. In D4, we get =B4*C4*(1+$F$1). Three times four is twelve, and twelve times
+    one point two is fourteen point four. So D4 is €14.40. Now for the common mistake. Without the dollar signs, D3 would
+    contain =B3*C3*(1+F2). Cell F2 is empty, so Excel counts it as zero, and D3 would show 10 euros instead of 12. The dollar
+    sign protects the rate cell.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCISE 5 · EXAM LEVEL
+    titre: Solution · copying and absolute references
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-determine
+      a: mot:without
+    - image: john-prof-pouce
+      a: mot:protects
+    bulle: The dollar locks it!
+    a_bulle: mot:protects
+- id: ex-06-enonce
+  type: carton
+  surtitre: EXERCISE 6 · SAVING, SHARING AND PRINTING
+  texte: Your workbook has two sheets, formulas and a VBA macro. Which format should you choose?
+  detail: 'Format: .xlsx, .xlsm or .csv? And which name: “final_final2” or “Sales_Tracking_2026-01_v01”?'
+  compte_a_rebours: true
+  voix: Sixth and last exercise. Your workbook contains two sheets, formulas and a VBA macro. Which format should you save
+    it in, .xlsx, .xlsm or .csv? And which of the two names on screen should you give it? Pause the video and work it out.
+  apres: 5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+- id: ex-06-correction
+  type: carton
+  surtitre: SOLUTION
+  texte: Format .xlsm, name Sales_Tracking_2026-01_v01.xlsm
+  detail: .xlsm keeps the macro · .xlsx would lose the macro · .csv would keep only one sheet, with no formulas or formatting
+    · the name gives project, period and version.
+  voix: Here is the solution. The right format is .xlsm, because it is the one that keeps the macro. The .xlsx format would
+    keep the sheets and formulas, but not the macro. CSV would keep only one sheet, with no formulas and no formatting.
+    For the name, choose the one that gives the project, the period and the version. Avoid names like final final two, which
+    say nothing.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+    bulle: Well done!
+    a_bulle: 1.0
+- id: ex-90-resume
+  type: carton
+  surtitre: LEVEL 1 SUMMARY
+  texte: What to remember
+  detail: A cell = a column + a row · count a range including both ends · stored value and display differ · unique headers,
+    no empty row · a formula starts with = · $F$1 stays fixed when copied · the save format depends on the content.
+  voix: Let's sum up what to remember. A cell is identified by its column and its row, and you count a range including both
+    ends. The stored value and its display are two different things. A clean table has unique headers and no empty row.
+    A formula starts with an equals sign, and the dollar sign locks a reference when you copy it. Finally, you choose the
+    save format according to what the workbook contains.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+  transition: pinceau
+- id: ex-91-action
+  type: carton
+  surtitre: YOUR TURN
+  texte: How many of the six exercises did you get right?
+  detail: Tell me in the comments · like · share the video · subscribe
+  voix: If this video helped you, like it, share it and subscribe. And tell me in the comments how many of the six exercises
+    you got right, and which one gave you the most trouble!
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-joie
+    bulle: Your score?
+    a_bulle: 1.0
+- id: ex-92-suite
+  type: carton
+  surtitre: WHAT'S NEXT
+  texte: 'Level 2: Essential formulas'
+  detail: Calculations, logic, references and common functions. Coming soon on the channel.
+  voix: Next up will be Level 2, Essential formulas. You'll discover calculations, logic and the common functions of Excel.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+- id: ex-93-merci
+  type: carton
+  surtitre: THANK YOU
+  texte: Well done, you've finished Level 1!
+  detail: Excel course · Actu-Basics
+  voix: Thank you for following all of Level 1 with me. Well done for your work, and see you very soon on Actu-Basics!
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+    bulle: See you soon!
+    a_bulle: 1.0
+- id: ex-99-fin
+  type: fin
+  texte: Thank you and see you soon!
+  lien: Actu-Basics Excel · Level 1 · Foundations
+  mentions:
+  - 'Microsoft Excel screenshots: Used with permission from Microsoft.'
+  duree_min: 6

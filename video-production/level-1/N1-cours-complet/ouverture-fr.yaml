@@ -1,0 +1,62 @@
+# Cours complet Niveau 1 — ouverture (FR). Placée avant les sept leçons validées (PR #53), qui restent inchangées.
+# Rendu : workflow compilation-niveau1.yml (voix Qwen3 en français, Chatterbox en anglais, DEC-077). Données des exemples fictives.
+langue: fr
+nom_fichier: actu-basics-n1-cours-complet-ouverture-fr
+logo: ../brand/logo-dark-fr.png
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+sequences:
+- id: n1-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · NIVEAU 1 · COURS COMPLET
+  titre: 'Excel, les fondations'
+  soustitre: Les 7 leçons du Niveau 1 et 6 exercices résolus
+  duree_min: 5
+  fondu: 0
+- id: n1-01-accueil
+  type: carton
+  surtitre: BONJOUR ET BIENVENUE
+  texte: Tout le Niveau 1 d'Excel en une seule vidéo
+  detail: Sept leçons · six exercices résolus · un résumé
+  voix: Bonjour et bienvenue sur Actu-Basics ! Dans cette vidéo, tu suis tout le Niveau 1 d'Excel d'un seul trait.
+    Ensuite, tu t'entraînes avec six exercices entièrement corrigés.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+    bulle: Bienvenue !
+    a_bulle: 0.6
+- id: n1-02-accroche
+  type: carton
+  surtitre: LA QUESTION D'EXAMEN
+  texte: Tu tapes 8 dans une cellule, puis tu appliques le format Pourcentage. Qu'affiche Excel ?
+  detail: La réponse est justifiée dans les exercices résolus, à la fin de la vidéo.
+  voix: Commençons par une question d'examen. Tu tapes 8 dans une cellule, puis tu appliques le format Pourcentage.
+    Qu'affiche alors Excel à l'écran ? Garde ta réponse en tête. À la fin de cette vidéo, tu sauras la justifier.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-determine
+    bulle: Ta réponse ?
+    a_bulle: 1.0
+- id: n1-03-programme
+  type: carton
+  surtitre: AU PROGRAMME
+  texte: Sept leçons, puis six exercices résolus
+  detail: 1. L'interface · 2. Classeur, feuille, cellule et plage · 3. Saisir et modifier · 4. Types de données et
+    formats · 5. Organiser une feuille · 6. Références et premier calcul · 7. Enregistrer, partager et imprimer
+  voix: Voici le programme de la vidéo. Tu découvriras d'abord l'interface, puis le vocabulaire du classeur, la saisie, les formats et
+    l'organisation d'une feuille. Viendront ensuite les références de cellules avec ton premier calcul, puis
+    l'enregistrement et l'impression. Les données des exemples sont fictives. Les chapitres sont dans la description,
+    alors avance à ton rythme.
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+    bulle: À ton rythme !
+    a_bulle: 1.0
