@@ -29,11 +29,14 @@ Le [plan initial évolutif](docs/curriculum/PLAN_INITIAL.md) présente la vision
 
 La [roadmap détaillée](docs/curriculum/ROADMAP.md) précise les contenus et projets envisagés. Le parcours et ses livrables restent évolutifs.
 
-## Priorité actuelle : finaliser le Niveau 1
+## État d'avancement (19/12/2026)
 
-Le Niveau 1 comporte sept leçons rédigées en français et en anglais. La priorité est désormais de compléter et vérifier les ressources, de revoir les leçons, de tester les classeurs, puis de construire le projet de synthèse et l'évaluation du niveau.
+- **Niveau 1 · Fondations** : sept leçons écrites (FR/EN), quiz, fiches, classeur et vidéo longue en ligne.
+- **Niveau 2 · Formules essentielles** : six leçons en vidéo (FR/EN), page `formules.html`, vidéo longue prévue le 22/12/2026.
+- **Niveau 3 · Analyse de données** : six leçons en vidéo (FR/EN) en cours de rendu, page `analyse.html`.
+- **Niveaux 4 à 6** : en préparation.
 
-Le Niveau 2 ne sera engagé qu'après le bilan et la validation du Niveau 1. Voir le [plan initial](docs/curriculum/PLAN_INITIAL.md) et le [parcours Fondations](courses/01-foundations/README.md).
+Les pages des niveaux 2 et suivants sont générées par `scripts/build_level_pages.py` à partir des textes des vidéos (`video-production/level-N/`) : le site et les vidéos disent la même chose. Pour intégrer une vidéo longue dès sa mise en ligne, renseigner son identifiant YouTube dans ce script puis le relancer. Les Shorts ne sont qu'un lien, dans la zone « Format court ».
 
 ## Langues et compatibilité
 
