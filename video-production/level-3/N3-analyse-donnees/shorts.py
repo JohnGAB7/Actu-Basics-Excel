@@ -153,8 +153,10 @@ def main():
             subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-ss", f"{d * 0.7:.2f}", "-i",
                             str(a.sortie / f"{nom}.mp4"), "-frames:v", "1", str(a.sortie / f"{nom}-controle.jpg")],
                            check=True, timeout=900)
-            jour = jour0 + dt.timedelta(days=k - 1)
-            date = f"{jour.day} {mois[jour.month - 1]} {jour.year}, {heure}"
+            # deux Shorts par jour (DEC-111) : le premier à la première heure, le second à la seconde
+            jour = jour0 + dt.timedelta(days=(k - 1) // 2)
+            h = heure[(k - 1) % 2] if isinstance(heure, list) else heure
+            date = f"{jour.day} {mois[jour.month - 1]} {jour.year}, {h}"
             if lg == "fr":
                 fiche += [f"## Short {k} ({date}) — {s['titre'][lg]}", "",
                           f"- Fichier : `{nom}.mp4` ({d + s1.FIN_S:.0f} s), sous-titres `{nom}.srt`",

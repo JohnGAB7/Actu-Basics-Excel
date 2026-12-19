@@ -9,7 +9,7 @@ fin:
   en: {titre: "The full Level 3 course", lien: "link in bio"}
 publication:          # deux Shorts par jour et par langue (DEC-111), à la suite des Shorts du Niveau 2 (fin le 30/12)
   premier_jour: 2026-12-31
-  heure: {fr: "11 h et 15 h", en: "20:00 and 22:00"}
+  heure: {fr: ["11 h", "15 h"], en: ["20:00", "22:00"]}   # dates proposées ; le fil Diffusion fixe la file réelle
 shorts:
 - partie: lecon-1
   nom: lecon-1
