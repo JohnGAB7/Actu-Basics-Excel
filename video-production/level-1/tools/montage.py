@@ -1404,8 +1404,19 @@ class Montage:
                     (0.85, 0.35, 0.25), (0.35, 0.60, 0.30), (0.50, 0.55, 0.62), (0.90, 0.75, 0.30)]
 
         def fmt(v):
-            e = f"{v:,.0f}".replace(",", "\u202f") if abs(v - round(v)) < 1e-9 else f"{v:.1f}".replace(".", "," if self.lang == "fr" else ".")
-            return f"{e}{unite}" if unite in ("%", " %") else (f"{e} {unite}" if unite else e)
+            # Écriture du pays : « 8 100 € » et « 45,8 % » en français, « €8,100 » et « 45.8% » en anglais.
+            fr = self.lang == "fr"
+            if abs(v - round(v)) < 1e-9:
+                e = f"{v:,.0f}".replace(",", "\u202f" if fr else ",")
+            else:
+                e = f"{v:.1f}".replace(".", "," if fr else ".")
+            if unite.strip() == "%":
+                return f"{e} %" if fr else f"{e}%"
+            if not unite:
+                return e
+            if not fr and unite in ("€", "$", "£"):
+                return f"{unite}{e}"
+            return f"{e} {unite}"
 
         genre = d.get("genre", "colonnes")
         if genre == "secteurs":
