@@ -1,0 +1,305 @@
+# Excel Niveau 3 — leçon 2 : les tableaux structurés (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+langue: fr
+nom_fichier: actu-basics-n3-lecon-2-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+sequences:
+- id: l2-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Un tableau structuré est une plage nommée qu'Excel gère comme un tout
+  points:
+  - {texte: "Ctrl+T, ou Insertion · Tableau", a: "mot:insertion"}
+  - {texte: "En-têtes avec filtres, lignes à bandes, un nom", a: "mot:bandes"}
+  - {texte: "Il s'agrandit dès qu'on ajoute une ligne juste dessous", a: "mot:dès"}
+  - {texte: "Références structurées : Ventes[Primes], [@Primes]", a: "mot:structurées"}
+  voix: Voici d'abord la définition. Un tableau structuré est une plage de données nommée, qu'Excel gère comme un tout. On
+    le crée avec Ctrl+T, ou avec le bouton Tableau de l'onglet Insertion. Il reçoit des titres avec filtres, des lignes à
+    bandes et un nom. Il s'agrandit tout seul dès qu'on ajoute une ligne juste en dessous. Et ses formules utilisent des
+    références structurées, qui désignent une colonne par son nom au lieu de ses cellules.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l2-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Une plage est une pile de feuilles, un tableau est un classeur à anneaux
+  points:
+  - {texte: "On ajoute une page, elle se range toute seule", a: "mot:page"}
+  - {texte: "Chaque intercalaire porte un nom : Primes, Région…", a: "mot:intercalaire"}
+  voix: En clair, une plage ordinaire est une pile de feuilles volantes. Un tableau structuré est un classeur à anneaux.
+    Quand tu ajoutes une page, elle se range toute seule au bon endroit. Et chaque intercalaire porte un nom, comme
+    Primes ou Région.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l2-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  barre_formule: false
+  etats:
+  - valeurs: &v0
+      A1: Conseiller
+      B1: Région
+      C1: Produit
+      D1: Primes
+      A2: Awa
+      B2: Nord
+      C2: Auto
+      D2: 3 600 €
+      A3: Bruno
+      B3: Sud
+      C3: Habitation
+      D3: 2 400 €
+      A4: Chloé
+      B4: Nord
+      C4: Santé
+      D4: 4 500 €
+      A5: Daniel
+      B5: Est
+      C5: Auto
+      D5: 1 800 €
+      A6: Emma
+      B6: Sud
+      C6: Auto
+      D6: 2 700 €
+      A7: Farid
+      B7: Est
+      C7: Santé
+      D7: 3 000 €
+    actif: A1
+    zone_nom: A1
+  - a: "mot:appuie"
+    selection: A1:D7
+    note: Ctrl+T · Mon tableau comporte des en-têtes
+  - a: "mot:transforme"
+    selection: null
+    tableau: {plage: "A1:D7", nom: Tableau1}
+    filtre: true
+  - a: "mot:ventes#2"
+    tableau: {plage: "A1:D7", nom: Ventes}
+    filtre: true
+    note: Création de tableau · Nom du tableau · Ventes
+    resultat: Le tableau s'appelle Ventes
+  voix: Voici un premier exemple. On clique dans la plage des ventes, puis on appuie sur Ctrl+T. Excel propose la plage
+    A1:D7, et on garde la case qui indique que le tableau a des en-têtes. Excel transforme la plage. Les titres prennent
+    une couleur foncée avec leurs filtres, et une ligne sur deux est colorée. Enfin, dans l'onglet Création de tableau,
+    on remplace le nom Tableau1 par Ventes, un nom qui dit ce que contient le tableau.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Créer le tableau Ventes
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:ventes#2"
+- id: l2-exemple-2
+  type: schema
+  colonnes: 5
+  lignes: 7
+  largeur_cellule: 200
+  hauteur_cellule: 52
+  etats:
+  - valeurs: &v2
+      <<: *v0
+      E1: Commission
+    tableau: {plage: "A1:E7", nom: Ventes}
+    filtre: true
+    actif: E2
+    zone_nom: E2
+    formule: ''
+  - a: "mot:écrit"
+    formule: =[@Primes]*5%
+    taper: true
+    hl: formule
+  - a: "mot:awa"
+    taper: false
+    hl: null
+    valeurs: {<<: *v2, E2: 180 €, E3: 120 €, E4: 225 €, E5: 90 €, E6: 135 €, E7: 150 €}
+    calcul: "Awa : 3 600 × 5 % = 180 €"
+  - a: "mot:chloé"
+    calcul: "Chloé : 4 500 × 5 % = 225 €"
+    note: Une seule saisie, toute la colonne est remplie
+  - a: "mot:total"
+    resultat: Commissions = 180 + 120 + 225 + 90 + 135 + 150 = 900 €
+  voix: Passons au deuxième exemple, la colonne calculée. On ajoute un titre Commission à droite du tableau, qui
+    s'agrandit aussitôt. En E2, on écrit =[@Primes]*5%. Le signe arobase signifie la prime de cette ligne. Dès qu'on
+    valide, Excel remplit toute la colonne, sans recopie. Pour Awa, trois mille six cents fois cinq pour cent font cent
+    quatre-vingts euros. Pour Chloé, quatre mille cinq cents fois cinq pour cent font deux cent vingt-cinq euros. Au
+    total, les six commissions font neuf cents euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Une colonne qui se calcule seule
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:total"
+- id: l2-exemple-3
+  type: schema
+  colonnes: 5
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 48
+  etats:
+  - valeurs: &v3
+      <<: *v0
+      E1: Total
+    tableau: {plage: "A1:D7", nom: Ventes}
+    filtre: true
+    actif: E2
+    zone_nom: E2
+    formule: ''
+  - a: "mot:écrit"
+    formule: =SOMME(Ventes[Primes])
+    taper: true
+    hl: formule
+  - a: "mot:dix-huit"
+    taper: false
+    hl: null
+    valeurs: {<<: *v3, E2: 18 000 €}
+    calcul: 3 600 + 2 400 + 4 500 + 1 800 + 2 700 + 3 000 = 18 000 €
+  - a: "mot:ajoute"
+    actif: A8
+    zone_nom: A8
+    tableau: {plage: "A1:D8", nom: Ventes}
+    valeurs: &v3b {<<: *v3, E2: 18 000 €, A8: Gaël, B8: Nord, C8: Habitation, D8: 2 000 €}
+    note: Le tableau s'agrandit jusqu'à la ligne 8
+  - a: "mot:vingt"
+    actif: E2
+    zone_nom: E2
+    formule: =SOMME(Ventes[Primes])
+    valeurs: {<<: *v3b, E2: 20 000 €}
+    calcul: 18 000 + 2 000 = 20 000 €
+    resultat: La formule n'a pas changé, le total si
+  voix: Voici le troisième exemple, la référence structurée. À côté du tableau, en E2, on écrit =SOMME(Ventes[Primes]). On
+    lit, la somme de la colonne Primes du tableau Ventes. Le résultat est dix-huit mille euros. On ajoute maintenant une
+    vente, juste sous le tableau, à la ligne huit. Gaël, dans le Nord, en habitation, pour deux mille euros. Le tableau
+    s'agrandit tout seul jusqu'à la ligne huit. Et sans toucher à la formule, le total passe à vingt mille euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Une formule qui suit le tableau
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:vingt"
+- id: l2-erreur
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 230
+  hauteur_cellule: 48
+  barre_formule: false
+  etats:
+  - valeurs: &ve
+      A1: Conseiller
+      B1: Région
+      C1: Produit
+      D1: Primes
+      A2: Awa
+      B2: Nord
+      C2: Auto
+      D2: 3 600 €
+      A3: Bruno
+      B3: Sud
+      C3: Habitation
+      D3: 2 400 €
+      A5: Chloé
+      B5: Nord
+      C5: Santé
+      D5: 4 500 €
+      A6: Daniel
+      B6: Est
+      C6: Auto
+      D6: 1 800 €
+      A7: Emma
+      B7: Sud
+      C7: Auto
+      D7: 2 700 €
+      A8: Farid
+      B8: Est
+      C8: Santé
+      D8: 3 000 €
+    actif: A1
+    zone_nom: A1
+    note: La ligne 4 est vide
+  - a: "mot:propose"
+    faux: true
+    selection: A1:D3
+    note: Excel s'arrête à la ligne vide
+    calcul: Quatre ventes sont oubliées
+  - a: "mot:supprime"
+    faux: false
+    selection: null
+    valeurs: *v0
+    tableau: {plage: "A1:D7", nom: Ventes}
+    filtre: true
+    note: Ligne vide supprimée, les six ventes sont dans le tableau
+    resultat: Aucune ligne vide dans les données
+  voix: >-
+    Voici maintenant l'erreur fréquente. Dans cette plage, la ligne quatre est restée vide. On clique en A1 et on appuie
+    sur Ctrl+T. Excel propose seulement la plage A1:D3, car il considère que les données s'arrêtent à la première ligne
+    vide. Les quatre ventes du dessous sont oubliées, et tous les totaux seront faux. La correction est simple. On
+    supprime d'abord la ligne vide, puis on crée le tableau. Les six ventes y sont alors.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: La ligne vide qui coupe la plage
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:supprime"
+    bulle: Pas de ligne vide !
+    a_bulle: "mot:supprime"
+- id: l2-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Ctrl+T transforme une plage en tableau qui se gère seul
+  points:
+  - {texte: "Donne-lui un nom qui dit ce qu'il contient", a: "mot:nom"}
+  - {texte: "Une formule saisie remplit toute la colonne", a: "mot:formule"}
+  - {texte: "Ventes[Primes] suit le tableau quand il grandit", a: "mot:grandit"}
+  voix: Retenons l'essentiel de cette leçon. Ctrl+T transforme une plage sans ligne vide en tableau structuré. Donne-lui un
+    nom qui dit ce qu'il contient. Une formule saisie dans une colonne la remplit en entier. Et une référence
+    structurée, comme Ventes Primes, suit le tableau quand il grandit.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

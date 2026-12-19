@@ -1,0 +1,115 @@
+# Excel Niveau 3 — cartes de chapitre (FR), placées avant chaque leçon (DEC-080 : pas de salutation ; aucun « : » ni « ; » dans la voix).
+langue: fr
+nom_fichier: actu-basics-n3-chapitres-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes: {}
+sequences:
+- id: ch-01
+  type: chapitre
+  numero: 1
+  etapes: &etapes ['1', '2', '3', '4', '5', '6', EX]
+  surtitre: CHAPITRE 1 SUR 6
+  titre: Trier et filtrer
+  detail: Ranger les lignes et n'afficher que l'utile
+  voix: Commençons par le premier chapitre, trier et filtrer. Avant d'analyser des données, il faut savoir les ranger et
+    n'afficher que les lignes utiles.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+- id: ch-02
+  type: chapitre
+  numero: 2
+  etapes: *etapes
+  surtitre: CHAPITRE 2 SUR 6
+  titre: Les tableaux structurés
+  detail: Une plage qui devient un vrai tableau
+  voix: Tu sais ranger et filtrer une plage. Deuxième chapitre, la transformer en tableau structuré, qui s'agrandit et se
+    calcule tout seul.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: ch-03
+  type: chapitre
+  numero: 3
+  etapes: *etapes
+  surtitre: CHAPITRE 3 SUR 6
+  titre: La mise en forme conditionnelle
+  detail: Des couleurs qui suivent une règle
+  voix: Ton tableau est prêt. Troisième chapitre, la mise en forme conditionnelle, pour que les couleurs signalent
+    toutes seules ce qui compte.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+- id: ch-04
+  type: chapitre
+  numero: 4
+  etapes: *etapes
+  surtitre: CHAPITRE 4 SUR 6
+  titre: La validation des données
+  detail: Empêcher les erreurs de saisie
+  voix: Des données bien présentées doivent d'abord être justes. Quatrième chapitre, la validation des données, qui
+    empêche les erreurs de saisie.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-determine
+- id: ch-05
+  type: chapitre
+  numero: 5
+  etapes: *etapes
+  surtitre: CHAPITRE 5 SUR 6
+  titre: Choisir le bon graphique
+  detail: Un graphique répond à une question
+  voix: Tes données sont justes et lisibles. Cinquième chapitre, les montrer avec le graphique qui répond vraiment à la
+    question posée.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-neutre
+- id: ch-06
+  type: chapitre
+  numero: 6
+  etapes: *etapes
+  surtitre: CHAPITRE 6 SUR 6
+  titre: Nettoyer et contrôler les données
+  detail: Espaces, doublons et nombres en texte
+  voix: Dernier chapitre avant les exercices, nettoyer et contrôler les données. Car un fichier reçu n'est presque jamais
+    propre du premier coup.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-livre

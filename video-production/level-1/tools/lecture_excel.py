@@ -73,9 +73,11 @@ REF = r"\$?[A-Z]{1,3}\$?\d{1,4}"
 
 FONCTIONS_DITES = {
     "fr": {"SOMME": "somme", "MOYENNE": "moyenne", "MIN": "min", "MAX": "max", "NB": "èn bé", "NBVAL": "èn bé val",
-           "SI": "si", "ET": "et", "OU": "ou", "SIERREUR": "si erreur", "NB.VIDE": "èn bé vide", "ARRONDI": "arrondi"},
+           "SI": "si", "ET": "et", "OU": "ou", "SIERREUR": "si erreur", "NB.VIDE": "èn bé vide", "ARRONDI": "arrondi",
+           "SOUS.TOTAL": "sous-total", "SUPPRESPACE": "supprime espace", "NB.SI": "èn bé si"},
     "en": {"SUM": "sum", "AVERAGE": "average", "MIN": "min", "MAX": "max", "COUNT": "count", "COUNTA": "count A",
-           "IF": "if", "AND": "and", "OR": "or", "IFERROR": "if error", "COUNTBLANK": "count blank", "ROUND": "round"},
+           "IF": "if", "AND": "and", "OR": "or", "IFERROR": "if error", "COUNTBLANK": "count blank", "ROUND": "round",
+           "SUBTOTAL": "subtotal", "TRIM": "trim", "COUNTIF": "count if"},
 }
 
 
@@ -94,8 +96,16 @@ def formule_fonctions(f: str, langue: str) -> str:
             ";": ", point-virgule," if fr else ", comma,", ",": ", point-virgule," if fr else ", comma,"}
     out = ["égal" if fr else "equals"]
     corps = f[1:]
-    jetons = re.findall(rf'"[^"]*"|{REF}:{REF}|{REF}|[A-Z][A-Z.]*(?=\()|\d+(?:[.,]\d+)?|>=|<=|<>|[=*+\-/^&%()<>;,]', corps)
+    jetons = re.findall(rf'"[^"]*"|[A-Za-zÀ-ÿ_]*\[@?[^\]]*\]|{REF}:{REF}|{REF}|[A-Z][A-Z.]*(?=\()|\d+(?:[.,]\d+)?|>=|<=|<>|[=*+\-/^&%()<>;,]', corps)
     for j in jetons:
+        if "[" in j:                              # références structurées d'un tableau (Niveau 3)
+            nom_t, col = j.split("[", 1)
+            col = col.rstrip("]")
+            if col.startswith("@"):
+                out.append(f"{col[1:]} de cette ligne" if fr else f"this row's {col[1:]}")
+            else:
+                out.append(f"{nom_t}, colonne {col}," if fr else f"{nom_t}, column {col},")
+            continue
         if j.startswith('"'):
             out.append((f"guillemets, {j[1:-1]}, guillemets" if j[1:-1] else "guillemets vides") if fr
                        else (f"quote, {j[1:-1]}, quote" if j[1:-1] else "empty quotes"))
@@ -120,7 +130,7 @@ def lire(texte: str, langue: str, lexique: dict | None = None) -> str:
     for ecrit, dit in ((lexique or {}).get(langue) or {}).items():
         t = re.sub(rf"(?<!\w){re.escape(ecrit)}(?!\w)", dit, t)
     # formules du Niveau 2 : fonctions (SOMME, SI…), séparateurs, comparaisons, texte entre guillemets, puissance
-    t = re.sub(r'(?<![\w])=(?=[A-Z]{2,}[A-Z.]*\(|[^\s]*[;"<>^&%]|[^\s]*[A-Z]{2,}[A-Z.]*\()[^\s]+?(?=[.,!?…]?(?:\s|$))',
+    t = re.sub(r'(?<![\w])=(?=[A-Z]{2,}[A-Z.]*\(|\[|[^\s]*[;"<>^&%\[]|[^\s]*[A-Z]{2,}[A-Z.]*\()[^\s]+?(?=[.,!?…]?(?:\s|$))',
                lambda m: formule_fonctions(m.group(0), langue), t)
     # noms de fonctions cités hors formule (« la fonction SOMME ») : dits comme un mot, jamais épelés
     for nom, dit in sorted(FONCTIONS_DITES[langue].items(), key=lambda x: -len(x[0])):

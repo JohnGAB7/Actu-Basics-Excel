@@ -1,0 +1,728 @@
+# Excel Niveau 3 — exercices gradués, projet de niveau, résumé et clôture (FR).
+# DEC-058 : énoncé complet à l'écran d'abord (colonnes de réponse vides), puis la correction ne complète que la partie
+# manquante. Tous les nombres sont recalculés dans verifier.py. Données fictives (entreprise fictive Actu-Basics Assurance).
+langue: fr
+nom_fichier: actu-basics-n3-exercices-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  graphique: GRAPHIQUE — tracé par Actu-Basics, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+sequences:
+- id: ex-00-titre
+  type: chapitre
+  numero: 7
+  etapes: ['1', '2', '3', '4', '5', '6', EX]
+  surtitre: DERNIÈRE ÉTAPE
+  titre: Exercices et projet de niveau
+  detail: Six exercices du plus simple au type examen, puis un projet complet
+  duree_min: 4
+  fondu: 0
+  son: jingle
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+- id: ex-00-methode
+  type: carton
+  surtitre: MÉTHODE
+  texte: Lis l'énoncé, mets pause, cherche, puis compare
+  detail: Six exercices gradués, puis le projet du Niveau 3. Toutes les données sont fictives.
+  voix: Place maintenant aux exercices. Il y en a six, du plus simple au type examen, puis un projet qui reprend tout le niveau.
+    Pour chacun, lis l'énoncé, mets la vidéo en pause et cherche avant de regarder la correction.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-neutre
+# ---------------------------------------------------------------- exercice 1 : tri
+- id: ex-01-enonce
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  barre_formule: false
+  etats:
+  - valeurs: &e1
+      A1: Conseiller
+      B1: Primes
+      D1: Après le tri
+      A2: Gaël
+      B2: 3 300 €
+      A3: Hana
+      B3: 2 100 €
+      A4: Ibrahim
+      B4: 4 200 €
+      A5: Jade
+      B5: 3 000 €
+      A6: Kofi
+      B6: 2 400 €
+      A7: Lou
+      B7: 1 800 €
+    zone_nom: B2
+    note: Tri du plus grand au plus petit. Qui est troisième ?
+  voix: Commençons par le premier exercice. On trie ce tableau selon les primes, du plus grand au plus petit. Dans quel
+    ordre apparaissent les conseillers, et qui arrive troisième ? Mets la vidéo en pause et cherche.
+  apres: 6
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 1
+    titre: Trier les primes
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: "mot:pause"
+- id: ex-01-correction
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  barre_formule: false
+  fondu: 0
+  etats:
+  - valeurs: *e1
+    zone_nom: D2
+  - a: "mot:forte"
+    valeurs: {<<: *e1, D2: Ibrahim, D3: Gaël}
+    calcul: 4 200 > 3 300
+  - a: "mot:jade"
+    valeurs: {<<: *e1, D2: Ibrahim, D3: Gaël, D4: Jade, D5: Kofi, D6: Hana, D7: Lou}
+    calcul: 3 000 > 2 400 > 2 100 > 1 800
+    selection: D4:D4
+  - a: "mot:troisième"
+    resultat: "Troisième : Jade, 3 000 €"
+  voix: Voici maintenant la correction. La plus forte prime est celle d'Ibrahim, quatre mille deux cents euros, puis celle de
+    Gaël, trois mille trois cents. Viennent ensuite Jade, Kofi, Hana, et enfin Lou, avec mille huit cents euros. La
+    troisième place revient donc à Jade, avec trois mille euros.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCICE 1
+    titre: Correction · la ligne entière bouge
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:troisième"
+# ---------------------------------------------------------------- exercice 2 : filtre et SOUS.TOTAL
+- id: ex-02-enonce
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 300
+  hauteur_cellule: 52
+  barre_formule: false
+  etats:
+  - valeurs: &e2
+      A1: Conseiller
+      B1: Produit
+      C1: Primes
+      A3: Hana
+      B3: Santé
+      C3: 2 100 €
+      A4: Ibrahim
+      B4: Santé
+      C4: 4 200 €
+      A7: Lou
+      B7: Santé
+      C7: 1 800 €
+      A8: =SOMME(C2:C7)
+      A9: =SOUS.TOTAL(109;C2:C7)
+    filtre: true
+    filtre_actif: [B]
+    lignes_affichees: [1, 3, 4, 7, 8, 9]
+    zone_nom: C8
+    note: "Masquées : Gaël 3 300 €, Jade 3 000 €, Kofi 2 400 €"
+  voix: Passons au deuxième exercice. Ce tableau de six ventes est filtré sur le produit Santé. Les trois ventes masquées
+    sont indiquées sous le tableau. Que renvoient =SOMME(C2:C7), puis =SOUS.TOTAL(109;C2:C7) ? Mets la vidéo en pause et
+    cherche.
+  apres: 6
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 2
+    titre: Un total sous filtre
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: "mot:pause"
+- id: ex-02-correction
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 300
+  hauteur_cellule: 52
+  barre_formule: false
+  fondu: 0
+  etats:
+  - valeurs: *e2
+    filtre: true
+    filtre_actif: [B]
+    lignes_affichees: [1, 3, 4, 7, 8, 9]
+    zone_nom: C8
+  - a: "mot:toutes"
+    actif: C8
+    valeurs: {<<: *e2, C8: 16 800 €}
+    calcul: 3 300 + 2 100 + 4 200 + 3 000 + 2 400 + 1 800 = 16 800 €
+  - a: "mot:visibles"
+    actif: C9
+    zone_nom: C9
+    valeurs: {<<: *e2, C8: 16 800 €, C9: 8 100 €}
+    calcul: 2 100 + 4 200 + 1 800 = 8 100 €
+  - a: "mot:vrai"
+    resultat: SOMME = 16 800 €  ·  SOUS.TOTAL = 8 100 €
+  voix: Voici maintenant la correction. SOMME additionne toutes les lignes, même masquées. Trois mille trois cents plus deux
+    mille cent plus quatre mille deux cents plus trois mille plus deux mille quatre cents plus mille huit cents font seize
+    mille huit cents euros. SOUS.TOTAL, avec le code 109, n'additionne que les lignes visibles. Deux mille cent plus quatre
+    mille deux cents plus mille huit cents font huit mille cent euros. C'est le vrai total de la santé.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCICE 2
+    titre: Correction · masquée n'est pas supprimée
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:vrai"
+# ---------------------------------------------------------------- exercice 3 : mise en forme conditionnelle
+- id: ex-03-enonce
+  type: schema
+  colonnes: 2
+  lignes: 7
+  largeur_cellule: 300
+  hauteur_cellule: 52
+  barre_formule: false
+  etats:
+  - valeurs: &e3
+      A1: Conseiller
+      B1: Primes
+      A2: Gaël
+      B2: 3 300 €
+      A3: Hana
+      B3: 2 100 €
+      A4: Ibrahim
+      B4: 4 200 €
+      A5: Jade
+      B5: 3 000 €
+      A6: Kofi
+      B6: 2 400 €
+      A7: Lou
+      B7: 1 800 €
+    selection: B2:B7
+    zone_nom: B2
+    note: "Règle : Supérieur à 3 000, en vert. Combien de cellules vertes ?"
+  voix: Voici le troisième exercice. On applique à la plage B2:B7 la règle Supérieur à trois mille, en vert. Combien de
+    cellules passent en vert, et lesquelles ? Mets la vidéo en pause et cherche.
+  apres: 6
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 3
+    titre: Mise en forme conditionnelle
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: "mot:pause"
+- id: ex-03-correction
+  type: schema
+  colonnes: 2
+  lignes: 7
+  largeur_cellule: 300
+  hauteur_cellule: 52
+  barre_formule: false
+  fondu: 0
+  etats:
+  - valeurs: *e3
+    zone_nom: B2
+  - a: "mot:gaël"
+    remplissages: {B2: vert, B4: vert}
+    calcul: 3 300 > 3 000 et 4 200 > 3 000
+  - a: "mot:jade"
+    faux: true
+    note: "Jade : 3 000 > 3 000 est FAUX"
+  - a: "mot:deux"
+    faux: false
+    resultat: 2 cellules vertes · Gaël et Ibrahim
+  voix: Voici maintenant la correction. Les primes de Gaël et d'Ibrahim dépassent trois mille, elles passent en vert. Le piège
+    est Jade. Trois mille n'est pas strictement supérieur à trois mille, donc sa cellule reste blanche. Il y a donc deux
+    cellules vertes.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCICE 3
+    titre: Correction · la frontière
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-determine
+      a: "mot:jade"
+    - image: john-prof-pouce
+      a: "mot:deux"
+# ---------------------------------------------------------------- exercice 4 : choisir le graphique
+- id: ex-04-enonce
+  type: carton
+  surtitre: EXERCICE 4 · LE BON GRAPHIQUE
+  texte: Quel graphique pour chaque question ?
+  points:
+  - {texte: "1.  Les primes des quatre régions", a: 0.6}
+  - {texte: "2.  Le nombre de contrats sur les douze mois", a: 0.9}
+  - {texte: "3.  La part de chaque produit dans le total", a: 1.2}
+  - {texte: "4.  Le chiffre d'affaires de quinze produits", a: 1.5}
+  compte_a_rebours: true
+  voix: Passons au quatrième exercice. Pour chacune des quatre questions à l'écran, quel type de graphique choisis-tu, et
+    pourquoi ? Mets la vidéo en pause et cherche.
+  apres: 8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: "mot:pause"
+- id: ex-04-correction
+  type: carton
+  surtitre: CORRECTION
+  texte: La question choisit le graphique
+  points:
+  - {texte: "1.  Colonnes · on compare quatre catégories", a: "mot:première"}
+  - {texte: "2.  Courbe · une évolution dans le temps", a: "mot:deuxième"}
+  - {texte: "3.  Secteurs · des parts qui font 100 %", a: "mot:troisième"}
+  - {texte: "4.  Barres, pas secteurs · quinze parts sont illisibles", a: "mot:quatrième", gras: true}
+  voix: >-
+    Voici maintenant la correction. La première question compare quatre régions, on choisit donc des colonnes. La deuxième
+    suit les contrats au fil des mois, c'est une évolution, donc une courbe. La troisième demande la part de chaque
+    produit dans un total, ce sont des secteurs. La quatrième est le piège. Quinze parts rendraient des secteurs
+    illisibles, alors on choisit des barres, rangées de la plus grande à la plus petite.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+    bulle: Bien joué !
+    a_bulle: "mot:quatrième"
+# ---------------------------------------------------------------- exercice 5 : règle par formule (type examen)
+- id: ex-05-enonce
+  type: schema
+  colonnes: 3
+  lignes: 7
+  largeur_cellule: 280
+  hauteur_cellule: 52
+  etats:
+  - valeurs: &e5
+      A1: Conseiller
+      B1: Région
+      C1: Primes
+      A2: Gaël
+      B2: Nord
+      C2: 3 300 €
+      A3: Hana
+      B3: Sud
+      C3: 2 100 €
+      A4: Ibrahim
+      B4: Nord
+      C4: 4 200 €
+      A5: Jade
+      B5: Est
+      C5: 3 000 €
+      A6: Kofi
+      B6: Sud
+      C6: 2 400 €
+      A7: Lou
+      B7: Est
+      C7: 1 800 €
+    selection: A2:C7
+    zone_nom: A2
+    formule: =$C2>=3000
+    note: Quelles cellules sont vertes ? Et si on écrit =C2>=3000 ?
+  voix: Voici le cinquième exercice, de type examen. On applique à la plage A2:C7 une règle par formule, =$C2>=3000, en vert.
+    Quelles cellules passent en vert ? Et que se passe-t-il si l'on oublie le dollar ? Mets la vidéo en pause et cherche.
+  apres: 8
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 5 · TYPE EXAMEN
+    titre: Une règle pour des lignes entières
+    couleur: orange
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: "mot:pause"
+- id: ex-05-correction
+  type: schema
+  colonnes: 3
+  lignes: 7
+  largeur_cellule: 280
+  hauteur_cellule: 52
+  fondu: 0
+  etats:
+  - valeurs: *e5
+    zone_nom: A2
+    formule: =$C2>=3000
+  - a: "mot:gaël"
+    remplissages: {A2:C2: vert, A4:C4: vert, A5:C5: vert}
+    calcul: 3 300 ≥ 3 000 · 4 200 ≥ 3 000 · 3 000 ≥ 3 000
+  - a: "mot:neuf"
+    resultat: 3 lignes entières · 9 cellules
+  - a: "mot:oublie"
+    formule: =C2>=3000
+    remplissages: {A2: vert, A4: vert, A5: vert}
+    faux: true
+    note: "En B2, la règle devient =D2>=3000 : D2 est vide"
+    resultat: 3 lignes entières · 9 cellules
+  - a: "mot:seules"
+    faux: false
+    resultat: Sans dollar · seulement A2, A4 et A5
+  voix: Voici maintenant la correction. Avec le dollar, chaque cellule teste la prime de sa ligne, en colonne C. Les lignes de
+    Gaël, d'Ibrahim et de Jade passent en vert, car leurs primes sont supérieures ou égales à trois mille. Jade est
+    incluse, car la règle dit supérieur ou égal. Cela fait trois lignes entières, soit neuf cellules. Si l'on oublie le
+    dollar, la règle se décale vers la droite. En B2, elle teste D2, qui est vide. Seules les cellules A2, A4 et A5
+    restent vertes.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCICE 5 · TYPE EXAMEN
+    titre: Correction · le dollar bloque la colonne
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-determine
+      a: "mot:oublie"
+    - image: john-prof-pouce
+      a: "mot:seules"
+# ---------------------------------------------------------------- exercice 6 : nettoyage (type examen)
+- id: ex-06-enonce
+  type: schema
+  colonnes: 5
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 54
+  barre_formule: false
+  etats:
+  - valeurs: &e6
+      A1: Conseiller
+      B1: Primes
+      C1: Formule
+      D1: Avant
+      E1: Après
+      A2: Gaël
+      B2: '3300'
+      A3: ·Hana·
+      B3: "'2100"
+      A4: Ibrahim
+      B4: '4200'
+      A5: Gaël
+      B5: '3300'
+      A6: Jade
+      B6: '3000'
+      C2: =NB(B2:B6)
+      C3: =SOMME(B2:B6)
+    zone_nom: D2
+    note: "B3 est du texte, A3 a des espaces, la ligne 5 répète la ligne 2"
+  voix: Voici le sixième et dernier exercice, de type examen. Dans ce fichier reçu, la prime de Hana est stockée comme du
+    texte, son nom porte des espaces, et la ligne cinq répète la ligne deux. Que renvoient NB et SOMME sur B2:B6 avant le
+    nettoyage, puis après ? Mets la vidéo en pause et cherche.
+  apres: 8
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 6 · TYPE EXAMEN
+    titre: Compter avant et après le nettoyage
+    couleur: orange
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: "mot:pause"
+- id: ex-06-correction
+  type: schema
+  colonnes: 5
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 54
+  barre_formule: false
+  fondu: 0
+  etats:
+  - valeurs: *e6
+    zone_nom: D2
+  - a: "mot:quatre"
+    valeurs: {<<: *e6, D2: '4', D3: '13800'}
+    calcul: "Avant : 3 300 + 4 200 + 3 300 + 3 000 = 13 800"
+  - a: "mot:nettoie"
+    valeurs: {<<: *e6, A3: Hana, B3: '2100', A5: Jade, B5: '3000', A6: null, B6: null, C2: =NB(B2:B5), C3: =SOMME(B2:B5),
+      D2: '4', D3: '13800'}
+    note: SUPPRESPACE, conversion en nombre, puis suppression du doublon
+  - a: "mot:douze"
+    valeurs: {<<: *e6, A3: Hana, B3: '2100', A5: Jade, B5: '3000', A6: null, B6: null, C2: =NB(B2:B5), C3: =SOMME(B2:B5),
+      D2: '4', D3: '13800', E2: '4', E3: '12600'}
+    calcul: "Après : 3 300 + 2 100 + 4 200 + 3 000 = 12 600"
+  - a: "mot:raisons"
+    resultat: NB = 4 avant et après, pour deux raisons différentes
+  voix: Voici maintenant la correction. Avant le nettoyage, NB renvoie quatre, car le texte de Hana n'est pas compté, mais le
+    doublon de Gaël l'est. SOMME additionne trois mille trois cents, quatre mille deux cents, encore trois mille trois
+    cents, et trois mille, soit treize mille huit cents. On nettoie ensuite, avec SUPPRESPACE, la conversion en nombre,
+    puis la suppression du doublon. NB renvoie encore quatre, et SOMME donne douze mille six cents. NB vaut quatre dans
+    les deux cas, mais pour deux raisons différentes.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCICE 6 · TYPE EXAMEN
+    titre: Correction · un même 4, deux histoires
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:raisons"
+# ---------------------------------------------------------------- projet de niveau
+- id: ex-07-projet-enonce
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  barre_formule: false
+  etats:
+  - valeurs: &p0
+      A1: Conseiller
+      B1: Région
+      C1: Produit
+      D1: Primes
+      A2: Gaël
+      B2: Nord
+      C2: Auto
+      D2: 3 300 €
+      A3: Hana
+      B3: Sud
+      C3: Santé
+      D3: 2 100 €
+      A4: Ibrahim
+      B4: Nord
+      C4: Santé
+      D4: 4 200 €
+      A5: Jade
+      B5: Est
+      C5: Auto
+      D5: 3 000 €
+      A6: Kofi
+      B6: Sud
+      C6: Habitation
+      D6: 2 400 €
+      A7: Lou
+      B7: Est
+      C7: Santé
+      D7: 1 800 €
+    zone_nom: A1
+    note: "1. Tableau Ventes · 2. Tri décroissant · 3. Vert si ≥ 3 000 · 4. Graphique par région"
+  voix: Voici enfin le projet du Niveau 3. À partir de ce tableau brut, il y a quatre étapes. Un, transformer la plage en
+    tableau nommé Ventes. Deux, trier selon les primes, de la plus forte à la plus faible. Trois, colorer en vert les
+    primes supérieures ou égales à trois mille. Quatre, calculer le total de chaque région, et choisir le graphique qui
+    les compare. Mets la vidéo en pause, et fais tout le projet.
+  apres: 10
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: PROJET DU NIVEAU 3
+    titre: Du tableau brut au graphique
+    couleur: orange
+  perso:
+    image: john-prof-invite
+    bulle: À toi !
+    a_bulle: "mot:pause"
+- id: ex-07-projet-correction
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  barre_formule: false
+  fondu: 0
+  etats:
+  - valeurs: *p0
+    zone_nom: A1
+  - a: "mot:nomme"
+    tableau: {plage: "A1:D7", nom: Ventes}
+    filtre: true
+  - a: "mot:trie"
+    tableau: {plage: "A1:D7", nom: Ventes}
+    filtre: true
+    valeurs: &p1
+      A1: Conseiller
+      B1: Région
+      C1: Produit
+      D1: Primes
+      A2: Ibrahim
+      B2: Nord
+      C2: Santé
+      D2: 4 200 €
+      A3: Gaël
+      B3: Nord
+      C3: Auto
+      D3: 3 300 €
+      A4: Jade
+      B4: Est
+      C4: Auto
+      D4: 3 000 €
+      A5: Kofi
+      B5: Sud
+      C5: Habitation
+      D5: 2 400 €
+      A6: Hana
+      B6: Sud
+      C6: Santé
+      D6: 2 100 €
+      A7: Lou
+      B7: Est
+      C7: Santé
+      D7: 1 800 €
+    calcul: 4 200 > 3 300 > 3 000 > 2 400 > 2 100 > 1 800
+  - a: "mot:vert"
+    remplissages: {D2: vert, D3: vert, D4: vert}
+    calcul: Jade est incluse, car 3 000 ≥ 3 000
+  - a: "mot:nord"
+    calcul: "Nord 3 300 + 4 200 = 7 500 · Est 3 000 + 1 800 = 4 800 · Sud 2 100 + 2 400 = 4 500"
+  voix: Voici maintenant la correction. On clique dans la plage, on appuie sur Ctrl+T, et on nomme le tableau Ventes. On trie
+    ensuite la colonne Primes du plus grand au plus petit. Ibrahim passe en tête, avec quatre mille deux cents euros. La
+    règle Supérieur ou égal à trois mille colore en vert les trois premières primes, Jade comprise. Enfin, on additionne
+    chaque région. Le Nord fait trois mille trois cents plus quatre mille deux cents, soit sept mille cinq cents. L'Est
+    fait quatre mille huit cents, et le Sud quatre mille cinq cents.
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: PROJET DU NIVEAU 3
+    titre: Correction · le tableau
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:vert"
+- id: ex-08-projet-graphique
+  type: graphique
+  genre: colonnes
+  categories: [Nord, Est, Sud]
+  valeurs: [7500, 4800, 4500]
+  unite: €
+  axe_max: 9000
+  pas: 1000
+  titre_graphique: Primes par région (€)
+  trace_a: "mot:colonnes"
+  duree_trace: 2.0
+  surligne: [{index: 0, a: "mot:nord"}]
+  notes:
+  - {texte: "7 500 + 4 800 + 4 500 = 16 800 €", a: "mot:total"}
+  resultat: {texte: "Le Nord mène avec 7 500 €", a: "mot:mène"}
+  voix: Pour comparer trois régions, on choisit des colonnes, qui partent de zéro. Le Nord domine nettement. Le total des
+    trois régions fait seize mille huit cents euros, comme la somme du tableau. Le contrôle est bon, et le Nord mène avec
+    sept mille cinq cents euros.
+  apres: 2.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: PROJET DU NIVEAU 3
+    titre: Correction · le graphique
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:mène"
+    bulle: Projet réussi !
+    a_bulle: "mot:mène"
+# ---------------------------------------------------------------- clôture (DEC-057, DEC-029, résumé)
+- id: ex-90-resume
+  type: carton
+  surtitre: RÉSUMÉ DU NIVEAU 3
+  texte: Ce qu'il faut retenir
+  points:
+  - {texte: "Trier : une seule cellule cliquée · sous filtre, SOUS.TOTAL(109 ; …)", a: "mot:trier"}
+  - {texte: "Ctrl+T : un tableau nommé qui grandit et se calcule seul", a: "mot:tableau"}
+  - {texte: "Couleurs par règle · validation à la saisie", a: "mot:couleurs"}
+  - {texte: "Colonnes, courbe ou secteurs selon la question", a: "mot:question"}
+  - {texte: "Nettoyer, puis contrôler avec NB et SOMME", a: "mot:nettoyer"}
+  voix: Résumons le Niveau 3. Pour trier, on clique sur une seule cellule, et sous un filtre, on additionne avec
+    SOUS.TOTAL et le code 109. Ctrl+T crée un tableau nommé, qui grandit et se calcule tout seul. La mise en forme
+    conditionnelle pose les couleurs par une règle, et la validation bloque les erreurs à la saisie. Le graphique se
+    choisit selon la question posée. Enfin, il faut nettoyer les données, puis contrôler avec NB et SOMME.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre
+- id: ex-91-action
+  type: carton
+  surtitre: À TOI DE JOUER
+  texte: Quel graphique utilises-tu le plus souvent ?
+  detail: Réponds en commentaire · clique sur j'aime · partage la vidéo · abonne-toi
+  voix: Si cette vidéo t'a aidé, clique sur j'aime, partage-la et abonne-toi. Et dis-moi en commentaire combien d'exercices
+    tu as réussis sur six, et quel graphique tu utilises le plus souvent !
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-joie
+    bulle: Ton score ?
+    a_bulle: 1.0
+- id: ex-92-suite
+  type: carton
+  surtitre: LA SUITE
+  texte: 'Niveau 4 : Fonctions avancées'
+  detail: RECHERCHEX, INDEX et EQUIV, SOMME.SI.ENS, NB.SI.ENS, textes et dates. Bientôt sur la chaîne.
+  voix: La suite, ce sera le Niveau 4, les fonctions avancées. Tu y apprendras à rechercher une valeur dans un autre
+    tableau, et à faire des sommes et des comptages selon plusieurs conditions.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+- id: ex-93-merci
+  type: carton
+  surtitre: MERCI
+  texte: Bravo, tu as terminé le Niveau 3 !
+  detail: Parcours Excel · Actu-Basics
+  voix: Merci d'avoir suivi tout le Niveau 3. Bravo pour ton travail, et à très bientôt sur Actu-Basics !
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+    bulle: À bientôt !
+    a_bulle: 1.0
+- id: ex-99-fin
+  type: fin
+  texte: Merci et à bientôt !
+  lien: Actu-Basics Excel · Niveau 3 · Analyse de données
+  mentions:
+  - 'Données fictives · Actu-Basics Assurance est une entreprise fictive'
+  duree_min: 6

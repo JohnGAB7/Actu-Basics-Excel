@@ -1,0 +1,237 @@
+# Excel Niveau 3 — leçon 4 : la validation des données (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+langue: fr
+nom_fichier: actu-basics-n3-lecon-4-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+sequences:
+- id: l4-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: La validation des données limite ce qu'on peut saisir dans une cellule
+  points:
+  - {texte: "Données · Validation des données", a: "mot:validation#2"}
+  - {texte: "Autoriser : nombre entier, décimal, liste, date…", a: "mot:autoriser"}
+  - {texte: "Une saisie hors règle est refusée par un message d'erreur", a: "mot:refusée"}
+  - {texte: "Une liste devient un menu déroulant", a: "mot:déroulant"}
+  voix: Voici d'abord la définition. La validation des données limite ce qu'on peut saisir dans une cellule. On l'ouvre
+    avec le bouton Validation des données, dans l'onglet Données. Dans la case Autoriser, on choisit le type permis, un
+    nombre entier, un nombre décimal, une liste ou une date. Une saisie qui ne respecte pas la règle est refusée par un
+    message d'erreur. Et une liste se transforme en menu déroulant.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l4-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Un portier à l'entrée de la cellule
+  points:
+  - {texte: "Il vérifie chaque saisie avant de la laisser entrer", a: "mot:vérifie"}
+  - {texte: "Mieux vaut bloquer une erreur que la chercher ensuite", a: "mot:bloquer"}
+  voix: En clair, c'est un portier à l'entrée de la cellule. Il vérifie chaque saisie avant de la laisser entrer. Il vaut
+    toujours mieux bloquer une erreur à la saisie que la chercher plus tard dans mille lignes.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l4-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 230
+  hauteur_cellule: 48
+  barre_formule: false
+  etats:
+  - valeurs: &v0
+      A1: Conseiller
+      B1: Région
+      C1: Produit
+      D1: Primes
+      A2: Awa
+      B2: Nord
+      C2: Auto
+      D2: 3 600 €
+      A3: Bruno
+      B3: Sud
+      C3: Habitation
+      D3: 2 400 €
+      A4: Chloé
+      B4: Nord
+      C4: Santé
+      D4: 4 500 €
+      A5: Daniel
+      B5: Est
+      C5: Auto
+      D5: 1 800 €
+      A6: Emma
+      B6: Sud
+      C6: Auto
+      D6: 2 700 €
+      A7: Farid
+      B7: Est
+      C7: Santé
+      D7: 3 000 €
+      A8: Gaël
+      B8: Nord
+    selection: C2:C8
+    zone_nom: C2
+  - a: "mot:source"
+    note: "Autoriser · Liste · Source · Auto;Habitation;Santé"
+  - a: "mot:clique"
+    selection: null
+    actif: C8
+    zone_nom: C8
+    deroulant: {cellule: C8, choix: [Auto, Habitation, Santé], ouvert: false}
+  - a: "mot:ouvre"
+    deroulant: {cellule: C8, choix: [Auto, Habitation, Santé], ouvert: true, choisi: 1}
+  - a: "mot:imposée"
+    deroulant: {cellule: C8, choix: [Auto, Habitation, Santé], ouvert: false}
+    valeurs: {<<: *v0, C8: Habitation}
+    resultat: Trois produits possibles, jamais une faute de frappe
+  voix: Voici un premier exemple, la liste déroulante. On sélectionne la colonne Produit, de C2 à C8. Dans la validation, on
+    choisit Liste, et on tape la source, Auto, Habitation et Santé, séparés par des points-virgules. Quand on clique
+    ensuite en C8, une flèche apparaît à droite de la cellule. On ouvre le menu, et on choisit Habitation. Personne ne
+    peut plus écrire Habitations ou Santée, car l'orthographe est imposée par la liste.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Une liste déroulante pour le produit
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:imposée"
+- id: l4-exemple-2
+  type: schema
+  colonnes: 3
+  lignes: 5
+  largeur_cellule: 260
+  hauteur_cellule: 58
+  barre_formule: false
+  etats:
+  - valeurs: &v2
+      A1: Conseiller
+      B1: Contrats
+      A2: Awa
+      B2: '12'
+      A3: Bruno
+      B3: '8'
+      A4: Chloé
+      B4: '15'
+      A5: Daniel
+    selection: B2:B5
+    zone_nom: B2
+    note: "Autoriser · Nombre entier · entre 0 et 50"
+  - a: "mot:tape"
+    selection: null
+    actif: B5
+    zone_nom: B5
+    valeurs: {<<: *v2, B5: '120'}
+  - a: "mot:refuse"
+    valeurs: {<<: *v2, B5: '120'}
+    alerte: {titre: Valeur non valide, texte: "Cette valeur ne correspond pas aux restrictions de validation des données."}
+  - a: "mot:recommence"
+    alerte: null
+    valeurs: {<<: *v2, B5: '6'}
+    calcul: "0 ≤ 6 ≤ 50 : saisie acceptée"
+    resultat: La faute de frappe n'est jamais entrée
+  voix: Passons au deuxième exemple, un nombre limité. Un conseiller signe au plus cinquante contrats par mois dans cette
+    entreprise fictive. On sélectionne la colonne des contrats, et on autorise un nombre entier compris entre zéro et
+    cinquante. En B5, on tape cent vingt, au lieu de douze. Excel refuse la valeur, avec un message d'erreur. On
+    recommence et on tape six. Six est bien compris entre zéro et cinquante, alors la saisie est acceptée.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Un nombre entre 0 et 50
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-determine
+      a: "mot:refuse"
+    - image: john-prof-pouce
+      a: "mot:recommence"
+- id: l4-erreur
+  type: schema
+  colonnes: 3
+  lignes: 5
+  largeur_cellule: 260
+  hauteur_cellule: 58
+  barre_formule: false
+  etats:
+  - valeurs: &ve
+      A1: Conseiller
+      B1: Contrats
+      A2: Awa
+      B2: '12'
+      A3: Bruno
+      B3: '80'
+      A4: Chloé
+      B4: '15'
+      A5: Daniel
+      B5: '6'
+    note: B3 contenait déjà 80 avant la règle
+  - a: "mot:aucun"
+    faux: true
+    note: La règle ne vérifie que les nouvelles saisies
+  - a: "mot:entourer"
+    faux: false
+    remplissages: {B3: rouge}
+    note: "Données · Validation · Entourer les données non valides"
+  - a: "mot:corrige"
+    remplissages: {}
+    valeurs: {<<: *ve, B3: '8'}
+    resultat: Toujours contrôler les données déjà présentes
+  voix: >-
+    Voici maintenant l'erreur fréquente. La cellule B3 contenait déjà quatre-vingts avant qu'on crée la règle. Excel
+    n'affiche aucun message, car la validation ne vérifie que les nouvelles saisies. Une valeur collée depuis un autre
+    fichier peut aussi passer. Pour les retrouver, on choisit Entourer les données non valides, dans le menu de la
+    validation. Excel signale alors B3, et on corrige la valeur en huit.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Les valeurs déjà présentes
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:entourer"
+    bulle: Vérifie l'existant !
+    a_bulle: "mot:entourer"
+- id: l4-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: La validation bloque les erreurs à la saisie
+  points:
+  - {texte: "Une liste impose l'orthographe des catégories", a: "mot:impose"}
+  - {texte: "Nombre entier, décimal ou date : fixe les bornes", a: "mot:bornes"}
+  - {texte: "Les valeurs déjà présentes ne sont pas vérifiées", a: "mot:présentes"}
+  voix: Retenons l'essentiel de cette leçon. La validation des données bloque les erreurs au moment de la saisie. Une liste
+    impose l'orthographe des catégories. Pour un nombre ou une date, fixe les bornes permises. Mais les valeurs déjà
+    présentes ne sont pas vérifiées, alors entoure les données non valides.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

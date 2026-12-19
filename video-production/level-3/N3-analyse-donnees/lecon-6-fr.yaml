@@ -1,0 +1,273 @@
+# Excel Niveau 3 — leçon 6 : nettoyer et contrôler les données (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+langue: fr
+nom_fichier: actu-basics-n3-lecon-6-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+sequences:
+- id: l6-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Des données propres, c'est une ligne par vente et une information par colonne, au même format
+  points:
+  - {texte: "=SUPPRESPACE(texte) retire les espaces en trop", a: "mot:retire"}
+  - {texte: "Données · Supprimer les doublons", a: "mot:doublons"}
+  - {texte: "Un nombre stocké en texte doit être converti", a: "mot:converti"}
+  - {texte: "Contrôle : compter et additionner avant et après", a: "mot:contrôle"}
+  voix: Voici d'abord la définition. Des données propres ont une ligne par enregistrement, une seule information par
+    colonne, et le même format dans toute la colonne. Trois outils les nettoient. La fonction SUPPRESPACE retire les
+    espaces en trop. Le bouton Supprimer les doublons, dans l'onglet Données, efface les lignes répétées. Et un nombre
+    stocké comme du texte doit être converti en nombre. Enfin, on fait toujours un contrôle, en comptant et en
+    additionnant avant et après le nettoyage.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l6-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: On lave les légumes avant de cuisiner
+  points:
+  - {texte: "Trier, filtrer et tracer des graphiques sur des données sales donne des résultats faux", a: "mot:sales"}
+  - {texte: "Le nettoyage se fait d'abord, et se vérifie", a: "mot:vérifie"}
+  voix: En clair, on lave les légumes avant de cuisiner. Trier, filtrer ou tracer un graphique sur des données sales donne
+    des résultats faux. Le nettoyage se fait donc d'abord, et il se vérifie toujours.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l6-exemple-1
+  type: schema
+  colonnes: 2
+  lignes: 4
+  largeur_cellule: 330
+  hauteur_cellule: 60
+  etats:
+  - valeurs: &v1
+      A1: Saisi
+      B1: Nettoyé
+      A2: ··Awa
+      A3: Bruno···
+      A4: Chloé·Martin···
+    actif: B2
+    zone_nom: B2
+    formule: ''
+    note: "· = un espace : les espaces sont invisibles dans Excel"
+  - a: "mot:écrit"
+    formule: =SUPPRESPACE(A2)
+    taper: true
+    hl: formule
+  - a: "mot:début"
+    taper: false
+    hl: null
+    valeurs: {<<: *v1, B2: Awa}
+    calcul: "« ··Awa » : 5 caractères  →  « Awa » : 3"
+  - a: "mot:recopie"
+    recopie: B2:B4
+    valeurs: {<<: *v1, B2: Awa, B3: Bruno, B4: Chloé·Martin}
+    calcul: L'espace entre deux mots est gardé
+  - a: "mot:différents"
+    recopie: null
+    resultat: « Awa » et « ··Awa » sont deux textes différents
+  voix: Voici un premier exemple. Des noms ont été copiés depuis un autre logiciel, avec des espaces invisibles. Sur
+    l'écran, chaque point représente un espace. En B2, on écrit =SUPPRESPACE(A2). Les deux espaces du début
+    disparaissent, et Awa passe de cinq caractères à trois. On recopie la formule vers le bas. Les espaces de la fin
+    disparaissent aussi, mais l'espace entre deux mots est gardé. C'est important, car pour un filtre ou un tri, Awa avec
+    ou sans espaces sont deux textes différents.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Retirer les espaces invisibles
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:différents"
+- id: l6-exemple-2
+  type: schema
+  colonnes: 3
+  lignes: 8
+  largeur_cellule: 260
+  hauteur_cellule: 48
+  barre_formule: false
+  etats:
+  - valeurs: &v2
+      A1: Conseiller
+      B1: Produit
+      C1: Primes
+      A2: Awa
+      B2: Auto
+      C2: 3 600 €
+      A3: Bruno
+      B3: Habitation
+      C3: 2 400 €
+      A4: Bruno
+      B4: Habitation
+      C4: 2 400 €
+      A5: Chloé
+      B5: Santé
+      C5: 4 500 €
+      A6: Daniel
+      B6: Auto
+      C6: 1 800 €
+      A7: Emma
+      B7: Auto
+      C7: 2 700 €
+      A8: Farid
+      B8: Santé
+      C8: 3 000 €
+    zone_nom: A1
+    note: "Avant : 7 lignes, 20 400 €"
+  - a: "mot:deux#2"
+    remplissages: {A3:C3: jaune, A4:C4: jaune}
+    note: La ligne 4 répète exactement la ligne 3
+  - a: "mot:clique"
+    selection: A1:C8
+    note: Données · Supprimer les doublons · toutes les colonnes cochées
+  - a: "mot:supprimée"
+    selection: null
+    remplissages: {}
+    valeurs:
+      A1: Conseiller
+      B1: Produit
+      C1: Primes
+      A2: Awa
+      B2: Auto
+      C2: 3 600 €
+      A3: Bruno
+      B3: Habitation
+      C3: 2 400 €
+      A4: Chloé
+      B4: Santé
+      C4: 4 500 €
+      A5: Daniel
+      B5: Auto
+      C5: 1 800 €
+      A6: Emma
+      B6: Auto
+      C6: 2 700 €
+      A7: Farid
+      B7: Santé
+      C7: 3 000 €
+    note: 1 valeur en double supprimée, 6 valeurs uniques conservées
+  - a: "mot:contrôle"
+    note: "Après : 6 lignes, 18 000 €"
+    calcul: 20 400 − 18 000 = 2 400 €, la vente de Bruno comptée deux fois
+    resultat: Le total est enfin juste
+  voix: Passons au deuxième exemple. La vente de Bruno a été saisie deux fois. Avant le nettoyage, on compte sept lignes et
+    vingt mille quatre cents euros de primes. Les deux lignes de Bruno sont identiques, colonne par colonne. On clique
+    dans la plage, puis sur Supprimer les doublons, dans l'onglet Données, en gardant toutes les colonnes cochées. Excel
+    annonce qu'une valeur en double a été supprimée. Faisons maintenant le contrôle. Il reste six lignes et dix-huit mille euros.
+    La différence, deux mille quatre cents euros, est bien la vente de Bruno comptée deux fois.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Supprimer une vente en double
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:contrôle"
+- id: l6-erreur
+  type: schema
+  colonnes: 3
+  lignes: 8
+  largeur_cellule: 260
+  hauteur_cellule: 48
+  etats:
+  - valeurs: &ve
+      A1: Conseiller
+      B1: Produit
+      C1: Primes
+      A2: Awa
+      B2: Auto
+      C2: '3600'
+      A3: Bruno
+      B3: Habitation
+      C3: '2400'
+      A4: Chloé
+      B4: Santé
+      C4: '4500'
+      A5: Daniel
+      B5: Auto
+      C5: '1800'
+      A6: Emma
+      B6: Auto
+      C6: "'2700"
+      A7: Farid
+      B7: Santé
+      C7: '3000'
+      A8: Total
+      C8: '15300'
+    actif: C8
+    zone_nom: C8
+    formule: =SOMME(C2:C7)
+  - a: "mot:manque"
+    faux: true
+    calcul: 18 000 − 15 300 = 2 700, la prime d'Emma
+  - a: "mot:nb"
+    faux: false
+    formule: =NB(C2:C7)
+    valeurs: {<<: *ve, C8: '5'}
+    calcul: "5 nombres sur 6 lignes : un nombre est du texte"
+    note: C6 est aligné à gauche, comme un texte
+  - a: "mot:convertir"
+    formule: =SOMME(C2:C7)
+    valeurs: {<<: *ve, C6: '2700', C8: '18000'}
+    calcul: 3 600 + 2 400 + 4 500 + 1 800 + 2 700 + 3 000 = 18 000
+    note: Convertir en nombre
+    resultat: NB = 6 lignes, le contrôle est bon
+  voix: >-
+    Voici maintenant l'erreur fréquente. Sous les primes, =SOMME(C2:C7) affiche quinze mille trois cents. Il manque deux
+    mille sept cents euros, la prime d'Emma. Pour comprendre, on contrôle avec =NB(C2:C7), qui compte les nombres. Le
+    résultat est cinq, alors qu'il y a six lignes. La prime d'Emma est un nombre stocké comme du texte. On le repère
+    aussi, car il est aligné à gauche. Avec le bouton d'alerte, on choisit Convertir en nombre. La somme passe à dix-huit
+    mille, et NB compte bien six nombres.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Le nombre stocké en texte
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:convertir"
+    bulle: Compte avec NB !
+    a_bulle: "mot:nb"
+- id: l6-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Nettoyer d'abord, puis contrôler
+  points:
+  - {texte: "SUPPRESPACE retire les espaces du début, de la fin et doublés", a: "mot:espaces"}
+  - {texte: "Supprimer les doublons, puis recompter les lignes", a: "mot:recompte"}
+  - {texte: "NB plus petit que le nombre de lignes : un nombre est du texte", a: "mot:nb"}
+  voix: Retenons l'essentiel de cette leçon. On nettoie d'abord, puis on contrôle. SUPPRESPACE retire les espaces du début,
+    de la fin, et ceux qui sont doublés. Après avoir supprimé les doublons, on recompte les lignes et on vérifie le
+    total. Et si NB renvoie moins que le nombre de lignes, un nombre est stocké comme du texte.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

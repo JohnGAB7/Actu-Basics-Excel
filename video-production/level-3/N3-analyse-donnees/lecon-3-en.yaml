@@ -1,0 +1,250 @@
+# Excel Level 3 — lesson 3: conditional formatting (EN). Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n3-lesson-3-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Rule (formula)
+  faux: WRONG!
+  tableau: Table
+sequences:
+- id: l3-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: Conditional formatting colours a cell when a rule is true
+  points:
+  - {texte: "Home · Conditional Formatting", a: "mot:home"}
+  - {texte: "The rule is tested on every cell of the range", a: "mot:every"}
+  - {texte: "It is recalculated whenever a value changes", a: "mot:recalculated"}
+  - {texte: "A formula rule can colour a whole row", a: "mot:row"}
+  voix: Let's start with the definition. Conditional formatting applies a colour to a cell when a rule is true. You find
+    it on the Home tab. The rule is tested on every cell of the chosen range, and it is recalculated whenever a value
+    changes. Finally, a rule written as a formula can colour a whole row.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l3-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: A highlighter that works on its own
+  points:
+  - {texte: "You give the rule once", a: "mot:rule"}
+  - {texte: "Excel highlights, and updates at every entry", a: "mot:highlights"}
+  voix: In plain words, it is a highlighter that works on its own. You give it the rule only once. After that, Excel
+    highlights the right cells, and it updates the colours at every new entry.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l3-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  barre_formule: false
+  etats:
+  - valeurs: &v0
+      A1: Advisor
+      B1: Region
+      C1: Product
+      D1: Premiums
+      A2: Awa
+      B2: North
+      C2: Car
+      D2: €3,600
+      A3: Bruno
+      B3: South
+      C3: Home
+      D3: €2,400
+      A4: Chloé
+      B4: North
+      C4: Health
+      D4: €4,500
+      A5: Daniel
+      B5: East
+      C5: Car
+      D5: €1,800
+      A6: Emma
+      B6: South
+      C6: Car
+      D6: €2,700
+      A7: Farid
+      B7: East
+      C7: Health
+      D7: €3,000
+    selection: D2:D7
+    zone_nom: D2
+  - a: "mot:choose"
+    note: "Highlight Cells Rules · Greater Than · 3,000 · green"
+  - a: "mot:turn"
+    selection: null
+    remplissages: {D2: vert, D4: vert}
+    calcul: "3,600 > 3,000 and 4,500 > 3,000: TRUE"
+  - a: "mot:farid"
+    calcul: "3,000 > 3,000: FALSE, so no colour"
+    resultat: 2 premiums in green
+  voix: Here is a first example. We select the premiums column, from D2 to D7. In Conditional Formatting, we choose
+    Highlight Cells Rules, then Greater Than. We type three thousand, and we pick green. The premiums of Awa and Chloé
+    turn green, because they are above three thousand. Watch the case of Farid. Three thousand is not strictly greater
+    than three thousand, so his cell stays white.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: Premiums above €3,000
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:farid"
+- id: l3-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  barre_formule: false
+  etats:
+  - valeurs: *v0
+    remplissages: {D2: vert, D4: vert}
+    actif: D6
+    zone_nom: D6
+  - a: "mot:correct"
+    valeurs: {<<: *v0, D6: '€3,200'}
+    remplissages: {D2: vert, D4: vert, D6: vert}
+    calcul: "3,200 > 3,000: the cell turns green"
+  - a: "mot:less"
+    actif: null
+    selection: D2:D7
+    note: "Second rule · Less Than · 2,000 · red"
+  - a: "mot:daniel"
+    selection: null
+    remplissages: {D2: vert, D4: vert, D6: vert, D5: rouge}
+    calcul: "1,800 < 2,000: red"
+    resultat: Two rules on the same range
+  voix: Let's move to the second example. We correct the premium of Emma, which goes from two thousand seven hundred to
+    three thousand two hundred euros. Without doing anything else, her cell turns green, because the rule is
+    recalculated. We then add a second rule on the same range, Less Than two thousand, in red. The premium of Daniel, one
+    thousand eight hundred euros, turns red. So one range can carry several rules.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: Colours that update themselves
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:daniel"
+- id: l3-exemple-3
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  etats:
+  - valeurs: *v0
+    selection: A2:D7
+    zone_nom: A2
+    formule: ''
+  - a: "mot:type"
+    formule: =$D2>=3000
+    taper: true
+    hl: formule
+  - a: "mot:tests"
+    taper: false
+    hl: null
+    selection: null
+    remplissages: {A2:D2: vert, A4:D4: vert, A7:D7: vert}
+    calcul: "Row 2: 3,600 ≥ 3,000, the whole row in green"
+  - a: "mot:farid"
+    calcul: "Row 7: 3,000 ≥ 3,000 is TRUE"
+    resultat: 3 rows in green · Awa, Chloé, Farid
+  voix: Here is the third example, a formula rule to colour whole rows. We select the whole table, from A2 to D7, then
+    choose New Rule, and Use a formula. We then type the rule =$D2>=3000. The dollar locks column D, and the row stays
+    free. So for every cell of row two, Excel tests the premium of Awa. Three thousand six hundred is greater than or
+    equal to three thousand, so the whole row turns green. This time, Farid is green too, because the rule says greater
+    than or equal to.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: Colouring the whole row
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:farid"
+- id: l3-erreur
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  etats:
+  - valeurs: *v0
+    selection: A2:D7
+    zone_nom: A2
+    formule: =D2>=3000
+  - a: "mot:only"
+    selection: null
+    faux: true
+    remplissages: {A2: vert, A4: vert, A7: vert}
+    note: "In B2, the rule becomes =E2>=3000: E2 is empty"
+  - a: "mot:put"
+    faux: false
+    formule: =$D2>=3000
+    remplissages: {A2:D2: vert, A4:D4: vert, A7:D7: vert}
+    note: $D locks the column, the row stays free
+    resultat: "Whole row: $ before the letter"
+  voix: >-
+    Now here is the common mistake, the missing dollar. On the same range, we type the rule =D2>=3000. Only column A gets
+    coloured! Excel writes the rule for cell A2, then shifts it like a copied formula. In B2, it becomes =E2>=3000, and
+    cell E2 is empty. We put the dollar back before the letter D. The column stays fixed, and whole rows are coloured.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: The rule without a dollar
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:put"
+    bulle: $ before the D!
+    a_bulle: "mot:put"
+- id: l3-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: The colour follows the rule, at every entry
+  points:
+  - {texte: "Greater Than excludes the boundary, ≥ includes it", a: "mot:boundary"}
+  - {texte: "Several rules can apply to the same range", a: "mot:several"}
+  - {texte: "Whole row: formula =$D2>=… with the dollar", a: "mot:dollar"}
+  voix: Let's keep the essentials of this lesson. Conditional formatting colours cells by a rule, recalculated at every
+    entry. Greater Than excludes the boundary, while greater than or equal to includes it. Several rules can apply to the
+    same range. And to colour a whole row, write a formula with the dollar before the column letter.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

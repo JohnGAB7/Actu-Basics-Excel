@@ -1,0 +1,195 @@
+# Excel Niveau 3 — leçon 5 : choisir le bon graphique (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Les graphiques sont tracés par le moteur (type « graphique »), jamais des captures d'Excel.
+langue: fr
+nom_fichier: actu-basics-n3-lecon-5-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  graphique: GRAPHIQUE — tracé par Actu-Basics, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+sequences:
+- id: l5-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Un graphique répond à une question
+  points:
+  - {texte: "Comparer des catégories : colonnes ou barres", a: "mot:comparer"}
+  - {texte: "Suivre une évolution dans le temps : courbe", a: "mot:évolution"}
+  - {texte: "Montrer la part d'un tout : secteurs, avec peu de parts", a: "mot:part"}
+  - {texte: "Insertion · Graphiques recommandés", a: "mot:recommandés"}
+  voix: Voici d'abord la définition. Un graphique est une image des données qui répond à une question précise. Pour
+    comparer des catégories, on choisit des colonnes ou des barres. Pour suivre une évolution dans le temps, on choisit
+    une courbe. Et pour montrer la part de chaque élément dans un tout, on choisit des secteurs, avec peu de parts. Le
+    bouton Graphiques recommandés, dans l'onglet Insertion, propose des choix à partir des données sélectionnées.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l5-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: D'abord la question, ensuite le graphique
+  points:
+  - {texte: "Qui vend le plus ? Des colonnes", a: "mot:plus"}
+  - {texte: "Est-ce que ça monte ? Une courbe", a: "mot:monte"}
+  - {texte: "Quelle part du total ? Des secteurs", a: "mot:total"}
+  voix: En clair, choisis toujours la question avant le graphique. Qui vend le plus ? On choisit des colonnes. Est-ce que
+    ça monte avec le temps ? On choisit une courbe. Quelle part du total pour chacun ? On choisit des secteurs.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l5-exemple-1
+  type: graphique
+  genre: colonnes
+  categories: [Nord, Sud, Est]
+  valeurs: [8100, 5100, 4800]
+  unite: €
+  axe_max: 9000
+  pas: 1000
+  titre_graphique: Primes par région (€)
+  trace_a: "mot:additionne"
+  duree_trace: 2.0
+  surligne: [{index: 0, a: "mot:nord#2"}]
+  notes:
+  - {texte: "Nord = 3 600 + 4 500 = 8 100 €", a: "mot:nord"}
+  resultat: {texte: "Le Nord vend le plus", a: "mot:devant"}
+  voix: Voici un premier exemple. On veut comparer les primes des trois régions. On additionne d'abord les primes de chaque
+    région. Le Nord fait trois mille six cents plus quatre mille cinq cents, soit huit mille cent euros. Le Sud fait
+    cinq mille cent euros, et l'Est quatre mille huit cents. Pour comparer des catégories, on insère des colonnes. Une
+    colonne par région, et la hauteur se lit tout de suite. Le Nord passe nettement devant.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Comparer les régions
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:devant"
+- id: l5-exemple-2
+  type: graphique
+  genre: courbe
+  categories: [Janv., Févr., Mars, Avr., Mai, Juin]
+  valeurs: [12000, 13500, 12800, 15200, 16000, 17500]
+  unite: €
+  axe_max: 20000
+  pas: 5000
+  titre_graphique: Primes mensuelles (€)
+  trace_a: "mot:courbe"
+  duree_trace: 3.0
+  surligne: [{index: 2, a: "mot:mars"}]
+  notes:
+  - {texte: "17 500 − 12 000 = 5 500 €", a: "mot:hausse"}
+  - {texte: "5 500 ÷ 12 000 ≈ 0,458", a: "mot:divise"}
+  resultat: {texte: "+45,8 % en six mois", a: "mot:quarante-cinq"}
+  voix: Passons au deuxième exemple, les primes mensuelles de janvier à juin. La question est de savoir si l'activité
+    progresse. On choisit donc une courbe. Elle monte presque partout, avec un petit creux en mars. Entre janvier et
+    juin, la hausse vaut dix-sept mille cinq cents moins douze mille, soit cinq mille cinq cents euros. On divise par la
+    valeur de départ, douze mille, et on obtient environ quarante-cinq virgule huit pour cent de hausse.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Suivre une évolution
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:quarante-cinq"
+- id: l5-exemple-3
+  type: graphique
+  genre: secteurs
+  categories: [Auto, Habitation, Santé]
+  valeurs: [8100, 2400, 7500]
+  titre_graphique: Part de chaque produit dans les primes
+  trace_a: "mot:secteurs"
+  duree_trace: 2.4
+  surligne: [{index: 0, a: "mot:quarante-cinq"}]
+  notes:
+  - {texte: "Auto = 8 100 ÷ 18 000 = 45 %", a: "mot:quarante-cinq"}
+  - {texte: "45 + 13,3 + 41,7 = 100 %", a: "mot:bien"}
+  resultat: {texte: "Les parts d'un tout font 100 %", a: "mot:forment"}
+  voix: Voici le troisième exemple. Quelle part du total représente chaque produit ? Le total des primes vaut dix-huit mille
+    euros. On choisit des secteurs, car il n'y a que trois parts. L'auto rapporte huit mille cent euros. Pour l'auto, huit
+    mille cent divisé par dix-huit mille donne quarante-cinq pour cent. L'habitation fait treize virgule trois pour cent,
+    et la santé quarante et un virgule sept pour cent. Les trois parts font bien cent pour cent, car elles forment un tout.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Montrer les parts d'un total
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:forment"
+- id: l5-erreur
+  type: graphique
+  genre: colonnes
+  categories: [Nord, Sud, Est]
+  valeurs: [8100, 5100, 4800]
+  unite: €
+  axe_min: 4500
+  axe_max: 9000
+  pas: 1000
+  titre_graphique: Primes par région (€)
+  trace_a: 0.4
+  duree_trace: 1.5
+  faux_a: "mot:douze"
+  corrige_a: "mot:remet"
+  notes:
+  - {texte: "Nord ÷ Est = 8 100 ÷ 4 800 ≈ 1,7", a: "mot:réalité"}
+  resultat: {texte: "Des colonnes partent toujours de 0", a: "mot:remet"}
+  voix: >-
+    Voici maintenant l'erreur fréquente, l'axe tronqué. Ici, l'axe vertical commence à quatre mille cinq cents euros, et
+    non à zéro. La colonne du Nord paraît alors douze fois plus haute que celle de l'Est. En réalité, huit mille cent
+    divisé par quatre mille huit cents donne environ un virgule sept. On remet donc le début de l'axe à zéro. Les
+    hauteurs redeviennent honnêtes.
+  apres: 1.8
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: L'axe qui ne part pas de zéro
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:remet"
+    bulle: Axe à zéro !
+    a_bulle: "mot:remet"
+- id: l5-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: La question choisit le graphique
+  points:
+  - {texte: "Comparer : colonnes · Évolution : courbe · Parts : secteurs", a: "mot:comparer"}
+  - {texte: "Secteurs seulement si les parts font un tout, et sont peu nombreuses", a: "mot:peu"}
+  - {texte: "L'axe des colonnes commence à zéro", a: "mot:commence"}
+  voix: Retenons l'essentiel de cette leçon. C'est la question qui choisit le graphique. Pour comparer, des colonnes. Pour
+    une évolution, une courbe. Pour des parts, des secteurs, seulement si elles forment un tout et sont peu nombreuses.
+    Et l'axe des colonnes commence toujours à zéro.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

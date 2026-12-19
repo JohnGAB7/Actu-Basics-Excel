@@ -1,0 +1,395 @@
+# Excel Niveau 3 — leçon 1 : trier et filtrer (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+langue: fr
+nom_fichier: actu-basics-n3-lecon-1-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+sequences:
+- id: l1-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Trier, c'est réordonner les lignes
+  points:
+  - {texte: "Selon une colonne, en ordre croissant ou décroissant", a: "mot:croissant"}
+  - {texte: "Chaque ligne bouge en entier : ses cellules restent ensemble", a: "mot:entier"}
+  - {texte: "Filtrer, c'est masquer les lignes qui ne respectent pas un critère", a: "mot:masquer"}
+  - {texte: "Onglet Données · Trier · Filtrer", a: "mot:commandes"}
+  voix: Voici d'abord la définition. Trier, c'est réordonner les lignes d'une plage selon une colonne, en ordre croissant
+    ou décroissant. Chaque ligne bouge en entier, et ses cellules restent ensemble. Filtrer, c'est masquer
+    temporairement les lignes qui ne respectent pas un critère. Rien n'est jamais supprimé. Les deux commandes se trouvent dans
+    l'onglet Données.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l1-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Trier range, filtrer cache
+  points:
+  - {texte: "Trier, c'est ranger les fiches d'un classeur dans un autre ordre", a: "mot:ranger"}
+  - {texte: "Filtrer, c'est poser un cache sur les fiches inutiles", a: "mot:cache"}
+  voix: En clair, trier, c'est ranger les fiches d'un classeur dans un autre ordre, sans en perdre aucune. Filtrer, c'est
+    poser un cache sur les fiches dont tu n'as pas besoin. Quand tu enlèves le cache, toutes les fiches sont encore là.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l1-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  barre_formule: false
+  etats:
+  - valeurs: &v0
+      A1: Conseiller
+      B1: Région
+      C1: Produit
+      D1: Primes
+      A2: Awa
+      B2: Nord
+      C2: Auto
+      D2: 3 600 €
+      A3: Bruno
+      B3: Sud
+      C3: Habitation
+      D3: 2 400 €
+      A4: Chloé
+      B4: Nord
+      C4: Santé
+      D4: 4 500 €
+      A5: Daniel
+      B5: Est
+      C5: Auto
+      D5: 1 800 €
+      A6: Emma
+      B6: Sud
+      C6: Auto
+      D6: 2 700 €
+      A7: Farid
+      B7: Est
+      C7: Santé
+      D7: 3 000 €
+    actif: D2
+    zone_nom: D2
+  - a: "mot:clique"
+    colonne: D
+    note: Données · Trier du plus grand au plus petit
+  - a: "mot:remontent"
+    colonne: null
+    valeurs: &v1
+      A1: Conseiller
+      B1: Région
+      C1: Produit
+      D1: Primes
+      A2: Chloé
+      B2: Nord
+      C2: Santé
+      D2: 4 500 €
+      A3: Awa
+      B3: Nord
+      C3: Auto
+      D3: 3 600 €
+      A4: Farid
+      B4: Est
+      C4: Santé
+      D4: 3 000 €
+      A5: Emma
+      B5: Sud
+      C5: Auto
+      D5: 2 700 €
+      A6: Bruno
+      B6: Sud
+      C6: Habitation
+      D6: 2 400 €
+      A7: Daniel
+      B7: Est
+      C7: Auto
+      D7: 1 800 €
+    calcul: 4 500 > 3 600 > 3 000 > 2 700 > 2 400 > 1 800
+  - a: "mot:chloé"
+    selection: A2:D2
+    resultat: "En tête : Chloé, 4 500 €"
+  voix: Voici un premier exemple. Ce tableau fictif présente les primes de six conseillers. On veut les classer de la
+    meilleure vente à la plus faible. On clique sur une seule cellule de la colonne Primes, puis, dans l'onglet Données,
+    sur Trier du plus grand au plus petit. Les lignes entières remontent ou descendent. Quatre mille cinq cents passe en
+    tête, puis trois mille six cents, et ainsi de suite jusqu'à mille huit cents. Chloé arrive donc première, et son
+    nom l'a suivie.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Classer les primes
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:chloé"
+- id: l1-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  barre_formule: false
+  etats:
+  - valeurs: *v0
+    actif: B2
+    zone_nom: B2
+  - a: "mot:boîte"
+    note: "Niveau 1 : Région, de A à Z  ·  Niveau 2 : Primes, décroissant"
+  - a: "mot:alphabétique"
+    valeurs:
+      A1: Conseiller
+      B1: Région
+      C1: Produit
+      D1: Primes
+      A2: Farid
+      B2: Est
+      C2: Santé
+      D2: 3 000 €
+      A3: Daniel
+      B3: Est
+      C3: Auto
+      D3: 1 800 €
+      A4: Chloé
+      B4: Nord
+      C4: Santé
+      D4: 4 500 €
+      A5: Awa
+      B5: Nord
+      C5: Auto
+      D5: 3 600 €
+      A6: Emma
+      B6: Sud
+      C6: Auto
+      D6: 2 700 €
+      A7: Bruno
+      B7: Sud
+      C7: Habitation
+      D7: 2 400 €
+    calcul: Est, puis Nord, puis Sud
+  - a: "mot:départage"
+    selection: A2:D3
+    calcul: "Est : 3 000 avant 1 800"
+  - a: "mot:meilleure"
+    selection: null
+    resultat: Dans chaque région, la meilleure vente d'abord
+  voix: Passons au deuxième exemple, un tri à deux niveaux. Dans l'onglet Données, le bouton Trier ouvre une boîte de
+    dialogue. On ajoute un premier niveau, la Région, de A à Z, puis un second niveau, les Primes, du plus grand au plus
+    petit. Excel range d'abord les régions dans l'ordre alphabétique, Est, puis Nord, puis Sud. Ensuite, le second
+    niveau départage les lignes d'une même région. Dans l'Est, Farid et ses trois mille euros passent avant Daniel. On
+    lit ainsi, dans chaque région, la meilleure vente d'abord.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Un tri à deux niveaux
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:meilleure"
+- id: l1-exemple-3
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  barre_formule: false
+  etats:
+  - valeurs: *v0
+    actif: A1
+    zone_nom: A1
+  - a: "mot:flèche"
+    filtre: true
+    note: Données · Filtrer (Ctrl+Maj+L)
+  - a: "mot:coche"
+    filtre: true
+    deroulant: {cellule: C1, choix: [Auto, Habitation, Santé], ouvert: true, choisi: 0}
+    note: "On ne coche que Auto"
+  - a: "mot:masque"
+    filtre: true
+    deroulant: null
+    filtre_actif: [C]
+    lignes_affichees: [1, 2, 5, 6]
+    note: Les lignes 3, 4 et 7 sont masquées, pas supprimées
+    calcul: 3 enregistrements sur 6 trouvés
+  - a: "mot:bleu"
+    resultat: "Numéros en bleu = un filtre est actif"
+  voix: Voici le troisième exemple, le filtre. On clique dans le tableau, puis sur Filtrer, dans l'onglet Données. Une
+    petite flèche apparaît dans chaque titre de colonne. On ouvre celle de la colonne Produit, et on ne coche que Auto.
+    Excel masque alors les lignes trois, quatre et sept. Elles ne sont pas supprimées. Il reste trois lignes sur six. Les
+    numéros de ligne passent en bleu, et un entonnoir remplace la flèche. Ce sont les deux signes qu'un filtre est actif.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Ne garder que l'assurance auto
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:bleu"
+- id: l1-piege
+  type: schema
+  colonnes: 4
+  lignes: 5
+  largeur_cellule: 230
+  hauteur_cellule: 54
+  etats:
+  - valeurs: &vp
+      A1: Conseiller
+      B1: Région
+      C1: Produit
+      D1: Primes
+      A2: Awa
+      B2: Nord
+      C2: Auto
+      D2: 3 600 €
+      A5: Daniel
+      B5: Est
+      C5: Auto
+      D5: 1 800 €
+      A6: Emma
+      B6: Sud
+      C6: Auto
+      D6: 2 700 €
+      A8: Total
+    filtre: true
+    filtre_actif: [C]
+    lignes_affichees: [1, 2, 5, 6, 8]
+    actif: D8
+    zone_nom: D8
+    formule: ''
+  - a: "mot:écrit"
+    formule: =SOMME(D2:D7)
+    taper: true
+    hl: formule
+  - a: "mot:toutes"
+    taper: false
+    hl: null
+    faux: true
+    valeurs: {<<: *vp, D8: 18 000 €}
+    calcul: SOMME compte aussi les lignes masquées
+  - a: "mot:remplace"
+    faux: false
+    formule: =SOUS.TOTAL(109;D2:D7)
+    taper: true
+    hl: formule
+    valeurs: {<<: *vp, D8: ''}
+    calcul: SOMME compte aussi les lignes masquées
+  - a: "mot:visibles#2"
+    taper: false
+    hl: null
+    valeurs: {<<: *vp, D8: 8 100 €}
+    calcul: 3 600 + 1 800 + 2 700 = 8 100 €
+    resultat: SOUS.TOTAL(109 ; …) = lignes visibles seulement
+  voix: Voici maintenant le piège de la question d'examen. Le filtre ne garde que l'assurance auto. En D8, on a écrit
+    =SOMME(D2:D7). Le résultat est dix-huit mille euros, car SOMME additionne toutes les lignes de la plage, même
+    masquées. Ce n'est pas le total des lignes visibles. On remplace donc la formule par =SOUS.TOTAL(109;D2:D7). Avec le
+    code 109, la fonction SOUS.TOTAL additionne seulement les lignes visibles. Trois mille six cents plus mille huit cents
+    plus deux mille sept cents font huit mille cent euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: PIÈGE D'EXAMEN
+    titre: SOMME ou SOUS.TOTAL ?
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-pouce
+      a: "mot:visibles#2"
+    bulle: 109 = visibles
+    a_bulle: "mot:visibles#2"
+- id: l1-erreur
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  barre_formule: false
+  etats:
+  - valeurs: *v0
+    selection: D2:D7
+    zone_nom: D2
+    note: Seule la colonne Primes est sélectionnée
+  - a: "mot:continuer"
+    faux: true
+    valeurs:
+      <<: *v0
+      D2: 4 500 €
+      D3: 3 600 €
+      D4: 3 000 €
+      D5: 2 700 €
+      D6: 2 400 €
+      D7: 1 800 €
+    note: Les primes ont bougé, pas les noms
+    calcul: "Awa n'a jamais vendu 4 500 € !"
+  - a: "mot:annule"
+    faux: false
+    selection: null
+    actif: D2
+    valeurs: *v1
+    note: Une seule cellule sélectionnée, Excel trie toute la plage
+    calcul: "Chloé : 4 500 €, comme dans l'exemple 1"
+    resultat: Ne jamais trier une colonne seule
+  voix: >-
+    Voici maintenant l'erreur fréquente. On sélectionne seulement la colonne des primes, puis on trie. Excel propose
+    d'étendre la sélection, mais on choisit de continuer avec la sélection actuelle. Les primes se trient, mais les noms
+    restent sur place. Awa reçoit quatre mille cinq cents euros, qu'elle n'a jamais vendus ! Toutes les lignes sont
+    maintenant fausses. On annule avec Ctrl+Z, puis on clique sur une seule cellule de la colonne. Excel trie alors
+    toute la plage, et chaque nom garde sa prime.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Trier une colonne seule
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:annule"
+    bulle: Ligne entière !
+    a_bulle: "mot:annule"
+- id: l1-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Trier range les lignes, filtrer les masque
+  points:
+  - {texte: "Clique une seule cellule avant de trier", a: "mot:cellule"}
+  - {texte: "Plusieurs niveaux de tri : bouton Trier de l'onglet Données", a: "mot:niveaux"}
+  - {texte: "Sous un filtre, SOUS.TOTAL(109 ; …) et non SOMME", a: "mot:filtre"}
+  voix: Retenons l'essentiel de cette leçon. Trier range les lignes, et filtrer les masque sans les supprimer. Avant de
+    trier, clique sur une seule cellule, pour que chaque ligne bouge en entier. Pour trier sur plusieurs colonnes, ajoute
+    des niveaux dans le bouton Trier. Enfin, sous un filtre, utilise SOUS.TOTAL avec le code 109, et non SOMME.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

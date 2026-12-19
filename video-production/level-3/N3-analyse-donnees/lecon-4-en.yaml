@@ -1,0 +1,236 @@
+# Excel Level 3 — lesson 4: data validation (EN). Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n3-lesson-4-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+sequences:
+- id: l4-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: Data validation limits what can be typed into a cell
+  points:
+  - {texte: "Data · Data Validation", a: "mot:validation#2"}
+  - {texte: "Allow: whole number, decimal, list, date…", a: "mot:allow"}
+  - {texte: "An entry that breaks the rule is rejected by an error message", a: "mot:rejected"}
+  - {texte: "A list becomes a drop-down menu", a: "mot:drop-down"}
+  voix: Let's start with the definition. Data validation limits what can be typed into a cell. You open it with the Data
+    Validation button, on the Data tab. In the Allow box, you choose the permitted type, a whole number, a decimal number,
+    a list or a date. An entry that breaks the rule is rejected by an error message. And a list turns into a drop-down
+    menu.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l4-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: A doorkeeper at the entrance of the cell
+  points:
+  - {texte: "It checks every entry before letting it in", a: "mot:checks"}
+  - {texte: "Better to block an error than to hunt for it later", a: "mot:block"}
+  voix: In plain words, it is a doorkeeper at the entrance of the cell. It checks every entry before letting it in. It is
+    always better to block an error when it is typed than to hunt for it later in a thousand rows.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l4-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 230
+  hauteur_cellule: 48
+  barre_formule: false
+  etats:
+  - valeurs: &v0
+      A1: Advisor
+      B1: Region
+      C1: Product
+      D1: Premiums
+      A2: Awa
+      B2: North
+      C2: Car
+      D2: €3,600
+      A3: Bruno
+      B3: South
+      C3: Home
+      D3: €2,400
+      A4: Chloé
+      B4: North
+      C4: Health
+      D4: €4,500
+      A5: Daniel
+      B5: East
+      C5: Car
+      D5: €1,800
+      A6: Emma
+      B6: South
+      C6: Car
+      D6: €2,700
+      A7: Farid
+      B7: East
+      C7: Health
+      D7: €3,000
+      A8: Gaël
+      B8: North
+    selection: C2:C8
+    zone_nom: C2
+  - a: "mot:source"
+    note: "Allow · List · Source · Car,Home,Health"
+  - a: "mot:click"
+    selection: null
+    actif: C8
+    zone_nom: C8
+    deroulant: {cellule: C8, choix: [Car, Home, Health], ouvert: false}
+  - a: "mot:open"
+    deroulant: {cellule: C8, choix: [Car, Home, Health], ouvert: true, choisi: 1}
+  - a: "mot:imposed"
+    deroulant: {cellule: C8, choix: [Car, Home, Health], ouvert: false}
+    valeurs: {<<: *v0, C8: Home}
+    resultat: Three possible products, never a typo
+  voix: Here is a first example, the drop-down list. We select the Product column, from C2 to C8. In the validation, we
+    choose List, and we type the source, Car, Home and Health, separated by commas. When we then click in C8, an arrow
+    appears to the right of the cell. We open the menu, and we choose Home. Nobody can type Homes or Helth any more,
+    because the spelling is imposed by the list.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: A drop-down list for the product
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:imposed"
+- id: l4-exemple-2
+  type: schema
+  colonnes: 3
+  lignes: 5
+  largeur_cellule: 260
+  hauteur_cellule: 58
+  barre_formule: false
+  etats:
+  - valeurs: &v2
+      A1: Advisor
+      B1: Policies
+      A2: Awa
+      B2: '12'
+      A3: Bruno
+      B3: '8'
+      A4: Chloé
+      B4: '15'
+      A5: Daniel
+    selection: B2:B5
+    zone_nom: B2
+    note: "Allow · Whole number · between 0 and 50"
+  - a: "mot:type"
+    selection: null
+    actif: B5
+    zone_nom: B5
+    valeurs: {<<: *v2, B5: '120'}
+  - a: "mot:rejects"
+    valeurs: {<<: *v2, B5: '120'}
+    alerte: {titre: Invalid value, texte: "This value doesn't match the data validation restrictions defined for this cell."}
+  - a: "mot:again"
+    alerte: null
+    valeurs: {<<: *v2, B5: '6'}
+    calcul: "0 ≤ 6 ≤ 50: entry accepted"
+    resultat: The typo never gets in
+  voix: Let's move to the second example, a limited number. In this fictional company, an advisor signs at most fifty
+    policies a month. We select the policies column, and we allow a whole number between zero and fifty. In B5, we type
+    one hundred and twenty, instead of twelve. Excel rejects the value, with an error message. We try again and type six.
+    Six is between zero and fifty, so the entry is accepted.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: A number between 0 and 50
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-determine
+      a: "mot:rejects"
+    - image: john-prof-pouce
+      a: "mot:again"
+- id: l4-erreur
+  type: schema
+  colonnes: 3
+  lignes: 5
+  largeur_cellule: 260
+  hauteur_cellule: 58
+  barre_formule: false
+  etats:
+  - valeurs: &ve
+      A1: Advisor
+      B1: Policies
+      A2: Awa
+      B2: '12'
+      A3: Bruno
+      B3: '80'
+      A4: Chloé
+      B4: '15'
+      A5: Daniel
+      B5: '6'
+    note: B3 already held 80 before the rule
+  - a: "mot:no"
+    faux: true
+    note: The rule only checks new entries
+  - a: "mot:circle"
+    faux: false
+    remplissages: {B3: rouge}
+    note: "Data · Data Validation · Circle Invalid Data"
+  - a: "mot:correct"
+    remplissages: {}
+    valeurs: {<<: *ve, B3: '8'}
+    resultat: Always check the data already there
+  voix: >-
+    Now here is the common mistake. Cell B3 already held eighty before we created the rule. Excel shows no message,
+    because validation only checks new entries. A value pasted from another file can also slip through. To find them, we
+    choose Circle Invalid Data, in the validation menu. Excel then flags B3, and we correct the value to eight.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: Values that were already there
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:circle"
+    bulle: Check what's there!
+    a_bulle: "mot:circle"
+- id: l4-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: Validation blocks errors when they are typed
+  points:
+  - {texte: "A list imposes the spelling of categories", a: "mot:imposes"}
+  - {texte: "Whole number, decimal or date: set the limits", a: "mot:limits"}
+  - {texte: "Values already there are not checked", a: "mot:already"}
+  voix: Let's keep the essentials of this lesson. Data validation blocks errors at the moment they are typed. A list
+    imposes the spelling of the categories. For a number or a date, set the permitted limits. But values that are already
+    there are not checked, so circle the invalid data.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre
