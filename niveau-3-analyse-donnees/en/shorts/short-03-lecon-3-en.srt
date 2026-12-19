@@ -1,0 +1,152 @@
+1
+00:00:00,500 --> 00:00:01,858
+Let's start with the definition.
+
+2
+00:00:02,648 --> 00:00:05,735
+Conditional formatting applies a colour to a cell when a rule is true.
+
+3
+00:00:06,525 --> 00:00:07,685
+You find it on the Home tab.
+
+4
+00:00:08,475 --> 00:00:12,574
+The rule is tested on every cell of the chosen range, and it is recalculated
+
+5
+00:00:12,614 --> 00:00:13,935
+whenever a value changes.
+
+6
+00:00:14,725 --> 00:00:18,243
+Finally, a rule written as a formula can colour a whole row.
+
+7
+00:00:19,583 --> 00:00:22,421
+In plain words, it is a highlighter that works on its own.
+
+8
+00:00:23,211 --> 00:00:24,388
+You give it the rule only once.
+
+9
+00:00:25,178 --> 00:00:29,756
+After that, Excel highlights the right cells, and it updates the colours at every
+
+10
+00:00:29,796 --> 00:00:30,326
+new entry.
+
+11
+00:00:31,666 --> 00:00:32,870
+Here is a first example.
+
+12
+00:00:33,660 --> 00:00:36,735
+We select the premiums column, from D2 to D7.
+
+13
+00:00:37,525 --> 00:00:41,287
+In Conditional Formatting, we choose Highlight Cells Rules, then Greater Than.
+
+14
+00:00:42,077 --> 00:00:44,042
+We type three thousand, and we pick green.
+
+15
+00:00:44,832 --> 00:00:48,719
+The premiums of Awa and Chloé turn green, because they are above three thousand.
+
+16
+00:00:49,509 --> 00:00:50,649
+Watch the case of Farid.
+
+17
+00:00:51,439 --> 00:00:54,952
+Three thousand is not strictly greater than three thousand, so his cell stays
+
+18
+00:00:54,992 --> 00:00:55,229
+white.
+
+19
+00:00:57,269 --> 00:00:58,572
+Let's move to the second example.
+
+20
+00:00:59,362 --> 00:01:03,467
+We correct the premium of Emma, which goes from two thousand seven hundred to three
+
+21
+00:01:03,507 --> 00:01:04,816
+thousand two hundred euros.
+
+22
+00:01:05,606 --> 00:01:08,945
+Without doing anything else, her cell turns green, because the rule is
+
+23
+00:01:08,985 --> 00:01:09,573
+recalculated.
+
+24
+00:01:10,363 --> 00:01:14,543
+We then add a second rule on the same range, Less Than two thousand, in red.
+
+25
+00:01:15,333 --> 00:01:18,922
+The premium of Daniel, one thousand eight hundred euros, turns red.
+
+26
+00:01:19,712 --> 00:01:21,894
+So one range can carry several rules.
+
+27
+00:01:23,930 --> 00:01:26,819
+Now here is the common mistake, the missing dollar.
+
+28
+00:01:27,609 --> 00:01:32,495
+On the same range, we type the rule =D2>=3000.
+
+29
+00:01:33,285 --> 00:01:34,539
+Only column A gets coloured!
+
+30
+00:01:35,179 --> 00:01:39,431
+Excel writes the rule for cell A2, then shifts it like a copied formula.
+
+31
+00:01:40,221 --> 00:01:45,797
+In B2, it becomes =E2>=3000, and cell E2 is empty.
+
+32
+00:01:46,587 --> 00:01:48,421
+We put the dollar back before the letter D.
+
+33
+00:01:49,211 --> 00:01:51,816
+The column stays fixed, and whole rows are coloured.
+
+34
+00:01:53,856 --> 00:01:55,398
+Let's keep the essentials of this lesson.
+
+35
+00:01:56,188 --> 00:02:00,227
+Conditional formatting colours cells by a rule, recalculated at every entry.
+
+36
+00:02:01,017 --> 00:02:05,229
+Greater Than excludes the boundary, while greater than or equal to includes it.
+
+37
+00:02:06,019 --> 00:02:08,056
+Several rules can apply to the same range.
+
+38
+00:02:08,846 --> 00:02:12,610
+And to colour a whole row, write a formula with the dollar before the column letter.
+

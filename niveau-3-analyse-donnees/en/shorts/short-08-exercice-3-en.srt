@@ -1,0 +1,40 @@
+1
+00:00:00,500 --> 00:00:01,960
+Here is the third exercise.
+
+2
+00:00:02,750 --> 00:00:07,968
+We apply the rule Greater Than three thousand, in green, to the range B2:B7.
+
+3
+00:00:08,758 --> 00:00:11,971
+How many cells turn green, and which ones?
+
+4
+00:00:12,911 --> 00:00:14,460
+Pause the video and work it out.
+
+5
+00:00:21,000 --> 00:00:22,519
+Now here is the solution.
+
+6
+00:00:23,309 --> 00:00:27,380
+The premiums of Gaël and Ibrahim are above three thousand, so they turn green.
+
+7
+00:00:28,170 --> 00:00:29,166
+The trap is Jade.
+
+8
+00:00:29,956 --> 00:00:34,017
+Three thousand is not strictly greater than three thousand, so her cell stays
+
+9
+00:00:34,057 --> 00:00:34,337
+white.
+
+10
+00:00:35,127 --> 00:00:36,346
+So there are two green cells.
+

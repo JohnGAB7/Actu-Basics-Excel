@@ -1,0 +1,56 @@
+1
+00:00:00,504 --> 00:00:03,065
+Here is the fifth exercise, in exam style.
+
+2
+00:00:03,855 --> 00:00:10,982
+We apply a formula rule to the range A2:C7, =$C2>=3000, in green.
+
+3
+00:00:11,772 --> 00:00:13,060
+Which cells turn green?
+
+4
+00:00:14,000 --> 00:00:15,735
+And what happens if we forget the dollar?
+
+5
+00:00:16,675 --> 00:00:18,224
+Pause the video and work it out.
+
+6
+00:00:26,764 --> 00:00:28,283
+Now here is the solution.
+
+7
+00:00:29,073 --> 00:00:33,439
+With the dollar, every cell tests the premium of its own row, in column C.
+
+8
+00:00:34,229 --> 00:00:38,784
+The rows of Gaël, Ibrahim and Jade turn green, because their premiums are greater
+
+9
+00:00:38,824 --> 00:00:40,599
+than or equal to three thousand.
+
+10
+00:00:41,389 --> 00:00:44,917
+Jade is included, because the rule says greater than or equal to.
+
+11
+00:00:45,707 --> 00:00:48,376
+That makes three whole rows, so nine cells.
+
+12
+00:00:49,166 --> 00:00:51,735
+If we forget the dollar, the rule shifts to the right.
+
+13
+00:00:52,525 --> 00:00:55,187
+In B2, it tests D2, which is empty.
+
+14
+00:00:55,977 --> 00:00:59,902
+Only cells A2, A4 and A5 stay green.
+

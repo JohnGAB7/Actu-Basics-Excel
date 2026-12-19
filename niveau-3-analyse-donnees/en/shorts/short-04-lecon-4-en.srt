@@ -1,0 +1,152 @@
+1
+00:00:00,500 --> 00:00:01,858
+Let's start with the definition.
+
+2
+00:00:02,648 --> 00:00:05,472
+Data validation limits what can be typed into a cell.
+
+3
+00:00:06,262 --> 00:00:09,301
+You open it with the Data Validation button, on the Data tab.
+
+4
+00:00:10,091 --> 00:00:14,471
+In the Allow box, you choose the permitted type, a whole number, a decimal number, a
+
+5
+00:00:14,511 --> 00:00:15,260
+list or a date.
+
+6
+00:00:16,050 --> 00:00:19,059
+An entry that breaks the rule is rejected by an error message.
+
+7
+00:00:19,849 --> 00:00:21,814
+And a list turns into a drop-down menu.
+
+8
+00:00:23,154 --> 00:00:26,519
+In plain words, it is a doorkeeper at the entrance of the cell.
+
+9
+00:00:27,309 --> 00:00:29,233
+It checks every entry before letting it in.
+
+10
+00:00:30,023 --> 00:00:34,378
+It is always better to block an error when it is typed than to hunt for it later in a
+
+11
+00:00:34,418 --> 00:00:35,102
+thousand rows.
+
+12
+00:00:36,442 --> 00:00:38,847
+Here is a first example, the drop-down list.
+
+13
+00:00:39,637 --> 00:00:42,601
+We select the Product column, from C2 to C8.
+
+14
+00:00:43,391 --> 00:00:47,556
+In the validation, we choose List, and we type the source, Car, Home and Health,
+
+15
+00:00:47,596 --> 00:00:48,607
+separated by commas.
+
+16
+00:00:49,397 --> 00:00:53,061
+When we then click in C8, an arrow appears to the right of the cell.
+
+17
+00:00:53,851 --> 00:00:55,973
+We open the menu, and we choose Home.
+
+18
+00:00:56,763 --> 00:01:00,430
+Nobody can type Homes or Helth any more, because the spelling is imposed by the
+
+19
+00:01:00,470 --> 00:01:00,665
+list.
+
+20
+00:01:02,705 --> 00:01:05,065
+Let's move to the second example, a limited number.
+
+21
+00:01:05,855 --> 00:01:10,032
+In this fictional company, an advisor signs at most fifty policies a month.
+
+22
+00:01:10,822 --> 00:01:14,874
+We select the policies column, and we allow a whole number between zero and
+
+23
+00:01:14,914 --> 00:01:15,201
+fifty.
+
+24
+00:01:15,991 --> 00:01:18,976
+In B5, we type one hundred and twenty, instead of twelve.
+
+25
+00:01:19,766 --> 00:01:22,072
+Excel rejects the value, with an error message.
+
+26
+00:01:22,862 --> 00:01:24,284
+We try again and type six.
+
+27
+00:01:25,074 --> 00:01:28,088
+Six is between zero and fifty, so the entry is accepted.
+
+28
+00:01:30,128 --> 00:01:31,873
+Now here is the common mistake.
+
+29
+00:01:32,663 --> 00:01:35,630
+Cell B3 already held eighty before we created the rule.
+
+30
+00:01:36,420 --> 00:01:39,802
+Excel shows no message, because validation only checks new entries.
+
+31
+00:01:40,592 --> 00:01:43,566
+A value pasted from another file can also slip through.
+
+32
+00:01:44,356 --> 00:01:48,247
+To find them, we choose Circle Invalid Data, in the validation menu.
+
+33
+00:01:49,037 --> 00:01:52,644
+Excel then flags B3, and we correct the value to eight.
+
+34
+00:01:54,684 --> 00:01:56,226
+Let's keep the essentials of this lesson.
+
+35
+00:01:57,016 --> 00:01:59,549
+Data validation blocks errors at the moment they are typed.
+
+36
+00:02:00,339 --> 00:02:02,584
+A list imposes the spelling of the categories.
+
+37
+00:02:03,374 --> 00:02:05,890
+For a number or a date, set the permitted limits.
+
+38
+00:02:06,680 --> 00:02:10,583
+But values that are already there are not checked, so circle the invalid data.
+

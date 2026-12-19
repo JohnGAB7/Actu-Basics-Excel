@@ -1,0 +1,520 @@
+{
+ "langue": "en",
+ "fichier": "actu-basics-excel-level-3-data-analysis-en.mp4",
+ "duree_s": 1661.7,
+ "duree_prevue_s": 1661.691,
+ "volume_lufs": -14.62,
+ "parties": [
+  {
+   "fichier": "ouverture-bureau.mp4",
+   "role": "clip",
+   "debut_s": 0.0,
+   "duree_s": 5.167,
+   "source_debut_s": 0.0
+  },
+  {
+   "fichier": "actu-basics-n3-opening-en.mp4",
+   "role": "ouverture",
+   "debut_s": 5.167,
+   "duree_s": 69.82,
+   "source_debut_s": 0.0
+  },
+  {
+   "fichier": "actu-basics-n3-chapters-en.mp4",
+   "role": "chapitre-1",
+   "debut_s": 74.987,
+   "duree_s": 9.93,
+   "source_debut_s": 0.0
+  },
+  {
+   "fichier": "actu-basics-n3-lesson-1-en.mp4",
+   "role": "lecon-1",
+   "debut_s": 84.917,
+   "duree_s": 221.196,
+   "source_debut_s": 0.0,
+   "sequences": [
+    {
+     "id": "l1-definition",
+     "debut_s": 84.917,
+     "fin_s": 106.857
+    },
+    {
+     "id": "l1-intuition",
+     "debut_s": 106.857,
+     "fin_s": 120.147
+    },
+    {
+     "id": "l1-exemple-1",
+     "debut_s": 120.147,
+     "fin_s": 149.287
+    },
+    {
+     "id": "l1-exemple-2",
+     "debut_s": 149.287,
+     "fin_s": 181.967
+    },
+    {
+     "id": "l1-exemple-3",
+     "debut_s": 181.967,
+     "fin_s": 211.437
+    },
+    {
+     "id": "l1-piege",
+     "debut_s": 211.437,
+     "fin_s": 253.357
+    },
+    {
+     "id": "l1-erreur",
+     "debut_s": 253.357,
+     "fin_s": 284.967
+    },
+    {
+     "id": "l1-retenir",
+     "debut_s": 284.967,
+     "fin_s": 306.113
+    }
+   ]
+  },
+  {
+   "fichier": "actu-basics-n3-chapters-en.mp4",
+   "role": "chapitre-2",
+   "debut_s": 306.113,
+   "duree_s": 9.61,
+   "source_debut_s": 9.93
+  },
+  {
+   "fichier": "actu-basics-n3-lesson-2-en.mp4",
+   "role": "lecon-2",
+   "debut_s": 315.723,
+   "duree_s": 185.284,
+   "source_debut_s": 0.0,
+   "sequences": [
+    {
+     "id": "l2-definition",
+     "debut_s": 315.723,
+     "fin_s": 340.333
+    },
+    {
+     "id": "l2-intuition",
+     "debut_s": 340.333,
+     "fin_s": 355.173
+    },
+    {
+     "id": "l2-exemple-1",
+     "debut_s": 355.173,
+     "fin_s": 382.013
+    },
+    {
+     "id": "l2-exemple-2",
+     "debut_s": 382.013,
+     "fin_s": 420.753
+    },
+    {
+     "id": "l2-exemple-3",
+     "debut_s": 420.753,
+     "fin_s": 454.093
+    },
+    {
+     "id": "l2-erreur",
+     "debut_s": 454.093,
+     "fin_s": 482.923
+    },
+    {
+     "id": "l2-retenir",
+     "debut_s": 482.923,
+     "fin_s": 501.007
+    }
+   ]
+  },
+  {
+   "fichier": "actu-basics-n3-chapters-en.mp4",
+   "role": "chapitre-3",
+   "debut_s": 501.007,
+   "duree_s": 8.21,
+   "source_debut_s": 19.54
+  },
+  {
+   "fichier": "actu-basics-n3-lesson-3-en.mp4",
+   "role": "lecon-3",
+   "debut_s": 509.217,
+   "duree_s": 169.6,
+   "source_debut_s": 0.0,
+   "sequences": [
+    {
+     "id": "l3-definition",
+     "debut_s": 509.217,
+     "fin_s": 528.297
+    },
+    {
+     "id": "l3-intuition",
+     "debut_s": 528.297,
+     "fin_s": 540.387
+    },
+    {
+     "id": "l3-exemple-1",
+     "debut_s": 540.387,
+     "fin_s": 565.987
+    },
+    {
+     "id": "l3-exemple-2",
+     "debut_s": 565.987,
+     "fin_s": 592.647
+    },
+    {
+     "id": "l3-exemple-3",
+     "debut_s": 592.647,
+     "fin_s": 628.447
+    },
+    {
+     "id": "l3-erreur",
+     "debut_s": 628.447,
+     "fin_s": 658.377
+    },
+    {
+     "id": "l3-retenir",
+     "debut_s": 658.377,
+     "fin_s": 678.817
+    }
+   ]
+  },
+  {
+   "fichier": "actu-basics-n3-chapters-en.mp4",
+   "role": "chapitre-4",
+   "debut_s": 678.817,
+   "duree_s": 8.97,
+   "source_debut_s": 27.75
+  },
+  {
+   "fichier": "actu-basics-n3-lesson-4-en.mp4",
+   "role": "lecon-4",
+   "debut_s": 687.787,
+   "duree_s": 131.746,
+   "source_debut_s": 0.0,
+   "sequences": [
+    {
+     "id": "l4-definition",
+     "debut_s": 687.787,
+     "fin_s": 710.437
+    },
+    {
+     "id": "l4-intuition",
+     "debut_s": 710.437,
+     "fin_s": 723.727
+    },
+    {
+     "id": "l4-exemple-1",
+     "debut_s": 723.727,
+     "fin_s": 749.987
+    },
+    {
+     "id": "l4-exemple-2",
+     "debut_s": 749.987,
+     "fin_s": 777.417
+    },
+    {
+     "id": "l4-erreur",
+     "debut_s": 777.417,
+     "fin_s": 801.967
+    },
+    {
+     "id": "l4-retenir",
+     "debut_s": 801.967,
+     "fin_s": 819.533
+    }
+   ]
+  },
+  {
+   "fichier": "actu-basics-n3-chapters-en.mp4",
+   "role": "chapitre-5",
+   "debut_s": 819.533,
+   "duree_s": 8.71,
+   "source_debut_s": 36.72
+  },
+  {
+   "fichier": "actu-basics-n3-lesson-5-en.mp4",
+   "role": "lecon-5",
+   "debut_s": 828.243,
+   "duree_s": 177.372,
+   "source_debut_s": 0.0,
+   "sequences": [
+    {
+     "id": "l5-definition",
+     "debut_s": 828.243,
+     "fin_s": 852.543
+    },
+    {
+     "id": "l5-intuition",
+     "debut_s": 852.543,
+     "fin_s": 869.733
+    },
+    {
+     "id": "l5-exemple-1",
+     "debut_s": 869.733,
+     "fin_s": 900.283
+    },
+    {
+     "id": "l5-exemple-2",
+     "debut_s": 900.283,
+     "fin_s": 928.613
+    },
+    {
+     "id": "l5-exemple-3",
+     "debut_s": 928.613,
+     "fin_s": 961.043
+    },
+    {
+     "id": "l5-erreur",
+     "debut_s": 961.043,
+     "fin_s": 986.543
+    },
+    {
+     "id": "l5-retenir",
+     "debut_s": 986.543,
+     "fin_s": 1005.615
+    }
+   ]
+  },
+  {
+   "fichier": "actu-basics-n3-chapters-en.mp4",
+   "role": "chapitre-6",
+   "debut_s": 1005.615,
+   "duree_s": 8.78,
+   "source_debut_s": 45.43
+  },
+  {
+   "fichier": "actu-basics-n3-lesson-6-en.mp4",
+   "role": "lecon-6",
+   "debut_s": 1014.395,
+   "duree_s": 172.402,
+   "source_debut_s": 0.0,
+   "sequences": [
+    {
+     "id": "l6-definition",
+     "debut_s": 1014.395,
+     "fin_s": 1042.505
+    },
+    {
+     "id": "l6-intuition",
+     "debut_s": 1042.505,
+     "fin_s": 1053.645
+    },
+    {
+     "id": "l6-exemple-1",
+     "debut_s": 1053.645,
+     "fin_s": 1088.655
+    },
+    {
+     "id": "l6-exemple-2",
+     "debut_s": 1088.655,
+     "fin_s": 1125.165
+    },
+    {
+     "id": "l6-erreur",
+     "debut_s": 1125.165,
+     "fin_s": 1166.935
+    },
+    {
+     "id": "l6-retenir",
+     "debut_s": 1166.935,
+     "fin_s": 1186.797
+    }
+   ]
+  },
+  {
+   "fichier": "actu-basics-n3-exercises-en.mp4",
+   "role": "exercices",
+   "debut_s": 1186.797,
+   "duree_s": 474.894,
+   "source_debut_s": 0.0,
+   "sequences": [
+    {
+     "id": "ex-00-titre",
+     "debut_s": 1186.797,
+     "fin_s": 1190.797
+    },
+    {
+     "id": "ex-00-methode",
+     "debut_s": 1190.797,
+     "fin_s": 1204.757
+    },
+    {
+     "id": "ex-01-enonce",
+     "debut_s": 1204.757,
+     "fin_s": 1223.197
+    },
+    {
+     "id": "ex-01-correction",
+     "debut_s": 1223.197,
+     "fin_s": 1243.917
+    },
+    {
+     "id": "ex-02-enonce",
+     "debut_s": 1243.917,
+     "fin_s": 1273.467
+    },
+    {
+     "id": "ex-02-correction",
+     "debut_s": 1273.467,
+     "fin_s": 1306.447
+    },
+    {
+     "id": "ex-03-enonce",
+     "debut_s": 1306.447,
+     "fin_s": 1326.947
+    },
+    {
+     "id": "ex-03-correction",
+     "debut_s": 1326.947,
+     "fin_s": 1344.837
+    },
+    {
+     "id": "ex-04-enonce",
+     "debut_s": 1344.837,
+     "fin_s": 1362.567
+    },
+    {
+     "id": "ex-04-correction",
+     "debut_s": 1362.567,
+     "fin_s": 1388.177
+    },
+    {
+     "id": "ex-05-enonce",
+     "debut_s": 1388.177,
+     "fin_s": 1414.437
+    },
+    {
+     "id": "ex-05-correction",
+     "debut_s": 1414.437,
+     "fin_s": 1450.117
+    },
+    {
+     "id": "ex-06-enonce",
+     "debut_s": 1450.117,
+     "fin_s": 1477.507
+    },
+    {
+     "id": "ex-06-correction",
+     "debut_s": 1477.507,
+     "fin_s": 1509.637
+    },
+    {
+     "id": "ex-07-projet-enonce",
+     "debut_s": 1509.637,
+     "fin_s": 1545.717
+    },
+    {
+     "id": "ex-07-projet-correction",
+     "debut_s": 1545.717,
+     "fin_s": 1581.937
+    },
+    {
+     "id": "ex-08-projet-graphique",
+     "debut_s": 1581.937,
+     "fin_s": 1600.997
+    },
+    {
+     "id": "ex-90-resume",
+     "debut_s": 1600.997,
+     "fin_s": 1627.217
+    },
+    {
+     "id": "ex-91-action",
+     "debut_s": 1627.217,
+     "fin_s": 1638.367
+    },
+    {
+     "id": "ex-92-suite",
+     "debut_s": 1638.367,
+     "fin_s": 1648.137
+    },
+    {
+     "id": "ex-93-merci",
+     "debut_s": 1648.137,
+     "fin_s": 1655.697
+    },
+    {
+     "id": "ex-99-fin",
+     "debut_s": 1655.697,
+     "fin_s": 1661.691
+    }
+   ]
+  }
+ ],
+ "chapitres": [
+  {
+   "t": 0.0,
+   "hms": "0:00",
+   "titre": "Introduction and exam question"
+  },
+  {
+   "t": 74.99,
+   "hms": "1:14",
+   "titre": "1. Sorting and filtering"
+  },
+  {
+   "t": 306.11,
+   "hms": "5:06",
+   "titre": "2. Structured tables"
+  },
+  {
+   "t": 501.01,
+   "hms": "8:21",
+   "titre": "3. Conditional formatting"
+  },
+  {
+   "t": 678.82,
+   "hms": "11:18",
+   "titre": "4. Data validation"
+  },
+  {
+   "t": 819.53,
+   "hms": "13:39",
+   "titre": "5. Choosing the right chart"
+  },
+  {
+   "t": 1005.61,
+   "hms": "16:45",
+   "titre": "6. Cleaning and checking data"
+  },
+  {
+   "t": 1186.8,
+   "hms": "19:46",
+   "titre": "Worked exercises"
+  },
+  {
+   "t": 1243.92,
+   "hms": "20:43",
+   "titre": "Exercise 2"
+  },
+  {
+   "t": 1306.45,
+   "hms": "21:46",
+   "titre": "Exercise 3"
+  },
+  {
+   "t": 1344.84,
+   "hms": "22:24",
+   "titre": "Exercise 4"
+  },
+  {
+   "t": 1388.18,
+   "hms": "23:08",
+   "titre": "Exercise 5"
+  },
+  {
+   "t": 1450.12,
+   "hms": "24:10",
+   "titre": "Exercise 6"
+  },
+  {
+   "t": 1509.64,
+   "hms": "25:09",
+   "titre": "Level 3 project"
+  },
+  {
+   "t": 1601.0,
+   "hms": "26:40",
+   "titre": "Summary, challenge and what's next"
+  }
+ ]
+}

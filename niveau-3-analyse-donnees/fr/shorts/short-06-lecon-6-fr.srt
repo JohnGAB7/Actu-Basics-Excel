@@ -1,0 +1,152 @@
+1
+00:00:00,500 --> 00:00:02,412
+Voici d'abord la définition.
+
+2
+00:00:03,202 --> 00:00:07,930
+Des données propres ont une ligne par enregistrement, une seule information par
+
+3
+00:00:07,970 --> 00:00:10,887
+colonne, et le même format dans toute la colonne.
+
+4
+00:00:11,677 --> 00:00:12,976
+Trois outils les nettoient.
+
+5
+00:00:13,766 --> 00:00:17,181
+La fonction SUPPRESPACE retire les espaces en trop.
+
+6
+00:00:17,971 --> 00:00:22,602
+Le bouton Supprimer les doublons, dans l'onglet Données, efface les lignes
+
+7
+00:00:22,642 --> 00:00:23,170
+répétées.
+
+8
+00:00:23,960 --> 00:00:27,732
+Et un nombre stocké comme du texte doit être converti en nombre.
+
+9
+00:00:28,522 --> 00:00:33,831
+Enfin, on fait toujours un contrôle, en comptant et en additionnant avant et après
+
+10
+00:00:33,871 --> 00:00:34,679
+le nettoyage.
+
+11
+00:00:36,023 --> 00:00:37,738
+Voici un premier exemple.
+
+12
+00:00:38,528 --> 00:00:43,629
+Des noms ont été copiés depuis un autre logiciel, avec des espaces invisibles.
+
+13
+00:00:44,419 --> 00:00:47,384
+Sur l'écran, chaque point représente un espace.
+
+14
+00:00:48,174 --> 00:00:54,607
+En B2, on écrit =SUPPRESPACE(A2).
+
+15
+00:00:55,397 --> 00:01:00,318
+Les deux espaces du début disparaissent, et Awa passe de cinq caractères à trois.
+
+16
+00:01:01,108 --> 00:01:03,448
+On recopie la formule vers le bas.
+
+17
+00:01:04,238 --> 00:01:08,992
+Les espaces de la fin disparaissent aussi, mais l'espace entre deux mots est gardé.
+
+18
+00:01:09,782 --> 00:01:14,904
+C'est important, car pour un filtre ou un tri, Awa avec ou sans espaces sont deux
+
+19
+00:01:14,944 --> 00:01:16,051
+textes différents.
+
+20
+00:01:18,091 --> 00:01:19,805
+Passons au deuxième exemple.
+
+21
+00:01:20,595 --> 00:01:23,125
+La vente de Bruno a été saisie deux fois.
+
+22
+00:01:23,915 --> 00:01:28,752
+Avant le nettoyage, on compte sept lignes et vingt mille quatre cents euros de
+
+23
+00:01:28,792 --> 00:01:29,190
+primes.
+
+24
+00:01:29,980 --> 00:01:34,024
+Les deux lignes de Bruno sont identiques, colonne par colonne.
+
+25
+00:01:34,814 --> 00:01:38,783
+On clique dans la plage, puis sur Supprimer les doublons, dans l'onglet
+
+26
+00:01:38,823 --> 00:01:41,493
+Données, en gardant toutes les colonnes cochées.
+
+27
+00:01:42,283 --> 00:01:45,314
+Excel annonce qu'une valeur en double a été supprimée.
+
+28
+00:01:46,104 --> 00:01:47,921
+Faisons maintenant le contrôle.
+
+29
+00:01:48,711 --> 00:01:50,958
+Il reste six lignes et dix-huit mille euros.
+
+30
+00:01:51,748 --> 00:01:56,760
+La différence, deux mille quatre cents euros, est bien la vente de Bruno comptée
+
+31
+00:01:56,800 --> 00:01:57,392
+deux fois.
+
+32
+00:01:59,433 --> 00:02:01,864
+Retenons l'essentiel de cette leçon.
+
+33
+00:02:02,654 --> 00:02:04,734
+On nettoie d'abord, puis on contrôle.
+
+34
+00:02:05,524 --> 00:02:10,444
+SUPPRESPACE retire les espaces du début, de la fin, et ceux qui sont doublés.
+
+35
+00:02:11,234 --> 00:02:16,611
+Après avoir supprimé les doublons, on recompte les lignes et on vérifie le
+
+36
+00:02:16,651 --> 00:02:17,050
+total.
+
+37
+00:02:17,840 --> 00:02:22,065
+Et si NB renvoie moins que le nombre de lignes, un nombre est stocké comme du
+
+38
+00:02:22,105 --> 00:02:22,397
+texte.
+

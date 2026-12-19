@@ -1,0 +1,56 @@
+1
+00:00:00,502 --> 00:00:03,338
+Here is the sixth and last exercise, in exam style.
+
+2
+00:00:04,128 --> 00:00:09,188
+In this file you received, the premium of Hana is stored as text, her name has extra
+
+3
+00:00:09,228 --> 00:00:11,435
+spaces, and row five repeats row two.
+
+4
+00:00:12,225 --> 00:00:16,863
+What do COUNT and SUM return on B2:B6 before cleaning, and then after?
+
+5
+00:00:17,803 --> 00:00:19,352
+Pause the video and work it out.
+
+6
+00:00:27,892 --> 00:00:29,411
+Now here is the solution.
+
+7
+00:00:30,201 --> 00:00:34,337
+Before cleaning, COUNT returns four, because the text of Hana is not counted,
+
+8
+00:00:34,377 --> 00:00:35,910
+but the duplicate of Gaël is.
+
+9
+00:00:36,700 --> 00:00:40,613
+SUM adds three thousand three hundred, four thousand two hundred, three thousand
+
+10
+00:00:40,653 --> 00:00:44,368
+three hundred again, and three thousand, so thirteen thousand eight hundred.
+
+11
+00:00:45,158 --> 00:00:49,088
+We then clean, with TRIM, the conversion to a number, and the removal of the
+
+12
+00:00:49,128 --> 00:00:49,610
+duplicate.
+
+13
+00:00:50,400 --> 00:00:53,831
+COUNT still returns four, and SUM gives twelve thousand six hundred.
+
+14
+00:00:54,621 --> 00:00:57,482
+COUNT is four in both cases, but for two different reasons.
+

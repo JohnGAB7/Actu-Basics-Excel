@@ -1,0 +1,172 @@
+1
+00:00:00,500 --> 00:00:01,858
+Let's start with the definition.
+
+2
+00:00:02,648 --> 00:00:06,595
+A structured table is a named range of data that Excel manages as a whole.
+
+3
+00:00:07,385 --> 00:00:11,014
+You create it with Ctrl+T, or with the Table button on the Insert tab.
+
+4
+00:00:11,804 --> 00:00:14,797
+It gets headings with filters, banded rows and a name.
+
+5
+00:00:15,587 --> 00:00:18,344
+It grows on its own as soon as you add a row just below it.
+
+6
+00:00:19,134 --> 00:00:22,858
+And its formulas use structured references, which name a column instead of
+
+7
+00:00:22,898 --> 00:00:23,774
+listing its cells.
+
+8
+00:00:25,114 --> 00:00:28,683
+In plain words, an ordinary range is a pile of loose sheets.
+
+9
+00:00:29,473 --> 00:00:31,500
+A structured table is a ring binder.
+
+10
+00:00:32,290 --> 00:00:34,951
+When you add a page, it files itself in the right place.
+
+11
+00:00:35,741 --> 00:00:38,613
+And each divider has a name, such as Premiums or Region.
+
+12
+00:00:39,953 --> 00:00:41,157
+Here is a first example.
+
+13
+00:00:41,947 --> 00:00:44,578
+We click in the sales range, then press Ctrl+T.
+
+14
+00:00:45,368 --> 00:00:50,198
+Excel suggests the range A1:D7, and we keep the box that says the table has
+
+15
+00:00:50,238 --> 00:00:50,717
+headers.
+
+16
+00:00:51,507 --> 00:00:53,555
+Excel turns the range into a table.
+
+17
+00:00:54,345 --> 00:00:57,993
+The headings get a dark colour with their filters, and every other row is shaded.
+
+18
+00:00:58,783 --> 00:01:02,940
+Finally, on the Table Design tab, we replace the name Table1 with Sales, a name
+
+19
+00:01:02,980 --> 00:01:04,746
+that says what the table contains.
+
+20
+00:01:06,786 --> 00:01:09,817
+Let's move to the second example, the calculated column.
+
+21
+00:01:10,607 --> 00:01:13,768
+We add a Commission heading to the right of the table, which grows at once.
+
+22
+00:01:14,558 --> 00:01:18,187
+In E2, we type =[@Premiums]*5%.
+
+23
+00:01:18,977 --> 00:01:21,649
+The at sign means the premium of this row.
+
+24
+00:01:22,439 --> 00:01:26,713
+As soon as we confirm, Excel fills the whole column, with no copying.
+
+25
+00:01:27,503 --> 00:01:32,449
+For Awa, three thousand six hundred times five percent is one hundred and eighty
+
+26
+00:01:32,489 --> 00:01:32,823
+euros.
+
+27
+00:01:33,613 --> 00:01:38,408
+For Chloé, four thousand five hundred times five percent is two hundred and
+
+28
+00:01:38,448 --> 00:01:39,568
+twenty-five euros.
+
+29
+00:01:40,358 --> 00:01:43,491
+In total, the six commissions come to nine hundred euros.
+
+30
+00:01:45,527 --> 00:01:47,272
+Now here is the common mistake.
+
+31
+00:01:48,062 --> 00:01:50,499
+In this range, row four was left empty.
+
+32
+00:01:51,289 --> 00:01:53,581
+We click in A1 and press Ctrl+T.
+
+33
+00:01:54,371 --> 00:01:59,271
+Excel only suggests the range A1:D3, because it assumes the data ends at the
+
+34
+00:01:59,311 --> 00:02:00,311
+first empty row.
+
+35
+00:02:01,101 --> 00:02:04,508
+The four sales below are left out, and every total will be wrong.
+
+36
+00:02:05,298 --> 00:02:06,230
+The fix is simple.
+
+37
+00:02:07,020 --> 00:02:09,819
+We first delete the empty row, then create the table.
+
+38
+00:02:10,609 --> 00:02:12,316
+All six sales are then inside.
+
+39
+00:02:14,356 --> 00:02:15,898
+Let's keep the essentials of this lesson.
+
+40
+00:02:16,688 --> 00:02:20,240
+Ctrl+T turns a range with no empty rows into a structured table.
+
+41
+00:02:21,030 --> 00:02:22,611
+Give it a name that says what it contains.
+
+42
+00:02:23,401 --> 00:02:25,772
+A formula typed in a column fills the whole column.
+
+43
+00:02:26,562 --> 00:02:30,712
+And a structured reference, such as Sales Premiums, follows the table as it grows.
+

@@ -1,0 +1,172 @@
+1
+00:00:00,500 --> 00:00:02,412
+Voici d'abord la définition.
+
+2
+00:00:03,202 --> 00:00:07,274
+La mise en forme conditionnelle applique une couleur à une cellule quand une règle
+
+3
+00:00:07,314 --> 00:00:07,776
+est vraie.
+
+4
+00:00:08,566 --> 00:00:10,294
+On la trouve dans l'onglet Accueil.
+
+5
+00:00:11,084 --> 00:00:15,457
+La règle est testée sur chaque cellule de la plage choisie, et elle est recalculée
+
+6
+00:00:15,497 --> 00:00:16,802
+dès qu'une valeur change.
+
+7
+00:00:17,592 --> 00:00:22,078
+Enfin, une règle écrite sous forme de formule peut colorer toute une ligne.
+
+8
+00:00:23,418 --> 00:00:26,747
+En clair, c'est un surligneur qui travaille tout seul.
+
+9
+00:00:27,537 --> 00:00:29,432
+Tu lui donnes la règle une seule fois.
+
+10
+00:00:30,222 --> 00:00:34,668
+Ensuite, Excel surligne les bonnes cellules, et il met les couleurs à jour à
+
+11
+00:00:34,708 --> 00:00:36,025
+chaque nouvelle saisie.
+
+12
+00:00:37,365 --> 00:00:39,080
+Voici un premier exemple.
+
+13
+00:00:39,870 --> 00:00:43,282
+On sélectionne la colonne des primes, de D2 à D7.
+
+14
+00:00:44,072 --> 00:00:49,262
+Dans Mise en forme conditionnelle, on choisit Règles de mise en surbrillance,
+
+15
+00:00:49,302 --> 00:00:50,417
+puis Supérieur à.
+
+16
+00:00:51,207 --> 00:00:53,992
+On tape trois mille, et on choisit le vert.
+
+17
+00:00:54,782 --> 00:00:59,266
+Les primes d'Awa et de Chloé passent en vert, car elles dépassent trois mille.
+
+18
+00:01:00,056 --> 00:01:02,229
+Attention au cas de Farid.
+
+19
+00:01:03,019 --> 00:01:07,374
+Trois mille n'est pas strictement supérieur à trois mille, donc sa cellule
+
+20
+00:01:07,414 --> 00:01:08,206
+reste blanche.
+
+21
+00:01:10,246 --> 00:01:11,960
+Passons au deuxième exemple.
+
+22
+00:01:12,750 --> 00:01:16,800
+On corrige la prime d'Emma, qui passe de deux mille sept cents à trois mille deux
+
+23
+00:01:16,840 --> 00:01:17,406
+cents euros.
+
+24
+00:01:18,196 --> 00:01:22,270
+Sans rien faire d'autre, sa cellule devient verte, car la règle est
+
+25
+00:01:22,310 --> 00:01:22,946
+recalculée.
+
+26
+00:01:23,736 --> 00:01:28,891
+On ajoute ensuite une deuxième règle sur la même plage, Inférieur à deux mille, en
+
+27
+00:01:28,931 --> 00:01:29,271
+rouge.
+
+28
+00:01:30,061 --> 00:01:33,812
+La prime de Daniel, mille huit cents euros, passe en rouge.
+
+29
+00:01:34,602 --> 00:01:37,219
+Une plage peut donc porter plusieurs règles.
+
+30
+00:01:39,256 --> 00:01:42,580
+Voici maintenant l'erreur fréquente, l'oubli du dollar.
+
+31
+00:01:43,370 --> 00:01:48,301
+Sur la même plage, on écrit la règle =D2>=3000.
+
+32
+00:01:49,091 --> 00:01:50,729
+Seule la colonne A se colore !
+
+33
+00:01:51,369 --> 00:01:56,383
+Excel écrit la règle pour la cellule A2, puis la décale comme une formule recopiée.
+
+34
+00:01:57,173 --> 00:02:03,421
+En B2, elle devient =E2>=3000, et la cellule E2 est vide.
+
+35
+00:02:04,211 --> 00:02:06,369
+On remet le dollar devant la lettre D.
+
+36
+00:02:07,159 --> 00:02:10,923
+La colonne reste fixe, et les lignes entières se colorent.
+
+37
+00:02:12,963 --> 00:02:15,394
+Retenons l'essentiel de cette leçon.
+
+38
+00:02:16,184 --> 00:02:21,324
+La mise en forme conditionnelle colore selon une règle, recalculée à chaque
+
+39
+00:02:21,364 --> 00:02:21,808
+saisie.
+
+40
+00:02:22,598 --> 00:02:27,157
+Supérieur à exclut la frontière, alors que supérieur ou égal l'inclut.
+
+41
+00:02:27,947 --> 00:02:30,816
+Plusieurs règles peuvent s'appliquer à la même plage.
+
+42
+00:02:31,606 --> 00:02:36,168
+Et pour colorer une ligne entière, écris une formule avec le dollar devant la
+
+43
+00:02:36,208 --> 00:02:37,423
+lettre de la colonne.
+

@@ -1,0 +1,40 @@
+1
+00:00:00,499 --> 00:00:02,397
+Voici le troisième exercice.
+
+2
+00:00:03,187 --> 00:00:08,562
+On applique à la plage B2:B7 la règle Supérieur à trois mille, en vert.
+
+3
+00:00:09,352 --> 00:00:12,320
+Combien de cellules passent en vert, et lesquelles ?
+
+4
+00:00:13,260 --> 00:00:15,509
+Mets la vidéo en pause et cherche.
+
+5
+00:00:22,049 --> 00:00:24,046
+Voici maintenant la correction.
+
+6
+00:00:24,836 --> 00:00:29,305
+Les primes de Gaël et d'Ibrahim dépassent trois mille, elles passent en vert.
+
+7
+00:00:30,095 --> 00:00:31,463
+Le piège est Jade.
+
+8
+00:00:32,253 --> 00:00:36,608
+Trois mille n'est pas strictement supérieur à trois mille, donc sa cellule
+
+9
+00:00:36,648 --> 00:00:37,440
+reste blanche.
+
+10
+00:00:38,230 --> 00:00:40,032
+Il y a donc deux cellules vertes.
+

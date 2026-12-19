@@ -1,0 +1,15 @@
+0:00 Introduction et question d'examen
+1:28 1. Trier et filtrer
+5:59 2. Les tableaux structurés
+9:49 3. La mise en forme conditionnelle
+13:18 4. La validation des données
+16:12 5. Choisir le bon graphique
+19:42 6. Nettoyer et contrôler les données
+23:18 Exercices résolus
+24:23 Exercice 2
+25:27 Exercice 3
+26:09 Exercice 4
+27:00 Exercice 5
+28:09 Exercice 6
+29:17 Projet du Niveau 3
+30:58 Résumé, défi et suite

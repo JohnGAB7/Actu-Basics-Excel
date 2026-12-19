@@ -1,0 +1,397 @@
+### chapitres
+ch-01	0.00-3.07	Let's begin with the first chapter, sorting and filtering.
+ch-01	3.47-7.38	Before analysing data, you need to put it in order and show only the useful rows.
+ch-02	0.00-2.02	You can now sort and filter a range.
+ch-02	2.42-7.06	Second chapter, turning it into a structured table, which grows and calculates on its own.
+ch-03	0.00-0.85	Your table is ready.
+ch-03	1.25-5.66	Third chapter, conditional formatting, so that colours point out what matters all by themselves.
+ch-04	0.00-2.09	Well presented data must first be correct.
+ch-04	2.49-6.42	Fourth chapter, data validation, which stops typing mistakes at the door.
+ch-05	0.00-1.80	Your data is correct and readable.
+ch-05	2.20-6.16	Fifth chapter, showing it with the chart that really answers the question asked.
+ch-06	0.00-3.16	Last chapter before the exercises, cleaning and checking data.
+ch-06	3.56-6.23	A file you receive is almost never clean the first time.
+
+### exercices
+ex-00-methode	0.00-1.75	Now it is time for the exercises.
+ex-00-methode	2.15-6.86	There are six of them, from easy to exam style, then a project that covers the whole level.
+ex-00-methode	7.26-11.96	For each one, read the statement, pause the video and work it out before watching the solution.
+ex-01-enonce	0.00-1.69	Let's begin with the first exercise.
+ex-01-enonce	2.09-5.04	We sort this table by premiums, from largest to smallest.
+ex-01-enonce	5.44-8.75	In which order do the advisors appear, and who comes third?
+ex-01-enonce	9.35-10.94	Pause the video and work it out.
+ex-01-correction	0.00-1.56	Now here is the solution.
+ex-01-correction	1.96-7.97	The highest premium belongs to Ibrahim, four thousand two hundred euros, then to Gaël, three thousand three hundred.
+ex-01-correction	8.37-13.22	Next come Jade, Kofi, Hana, and finally Lou, with one thousand eight hundred euros.
+ex-01-correction	13.62-17.17	So the third place goes to Jade, with three thousand euros.
+ex-02-enonce	0.00-1.48	Let's move to the second exercise.
+ex-02-enonce	1.88-4.55	This table of six sales is filtered on the Health product.
+ex-02-enonce	4.95-7.03	The three hidden sales are shown below the table.
+ex-02-enonce	7.43-19.51	What do equals sum open bracket, C two to C seven, close bracket and then equals subtotal open bracket, 109, comma, C two to C seven, close bracket return?
+ex-02-enonce	20.11-21.70	Pause the video and work it out.
+ex-02-correction	0.00-1.56	Now here is the solution.
+ex-02-correction	1.96-4.46	sum adds all the rows, even hidden ones.
+ex-02-correction	4.86-16.70	Three thousand three hundred plus two thousand one hundred plus four thousand two hundred plus three thousand plus two thousand four hundred plus one thousand eight hundred make sixteen thousand eight hundred euros.
+ex-02-correction	17.10-20.73	subtotal, with code 109, adds only the visible rows.
+ex-02-correction	21.13-26.64	Two thousand one hundred plus four thousand two hundred plus one thousand eight hundred make eight thousand one hundred euros.
+ex-02-correction	27.04-28.73	That is the true total for health.
+ex-03-enonce	0.00-1.50	Here is the third exercise.
+ex-03-enonce	1.90-7.16	We apply the rule Greater Than three thousand, in green, to the range B two to B seven.
+ex-03-enonce	7.56-10.81	How many cells turn green, and which ones?
+ex-03-enonce	11.41-13.00	Pause the video and work it out.
+ex-03-correction	0.00-1.56	Now here is the solution.
+ex-03-correction	1.96-6.07	The premiums of Gaël and Ibrahim are above three thousand, so they turn green.
+ex-03-correction	6.47-7.50	The trap is Jade.
+ex-03-correction	7.91-12.33	Three thousand is not strictly greater than three thousand, so her cell stays white.
+ex-03-correction	12.73-13.99	So there are two green cells.
+ex-04-enonce	0.00-1.76	Let's move to the fourth exercise.
+ex-04-enonce	2.16-6.40	For each of the four questions on screen, which type of chart do you choose, and why?
+ex-04-enonce	7.00-8.59	Pause the video and work it out.
+ex-04-correction	0.00-1.56	Now here is the solution.
+ex-04-correction	1.96-5.28	The first question compares four regions, so we choose columns.
+ex-04-correction	5.68-10.73	The second follows policies month after month, which is a change over time, so a line.
+ex-04-correction	11.13-14.92	The third asks for the share of each product in a total, so a pie.
+ex-04-correction	15.32-16.52	The fourth is the trap.
+ex-04-correction	16.92-21.86	Fifteen slices would make a pie unreadable, so we choose bars, sorted from largest to smallest.
+ex-05-enonce	0.00-2.60	Here is the fifth exercise, in exam style.
+ex-05-enonce	3.00-10.17	We apply a formula rule to the range ay two to C seven, equals dollar C two greater than or equal to 3000, in green.
+ex-05-enonce	10.57-11.89	Which cells turn green?
+ex-05-enonce	12.49-14.27	And what happens if we forget the dollar?
+ex-05-enonce	14.87-16.46	Pause the video and work it out.
+ex-05-correction	0.00-1.56	Now here is the solution.
+ex-05-correction	1.96-6.37	With the dollar, every cell tests the premium of its own row, in column C.
+ex-05-correction	6.76-13.18	The rows of Gaël, Ibrahim and Jade turn green, because their premiums are greater than or equal to three thousand.
+ex-05-correction	13.57-17.14	Jade is included, because the rule says greater than or equal to.
+ex-05-correction	17.54-20.25	That makes three whole rows, so nine cells.
+ex-05-correction	20.65-23.26	If we forget the dollar, the rule shifts to the right.
+ex-05-correction	23.66-26.36	In B two, it tests D two, which is empty.
+ex-05-correction	26.76-30.73	Only cells ay two, ay four and ay five stay green.
+ex-06-enonce	0.00-2.88	Here is the sixth and last exercise, in exam style.
+ex-06-enonce	3.28-10.62	In this file you received, the premium of Hana is stored as text, her name has extra spaces, and row five repeats row two.
+ex-06-enonce	11.02-15.70	What do count and sum return on B two to B six before cleaning, and then after?
+ex-06-enonce	16.30-17.89	Pause the video and work it out.
+ex-06-correction	0.00-1.56	Now here is the solution.
+ex-06-correction	1.96-7.71	Before cleaning, count returns four, because the text of Hana is not counted, but the duplicate of Gaël is.
+ex-06-correction	8.11-15.82	sum adds three thousand three hundred, four thousand two hundred, three thousand three hundred again, and three thousand, so thirteen thousand eight hundred.
+ex-06-correction	16.21-20.71	We then clean, with trim, the conversion to a number, and the removal of the duplicate.
+ex-06-correction	21.11-24.58	count still returns four, and sum gives twelve thousand six hundred.
+ex-06-correction	24.98-27.88	count is four in both cases, but for two different reasons.
+ex-07-projet-enonce	0.00-2.24	Here, finally, is the Level 3 project.
+ex-07-projet-enonce	2.64-5.38	Starting from this raw table, there are four steps.
+ex-07-projet-enonce	5.78-8.49	One, turn the range into a table named Sales.
+ex-07-projet-enonce	8.89-11.69	Two, sort by premiums, from highest to lowest.
+ex-07-projet-enonce	12.09-16.04	Three, colour in green the premiums greater than or equal to three thousand.
+ex-07-projet-enonce	16.44-20.51	Four, work out the total of each region, and choose the chart that compares them.
+ex-07-projet-enonce	20.91-23.48	Pause the video, and do the whole project.
+ex-07-projet-correction	0.00-1.56	Now here is the solution.
+ex-07-projet-correction	1.96-5.75	We click in the range, press Control T, and name the table Sales.
+ex-07-projet-correction	6.15-9.21	We then sort the Premiums column from largest to smallest.
+ex-07-projet-correction	9.61-13.15	Ibrahim goes to the top, with four thousand two hundred euros.
+ex-07-projet-correction	13.55-19.74	The rule Greater Than Or Equal To three thousand colours the first three premiums green, Jade included.
+ex-07-projet-correction	20.14-22.12	Finally, we add up each region.
+ex-07-projet-correction	22.52-27.75	The North makes three thousand three hundred plus four thousand two hundred, so seven thousand five hundred.
+ex-07-projet-correction	28.14-32.27	The East makes four thousand eight hundred, and the South four thousand five hundred.
+ex-08-projet-graphique	0.00-3.76	To compare three regions, we choose columns, which start at zero.
+ex-08-projet-graphique	4.16-5.51	The North is clearly ahead.
+ex-08-projet-graphique	5.91-11.01	The total of the three regions is sixteen thousand eight hundred euros, the same as the sum of the table.
+ex-08-projet-graphique	11.41-15.01	The check is good, and the North leads with seven thousand five hundred euros.
+ex-90-resume	0.00-1.18	Let's sum up Level 3.
+ex-90-resume	1.58-7.20	To sort, click a single cell, and under a filter, add up with subtotal and code 109.
+ex-90-resume	7.60-11.45	Control T creates a named table, which grows and calculates on its own.
+ex-90-resume	11.85-16.69	Conditional formatting sets colours with a rule, and validation blocks errors when they are typed.
+ex-90-resume	17.09-19.13	The chart is chosen according to the question asked.
+ex-90-resume	19.53-22.47	Finally, you must clean the data, then check with count and sum.
+ex-91-action	0.00-3.19	If this video helped you, like it, share it and subscribe.
+ex-91-action	3.59-9.31	And tell me in the comments how many exercises you got right out of six, and which chart you use most often!
+ex-92-suite	0.00-2.69	Next comes Level 4, the advanced functions.
+ex-92-suite	3.09-8.12	You will learn to look up a value in another table, and to add up and count according to several conditions.
+ex-93-merci	0.00-1.88	Thank you for following all of Level 3.
+ex-93-merci	2.28-5.71	Well done for your work, and see you very soon on Actu Basics!
+
+### lecon-1
+l1-definition	0.00-1.40	Let's start with the definition.
+l1-definition	1.80-7.01	Sorting means reordering the rows of a range by one column, in ascending or descending order.
+l1-definition	7.41-10.30	Each row moves as a whole, and its cells stay together.
+l1-definition	10.70-14.69	Filtering means temporarily hiding the rows that do not meet a criterion.
+l1-definition	15.09-16.74	Nothing is ever deleted.
+l1-definition	17.14-18.89	Both commands are on the Data tab.
+l1-intuition	0.00-5.18	In plain words, sorting is putting the cards of a file box in another order, without losing any of them.
+l1-intuition	5.58-8.23	Filtering is laying a cover over the cards you don't need.
+l1-intuition	8.63-11.29	When you lift the cover, every card is still there.
+l1-exemple-1	0.00-1.24	Here is a first example.
+l1-exemple-1	1.64-4.53	This fictional table shows the premiums of six advisors.
+l1-exemple-1	4.93-7.60	We want to rank them from the best sale to the weakest.
+l1-exemple-1	8.00-12.86	We click a single cell in the Premiums column, then, on the Data tab, on Sort Largest to Smallest.
+l1-exemple-1	13.26-14.78	Whole rows move up or down.
+l1-exemple-1	15.18-21.21	Four thousand five hundred goes to the top, then three thousand six hundred, and so on down to one thousand eight hundred.
+l1-exemple-1	21.61-25.03	So Chloé comes first, and her name has followed her premium.
+l1-exemple-2	0.00-2.93	Let's move to the second example, a sort on two levels.
+l1-exemple-2	3.33-6.36	On the Data tab, the Sort button opens a dialog box.
+l1-exemple-2	6.76-12.99	We add a first level, Region, from A to Z, then a second level, Premiums, from largest to smallest.
+l1-exemple-2	13.39-17.71	Excel first puts the regions in alphabetical order, East, then North, then South.
+l1-exemple-2	18.11-21.08	Then the second level breaks ties between rows of the same region.
+l1-exemple-2	21.48-25.53	In the East, Farid and his three thousand euros come before Daniel.
+l1-exemple-2	25.93-28.59	So in each region, we read the best sale first.
+l1-exemple-3	0.00-2.06	Here is the third example, the filter.
+l1-exemple-3	2.46-5.58	We click in the table, then on Filter, on the Data tab.
+l1-exemple-3	5.98-9.00	A small arrow appears in every column heading.
+l1-exemple-3	9.40-12.73	We open the one in the Product column, and we tick only Car.
+l1-exemple-3	13.13-15.57	Excel then hides rows three, four and seven.
+l1-exemple-3	15.97-16.92	They are not deleted.
+l1-exemple-3	17.32-18.87	Three rows out of six remain.
+l1-exemple-3	19.27-22.45	The row numbers turn blue, and a funnel replaces the arrow.
+l1-exemple-3	22.85-24.66	These are the two signs that a filter is on.
+l1-piege	0.00-2.26	Now here is the trap from the exam question.
+l1-piege	2.66-4.85	The filter keeps only car insurance.
+l1-piege	5.25-10.75	In D eight, we have typed equals sum open bracket, D two to D seven, close bracket.
+l1-piege	11.15-16.17	The result is eighteen thousand euros, because sum adds all the rows of the range, even hidden ones.
+l1-piege	16.57-18.45	It is not the total of the visible rows.
+l1-piege	18.85-25.39	So we replace the formula with equals subtotal open bracket, 109, comma, D two to D seven, close bracket.
+l1-piege	25.79-30.58	With code 109, the subtotal function adds only the visible rows.
+l1-piege	30.98-37.47	Three thousand six hundred plus one thousand eight hundred plus two thousand seven hundred make eight thousand one hundred euros.
+l1-erreur	0.00-1.78	Now here is the common mistake.
+l1-erreur	2.19-4.95	We select only the premiums column, then sort.
+l1-erreur	5.35-10.40	Excel offers to expand the selection, but we choose to continue with the current selection.
+l1-erreur	10.80-13.50	The premiums are sorted, but the names stay where they are.
+l1-erreur	13.90-17.75	Awa gets four thousand five hundred euros, which she never sold!
+l1-erreur	18.15-19.50	Every row is now wrong.
+l1-erreur	19.90-23.61	We undo with Control Z, then click a single cell in the column.
+l1-erreur	24.01-27.32	Excel then sorts the whole range, and each name keeps its premium.
+l1-retenir	0.00-1.58	Let's keep the essentials of this lesson.
+l1-retenir	1.98-5.51	Sorting arranges the rows, and filtering hides them without deleting them.
+l1-retenir	5.91-9.39	Before sorting, click a single cell, so that each row moves as a whole.
+l1-retenir	9.79-12.94	To sort on several columns, add levels with the Sort button.
+l1-retenir	13.34-18.04	Finally, under a filter, use subtotal with code 109, not sum.
+
+### lecon-2
+l2-definition	0.00-1.40	Let's start with the definition.
+l2-definition	1.80-5.79	A structured table is a named range of data that Excel manages as a whole.
+l2-definition	6.18-9.85	You create it with Control T, or with the Table button on the Insert tab.
+l2-definition	10.25-13.29	It gets headings with filters, banded rows and a name.
+l2-definition	13.69-16.48	It grows on its own as soon as you add a row just below it.
+l2-definition	16.88-21.56	And its formulas use structured references, which name a column instead of listing its cells.
+l2-intuition	0.00-3.61	In plain words, an ordinary range is a pile of loose sheets.
+l2-intuition	4.01-6.08	A structured table is a ring binder.
+l2-intuition	6.48-9.18	When you add a page, it files itself in the right place.
+l2-intuition	9.58-12.49	And each divider has a name, such as Premiums or Region.
+l2-exemple-1	0.00-1.24	Here is a first example.
+l2-exemple-1	1.64-4.32	We click in the sales range, then press Control T.
+l2-exemple-1	4.71-10.10	Excel suggests the range ay one to D seven, and we keep the box that says the table has headers.
+l2-exemple-1	10.50-12.59	Excel turns the range into a table.
+l2-exemple-1	12.99-16.68	The headings get a dark colour with their filters, and every other row is shaded.
+l2-exemple-1	17.08-23.08	Finally, on the Table Design tab, we replace the name Table1 with Sales, a name that says what the table contains.
+l2-exemple-2	0.00-3.07	Let's move to the second example, the calculated column.
+l2-exemple-2	3.47-6.67	We add a Commission heading to the right of the table, which grows at once.
+l2-exemple-2	7.07-10.74	In E two, we type equals this row's Premiums times 5 percent.
+l2-exemple-2	11.14-13.85	The at sign means the premium of this row.
+l2-exemple-2	14.25-18.57	As soon as we confirm, Excel fills the whole column, with no copying.
+l2-exemple-2	18.97-24.33	For Awa, three thousand six hundred times five percent is one hundred and eighty euros.
+l2-exemple-2	24.73-30.72	For Chloé, four thousand five hundred times five percent is two hundred and twenty-five euros.
+l2-exemple-2	31.12-34.30	In total, the six commissions come to nine hundred euros.
+l2-exemple-3	0.00-2.86	Here is the third example, the structured reference.
+l2-exemple-3	3.26-9.39	Next to the table, in E two, we type equals sum open bracket, Sales, column Premiums, close bracket.
+l2-exemple-3	9.79-12.94	It reads, the sum of the Premiums column of the Sales table.
+l2-exemple-3	13.34-15.41	The result is eighteen thousand euros.
+l2-exemple-3	15.81-18.40	Now we add a sale, just below the table, in row eight.
+l2-exemple-3	18.80-21.90	Gaël, in the North, home insurance, for two thousand euros.
+l2-exemple-3	22.30-24.64	The table grows on its own down to row eight.
+l2-exemple-3	25.04-28.89	And without touching the formula, the total goes up to twenty thousand euros.
+l2-erreur	0.00-1.78	Now here is the common mistake.
+l2-erreur	2.19-4.66	In this range, row four was left empty.
+l2-erreur	5.06-7.39	We click in ay one and press Control T.
+l2-erreur	7.79-13.78	Excel only suggests the range ay one to D three, because it assumes the data ends at the first empty row.
+l2-erreur	14.18-17.62	The four sales below are left out, and every total will be wrong.
+l2-erreur	18.02-18.99	The fix is simple.
+l2-erreur	19.39-22.23	We first delete the empty row, then create the table.
+l2-erreur	22.63-24.38	All six sales are then inside.
+l2-retenir	0.00-1.58	Let's keep the essentials of this lesson.
+l2-retenir	1.98-5.57	Control T turns a range with no empty rows into a structured table.
+l2-retenir	5.97-7.59	Give it a name that says what it contains.
+l2-retenir	8.00-10.41	A formula typed in a column fills the whole column.
+l2-retenir	10.81-15.00	And a structured reference, such as Sales Premiums, follows the table as it grows.
+
+### lecon-3
+l3-definition	0.00-1.40	Let's start with the definition.
+l3-definition	1.80-4.92	Conditional formatting applies a colour to a cell when a rule is true.
+l3-definition	5.33-6.53	You find it on the Home tab.
+l3-definition	6.92-12.42	The rule is tested on every cell of the chosen range, and it is recalculated whenever a value changes.
+l3-definition	12.82-16.38	Finally, a rule written as a formula can colour a whole row.
+l3-intuition	0.00-2.88	In plain words, it is a highlighter that works on its own.
+l3-intuition	3.28-4.50	You give it the rule only once.
+l3-intuition	4.89-10.08	After that, Excel highlights the right cells, and it updates the colours at every new entry.
+l3-exemple-1	0.00-1.24	Here is a first example.
+l3-exemple-1	1.64-4.76	We select the premiums column, from D two to D seven.
+l3-exemple-1	5.16-8.96	In Conditional Formatting, we choose Highlight Cells Rules, then Greater Than.
+l3-exemple-1	9.36-11.37	We type three thousand, and we pick green.
+l3-exemple-1	11.77-15.69	The premiums of Awa and Chloé turn green, because they are above three thousand.
+l3-exemple-1	16.09-17.27	Watch the case of Farid.
+l3-exemple-1	17.67-21.50	Three thousand is not strictly greater than three thousand, so his cell stays white.
+l3-exemple-2	0.00-1.34	Let's move to the second example.
+l3-exemple-2	1.74-7.24	We correct the premium of Emma, which goes from two thousand seven hundred to three thousand two hundred euros.
+l3-exemple-2	7.64-11.64	Without doing anything else, her cell turns green, because the rule is recalculated.
+l3-exemple-2	12.04-16.26	We then add a second rule on the same range, Less Than two thousand, in red.
+l3-exemple-2	16.66-20.29	The premium of Daniel, one thousand eight hundred euros, turns red.
+l3-exemple-2	20.69-22.91	So one range can carry several rules.
+l3-exemple-3	0.00-3.38	Here is the third example, a formula rule to colour whole rows.
+l3-exemple-3	3.77-8.72	We select the whole table, from ay two to D seven, then choose New Rule, and Use a formula.
+l3-exemple-3	9.12-13.24	We then type the rule equals dollar D two greater than or equal to 3000.
+l3-exemple-3	13.64-16.48	The dollar locks column D, and the row stays free.
+l3-exemple-3	16.88-20.93	So for every cell of row two, Excel tests the premium of Awa.
+l3-exemple-3	21.33-26.63	Three thousand six hundred is greater than or equal to three thousand, so the whole row turns green.
+l3-exemple-3	27.03-31.70	This time, Farid is green too, because the rule says greater than or equal to.
+l3-erreur	0.00-2.93	Now here is the common mistake, the missing dollar.
+l3-erreur	3.33-8.26	On the same range, we type the rule equals D two greater than or equal to 3000.
+l3-erreur	8.65-9.95	Only column A gets coloured!
+l3-erreur	10.35-14.64	Excel writes the rule for cell ay two, then shifts it like a copied formula.
+l3-erreur	15.04-20.66	In B two, it becomes equals E two greater than or equal to 3000, and cell E two is empty.
+l3-erreur	21.06-22.93	We put the dollar back before the letter D.
+l3-erreur	23.33-25.98	The column stays fixed, and whole rows are coloured.
+l3-retenir	0.00-1.58	Let's keep the essentials of this lesson.
+l3-retenir	1.98-6.06	Conditional formatting colours cells by a rule, recalculated at every entry.
+l3-retenir	6.46-10.71	Greater Than excludes the boundary, while greater than or equal to includes it.
+l3-retenir	11.11-13.19	Several rules can apply to the same range.
+l3-retenir	13.59-17.39	And to colour a whole row, write a formula with the dollar before the column letter.
+
+### lecon-4
+l4-definition	0.00-1.40	Let's start with the definition.
+l4-definition	1.80-4.66	Data validation limits what can be typed into a cell.
+l4-definition	5.06-8.14	You open it with the Data Validation button, on the Data tab.
+l4-definition	8.54-13.75	In the Allow box, you choose the permitted type, a whole number, a decimal number, a list or a date.
+l4-definition	14.15-17.20	An entry that breaks the rule is rejected by an error message.
+l4-definition	17.60-19.60	And a list turns into a drop-down menu.
+l4-intuition	0.00-3.40	In plain words, it is a doorkeeper at the entrance of the cell.
+l4-intuition	3.80-5.77	It checks every entry before letting it in.
+l4-intuition	6.17-11.29	It is always better to block an error when it is typed than to hunt for it later in a thousand rows.
+l4-exemple-1	0.00-2.44	Here is a first example, the drop-down list.
+l4-exemple-1	2.85-5.85	We select the Product column, from C two to C eight.
+l4-exemple-1	6.25-11.51	In the validation, we choose List, and we type the source, Car, Home and Health, separated by commas.
+l4-exemple-1	11.90-15.61	When we then click in C eight, an arrow appears to the right of the cell.
+l4-exemple-1	16.01-18.17	We open the menu, and we choose Home.
+l4-exemple-1	18.57-22.51	Nobody can type Homes or Helth any more, because the spelling is imposed by the list.
+l4-exemple-2	0.00-2.40	Let's move to the second example, a limited number.
+l4-exemple-2	2.80-7.02	In this fictional company, an advisor signs at most fifty policies a month.
+l4-exemple-2	7.42-11.84	We select the policies column, and we allow a whole number between zero and fifty.
+l4-exemple-2	12.24-15.26	In B five, we type one hundred and twenty, instead of twelve.
+l4-exemple-2	15.66-18.01	Excel rejects the value, with an error message.
+l4-exemple-2	18.41-19.87	We try again and type six.
+l4-exemple-2	20.27-23.32	Six is between zero and fifty, so the entry is accepted.
+l4-erreur	0.00-1.78	Now here is the common mistake.
+l4-erreur	2.19-5.19	Cell B three already held eighty before we created the rule.
+l4-erreur	5.59-9.02	Excel shows no message, because validation only checks new entries.
+l4-erreur	9.41-12.43	A value pasted from another file can also slip through.
+l4-erreur	12.83-16.76	To find them, we choose Circle Invalid Data, in the validation menu.
+l4-erreur	17.16-20.81	Excel then flags B three, and we correct the value to eight.
+l4-retenir	0.00-1.58	Let's keep the essentials of this lesson.
+l4-retenir	1.98-4.55	Data validation blocks errors at the moment they are typed.
+l4-retenir	4.95-7.24	A list imposes the spelling of the categories.
+l4-retenir	7.64-10.20	For a number or a date, set the permitted limits.
+l4-retenir	10.60-14.54	But values that are already there are not checked, so circle the invalid data.
+
+### lecon-5
+l5-definition	0.00-1.40	Let's start with the definition.
+l5-definition	1.80-4.96	A chart is a picture of the data that answers a precise question.
+l5-definition	5.36-8.21	To compare categories, we choose columns or bars.
+l5-definition	8.61-10.89	To follow a change over time, we choose a line.
+l5-definition	11.29-16.16	And to show the share of each item in a whole, we choose a pie, with few slices.
+l5-definition	16.56-21.25	The Recommended Charts button, on the Insert tab, suggests choices based on the selected data.
+l5-intuition	0.00-3.29	In plain words, always choose the question before the chart.
+l5-intuition	3.69-4.70	Who sells the most?
+l5-intuition	5.30-6.42	Then we choose columns.
+l5-intuition	6.82-8.48	Is it going up over time?
+l5-intuition	9.08-10.09	We choose a line.
+l5-intuition	10.48-12.41	What share of the total for each one?
+l5-intuition	13.01-13.94	We choose a pie.
+l5-exemple-1	0.00-1.24	Here is a first example.
+l5-exemple-1	1.64-4.09	We want to compare the premiums of the three regions.
+l5-exemple-1	4.49-6.77	We first add up the premiums of each region.
+l5-exemple-1	7.17-13.06	The North makes three thousand six hundred plus four thousand five hundred, so eight thousand one hundred euros.
+l5-exemple-1	13.46-17.80	The South makes five thousand one hundred euros, and the East four thousand eight hundred.
+l5-exemple-1	18.20-20.80	To compare categories, we insert columns.
+l5-exemple-1	21.20-24.35	One column per region, and the height is read at a glance.
+l5-exemple-1	24.75-26.10	The North is clearly ahead.
+l5-exemple-2	0.00-3.94	Let's move to the second example, the monthly premiums from January to June.
+l5-exemple-2	4.34-6.41	The question is whether the business is growing.
+l5-exemple-2	6.81-7.78	So we choose a line.
+l5-exemple-2	8.18-11.06	It goes up almost everywhere, with a small dip in March.
+l5-exemple-2	11.46-18.71	Between January and June, the rise is seventeen thousand five hundred minus twelve thousand, so five thousand five hundred euros.
+l5-exemple-2	19.11-24.59	We divide by the starting value, twelve thousand, and we get a rise of about forty-five point eight percent.
+l5-exemple-3	0.00-1.41	Here is the third example.
+l5-exemple-3	1.81-4.41	What share of the total does each product represent?
+l5-exemple-3	5.01-7.89	Total premiums come to eighteen thousand euros.
+l5-exemple-3	8.29-10.97	We choose a pie, because there are only three slices.
+l5-exemple-3	11.37-14.44	Car insurance brings in eight thousand one hundred euros.
+l5-exemple-3	14.84-19.88	For car insurance, eight thousand one hundred divided by eighteen thousand gives forty-five percent.
+l5-exemple-3	20.28-24.33	Home makes thirteen point three percent, and health forty-one point seven percent.
+l5-exemple-3	24.73-28.03	The three shares indeed make one hundred percent, because they form a whole.
+l5-erreur	0.00-3.07	Now here is the common mistake, the truncated axis.
+l5-erreur	3.47-8.11	Here, the vertical axis starts at four thousand five hundred euros, and not at zero.
+l5-erreur	8.51-11.53	The North column then looks twelve times taller than the East one.
+l5-erreur	11.93-17.05	In reality, eight thousand one hundred divided by four thousand eight hundred gives about one point seven.
+l5-erreur	17.45-19.75	So we reset the start of the axis to zero.
+l5-erreur	20.15-21.45	The heights become honest again.
+l5-retenir	0.00-1.58	Let's keep the essentials of this lesson.
+l5-retenir	1.98-3.93	It is the question that chooses the chart.
+l5-retenir	4.33-5.99	To compare, use columns.
+l5-retenir	6.39-8.29	For a change over time, use a line.
+l5-retenir	8.70-12.73	For shares, use a pie, only if they form a whole and are few.
+l5-retenir	13.13-15.64	And the axis of a column chart always starts at zero.
+
+### lecon-6
+l6-definition	0.00-1.40	Let's start with the definition.
+l6-definition	1.80-8.36	Clean data has one row per record, a single piece of information per column, and the same format throughout a column.
+l6-definition	8.76-9.80	Three tools clean it.
+l6-definition	10.20-12.14	The trim function removes extra spaces.
+l6-definition	12.54-16.29	The Remove Duplicates button, on the Data tab, deletes repeated rows.
+l6-definition	16.69-19.59	And a number stored as text must be converted to a number.
+l6-definition	19.98-24.71	Finally, we always run a check, by counting and adding up before and after cleaning.
+l6-intuition	0.00-2.29	In plain words, you wash the vegetables before cooking.
+l6-intuition	2.69-6.26	Sorting, filtering or charting dirty data gives wrong results.
+l6-intuition	6.66-9.14	So cleaning comes first, and it is always checked.
+l6-exemple-1	0.00-1.24	Here is a first example.
+l6-exemple-1	1.64-5.06	Some names were copied from another program, with invisible spaces.
+l6-exemple-1	5.46-7.89	On screen, each dot stands for a space.
+l6-exemple-1	8.29-13.06	In B two, we type equals trim open bracket, ay two, close bracket.
+l6-exemple-1	13.46-17.52	The two spaces at the start disappear, and Awa goes from five characters to three.
+l6-exemple-1	17.92-19.29	We copy the formula down.
+l6-exemple-1	19.69-23.72	The spaces at the end disappear too, but the space between two words is kept.
+l6-exemple-1	24.12-30.57	This matters, because for a filter or a sort, Awa with or without spaces are two different texts.
+l6-exemple-2	0.00-1.34	Let's move to the second example.
+l6-exemple-2	1.74-3.91	The sale of Bruno was typed in twice.
+l6-exemple-2	4.31-9.31	Before cleaning, we count seven rows and twenty thousand four hundred euros of premiums.
+l6-exemple-2	9.71-12.98	The two rows of Bruno are identical, column by column.
+l6-exemple-2	13.38-18.63	We click in the range, then on Remove Duplicates, on the Data tab, keeping all the columns ticked.
+l6-exemple-2	19.03-21.84	Excel reports that one duplicate value was removed.
+l6-exemple-2	22.24-23.23	Let's now run the check.
+l6-exemple-2	23.63-26.42	Six rows and eighteen thousand euros remain.
+l6-exemple-2	26.82-31.71	The difference, two thousand four hundred euros, is indeed the sale of Bruno counted twice.
+l6-erreur	0.00-1.78	Now here is the common mistake.
+l6-erreur	2.19-8.40	Below the premiums, equals sum open bracket, C two to C seven, close bracket shows fifteen thousand three hundred.
+l6-erreur	8.80-12.38	Two thousand seven hundred euros are missing, the premium of Emma.
+l6-erreur	12.78-20.46	To understand why, we check with equals count open bracket, C two to C seven, close bracket, which counts the numbers.
+l6-erreur	20.86-23.39	The result is five, while there are six rows.
+l6-erreur	23.79-26.18	The premium of Emma is a number stored as text.
+l6-erreur	26.58-29.55	You can also spot it, because it is aligned to the left.
+l6-erreur	29.95-32.63	With the warning button, we choose Convert to Number.
+l6-erreur	33.03-36.97	The sum goes up to eighteen thousand, and count now finds six numbers.
+l6-retenir	0.00-1.58	Let's keep the essentials of this lesson.
+l6-retenir	1.98-3.70	We clean first, then we check.
+l6-retenir	4.10-8.46	trim removes spaces at the start, at the end, and the doubled ones.
+l6-retenir	8.86-12.09	After removing duplicates, count the rows again and check the total.
+l6-retenir	12.49-16.81	And if count returns a value lower than the number of rows, a number is stored as text.
+
+### ouverture
+n3-01-accueil	0.00-2.35	Hello and welcome to Actu Basics!
+n3-01-accueil	2.75-6.30	In this video, you follow all of Excel Level 3, data analysis.
+n3-01-accueil	6.70-14.17	There are six lessons, then six fully worked exercises, and finally a project that starts from a raw table and ends with a clear chart.
+n3-02-accroche	0.00-1.35	Let's start with an exam question.
+n3-02-accroche	1.75-5.18	You filter a table of six sales to keep only car insurance.
+n3-02-accroche	5.58-6.75	Three rows remain visible.
+n3-02-accroche	7.15-17.32	Below the table, does the formula equals sum open bracket, D two to D seven, close bracket show the total of the three visible rows, or the total of all six rows?
+n3-02-accroche	17.92-19.11	Keep your answer in mind.
+n3-02-accroche	19.52-22.75	From the very first lesson, you will be able to justify it.
+n3-03-programme	0.00-1.13	Here is the plan of the video.
+n3-03-programme	1.53-5.89	First, you will learn to sort and filter, then to turn a range into a structured table.
+n3-03-programme	6.29-12.01	Next come conditional formatting, data validation, choosing the right chart, and finally cleaning your data.
+n3-03-programme	12.41-16.32	The examples follow the sales of Actu Basics Insurance, a fictional company.
+n3-03-programme	16.72-19.84	The chapters are in the description, so go at your own pace.
+

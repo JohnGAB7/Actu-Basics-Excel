@@ -1,0 +1,56 @@
+1
+00:00:00,498 --> 00:00:01,933
+Let's move to the second exercise.
+
+2
+00:00:02,723 --> 00:00:05,357
+This table of six sales is filtered on the Health product.
+
+3
+00:00:06,147 --> 00:00:08,186
+The three hidden sales are shown below the table.
+
+4
+00:00:08,976 --> 00:00:21,022
+What do =SUM(C2:C7) and then =SUBTOTAL(109,C2:C7) return?
+
+5
+00:00:21,962 --> 00:00:23,511
+Pause the video and work it out.
+
+6
+00:00:30,051 --> 00:00:31,570
+Now here is the solution.
+
+7
+00:00:32,360 --> 00:00:34,821
+SUM adds all the rows, even hidden ones.
+
+8
+00:00:35,611 --> 00:00:39,852
+Three thousand three hundred plus two thousand one hundred plus four thousand
+
+9
+00:00:39,892 --> 00:00:44,300
+two hundred plus three thousand plus two thousand four hundred plus one thousand
+
+10
+00:00:44,340 --> 00:00:47,414
+eight hundred make sixteen thousand eight hundred euros.
+
+11
+00:00:48,204 --> 00:00:51,790
+SUBTOTAL, with code 109, adds only the visible rows.
+
+12
+00:00:52,580 --> 00:00:55,757
+Two thousand one hundred plus four thousand two hundred plus one thousand
+
+13
+00:00:55,797 --> 00:00:58,049
+eight hundred make eight thousand one hundred euros.
+
+14
+00:00:58,839 --> 00:01:00,490
+That is the true total for health.
+

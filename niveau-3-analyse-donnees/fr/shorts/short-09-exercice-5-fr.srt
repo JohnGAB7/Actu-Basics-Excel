@@ -1,0 +1,56 @@
+1
+00:00:00,504 --> 00:00:03,550
+Voici le cinquième exercice, de type examen.
+
+2
+00:00:04,340 --> 00:00:12,544
+On applique à la plage A2:C7 une règle par formule, =$C2>=3000, en vert.
+
+3
+00:00:13,334 --> 00:00:15,144
+Quelles cellules passent en vert ?
+
+4
+00:00:16,084 --> 00:00:18,521
+Et que se passe-t-il si l'on oublie le dollar ?
+
+5
+00:00:19,461 --> 00:00:21,710
+Mets la vidéo en pause et cherche.
+
+6
+00:00:30,250 --> 00:00:32,247
+Voici maintenant la correction.
+
+7
+00:00:33,037 --> 00:00:37,774
+Avec le dollar, chaque cellule teste la prime de sa ligne, en colonne C.
+
+8
+00:00:38,564 --> 00:00:43,403
+Les lignes de Gaël, d'Ibrahim et de Jade passent en vert, car leurs primes sont
+
+9
+00:00:43,443 --> 00:00:45,626
+supérieures ou égales à trois mille.
+
+10
+00:00:46,416 --> 00:00:50,456
+Jade est incluse, car la règle dit supérieur ou égal.
+
+11
+00:00:51,246 --> 00:00:54,208
+Cela fait trois lignes entières, soit neuf cellules.
+
+12
+00:00:54,998 --> 00:00:58,582
+Si l'on oublie le dollar, la règle se décale vers la droite.
+
+13
+00:00:59,372 --> 00:01:02,614
+En B2, elle teste D2, qui est vide.
+
+14
+00:01:03,404 --> 00:01:06,727
+Seules les cellules A2, A4 et A5 restent vertes.
+

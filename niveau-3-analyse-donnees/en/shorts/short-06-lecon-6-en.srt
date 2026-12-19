@@ -1,0 +1,192 @@
+1
+00:00:00,500 --> 00:00:01,858
+Let's start with the definition.
+
+2
+00:00:02,648 --> 00:00:06,910
+Clean data has one row per record, a single piece of information per column,
+
+3
+00:00:06,950 --> 00:00:09,174
+and the same format throughout a column.
+
+4
+00:00:09,964 --> 00:00:10,957
+Three tools clean it.
+
+5
+00:00:11,747 --> 00:00:13,648
+The TRIM function removes extra spaces.
+
+6
+00:00:14,438 --> 00:00:18,152
+The Remove Duplicates button, on the Data tab, deletes repeated rows.
+
+7
+00:00:18,942 --> 00:00:21,796
+And a number stored as text must be converted to a number.
+
+8
+00:00:22,586 --> 00:00:26,756
+Finally, we always run a check, by counting and adding up before and after
+
+9
+00:00:26,796 --> 00:00:27,268
+cleaning.
+
+10
+00:00:28,608 --> 00:00:30,862
+In plain words, you wash the vegetables before cooking.
+
+11
+00:00:31,652 --> 00:00:35,181
+Sorting, filtering or charting dirty data gives wrong results.
+
+12
+00:00:35,971 --> 00:00:38,406
+So cleaning comes first, and it is always checked.
+
+13
+00:00:39,746 --> 00:00:40,950
+Here is a first example.
+
+14
+00:00:41,740 --> 00:00:45,119
+Some names were copied from another program, with invisible spaces.
+
+15
+00:00:45,909 --> 00:00:48,293
+On screen, each dot stands for a space.
+
+16
+00:00:49,083 --> 00:00:53,815
+In B2, we type =TRIM(A2).
+
+17
+00:00:54,605 --> 00:00:58,624
+The two spaces at the start disappear, and Awa goes from five characters to three.
+
+18
+00:00:59,414 --> 00:01:00,744
+We copy the formula down.
+
+19
+00:01:01,534 --> 00:01:05,525
+The spaces at the end disappear too, but the space between two words is kept.
+
+20
+00:01:06,315 --> 00:01:11,649
+This matters, because for a filter or a sort, Awa with or without spaces are two
+
+21
+00:01:11,689 --> 00:01:12,724
+different texts.
+
+22
+00:01:14,764 --> 00:01:16,067
+Let's move to the second example.
+
+23
+00:01:16,857 --> 00:01:18,980
+The sale of Bruno was typed in twice.
+
+24
+00:01:19,770 --> 00:01:24,220
+Before cleaning, we count seven rows and twenty thousand four hundred euros of
+
+25
+00:01:24,260 --> 00:01:24,738
+premiums.
+
+26
+00:01:25,528 --> 00:01:28,759
+The two rows of Bruno are identical, column by column.
+
+27
+00:01:29,549 --> 00:01:33,724
+We click in the range, then on Remove Duplicates, on the Data tab, keeping all
+
+28
+00:01:33,764 --> 00:01:34,751
+the columns ticked.
+
+29
+00:01:35,541 --> 00:01:38,312
+Excel reports that one duplicate value was removed.
+
+30
+00:01:39,102 --> 00:01:40,051
+Let's now run the check.
+
+31
+00:01:40,841 --> 00:01:43,592
+Six rows and eighteen thousand euros remain.
+
+32
+00:01:44,382 --> 00:01:48,906
+The difference, two thousand four hundred euros, is indeed the sale of Bruno counted
+
+33
+00:01:48,946 --> 00:01:49,232
+twice.
+
+34
+00:01:51,272 --> 00:01:53,017
+Now here is the common mistake.
+
+35
+00:01:53,807 --> 00:01:59,984
+Below the premiums, =SUM(C2:C7) shows fifteen thousand three hundred.
+
+36
+00:02:00,774 --> 00:02:04,312
+Two thousand seven hundred euros are missing, the premium of Emma.
+
+37
+00:02:05,102 --> 00:02:12,741
+To understand why, we check with =COUNT(C2:C7), which counts the numbers.
+
+38
+00:02:13,531 --> 00:02:16,021
+The result is five, while there are six rows.
+
+39
+00:02:16,811 --> 00:02:19,157
+The premium of Emma is a number stored as text.
+
+40
+00:02:19,947 --> 00:02:22,884
+You can also spot it, because it is aligned to the left.
+
+41
+00:02:23,674 --> 00:02:26,313
+With the warning button, we choose Convert to Number.
+
+42
+00:02:27,103 --> 00:02:31,004
+The sum goes up to eighteen thousand, and COUNT now finds six numbers.
+
+43
+00:02:33,044 --> 00:02:34,586
+Let's keep the essentials of this lesson.
+
+44
+00:02:35,376 --> 00:02:37,053
+We clean first, then we check.
+
+45
+00:02:37,843 --> 00:02:42,160
+TRIM removes spaces at the start, at the end, and the doubled ones.
+
+46
+00:02:42,950 --> 00:02:46,144
+After removing duplicates, count the rows again and check the total.
+
+47
+00:02:46,934 --> 00:02:50,960
+And if COUNT returns a value lower than the number of rows, a number is stored as
+
+48
+00:02:51,000 --> 00:02:51,211
+text.
+

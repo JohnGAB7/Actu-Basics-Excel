@@ -1,0 +1,56 @@
+1
+00:00:00,501 --> 00:00:02,402
+Passons au deuxième exercice.
+
+2
+00:00:03,192 --> 00:00:06,342
+Ce tableau de six ventes est filtré sur le produit Santé.
+
+3
+00:00:07,132 --> 00:00:10,094
+Les trois ventes masquées sont indiquées sous le tableau.
+
+4
+00:00:10,884 --> 00:00:25,050
+Que renvoient =SOMME(C2:C7), puis =SOUS.TOTAL(109;C2:C7) ?
+
+5
+00:00:25,990 --> 00:00:28,239
+Mets la vidéo en pause et cherche.
+
+6
+00:00:34,779 --> 00:00:36,776
+Voici maintenant la correction.
+
+7
+00:00:37,566 --> 00:00:40,187
+SOMME additionne toutes les lignes, même masquées.
+
+8
+00:00:40,977 --> 00:00:44,480
+Trois mille trois cents plus deux mille cent plus quatre mille deux cents plus
+
+9
+00:00:44,520 --> 00:00:48,069
+trois mille plus deux mille quatre cents plus mille huit cents font seize mille
+
+10
+00:00:48,109 --> 00:00:48,841
+huit cents euros.
+
+11
+00:00:49,631 --> 00:00:54,190
+SOUS.TOTAL, avec le code 109, n'additionne que les lignes visibles.
+
+12
+00:00:54,980 --> 00:00:58,626
+Deux mille cent plus quatre mille deux cents plus mille huit cents font huit
+
+13
+00:00:58,666 --> 00:00:59,451
+mille cent euros.
+
+14
+00:01:00,241 --> 00:01:01,889
+C'est le vrai total de la santé.
+

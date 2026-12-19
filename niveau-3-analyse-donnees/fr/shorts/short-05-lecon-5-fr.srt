@@ -1,0 +1,184 @@
+1
+00:00:00,500 --> 00:00:02,412
+Voici d'abord la définition.
+
+2
+00:00:03,202 --> 00:00:07,230
+Un graphique est une image des données qui répond à une question précise.
+
+3
+00:00:08,020 --> 00:00:11,961
+Pour comparer des catégories, on choisit des colonnes ou des barres.
+
+4
+00:00:12,751 --> 00:00:16,608
+Pour suivre une évolution dans le temps, on choisit une courbe.
+
+5
+00:00:17,398 --> 00:00:21,850
+Et pour montrer la part de chaque élément dans un tout, on choisit des secteurs,
+
+6
+00:00:21,890 --> 00:00:22,861
+avec peu de parts.
+
+7
+00:00:23,651 --> 00:00:28,352
+Le bouton Graphiques recommandés, dans l'onglet Insertion, propose des choix à
+
+8
+00:00:28,392 --> 00:00:30,358
+partir des données sélectionnées.
+
+9
+00:00:31,698 --> 00:00:35,287
+En clair, choisis toujours la question avant le graphique.
+
+10
+00:00:36,077 --> 00:00:37,177
+Qui vend le plus ?
+
+11
+00:00:38,117 --> 00:00:39,402
+On choisit des colonnes.
+
+12
+00:00:40,192 --> 00:00:41,741
+Est-ce que ça monte avec le temps ?
+
+13
+00:00:42,681 --> 00:00:43,961
+On choisit une courbe.
+
+14
+00:00:44,751 --> 00:00:46,575
+Quelle part du total pour chacun ?
+
+15
+00:00:47,515 --> 00:00:48,874
+On choisit des secteurs.
+
+16
+00:00:50,214 --> 00:00:51,929
+Voici un premier exemple.
+
+17
+00:00:52,719 --> 00:00:54,980
+On veut comparer les primes des trois régions.
+
+18
+00:00:55,770 --> 00:00:58,305
+On additionne d'abord les primes de chaque région.
+
+19
+00:00:59,095 --> 00:01:03,503
+Le Nord fait trois mille six cents plus quatre mille cinq cents, soit huit mille
+
+20
+00:01:03,543 --> 00:01:04,115
+cent euros.
+
+21
+00:01:04,905 --> 00:01:09,028
+Le Sud fait cinq mille cent euros, et l'Est quatre mille huit cents.
+
+22
+00:01:09,818 --> 00:01:13,233
+Pour comparer des catégories, on insère des colonnes.
+
+23
+00:01:14,023 --> 00:01:17,519
+Une colonne par région, et la hauteur se lit tout de suite.
+
+24
+00:01:18,309 --> 00:01:20,128
+Le Nord passe nettement devant.
+
+25
+00:01:22,168 --> 00:01:26,484
+Passons au deuxième exemple, les primes mensuelles de janvier à juin.
+
+26
+00:01:27,274 --> 00:01:30,594
+La question est de savoir si l'activité progresse.
+
+27
+00:01:31,384 --> 00:01:32,933
+On choisit donc une courbe.
+
+28
+00:01:33,723 --> 00:01:37,125
+Elle monte presque partout, avec un petit creux en mars.
+
+29
+00:01:37,915 --> 00:01:42,504
+Entre janvier et juin, la hausse vaut dix-sept mille cinq cents moins douze
+
+30
+00:01:42,544 --> 00:01:44,973
+mille, soit cinq mille cinq cents euros.
+
+31
+00:01:45,763 --> 00:01:50,670
+On divise par la valeur de départ, douze mille, et on obtient environ quarante-cinq
+
+32
+00:01:50,710 --> 00:01:52,637
+virgule huit pour cent de hausse.
+
+33
+00:01:54,678 --> 00:01:58,006
+Voici maintenant l'erreur fréquente, l'axe tronqué.
+
+34
+00:01:58,796 --> 00:02:03,889
+Ici, l'axe vertical commence à quatre mille cinq cents euros, et non à zéro.
+
+35
+00:02:04,679 --> 00:02:08,445
+La colonne du Nord paraît alors douze fois plus haute que celle de l'Est.
+
+36
+00:02:09,235 --> 00:02:13,907
+En réalité, huit mille cent divisé par quatre mille huit cents donne environ un
+
+37
+00:02:13,947 --> 00:02:14,682
+virgule sept.
+
+38
+00:02:15,472 --> 00:02:17,818
+On remet donc le début de l'axe à zéro.
+
+39
+00:02:18,608 --> 00:02:20,691
+Les hauteurs redeviennent honnêtes.
+
+40
+00:02:23,031 --> 00:02:25,462
+Retenons l'essentiel de cette leçon.
+
+41
+00:02:26,252 --> 00:02:28,238
+C'est la question qui choisit le graphique.
+
+42
+00:02:29,028 --> 00:02:31,022
+Pour comparer, des colonnes.
+
+43
+00:02:31,812 --> 00:02:34,059
+Pour une évolution, une courbe.
+
+44
+00:02:34,849 --> 00:02:39,534
+Pour des parts, des secteurs, seulement si elles forment un tout et sont peu
+
+45
+00:02:39,574 --> 00:02:40,218
+nombreuses.
+
+46
+00:02:41,008 --> 00:02:43,541
+Et l'axe des colonnes commence toujours à zéro.
+

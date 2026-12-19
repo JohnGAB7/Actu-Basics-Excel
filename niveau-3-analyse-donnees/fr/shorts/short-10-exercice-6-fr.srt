@@ -1,0 +1,56 @@
+1
+00:00:00,497 --> 00:00:04,360
+Voici le sixième et dernier exercice, de type examen.
+
+2
+00:00:05,150 --> 00:00:10,631
+Dans ce fichier reçu, la prime de Hana est stockée comme du texte, son nom porte des
+
+3
+00:00:10,671 --> 00:00:13,720
+espaces, et la ligne cinq répète la ligne deux.
+
+4
+00:00:14,510 --> 00:00:20,057
+Que renvoient NB et SOMME sur B2:B6 avant le nettoyage, puis après ?
+
+5
+00:00:20,997 --> 00:00:23,246
+Mets la vidéo en pause et cherche.
+
+6
+00:00:31,786 --> 00:00:33,783
+Voici maintenant la correction.
+
+7
+00:00:34,573 --> 00:00:40,245
+Avant le nettoyage, NB renvoie quatre, car le texte de Hana n'est pas compté, mais le
+
+8
+00:00:40,285 --> 00:00:41,724
+doublon de Gaël l'est.
+
+9
+00:00:42,514 --> 00:00:46,642
+SOMME additionne trois mille trois cents, quatre mille deux cents, encore trois
+
+10
+00:00:46,682 --> 00:00:50,019
+mille trois cents, et trois mille, soit treize mille huit cents.
+
+11
+00:00:50,809 --> 00:00:56,395
+On nettoie ensuite, avec SUPPRESPACE, la conversion en nombre, puis la suppression
+
+12
+00:00:56,435 --> 00:00:57,150
+du doublon.
+
+13
+00:00:57,940 --> 00:01:01,624
+NB renvoie encore quatre, et SOMME donne douze mille six cents.
+
+14
+00:01:02,414 --> 00:01:06,085
+NB vaut quatre dans les deux cas, mais pour deux raisons différentes.
+

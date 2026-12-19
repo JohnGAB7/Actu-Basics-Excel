@@ -1,0 +1,184 @@
+1
+00:00:00,500 --> 00:00:01,858
+Let's start with the definition.
+
+2
+00:00:02,648 --> 00:00:05,771
+A chart is a picture of the data that answers a precise question.
+
+3
+00:00:06,561 --> 00:00:09,368
+To compare categories, we choose columns or bars.
+
+4
+00:00:10,158 --> 00:00:12,405
+To follow a change over time, we choose a line.
+
+5
+00:00:13,195 --> 00:00:18,017
+And to show the share of each item in a whole, we choose a pie, with few slices.
+
+6
+00:00:18,807 --> 00:00:22,756
+The Recommended Charts button, on the Insert tab, suggests choices based on the
+
+7
+00:00:22,796 --> 00:00:23,463
+selected data.
+
+8
+00:00:24,803 --> 00:00:28,053
+In plain words, always choose the question before the chart.
+
+9
+00:00:28,843 --> 00:00:29,812
+Who sells the most?
+
+10
+00:00:30,752 --> 00:00:31,832
+Then we choose columns.
+
+11
+00:00:32,622 --> 00:00:34,242
+Is it going up over time?
+
+12
+00:00:35,182 --> 00:00:36,148
+We choose a line.
+
+13
+00:00:36,938 --> 00:00:38,823
+What share of the total for each one?
+
+14
+00:00:39,763 --> 00:00:40,653
+We choose a pie.
+
+15
+00:00:41,993 --> 00:00:43,197
+Here is a first example.
+
+16
+00:00:43,987 --> 00:00:46,394
+We want to compare the premiums of the three regions.
+
+17
+00:00:47,184 --> 00:00:49,419
+We first add up the premiums of each region.
+
+18
+00:00:50,209 --> 00:00:54,631
+The North makes three thousand six hundred plus four thousand five hundred, so eight
+
+19
+00:00:54,671 --> 00:00:56,065
+thousand one hundred euros.
+
+20
+00:00:56,855 --> 00:01:00,764
+The South makes five thousand one hundred euros, and the East four thousand eight
+
+21
+00:01:00,804 --> 00:01:01,154
+hundred.
+
+22
+00:01:01,944 --> 00:01:04,506
+To compare categories, we insert columns.
+
+23
+00:01:05,296 --> 00:01:08,400
+One column per region, and the height is read at a glance.
+
+24
+00:01:09,190 --> 00:01:10,499
+The North is clearly ahead.
+
+25
+00:01:12,539 --> 00:01:16,438
+Let's move to the second example, the monthly premiums from January to June.
+
+26
+00:01:17,228 --> 00:01:19,257
+The question is whether the business is growing.
+
+27
+00:01:20,047 --> 00:01:20,982
+So we choose a line.
+
+28
+00:01:21,772 --> 00:01:24,612
+It goes up almost everywhere, with a small dip in March.
+
+29
+00:01:25,402 --> 00:01:29,607
+Between January and June, the rise is seventeen thousand five hundred minus
+
+30
+00:01:29,647 --> 00:01:32,606
+twelve thousand, so five thousand five hundred euros.
+
+31
+00:01:33,396 --> 00:01:37,247
+We divide by the starting value, twelve thousand, and we get a rise of about
+
+32
+00:01:37,287 --> 00:01:38,834
+forty-five point eight percent.
+
+33
+00:01:40,871 --> 00:01:43,905
+Now here is the common mistake, the truncated axis.
+
+34
+00:01:44,695 --> 00:01:49,014
+Here, the vertical axis starts at four thousand five hundred euros, and not at
+
+35
+00:01:49,054 --> 00:01:49,293
+zero.
+
+36
+00:01:50,083 --> 00:01:53,059
+The North column then looks twelve times taller than the East one.
+
+37
+00:01:53,849 --> 00:01:57,564
+In reality, eight thousand one hundred divided by four thousand eight hundred
+
+38
+00:01:57,604 --> 00:01:58,929
+gives about one point seven.
+
+39
+00:01:59,719 --> 00:02:01,983
+So we reset the start of the axis to zero.
+
+40
+00:02:02,773 --> 00:02:04,030
+The heights become honest again.
+
+41
+00:02:06,370 --> 00:02:07,912
+Let's keep the essentials of this lesson.
+
+42
+00:02:08,702 --> 00:02:10,609
+It is the question that chooses the chart.
+
+43
+00:02:11,399 --> 00:02:13,025
+To compare, use columns.
+
+44
+00:02:13,815 --> 00:02:15,676
+For a change over time, use a line.
+
+45
+00:02:16,466 --> 00:02:20,461
+For shares, use a pie, only if they form a whole and are few.
+
+46
+00:02:21,251 --> 00:02:23,716
+And the axis of a column chart always starts at zero.
+

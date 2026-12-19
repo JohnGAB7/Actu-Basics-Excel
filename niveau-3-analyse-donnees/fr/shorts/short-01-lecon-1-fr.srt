@@ -1,0 +1,164 @@
+1
+00:00:00,500 --> 00:00:02,412
+Voici d'abord la définition.
+
+2
+00:00:03,202 --> 00:00:07,877
+Trier, c'est réordonner les lignes d'une plage selon une colonne, en ordre
+
+3
+00:00:07,917 --> 00:00:09,470
+croissant ou décroissant.
+
+4
+00:00:10,260 --> 00:00:13,682
+Chaque ligne bouge en entier, et ses cellules restent ensemble.
+
+5
+00:00:14,472 --> 00:00:19,209
+Filtrer, c'est masquer temporairement les lignes qui ne respectent pas un critère.
+
+6
+00:00:19,999 --> 00:00:21,551
+Rien n'est jamais supprimé.
+
+7
+00:00:22,341 --> 00:00:24,786
+Les deux commandes se trouvent dans l'onglet Données.
+
+8
+00:00:26,127 --> 00:00:27,842
+Voici un premier exemple.
+
+9
+00:00:28,632 --> 00:00:31,664
+Ce tableau fictif présente les primes de six conseillers.
+
+10
+00:00:32,454 --> 00:00:35,336
+On veut les classer de la meilleure vente à la plus faible.
+
+11
+00:00:36,126 --> 00:00:40,280
+On clique sur une seule cellule de la colonne Primes, puis, dans l'onglet
+
+12
+00:00:40,320 --> 00:00:42,980
+Données, sur Trier du plus grand au plus petit.
+
+13
+00:00:43,770 --> 00:00:46,299
+Les lignes entières remontent ou descendent.
+
+14
+00:00:47,089 --> 00:00:51,307
+Quatre mille cinq cents passe en tête, puis trois mille six cents, et ainsi de
+
+15
+00:00:51,347 --> 00:00:52,999
+suite jusqu'à mille huit cents.
+
+16
+00:00:53,789 --> 00:00:57,200
+Chloé arrive donc première, et son nom l'a suivie.
+
+17
+00:00:59,240 --> 00:01:02,910
+Passons au deuxième exemple, un tri à deux niveaux.
+
+18
+00:01:03,700 --> 00:01:07,923
+Dans l'onglet Données, le bouton Trier ouvre une boîte de dialogue.
+
+19
+00:01:08,713 --> 00:01:14,255
+On ajoute un premier niveau, la Région, de A à Z, puis un second niveau, les Primes,
+
+20
+00:01:14,295 --> 00:01:16,116
+du plus grand au plus petit.
+
+21
+00:01:16,906 --> 00:01:22,349
+Excel range d'abord les régions dans l'ordre alphabétique, Est, puis Nord, puis
+
+22
+00:01:22,389 --> 00:01:22,627
+Sud.
+
+23
+00:01:23,417 --> 00:01:27,456
+Ensuite, le second niveau départage les lignes d'une même région.
+
+24
+00:01:28,246 --> 00:01:32,015
+Dans l'Est, Farid et ses trois mille euros passent avant Daniel.
+
+25
+00:01:32,805 --> 00:01:36,315
+On lit ainsi, dans chaque région, la meilleure vente d'abord.
+
+26
+00:01:38,364 --> 00:01:41,323
+Voici maintenant le piège de la question d'examen.
+
+27
+00:01:42,113 --> 00:01:44,554
+Le filtre ne garde que l'assurance auto.
+
+28
+00:01:45,344 --> 00:01:52,400
+En D8, on a écrit =SOMME(D2:D7).
+
+29
+00:01:53,190 --> 00:01:58,096
+Le résultat est dix-huit mille euros, car SOMME additionne toutes les lignes de la
+
+30
+00:01:58,136 --> 00:01:59,363
+plage, même masquées.
+
+31
+00:02:00,153 --> 00:02:02,230
+Ce n'est pas le total des lignes visibles.
+
+32
+00:02:03,020 --> 00:02:12,296
+On remplace donc la formule par =SOUS.TOTAL(109;D2:D7).
+
+33
+00:02:13,086 --> 00:02:18,014
+Avec le code 109, la fonction SOUS.TOTAL additionne seulement les lignes visibles.
+
+34
+00:02:18,804 --> 00:02:22,203
+Trois mille six cents plus mille huit cents plus deux mille sept cents font huit
+
+35
+00:02:22,243 --> 00:02:22,934
+mille cent euros.
+
+36
+00:02:24,969 --> 00:02:27,400
+Retenons l'essentiel de cette leçon.
+
+37
+00:02:28,190 --> 00:02:32,228
+Trier range les lignes, et filtrer les masque sans les supprimer.
+
+38
+00:02:33,018 --> 00:02:37,857
+Avant de trier, clique sur une seule cellule, pour que chaque ligne bouge en
+
+39
+00:02:37,897 --> 00:02:38,306
+entier.
+
+40
+00:02:39,096 --> 00:02:43,405
+Pour trier sur plusieurs colonnes, ajoute des niveaux dans le bouton Trier.
+
+41
+00:02:44,195 --> 00:02:49,819
+Enfin, sous un filtre, utilise SOUS.TOTAL avec le code 109, et non SOMME.
+

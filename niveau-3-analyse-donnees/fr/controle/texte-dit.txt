@@ -1,0 +1,397 @@
+### chapitres
+ch-01	0.00-3.73	Commençons par le premier chapitre, trier et filtrer.
+ch-01	4.13-10.08	Avant d'analyser des données, il faut savoir les ranger et n'afficher que les lignes utiles.
+ch-02	0.00-2.11	Tu sais ranger et filtrer une plage.
+ch-02	2.51-8.90	Deuxième chapitre, la transformer en tableau structuré, qui s'agrandit et se calcule tout seul.
+ch-03	0.00-1.06	Ton tableau est prêt.
+ch-03	1.46-7.31	Troisième chapitre, la mise en forme conditionnelle, pour que les couleurs signalent toutes seules ce qui compte.
+ch-04	0.00-3.09	Des données bien présentées doivent d'abord être justes.
+ch-04	3.49-8.54	Quatrième chapitre, la validation des données, qui empêche les erreurs de saisie.
+ch-05	0.00-1.94	Tes données sont justes et lisibles.
+ch-05	2.34-7.40	Cinquième chapitre, les montrer avec le graphique qui répond vraiment à la question posée.
+ch-06	0.00-4.71	Dernier chapitre avant les exercices, nettoyer et contrôler les données.
+ch-06	5.11-8.64	Car un fichier reçu n'est presque jamais propre du premier coup.
+
+### exercices
+ex-00-methode	0.00-2.03	Place maintenant aux exercices.
+ex-00-methode	2.43-7.93	Il y en a six, du plus simple au type examen, puis un projet qui reprend tout le niveau.
+ex-00-methode	8.33-14.19	Pour chacun, lis l'énoncé, mets la vidéo en pause et cherche avant de regarder la correction.
+ex-01-enonce	0.00-2.29	Commençons par le premier exercice.
+ex-01-enonce	2.69-6.60	On trie ce tableau selon les primes, du plus grand au plus petit.
+ex-01-enonce	7.00-10.90	Dans quel ordre apparaissent les conseillers, et qui arrive troisième ?
+ex-01-enonce	11.50-13.79	Mets la vidéo en pause et cherche.
+ex-01-correction	0.00-2.04	Voici maintenant la correction.
+ex-01-correction	2.44-9.27	La plus forte prime est celle d'Ibrahim, quatre mille deux cents euros, puis celle de Gaël, trois mille trois cents.
+ex-01-correction	9.67-15.51	Viennent ensuite Jade, Kofi, Hana, et enfin Lou, avec mille huit cents euros.
+ex-01-correction	15.91-19.89	La troisième place revient donc à Jade, avec trois mille euros.
+ex-02-enonce	0.00-1.94	Passons au deuxième exercice.
+ex-02-enonce	2.34-5.53	Ce tableau de six ventes est filtré sur le produit Santé.
+ex-02-enonce	5.93-8.93	Les trois ventes masquées sont indiquées sous le tableau.
+ex-02-enonce	9.33-23.54	Que renvoient égal somme parenthèse ouvrante, cé deux deux-points cé sept, parenthèse fermante, puis égal sous-total parenthèse ouvrante, 109, point-virgule, cé deux deux-points cé sept, parenthèse fermante ?
+ex-02-enonce	24.14-26.43	Mets la vidéo en pause et cherche.
+ex-02-correction	0.00-2.04	Voici maintenant la correction.
+ex-02-correction	2.44-5.10	Somme additionne toutes les lignes, même masquées.
+ex-02-correction	5.50-13.40	Trois mille trois cents plus deux mille cent plus quatre mille deux cents plus trois mille plus deux mille quatre cents plus mille huit cents font seize mille huit cents euros.
+ex-02-correction	13.80-18.40	Sous-total, avec le code 109, n'additionne que les lignes visibles.
+ex-02-correction	18.80-23.31	Deux mille cent plus quatre mille deux cents plus mille huit cents font huit mille cent euros.
+ex-02-correction	23.71-25.40	C'est le vrai total de la santé.
+ex-03-enonce	0.00-1.94	Voici le troisième exercice.
+ex-03-enonce	2.34-7.75	On applique à la plage bé deux deux-points bé sept la règle Supérieur à trois mille, en vert.
+ex-03-enonce	8.15-11.16	Combien de cellules passent en vert, et lesquelles ?
+ex-03-enonce	11.76-14.05	Mets la vidéo en pause et cherche.
+ex-03-correction	0.00-2.04	Voici maintenant la correction.
+ex-03-correction	2.44-6.95	Les primes de Gaël et d'Ibrahim dépassent trois mille, elles passent en vert.
+ex-03-correction	7.35-8.75	Le piège est Jade.
+ex-03-correction	9.15-14.38	Trois mille n'est pas strictement supérieur à trois mille, donc sa cellule reste blanche.
+ex-03-correction	14.78-16.62	Il y a donc deux cellules vertes.
+ex-04-enonce	0.00-2.03	Passons au quatrième exercice.
+ex-04-enonce	2.43-7.93	Pour chacune des quatre questions à l'écran, quel type de graphique choisis-tu, et pourquoi ?
+ex-04-enonce	8.53-10.82	Mets la vidéo en pause et cherche.
+ex-04-correction	0.00-2.04	Voici maintenant la correction.
+ex-04-correction	2.44-6.87	La première question compare quatre régions, on choisit donc des colonnes.
+ex-04-correction	7.27-12.66	La deuxième suit les contrats au fil des mois, c'est une évolution, donc une courbe.
+ex-04-correction	13.06-18.02	La troisième demande la part de chaque produit dans un total, ce sont des secteurs.
+ex-04-correction	18.42-20.09	La quatrième est le piège.
+ex-04-correction	20.49-27.25	Quinze parts rendraient des secteurs illisibles, alors on choisit des barres, rangées de la plus grande à la plus petite.
+ex-05-enonce	0.00-3.09	Voici le cinquième exercice, de type examen.
+ex-05-enonce	3.49-11.73	On applique à la plage a deux deux-points cé sept une règle par formule, égal dollar cé deux supérieur ou égal à 3000, en vert.
+ex-05-enonce	12.13-13.98	Quelles cellules passent en vert ?
+ex-05-enonce	14.58-17.06	Et que se passe-t-il si l'on oublie le dollar ?
+ex-05-enonce	17.66-19.95	Mets la vidéo en pause et cherche.
+ex-05-correction	0.00-2.04	Voici maintenant la correction.
+ex-05-correction	2.44-7.21	Avec le dollar, chaque cellule teste la prime de sa ligne, en colonne C.
+ex-05-correction	7.61-14.72	Les lignes de Gaël, d'Ibrahim et de Jade passent en vert, car leurs primes sont supérieures ou égales à trois mille.
+ex-05-correction	15.12-19.20	Jade est incluse, car la règle dit supérieur ou égal.
+ex-05-correction	19.59-22.60	Cela fait trois lignes entières, soit neuf cellules.
+ex-05-correction	23.00-26.62	Si l'on oublie le dollar, la règle se décale vers la droite.
+ex-05-correction	27.02-30.30	En bé deux, elle teste dé deux, qui est vide.
+ex-05-correction	30.70-34.07	Seules les cellules a deux, a quatre et a cinq restent vertes.
+ex-06-enonce	0.00-3.90	Voici le sixième et dernier exercice, de type examen.
+ex-06-enonce	4.30-12.91	Dans ce fichier reçu, la prime de Hana est stockée comme du texte, son nom porte des espaces, et la ligne cinq répète la ligne deux.
+ex-06-enonce	13.31-18.90	Que renvoient èn bé et somme sur bé deux deux-points bé six avant le nettoyage, puis après ?
+ex-06-enonce	19.50-21.79	Mets la vidéo en pause et cherche.
+ex-06-correction	0.00-2.04	Voici maintenant la correction.
+ex-06-correction	2.44-9.63	Avant le nettoyage, èn bé renvoie quatre, car le texte de Hana n'est pas compté, mais le doublon de Gaël l'est.
+ex-06-correction	10.03-17.57	Somme additionne trois mille trois cents, quatre mille deux cents, encore trois mille trois cents, et trois mille, soit treize mille huit cents.
+ex-06-correction	17.97-24.35	On nettoie ensuite, avec supprime espace, la conversion en nombre, puis la suppression du doublon.
+ex-06-correction	24.75-28.48	Èn bé renvoie encore quatre, et somme donne douze mille six cents.
+ex-06-correction	28.88-32.59	Èn bé vaut quatre dans les deux cas, mais pour deux raisons différentes.
+ex-07-projet-enonce	0.00-2.47	Voici enfin le projet du Niveau 3.
+ex-07-projet-enonce	2.87-6.77	À partir de ce tableau brut, il y a quatre étapes.
+ex-07-projet-enonce	7.17-10.61	Un, transformer la plage en tableau nommé Ventes.
+ex-07-projet-enonce	11.01-15.52	Deux, trier selon les primes, de la plus forte à la plus faible.
+ex-07-projet-enonce	15.92-20.09	Trois, colorer en vert les primes supérieures ou égales à trois mille.
+ex-07-projet-enonce	20.48-25.87	Quatre, calculer le total de chaque région, et choisir le graphique qui les compare.
+ex-07-projet-enonce	26.27-29.34	Mets la vidéo en pause, et fais tout le projet.
+ex-07-projet-correction	0.00-2.04	Voici maintenant la correction.
+ex-07-projet-correction	2.44-7.67	On clique dans la plage, on appuie sur Contrôle té, et on nomme le tableau Ventes.
+ex-07-projet-correction	8.07-11.51	On trie ensuite la colonne Primes du plus grand au plus petit.
+ex-07-projet-correction	11.91-15.63	Ibrahim passe en tête, avec quatre mille deux cents euros.
+ex-07-projet-correction	16.03-21.89	La règle Supérieur ou égal à trois mille colore en vert les trois premières primes, Jade comprise.
+ex-07-projet-correction	22.29-24.94	Enfin, on additionne chaque région.
+ex-07-projet-correction	25.34-30.21	Le Nord fait trois mille trois cents plus quatre mille deux cents, soit sept mille cinq cents.
+ex-07-projet-correction	30.61-34.66	L'Est fait quatre mille huit cents, et le Sud quatre mille cinq cents.
+ex-08-projet-graphique	0.00-4.70	Pour comparer trois régions, on choisit des colonnes, qui partent de zéro.
+ex-08-projet-graphique	5.10-6.78	Le Nord domine nettement.
+ex-08-projet-graphique	7.18-12.05	Le total des trois régions fait seize mille huit cents euros, comme la somme du tableau.
+ex-08-projet-graphique	12.45-16.71	Le contrôle est bon, et le Nord mène avec sept mille cinq cents euros.
+ex-90-resume	0.00-1.59	Résumons le Niveau 3.
+ex-90-resume	1.99-9.24	Pour trier, on clique sur une seule cellule, et sous un filtre, on additionne avec sous-total et le code 109.
+ex-90-resume	9.64-14.32	Contrôle té crée un tableau nommé, qui grandit et se calcule tout seul.
+ex-90-resume	14.72-21.20	La mise en forme conditionnelle pose les couleurs par une règle, et la validation bloque les erreurs à la saisie.
+ex-90-resume	21.60-24.68	Le graphique se choisit selon la question posée.
+ex-90-resume	25.08-29.94	Enfin, il faut nettoyer les données, puis contrôler avec èn bé et somme.
+ex-91-action	0.00-4.61	Si cette vidéo t'a aidé, clique sur j'aime, partage-la et abonne-toi.
+ex-91-action	5.01-11.50	Et dis-moi en commentaire combien d'exercices tu as réussis sur six, et quel graphique tu utilises le plus souvent !
+ex-92-suite	0.00-3.99	La suite, ce sera le Niveau 4, les fonctions avancées.
+ex-92-suite	4.39-11.22	Tu y apprendras à rechercher une valeur dans un autre tableau, et à faire des sommes et des comptages selon plusieurs conditions.
+ex-93-merci	0.00-2.39	Merci d'avoir suivi tout le Niveau 3.
+ex-93-merci	2.79-6.96	Bravo pour ton travail, et à très bientôt sur Actu Bèyssixe !
+
+### lecon-1
+l1-definition	0.00-1.95	Voici d'abord la définition.
+l1-definition	2.35-8.66	Trier, c'est réordonner les lignes d'une plage selon une colonne, en ordre croissant ou décroissant.
+l1-definition	9.06-12.52	Chaque ligne bouge en entier, et ses cellules restent ensemble.
+l1-definition	12.92-17.70	Filtrer, c'est masquer temporairement les lignes qui ne respectent pas un critère.
+l1-definition	18.10-19.69	Rien n'est jamais supprimé.
+l1-definition	20.09-22.58	Les deux commandes se trouvent dans l'onglet Données.
+l1-intuition	0.00-6.29	En clair, trier, c'est ranger les fiches d'un classeur dans un autre ordre, sans en perdre aucune.
+l1-intuition	6.68-10.58	Filtrer, c'est poser un cache sur les fiches dont tu n'as pas besoin.
+l1-intuition	10.98-14.41	Quand tu enlèves le cache, toutes les fiches sont encore là.
+l1-exemple-1	0.00-1.75	Voici un premier exemple.
+l1-exemple-1	2.15-5.23	Ce tableau fictif présente les primes de six conseillers.
+l1-exemple-1	5.63-8.55	On veut les classer de la meilleure vente à la plus faible.
+l1-exemple-1	8.95-15.84	On clique sur une seule cellule de la colonne Primes, puis, dans l'onglet Données, sur Trier du plus grand au plus petit.
+l1-exemple-1	16.24-18.81	Les lignes entières remontent ou descendent.
+l1-exemple-1	19.21-25.16	Quatre mille cinq cents passe en tête, puis trois mille six cents, et ainsi de suite jusqu'à mille huit cents.
+l1-exemple-1	25.56-29.01	Chloé arrive donc première, et son nom l'a suivie.
+l1-exemple-2	0.00-3.71	Passons au deuxième exemple, un tri à deux niveaux.
+l1-exemple-2	4.11-8.37	Dans l'onglet Données, le bouton Trier ouvre une boîte de dialogue.
+l1-exemple-2	8.77-16.22	On ajoute un premier niveau, la Région, de A à Z, puis un second niveau, les Primes, du plus grand au plus petit.
+l1-exemple-2	16.62-22.38	Excel range d'abord les régions dans l'ordre alphabétique, Est, puis Nord, puis Sud.
+l1-exemple-2	22.78-26.86	Ensuite, le second niveau départage les lignes d'une même région.
+l1-exemple-2	27.26-31.07	Dans l'Est, Farid et ses trois mille euros passent avant Daniel.
+l1-exemple-2	31.47-35.02	On lit ainsi, dans chaque région, la meilleure vente d'abord.
+l1-exemple-3	0.00-2.73	Voici le troisième exemple, le filtre.
+l1-exemple-3	3.13-7.12	On clique dans le tableau, puis sur Filtrer, dans l'onglet Données.
+l1-exemple-3	7.52-10.72	Une petite flèche apparaît dans chaque titre de colonne.
+l1-exemple-3	11.12-14.75	On ouvre celle de la colonne Produit, et on ne coche que Auto.
+l1-exemple-3	15.15-18.41	Excel masque alors les lignes trois, quatre et sept.
+l1-exemple-3	18.81-20.14	Elles ne sont pas supprimées.
+l1-exemple-3	20.54-22.47	Il reste trois lignes sur six.
+l1-exemple-3	22.87-27.47	Les numéros de ligne passent en bleu, et un entonnoir remplace la flèche.
+l1-exemple-3	27.87-30.25	Ce sont les deux signes qu'un filtre est actif.
+l1-piege	0.00-3.00	Voici maintenant le piège de la question d'examen.
+l1-piege	3.40-5.88	Le filtre ne garde que l'assurance auto.
+l1-piege	6.28-13.38	En dé huit, on a écrit égal somme parenthèse ouvrante, dé deux deux-points dé sept, parenthèse fermante.
+l1-piege	13.78-19.99	Le résultat est dix-huit mille euros, car somme additionne toutes les lignes de la plage, même masquées.
+l1-piege	20.39-22.51	Ce n'est pas le total des lignes visibles.
+l1-piege	22.91-32.22	On remplace donc la formule par égal sous-total parenthèse ouvrante, 109, point-virgule, dé deux deux-points dé sept, parenthèse fermante.
+l1-piege	32.62-37.59	Avec le code 109, la fonction sous-total additionne seulement les lignes visibles.
+l1-piege	37.99-42.16	Trois mille six cents plus mille huit cents plus deux mille sept cents font huit mille cent euros.
+l1-erreur	0.00-2.20	Voici maintenant l'erreur fréquente.
+l1-erreur	2.60-6.06	On sélectionne seulement la colonne des primes, puis on trie.
+l1-erreur	6.46-11.87	Excel propose d'étendre la sélection, mais on choisit de continuer avec la sélection actuelle.
+l1-erreur	12.27-15.44	Les primes se trient, mais les noms restent sur place.
+l1-erreur	15.84-20.01	Awa reçoit quatre mille cinq cents euros, qu'elle n'a jamais vendus !
+l1-erreur	20.41-22.25	Toutes les lignes sont maintenant fausses.
+l1-erreur	22.65-27.17	On annule avec Contrôle zède, puis on clique sur une seule cellule de la colonne.
+l1-erreur	27.57-31.48	Excel trie alors toute la plage, et chaque nom garde sa prime.
+l1-retenir	0.00-2.47	Retenons l'essentiel de cette leçon.
+l1-retenir	2.87-6.95	Trier range les lignes, et filtrer les masque sans les supprimer.
+l1-retenir	7.35-12.68	Avant de trier, clique sur une seule cellule, pour que chaque ligne bouge en entier.
+l1-retenir	13.08-17.43	Pour trier sur plusieurs colonnes, ajoute des niveaux dans le bouton Trier.
+l1-retenir	17.83-23.49	Enfin, sous un filtre, utilise sous-total avec le code 109, et non somme.
+
+### lecon-2
+l2-definition	0.00-2.02	Voici d'abord la définition.
+l2-definition	2.42-7.38	Un tableau structuré est une plage de données nommée, qu'Excel gère comme un tout.
+l2-definition	7.78-12.40	On le crée avec Contrôle té, ou avec le bouton Tableau de l'onglet Insertion.
+l2-definition	12.80-16.44	Il reçoit des titres avec filtres, des lignes à bandes et un nom.
+l2-definition	16.84-20.64	Il s'agrandit tout seul dès qu'on ajoute une ligne juste en dessous.
+l2-definition	21.04-27.53	Et ses formules utilisent des références structurées, qui désignent une colonne par son nom au lieu de ses cellules.
+l2-intuition	0.00-3.89	En clair, une plage ordinaire est une pile de feuilles volantes.
+l2-intuition	4.29-7.03	Un tableau structuré est un classeur à anneaux.
+l2-intuition	7.43-11.24	Quand tu ajoutes une page, elle se range toute seule au bon endroit.
+l2-intuition	11.64-15.35	Et chaque intercalaire porte un nom, comme Primes ou Région.
+l2-exemple-1	0.00-1.84	Voici un premier exemple.
+l2-exemple-1	2.24-6.14	On clique dans la plage des ventes, puis on appuie sur Contrôle té.
+l2-exemple-1	6.54-12.92	Excel propose la plage a un deux-points dé sept, et on garde la case qui indique que le tableau a des en-têtes.
+l2-exemple-1	13.32-15.26	Excel transforme la plage.
+l2-exemple-1	15.66-21.08	Les titres prennent une couleur foncée avec leurs filtres, et une ligne sur deux est colorée.
+l2-exemple-1	21.48-29.21	Enfin, dans l'onglet Création de tableau, on remplace le nom Tableau1 par Ventes, un nom qui dit ce que contient le tableau.
+l2-exemple-2	0.00-3.72	Passons au deuxième exemple, la colonne calculée.
+l2-exemple-2	4.12-8.64	On ajoute un titre Commission à droite du tableau, qui s'agrandit aussitôt.
+l2-exemple-2	9.04-13.20	En eu deux, on écrit égal Primes de cette ligne fois 5 pour cent.
+l2-exemple-2	13.60-16.76	Le signe arobase signifie la prime de cette ligne.
+l2-exemple-2	17.16-21.75	Dès qu'on valide, Excel remplit toute la colonne, sans recopie.
+l2-exemple-2	22.15-26.41	Pour Awa, trois mille six cents fois cinq pour cent font cent quatre-vingts euros.
+l2-exemple-2	26.82-31.59	Pour Chloé, quatre mille cinq cents fois cinq pour cent font deux cent vingt-cinq euros.
+l2-exemple-2	31.99-35.35	Au total, les six commissions font neuf cents euros.
+l2-exemple-3	0.00-3.73	Voici le troisième exemple, la référence structurée.
+l2-exemple-3	4.13-12.82	À côté du tableau, en eu deux, on écrit égal somme parenthèse ouvrante, Ventes, colonne Primes, parenthèse fermante.
+l2-exemple-3	13.22-16.67	On lit, la somme de la colonne Primes du tableau Ventes.
+l2-exemple-3	17.07-19.27	Le résultat est dix-huit mille euros.
+l2-exemple-3	19.67-24.10	On ajoute maintenant une vente, juste sous le tableau, à la ligne huit.
+l2-exemple-3	24.50-28.84	Gaël, dans le Nord, en habitation, pour deux mille euros.
+l2-exemple-3	29.24-32.33	Le tableau s'agrandit tout seul jusqu'à la ligne huit.
+l2-exemple-3	32.73-36.62	Et sans toucher à la formule, le total passe à vingt mille euros.
+l2-erreur	0.00-2.30	Voici maintenant l'erreur fréquente.
+l2-erreur	2.70-6.07	Dans cette plage, la ligne quatre est restée vide.
+l2-erreur	6.47-9.54	On clique en a un et on appuie sur Contrôle té.
+l2-erreur	9.94-16.87	Excel propose seulement la plage a un deux-points dé trois, car il considère que les données s'arrêtent à la première ligne vide.
+l2-erreur	17.27-21.70	Les quatre ventes du dessous sont oubliées, et tous les totaux seront faux.
+l2-erreur	22.11-23.77	La correction est simple.
+l2-erreur	24.17-27.53	On supprime d'abord la ligne vide, puis on crée le tableau.
+l2-erreur	27.93-29.85	Les six ventes y sont alors.
+l2-retenir	0.00-2.30	Retenons l'essentiel de cette leçon.
+l2-retenir	2.70-6.87	Contrôle té transforme une plage sans ligne vide en tableau structuré.
+l2-retenir	7.27-9.65	Donne-lui un nom qui dit ce qu'il contient.
+l2-retenir	10.05-13.42	Une formule saisie dans une colonne la remplit en entier.
+l2-retenir	13.82-19.20	Et une référence structurée, comme Ventes Primes, suit le tableau quand il grandit.
+
+### lecon-3
+l3-definition	0.00-1.95	Voici d'abord la définition.
+l3-definition	2.35-6.97	La mise en forme conditionnelle applique une couleur à une cellule quand une règle est vraie.
+l3-definition	7.37-9.13	On la trouve dans l'onglet Accueil.
+l3-definition	9.54-15.29	La règle est testée sur chaque cellule de la plage choisie, et elle est recalculée dès qu'une valeur change.
+l3-definition	15.69-20.22	Enfin, une règle écrite sous forme de formule peut colorer toute une ligne.
+l3-intuition	0.00-3.37	En clair, c'est un surligneur qui travaille tout seul.
+l3-intuition	3.77-5.70	Tu lui donnes la règle une seule fois.
+l3-intuition	6.10-11.95	Ensuite, Excel surligne les bonnes cellules, et il met les couleurs à jour à chaque nouvelle saisie.
+l3-exemple-1	0.00-1.75	Voici un premier exemple.
+l3-exemple-1	2.15-5.61	On sélectionne la colonne des primes, de dé deux à dé sept.
+l3-exemple-1	6.01-12.39	Dans Mise en forme conditionnelle, on choisit Règles de mise en surbrillance, puis Supérieur à.
+l3-exemple-1	12.79-15.62	On tape trois mille, et on choisit le vert.
+l3-exemple-1	16.02-20.54	Les primes d'Awa et de Chloé passent en vert, car elles dépassent trois mille.
+l3-exemple-1	20.94-23.15	Attention au cas de Farid.
+l3-exemple-1	23.55-28.78	Trois mille n'est pas strictement supérieur à trois mille, donc sa cellule reste blanche.
+l3-exemple-2	0.00-1.75	Passons au deuxième exemple.
+l3-exemple-2	2.15-6.85	On corrige la prime d'Emma, qui passe de deux mille sept cents à trois mille deux cents euros.
+l3-exemple-2	7.25-12.04	Sans rien faire d'autre, sa cellule devient verte, car la règle est recalculée.
+l3-exemple-2	12.44-18.02	On ajoute ensuite une deuxième règle sur la même plage, Inférieur à deux mille, en rouge.
+l3-exemple-2	18.41-22.21	La prime de Daniel, mille huit cents euros, passe en rouge.
+l3-exemple-2	22.61-25.26	Une plage peut donc porter plusieurs règles.
+l3-exemple-3	0.00-5.13	Voici le troisième exemple, une règle par formule pour colorer des lignes entières.
+l3-exemple-3	5.53-11.92	On sélectionne tout le tableau, de a deux à dé sept, puis on choisit Nouvelle règle, et Utiliser une formule.
+l3-exemple-3	12.32-16.84	On écrit alors la règle égal dollar dé deux supérieur ou égal à 3000.
+l3-exemple-3	17.24-21.04	Le dollar fixe la colonne D, et la ligne reste libre.
+l3-exemple-3	21.44-26.05	Pour chaque cellule de la ligne deux, Excel teste donc la prime d'Awa.
+l3-exemple-3	26.45-31.69	Trois mille six cents est supérieur ou égal à trois mille, alors toute la ligne passe en vert.
+l3-exemple-3	32.09-37.15	Cette fois, Farid est en vert aussi, car la règle dit supérieur ou égal.
+l3-erreur	0.00-3.36	Voici maintenant l'erreur fréquente, l'oubli du dollar.
+l3-erreur	3.76-8.73	Sur la même plage, on écrit la règle égal dé deux supérieur ou égal à 3000.
+l3-erreur	9.13-10.81	Seule la colonne A se colore !
+l3-erreur	11.21-16.27	Excel écrit la règle pour la cellule a deux, puis la décale comme une formule recopiée.
+l3-erreur	16.67-22.95	En bé deux, elle devient égal eu deux supérieur ou égal à 3000, et la cellule eu deux est vide.
+l3-erreur	23.36-25.55	On remet le dollar devant la lettre D.
+l3-erreur	25.95-29.76	La colonne reste fixe, et les lignes entières se colorent.
+l3-retenir	0.00-2.47	Retenons l'essentiel de cette leçon.
+l3-retenir	2.87-8.54	La mise en forme conditionnelle colore selon une règle, recalculée à chaque saisie.
+l3-retenir	8.94-13.54	Supérieur à exclut la frontière, alors que supérieur ou égal l'inclut.
+l3-retenir	13.94-16.84	Plusieurs règles peuvent s'appliquer à la même plage.
+l3-retenir	17.24-23.10	Et pour colorer une ligne entière, écris une formule avec le dollar devant la lettre de la colonne.
+
+### lecon-4
+l4-definition	0.00-1.95	Voici d'abord la définition.
+l4-definition	2.35-6.25	La validation des données limite ce qu'on peut saisir dans une cellule.
+l4-definition	6.65-10.46	On l'ouvre avec le bouton Validation des données, dans l'onglet Données.
+l4-definition	10.86-18.84	Dans la case Autoriser, on choisit le type permis, un nombre entier, un nombre décimal, une liste ou une date.
+l4-definition	19.24-23.67	Une saisie qui ne respecte pas la règle est refusée par un message d'erreur.
+l4-definition	24.07-26.65	Et une liste se transforme en menu déroulant.
+l4-intuition	0.00-3.19	En clair, c'est un portier à l'entrée de la cellule.
+l4-intuition	3.59-6.52	Il vérifie chaque saisie avant de la laisser entrer.
+l4-intuition	6.92-11.80	Il vaut toujours mieux bloquer une erreur à la saisie que la chercher plus tard dans mille lignes.
+l4-exemple-1	0.00-3.45	Voici un premier exemple, la liste déroulante.
+l4-exemple-1	3.85-7.31	On sélectionne la colonne Produit, de cé deux à cé huit.
+l4-exemple-1	7.71-15.88	Dans la validation, on choisit Liste, et on tape la source, Auto, Habitation et Santé, séparés par des points-virgules.
+l4-exemple-1	16.28-20.72	Quand on clique ensuite en cé huit, une flèche apparaît à droite de la cellule.
+l4-exemple-1	21.12-23.78	On ouvre le menu, et on choisit Habitation.
+l4-exemple-1	24.18-29.86	Personne ne peut plus écrire Habitations ou Santée, car l'orthographe est imposée par la liste.
+l4-exemple-2	0.00-3.37	Passons au deuxième exemple, un nombre limité.
+l4-exemple-2	3.77-8.27	Un conseiller signe au plus cinquante contrats par mois dans cette entreprise fictive.
+l4-exemple-2	8.67-14.52	On sélectionne la colonne des contrats, et on autorise un nombre entier compris entre zéro et cinquante.
+l4-exemple-2	14.92-18.38	En bé cinq, on tape cent vingt, au lieu de douze.
+l4-exemple-2	18.78-22.14	Excel refuse la valeur, avec un message d'erreur.
+l4-exemple-2	22.54-24.57	On recommence et on tape six.
+l4-exemple-2	24.97-29.58	Six est bien compris entre zéro et cinquante, alors la saisie est acceptée.
+l4-erreur	0.00-2.20	Voici maintenant l'erreur fréquente.
+l4-erreur	2.60-6.76	La cellule bé trois contenait déjà quatre-vingts avant qu'on crée la règle.
+l4-erreur	7.16-12.22	Excel n'affiche aucun message, car la validation ne vérifie que les nouvelles saisies.
+l4-erreur	12.62-16.17	Une valeur collée depuis un autre fichier peut aussi passer.
+l4-erreur	16.57-21.99	Pour les retrouver, on choisit Entourer les données non valides, dans le menu de la validation.
+l4-erreur	22.39-26.20	Excel signale alors bé trois, et on corrige la valeur en huit.
+l4-retenir	0.00-2.47	Retenons l'essentiel de cette leçon.
+l4-retenir	2.87-6.58	La validation des données bloque les erreurs au moment de la saisie.
+l4-retenir	6.98-9.80	Une liste impose l'orthographe des catégories.
+l4-retenir	10.20-13.65	Pour un nombre ou une date, fixe les bornes permises.
+l4-retenir	14.05-19.11	Mais les valeurs déjà présentes ne sont pas vérifiées, alors entoure les données non valides.
+
+### lecon-5
+l5-definition	0.00-1.95	Voici d'abord la définition.
+l5-definition	2.35-6.42	Un graphique est une image des données qui répond à une question précise.
+l5-definition	6.82-10.80	Pour comparer des catégories, on choisit des colonnes ou des barres.
+l5-definition	11.20-15.10	Pour suivre une évolution dans le temps, on choisit une courbe.
+l5-definition	15.50-21.00	Et pour montrer la part de chaque élément dans un tout, on choisit des secteurs, avec peu de parts.
+l5-definition	21.40-28.15	Le bouton Graphiques recommandés, dans l'onglet Insertion, propose des choix à partir des données sélectionnées.
+l5-intuition	0.00-3.63	En clair, choisis toujours la question avant le graphique.
+l5-intuition	4.03-5.17	Qui vend le plus ?
+l5-intuition	5.77-7.09	On choisit des colonnes.
+l5-intuition	7.49-9.08	Est-ce que ça monte avec le temps ?
+l5-intuition	9.68-11.00	On choisit une courbe.
+l5-intuition	11.40-13.27	Quelle part du total pour chacun ?
+l5-intuition	13.87-15.27	On choisit des secteurs.
+l5-exemple-1	0.00-1.75	Voici un premier exemple.
+l5-exemple-1	2.15-4.46	On veut comparer les primes des trois régions.
+l5-exemple-1	4.86-7.43	On additionne d'abord les primes de chaque région.
+l5-exemple-1	7.83-12.89	Le Nord fait trois mille six cents plus quatre mille cinq cents, soit huit mille cent euros.
+l5-exemple-1	13.29-17.45	Le Sud fait cinq mille cent euros, et l'Est quatre mille huit cents.
+l5-exemple-1	17.85-21.31	Pour comparer des catégories, on insère des colonnes.
+l5-exemple-1	21.71-25.24	Une colonne par région, et la hauteur se lit tout de suite.
+l5-exemple-1	25.64-27.50	Le Nord passe nettement devant.
+l5-exemple-2	0.00-4.36	Passons au deuxième exemple, les primes mensuelles de janvier à juin.
+l5-exemple-2	4.76-8.12	La question est de savoir si l'activité progresse.
+l5-exemple-2	8.52-10.11	On choisit donc une courbe.
+l5-exemple-2	10.51-13.95	Elle monte presque partout, avec un petit creux en mars.
+l5-exemple-2	14.35-21.45	Entre janvier et juin, la hausse vaut dix-sept mille cinq cents moins douze mille, soit cinq mille cinq cents euros.
+l5-exemple-2	21.84-28.76	On divise par la valeur de départ, douze mille, et on obtient environ quarante-cinq virgule huit pour cent de hausse.
+l5-exemple-3	0.00-1.84	Voici le troisième exemple.
+l5-exemple-3	2.24-4.81	Quelle part du total représente chaque produit ?
+l5-exemple-3	5.41-8.04	Le total des primes vaut dix-huit mille euros.
+l5-exemple-3	8.44-11.53	On choisit des secteurs, car il n'y a que trois parts.
+l5-exemple-3	11.93-14.31	L'auto rapporte huit mille cent euros.
+l5-exemple-3	14.71-19.60	Pour l'auto, huit mille cent divisé par dix-huit mille donne quarante-cinq pour cent.
+l5-exemple-3	20.00-26.02	L'habitation fait treize virgule trois pour cent, et la santé quarante et un virgule sept pour cent.
+l5-exemple-3	26.42-30.14	Les trois parts font bien cent pour cent, car elles forment un tout.
+l5-erreur	0.00-3.37	Voici maintenant l'erreur fréquente, l'axe tronqué.
+l5-erreur	3.77-8.90	Ici, l'axe vertical commence à quatre mille cinq cents euros, et non à zéro.
+l5-erreur	9.30-13.11	La colonne du Nord paraît alors douze fois plus haute que celle de l'Est.
+l5-erreur	13.51-18.99	En réalité, huit mille cent divisé par quatre mille huit cents donne environ un virgule sept.
+l5-erreur	19.39-21.78	On remet donc le début de l'axe à zéro.
+l5-erreur	22.18-24.30	Les hauteurs redeviennent honnêtes.
+l5-retenir	0.00-2.47	Retenons l'essentiel de cette leçon.
+l5-retenir	2.87-4.90	C'est la question qui choisit le graphique.
+l5-retenir	5.30-7.33	Pour comparer, des colonnes.
+l5-retenir	7.73-10.02	Pour une évolution, une courbe.
+l5-retenir	10.42-15.83	Pour des parts, des secteurs, seulement si elles forment un tout et sont peu nombreuses.
+l5-retenir	16.23-18.80	Et l'axe des colonnes commence toujours à zéro.
+
+### lecon-6
+l6-definition	0.00-1.95	Voici d'abord la définition.
+l6-definition	2.35-10.08	Des données propres ont une ligne par enregistrement, une seule information par colonne, et le même format dans toute la colonne.
+l6-definition	10.48-11.82	Trois outils les nettoient.
+l6-definition	12.22-15.67	La fonction supprime espace retire les espaces en trop.
+l6-definition	16.07-21.31	Le bouton Supprimer les doublons, dans l'onglet Données, efface les lignes répétées.
+l6-definition	21.71-25.52	Et un nombre stocké comme du texte doit être converti en nombre.
+l6-definition	25.92-32.12	Enfin, on fait toujours un contrôle, en comptant et en additionnant avant et après le nettoyage.
+l6-intuition	0.00-3.18	En clair, on lave les légumes avant de cuisiner.
+l6-intuition	3.58-8.54	Trier, filtrer ou tracer un graphique sur des données sales donne des résultats faux.
+l6-intuition	8.94-13.28	Le nettoyage se fait donc d'abord, et il se vérifie toujours.
+l6-exemple-1	0.00-1.75	Voici un premier exemple.
+l6-exemple-1	2.15-7.30	Des noms ont été copiés depuis un autre logiciel, avec des espaces invisibles.
+l6-exemple-1	7.70-10.70	Sur l'écran, chaque point représente un espace.
+l6-exemple-1	11.10-17.57	En bé deux, on écrit égal supprime espace parenthèse ouvrante, a deux, parenthèse fermante.
+l6-exemple-1	17.97-22.94	Les deux espaces du début disparaissent, et Awa passe de cinq caractères à trois.
+l6-exemple-1	23.34-25.71	On recopie la formule vers le bas.
+l6-exemple-1	26.11-30.91	Les espaces de la fin disparaissent aussi, mais l'espace entre deux mots est gardé.
+l6-exemple-1	31.31-37.62	C'est important, car pour un filtre ou un tri, Awa avec ou sans espaces sont deux textes différents.
+l6-exemple-2	0.00-1.75	Passons au deuxième exemple.
+l6-exemple-2	2.15-4.72	La vente de Bruno a été saisie deux fois.
+l6-exemple-2	5.12-10.44	Avant le nettoyage, on compte sept lignes et vingt mille quatre cents euros de primes.
+l6-exemple-2	10.84-14.92	Les deux lignes de Bruno sont identiques, colonne par colonne.
+l6-exemple-2	15.32-22.04	On clique dans la plage, puis sur Supprimer les doublons, dans l'onglet Données, en gardant toutes les colonnes cochées.
+l6-exemple-2	22.44-25.51	Excel annonce qu'une valeur en double a été supprimée.
+l6-exemple-2	25.91-27.77	Faisons maintenant le contrôle.
+l6-exemple-2	28.17-30.45	Il reste six lignes et dix-huit mille euros.
+l6-exemple-2	30.86-36.54	La différence, deux mille quatre cents euros, est bien la vente de Bruno comptée deux fois.
+l6-erreur	0.00-2.20	Voici maintenant l'erreur fréquente.
+l6-erreur	2.60-10.24	Sous les primes, égal somme parenthèse ouvrante, cé deux deux-points cé sept, parenthèse fermante affiche quinze mille trois cents.
+l6-erreur	10.64-13.54	Il manque deux mille sept cents euros, la prime d'Emma.
+l6-erreur	13.95-22.91	Pour comprendre, on contrôle avec égal èn bé parenthèse ouvrante, cé deux deux-points cé sept, parenthèse fermante, qui compte les nombres.
+l6-erreur	23.30-26.59	Le résultat est cinq, alors qu'il y a six lignes.
+l6-erreur	26.99-30.16	La prime d'Emma est un nombre stocké comme du texte.
+l6-erreur	30.57-33.47	On le repère aussi, car il est aligné à gauche.
+l6-erreur	33.87-37.33	Avec le bouton d'alerte, on choisit Convertir en nombre.
+l6-erreur	37.73-41.63	La somme passe à dix-huit mille, et èn bé compte bien six nombres.
+l6-retenir	0.00-2.47	Retenons l'essentiel de cette leçon.
+l6-retenir	2.87-4.99	On nettoie d'abord, puis on contrôle.
+l6-retenir	5.39-10.35	Supprime espace retire les espaces du début, de la fin, et ceux qui sont doublés.
+l6-retenir	10.75-16.61	Après avoir supprimé les doublons, on recompte les lignes et on vérifie le total.
+l6-retenir	17.01-21.60	Et si èn bé renvoie moins que le nombre de lignes, un nombre est stocké comme du texte.
+
+### ouverture
+n3-01-accueil	0.00-2.74	Bonjour et bienvenue sur Actu Bèyssixe !
+n3-01-accueil	3.14-7.93	Dans cette vidéo, tu suis tout le Niveau 3 d'Excel, l'analyse de données.
+n3-01-accueil	8.33-16.94	Il y a six leçons, puis six exercices entièrement corrigés, et enfin un projet qui part d'un tableau brut pour arriver à un graphique clair.
+n3-02-accroche	0.00-2.21	Commençons par une question d'examen.
+n3-02-accroche	2.61-6.58	Tu filtres un tableau de six ventes pour ne garder que l'assurance auto.
+n3-02-accroche	6.98-8.55	Trois lignes restent visibles.
+n3-02-accroche	8.95-19.52	Sous le tableau, la formule égal somme parenthèse ouvrante, dé deux deux-points dé sept, parenthèse fermante affiche-t-elle le total des trois lignes visibles, ou celui des six lignes ?
+n3-02-accroche	20.12-21.89	Garde ta réponse en tête.
+n3-02-accroche	22.29-25.64	Dès la première leçon, tu sauras la justifier.
+n3-03-programme	0.00-1.93	Voici le programme de la vidéo.
+n3-03-programme	2.33-7.84	Tu apprendras d'abord à trier et à filtrer, puis à transformer une plage en tableau structuré.
+n3-03-programme	8.24-16.68	Viendront ensuite la mise en forme conditionnelle, la validation des données, le choix du bon graphique, et enfin le nettoyage des données.
+n3-03-programme	17.07-22.40	Les exemples suivent les ventes d'Actu Bèyssixe Assurance, une entreprise fictive.
+n3-03-programme	22.80-27.41	Les chapitres sont dans la description, alors avance à ton rythme.
+

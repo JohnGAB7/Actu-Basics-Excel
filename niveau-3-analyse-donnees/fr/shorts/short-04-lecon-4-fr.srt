@@ -1,0 +1,168 @@
+1
+00:00:00,500 --> 00:00:02,412
+Voici d'abord la définition.
+
+2
+00:00:03,202 --> 00:00:07,057
+La validation des données limite ce qu'on peut saisir dans une cellule.
+
+3
+00:00:07,847 --> 00:00:11,620
+On l'ouvre avec le bouton Validation des données, dans l'onglet Données.
+
+4
+00:00:12,410 --> 00:00:18,078
+Dans la case Autoriser, on choisit le type permis, un nombre entier, un nombre
+
+5
+00:00:18,118 --> 00:00:20,347
+décimal, une liste ou une date.
+
+6
+00:00:21,137 --> 00:00:25,533
+Une saisie qui ne respecte pas la règle est refusée par un message d'erreur.
+
+7
+00:00:26,323 --> 00:00:28,855
+Et une liste se transforme en menu déroulant.
+
+8
+00:00:30,195 --> 00:00:33,345
+En clair, c'est un portier à l'entrée de la cellule.
+
+9
+00:00:34,135 --> 00:00:37,021
+Il vérifie chaque saisie avant de la laisser entrer.
+
+10
+00:00:37,811 --> 00:00:42,000
+Il vaut toujours mieux bloquer une erreur à la saisie que la chercher plus tard dans
+
+11
+00:00:42,040 --> 00:00:42,654
+mille lignes.
+
+12
+00:00:43,994 --> 00:00:47,403
+Voici un premier exemple, la liste déroulante.
+
+13
+00:00:48,193 --> 00:00:51,616
+On sélectionne la colonne Produit, de C2 à C8.
+
+14
+00:00:52,406 --> 00:00:57,835
+Dans la validation, on choisit Liste, et on tape la source, Auto, Habitation et
+
+15
+00:00:57,875 --> 00:01:00,535
+Santé, séparés par des points-virgules.
+
+16
+00:01:01,325 --> 00:01:05,728
+Quand on clique ensuite en C8, une flèche apparaît à droite de la cellule.
+
+17
+00:01:06,518 --> 00:01:09,139
+On ouvre le menu, et on choisit Habitation.
+
+18
+00:01:09,929 --> 00:01:14,776
+Personne ne peut plus écrire Habitations ou Santée, car l'orthographe est imposée
+
+19
+00:01:14,816 --> 00:01:15,560
+par la liste.
+
+20
+00:01:17,600 --> 00:01:20,931
+Passons au deuxième exemple, un nombre limité.
+
+21
+00:01:21,721 --> 00:01:25,756
+Un conseiller signe au plus cinquante contrats par mois dans cette entreprise
+
+22
+00:01:25,796 --> 00:01:26,179
+fictive.
+
+23
+00:01:26,969 --> 00:01:31,758
+On sélectionne la colonne des contrats, et on autorise un nombre entier compris entre
+
+24
+00:01:31,798 --> 00:01:32,781
+zéro et cinquante.
+
+25
+00:01:33,571 --> 00:01:36,989
+En B5, on tape cent vingt, au lieu de douze.
+
+26
+00:01:37,779 --> 00:01:41,104
+Excel refuse la valeur, avec un message d'erreur.
+
+27
+00:01:41,894 --> 00:01:43,877
+On recommence et on tape six.
+
+28
+00:01:44,667 --> 00:01:49,244
+Six est bien compris entre zéro et cinquante, alors la saisie est acceptée.
+
+29
+00:01:51,284 --> 00:01:53,442
+Voici maintenant l'erreur fréquente.
+
+30
+00:01:54,232 --> 00:01:58,356
+La cellule B3 contenait déjà quatre-vingts avant qu'on crée la règle.
+
+31
+00:01:59,146 --> 00:02:03,689
+Excel n'affiche aucun message, car la validation ne vérifie que les nouvelles
+
+32
+00:02:03,729 --> 00:02:04,165
+saisies.
+
+33
+00:02:04,955 --> 00:02:08,464
+Une valeur collée depuis un autre fichier peut aussi passer.
+
+34
+00:02:09,254 --> 00:02:13,823
+Pour les retrouver, on choisit Entourer les données non valides, dans le menu de
+
+35
+00:02:13,863 --> 00:02:14,630
+la validation.
+
+36
+00:02:15,420 --> 00:02:19,189
+Excel signale alors B3, et on corrige la valeur en huit.
+
+37
+00:02:21,229 --> 00:02:23,660
+Retenons l'essentiel de cette leçon.
+
+38
+00:02:24,450 --> 00:02:28,120
+La validation des données bloque les erreurs au moment de la saisie.
+
+39
+00:02:28,910 --> 00:02:31,690
+Une liste impose l'orthographe des catégories.
+
+40
+00:02:32,480 --> 00:02:35,889
+Pour un nombre ou une date, fixe les bornes permises.
+
+41
+00:02:36,679 --> 00:02:41,039
+Mais les valeurs déjà présentes ne sont pas vérifiées, alors entoure les données
+
+42
+00:02:41,079 --> 00:02:41,699
+non valides.
+
