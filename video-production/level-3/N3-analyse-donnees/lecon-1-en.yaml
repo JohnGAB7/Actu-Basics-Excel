@@ -1,0 +1,392 @@
+# Excel Level 3 — lesson 1: sorting and filtering (EN). Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n3-lesson-1-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+sequences:
+- id: l1-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: Sorting means reordering the rows
+  points:
+  - {texte: "By one column, in ascending or descending order", a: "mot:ascending"}
+  - {texte: "Each row moves as a whole: its cells stay together", a: "mot:whole"}
+  - {texte: "Filtering means hiding the rows that fail a criterion", a: "mot:hiding"}
+  - {texte: "Data tab · Sort · Filter", a: "mot:commands"}
+  voix: Let's start with the definition. Sorting means reordering the rows of a range by one column, in ascending or
+    descending order. Each row moves as a whole, and its cells stay together. Filtering means temporarily hiding the rows
+    that do not meet a criterion. Nothing is ever deleted. Both commands are on the Data tab.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l1-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: Sorting arranges, filtering covers
+  points:
+  - {texte: "Sorting is putting the cards of a file box in another order", a: "mot:cards"}
+  - {texte: "Filtering is laying a cover over the cards you don't need", a: "mot:cover"}
+  voix: In plain words, sorting is putting the cards of a file box in another order, without losing any of them.
+    Filtering is laying a cover over the cards you don't need. When you lift the cover, every card is still there.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l1-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  barre_formule: false
+  etats:
+  - valeurs: &v0
+      A1: Advisor
+      B1: Region
+      C1: Product
+      D1: Premiums
+      A2: Awa
+      B2: North
+      C2: Car
+      D2: €3,600
+      A3: Bruno
+      B3: South
+      C3: Home
+      D3: €2,400
+      A4: Chloé
+      B4: North
+      C4: Health
+      D4: €4,500
+      A5: Daniel
+      B5: East
+      C5: Car
+      D5: €1,800
+      A6: Emma
+      B6: South
+      C6: Car
+      D6: €2,700
+      A7: Farid
+      B7: East
+      C7: Health
+      D7: €3,000
+    actif: D2
+    zone_nom: D2
+  - a: "mot:click"
+    colonne: D
+    note: Data · Sort Largest to Smallest
+  - a: "mot:whole"
+    colonne: null
+    valeurs: &v1
+      A1: Advisor
+      B1: Region
+      C1: Product
+      D1: Premiums
+      A2: Chloé
+      B2: North
+      C2: Health
+      D2: €4,500
+      A3: Awa
+      B3: North
+      C3: Car
+      D3: €3,600
+      A4: Farid
+      B4: East
+      C4: Health
+      D4: €3,000
+      A5: Emma
+      B5: South
+      C5: Car
+      D5: €2,700
+      A6: Bruno
+      B6: South
+      C6: Home
+      D6: €2,400
+      A7: Daniel
+      B7: East
+      C7: Car
+      D7: €1,800
+    calcul: 4,500 > 3,600 > 3,000 > 2,700 > 2,400 > 1,800
+  - a: "mot:chloé"
+    selection: A2:D2
+    resultat: "First place: Chloé, €4,500"
+  voix: Here is a first example. This fictional table shows the premiums of six advisors. We want to rank them from the
+    best sale to the weakest. We click a single cell in the Premiums column, then, on the Data tab, on Sort Largest to
+    Smallest. Whole rows move up or down. Four thousand five hundred goes to the top, then three thousand six hundred,
+    and so on down to one thousand eight hundred. So Chloé comes first, and her name has followed her premium.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: Ranking the premiums
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:chloé"
+- id: l1-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  barre_formule: false
+  etats:
+  - valeurs: *v0
+    actif: B2
+    zone_nom: B2
+  - a: "mot:dialog"
+    note: "Level 1: Region, A to Z  ·  Level 2: Premiums, descending"
+  - a: "mot:alphabetical"
+    valeurs:
+      A1: Advisor
+      B1: Region
+      C1: Product
+      D1: Premiums
+      A2: Farid
+      B2: East
+      C2: Health
+      D2: €3,000
+      A3: Daniel
+      B3: East
+      C3: Car
+      D3: €1,800
+      A4: Chloé
+      B4: North
+      C4: Health
+      D4: €4,500
+      A5: Awa
+      B5: North
+      C5: Car
+      D5: €3,600
+      A6: Emma
+      B6: South
+      C6: Car
+      D6: €2,700
+      A7: Bruno
+      B7: South
+      C7: Home
+      D7: €2,400
+    calcul: East, then North, then South
+  - a: "mot:breaks"
+    selection: A2:D3
+    calcul: "East: 3,000 before 1,800"
+  - a: "mot:best"
+    selection: null
+    resultat: In each region, the best sale first
+  voix: Let's move to the second example, a sort on two levels. On the Data tab, the Sort button opens a dialog box. We add
+    a first level, Region, from A to Z, then a second level, Premiums, from largest to smallest. Excel first puts the
+    regions in alphabetical order, East, then North, then South. Then the second level breaks ties between rows of the
+    same region. In the East, Farid and his three thousand euros come before Daniel. So in each region, we read the best
+    sale first.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: A two-level sort
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:best"
+- id: l1-exemple-3
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  barre_formule: false
+  etats:
+  - valeurs: *v0
+    actif: A1
+    zone_nom: A1
+  - a: "mot:arrow"
+    filtre: true
+    note: Data · Filter (Ctrl+Shift+L)
+  - a: "mot:tick"
+    filtre: true
+    deroulant: {cellule: C1, choix: [Car, Home, Health], ouvert: true, choisi: 0}
+    note: "We tick only Car"
+  - a: "mot:hides"
+    filtre: true
+    deroulant: null
+    filtre_actif: [C]
+    lignes_affichees: [1, 2, 5, 6]
+    note: Rows 3, 4 and 7 are hidden, not deleted
+    calcul: 3 of 6 records found
+  - a: "mot:blue"
+    resultat: "Blue row numbers = a filter is on"
+  voix: Here is the third example, the filter. We click in the table, then on Filter, on the Data tab. A small arrow
+    appears in every column heading. We open the one in the Product column, and we tick only Car. Excel then hides rows
+    three, four and seven. They are not deleted. Three rows out of six remain. The row numbers turn blue, and a funnel
+    replaces the arrow. These are the two signs that a filter is on.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: Keeping only car insurance
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:blue"
+- id: l1-piege
+  type: schema
+  colonnes: 4
+  lignes: 5
+  largeur_cellule: 230
+  hauteur_cellule: 54
+  etats:
+  - valeurs: &vp
+      A1: Advisor
+      B1: Region
+      C1: Product
+      D1: Premiums
+      A2: Awa
+      B2: North
+      C2: Car
+      D2: €3,600
+      A5: Daniel
+      B5: East
+      C5: Car
+      D5: €1,800
+      A6: Emma
+      B6: South
+      C6: Car
+      D6: €2,700
+      A8: Total
+    filtre: true
+    filtre_actif: [C]
+    lignes_affichees: [1, 2, 5, 6, 8]
+    actif: D8
+    zone_nom: D8
+    formule: ''
+  - a: "mot:typed"
+    formule: =SUM(D2:D7)
+    taper: true
+    hl: formule
+  - a: "mot:all"
+    taper: false
+    hl: null
+    faux: true
+    valeurs: {<<: *vp, D8: '€18,000'}
+    calcul: SUM also adds the hidden rows
+  - a: "mot:replace"
+    faux: false
+    formule: =SUBTOTAL(109,D2:D7)
+    taper: true
+    hl: formule
+    valeurs: {<<: *vp, D8: ''}
+    calcul: SUM also adds the hidden rows
+  - a: "mot:visible#2"
+    taper: false
+    hl: null
+    valeurs: {<<: *vp, D8: '€8,100'}
+    calcul: 3,600 + 1,800 + 2,700 = €8,100
+    resultat: SUBTOTAL(109, …) = visible rows only
+  voix: Now here is the trap from the exam question. The filter keeps only car insurance. In D8, we have typed
+    =SUM(D2:D7). The result is eighteen thousand euros, because SUM adds all the rows of the range, even hidden ones. It
+    is not the total of the visible rows. So we replace the formula with =SUBTOTAL(109,D2:D7). With code 109, the SUBTOTAL
+    function adds only the visible rows. Three thousand six hundred plus one thousand eight hundred plus two thousand
+    seven hundred make eight thousand one hundred euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXAM TRAP
+    titre: SUM or SUBTOTAL?
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-pouce
+      a: "mot:visible#2"
+    bulle: 109 = visible
+    a_bulle: "mot:visible#2"
+- id: l1-erreur
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  barre_formule: false
+  etats:
+  - valeurs: *v0
+    selection: D2:D7
+    zone_nom: D2
+    note: Only the Premiums column is selected
+  - a: "mot:continue"
+    faux: true
+    valeurs:
+      <<: *v0
+      D2: €4,500
+      D3: €3,600
+      D4: €3,000
+      D5: €2,700
+      D6: €2,400
+      D7: €1,800
+    note: The premiums moved, the names did not
+    calcul: "Awa never sold €4,500!"
+  - a: "mot:undo"
+    faux: false
+    selection: null
+    actif: D2
+    valeurs: *v1
+    note: With one cell selected, Excel sorts the whole range
+    calcul: "Chloé: €4,500, as in example 1"
+    resultat: Never sort a column on its own
+  voix: >-
+    Now here is the common mistake. We select only the premiums column, then sort. Excel offers to expand the selection,
+    but we choose to continue with the current selection. The premiums are sorted, but the names stay where they are.
+    Awa gets four thousand five hundred euros, which she never sold! Every row is now wrong. We undo with Ctrl+Z, then
+    click a single cell in the column. Excel then sorts the whole range, and each name keeps its premium.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: Sorting a column on its own
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:undo"
+    bulle: Whole rows!
+    a_bulle: "mot:undo"
+- id: l1-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: Sorting arranges rows, filtering hides them
+  points:
+  - {texte: "Click a single cell before sorting", a: "mot:cell"}
+  - {texte: "Several sort levels: the Sort button on the Data tab", a: "mot:levels"}
+  - {texte: "Under a filter, SUBTOTAL(109, …), not SUM", a: "mot:filter"}
+  voix: Let's keep the essentials of this lesson. Sorting arranges the rows, and filtering hides them without deleting
+    them. Before sorting, click a single cell, so that each row moves as a whole. To sort on several columns, add levels
+    with the Sort button. Finally, under a filter, use SUBTOTAL with code 109, not SUM.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

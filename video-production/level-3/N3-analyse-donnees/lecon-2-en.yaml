@@ -1,0 +1,304 @@
+# Excel Level 3 — lesson 2: structured tables (EN). Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n3-lesson-2-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+sequences:
+- id: l2-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: A structured table is a named range that Excel manages as a whole
+  points:
+  - {texte: "Ctrl+T, or Insert · Table", a: "mot:insert"}
+  - {texte: "Headers with filters, banded rows, a name", a: "mot:banded"}
+  - {texte: "It grows as soon as you add a row just below", a: "mot:grows"}
+  - {texte: "Structured references: Sales[Premiums], [@Premiums]", a: "mot:structured#2"}
+  voix: Let's start with the definition. A structured table is a named range of data that Excel manages as a whole. You
+    create it with Ctrl+T, or with the Table button on the Insert tab. It gets headings with filters, banded rows and a
+    name. It grows on its own as soon as you add a row just below it. And its formulas use structured references, which
+    name a column instead of listing its cells.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l2-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: A range is a pile of sheets, a table is a ring binder
+  points:
+  - {texte: "Add a page, and it files itself", a: "mot:page"}
+  - {texte: "Each divider has a name: Premiums, Region…", a: "mot:divider"}
+  voix: In plain words, an ordinary range is a pile of loose sheets. A structured table is a ring binder. When you add a
+    page, it files itself in the right place. And each divider has a name, such as Premiums or Region.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l2-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  barre_formule: false
+  etats:
+  - valeurs: &v0
+      A1: Advisor
+      B1: Region
+      C1: Product
+      D1: Premiums
+      A2: Awa
+      B2: North
+      C2: Car
+      D2: €3,600
+      A3: Bruno
+      B3: South
+      C3: Home
+      D3: €2,400
+      A4: Chloé
+      B4: North
+      C4: Health
+      D4: €4,500
+      A5: Daniel
+      B5: East
+      C5: Car
+      D5: €1,800
+      A6: Emma
+      B6: South
+      C6: Car
+      D6: €2,700
+      A7: Farid
+      B7: East
+      C7: Health
+      D7: €3,000
+    actif: A1
+    zone_nom: A1
+  - a: "mot:press"
+    selection: A1:D7
+    note: Ctrl+T · My table has headers
+  - a: "mot:turns"
+    selection: null
+    tableau: {plage: "A1:D7", nom: Table1}
+    filtre: true
+  - a: "mot:sales#2"
+    tableau: {plage: "A1:D7", nom: Sales}
+    filtre: true
+    note: Table Design · Table Name · Sales
+    resultat: The table is called Sales
+  voix: Here is a first example. We click in the sales range, then press Ctrl+T. Excel suggests the range A1:D7, and we
+    keep the box that says the table has headers. Excel turns the range into a table. The headings get a dark colour with
+    their filters, and every other row is shaded. Finally, on the Table Design tab, we replace the name Table1 with Sales,
+    a name that says what the table contains.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: Creating the Sales table
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:sales#2"
+- id: l2-exemple-2
+  type: schema
+  colonnes: 5
+  lignes: 7
+  largeur_cellule: 200
+  hauteur_cellule: 52
+  etats:
+  - valeurs: &v2
+      <<: *v0
+      E1: Commission
+    tableau: {plage: "A1:E7", nom: Sales}
+    filtre: true
+    actif: E2
+    zone_nom: E2
+    formule: ''
+  - a: "mot:type"
+    formule: =[@Premiums]*5%
+    taper: true
+    hl: formule
+  - a: "mot:awa"
+    taper: false
+    hl: null
+    valeurs: {<<: *v2, E2: €180, E3: €120, E4: €225, E5: €90, E6: €135, E7: €150}
+    calcul: "Awa: 3,600 × 5% = €180"
+  - a: "mot:chloé"
+    calcul: "Chloé: 4,500 × 5% = €225"
+    note: One entry fills the whole column
+  - a: "mot:total"
+    resultat: Commissions = 180 + 120 + 225 + 90 + 135 + 150 = €900
+  voix: Let's move to the second example, the calculated column. We add a Commission heading to the right of the table,
+    which grows at once. In E2, we type =[@Premiums]*5%. The at sign means the premium of this row. As soon as we
+    confirm, Excel fills the whole column, with no copying. For Awa, three thousand six hundred times five percent is one
+    hundred and eighty euros. For Chloé, four thousand five hundred times five percent is two hundred and twenty-five
+    euros. In total, the six commissions come to nine hundred euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: A column that calculates itself
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:total"
+- id: l2-exemple-3
+  type: schema
+  colonnes: 5
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 48
+  etats:
+  - valeurs: &v3
+      <<: *v0
+      E1: Total
+    tableau: {plage: "A1:D7", nom: Sales}
+    filtre: true
+    actif: E2
+    zone_nom: E2
+    formule: ''
+  - a: "mot:type"
+    formule: =SUM(Sales[Premiums])
+    taper: true
+    hl: formule
+  - a: "mot:eighteen"
+    taper: false
+    hl: null
+    valeurs: {<<: *v3, E2: '€18,000'}
+    calcul: 3,600 + 2,400 + 4,500 + 1,800 + 2,700 + 3,000 = €18,000
+  - a: "mot:add"
+    actif: A8
+    zone_nom: A8
+    tableau: {plage: "A1:D8", nom: Sales}
+    valeurs: &v3b {<<: *v3, E2: '€18,000', A8: Gaël, B8: North, C8: Home, D8: '€2,000'}
+    note: The table grows down to row 8
+  - a: "mot:twenty"
+    actif: E2
+    zone_nom: E2
+    formule: =SUM(Sales[Premiums])
+    valeurs: {<<: *v3b, E2: '€20,000'}
+    calcul: 18,000 + 2,000 = €20,000
+    resultat: The formula did not change, the total did
+  voix: Here is the third example, the structured reference. Next to the table, in E2, we type =SUM(Sales[Premiums]). It
+    reads, the sum of the Premiums column of the Sales table. The result is eighteen thousand euros. Now we add a sale,
+    just below the table, in row eight. Gaël, in the North, home insurance, for two thousand euros. The table grows on its
+    own down to row eight. And without touching the formula, the total goes up to twenty thousand euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: A formula that follows the table
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:twenty"
+- id: l2-erreur
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 230
+  hauteur_cellule: 48
+  barre_formule: false
+  etats:
+  - valeurs: &ve
+      A1: Advisor
+      B1: Region
+      C1: Product
+      D1: Premiums
+      A2: Awa
+      B2: North
+      C2: Car
+      D2: €3,600
+      A3: Bruno
+      B3: South
+      C3: Home
+      D3: €2,400
+      A5: Chloé
+      B5: North
+      C5: Health
+      D5: €4,500
+      A6: Daniel
+      B6: East
+      C6: Car
+      D6: €1,800
+      A7: Emma
+      B7: South
+      C7: Car
+      D7: €2,700
+      A8: Farid
+      B8: East
+      C8: Health
+      D8: €3,000
+    actif: A1
+    zone_nom: A1
+    note: Row 4 is empty
+  - a: "mot:suggests"
+    faux: true
+    selection: A1:D3
+    note: Excel stops at the empty row
+    calcul: Four sales are left out
+  - a: "mot:delete"
+    faux: false
+    selection: null
+    valeurs: *v0
+    tableau: {plage: "A1:D7", nom: Sales}
+    filtre: true
+    note: Empty row deleted, all six sales are in the table
+    resultat: No empty rows in your data
+  voix: >-
+    Now here is the common mistake. In this range, row four was left empty. We click in A1 and press Ctrl+T. Excel only
+    suggests the range A1:D3, because it assumes the data ends at the first empty row. The four sales below are left out,
+    and every total will be wrong. The fix is simple. We first delete the empty row, then create the table. All six sales
+    are then inside.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: The empty row that cuts the range
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:delete"
+    bulle: No empty row!
+    a_bulle: "mot:delete"
+- id: l2-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: Ctrl+T turns a range into a table that manages itself
+  points:
+  - {texte: "Give it a name that says what it contains", a: "mot:name"}
+  - {texte: "A formula typed once fills the whole column", a: "mot:formula"}
+  - {texte: "Sales[Premiums] follows the table as it grows", a: "mot:grows"}
+  voix: Let's keep the essentials of this lesson. Ctrl+T turns a range with no empty rows into a structured table. Give it
+    a name that says what it contains. A formula typed in a column fills the whole column. And a structured reference,
+    such as Sales Premiums, follows the table as it grows.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

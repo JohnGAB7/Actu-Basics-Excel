@@ -1,0 +1,100 @@
+# Excel Level 3 "Data analysis" — opening (EN): the only greeting of the video (DEC-057, DEC-080).
+# The office clip (DEC-078) is placed before it by assembler.py. Example data are fictional.
+langue: en
+nom_fichier: actu-basics-n3-opening-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  tableau: Table
+sequences:
+- id: n3-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · LEVEL 3 · FULL COURSE
+  titre: Excel, data analysis
+  soustitre: 6 lessons, 6 worked exercises and a project
+  duree_min: 5
+  fondu: 0
+- id: n3-01-accueil
+  type: carton
+  surtitre: HELLO AND WELCOME
+  texte: All of Excel Level 3 in a single video
+  points:
+  - {texte: "Six lessons, with definitions and worked examples", a: "mot:lessons"}
+  - {texte: "Six exercises, from easy to exam style", a: "mot:exercises"}
+  - {texte: "A full project, from a raw table to a chart", a: "mot:project"}
+  voix: Hello and welcome to Actu-Basics! In this video, you follow all of Excel Level 3, data analysis. There are six
+    lessons, then six fully worked exercises, and finally a project that starts from a raw table and ends with a clear
+    chart.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+    bulle: Welcome!
+    a_bulle: 0.6
+- id: n3-02-accroche
+  type: schema
+  colonnes: 4
+  lignes: 5
+  largeur_cellule: 220
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Advisor
+      B1: Region
+      C1: Product
+      D1: Premiums
+      A2: Awa
+      B2: North
+      C2: Car
+      D2: €3,600
+      A5: Daniel
+      B5: East
+      C5: Car
+      D5: €1,800
+      A6: Emma
+      B6: South
+      C6: Car
+      D6: €2,700
+      A8: Total
+    filtre: true
+    filtre_actif: [C]
+    lignes_affichees: [1, 2, 5, 6, 8]
+    actif: D8
+    zone_nom: D8
+    formule: =SUM(D2:D7)
+    note: "Only car premiums are visible: €8,100 or €18,000?"
+  voix: Let's start with an exam question. You filter a table of six sales to keep only car insurance. Three rows remain
+    visible. Below the table, does the formula =SUM(D2:D7) show the total of the three visible rows, or the total of all
+    six rows? Keep your answer in mind. From the very first lesson, you will be able to justify it.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: THE EXAM QUESTION
+    titre: A total that fools even regular users
+    couleur: or
+  perso:
+    image: john-prof-determine
+    bulle: Your answer?
+    a_bulle: 1.0
+- id: n3-03-programme
+  type: carton
+  surtitre: WHAT'S AHEAD
+  texte: Six lessons, then the exercises and the project
+  detail: 1. Sorting and filtering · 2. Structured tables · 3. Conditional formatting · 4. Data validation ·
+    5. Choosing the right chart · 6. Cleaning and checking data
+  voix: Here is the plan of the video. First, you will learn to sort and filter, then to turn a range into a structured
+    table. Next come conditional formatting, data validation, choosing the right chart, and finally cleaning your data.
+    The examples follow the sales of Actu-Basics Insurance, a fictional company. The chapters are in the description, so
+    go at your own pace.
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+    bulle: Your own pace!
+    a_bulle: 1.0

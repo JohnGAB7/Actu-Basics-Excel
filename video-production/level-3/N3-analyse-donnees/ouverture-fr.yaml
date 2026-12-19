@@ -1,0 +1,100 @@
+# Excel Niveau 3 « Analyse de données » — ouverture (FR) : seule salutation de la vidéo (DEC-057, DEC-080).
+# Le clip du bureau (DEC-078) est placé avant par assembler.py. Données des exemples fictives.
+langue: fr
+nom_fichier: actu-basics-n3-ouverture-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  tableau: Tableau
+sequences:
+- id: n3-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · NIVEAU 3 · COURS COMPLET
+  titre: Excel, l'analyse de données
+  soustitre: 6 leçons, 6 exercices résolus et un projet
+  duree_min: 5
+  fondu: 0
+- id: n3-01-accueil
+  type: carton
+  surtitre: BONJOUR ET BIENVENUE
+  texte: Tout le Niveau 3 d'Excel en une seule vidéo
+  points:
+  - {texte: "Six leçons, avec définitions et exemples résolus", a: "mot:leçons"}
+  - {texte: "Six exercices, du plus simple au type examen", a: "mot:exercices"}
+  - {texte: "Un projet complet, du tableau brut au graphique", a: "mot:projet"}
+  voix: Bonjour et bienvenue sur Actu-Basics ! Dans cette vidéo, tu suis tout le Niveau 3 d'Excel, l'analyse de données.
+    Il y a six leçons, puis six exercices entièrement corrigés, et enfin un projet qui part d'un tableau brut pour
+    arriver à un graphique clair.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+    bulle: Bienvenue !
+    a_bulle: 0.6
+- id: n3-02-accroche
+  type: schema
+  colonnes: 4
+  lignes: 5
+  largeur_cellule: 220
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Conseiller
+      B1: Région
+      C1: Produit
+      D1: Primes
+      A2: Awa
+      B2: Nord
+      C2: Auto
+      D2: 3 600 €
+      A5: Daniel
+      B5: Est
+      C5: Auto
+      D5: 1 800 €
+      A6: Emma
+      B6: Sud
+      C6: Auto
+      D6: 2 700 €
+      A8: Total
+    filtre: true
+    filtre_actif: [C]
+    lignes_affichees: [1, 2, 5, 6, 8]
+    actif: D8
+    zone_nom: D8
+    formule: =SOMME(D2:D7)
+    note: "Seules les primes Auto sont visibles : 8 100 € ou 18 000 € ?"
+  voix: Commençons par une question d'examen. Tu filtres un tableau de six ventes pour ne garder que l'assurance auto.
+    Trois lignes restent visibles. Sous le tableau, la formule =SOMME(D2:D7) affiche-t-elle le total des trois lignes
+    visibles, ou celui des six lignes ? Garde ta réponse en tête. Dès la première leçon, tu sauras la justifier.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: LA QUESTION D'EXAMEN
+    titre: Un total qui piège même les habitués
+    couleur: or
+  perso:
+    image: john-prof-determine
+    bulle: Ta réponse ?
+    a_bulle: 1.0
+- id: n3-03-programme
+  type: carton
+  surtitre: AU PROGRAMME
+  texte: Six leçons, puis les exercices et le projet
+  detail: 1. Trier et filtrer · 2. Tableaux structurés · 3. Mise en forme conditionnelle · 4. Validation des
+    données · 5. Choisir le bon graphique · 6. Nettoyer et contrôler les données
+  voix: Voici le programme de la vidéo. Tu apprendras d'abord à trier et à filtrer, puis à transformer une plage en
+    tableau structuré. Viendront ensuite la mise en forme conditionnelle, la validation des données, le choix du bon
+    graphique, et enfin le nettoyage des données. Les exemples suivent les ventes d'Actu-Basics Assurance, une entreprise
+    fictive. Les chapitres sont dans la description, alors avance à ton rythme.
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+    bulle: À ton rythme !
+    a_bulle: 1.0

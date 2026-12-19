@@ -61,6 +61,15 @@ COULEURS_REF = [(0.27, 0.45, 0.85), (0.86, 0.22, 0.22), (0.55, 0.30, 0.78), (0.1
 REF_PLAGE = r"\$?[A-Z]{1,3}\$?\d{1,4}(?::\$?[A-Z]{1,3}\$?\d{1,4})?"   # B2, $F$1 ou B2:B6
 PERSO_ZONE = (160, 660)          # John à gauche (retour de JG, 15/12/2026) : sa main tendue vise le contenu, à droite
 CONTENU = (700, 1760)            # zone du contenu quand le personnage est là (gardée par les Shorts : x 160 → 1760)
+# Niveau 3 (analyse de données), opt-in : remplissages de la mise en forme conditionnelle, comme les styles d'Excel
+REMPLISSAGES = {
+    "vert": ((0.78, 0.94, 0.81), (0.0, 0.38, 0.0)),
+    "rouge": ((1.0, 0.78, 0.81), (0.61, 0.0, 0.02)),
+    "jaune": ((1.0, 0.92, 0.61), (0.61, 0.40, 0.0)),
+    "bleu": ((0.80, 0.88, 0.98), (0.05, 0.20, 0.50)),
+    "gris": ((0.85, 0.86, 0.88), (0.35, 0.38, 0.42)),
+}
+BLEU_FILTRE = (0.12, 0.35, 0.80)  # numéros des lignes visibles après un filtre, en bleu comme dans Excel
 
 
 # --------------------------------------------------------------------------- outils
@@ -1012,6 +1021,9 @@ class Montage:
         ctx.stroke()
         c0 = int(d.get("premiere_colonne", 0))
         r0 = int(d.get("premiere_ligne", 0))
+        # Niveau 3 (opt-in) : « lignes_affichees: [1, 3, 5] » = lignes visibles après un filtre (numéros en bleu)
+        rangs = [int(x) for x in (cur.get("lignes_affichees") or range(r0 + 1, r0 + nrow + 1))]
+        filtre_bleu = bool(cur.get("lignes_affichees")) and bool(cur.get("filtre_actif"))
         sel = cur.get("selection")
         sel_cols = sel_rows = ()
         if sel:
@@ -1027,21 +1039,81 @@ class Montage:
             e = ctx.text_extents(L)
             ctx.move_to(x0 + hw + i * cw + cw / 2 - e.x_advance / 2, y0 + 32)
             ctx.show_text(L)
-        for j in range(nrow):
-            N = str(r0 + j + 1)
-            hl = (r0 + j) in sel_rows or str(cur.get("ligne")) == N
-            ctx.set_source_rgba(*(TURQ if hl else NAVY), a_in)
+        for j in range(min(nrow, len(rangs))):
+            N = str(rangs[j])
+            hl = (rangs[j] - 1) in sel_rows or str(cur.get("ligne")) == N
+            ctx.set_source_rgba(*(TURQ if hl else (BLEU_FILTRE if filtre_bleu and j else NAVY)), a_in)
             e = ctx.text_extents(N)
             ctx.move_to(x0 + hw / 2 - e.x_advance / 2, y0 + hh + j * ch + ch / 2 + 9)
             ctx.show_text(N)
 
         def cell_rect(ref):
             c, r = self._ref(ref)
-            return x0 + hw + (c - c0) * cw, y0 + hh + (r - r0) * ch
+            j = rangs.index(r + 1) if (r + 1) in rangs else r - r0
+            return x0 + hw + (c - c0) * cw, y0 + hh + j * ch
 
         def dans_grille(ref):
             c, r = self._ref(ref)
-            return 0 <= c - c0 < ncol and 0 <= r - r0 < nrow
+            return 0 <= c - c0 < ncol and (r + 1) in rangs[:nrow]
+
+        def cellules(plage):
+            a_, b_ = plage.split(":") if ":" in plage else (plage, plage)
+            ca, ra = self._ref(a_)
+            cb, rb = self._ref(b_)
+            for r in range(ra, rb + 1):
+                for c in range(ca, cb + 1):
+                    nom = ""
+                    k_ = c + 1
+                    while k_:
+                        k_, m_ = divmod(k_ - 1, 26)
+                        nom = chr(65 + m_) + nom
+                    yield f"{nom}{r + 1}"
+
+        # Niveau 3 (opt-in) : tableau structuré (« tableau: {plage, nom} »), en-tête foncé et lignes à bandes
+        tab = cur.get("tableau")
+        entete_tab = set()
+        if tab:
+            ta, tb = tab["plage"].split(":")
+            ca_, ra_ = self._ref(ta)
+            cb_, rb_ = self._ref(tb)
+            for ref in cellules(tab["plage"]):
+                if not dans_grille(ref):
+                    continue
+                c, r = self._ref(ref)
+                x, y = cell_rect(ref)
+                if r == ra_:
+                    entete_tab.add(ref)
+                    ctx.set_source_rgba(0.06, 0.45, 0.47, a_in)
+                elif tab.get("total") and r == rb_:
+                    ctx.set_source_rgba(0.80, 0.93, 0.92, a_in)
+                elif (r - ra_) % 2 == 0:
+                    ctx.set_source_rgba(0.86, 0.95, 0.94, a_in)
+                else:
+                    continue
+                ctx.rectangle(x + 0.5, y + 0.5, cw - 1, ch - 1)
+                ctx.fill()
+            if tab.get("nom"):
+                xa, ya = cell_rect(ta)
+                set_font(ctx, 24, bold=True)
+                ctx.set_source_rgba(*TURQ, a_in)
+                ctx.move_to(xa, y0 - 14)
+                ctx.show_text(f"{txt.get('tableau', 'Tableau')} : {tab['nom']}")
+        # Niveau 3 (opt-in) : remplissages de mise en forme conditionnelle (« remplissages: {B2: vert, C2:C6: rouge} »)
+        couleur_texte = {}
+        rempl = cur.get("remplissages") or {}
+        anc_rempl = (prev or {}).get("remplissages") or {}
+        for plage, nom_c in rempl.items():
+            if nom_c not in REMPLISSAGES:
+                continue
+            fond, encre = REMPLISSAGES[nom_c]
+            u = ease((lt - t_cur) / 0.5) if prev is not None and anc_rempl.get(plage) != nom_c else 1.0
+            for ref in cellules(plage):
+                if dans_grille(ref):
+                    x, y = cell_rect(ref)
+                    ctx.set_source_rgba(*fond, u * a_in)
+                    ctx.rectangle(x + 0.5, y + 0.5, cw - 1, ch - 1)
+                    ctx.fill()
+                    couleur_texte[ref] = encre
 
         # bandes colonne / ligne
         if cur.get("colonne"):
@@ -1073,8 +1145,11 @@ class Montage:
         # valeurs
         set_font(ctx, 30)
         for ref, v in vals.items():
+            if not dans_grille(ref):
+                continue
             x, y = cell_rect(ref)
-            ctx.set_source_rgba(*NAVY, a_in)
+            set_font(ctx, 30, bold=ref in entete_tab)
+            ctx.set_source_rgba(*(WHITE if ref in entete_tab else couleur_texte.get(ref, NAVY)), a_in)
             vs = str(v)
             e = ctx.text_extents(vs)
             num = bool(re.fullmatch(r"[-\d.,  %€]+", vs))
@@ -1131,7 +1206,120 @@ class Montage:
             ctx.set_line_width(4)
             rrect(ctx, xa - 2, ya - 2, xb + cw - xa + 4, yb + ch - ya + 4, 6)
             ctx.stroke()
+        # Niveau 3 (opt-in) : boutons de filtre de la ligne d'en-tête (« filtre: true », « filtre_actif: [B] »)
+        if cur.get("filtre"):
+            actifs = set(cur.get("filtre_actif") or [])
+            ligne_t = str(cur.get("ligne_entete", rangs[0]))
+            for i in range(ncol):
+                L = chr(65 + c0 + i)
+                ref = f"{L}{ligne_t}"
+                if not dans_grille(ref):
+                    continue
+                x, y = cell_rect(ref)
+                bx, by, bs = x + cw - 34, y + (ch - 28) / 2, 28
+                rrect(ctx, bx, by, bs, bs, 4)
+                ctx.set_source_rgba(1, 1, 1, a_in)
+                ctx.fill_preserve()
+                ctx.set_source_rgba(0.45, 0.5, 0.58, a_in)
+                ctx.set_line_width(1.5)
+                ctx.stroke()
+                ctx.set_source_rgba(*(BLEU_FILTRE if L in actifs else NAVY), a_in)
+                if L in actifs:                      # entonnoir : le filtre est appliqué à cette colonne
+                    ctx.move_to(bx + 6, by + 7)
+                    ctx.line_to(bx + 22, by + 7)
+                    ctx.line_to(bx + 16, by + 15)
+                    ctx.line_to(bx + 16, by + 22)
+                    ctx.line_to(bx + 12, by + 24)
+                    ctx.line_to(bx + 12, by + 15)
+                    ctx.close_path()
+                else:
+                    ctx.move_to(bx + 8, by + 11)
+                    ctx.line_to(bx + 20, by + 11)
+                    ctx.line_to(bx + 14, by + 18)
+                    ctx.close_path()
+                ctx.fill()
+        # Niveau 3 (opt-in) : liste déroulante d'une cellule (« deroulant: {cellule, choix, ouvert, choisi} »)
+        dr = cur.get("deroulant")
+        if dr and dans_grille(dr["cellule"]):
+            x, y = cell_rect(dr["cellule"])
+            bx, by = x + cw - 38, y + (ch - 34) / 2
+            rrect(ctx, bx, by, 34, 34, 4)
+            ctx.set_source_rgba(1, 1, 1, a_in)
+            ctx.fill_preserve()
+            ctx.set_source_rgba(0.45, 0.5, 0.58, a_in)
+            ctx.set_line_width(1.5)
+            ctx.stroke()
+            ctx.set_source_rgba(*NAVY, a_in)
+            ctx.move_to(bx + 10, by + 13)
+            ctx.line_to(bx + 24, by + 13)
+            ctx.line_to(bx + 17, by + 22)
+            ctx.close_path()
+            ctx.fill()
+            if dr.get("ouvert"):
+                u = ease((lt - t_cur) / 0.3) if prev is not None and not (prev.get("deroulant") or {}).get("ouvert") else 1.0
+                choix = dr.get("choix", [])
+                lh = 48
+                ctx.save()
+                rrect(ctx, x, y + ch + 2, cw + 38, lh * len(choix) * u + 8, 6)
+                ctx.clip_preserve()
+                ctx.set_source_rgba(1, 1, 1, a_in)
+                ctx.fill_preserve()
+                ctx.set_source_rgba(*TURQ, a_in)
+                ctx.set_line_width(2.5)
+                ctx.stroke()
+                set_font(ctx, 28)
+                for i_, c_ in enumerate(choix):
+                    yy = y + ch + 6 + i_ * lh
+                    if dr.get("choisi") == i_:
+                        ctx.set_source_rgba(*TURQ, 0.30 * a_in)
+                        ctx.rectangle(x + 4, yy, cw + 30, lh)
+                        ctx.fill()
+                    ctx.set_source_rgba(*NAVY, a_in)
+                    ctx.move_to(x + 16, yy + 34)
+                    ctx.show_text(str(c_))
+                ctx.restore()
         ctx.restore()
+        # Niveau 3 (opt-in) : message d'erreur de la validation des données (« alerte: {titre, texte} »)
+        al = cur.get("alerte")
+        if al:
+            u = ease((lt - t_cur) / 0.3) if prev is not None and not prev.get("alerte") else 1.0
+            set_font(ctx, 30)
+            lignes_al = wrap(ctx, al["texte"], 640)
+            bw_, bh_ = 760, 150 + 42 * len(lignes_al)
+            bx_ = (cx if d.get("perso") else W / 2) - bw_ / 2
+            by_ = y0 + gh / 2 - bh_ / 2
+            ctx.save()
+            ctx.translate(bx_ + bw_ / 2, by_ + bh_ / 2)
+            ctx.scale(0.9 + 0.1 * u, 0.9 + 0.1 * u)
+            ctx.translate(-(bx_ + bw_ / 2), -(by_ + bh_ / 2))
+            rrect(ctx, bx_ + 8, by_ + 10, bw_, bh_, 12)
+            ctx.set_source_rgba(0, 0, 0, 0.25 * u)
+            ctx.fill()
+            rrect(ctx, bx_, by_, bw_, bh_, 12)
+            ctx.set_source_rgba(1, 1, 1, u)
+            ctx.fill_preserve()
+            ctx.set_source_rgba(0.75, 0.15, 0.15, u)
+            ctx.set_line_width(3)
+            ctx.stroke()
+            ctx.arc(bx_ + 62, by_ + 70, 30, 0, 2 * math.pi)
+            ctx.set_source_rgba(0.80, 0.16, 0.16, u)
+            ctx.fill()
+            ctx.set_source_rgba(1, 1, 1, u)
+            ctx.set_line_width(6)
+            ctx.move_to(bx_ + 50, by_ + 58)
+            ctx.line_to(bx_ + 74, by_ + 82)
+            ctx.move_to(bx_ + 74, by_ + 58)
+            ctx.line_to(bx_ + 50, by_ + 82)
+            ctx.stroke()
+            set_font(ctx, 32, bold=True)
+            ctx.set_source_rgba(*NAVY, u)
+            ctx.move_to(bx_ + 116, by_ + 82)
+            ctx.show_text(al.get("titre", ""))
+            set_font(ctx, 30)
+            for i_, l_ in enumerate(lignes_al):
+                ctx.move_to(bx_ + 116, by_ + 132 + 42 * i_)
+                ctx.show_text(l_)
+            ctx.restore()
         # sous la grille : la note de l'état, puis les lignes de calcul et la carte du résultat
         y = y0 + gh + 30
         if cur.get("note"):
@@ -1168,6 +1356,239 @@ class Montage:
             else:
                 gx = max(150.0, (note_g if cur.get("note") else x0) - 130)
             self.draw_tampon(ctx, gx, y0 + gh + 58, txt.get("faux", "FAUX !"), lt - t_cur, petit=True)
+        self.draw_perso(ctx, s, lt)
+
+    # ---- graphique animé (Niveau 3, opt-in) : tracé par le moteur, jamais une capture
+    def draw_graphique(self, ctx, s, lt):
+        """Graphique en colonnes, barres, courbe ou secteurs, qui se construit au fil de la voix.
+
+        Champs : genre (colonnes | barres | courbe | secteurs), categories, valeurs, unite, titre_graphique,
+        trace_a (début du tracé), duree_trace, axe_min (axe tronqué, piège), corrige_a (l'axe revient à 0),
+        surligne: [{index, a}], notes: [{texte, a}], resultat: {texte, a}, faux_a, bandeau, perso.
+        """
+        d = s.data
+        txt = self.tl["textes"]
+        self.bg(ctx, lt, grid=False)
+        a_in = ease(lt / 0.5)
+        if d.get("bandeau"):
+            b = d["bandeau"]
+            self.draw_bandeau(ctx, b.get("titre", ""), b["etiquette"], b.get("couleur", "or"), lt)
+        x_g, x_d = (CONTENU[0] + 40, CONTENU[1] - 20) if d.get("perso") else (260, 1660)
+        cx = (x_g + x_d) / 2
+        y_h, y_b = 210, 800
+        notes = d.get("notes") or []
+        if notes or d.get("resultat"):
+            y_b = 730
+        # cadre blanc du graphique
+        ctx.save()
+        rrect(ctx, x_g, y_h - 40, x_d - x_g, y_b - y_h + 120, 14)
+        ctx.set_source_rgba(0.97, 0.98, 0.99, a_in)
+        ctx.fill()
+        ctx.restore()
+        if d.get("titre_graphique"):
+            set_font(ctx, 32, bold=True)
+            ctx.set_source_rgba(*NAVY, a_in)
+            tw = text_w(ctx, d["titre_graphique"])
+            ctx.move_to(cx - tw / 2, y_h + 2)
+            ctx.show_text(d["titre_graphique"])
+        cats = [str(c) for c in d["categories"]]
+        vals = [float(v) for v in d["valeurs"]]
+        n = len(vals)
+        unite = d.get("unite", "")
+        t0 = self.at(s, d.get("trace_a", 0.6))
+        dt = float(d.get("duree_trace", 0.5 * n + 0.5))
+        surl = {}
+        for h_ in d.get("surligne") or []:
+            surl.setdefault(int(h_["index"]), self.at(s, h_["a"]))
+        couleurs = [(0.07, 0.55, 0.60), (0.18, 0.40, 0.75), (0.84, 0.62, 0.20), (0.55, 0.35, 0.72),
+                    (0.85, 0.35, 0.25), (0.35, 0.60, 0.30), (0.50, 0.55, 0.62), (0.90, 0.75, 0.30)]
+
+        def fmt(v):
+            e = f"{v:,.0f}".replace(",", "\u202f") if abs(v - round(v)) < 1e-9 else f"{v:.1f}".replace(".", "," if self.lang == "fr" else ".")
+            return f"{e}{unite}" if unite in ("%", " %") else (f"{e} {unite}" if unite else e)
+
+        genre = d.get("genre", "colonnes")
+        if genre == "secteurs":
+            tot = sum(vals)
+            r = min(x_d - x_g, y_b - y_h) * 0.36
+            ccx, ccy = cx - (x_d - x_g) * 0.16, (y_h + y_b) / 2 + 40
+            ang = -math.pi / 2
+            for i, v in enumerate(vals):
+                u = ease((lt - t0 - i * dt / n) / (dt / n))
+                if u <= 0:
+                    break
+                da = 2 * math.pi * v / tot * u
+                ctx.move_to(ccx, ccy)
+                ctx.arc(ccx, ccy, r * (1.06 if i in surl and lt >= surl[i] else 1.0), ang, ang + da)
+                ctx.close_path()
+                ctx.set_source_rgba(*couleurs[i % len(couleurs)], a_in)
+                ctx.fill_preserve()
+                ctx.set_source_rgba(1, 1, 1, a_in)
+                ctx.set_line_width(3)
+                ctx.stroke()
+                if u >= 1:                                   # étiquette de la part
+                    mid = ang + da / 2
+                    set_font(ctx, 26, bold=True)
+                    pct = 100 * v / tot
+                    lab = (f"{pct:.0f}" if abs(pct - round(pct)) < 0.05 else f"{pct:.1f}".replace(".", "," if self.lang == "fr" else "."))
+                    lab += " %" if self.lang == "fr" else "%"
+                    ex = ccx + math.cos(mid) * r * 0.66
+                    ey = ccy + math.sin(mid) * r * 0.66
+                    ctx.set_source_rgba(*WHITE, a_in)
+                    ctx.move_to(ex - text_w(ctx, lab) / 2, ey + 9)
+                    ctx.show_text(lab)
+                ang += da
+            # légende
+            set_font(ctx, 28)
+            for i, c in enumerate(cats):
+                ly = ccy - 30 * n + 60 * i + 10
+                lx = ccx + r + 70
+                ctx.set_source_rgba(*couleurs[i % len(couleurs)], a_in)
+                rrect(ctx, lx, ly - 22, 26, 26, 4)
+                ctx.fill()
+                ctx.set_source_rgba(*NAVY, a_in)
+                ctx.move_to(lx + 40, ly)
+                ctx.show_text(c)
+        else:
+            vmax = float(d.get("axe_max", max(vals) * 1.15))
+            vmin0 = float(d.get("axe_min", 0))
+            vmin = vmin0
+            if d.get("corrige_a") is not None:               # l'axe tronqué revient à zéro
+                vmin = vmin0 * (1 - ease_io((lt - self.at(s, d["corrige_a"])) / 1.2))
+            gx0, gx1 = x_g + 150, x_d - 50
+            gy0, gy1 = y_h + 60, y_b + 20
+            horiz = genre == "barres"
+
+            def pos(v):                                       # valeur -> coordonnée sur l'axe des valeurs
+                k = (v - vmin) / (vmax - vmin)
+                return gx0 + k * (gx1 - gx0) if horiz else gy1 - k * (gy1 - gy0)
+
+            # quadrillage et graduations
+            pas = float(d.get("pas", 0)) or (10 ** math.floor(math.log10(max(1e-9, vmax - vmin0))))
+            if (vmax - vmin0) / pas < 3:
+                pas /= 2
+            set_font(ctx, 22)
+            g = math.ceil(vmin / pas) * pas
+            while g <= vmax + 1e-9:
+                q = pos(g)
+                ctx.set_source_rgba(0.80, 0.84, 0.88, a_in)
+                ctx.set_line_width(1)
+                if horiz:
+                    ctx.move_to(q, gy0)
+                    ctx.line_to(q, gy1)
+                else:
+                    ctx.move_to(gx0, q)
+                    ctx.line_to(gx1, q)
+                ctx.stroke()
+                ctx.set_source_rgba(0.35, 0.40, 0.48, a_in)
+                lab = fmt(g)
+                if horiz:
+                    ctx.move_to(q - text_w(ctx, lab) / 2, gy1 + 30)
+                else:
+                    ctx.move_to(gx0 - 14 - text_w(ctx, lab), q + 8)
+                ctx.show_text(lab)
+                g += pas
+            # axes
+            ctx.set_source_rgba(*NAVY, a_in)
+            ctx.set_line_width(2.5)
+            ctx.move_to(gx0, gy0 - 10)
+            ctx.line_to(gx0, gy1)
+            ctx.line_to(gx1, gy1)
+            ctx.stroke()
+            slot = ((gy1 - gy0) if horiz else (gx1 - gx0)) / n
+            pts = []
+            for i, (c, v) in enumerate(zip(cats, vals)):
+                u = ease((lt - t0 - i * dt / n) / (dt / n))
+                mid = (gy0 + slot * (i + 0.5)) if horiz else (gx0 + slot * (i + 0.5))
+                set_font(ctx, 26, bold=i in surl and lt >= surl[i])
+                ctx.set_source_rgba(*NAVY, a_in)
+                if horiz:
+                    ctx.move_to(gx0 - 14 - text_w(ctx, c), mid + 9)
+                else:
+                    ctx.move_to(mid - text_w(ctx, c) / 2, gy1 + 34)
+                ctx.show_text(c)
+                if u <= 0:
+                    continue
+                hl = i in surl and lt >= surl[i]
+                col = GOLD if hl else couleurs[0]
+                vv = vmin + (v - vmin) * u if genre != "courbe" else v
+                if genre == "courbe":
+                    pts.append((mid, pos(v), u, hl))
+                    continue
+                bw = slot * 0.58
+                ctx.save()
+                ctx.rectangle(gx0, gy0 - 10, gx1 - gx0, gy1 - gy0 + 10)
+                ctx.clip()
+                if horiz:
+                    ctx.rectangle(gx0, mid - bw / 2, max(0.0, pos(vv) - gx0), bw)
+                else:
+                    ctx.rectangle(mid - bw / 2, pos(vv), bw, max(0.0, gy1 - pos(vv)))
+                ctx.set_source_rgba(*col, a_in)
+                ctx.fill()
+                ctx.restore()
+                if u >= 1:
+                    set_font(ctx, 26, bold=True)
+                    lab = fmt(v)
+                    ctx.set_source_rgba(*NAVY, a_in)
+                    if horiz:
+                        ctx.move_to(pos(v) + 12, mid + 9)
+                    else:
+                        ctx.move_to(mid - text_w(ctx, lab) / 2, pos(v) - 12)
+                    ctx.show_text(lab)
+            if pts:                                          # courbe tracée point par point
+                ctx.set_source_rgba(*couleurs[0], a_in)
+                ctx.set_line_width(5)
+                ctx.move_to(pts[0][0], pts[0][1])
+                for k_ in range(1, len(pts)):
+                    xa_, ya_ = pts[k_ - 1][:2]
+                    xb_, yb_, u_, _ = pts[k_]
+                    ctx.line_to(xa_ + (xb_ - xa_) * u_, ya_ + (yb_ - ya_) * u_)
+                ctx.stroke()
+                for xp, yp, u_, hl in pts:
+                    if u_ >= 1:
+                        ctx.arc(xp, yp, 11 if hl else 8, 0, 2 * math.pi)
+                        ctx.set_source_rgba(*(GOLD if hl else couleurs[0]), a_in)
+                        ctx.fill()
+                set_font(ctx, 24, bold=True)
+                for (xp, yp, u_, hl), v in zip(pts, vals):
+                    if u_ >= 1:
+                        lab = fmt(v)
+                        ctx.set_source_rgba(*NAVY, a_in)
+                        ctx.move_to(xp - text_w(ctx, lab) / 2, yp - 22)
+                        ctx.show_text(lab)
+            if vmin0 and (d.get("corrige_a") is None or lt < self.at(s, d["corrige_a"])):
+                # zigzag de l'axe tronqué
+                ctx.set_source_rgba(*ORANGE, a_in)
+                ctx.set_line_width(3)
+                if not horiz:
+                    ctx.move_to(gx0 - 12, gy1 - 30)
+                    for k_ in range(4):
+                        ctx.line_to(gx0 + (12 if k_ % 2 == 0 else -12), gy1 - 22 + 8 * k_)
+                    ctx.stroke()
+        # notes et résultat, sous le graphique
+        y = y_b + 120
+        for nt in notes:
+            tn = self.at(s, nt["a"])
+            if lt >= tn:
+                u = ease((lt - tn) / 0.35)
+                set_font(ctx, 34, bold=True)
+                tw = text_w(ctx, nt["texte"])
+                ctx.set_source_rgba(*WHITE, u)
+                ctx.move_to(cx - tw / 2 - 30 * (1 - u), y + 40)
+                ctx.show_text(nt["texte"])
+                y += 54
+        if d.get("resultat"):
+            r_ = d["resultat"]
+            self.draw_carte(ctx, cx, y + 4, r_["texte"], lt - self.at(s, r_["a"]))
+        if d.get("faux_a") is not None:
+            tf = self.at(s, d["faux_a"])
+            fin = self.at(s, d["corrige_a"]) if d.get("corrige_a") is not None else s.dur + 1
+            if tf <= lt < fin:
+                self.draw_tampon(ctx, x_d - 160, y_h + 60, txt.get("faux", "FAUX !"), lt - tf, petit=True)
+        set_font(ctx, 22, bold=True)
+        ctx.set_source_rgba(*GOLD, a_in)
+        ctx.move_to(x_g + 20, y_b + 108 - (0 if notes or d.get("resultat") else 0))
+        ctx.show_text(txt.get("graphique", "GRAPHIQUE — tracé par Actu-Basics, pas une capture d'Excel"))
         self.draw_perso(ctx, s, lt)
 
     def camera_at(self, s, lt, img_w, img_h):
@@ -1399,6 +1820,17 @@ class Montage:
                 ev.append((s.start + self.at(s, p.get("a_bulle", 0.6)), "pop", 0.35))
             for pt in d.get("points") or []:
                 ev.append((s.start + self.at(s, pt.get("a", 0.8)), "pop", 0.18))
+            if d["type"] == "graphique":
+                for h_ in d.get("surligne") or []:
+                    ev.append((s.start + self.at(s, h_["a"]), "pop", 0.25))
+                for nt in d.get("notes") or []:
+                    ev.append((s.start + self.at(s, nt["a"]), "pop", 0.18))
+                if d.get("resultat"):
+                    ev.append((s.start + self.at(s, d["resultat"]["a"]), "carillon", 0.30))
+                if d.get("faux_a") is not None:
+                    ev.append((s.start + self.at(s, d["faux_a"]) + 0.02, "faux", 0.45))
+                if d.get("corrige_a") is not None:
+                    ev.append((s.start + self.at(s, d["corrige_a"]), "glisse", 0.5))
             if d["type"] == "schema":
                 etats = self._etats(s)
                 for i, (te, e) in enumerate(etats[1:], 1):

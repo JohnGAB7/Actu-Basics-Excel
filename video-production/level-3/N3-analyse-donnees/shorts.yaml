@@ -1,0 +1,109 @@
+# Shorts TikTok / YouTube Shorts d'« Excel, l'analyse de données » (Niveau 3) — DEC-071, DEC-091, DEC-111.
+# Un Short par leçon, dans l'ordre du cours, puis quatre exercices corrigés (énoncé puis correction).
+# Chaque Short garde la définition, l'essentiel des exemples et « À retenir » ;
+# si le rendu réel dépasse 3 min, les séquences de si_trop_long sont retirées dans l'ordre.
+# Jamais de logo ; « Actu-Basics » en petit ; carte de fin « lien dans la bio », sans mention de YouTube.
+marque: {fr: "Actu-Basics · Excel Niveau 3", en: "Actu-Basics · Excel Level 3"}
+fin:
+  fr: {titre: "Le cours complet du Niveau 3", lien: "lien dans la bio"}
+  en: {titre: "The full Level 3 course", lien: "link in bio"}
+publication:          # deux Shorts par jour et par langue (DEC-111), à la suite des Shorts du Niveau 2 (fin le 30/12)
+  premier_jour: 2026-12-31
+  heure: {fr: "11 h et 15 h", en: "20:00 and 22:00"}
+shorts:
+- partie: lecon-1
+  nom: lecon-1
+  sequences: [l1-definition, l1-intuition, l1-exemple-1, l1-exemple-2, l1-piege, l1-retenir]
+  si_trop_long: [l1-intuition, l1-exemple-2]
+  titre: {fr: "Trier sans casser ton tableau Excel", en: "Sort without breaking your Excel table"}
+  legende:
+    fr: "Trier une seule colonne mélange tes données : trie et filtre proprement. Leçon 1 du Niveau 3."
+    en: "Sorting a single column scrambles your data: sort and filter the right way. Level 3, lesson 1."
+  hashtags: {fr: ["#Excel", "#TrierExcel", "#ExcelAstuces", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#ExcelSort", "#ExcelTips", "#LearnExcel", "#Spreadsheet"]}
+- partie: lecon-2
+  nom: lecon-2
+  sequences: [l2-definition, l2-intuition, l2-exemple-1, l2-exemple-2, l2-erreur, l2-retenir]
+  si_trop_long: [l2-intuition, l2-erreur]
+  titre: {fr: "Ctrl+T : le tableau qui s'agrandit seul", en: "Ctrl+T: the table that grows by itself"}
+  legende:
+    fr: "Un tableau structuré nomme ses colonnes, recopie ses formules et suit tes nouvelles lignes. Leçon 2 du Niveau 3."
+    en: "A structured table names its columns, copies its formulas and follows your new rows. Level 3, lesson 2."
+  hashtags: {fr: ["#Excel", "#TableauExcel", "#ExcelAstuces", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#ExcelTable", "#ExcelTips", "#LearnExcel", "#Spreadsheet"]}
+- partie: lecon-3
+  nom: lecon-3
+  sequences: [l3-definition, l3-intuition, l3-exemple-1, l3-exemple-2, l3-erreur, l3-retenir]
+  si_trop_long: [l3-intuition, l3-erreur]
+  titre: {fr: "Colorer une ligne entière avec un $", en: "Colour a whole row with one $"}
+  legende:
+    fr: "La mise en forme conditionnelle colore toute seule, et le $ fait suivre la bonne colonne. Leçon 3 du Niveau 3."
+    en: "Conditional formatting colours on its own, and the $ keeps the right column. Level 3, lesson 3."
+  hashtags: {fr: ["#Excel", "#MiseEnFormeConditionnelle", "#ExcelAstuces", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#ConditionalFormatting", "#ExcelTips", "#LearnExcel", "#Spreadsheet"]}
+- partie: lecon-4
+  nom: lecon-4
+  sequences: [l4-definition, l4-intuition, l4-exemple-1, l4-exemple-2, l4-erreur, l4-retenir]
+  si_trop_long: [l4-intuition, l4-erreur]
+  titre: {fr: "Une liste déroulante en 30 secondes", en: "A drop-down list in 30 seconds"}
+  legende:
+    fr: "La validation des données refuse les fautes de frappe avant qu'elles entrent. Leçon 4 du Niveau 3."
+    en: "Data validation blocks typos before they get in. Level 3, lesson 4."
+  hashtags: {fr: ["#Excel", "#ListeDeroulante", "#ExcelAstuces", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#DropDownList", "#ExcelTips", "#LearnExcel", "#Spreadsheet"]}
+- partie: lecon-5
+  nom: lecon-5
+  sequences: [l5-definition, l5-intuition, l5-exemple-1, l5-exemple-2, l5-erreur, l5-retenir]
+  si_trop_long: [l5-intuition, l5-exemple-2]
+  titre: {fr: "Ce graphique ment : vois-tu pourquoi ?", en: "This chart lies: can you see why?"}
+  legende:
+    fr: "Colonnes, courbe ou secteurs : la question choisit le graphique, et l'axe doit partir de zéro. Leçon 5 du Niveau 3."
+    en: "Columns, line or pie: the question picks the chart, and the axis must start at zero. Level 3, lesson 5."
+  hashtags: {fr: ["#Excel", "#GraphiqueExcel", "#DataViz", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#ExcelChart", "#DataViz", "#LearnExcel", "#Spreadsheet"]}
+- partie: lecon-6
+  nom: lecon-6
+  sequences: [l6-definition, l6-intuition, l6-exemple-1, l6-exemple-2, l6-erreur, l6-retenir]
+  si_trop_long: [l6-intuition, l6-erreur]
+  titre: {fr: "Doublons, espaces, texte : nettoie tes données", en: "Duplicates, spaces, text: clean your data"}
+  legende:
+    fr: "Un doublon gonfle le total, un nombre en texte disparaît du calcul : contrôle avant d'analyser. Leçon 6 du Niveau 3."
+    en: "A duplicate inflates the total, a number stored as text vanishes from the sum: check before you analyse. Level 3, lesson 6."
+  hashtags: {fr: ["#Excel", "#NettoyageDonnees", "#ExcelAstuces", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#DataCleaning", "#ExcelTips", "#LearnExcel", "#Spreadsheet"]}
+- partie: exercices
+  nom: exercice-2
+  sequences: [ex-02-enonce, ex-02-correction]
+  titre: {fr: "Tableau filtré : SOMME ou SOUS.TOTAL ?", en: "Filtered table: SUM or SUBTOTAL?"}
+  legende:
+    fr: "Trois lignes visibles, six au total : quel résultat donne chaque formule ? Trouve avant la correction !"
+    en: "Three rows visible, six in total: what does each formula return? Find it before the solution!"
+  hashtags: {fr: ["#Excel", "#FiltreExcel", "#Defi", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#ExcelFilter", "#Challenge", "#LearnExcel", "#Spreadsheet"]}
+- partie: exercices
+  nom: exercice-3
+  sequences: [ex-03-enonce, ex-03-correction]
+  titre: {fr: "Combien de cellules passent en vert ?", en: "How many cells turn green?"}
+  legende:
+    fr: "Une règle « supérieur à 3000 » et une prime pile à 3000 : attention au piège."
+    en: "A \"greater than 3000\" rule and a premium of exactly 3000: watch the trap."
+  hashtags: {fr: ["#Excel", "#MiseEnFormeConditionnelle", "#Defi", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#ConditionalFormatting", "#Challenge", "#LearnExcel", "#Spreadsheet"]}
+- partie: exercices
+  nom: exercice-5
+  sequences: [ex-05-enonce, ex-05-correction]
+  titre: {fr: "=$C2>=3000 : quelles lignes s'allument ?", en: "=$C2>=3000: which rows light up?"}
+  legende:
+    fr: "Exercice type examen : une règle par formule avec un $ appliquée à tout un tableau."
+    en: "Exam-style exercise: a formula rule with one $ applied to a whole table."
+  hashtags: {fr: ["#Excel", "#FormuleExcel", "#Defi", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#ExcelFormula", "#Challenge", "#LearnExcel", "#Spreadsheet"]}
+- partie: exercices
+  nom: exercice-6
+  sequences: [ex-06-enonce, ex-06-correction]
+  titre: {fr: "NB vaut 4 avant et après : piège !", en: "COUNT is 4 before and after: trap!"}
+  legende:
+    fr: "Exercice type examen : un nombre en texte, des espaces et un doublon faussent le total. Diagnostique et corrige."
+    en: "Exam-style exercise: a number stored as text, extra spaces and a duplicate skew the total. Diagnose and fix it."
+  hashtags: {fr: ["#Excel", "#NettoyageDonnees", "#Defi", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#DataCleaning", "#Challenge", "#LearnExcel", "#Spreadsheet"]}

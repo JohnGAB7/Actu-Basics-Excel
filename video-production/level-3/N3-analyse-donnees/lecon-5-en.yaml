@@ -1,0 +1,196 @@
+# Excel Level 3 — lesson 5: choosing the right chart (EN). Fictional data (Actu-Basics Insurance, a fictional company).
+# Charts are drawn by the engine (type "graphique"), never Excel screenshots.
+langue: en
+nom_fichier: actu-basics-n3-lesson-5-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  graphique: CHART — drawn by Actu-Basics, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+sequences:
+- id: l5-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: A chart answers a question
+  points:
+  - {texte: "Comparing categories: columns or bars", a: "mot:compare"}
+  - {texte: "Following a change over time: line", a: "mot:change"}
+  - {texte: "Showing parts of a whole: pie, with few slices", a: "mot:share"}
+  - {texte: "Insert · Recommended Charts", a: "mot:recommended"}
+  voix: Let's start with the definition. A chart is a picture of the data that answers a precise question. To compare
+    categories, we choose columns or bars. To follow a change over time, we choose a line. And to show the share of each
+    item in a whole, we choose a pie, with few slices. The Recommended Charts button, on the Insert tab, suggests choices
+    based on the selected data.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l5-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: First the question, then the chart
+  points:
+  - {texte: "Who sells the most? Columns", a: "mot:most"}
+  - {texte: "Is it going up? A line", a: "mot:up"}
+  - {texte: "What share of the total? A pie", a: "mot:total"}
+  voix: In plain words, always choose the question before the chart. Who sells the most? Then we choose columns. Is it going up
+    over time? We choose a line. What share of the total for each one? We choose a pie.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l5-exemple-1
+  type: graphique
+  genre: colonnes
+  categories: [North, South, East]
+  valeurs: [8100, 5100, 4800]
+  unite: €
+  axe_max: 9000
+  pas: 1000
+  titre_graphique: Premiums by region (€)
+  trace_a: "mot:add"
+  duree_trace: 2.0
+  surligne: [{index: 0, a: "mot:north#2"}]
+  notes:
+  - {texte: "North = 3,600 + 4,500 = €8,100", a: "mot:north"}
+  resultat: {texte: "The North sells the most", a: "mot:ahead"}
+  voix: Here is a first example. We want to compare the premiums of the three regions. We first add up the premiums of each
+    region. The North makes three thousand six hundred plus four thousand five hundred, so eight thousand one hundred
+    euros. The South makes five thousand one hundred euros, and the East four thousand eight hundred. To compare
+    categories, we insert columns. One column per region, and the height is read at a glance. The North is clearly ahead.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: Comparing the regions
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:ahead"
+- id: l5-exemple-2
+  type: graphique
+  genre: courbe
+  categories: [Jan, Feb, Mar, Apr, May, Jun]
+  valeurs: [12000, 13500, 12800, 15200, 16000, 17500]
+  unite: €
+  axe_max: 20000
+  pas: 5000
+  titre_graphique: Monthly premiums (€)
+  trace_a: "mot:line"
+  duree_trace: 3.0
+  surligne: [{index: 2, a: "mot:march"}]
+  notes:
+  - {texte: "17,500 − 12,000 = €5,500", a: "mot:rise"}
+  - {texte: "5,500 ÷ 12,000 ≈ 0.458", a: "mot:divide"}
+  resultat: {texte: "+45.8% in six months", a: "mot:forty-five"}
+  voix: Let's move to the second example, the monthly premiums from January to June. The question is whether the business
+    is growing. So we choose a line. It goes up almost everywhere, with a small dip in March. Between January and June,
+    the rise is seventeen thousand five hundred minus twelve thousand, so five thousand five hundred euros. We divide by
+    the starting value, twelve thousand, and we get a rise of about forty-five point eight percent.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: Following a change
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:forty-five"
+- id: l5-exemple-3
+  type: graphique
+  genre: secteurs
+  categories: [Car, Home, Health]
+  valeurs: [8100, 2400, 7500]
+  titre_graphique: Share of each product in premiums
+  trace_a: "mot:pie"
+  duree_trace: 2.4
+  surligne: [{index: 0, a: "mot:forty-five"}]
+  notes:
+  - {texte: "Car = 8,100 ÷ 18,000 = 45%", a: "mot:forty-five"}
+  - {texte: "45 + 13.3 + 41.7 = 100%", a: "mot:indeed"}
+  resultat: {texte: "The parts of a whole make 100%", a: "mot:form"}
+  voix: Here is the third example. What share of the total does each product represent? Total premiums come to eighteen
+    thousand euros. We choose a pie, because there are only three slices. Car insurance brings in eight thousand one
+    hundred euros. For car insurance, eight thousand one hundred divided by eighteen thousand gives forty-five percent.
+    Home makes thirteen point three percent, and health forty-one point seven percent. The three shares indeed make one
+    hundred percent, because they form a whole.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: Showing the shares of a total
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:form"
+- id: l5-erreur
+  type: graphique
+  genre: colonnes
+  categories: [North, South, East]
+  valeurs: [8100, 5100, 4800]
+  unite: €
+  axe_min: 4500
+  axe_max: 9000
+  pas: 1000
+  titre_graphique: Premiums by region (€)
+  trace_a: 0.4
+  duree_trace: 1.5
+  faux_a: "mot:twelve"
+  corrige_a: "mot:reset"
+  notes:
+  - {texte: "North ÷ East = 8,100 ÷ 4,800 ≈ 1.7", a: "mot:reality"}
+  resultat: {texte: "Columns always start at 0", a: "mot:reset"}
+  voix: >-
+    Now here is the common mistake, the truncated axis. Here, the vertical axis starts at four thousand five hundred
+    euros, and not at zero. The North column then looks twelve times taller than the East one. In reality, eight thousand
+    one hundred divided by four thousand eight hundred gives about one point seven. So we reset the start of the axis to
+    zero. The heights become honest again.
+  apres: 1.8
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: The axis that does not start at zero
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:reset"
+    bulle: Axis at zero!
+    a_bulle: "mot:reset"
+- id: l5-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: The question chooses the chart
+  points:
+  - {texte: "Compare: columns · Change: line · Shares: pie", a: "mot:compare"}
+  - {texte: "A pie only if the parts form a whole, and are few", a: "mot:few"}
+  - {texte: "A column axis starts at zero", a: "mot:starts"}
+  voix: Let's keep the essentials of this lesson. It is the question that chooses the chart. To compare, use columns. For a
+    change over time, use a line. For shares, use a pie, only if they form a whole and are few. And the axis of a column
+    chart always starts at zero.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

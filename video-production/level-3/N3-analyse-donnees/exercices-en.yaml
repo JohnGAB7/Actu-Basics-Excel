@@ -1,0 +1,728 @@
+# Excel Level 3 — graded exercises, level project, summary and closing (EN).
+# DEC-058: the full statement is on screen first (empty answer columns), then the solution only fills in the missing
+# part. Every number is recalculated in verifier.py. Fictional data (fictional company Actu-Basics Insurance).
+langue: en
+nom_fichier: actu-basics-n3-exercises-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  graphique: CHART — drawn by Actu-Basics, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+sequences:
+- id: ex-00-titre
+  type: chapitre
+  numero: 7
+  etapes: ['1', '2', '3', '4', '5', '6', EX]
+  surtitre: LAST STAGE
+  titre: Exercises and level project
+  detail: Six exercises from easy to exam style, then a full project
+  duree_min: 4
+  fondu: 0
+  son: jingle
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+- id: ex-00-methode
+  type: carton
+  surtitre: METHOD
+  texte: Read the statement, pause, work it out, then compare
+  detail: Six graded exercises, then the Level 3 project. All the data are fictional.
+  voix: Now it is time for the exercises. There are six of them, from easy to exam style, then a project that covers the
+    whole level. For each one, read the statement, pause the video and work it out before watching the solution.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-neutre
+# ---------------------------------------------------------------- exercise 1: sorting
+- id: ex-01-enonce
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  barre_formule: false
+  etats:
+  - valeurs: &e1
+      A1: Advisor
+      B1: Premiums
+      D1: After sorting
+      A2: Gaël
+      B2: €3,300
+      A3: Hana
+      B3: €2,100
+      A4: Ibrahim
+      B4: €4,200
+      A5: Jade
+      B5: €3,000
+      A6: Kofi
+      B6: €2,400
+      A7: Lou
+      B7: €1,800
+    zone_nom: B2
+    note: Sort from largest to smallest. Who comes third?
+  voix: Let's begin with the first exercise. We sort this table by premiums, from largest to smallest. In which order do
+    the advisors appear, and who comes third? Pause the video and work it out.
+  apres: 6
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 1
+    titre: Sorting the premiums
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: "mot:pause"
+- id: ex-01-correction
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  barre_formule: false
+  fondu: 0
+  etats:
+  - valeurs: *e1
+    zone_nom: D2
+  - a: "mot:highest"
+    valeurs: {<<: *e1, D2: Ibrahim, D3: Gaël}
+    calcul: 4,200 > 3,300
+  - a: "mot:jade"
+    valeurs: {<<: *e1, D2: Ibrahim, D3: Gaël, D4: Jade, D5: Kofi, D6: Hana, D7: Lou}
+    calcul: 3,000 > 2,400 > 2,100 > 1,800
+    selection: D4:D4
+  - a: "mot:third"
+    resultat: "Third: Jade, €3,000"
+  voix: Now here is the solution. The highest premium belongs to Ibrahim, four thousand two hundred euros, then to Gaël,
+    three thousand three hundred. Next come Jade, Kofi, Hana, and finally Lou, with one thousand eight hundred euros. So
+    the third place goes to Jade, with three thousand euros.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCISE 1
+    titre: Solution · the whole row moves
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:third"
+# ---------------------------------------------------------------- exercise 2: filter and SUBTOTAL
+- id: ex-02-enonce
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 300
+  hauteur_cellule: 52
+  barre_formule: false
+  etats:
+  - valeurs: &e2
+      A1: Advisor
+      B1: Product
+      C1: Premiums
+      A3: Hana
+      B3: Health
+      C3: €2,100
+      A4: Ibrahim
+      B4: Health
+      C4: €4,200
+      A7: Lou
+      B7: Health
+      C7: €1,800
+      A8: =SUM(C2:C7)
+      A9: =SUBTOTAL(109,C2:C7)
+    filtre: true
+    filtre_actif: [B]
+    lignes_affichees: [1, 3, 4, 7, 8, 9]
+    zone_nom: C8
+    note: "Hidden: Gaël €3,300, Jade €3,000, Kofi €2,400"
+  voix: Let's move to the second exercise. This table of six sales is filtered on the Health product. The three hidden
+    sales are shown below the table. What do =SUM(C2:C7) and then =SUBTOTAL(109,C2:C7) return? Pause the video and work it
+    out.
+  apres: 6
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 2
+    titre: A total under a filter
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: "mot:pause"
+- id: ex-02-correction
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 300
+  hauteur_cellule: 52
+  barre_formule: false
+  fondu: 0
+  etats:
+  - valeurs: *e2
+    filtre: true
+    filtre_actif: [B]
+    lignes_affichees: [1, 3, 4, 7, 8, 9]
+    zone_nom: C8
+  - a: "mot:all"
+    actif: C8
+    valeurs: {<<: *e2, C8: '€16,800'}
+    calcul: 3,300 + 2,100 + 4,200 + 3,000 + 2,400 + 1,800 = €16,800
+  - a: "mot:visible"
+    actif: C9
+    zone_nom: C9
+    valeurs: {<<: *e2, C8: '€16,800', C9: '€8,100'}
+    calcul: 2,100 + 4,200 + 1,800 = €8,100
+  - a: "mot:true"
+    resultat: SUM = €16,800  ·  SUBTOTAL = €8,100
+  voix: Now here is the solution. SUM adds all the rows, even hidden ones. Three thousand three hundred plus two thousand
+    one hundred plus four thousand two hundred plus three thousand plus two thousand four hundred plus one thousand eight
+    hundred make sixteen thousand eight hundred euros. SUBTOTAL, with code 109, adds only the visible rows. Two thousand
+    one hundred plus four thousand two hundred plus one thousand eight hundred make eight thousand one hundred euros. That
+    is the true total for health.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCISE 2
+    titre: Solution · hidden is not deleted
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:true"
+# ---------------------------------------------------------------- exercise 3: conditional formatting
+- id: ex-03-enonce
+  type: schema
+  colonnes: 2
+  lignes: 7
+  largeur_cellule: 300
+  hauteur_cellule: 52
+  barre_formule: false
+  etats:
+  - valeurs: &e3
+      A1: Advisor
+      B1: Premiums
+      A2: Gaël
+      B2: €3,300
+      A3: Hana
+      B3: €2,100
+      A4: Ibrahim
+      B4: €4,200
+      A5: Jade
+      B5: €3,000
+      A6: Kofi
+      B6: €2,400
+      A7: Lou
+      B7: €1,800
+    selection: B2:B7
+    zone_nom: B2
+    note: "Rule: Greater Than 3,000, in green. How many green cells?"
+  voix: Here is the third exercise. We apply the rule Greater Than three thousand, in green, to the range B2:B7. How many
+    cells turn green, and which ones? Pause the video and work it out.
+  apres: 6
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 3
+    titre: Conditional formatting
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: "mot:pause"
+- id: ex-03-correction
+  type: schema
+  colonnes: 2
+  lignes: 7
+  largeur_cellule: 300
+  hauteur_cellule: 52
+  barre_formule: false
+  fondu: 0
+  etats:
+  - valeurs: *e3
+    zone_nom: B2
+  - a: "mot:gaël"
+    remplissages: {B2: vert, B4: vert}
+    calcul: 3,300 > 3,000 and 4,200 > 3,000
+  - a: "mot:jade"
+    faux: true
+    note: "Jade: 3,000 > 3,000 is FALSE"
+  - a: "mot:two"
+    faux: false
+    resultat: 2 green cells · Gaël and Ibrahim
+  voix: Now here is the solution. The premiums of Gaël and Ibrahim are above three thousand, so they turn green. The trap
+    is Jade. Three thousand is not strictly greater than three thousand, so her cell stays white. So there are two green
+    cells.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCISE 3
+    titre: Solution · the boundary
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-determine
+      a: "mot:jade"
+    - image: john-prof-pouce
+      a: "mot:two"
+# ---------------------------------------------------------------- exercise 4: choosing the chart
+- id: ex-04-enonce
+  type: carton
+  surtitre: EXERCISE 4 · THE RIGHT CHART
+  texte: Which chart for each question?
+  points:
+  - {texte: "1.  The premiums of the four regions", a: 0.6}
+  - {texte: "2.  The number of policies over twelve months", a: 0.9}
+  - {texte: "3.  The share of each product in the total", a: 1.2}
+  - {texte: "4.  The revenue of fifteen products", a: 1.5}
+  compte_a_rebours: true
+  voix: Let's move to the fourth exercise. For each of the four questions on screen, which type of chart do you choose, and
+    why? Pause the video and work it out.
+  apres: 8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: "mot:pause"
+- id: ex-04-correction
+  type: carton
+  surtitre: SOLUTION
+  texte: The question chooses the chart
+  points:
+  - {texte: "1.  Columns · we compare four categories", a: "mot:first"}
+  - {texte: "2.  Line · a change over time", a: "mot:second"}
+  - {texte: "3.  Pie · shares that make 100%", a: "mot:third"}
+  - {texte: "4.  Bars, not a pie · fifteen slices are unreadable", a: "mot:fourth", gras: true}
+  voix: >-
+    Now here is the solution. The first question compares four regions, so we choose columns. The second follows policies
+    month after month, which is a change over time, so a line. The third asks for the share of each product in a total,
+    so a pie. The fourth is the trap. Fifteen slices would make a pie unreadable, so we choose bars, sorted from largest
+    to smallest.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+    bulle: Well done!
+    a_bulle: "mot:fourth"
+# ---------------------------------------------------------------- exercise 5: formula rule (exam style)
+- id: ex-05-enonce
+  type: schema
+  colonnes: 3
+  lignes: 7
+  largeur_cellule: 280
+  hauteur_cellule: 52
+  etats:
+  - valeurs: &e5
+      A1: Advisor
+      B1: Region
+      C1: Premiums
+      A2: Gaël
+      B2: North
+      C2: €3,300
+      A3: Hana
+      B3: South
+      C3: €2,100
+      A4: Ibrahim
+      B4: North
+      C4: €4,200
+      A5: Jade
+      B5: East
+      C5: €3,000
+      A6: Kofi
+      B6: South
+      C6: €2,400
+      A7: Lou
+      B7: East
+      C7: €1,800
+    selection: A2:C7
+    zone_nom: A2
+    formule: =$C2>=3000
+    note: Which cells are green? And with =C2>=3000?
+  voix: Here is the fifth exercise, in exam style. We apply a formula rule to the range A2:C7, =$C2>=3000, in green. Which
+    cells turn green? And what happens if we forget the dollar? Pause the video and work it out.
+  apres: 8
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 5 · EXAM STYLE
+    titre: One rule for whole rows
+    couleur: orange
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: "mot:pause"
+- id: ex-05-correction
+  type: schema
+  colonnes: 3
+  lignes: 7
+  largeur_cellule: 280
+  hauteur_cellule: 52
+  fondu: 0
+  etats:
+  - valeurs: *e5
+    zone_nom: A2
+    formule: =$C2>=3000
+  - a: "mot:gaël"
+    remplissages: {A2:C2: vert, A4:C4: vert, A5:C5: vert}
+    calcul: 3,300 ≥ 3,000 · 4,200 ≥ 3,000 · 3,000 ≥ 3,000
+  - a: "mot:nine"
+    resultat: 3 whole rows · 9 cells
+  - a: "mot:forget"
+    formule: =C2>=3000
+    remplissages: {A2: vert, A4: vert, A5: vert}
+    faux: true
+    note: "In B2, the rule becomes =D2>=3000: D2 is empty"
+    resultat: 3 whole rows · 9 cells
+  - a: "mot:only"
+    faux: false
+    resultat: Without a dollar · only A2, A4 and A5
+  voix: Now here is the solution. With the dollar, every cell tests the premium of its own row, in column C. The rows of
+    Gaël, Ibrahim and Jade turn green, because their premiums are greater than or equal to three thousand. Jade is
+    included, because the rule says greater than or equal to. That makes three whole rows, so nine cells. If we forget the
+    dollar, the rule shifts to the right. In B2, it tests D2, which is empty. Only cells A2, A4 and A5 stay green.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCISE 5 · EXAM STYLE
+    titre: Solution · the dollar locks the column
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-determine
+      a: "mot:forget"
+    - image: john-prof-pouce
+      a: "mot:only"
+# ---------------------------------------------------------------- exercise 6: cleaning (exam style)
+- id: ex-06-enonce
+  type: schema
+  colonnes: 5
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 54
+  barre_formule: false
+  etats:
+  - valeurs: &e6
+      A1: Advisor
+      B1: Premiums
+      C1: Formula
+      D1: Before
+      E1: After
+      A2: Gaël
+      B2: '3300'
+      A3: ·Hana·
+      B3: "'2100"
+      A4: Ibrahim
+      B4: '4200'
+      A5: Gaël
+      B5: '3300'
+      A6: Jade
+      B6: '3000'
+      C2: =COUNT(B2:B6)
+      C3: =SUM(B2:B6)
+    zone_nom: D2
+    note: "B3 is text, A3 has spaces, row 5 repeats row 2"
+  voix: Here is the sixth and last exercise, in exam style. In this file you received, the premium of Hana is stored as
+    text, her name has extra spaces, and row five repeats row two. What do COUNT and SUM return on B2:B6 before cleaning,
+    and then after? Pause the video and work it out.
+  apres: 8
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 6 · EXAM STYLE
+    titre: Counting before and after cleaning
+    couleur: orange
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: "mot:pause"
+- id: ex-06-correction
+  type: schema
+  colonnes: 5
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 54
+  barre_formule: false
+  fondu: 0
+  etats:
+  - valeurs: *e6
+    zone_nom: D2
+  - a: "mot:four"
+    valeurs: {<<: *e6, D2: '4', D3: '13800'}
+    calcul: "Before: 3,300 + 4,200 + 3,300 + 3,000 = 13,800"
+  - a: "mot:clean"
+    valeurs: {<<: *e6, A3: Hana, B3: '2100', A5: Jade, B5: '3000', A6: null, B6: null, C2: =COUNT(B2:B5), C3: =SUM(B2:B5),
+      D2: '4', D3: '13800'}
+    note: TRIM, conversion to a number, then removing the duplicate
+  - a: "mot:twelve"
+    valeurs: {<<: *e6, A3: Hana, B3: '2100', A5: Jade, B5: '3000', A6: null, B6: null, C2: =COUNT(B2:B5), C3: =SUM(B2:B5),
+      D2: '4', D3: '13800', E2: '4', E3: '12600'}
+    calcul: "After: 3,300 + 2,100 + 4,200 + 3,000 = 12,600"
+  - a: "mot:reasons"
+    resultat: COUNT = 4 before and after, for two different reasons
+  voix: Now here is the solution. Before cleaning, COUNT returns four, because the text of Hana is not counted, but the
+    duplicate of Gaël is. SUM adds three thousand three hundred, four thousand two hundred, three thousand three hundred
+    again, and three thousand, so thirteen thousand eight hundred. We then clean, with TRIM, the conversion to a number,
+    and the removal of the duplicate. COUNT still returns four, and SUM gives twelve thousand six hundred. COUNT is four in
+    both cases, but for two different reasons.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCISE 6 · EXAM STYLE
+    titre: Solution · the same 4, two stories
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:reasons"
+# ---------------------------------------------------------------- level project
+- id: ex-07-projet-enonce
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  barre_formule: false
+  etats:
+  - valeurs: &p0
+      A1: Advisor
+      B1: Region
+      C1: Product
+      D1: Premiums
+      A2: Gaël
+      B2: North
+      C2: Car
+      D2: €3,300
+      A3: Hana
+      B3: South
+      C3: Health
+      D3: €2,100
+      A4: Ibrahim
+      B4: North
+      C4: Health
+      D4: €4,200
+      A5: Jade
+      B5: East
+      C5: Car
+      D5: €3,000
+      A6: Kofi
+      B6: South
+      C6: Home
+      D6: €2,400
+      A7: Lou
+      B7: East
+      C7: Health
+      D7: €1,800
+    zone_nom: A1
+    note: "1. Sales table · 2. Descending sort · 3. Green if ≥ 3,000 · 4. Chart by region"
+  voix: Here, finally, is the Level 3 project. Starting from this raw table, there are four steps. One, turn the range into
+    a table named Sales. Two, sort by premiums, from highest to lowest. Three, colour in green the premiums greater than
+    or equal to three thousand. Four, work out the total of each region, and choose the chart that compares them. Pause
+    the video, and do the whole project.
+  apres: 10
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: LEVEL 3 PROJECT
+    titre: From a raw table to a chart
+    couleur: orange
+  perso:
+    image: john-prof-invite
+    bulle: Your turn!
+    a_bulle: "mot:pause"
+- id: ex-07-projet-correction
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  barre_formule: false
+  fondu: 0
+  etats:
+  - valeurs: *p0
+    zone_nom: A1
+  - a: "mot:name"
+    tableau: {plage: "A1:D7", nom: Sales}
+    filtre: true
+  - a: "mot:sort"
+    tableau: {plage: "A1:D7", nom: Sales}
+    filtre: true
+    valeurs: &p1
+      A1: Advisor
+      B1: Region
+      C1: Product
+      D1: Premiums
+      A2: Ibrahim
+      B2: North
+      C2: Health
+      D2: €4,200
+      A3: Gaël
+      B3: North
+      C3: Car
+      D3: €3,300
+      A4: Jade
+      B4: East
+      C4: Car
+      D4: €3,000
+      A5: Kofi
+      B5: South
+      C5: Home
+      D5: €2,400
+      A6: Hana
+      B6: South
+      C6: Health
+      D6: €2,100
+      A7: Lou
+      B7: East
+      C7: Health
+      D7: €1,800
+    calcul: 4,200 > 3,300 > 3,000 > 2,400 > 2,100 > 1,800
+  - a: "mot:green"
+    remplissages: {D2: vert, D3: vert, D4: vert}
+    calcul: Jade is included, because 3,000 ≥ 3,000
+  - a: "mot:north"
+    calcul: "North 3,300 + 4,200 = 7,500 · East 3,000 + 1,800 = 4,800 · South 2,100 + 2,400 = 4,500"
+  voix: Now here is the solution. We click in the range, press Ctrl+T, and name the table Sales. We then sort the Premiums
+    column from largest to smallest. Ibrahim goes to the top, with four thousand two hundred euros. The rule Greater Than
+    Or Equal To three thousand colours the first three premiums green, Jade included. Finally, we add up each region. The
+    North makes three thousand three hundred plus four thousand two hundred, so seven thousand five hundred. The East
+    makes four thousand eight hundred, and the South four thousand five hundred.
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: LEVEL 3 PROJECT
+    titre: Solution · the table
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:green"
+- id: ex-08-projet-graphique
+  type: graphique
+  genre: colonnes
+  categories: [North, East, South]
+  valeurs: [7500, 4800, 4500]
+  unite: €
+  axe_max: 9000
+  pas: 1000
+  titre_graphique: Premiums by region (€)
+  trace_a: "mot:columns"
+  duree_trace: 2.0
+  surligne: [{index: 0, a: "mot:north"}]
+  notes:
+  - {texte: "7,500 + 4,800 + 4,500 = €16,800", a: "mot:total"}
+  resultat: {texte: "The North leads with €7,500", a: "mot:leads"}
+  voix: To compare three regions, we choose columns, which start at zero. The North is clearly ahead. The total of the
+    three regions is sixteen thousand eight hundred euros, the same as the sum of the table. The check is good, and the
+    North leads with seven thousand five hundred euros.
+  apres: 2.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: LEVEL 3 PROJECT
+    titre: Solution · the chart
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:leads"
+    bulle: Project done!
+    a_bulle: "mot:leads"
+# ---------------------------------------------------------------- closing (DEC-057, DEC-029, summary)
+- id: ex-90-resume
+  type: carton
+  surtitre: LEVEL 3 SUMMARY
+  texte: What to remember
+  points:
+  - {texte: "Sorting: click a single cell · under a filter, SUBTOTAL(109, …)", a: "mot:sort"}
+  - {texte: "Ctrl+T: a named table that grows and calculates itself", a: "mot:table"}
+  - {texte: "Colours by rule · validation when typing", a: "mot:colours"}
+  - {texte: "Columns, line or pie, depending on the question", a: "mot:question"}
+  - {texte: "Clean, then check with COUNT and SUM", a: "mot:clean"}
+  voix: Let's sum up Level 3. To sort, click a single cell, and under a filter, add up with SUBTOTAL and code 109. Ctrl+T
+    creates a named table, which grows and calculates on its own. Conditional formatting sets colours with a rule, and
+    validation blocks errors when they are typed. The chart is chosen according to the question asked. Finally, you must
+    clean the data, then check with COUNT and SUM.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre
+- id: ex-91-action
+  type: carton
+  surtitre: YOUR TURN
+  texte: Which chart do you use most often?
+  detail: Answer in the comments · like · share the video · subscribe
+  voix: If this video helped you, like it, share it and subscribe. And tell me in the comments how many exercises you got
+    right out of six, and which chart you use most often!
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-joie
+    bulle: Your score?
+    a_bulle: 1.0
+- id: ex-92-suite
+  type: carton
+  surtitre: WHAT'S NEXT
+  texte: 'Level 4: Advanced functions'
+  detail: XLOOKUP, INDEX and MATCH, SUMIFS, COUNTIFS, text and dates. Coming soon on the channel.
+  voix: Next comes Level 4, the advanced functions. You will learn to look up a value in another table, and to add up and
+    count according to several conditions.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+- id: ex-93-merci
+  type: carton
+  surtitre: THANK YOU
+  texte: Well done, you have finished Level 3!
+  detail: Excel path · Actu-Basics
+  voix: Thank you for following all of Level 3. Well done for your work, and see you very soon on Actu-Basics!
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+    bulle: See you soon!
+    a_bulle: 1.0
+- id: ex-99-fin
+  type: fin
+  texte: Thank you and see you soon!
+  lien: Actu-Basics Excel · Level 3 · Data analysis
+  mentions:
+  - 'Fictional data · Actu-Basics Insurance is a fictional company'
+  duree_min: 6

@@ -1,0 +1,115 @@
+# Excel Level 3 — chapter cards (EN), placed before each lesson (DEC-080: no greeting; no ":" or ";" in the voice).
+langue: en
+nom_fichier: actu-basics-n3-chapters-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes: {}
+sequences:
+- id: ch-01
+  type: chapitre
+  numero: 1
+  etapes: &etapes ['1', '2', '3', '4', '5', '6', EX]
+  surtitre: CHAPTER 1 OF 6
+  titre: Sorting and filtering
+  detail: Put rows in order and show only what matters
+  voix: Let's begin with the first chapter, sorting and filtering. Before analysing data, you need to put it in order and
+    show only the useful rows.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+- id: ch-02
+  type: chapitre
+  numero: 2
+  etapes: *etapes
+  surtitre: CHAPTER 2 OF 6
+  titre: Structured tables
+  detail: A range that becomes a real table
+  voix: You can now sort and filter a range. Second chapter, turning it into a structured table, which grows and
+    calculates on its own.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: ch-03
+  type: chapitre
+  numero: 3
+  etapes: *etapes
+  surtitre: CHAPTER 3 OF 6
+  titre: Conditional formatting
+  detail: Colours that follow a rule
+  voix: Your table is ready. Third chapter, conditional formatting, so that colours point out what matters all by
+    themselves.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+- id: ch-04
+  type: chapitre
+  numero: 4
+  etapes: *etapes
+  surtitre: CHAPTER 4 OF 6
+  titre: Data validation
+  detail: Stopping typing mistakes
+  voix: Well presented data must first be correct. Fourth chapter, data validation, which stops typing mistakes at the
+    door.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-determine
+- id: ch-05
+  type: chapitre
+  numero: 5
+  etapes: *etapes
+  surtitre: CHAPTER 5 OF 6
+  titre: Choosing the right chart
+  detail: A chart answers a question
+  voix: Your data is correct and readable. Fifth chapter, showing it with the chart that really answers the question
+    asked.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-neutre
+- id: ch-06
+  type: chapitre
+  numero: 6
+  etapes: *etapes
+  surtitre: CHAPTER 6 OF 6
+  titre: Cleaning and checking data
+  detail: Spaces, duplicates and numbers stored as text
+  voix: Last chapter before the exercises, cleaning and checking data. A file you receive is almost never clean the first
+    time.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
