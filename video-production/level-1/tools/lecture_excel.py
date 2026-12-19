@@ -71,10 +71,60 @@ def reference(ref: str, langue: str) -> str:
 REF = r"\$?[A-Z]{1,3}\$?\d{1,4}"
 
 
+FONCTIONS_DITES = {
+    "fr": {"SOMME": "somme", "MOYENNE": "moyenne", "MIN": "min", "MAX": "max", "NB": "èn bé", "NBVAL": "èn bé val",
+           "SI": "si", "ET": "et", "OU": "ou", "SIERREUR": "si erreur", "NB.VIDE": "èn bé vide", "ARRONDI": "arrondi"},
+    "en": {"SUM": "sum", "AVERAGE": "average", "MIN": "min", "MAX": "max", "COUNT": "count", "COUNTA": "count A",
+           "IF": "if", "AND": "and", "OR": "or", "IFERROR": "if error", "COUNTBLANK": "count blank", "ROUND": "round"},
+}
+
+
+def formule_fonctions(f: str, langue: str) -> str:
+    """'=SI(B2>=10;"Oui";"Non")' -> 'égal si, parenthèse ouvrante, bé deux supérieur ou égal à 10, point-virgule, …'."""
+    fr = langue == "fr"
+    mots = {"=": "égal à" if fr else "equals", "*": "fois" if fr else "times", "+": "plus",
+            "-": "moins" if fr else "minus", "/": "divisé par" if fr else "divided by",
+            "^": "puissance" if fr else "to the power of", "&": "et commercial" if fr else "ampersand",
+            "%": "pour cent" if fr else "percent",
+            ">=": "supérieur ou égal à" if fr else "greater than or equal to",
+            "<=": "inférieur ou égal à" if fr else "less than or equal to",
+            "<>": "différent de" if fr else "not equal to", ">": "supérieur à" if fr else "greater than",
+            "<": "inférieur à" if fr else "less than",
+            "(": "parenthèse ouvrante," if fr else "open bracket,", ")": ", parenthèse fermante" if fr else ", close bracket",
+            ";": ", point-virgule," if fr else ", comma,", ",": ", point-virgule," if fr else ", comma,"}
+    out = ["égal" if fr else "equals"]
+    corps = f[1:]
+    jetons = re.findall(rf'"[^"]*"|{REF}:{REF}|{REF}|[A-Z][A-Z.]*(?=\()|\d+(?:[.,]\d+)?|>=|<=|<>|[=*+\-/^&%()<>;,]', corps)
+    for j in jetons:
+        if j.startswith('"'):
+            out.append((f"guillemets, {j[1:-1]}, guillemets" if j[1:-1] else "guillemets vides") if fr
+                       else (f"quote, {j[1:-1]}, quote" if j[1:-1] else "empty quotes"))
+        elif ":" in j and re.fullmatch(rf"{REF}:{REF}", j):
+            a, b = j.split(":")
+            out.append(reference(a, langue) + (" deux-points " if fr else " to ") + reference(b, langue))
+        elif re.fullmatch(REF, j):
+            out.append(reference(j, langue))
+        elif j in FONCTIONS_DITES[langue]:
+            out.append(FONCTIONS_DITES[langue][j])
+        elif j == "," and fr:
+            out.append(",")
+        elif j in mots:
+            out.append(mots[j])
+        else:
+            out.append(j)
+    return " ".join(out).replace(" ,", ",").replace(",,", ",")
+
+
 def lire(texte: str, langue: str, lexique: dict | None = None) -> str:
     t = texte.replace(" ", " ").replace(" ", " ")
     for ecrit, dit in ((lexique or {}).get(langue) or {}).items():
         t = re.sub(rf"(?<!\w){re.escape(ecrit)}(?!\w)", dit, t)
+    # formules du Niveau 2 : fonctions (SOMME, SI…), séparateurs, comparaisons, texte entre guillemets, puissance
+    t = re.sub(r'(?<![\w])=(?=[A-Z]{2,}[A-Z.]*\(|[^\s]*[;"<>^&%]|[^\s]*[A-Z]{2,}[A-Z.]*\()[^\s]+?(?=[.,!?…]?(?:\s|$))',
+               lambda m: formule_fonctions(m.group(0), langue), t)
+    # noms de fonctions cités hors formule (« la fonction SOMME ») : dits comme un mot, jamais épelés
+    for nom, dit in sorted(FONCTIONS_DITES[langue].items(), key=lambda x: -len(x[0])):
+        t = re.sub(rf"(?<![\w=.]){re.escape(nom)}(?![\w(]|\.\w)", dit, t)
     # plages A1:C4
     sep = " deux-points " if langue == "fr" else " to "
     t = re.sub(rf"(?<![\w$])({REF}):({REF})(?![\w])", lambda m: reference(m[1], langue) + sep + reference(m[2], langue), t)

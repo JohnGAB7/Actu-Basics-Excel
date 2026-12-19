@@ -1,0 +1,282 @@
+# Excel Niveau 2 « Formules essentielles » — leçon 1 : opérateurs et priorité des calculs (FR).
+# Format étudiant : définition formelle, puis explication simple, exemples résolus pas à pas, erreur fréquente, piège
+# d'examen, à retenir. Grilles = schémas marqués comme tels, jamais une fausse interface Excel. Données fictives.
+# Aucun « : » ni « ; » dans la voix (découpage DEC-044) ; chaque nombre est recalculé dans verifier.py.
+langue: fr
+nom_fichier: actu-basics-n2-lecon-1-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+sequences:
+- id: l1-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Un opérateur indique à Excel quel calcul faire entre deux valeurs
+  points:
+  - {texte: "+ addition  ·  − soustraction", a: "mot:plus"}
+  - {texte: "* multiplication  ·  / division", a: "mot:l'astérisque"}
+  - {texte: "^ puissance  ·  % divise par 100", a: "mot:l'accent"}
+  voix: Commençons par la définition. Un opérateur arithmétique est un symbole qui indique à Excel quel calcul effectuer
+    entre deux valeurs. Le signe plus additionne et le signe moins soustrait. L'astérisque multiplie et la barre oblique
+    divise. L'accent circonflexe élève à une puissance, et le signe pour cent divise par cent.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l1-priorite
+  type: carton
+  surtitre: LA RÈGLE · PRIORITÉ DES OPÉRATEURS
+  texte: Excel calcule toujours dans le même ordre
+  points:
+  - {texte: "1. Les parenthèses ( )", a: "mot:d'abord"}
+  - {texte: "2. Les puissances ^", a: "mot:ensuite"}
+  - {texte: "3. Les multiplications * et divisions /", a: "mot:puis"}
+  - {texte: "4. Les additions + et soustractions −", a: "mot:enfin"}
+  - {texte: "À priorité égale, de gauche à droite", a: "mot:quand#2", gras: true}
+  voix: Quand une formule contient plusieurs opérateurs, Excel suit un ordre fixe, appelé la priorité des opérateurs.
+    D'abord, il calcule ce qui est entre parenthèses. Ensuite viennent les puissances. Puis les multiplications et les
+    divisions. Enfin, les additions et les soustractions. Et quand deux opérateurs ont la même priorité, Excel calcule
+    de gauche à droite.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-cahier
+- id: l1-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: C'est la règle des mathématiques du lycée
+  points:
+  - {texte: "Les parenthèses commandent", a: "mot:parenthèses"}
+  - {texte: "Dans le doute, ajoute des parenthèses", a: "mot:doute"}
+  voix: En clair, c'est la même règle qu'en mathématiques au lycée. Les parenthèses passent avant tout le reste. Alors,
+    dans le doute, ajoute des parenthèses. Elles ne coûtent rien et rendent la formule plus facile à relire.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-neutre
+    bulle: Des parenthèses !
+    a_bulle: "mot:doute"
+- id: l1-exemple-1
+  type: schema
+  colonnes: 2
+  lignes: 2
+  largeur_cellule: 300
+  hauteur_cellule: 66
+  etats:
+  - actif: A1
+    zone_nom: A1
+    formule: ''
+    note: Mêmes nombres, parenthèses différentes
+  - a: "mot:écrit"
+    formule: "=2+3*4"
+    taper: true
+    hl: formule
+  - a: "mot:trois"
+    taper: false
+    hl: null
+    calcul: "3 × 4 = 12   (multiplication d'abord)"
+  - a: "mot:ajoute"
+    calcul: 2 + 12 = 14
+  - a: "mot:affiche"
+    valeurs: {A1: '14'}
+  - a: "mot:a2"
+    actif: A2
+    zone_nom: A2
+    formule: "=(2+3)*4"
+    taper: true
+  - a: "mot:passent"
+    taper: false
+    calcul: "2 + 3 = 5   (parenthèses d'abord)"
+  - a: "mot:vingt"
+    calcul: 5 × 4 = 20
+    valeurs: {A1: '14', A2: '20'}
+  - a: "mot:mêmes"
+    resultat: A1 = 14   ·   A2 = 20
+  voix: Voici un premier exemple. Dans la cellule A1, on écrit =2+3*4. Excel commence par la multiplication. Trois fois quatre
+    font douze. Puis il ajoute deux, et deux plus douze font quatorze. La cellule A1 affiche donc 14. Dans la cellule A2,
+    on écrit =(2+3)*4. Cette fois, les parenthèses passent d'abord. Deux plus trois font cinq. Puis cinq fois quatre font
+    vingt. Avec les mêmes nombres, on obtient 14 ou 20, selon les parenthèses.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Avec ou sans parenthèses
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:mêmes"
+- id: l1-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 2
+  largeur_cellule: 240
+  hauteur_cellule: 66
+  etats:
+  - valeurs: &l1v
+      A1: Contrat
+      B1: Prime de base
+      C1: Majoration
+      D1: Prime majorée
+      A2: Auto
+      B2: 80 €
+      C2: 20 %
+    actif: D2
+    zone_nom: D2
+    formule: ''
+    note: Actu-Basics Assurance, entreprise fictive
+  - a: "mot:écrit"
+    formule: "=B2*(1+C2)"
+    taper: true
+    hl: formule
+  - a: "mot:passent"
+    taper: false
+    hl: null
+    calcul: 1 + 20 % = 1,2
+  - a: "mot:quatre-vingts"
+    calcul: 80 × 1,2 = 96
+  - a: "mot:donc"
+    valeurs:
+      <<: *l1v
+      D2: 96 €
+    resultat: D2 = 96 €
+  voix: Deuxième exemple, chez Actu-Basics Assurance, une entreprise fictive. La prime de base d'un contrat auto vaut
+    80 euros, en B2. Elle est majorée de 20 pour cent, en C2. En D2, on veut la prime majorée. On écrit alors la formule =B2*(1+C2).
+    Les parenthèses passent d'abord. Un plus vingt pour cent, cela fait un virgule deux. Puis quatre-vingts fois un
+    virgule deux font quatre-vingt-seize. La prime majorée vaut donc 96 euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Une prime majorée
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:donc"
+- id: l1-erreur
+  type: schema
+  colonnes: 4
+  lignes: 2
+  largeur_cellule: 240
+  hauteur_cellule: 66
+  etats:
+  - valeurs: *l1v
+    actif: D2
+    zone_nom: D2
+    formule: ''
+    note: Et si on oublie les parenthèses ?
+  - a: "mot:écrit"
+    formule: "=B2*1+C2"
+    taper: true
+    hl: formule
+  - a: "mot:multiplie"
+    taper: false
+    hl: null
+    calcul: 80 × 1 = 80   (multiplication d'abord)
+  - a: "mot:ajoute"
+    calcul: 80 + 0,2 = 80,2
+  - a: "mot:faux"
+    faux: true
+    valeurs:
+      <<: *l1v
+      D2: 80,20 €
+    note: Sans parenthèses, × passe avant +
+  - a: "mot:relire"
+    faux: false
+    valeurs:
+      <<: *l1v
+      D2: 96 €
+    formule: "=B2*(1+C2)"
+    note: Correction avec les parenthèses
+    resultat: =B2*(1+C2) donne 96 €
+  voix: Voici maintenant l'erreur fréquente. Si on oublie les parenthèses et qu'on écrit =B2*1+C2, Excel multiplie d'abord.
+    Quatre-vingts fois un font quatre-vingts. Puis il ajoute zéro virgule deux, ce qui donne quatre-vingts virgule deux.
+    On obtient 80,20 euros au lieu de 96 euros. C'est faux, et Excel n'affiche aucun message d'erreur. Il faut donc
+    toujours relire l'ordre des calculs.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Les parenthèses oubliées
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:relire"
+    bulle: Relis l'ordre !
+    a_bulle: "mot:relire"
+- id: l1-piege
+  type: schema
+  colonnes: 2
+  lignes: 1
+  largeur_cellule: 300
+  hauteur_cellule: 70
+  etats:
+  - actif: A1
+    zone_nom: A1
+    formule: ''
+    note: "En mathématiques, −2² = −4. Et dans Excel ?"
+  - a: "mot:applique"
+    formule: "=-2^2"
+    taper: true
+    hl: formule
+  - a: "mot:carré"
+    taper: false
+    hl: null
+    calcul: "Signe moins d'abord : (−2) × (−2) = 4"
+    valeurs: {A1: '4'}
+  - a: "mot:obtenir"
+    calcul: "=-(2^2) ou =0-2^2 donnent −4"
+    resultat: Dans Excel, =-2^2 donne 4
+  voix: Passons à un piège d'examen. Que donne la formule =-2^2 dans Excel ? En mathématiques, on attendrait moins quatre.
+    Mais Excel applique le signe moins du nombre avant la puissance. Il calcule donc moins deux au carré, ce qui fait
+    quatre. Pour obtenir moins quatre, on écrit =-(2^2), ou bien =0-2^2.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: PIÈGE D'EXAMEN
+    titre: Le signe moins et la puissance
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-pouce
+      a: "mot:obtenir"
+    bulle: Piège !
+    a_bulle: 1.0
+- id: l1-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Parenthèses, puissances, × et /, puis + et −
+  points:
+  - {texte: "À priorité égale, de gauche à droite", a: "mot:priorité"}
+  - {texte: "Le signe moins d'un nombre passe avant ^", a: "mot:signe"}
+  - {texte: "Dans le doute, ajoute des parenthèses", a: "mot:doute"}
+  voix: Retenons l'essentiel de cette leçon. Excel calcule d'abord les parenthèses, puis les puissances, puis les
+    multiplications et les divisions, et enfin les additions et les soustractions. À priorité égale, il va de gauche à
+    droite. Le signe moins placé devant un nombre passe même avant la puissance. Et dans le doute, ajoute des parenthèses.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

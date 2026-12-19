@@ -1,0 +1,120 @@
+# Excel Niveau 2 — cartes de chapitre (FR), placées avant chaque leçon (DEC-080 : pas de salutation ; aucun « : » ni « ; » dans la voix).
+langue: fr
+nom_fichier: actu-basics-n2-chapitres-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes: {}
+sequences:
+- id: ch-01
+  type: chapitre
+  numero: 1
+  etapes: &id001
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPITRE 1 SUR 6
+  titre: Opérateurs et priorité des calculs
+  detail: Dans quel ordre Excel calcule-t-il ?
+  voix: Commençons par le premier chapitre, les opérateurs et la priorité des calculs. Avant d'écrire des formules plus riches,
+    il faut savoir dans quel ordre Excel les calcule.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+- id: ch-02
+  type: chapitre
+  numero: 2
+  etapes: *id001
+  surtitre: CHAPITRE 2 SUR 6
+  titre: SOMME, MOYENNE, MIN et MAX
+  detail: Résumer une plage en une formule
+  voix: Tu sais maintenant dans quel ordre Excel calcule. Deuxième chapitre, les quatre fonctions qui résument une plage de
+    nombres, SOMME, MOYENNE, MIN et MAX.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: ch-03
+  type: chapitre
+  numero: 3
+  etapes: *id001
+  surtitre: CHAPITRE 3 SUR 6
+  titre: NB et NBVAL
+  detail: Compter les nombres et les cases remplies
+  voix: Après avoir résumé des valeurs, apprenons à les compter. Troisième chapitre, les fonctions NB et NBVAL.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+- id: ch-04
+  type: chapitre
+  numero: 4
+  etapes: *id001
+  surtitre: CHAPITRE 4 SUR 6
+  titre: SI, ET et OU
+  detail: Faire décider Excel
+  voix: Tu sais calculer et compter. Quatrième chapitre, faire décider Excel avec les fonctions SI, ET et OU.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-determine
+- id: ch-05
+  type: chapitre
+  numero: 5
+  etapes: *id001
+  surtitre: CHAPITRE 5 SUR 6
+  titre: Références absolues et recopie
+  detail: Le dollar qui fixe une référence
+  voix: Une formule ne sert vraiment que si on peut la recopier. Cinquième chapitre, les références relatives, absolues et
+    mixtes.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-neutre
+- id: ch-06
+  type: chapitre
+  numero: 6
+  etapes: *id001
+  surtitre: CHAPITRE 6 SUR 6
+  titre: Les erreurs courantes
+  detail: Lire un code d'erreur et le corriger
+  voix: Dernier chapitre avant les exercices, les erreurs courantes. Elles arrivent à tout le monde, alors apprenons à les
+    lire et à les corriger.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-livre

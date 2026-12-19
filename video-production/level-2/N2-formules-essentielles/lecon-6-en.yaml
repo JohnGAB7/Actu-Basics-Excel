@@ -1,0 +1,301 @@
+# Excel Level 2 — lesson 6: handling common errors (EN). Fictional data (Actu-Basics Insurance, a fictional company).
+# Any voice that quotes an error code (#…) uses a ">-" block: in YAML, "#" after a space starts a comment.
+langue: en
+nom_fichier: actu-basics-n2-lesson-6-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+sequences:
+- id: l6-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: An error value signals an impossible calculation
+  points:
+  - {texte: "#DIV/0! · division by zero or by an empty cell", a: "mot:zero"}
+  - {texte: "#NAME? · unknown name or text without quotation marks", a: "mot:name"}
+  - {texte: "#VALUE! · text used in a calculation", a: "mot:calculation"}
+  - {texte: "#REF! · a referenced cell was deleted", a: "mot:deleted"}
+  voix: >-
+    Let's start with the definition. An error value is the message Excel displays in a cell when its formula cannot be
+    calculated. Four of them are very common. The first one is the error #DIV/0! It signals a division by zero, or by
+    an empty cell. The second one is the error #NAME? It signals a misspelled function name, or text without quotation
+    marks. The third one is the error #VALUE! It signals text used in a calculation. The fourth one is the error #REF!
+    It signals a reference to a deleted cell.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l6-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: An error is a clue, not a disaster
+  points:
+  - {texte: "Read the code, it points to the cause", a: "mot:code"}
+  - {texte: "Fix the cause, not the symptom", a: "mot:cause#2"}
+  - {texte: "##### is not an error, the column is too narrow", a: "mot:narrow"}
+  voix: >-
+    In plain words, an error value is a clue. The code tells you where to look for the cause. So you fix the cause, not
+    the symptom. And be careful, a cell filled with hash signs is not an error. The column is simply too narrow to
+    display the number.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l6-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 5
+  largeur_cellule: 240
+  hauteur_cellule: 56
+  etats:
+  - valeurs: &l6v
+      A1: Advisor
+      B1: Policies
+      C1: Meetings
+      D1: Conversion
+      A2: Awa
+      B2: '12'
+      C2: '30'
+      A3: Bruno
+      B3: '8'
+      C3: '20'
+      A4: Chloé
+      B4: '15'
+      C4: '25'
+      A5: Daniel
+      B5: '0'
+      C5: '0'
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: "mot:type"
+    formule: "=B2/C2"
+    taper: true
+    hl: formule
+  - a: "mot:twelve"
+    taper: false
+    hl: null
+    calcul: "Awa: 12 ÷ 30 = 0.4 = 40%"
+    valeurs: &l6w
+      <<: *l6v
+      D2: 40%
+      D3: 40%
+      D4: 60%
+  - a: "mot:daniel"
+    actif: D5
+    zone_nom: D5
+    formule: "=B5/C5"
+    faux: true
+    calcul: "Daniel: 0 ÷ 0 is impossible"
+    valeurs:
+      <<: *l6w
+      D5: "#DIV/0!"
+  - a: "mot:tests"
+    faux: false
+    formule: '=IF(C5=0,"",B5/C5)'
+    valeurs:
+      <<: *l6w
+      D5: ''
+    resultat: If C5 = 0, the cell stays empty
+  voix: >-
+    Here is a first example. The fictional conversion rate is the number of policies divided by the number of meetings.
+    In D2, we type =B2/C2. For Awa, twelve divided by thirty is zero point four, so 40 percent. But Daniel, away all
+    month, had no meetings at all. Excel divides by zero and shows the error #DIV/0! The right fix tests the
+    denominator first. With =IF(C5=0,"",B5/C5), the cell stays empty when there are no meetings.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: A division by zero
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-determine
+      a: "mot:daniel"
+    - image: john-prof-pouce
+      a: "mot:tests"
+- id: l6-exemple-2
+  type: schema
+  colonnes: 3
+  lignes: 3
+  largeur_cellule: 300
+  hauteur_cellule: 64
+  etats:
+  - valeurs: &l6x
+      A1: Advisor
+      B1: Premiums
+      C1: 5% bonus
+      A2: Awa
+      B2: 3600 euros
+      A3: Bruno
+      B3: €2,400
+    actif: C2
+    zone_nom: C2
+    formule: "=B2*5%"
+    note: B2 was typed as text
+  - a: "mot:value"
+    faux: true
+    valeurs:
+      <<: *l6x
+      C2: "#VALUE!"
+      C3: €120
+    calcul: "Bruno: 2,400 × 5% = €120"
+    note: Text cannot be multiplied
+  - a: "mot:retype"
+    faux: false
+    valeurs:
+      <<: *l6x
+      B2: €3,600
+      C2: €180
+      C3: €120
+    calcul: "Awa: 3,600 × 5% = €180"
+    note: The number alone, then the currency format
+    resultat: C2 = €180
+  voix: >-
+    Let's move on to a second example. In B2, someone typed 3600 euros, with the word written after the number. For
+    Excel, this is not a number, it is text. So the formula =B2*5% returns the error #VALUE! For Bruno, the premium is a
+    real number, and two thousand four hundred times five percent is one hundred and twenty euros. We retype Awa's
+    premium as a number alone, then apply the currency format. Three thousand six hundred times five percent then gives
+    one hundred and eighty euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: Text in a calculation
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:retype"
+- id: l6-exemple-3
+  type: schema
+  colonnes: 2
+  lignes: 7
+  largeur_cellule: 320
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &l6n
+      A1: Advisor
+      B1: Policies
+      A2: Awa
+      B2: '12'
+      A3: Bruno
+      B3: '8'
+      A4: Chloé
+      B4: '15'
+      A5: Daniel
+      B5: '6'
+      A6: Emma
+      B6: '9'
+      A7: Total
+    actif: B7
+    zone_nom: B7
+    formule: "=SUN(B2:B6)"
+    note: One letter is wrong in the function name
+  - a: "mot:name"
+    faux: true
+    valeurs:
+      <<: *l6n
+      B7: "#NAME?"
+  - a: "mot:fix"
+    faux: false
+    formule: "=SUM(B2:B6)"
+    valeurs:
+      <<: *l6n
+      B7: '50'
+    note: "#REF! · a referenced cell was deleted, rebuild the reference"
+    resultat: Name fixed, total = 50
+  voix: >-
+    Let's move on to a third example. We typed =SUN(B2:B6), with an N instead of the M. Excel does not know this function
+    and shows the error #NAME? We fix the name to SUM, and the total goes back to fifty. A tip, type the beginning of the
+    name and pick the function from the list Excel suggests. Finally, when you delete a row or a column used by a
+    formula, Excel shows the error #REF! You then have to rebuild the reference.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: A misspelled name
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:fix"
+- id: l6-erreur
+  type: schema
+  colonnes: 2
+  lignes: 7
+  largeur_cellule: 320
+  hauteur_cellule: 50
+  etats:
+  - valeurs: *l6n
+    actif: B7
+    zone_nom: B7
+    formule: "=IFERROR(SUN(B2:B6),0)"
+    note: IFERROR(value, value if error)
+  - a: "mot:zero"
+    faux: true
+    valeurs:
+      <<: *l6n
+      B7: '0'
+    note: The name error is hidden, the total shows 0
+  - a: "mot:keep"
+    faux: false
+    formule: "=SUM(B2:B6)"
+    valeurs:
+      <<: *l6n
+      B7: '50'
+    note: IFERROR only for an expected error
+    resultat: Fix the formula first
+  voix: >-
+    Now here is the common mistake. The IFERROR function returns a fallback value when a formula produces an error. It
+    is handy, but it hides everything. Here, =IFERROR(SUN(B2:B6),0) masks the misspelled name, and the total shows zero
+    without any warning. Nobody sees the problem. So keep IFERROR for expected errors, such as a missing meeting, and
+    always fix the formula first.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: IFERROR hides everything
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:keep"
+    bulle: Cause first!
+    a_bulle: "mot:keep"
+- id: l6-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: Each error code points to its cause
+  points:
+  - {texte: "#DIV/0! zero · #NAME? name · #VALUE! text · #REF! reference", a: "mot:four"}
+  - {texte: "Test the denominator with IF", a: "mot:denominator"}
+  - {texte: "IFERROR only for an expected error", a: "mot:expected"}
+  voix: >-
+    Let's sum up this lesson. The four error codes point to their cause, a division by zero, an unknown name, text in a
+    calculation or a deleted reference. To avoid a division by zero, test the denominator first with the IF function.
+    And only use IFERROR for an expected error.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

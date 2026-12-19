@@ -1,0 +1,297 @@
+# Excel Level 2 — lesson 2: SUM, AVERAGE, MIN, MAX (EN). Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n2-lesson-2-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+sequences:
+- id: l2-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: A function is a ready-made calculation
+  points:
+  - {texte: "=SUM(range) adds the numbers", a: "mot:sum"}
+  - {texte: "=AVERAGE(range) = sum ÷ number of values", a: "mot:average"}
+  - {texte: "=MIN(range) the smallest, =MAX(range) the largest", a: "mot:min"}
+  voix: Let's start with the definitions. A function is a ready-made calculation, called by its name, followed by its
+    arguments in parentheses. The SUM function adds all the numeric values of a range. The AVERAGE function divides that
+    sum by the number of numeric values. Finally, MIN returns the smallest value, and MAX the largest.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l2-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: One formula to sum up a whole column
+  points:
+  - {texte: "Instead of =B2+B3+B4+B5+B6", a: "mot:instead"}
+  - {texte: "type =SUM(B2:B6)", a: "mot:simply", gras: true}
+  - {texte: "Shorter, and still right if you insert a row inside the range", a: "mot:shorter"}
+  voix: In plain words, instead of adding the cells one by one, with =B2+B3+B4+B5+B6, you simply type =SUM(B2:B6). The
+    formula is shorter. And it stays right if you insert a row in the middle of the range.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l2-exemple-1
+  type: schema
+  colonnes: 3
+  lignes: 8
+  largeur_cellule: 300
+  hauteur_cellule: 48
+  etats:
+  - valeurs: &l2v
+      A1: Advisor
+      B1: Policies
+      C1: Premiums
+      A2: Awa
+      B2: '12'
+      C2: €3,600
+      A3: Bruno
+      B3: '8'
+      C3: €2,400
+      A4: Chloé
+      B4: '15'
+      C4: €4,500
+      A5: Daniel
+      B5: '6'
+      C5: €1,800
+      A6: Emma
+      B6: '9'
+      C6: €2,700
+      A7: Total
+      A8: Average
+    actif: B7
+    zone_nom: B7
+    formule: ''
+  - a: "mot:type"
+    formule: "=SUM(B2:B6)"
+    taper: true
+    hl: formule
+  - a: "mot:twelve"
+    taper: false
+    hl: null
+    selection: B2:B6
+    calcul: 12 + 8 + 15 + 6 + 9 = 50
+    valeurs:
+      <<: *l2v
+      B7: '50'
+  - a: "mot:b8"
+    selection: null
+    actif: B8
+    zone_nom: B8
+    formule: "=AVERAGE(B2:B6)"
+    taper: true
+    hl: formule
+  - a: "mot:fifty#3"
+    taper: false
+    hl: null
+    calcul: 50 ÷ 5 = 10
+    valeurs:
+      <<: *l2v
+      B7: '50'
+      B8: '10'
+  - a: "mot:per"
+    resultat: 50 policies · 10 on average
+  voix: Here is a first example, with the fictional sales of five advisors at Actu-Basics Insurance. In B7, we type
+    =SUM(B2:B6). Excel adds twelve, eight, fifteen, six and nine, which makes fifty policies. In B8, we type
+    =AVERAGE(B2:B6). The five advisors sold fifty policies. Fifty divided by five is ten. So the average is 10 policies
+    per advisor.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: SUM and AVERAGE
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:per"
+- id: l2-exemple-2
+  type: schema
+  colonnes: 3
+  lignes: 8
+  largeur_cellule: 300
+  hauteur_cellule: 48
+  etats:
+  - valeurs: &l2w
+      <<: *l2v
+      A7: Min
+      A8: Max
+    actif: C7
+    zone_nom: C7
+    formule: ''
+  - a: "mot:type"
+    formule: "=MIN(C2:C6)"
+    taper: true
+    hl: formule
+  - a: "mot:daniel's"
+    taper: false
+    hl: null
+    calcul: Smallest premium = €1,800 (Daniel)
+    valeurs:
+      <<: *l2w
+      C7: €1,800
+  - a: "mot:c8"
+    actif: C8
+    zone_nom: C8
+    formule: "=MAX(C2:C6)"
+    taper: true
+    hl: formule
+  - a: "mot:chloé's"
+    taper: false
+    hl: null
+    calcul: Largest premium = €4,500 (Chloé)
+    valeurs:
+      <<: *l2w
+      C7: €1,800
+      C8: €4,500
+  - a: "mot:gap"
+    resultat: Gap = 4,500 − 1,800 = €2,700
+  voix: Let's move on to a second example, on the premiums collected. In C7, we type =MIN(C2:C6). Excel returns 1,800
+    euros, Daniel's premium. In C8, we type =MAX(C2:C6). Excel returns 4,500 euros, Chloé's premium. The gap between the
+    largest and the smallest premium is 4,500 minus 1,800, which is 2,700 euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: MIN and MAX
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:gap"
+- id: l2-erreur
+  type: schema
+  colonnes: 3
+  lignes: 7
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &l2e
+      <<: *l2v
+      A8: null
+    actif: B7
+    zone_nom: B7
+    formule: ''
+    note: The range must cover every row
+  - a: "mot:type"
+    formule: "=SUM(B2:B5)"
+    taper: true
+    hl: formule
+  - a: "mot:emma's"
+    taper: false
+    hl: null
+    selection: B2:B5
+    faux: true
+    calcul: 12 + 8 + 15 + 6 = 41
+    valeurs:
+      <<: *l2e
+      B7: '41'
+    note: Emma's row 6 is left out
+  - a: "mot:fix"
+    faux: false
+    selection: B2:B6
+    formule: "=SUM(B2:B6)"
+    valeurs:
+      <<: *l2e
+      B7: '50'
+    note: Fixed with the full range
+    resultat: =SUM(B2:B6) gives 50
+  voix: Now here is the common mistake. In B7, we type =SUM(B2:B5). The range stops at row 5 and leaves out Emma's nine
+    policies. Excel displays forty-one, with no error message. We fix the range to B2:B6, and the total goes back to
+    fifty. Always check the colored frame around the range.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: A range that is too short
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:fix"
+    bulle: Check the frame!
+    a_bulle: "mot:always"
+- id: l2-piege
+  type: schema
+  colonnes: 3
+  lignes: 7
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &l2p
+      <<: *l2v
+      B5: null
+      A7: Average
+      A8: null
+    actif: B7
+    zone_nom: B7
+    formule: "=AVERAGE(B2:B6)"
+    note: B5 is empty, not entered yet
+  - a: "mot:ignores"
+    calcul: (12 + 8 + 15 + 9) ÷ 4 = 44 ÷ 4 = 11
+    valeurs:
+      <<: *l2p
+      B7: '11'
+  - a: "mot:zero"
+    calcul: (12 + 8 + 15 + 0 + 9) ÷ 5 = 44 ÷ 5 = 8.8
+    valeurs:
+      <<: *l2p
+      B5: '0'
+      B7: '8.8'
+    note: With a zero typed in B5
+  - a: "mot:remember"
+    resultat: Empty cell ignored, zero counted
+  voix: Let's look at an exam trap. Daniel's policies have not been entered yet, so cell B5 is empty. The AVERAGE
+    function ignores empty cells. It calculates twelve plus eight plus fifteen plus nine, which is forty-four, divided by
+    four, which gives eleven. If you type a zero in B5, the zero is a real value. You then get forty-four divided by
+    five, which is eight point eight. So remember this simple rule. An empty cell is ignored, but a zero counts.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXAM TRAP
+    titre: Empty cell or zero?
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-pouce
+      a: "mot:remember"
+    bulle: Empty ≠ zero
+    a_bulle: "mot:remember"
+- id: l2-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: SUM, AVERAGE, MIN and MAX sum up a range
+  points:
+  - {texte: "A function = a name + arguments in parentheses", a: "mot:name"}
+  - {texte: "Check that the range covers every row", a: "mot:check"}
+  - {texte: "AVERAGE ignores empty cells, not zeros", a: "mot:ignores"}
+  voix: Let's sum up this lesson. A function is written with its name, then its arguments in parentheses. Always check
+    that the range covers every row of the table. And remember that the AVERAGE function ignores empty cells, but not
+    zeros.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

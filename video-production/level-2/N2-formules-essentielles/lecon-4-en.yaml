@@ -1,0 +1,340 @@
+# Excel Level 2 — lesson 4: IF, AND, OR (EN). Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n2-lesson-4-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+sequences:
+- id: l4-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: =IF(test, value if true, value if false)
+  points:
+  - {texte: "A logical test returns TRUE or FALSE", a: "mot:test"}
+  - {texte: "Comparisons:   =   <>   <   >   <=   >=", a: "mot:comparison"}
+  - {texte: "A text answer goes between quotation marks", a: "mot:quotation"}
+  voix: Let's start with the definition. The IF function performs a logical test, then returns one value if the test is
+    true, and another value if it is false. A logical test is a comparison, which returns TRUE or FALSE. We compare with
+    equal to, not equal to, less than, greater than, less than or equal to, and greater than or equal to. The separators
+    are commas in English versions of Excel. And a text answer always goes between quotation marks.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l4-et-ou
+  type: carton
+  surtitre: DEFINITION · AND, OR
+  texte: Combining several tests
+  points:
+  - {texte: "=AND(test1, test2) returns TRUE if all tests are true", a: "mot:all"}
+  - {texte: "=OR(test1, test2) returns TRUE if at least one test is true", a: "mot:least"}
+  - {texte: "We place them inside the test of IF", a: "mot:place"}
+  voix: To combine several conditions, we use AND and OR. The AND function returns TRUE only if all the tests are true.
+    The OR function returns TRUE as soon as at least one test is true. We then place them inside the test of the IF
+    function.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-cahier
+- id: l4-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: IF is a railway switch
+  points:
+  - {texte: "If the condition is met, take the first track", a: "mot:met"}
+  - {texte: "Otherwise, take the second one", a: "mot:otherwise"}
+  voix: In plain words, the IF function is a railway switch. If the condition is met, Excel takes the first track.
+    Otherwise, it takes the second one. It is exactly a sentence like, if you sold at least ten policies, then the target
+    is reached.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-neutre
+- id: l4-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 240
+  hauteur_cellule: 54
+  etats:
+  - valeurs: &l4v
+      A1: Advisor
+      B1: Policies
+      C1: Premiums
+      D1: Target
+      A2: Awa
+      B2: '12'
+      C2: €3,600
+      A3: Bruno
+      B3: '8'
+      C3: €2,400
+      A4: Chloé
+      B4: '15'
+      C4: €4,500
+      A5: Daniel
+      B5: '6'
+      C5: €1,800
+      A6: Emma
+      B6: '9'
+      C6: €2,700
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: "mot:type"
+    formule: '=IF(B2>=10,"Reached","Follow-up")'
+    taper: true
+    hl: formule
+  - a: "mot:true"
+    taper: false
+    hl: null
+    calcul: "Awa: 12 ≥ 10 is TRUE, so Reached"
+    valeurs:
+      <<: *l4v
+      D2: Reached
+  - a: "mot:copy"
+    recopie: D2:D6
+    calcul: "Bruno: 8 ≥ 10 is FALSE, so Follow-up"
+    valeurs:
+      <<: *l4v
+      D2: Reached
+      D3: Follow-up
+      D4: Reached
+      D5: Follow-up
+      D6: Follow-up
+  - a: "mot:two"
+    recopie: null
+    resultat: 2 targets reached out of 5
+  voix: Here is a first example. The fictional target is ten policies. In D2, we type =IF(B2>=10,"Reached","Follow-up").
+    For Awa, twelve is greater than or equal to ten. The test is true, so Excel displays Reached. We copy the formula
+    down. For Bruno, eight does not reach ten, the test is false, so Excel displays Follow-up. In total, two advisors out
+    of five reach the target.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: Target reached?
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:two"
+- id: l4-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 240
+  hauteur_cellule: 54
+  etats:
+  - valeurs: &l4b
+      <<: *l4v
+      D1: Bonus
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: "mot:type"
+    formule: "=IF(B2>=10,C2*5%,0)"
+    taper: true
+    hl: formule
+  - a: "mot:eighty"
+    taper: false
+    hl: null
+    calcul: "Awa: 3,600 × 5% = €180"
+    valeurs:
+      <<: *l4b
+      D2: €180
+  - a: "mot:copying"
+    recopie: D2:D6
+    calcul: "Chloé: 4,500 × 5% = €225"
+    valeurs:
+      <<: *l4b
+      D2: €180
+      D3: €0
+      D4: €225
+      D5: €0
+      D6: €0
+  - a: "mot:others"
+    recopie: null
+    calcul: The other three get €0
+    resultat: Bonuses paid = 180 + 225 = €405
+  voix: Let's move on to a second example. The result of IF can be a calculation. We give a fictional bonus of 5 percent
+    of the premiums to the advisors who reach the target. In D2, we type =IF(B2>=10,C2*5%,0). For Awa, three thousand six
+    hundred times five percent is one hundred and eighty euros. By copying down, Chloé gets four thousand five hundred
+    times five percent, which is two hundred and twenty-five euros. The others get zero. The bonuses paid add up to 405
+    euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: A calculated bonus
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:paid"
+- id: l4-exemple-3
+  type: schema
+  colonnes: 5
+  lignes: 4
+  largeur_cellule: 196
+  hauteur_cellule: 60
+  etats:
+  - valeurs: &l4c
+      A1: Advisor
+      B1: Policies
+      C1: Premiums
+      D1: AND
+      E1: OR
+      A2: Awa
+      B2: '12'
+      C2: €3,600
+      A3: Bruno
+      B3: '8'
+      C3: €2,400
+      A4: Chloé
+      B4: '15'
+      C4: €4,500
+    actif: D2
+    zone_nom: D2
+    formule: ''
+    note: "Conditions: at least 10 policies, at least €4,000 in premiums"
+  - a: "mot:type"
+    formule: "=AND(B2>=10,C2>=4000)"
+    taper: true
+    hl: formule
+  - a: "mot:awa"
+    taper: false
+    hl: null
+    calcul: "Awa: TRUE and FALSE, so AND = FALSE"
+    valeurs:
+      <<: *l4c
+      D2: 'FALSE'
+      D3: 'FALSE'
+      D4: 'TRUE'
+  - a: "mot:e2"
+    actif: E2
+    zone_nom: E2
+    formule: "=OR(B2>=10,C2>=4000)"
+    taper: true
+    hl: formule
+  - a: "mot:enough"
+    taper: false
+    hl: null
+    calcul: "Awa: TRUE or FALSE, so OR = TRUE"
+    valeurs:
+      <<: *l4c
+      D2: 'FALSE'
+      D3: 'FALSE'
+      D4: 'TRUE'
+      E2: 'TRUE'
+      E3: 'FALSE'
+      E4: 'TRUE'
+  - a: "mot:bruno"
+    resultat: Bruno fails both tests
+  voix: Let's move on to a third example, with two conditions. At least ten policies, and at least 4,000 euros in
+    premiums. In D2, we type =AND(B2>=10,C2>=4000). For Awa, the first test is true, but the second is false, because three
+    thousand six hundred is less than four thousand. So AND returns FALSE. Only Chloé meets both conditions. In E2, we
+    type =OR(B2>=10,C2>=4000). For Awa, one true test is enough, so OR returns TRUE. Bruno, however, fails both tests.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: AND and OR
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:bruno"
+- id: l4-erreur
+  type: schema
+  colonnes: 4
+  lignes: 2
+  largeur_cellule: 240
+  hauteur_cellule: 66
+  etats:
+  - valeurs: &l4e
+      A1: Advisor
+      B1: Policies
+      C1: Premiums
+      D1: Target
+      A2: Farid
+      B2: '10'
+      C2: €3,000
+    actif: D2
+    zone_nom: D2
+    formule: ''
+    note: "Target: at least 10 policies"
+  - a: "mot:type"
+    formule: '=IF(B2>10,"Reached","Follow-up")'
+    taper: true
+    hl: formule
+  - a: "mot:false"
+    taper: false
+    hl: null
+    faux: true
+    calcul: 10 > 10 is FALSE
+    valeurs:
+      <<: *l4e
+      D2: Follow-up
+    note: At least 10 translates to >=
+  - a: "mot:fix"
+    faux: false
+    formule: '=IF(B2>=10,"Reached","Follow-up")'
+    calcul: 10 ≥ 10 is TRUE
+    valeurs:
+      <<: *l4e
+      D2: Reached
+    note: "And without quotation marks, Excel shows #NAME?"
+    resultat: At least = >=   ·   text in quotation marks
+  voix: >-
+    Now here is the common mistake. Farid sold exactly ten policies, and the target is at least ten. If you type
+    =IF(B2>10,"Reached","Follow-up"), the test ten strictly greater than ten is false. So Farid is marked Follow-up, by
+    mistake. The fix is to write greater than or equal to. Another trap, if you forget the quotation marks around a text,
+    Excel shows the error #NAME?
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: The boundary and the quotation marks
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:fix"
+    bulle: At least = >=
+    a_bulle: "mot:fix"
+- id: l4-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: IF tests, then chooses between two answers
+  points:
+  - {texte: "AND: every condition · OR: at least one", a: "mot:every"}
+  - {texte: "\"At least\" is >=, \"more than\" is >", a: "mot:boundary"}
+  - {texte: "Text in quotation marks, otherwise #NAME?", a: "mot:quotation"}
+  voix: Let's sum up this lesson. The IF function tests a condition, then chooses between two answers. AND requires every
+    condition, and OR requires at least one. Translate the boundary carefully, because at least means greater than or
+    equal to. Finally, text always goes between quotation marks.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

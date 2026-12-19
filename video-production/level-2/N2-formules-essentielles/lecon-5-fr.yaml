@@ -1,0 +1,260 @@
+# Excel Niveau 2 — leçon 5 : références relatives, absolues, mixtes et recopie (FR). Données fictives.
+langue: fr
+nom_fichier: actu-basics-n2-lecon-5-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+sequences:
+- id: l5-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: À la recopie, une référence se décale, sauf la partie fixée par $
+  points:
+  - {texte: "C2 · relative, colonne et ligne se décalent", a: "mot:relative"}
+  - {texte: "$C$7 · absolue, rien ne bouge", a: "mot:absolue"}
+  - {texte: "$A2 ou B$1 · mixte, une seule partie fixée", a: "mot:mixte"}
+  - {texte: "F4 fait défiler les quatre formes (Windows)", a: "mot:f4", gras: true}
+  voix: Voici d'abord les définitions. Quand on recopie une formule, Excel décale ses références du même nombre de lignes et de
+    colonnes. Une référence relative, comme C2, se décale entièrement. Une référence absolue, comme $C$7, ne bouge pas,
+    car le dollar fixe la colonne et la ligne. Une référence mixte ne fixe qu'une partie, la colonne dans $A2, ou la
+    ligne dans B$1. Sous Windows, la touche F4 fait défiler ces quatre formes.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l5-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Le dollar est un cadenas
+  points:
+  - {texte: "Devant la lettre, il bloque la colonne", a: "mot:lettre"}
+  - {texte: "Devant le chiffre, il bloque la ligne", a: "mot:chiffre"}
+  - {texte: "Une cellule de paramètre (taux, total) se fixe avec $", a: "mot:paramètre"}
+  voix: En clair, le dollar est un cadenas. Placé devant la lettre, il bloque la colonne. Placé devant le chiffre, il
+    bloque la ligne. On l'utilise dès qu'une formule recopiée doit toujours viser la même cellule de paramètre, comme
+    un taux ou un total.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+    bulle: Un cadenas !
+    a_bulle: "mot:cadenas"
+- id: l5-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 240
+  hauteur_cellule: 52
+  etats:
+  - valeurs: &l5v
+      A1: Conseiller
+      B1: Contrats
+      C1: Primes
+      D1: Part
+      A2: Awa
+      B2: '12'
+      C2: 3 600 €
+      A3: Bruno
+      B3: '8'
+      C3: 2 400 €
+      A4: Chloé
+      B4: '15'
+      C4: 4 500 €
+      A5: Daniel
+      B5: '6'
+      C5: 1 800 €
+      A6: Emma
+      B6: '9'
+      C6: 2 700 €
+      A7: Total
+      C7: 15 000 €
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: "mot:écrit"
+    formule: "=C2/$C$7"
+    taper: true
+    hl: formule
+  - a: "mot:divisé"
+    taper: false
+    hl: null
+    calcul: "Awa : 3 600 ÷ 15 000 = 0,24 = 24 %"
+    valeurs:
+      <<: *l5v
+      D2: 24 %
+  - a: "mot:recopie"
+    recopie: D2:D6
+    valeurs: &l5p
+      <<: *l5v
+      D2: 24 %
+      D3: 16 %
+      D4: 30 %
+      D5: 12 %
+      D6: 18 %
+  - a: "mot:d3"
+    recopie: null
+    actif: D3
+    zone_nom: D3
+    formule: "=C3/$C$7"
+    calcul: "Bruno : 2 400 ÷ 15 000 = 16 %"
+  - a: "mot:vérification"
+    calcul: 24 + 16 + 30 + 12 + 18 = 100 %
+    resultat: Les parts font bien 100 %
+  voix: Voici un premier exemple. Le total des primes fictives, 15 000 euros, est en C7. On veut la part de chaque conseiller. En
+    D2, on écrit =C2/$C$7. Trois mille six cents divisé par quinze mille font zéro virgule vingt-quatre, soit 24 pour cent.
+    On recopie la formule jusqu'en D6. En D3, Excel a écrit =C3/$C$7. La référence C2 est devenue C3, mais le total
+    reste fixé en C7. Petite vérification, les cinq parts additionnées font bien cent pour cent.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: La part de chacun dans le total
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:vérification"
+- id: l5-erreur
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 240
+  hauteur_cellule: 52
+  etats:
+  - actif: D2
+    zone_nom: D2
+    formule: "=C2/C7"
+    note: Sans dollar, que devient la formule recopiée ?
+    valeurs:
+      <<: *l5v
+      D2: 24 %
+  - a: "mot:recopie"
+    recopie: D2:D3
+  - a: "mot:c8"
+    recopie: null
+    actif: D3
+    zone_nom: D3
+    formule: "=C3/C8"
+    faux: true
+    valeurs:
+      <<: *l5v
+      D2: 24 %
+      D3: "#DIV/0!"
+    note: C8 est vide, Excel divise par zéro
+  - a: "mot:fixer"
+    faux: false
+    formule: "=C3/$C$7"
+    valeurs:
+      <<: *l5v
+      D2: 24 %
+      D3: 16 %
+    note: Avec $C$7, le total reste fixe
+    resultat: =C3/$C$7 donne 16 %
+  voix: >-
+    Voici maintenant l'erreur fréquente. En D2, on a écrit =C2/C7, sans dollar. Le résultat de D2 est juste. Mais on recopie vers
+    le bas, et le total se décale aussi. En D3, la formule devient =C3/C8. La cellule C8 est vide, et Excel compte une
+    cellule vide comme un zéro. On divise donc par zéro, et Excel affiche #DIV/0! Il fallait fixer le total avec
+    $C$7.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Le total qui se décale
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:fixer"
+    bulle: Fixe le total !
+    a_bulle: "mot:fixer"
+- id: l5-exemple-2
+  type: schema
+  colonnes: 3
+  lignes: 3
+  largeur_cellule: 300
+  hauteur_cellule: 66
+  etats:
+  - valeurs: &l5m
+      A1: Prime \ Taux
+      B1: 5 %
+      C1: 10 %
+      A2: 2 000 €
+      A3: 3 000 €
+    actif: B2
+    zone_nom: B2
+    formule: ''
+    note: Une seule formule en B2, recopiée dans tout le tableau
+  - a: "mot:écrit"
+    formule: "=$A2*B$1"
+    taper: true
+    hl: formule
+  - a: "mot:cent"
+    taper: false
+    hl: null
+    calcul: "B2 : 2 000 × 5 % = 100 €"
+    valeurs:
+      <<: *l5m
+      B2: 100 €
+  - a: "mot:droite"
+    recopie: B2:B3
+    actif: C3
+    zone_nom: C3
+    formule: "=$A3*C$1"
+    calcul: "C3 : 3 000 × 10 % = 300 €"
+    valeurs:
+      <<: *l5m
+      B2: 100 €
+      C2: 200 €
+      B3: 150 €
+      C3: 300 €
+  - a: "mot:colonne"
+    recopie: null
+    calcul: "$A reste en colonne A, $1 reste en ligne 1"
+    resultat: 100 · 200 · 150 · 300 €
+  voix: Deuxième exemple, de type examen, avec une référence mixte. On veut une table des commissions fictives, primes en
+    lignes et taux en colonnes. En B2, on écrit =$A2*B$1. Deux mille fois cinq pour cent font cent euros. On recopie à
+    droite puis vers le bas. En C3, la formule devient =$A3*C$1, et trois mille fois dix pour cent font trois cents
+    euros. Le dollar devant A garde la colonne des primes, et le dollar devant 1 garde la ligne des taux.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 2 · TYPE EXAMEN
+    titre: Une référence mixte
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:garde"
+- id: l5-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Le dollar fixe ce qui ne doit pas bouger
+  points:
+  - {texte: "C2 relative · $C$7 absolue · $A2 et B$1 mixtes", a: "mot:relative"}
+  - {texte: "Total ou taux en paramètre : référence absolue", a: "mot:total"}
+  - {texte: "Tableau à double entrée : références mixtes", a: "mot:double"}
+  voix: Retenons l'essentiel de cette leçon. Une référence relative se décale à la recopie, une référence absolue reste fixe, et une
+    référence mixte ne fixe que la colonne ou la ligne. Pour viser un total ou un taux, on utilise une référence absolue.
+    Pour un tableau à double entrée, on utilise des références mixtes.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

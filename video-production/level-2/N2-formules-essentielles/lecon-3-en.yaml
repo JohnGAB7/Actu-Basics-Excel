@@ -1,0 +1,260 @@
+# Excel Level 2 — lesson 3: COUNT and COUNTA (EN). Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n2-lesson-3-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+sequences:
+- id: l3-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: Counting cells, without adding anything
+  points:
+  - {texte: "=COUNT(range) counts the cells that contain a number", a: "mot:count"}
+  - {texte: "=COUNTA(range) counts the non-empty cells", a: "mot:counta"}
+  - {texte: "Numbers, dates, text: COUNTA counts them all", a: "mot:text"}
+  voix: Let's start with the definitions. The COUNT function counts the cells of a range that contain a number. Dates
+    count too, because Excel stores them as numbers. The COUNTA function counts the non-empty cells, whatever they
+    contain. A number, a date or some text, COUNTA counts them all.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l3-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: Two different questions
+  points:
+  - {texte: "COUNT · how many numbers?", a: "mot:many"}
+  - {texte: "COUNTA · how many filled cells?", a: "mot:many#2"}
+  - {texte: "Empty cells = total cells − COUNTA", a: "mot:empty"}
+  voix: In plain words, these two functions answer two different questions. COUNT answers the question, how many numbers?
+    COUNTA answers the question, how many filled cells? And the number of empty cells is found by subtraction.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l3-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 240
+  hauteur_cellule: 52
+  etats:
+  - valeurs: &l3v
+      A1: Advisor
+      B1: Policies
+      C1: Indicator
+      D1: Result
+      A2: Awa
+      B2: '12'
+      A3: Bruno
+      B3: '8'
+      A4: Chloé
+      B4: on leave
+      A5: Daniel
+      B5: '6'
+      A6: Emma
+      A7: Farid
+      B7: '9'
+      C2: Numbers
+      C3: Non-empty
+      C4: Empty
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: "mot:type"
+    formule: "=COUNT(B2:B7)"
+    taper: true
+    hl: formule
+  - a: "mot:four"
+    taper: false
+    hl: null
+    calcul: "Numbers: 12, 8, 6 and 9, so 4"
+    valeurs:
+      <<: *l3v
+      D2: '4'
+  - a: "mot:d3"
+    actif: D3
+    zone_nom: D3
+    formule: "=COUNTA(B2:B7)"
+    taper: true
+    hl: formule
+  - a: "mot:five"
+    taper: false
+    hl: null
+    calcul: "Non-empty: 4 numbers + 1 text = 5"
+    valeurs:
+      <<: *l3v
+      D2: '4'
+      D3: '5'
+  - a: "mot:six#3"
+    actif: D4
+    zone_nom: D4
+    formule: "=6-D3"
+    calcul: "Empty: 6 − 5 = 1 (Emma)"
+    valeurs:
+      <<: *l3v
+      D2: '4'
+      D3: '5'
+      D4: '1'
+    resultat: COUNT = 4 · COUNTA = 5 · 1 empty
+  voix: Here is a first example. The range B2:B7 holds the policies of six advisors. In D2, we type =COUNT(B2:B7). Excel
+    counts the numbers twelve, eight, six and nine, so four. The text on leave is not a number, and Emma's cell is empty.
+    In D3, we type =COUNTA(B2:B7). This time, the text counts too, which makes five non-empty cells. The range has six
+    cells, so six minus five leaves one single empty cell.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: COUNT and COUNTA on the same range
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:single"
+- id: l3-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 240
+  hauteur_cellule: 52
+  etats:
+  - valeurs: &l3w
+      <<: *l3v
+      C2: Advisors
+      C3: Entered
+      C4: Entry rate
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: "mot:type"
+    formule: "=COUNTA(A2:A7)"
+    taper: true
+    hl: formule
+  - a: "mot:names"
+    taper: false
+    hl: null
+    calcul: Six names in column A, so 6 advisors
+    valeurs:
+      <<: *l3w
+      D2: '6'
+  - a: "mot:d3"
+    actif: D3
+    zone_nom: D3
+    formule: "=COUNT(B2:B7)"
+    valeurs:
+      <<: *l3w
+      D2: '6'
+      D3: '4'
+  - a: "mot:d4"
+    actif: D4
+    zone_nom: D4
+    formule: "=D3/D2"
+    taper: true
+    hl: formule
+  - a: "mot:divided"
+    taper: false
+    hl: null
+    calcul: 4 ÷ 6 = 0.666… so 66.7%
+    valeurs:
+      <<: *l3w
+      D2: '6'
+      D3: '4'
+      D4: 66.7%
+    resultat: 4 entered out of 6 = 66.7%
+  voix: Let's move on to a second example. How many advisors are on the team? In D2, we type =COUNTA(A2:A7). There are
+    six names, so six advisors. In D3, the COUNT function counts the sales entered as numbers, which is four. In D4, we
+    type =D3/D2 to get the entry rate. Four divided by six is about zero point six six seven. In percentage format,
+    Excel displays 66.7 percent.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: An entry rate
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:displays"
+- id: l3-erreur
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 240
+  hauteur_cellule: 52
+  etats:
+  - valeurs: &l3e
+      <<: *l3v
+      B4: '15'
+      B6: '10'
+      B5: "'6"
+      C2: Numbers
+      C3: null
+      C4: null
+    actif: D2
+    zone_nom: D2
+    formule: "=COUNT(B2:B7)"
+    note: Six sales entered… COUNT should give 6
+  - a: "mot:five"
+    faux: true
+    valeurs:
+      <<: *l3e
+      D2: '5'
+    note: "'6 is text, aligned to the left"
+  - a: "mot:convert"
+    faux: false
+    valeurs:
+      <<: *l3e
+      B5: '6'
+      D2: '6'
+    note: Once converted to a number, it counts
+    resultat: COUNT = 6
+  voix: Now here is the common mistake. Here, all six sales are entered, but the COUNT function only counts five. Look
+    at cell B5. The six was typed with an apostrophe, or imported from another program. So it is text, aligned to the
+    left, and COUNT ignores it. You need to convert it to a number. Then COUNT finds all six sales.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: A number stored as text
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-pouce
+      a: "mot:convert"
+    bulle: Aligned left?
+    a_bulle: "mot:look"
+- id: l3-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: COUNT counts numbers, COUNTA counts filled cells
+  points:
+  - {texte: "Dates count as numbers", a: "mot:dates"}
+  - {texte: "Empty cells = total − COUNTA", a: "mot:empty"}
+  - {texte: "A number aligned left may be text", a: "mot:left"}
+  voix: Let's sum up this lesson. COUNT counts the cells that contain a number, and dates are part of them. COUNTA counts
+    every non-empty cell. The number of empty cells is found by subtraction. And a number aligned to the left may be
+    text, which COUNT does not count.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre
