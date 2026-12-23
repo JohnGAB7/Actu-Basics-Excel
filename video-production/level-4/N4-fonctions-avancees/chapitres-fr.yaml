@@ -1,0 +1,109 @@
+# Excel Niveau 4 — cartes de chapitre (FR), placées avant chaque leçon (DEC-080 : pas de salutation ; aucun « : » ni « ; » dans la voix).
+langue: fr
+nom_fichier: actu-basics-n4-chapitres-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes: {}
+sequences:
+- id: ch-01
+  type: chapitre
+  numero: 1
+  etapes: &etapes ['1', '2', '3', '4', '5', '6', EX]
+  surtitre: CHAPITRE 1 SUR 6
+  titre: RECHERCHEX
+  detail: Aller chercher une valeur dans une autre table
+  voix: Commençons par le premier chapitre, RECHERCHEX. Cette fonction va chercher une information dans une autre table, à ta place.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+- id: ch-02
+  type: chapitre
+  numero: 2
+  etapes: *etapes
+  surtitre: CHAPITRE 2 SUR 6
+  titre: INDEX et EQUIV
+  detail: "Chercher dans toutes les versions d'Excel"
+  voix: Tu sais chercher avec RECHERCHEX. Deuxième chapitre, le duo INDEX et EQUIV, qui fait le même travail dans toutes les versions d'Excel.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: ch-03
+  type: chapitre
+  numero: 3
+  etapes: *etapes
+  surtitre: CHAPITRE 3 SUR 6
+  titre: SOMME.SI.ENS et NB.SI.ENS
+  detail: Additionner et compter sous conditions
+  voix: Tu sais retrouver une information. Troisième chapitre, additionner et compter seulement les lignes qui respectent plusieurs conditions.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+- id: ch-04
+  type: chapitre
+  numero: 4
+  etapes: *etapes
+  surtitre: CHAPITRE 4 SUR 6
+  titre: Les fonctions de texte
+  detail: Découper et assembler du texte
+  voix: Les nombres sont réglés. Quatrième chapitre, les fonctions de texte, pour découper une référence ou assembler des noms.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-determine
+- id: ch-05
+  type: chapitre
+  numero: 5
+  etapes: *etapes
+  surtitre: CHAPITRE 5 SUR 6
+  titre: Les fonctions de dates
+  detail: Calculer avec le calendrier
+  voix: Après le texte, les dates. Cinquième chapitre, calculer une échéance, une durée ou une fin de mois sans se tromper.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-neutre
+- id: ch-06
+  type: chapitre
+  numero: 6
+  etapes: *etapes
+  surtitre: CHAPITRE 6 SUR 6
+  titre: FILTRE, TRIER et UNIQUE
+  detail: Des résultats qui se déversent seuls
+  voix: Dernier chapitre avant les exercices, les fonctions dynamiques. Une seule formule renvoie toute une liste, qui se met à jour toute seule.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-livre

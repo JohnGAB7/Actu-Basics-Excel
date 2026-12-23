@@ -1,0 +1,144 @@
+# Excel Niveau 4 « Fonctions avancées » — ouverture (FR) : seule salutation de la vidéo (DEC-057, DEC-080).
+# Le clip du bureau (DEC-078) est placé avant par assembler.py. Données fictives (Actu-Basics Assurance, entreprise fictive).
+langue: fr
+nom_fichier: actu-basics-n4-ouverture-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  tableau: Tableau
+sequences:
+- id: n4-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · NIVEAU 4 · COURS COMPLET
+  titre: Excel, les fonctions avancées
+  soustitre: 6 leçons, 6 exercices résolus et un projet
+  duree_min: 5
+  fondu: 0
+- id: n4-01-accueil
+  type: carton
+  surtitre: BONJOUR ET BIENVENUE
+  texte: Tout le Niveau 4 d'Excel en une seule vidéo
+  points:
+  - {texte: "Six leçons, avec définitions et exemples résolus", a: "mot:leçons"}
+  - {texte: "Six exercices, du plus simple au type examen", a: "mot:exercices"}
+  - {texte: "Un projet, deux tables rapprochées et contrôlées", a: "mot:projet"}
+  voix: Bonjour et bienvenue sur Actu-Basics ! Dans cette vidéo, tu suis tout le Niveau 4 d'Excel, les fonctions
+    avancées. Il y a six leçons, puis six exercices entièrement corrigés, et enfin un projet qui rapproche deux tables
+    pour produire une synthèse contrôlée.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+    bulle: Bienvenue !
+    a_bulle: 0.6
+- id: n4-02-accroche
+  type: schema
+  colonnes: 8
+  lignes: 7
+  largeur_cellule: 165
+  hauteur_cellule: 50
+  barre_formule: false
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Code
+      C1: Produit
+      D1: Prime
+      A2: P-101
+      B2: C02
+      C2: Auto
+      D2: 1 200 €
+      A3: P-102
+      B3: C01
+      C3: Santé
+      D3: 2 500 €
+      A4: P-103
+      B4: C04
+      C4: Auto
+      D4: 900 €
+      A5: P-104
+      B5: C03
+      C5: Habitation
+      D5: 1 600 €
+      A6: P-105
+      B6: C01
+      C6: Auto
+      D6: 1 500 €
+      A7: P-106
+      B7: C02
+      C7: Santé
+      D7: 2 000 €
+      F1: Code
+      G1: Nom
+      H1: Région
+      F2: C01
+      G2: Awa
+      H2: Nord
+      F3: C02
+      G3: Bruno
+      H3: Sud
+      F4: C03
+      G4: Chloé
+      H4: Nord
+      F5: C04
+      G5: Daniel
+      H5: Est
+    tableau: [{plage: "A1:D7", nom: Contrats}, {plage: "F1:H5", nom: Conseillers}]
+    actif: A1
+    zone_nom: A1
+  - a: "mot:région#2"
+    selection: H2:H5
+    note: "Total des primes du Nord ?"
+  voix: Commençons par une question d'examen. Tu as deux tables. La première liste les contrats, avec le code du
+    conseiller qui les a vendus. La seconde donne, pour chaque code, le nom du conseiller et sa région. Quel est le total
+    des primes de la région Nord, sans rien recopier à la main ? Garde ta réponse en tête. À la fin de la vidéo, tu sauras
+    le calculer en deux formules.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: LA QUESTION D'EXAMEN
+    titre: Deux tables, une seule réponse
+    couleur: or
+  perso:
+    image: john-prof-determine
+    bulle: Ta réponse ?
+    a_bulle: 1.0
+- id: n4-03-programme
+  type: carton
+  surtitre: AU PROGRAMME
+  texte: Six leçons, puis les exercices et le projet
+  detail: 1. RECHERCHEX · 2. INDEX et EQUIV · 3. SOMME.SI.ENS et NB.SI.ENS · 4. Fonctions de texte · 5. Fonctions de
+    dates · 6. FILTRE, TRIER et UNIQUE
+  voix: Voici le programme de la vidéo. Tu apprendras d'abord à chercher une valeur dans une autre table, avec RECHERCHEX,
+    puis avec INDEX et EQUIV. Viendront ensuite les sommes et les comptages à plusieurs conditions, les fonctions de
+    texte, les fonctions de dates, et enfin les fonctions dynamiques. Les exemples suivent les contrats d'Actu-Basics
+    Assurance, une entreprise fictive. Les chapitres sont dans la description, alors avance à ton rythme.
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+    bulle: À ton rythme !
+    a_bulle: 1.0
+- id: n4-04-prerequis
+  type: carton
+  surtitre: AVANT DE COMMENCER
+  texte: Les fonctions récentes demandent Microsoft 365 ou Excel 2021
+  points:
+  - {texte: "RECHERCHEX, FILTRE, TRIER et UNIQUE : Microsoft 365, Excel 2021 et plus", a: "mot:récentes"}
+  - {texte: "INDEX, EQUIV, SOMME.SI.ENS, texte et dates : toutes les versions", a: "mot:toutes"}
+  - {texte: "Excel en français : séparateur point-virgule", a: "mot:point-virgule"}
+  voix: Avant de commencer, un mot sur les versions. Les fonctions récentes, comme RECHERCHEX et les fonctions
+    dynamiques, demandent Microsoft 365 ou Excel 2021. Les autres fonctions de ce niveau marchent dans toutes les versions.
+    Et dans Excel en français, les arguments sont séparés par un point-virgule.
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-montre

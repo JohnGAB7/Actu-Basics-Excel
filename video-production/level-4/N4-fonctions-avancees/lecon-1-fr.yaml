@@ -1,0 +1,301 @@
+# Excel Niveau 4 — leçon 1 : RECHERCHEX (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+langue: fr
+nom_fichier: actu-basics-n4-lecon-1-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+sequences:
+- id: l1-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: RECHERCHEX cherche une valeur dans une colonne et renvoie l'information de la même ligne
+  points:
+  - {texte: "=RECHERCHEX(valeur_cherchée ; colonne_où_chercher ; colonne_à_renvoyer ; [si_non_trouvé])", a: "mot:arguments"}
+  - {texte: "Correspondance exacte par défaut", a: "mot:exacte"}
+  - {texte: "Microsoft 365 et Excel 2021 ou plus récents", a: "mot:récentes"}
+  voix: Voici d'abord la définition. La fonction RECHERCHEX cherche une valeur dans une colonne, puis renvoie
+    l'information placée sur la même ligne dans une autre colonne. Elle prend trois arguments obligatoires, la valeur
+    cherchée, la colonne où chercher et la colonne à renvoyer. Un quatrième argument, facultatif, dit quoi afficher si
+    la valeur est introuvable. Par défaut, la correspondance est exacte. Cette fonction existe dans les versions récentes,
+    Microsoft 365 et Excel 2021.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l1-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: C'est l'annuaire qu'on consulte à ta place
+  points:
+  - {texte: "Tu donnes le code, Excel trouve la ligne", a: "mot:code"}
+  - {texte: "Il te lit le nom ou la région écrits sur cette ligne", a: "mot:lit"}
+  voix: En clair, RECHERCHEX consulte un annuaire à ta place. Tu lui donnes un code, il trouve la bonne ligne dans la
+    liste. Puis il te lit le nom ou la région écrits sur cette même ligne.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l1-exemple-1
+  type: schema
+  colonnes: 3
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  etats:
+  - valeurs: &c0
+      A1: Code
+      B1: Nom
+      C1: Région
+      A2: C01
+      B2: Awa
+      C2: Nord
+      A3: C02
+      B3: Bruno
+      C3: Sud
+      A4: C03
+      B4: Chloé
+      C4: Nord
+      A5: C04
+      B5: Daniel
+      C5: Est
+      A7: C03
+    tableau: {plage: "A1:C5", nom: Conseillers}
+    actif: B7
+    zone_nom: B7
+    formule: ''
+  - a: "mot:écrit"
+    formule: =RECHERCHEX(A7;A2:A5;B2:B5)
+    taper: true
+    hl: formule
+  - a: "mot:parcourt"
+    taper: false
+    hl: null
+    selection: A2:A5
+    note: On cherche C03 dans la colonne des codes
+  - a: "mot:troisième"
+    selection: A4
+    note: C03 est sur la troisième ligne de la liste
+  - a: "mot:renvoie"
+    selection: B4
+    valeurs: {<<: *c0, B7: Chloé}
+    resultat: RECHERCHEX renvoie Chloé
+  voix: Voici un premier exemple. En A7, on a saisi le code C03, et on veut le nom du conseiller. En B7, on écrit
+    =RECHERCHEX(A7;A2:A5;B2:B5). Excel parcourt la colonne des codes, de A2 à A5. Il trouve C03 sur la troisième ligne
+    de la liste. Il renvoie alors le nom écrit sur cette ligne, dans la colonne B. Le résultat est Chloé.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Trouver le nom d'un conseiller
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:renvoie"
+- id: l1-exemple-2
+  type: schema
+  colonnes: 9
+  lignes: 7
+  largeur_cellule: 150
+  hauteur_cellule: 52
+  etats:
+  - valeurs: &v2
+      A1: Contrat
+      B1: Code
+      C1: Produit
+      D1: Prime
+      E1: Nom
+      A2: P-101
+      B2: C02
+      C2: Auto
+      D2: 1 200 €
+      A3: P-102
+      B3: C01
+      C3: Santé
+      D3: 2 500 €
+      A4: P-103
+      B4: C04
+      C4: Auto
+      D4: 900 €
+      A5: P-104
+      B5: C03
+      C5: Habitation
+      D5: 1 600 €
+      A6: P-105
+      B6: C01
+      C6: Auto
+      D6: 1 500 €
+      A7: P-106
+      B7: C02
+      C7: Santé
+      D7: 2 000 €
+      G1: Code
+      H1: Nom
+      I1: Région
+      G2: C01
+      H2: Awa
+      I2: Nord
+      G3: C02
+      H3: Bruno
+      I3: Sud
+      G4: C03
+      H4: Chloé
+      I4: Nord
+      G5: C04
+      H5: Daniel
+      I5: Est
+    tableau: [{plage: "A1:E7", nom: Contrats}, {plage: "G1:I5", nom: Conseillers}]
+    actif: E2
+    zone_nom: E2
+    formule: ''
+  - a: "mot:écrit"
+    formule: =RECHERCHEX([@Code];Conseillers[Code];Conseillers[Nom])
+    taper: true
+    hl: formule
+  - a: "mot:bruno"
+    taper: false
+    hl: null
+    selection: G3:H3
+    valeurs: {<<: *v2, E2: Bruno}
+    calcul: "P-101 : code C02, donc Bruno"
+  - a: "mot:remplit"
+    selection: null
+    valeurs: {<<: *v2, E2: Bruno, E3: Awa, E4: Daniel, E5: Chloé, E6: Awa, E7: Bruno}
+    note: Une seule formule, toute la colonne Nom est remplie
+    resultat: Chaque contrat reçoit le nom de son conseiller
+  voix: Passons au deuxième exemple. Les contrats et les conseillers sont deux tableaux structurés, nommés Contrats et
+    Conseillers. Dans le tableau Contrats, on ajoute une colonne Nom. En E2, on écrit
+    =RECHERCHEX([@Code];Conseillers[Code];Conseillers[Nom]). Pour le premier contrat, le code est C02, donc le nom est
+    Bruno. Comme dans tout tableau structuré, Excel remplit aussitôt la colonne entière, sans recopie ni dollar.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Rapprocher deux tables
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:remplit"
+- id: l1-exemple-3
+  type: schema
+  colonnes: 3
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  etats:
+  - valeurs: &c3
+      <<: *c0
+      A7: C09
+    tableau: {plage: "A1:C5", nom: Conseillers}
+    actif: B7
+    zone_nom: B7
+    formule: =RECHERCHEX(A7;A2:A5;B2:B5)
+  - a: "mot:affiche"
+    valeurs: {<<: *c3, B7: '#N/A'}
+    note: C09 n'existe pas dans la liste
+  - a: "mot:ajoute"
+    formule: =RECHERCHEX(A7;A2:A5;B2:B5;"Inconnu")
+    taper: true
+    hl: formule
+    valeurs: *c3
+  - a: "mot:inconnu#2"
+    taper: false
+    hl: null
+    valeurs: {<<: *c3, B7: Inconnu}
+    resultat: Un message clair au lieu d'une erreur
+  voix: >-
+    Voici le troisième exemple. On cherche maintenant le code C09, qui n'existe pas. Excel affiche alors l'erreur #N/A.
+    Elle signifie que la valeur cherchée n'a pas été trouvée. Pour un message plus clair, on ajoute le quatrième argument.
+    On écrit =RECHERCHEX(A7;A2:A5;B2:B5;"Inconnu"). Cette fois, la cellule affiche simplement Inconnu.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Prévoir une valeur introuvable
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:inconnu#2"
+- id: l1-erreur
+  type: schema
+  colonnes: 3
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  etats:
+  - valeurs: &ce
+      <<: *c0
+      A7: 'C03 '
+      B7: '#N/A'
+    tableau: {plage: "A1:C5", nom: Conseillers}
+    actif: B7
+    zone_nom: B7
+    formule: =RECHERCHEX(A7;A2:A5;B2:B5)
+    note: C03 existe pourtant dans la liste
+  - a: "mot:espace"
+    faux: true
+    selection: A7
+    note: "« C03 » suivi d'un espace n'est pas égal à « C03 »"
+  - a: "mot:supprespace"
+    faux: false
+    selection: null
+    formule: =RECHERCHEX(SUPPRESPACE(A7);A2:A5;B2:B5)
+    valeurs: {<<: *ce, B7: Chloé}
+    resultat: Sans l'espace, Excel retrouve Chloé
+  voix: >-
+    Voici maintenant l'erreur fréquente. La formule renvoie #N/A, alors que le code C03 existe bien dans la liste. La
+    cause est invisible. Le code saisi en A7 se termine par un espace, et pour Excel, ce n'est plus le même texte. La
+    correction vient du Niveau 3. On entoure A7 de la fonction SUPPRESPACE, qui retire l'espace en trop, et Excel
+    retrouve Chloé.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: L'espace invisible qui donne #N/A
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:supprespace"
+    bulle: Un espace caché !
+    a_bulle: "mot:espace"
+- id: l1-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: RECHERCHEX trouve la ligne, puis renvoie la bonne colonne
+  points:
+  - {texte: "Trois arguments, plus un message si introuvable", a: "mot:message"}
+  - {texte: "Avec des tableaux structurés, pas de dollar ni de recopie", a: "mot:dollar"}
+  - {texte: "#N/A sur une valeur présente : chercher l'espace caché", a: "mot:caché"}
+  voix: Retenons l'essentiel de cette leçon. RECHERCHEX trouve la ligne de la valeur cherchée, puis renvoie
+    l'information de la colonne demandée. Ajoute le quatrième argument pour afficher un message si la valeur est
+    introuvable. Avec des tableaux structurés, tu n'as besoin ni de dollar ni de recopie. Et si une valeur présente
+    reste introuvable, cherche un espace caché.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

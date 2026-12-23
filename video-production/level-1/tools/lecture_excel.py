@@ -74,10 +74,21 @@ REF = r"\$?[A-Z]{1,3}\$?\d{1,4}"
 FONCTIONS_DITES = {
     "fr": {"SOMME": "somme", "MOYENNE": "moyenne", "MIN": "min", "MAX": "max", "NB": "èn bé", "NBVAL": "èn bé val",
            "SI": "si", "ET": "et", "OU": "ou", "SIERREUR": "si erreur", "NB.VIDE": "èn bé vide", "ARRONDI": "arrondi",
-           "SOUS.TOTAL": "sous-total", "SUPPRESPACE": "supprime espace", "NB.SI": "èn bé si"},
+           "SOUS.TOTAL": "sous-total", "SUPPRESPACE": "supprime espace", "NB.SI": "èn bé si",
+           # Niveau 4
+           "RECHERCHEX": "recherche X", "INDEX": "index", "EQUIV": "équiv", "SOMME.SI.ENS": "somme si ensemble",
+           "NB.SI.ENS": "èn bé si ensemble", "GAUCHE": "gauche", "DROITE": "droite", "STXT": "esse té ixe té",
+           "NBCAR": "èn bé car", "CNUM": "cé num", "DATE": "date", "ANNEE": "année", "MOIS": "mois", "JOUR": "jour",
+           "FIN.MOIS": "fin mois", "AUJOURDHUI": "aujourd'hui", "FILTRE": "filtre", "TRIER": "trier",
+           "UNIQUE": "unique", "RECHERCHEV": "recherche V"},
     "en": {"SUM": "sum", "AVERAGE": "average", "MIN": "min", "MAX": "max", "COUNT": "count", "COUNTA": "count A",
            "IF": "if", "AND": "and", "OR": "or", "IFERROR": "if error", "COUNTBLANK": "count blank", "ROUND": "round",
-           "SUBTOTAL": "subtotal", "TRIM": "trim", "COUNTIF": "count if"},
+           "SUBTOTAL": "subtotal", "TRIM": "trim", "COUNTIF": "count if",
+           # Level 4
+           "XLOOKUP": "X lookup", "INDEX": "index", "MATCH": "match", "SUMIFS": "sum ifs", "COUNTIFS": "count ifs",
+           "LEFT": "left", "RIGHT": "right", "MID": "mid", "LEN": "len", "VALUE": "value", "DATE": "date",
+           "YEAR": "year", "MONTH": "month", "DAY": "day", "EOMONTH": "end of month", "TODAY": "today",
+           "FILTER": "filter", "SORT": "sort", "UNIQUE": "unique", "VLOOKUP": "V lookup"},
 }
 
 
@@ -107,8 +118,14 @@ def formule_fonctions(f: str, langue: str) -> str:
                 out.append(f"{nom_t}, colonne {col}," if fr else f"{nom_t}, column {col},")
             continue
         if j.startswith('"'):
-            out.append((f"guillemets, {j[1:-1]}, guillemets" if j[1:-1] else "guillemets vides") if fr
-                       else (f"quote, {j[1:-1]}, quote" if j[1:-1] else "empty quotes"))
+            dedans = j[1:-1]
+            # critère entre guillemets (Niveau 4) : ">=1000" se dit « supérieur ou égal à 1000 »
+            for op in (">=", "<=", "<>", ">", "<", "="):
+                if dedans.startswith(op) and op in mots:
+                    dedans = mots[op] + " " + dedans[len(op):]
+                    break
+            out.append((f"guillemets, {dedans}, guillemets" if dedans else "guillemets vides") if fr
+                       else (f"quote, {dedans}, quote" if dedans else "empty quotes"))
         elif ":" in j and re.fullmatch(rf"{REF}:{REF}", j):
             a, b = j.split(":")
             out.append(reference(a, langue) + (" deux-points " if fr else " to ") + reference(b, langue))

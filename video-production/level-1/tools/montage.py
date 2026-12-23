@@ -1070,9 +1070,12 @@ class Montage:
                     yield f"{nom}{r + 1}"
 
         # Niveau 3 (opt-in) : tableau structuré (« tableau: {plage, nom} »), en-tête foncé et lignes à bandes
-        tab = cur.get("tableau")
+        # Niveau 4 : plusieurs tableaux côte à côte (« tableau: [{plage, nom}, {plage, nom}] »)
+        tabs = cur.get("tableau") or []
+        if isinstance(tabs, dict):
+            tabs = [tabs]
         entete_tab = set()
-        if tab:
+        for tab in tabs:
             ta, tb = tab["plage"].split(":")
             ca_, ra_ = self._ref(ta)
             cb_, rb_ = self._ref(tb)
