@@ -1,0 +1,745 @@
+# Excel Niveau 4 — exercices gradués, projet de niveau, résumé et clôture (FR).
+# DEC-058 : énoncé complet à l'écran d'abord (colonnes de réponse vides), puis la correction ne complète que la partie
+# manquante. Tous les nombres sont recalculés dans verifier.py. Données fictives (entreprise fictive Actu-Basics Assurance).
+langue: fr
+nom_fichier: actu-basics-n4-exercices-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  graphique: GRAPHIQUE — tracé par Actu-Basics, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+sequences:
+- id: ex-00-titre
+  type: chapitre
+  numero: 7
+  etapes: ['1', '2', '3', '4', '5', '6', EX]
+  surtitre: DERNIÈRE ÉTAPE
+  titre: Exercices et projet de niveau
+  detail: Six exercices du plus simple au type examen, puis un projet complet
+  duree_min: 4
+  fondu: 0
+  son: jingle
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+- id: ex-00-methode
+  type: carton
+  surtitre: MÉTHODE
+  texte: Lis l'énoncé, mets pause, cherche, puis compare
+  detail: Six exercices gradués, puis le projet du Niveau 4. Toutes les données sont fictives.
+  voix: Place maintenant aux exercices. Il y en a six, du plus simple au type examen, puis un projet qui répond à la
+    question du début. Pour chacun, lis l'énoncé, mets la vidéo en pause et cherche avant de regarder la correction.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-neutre
+# ---------------------------------------------------------------- exercice 1 : RECHERCHEX
+- id: ex-01-enonce
+  type: schema
+  colonnes: 3
+  lignes: 7
+  largeur_cellule: 260
+  hauteur_cellule: 52
+  etats:
+  - valeurs: &e1
+      A1: Code
+      B1: Nom
+      C1: Région
+      A2: C05
+      B2: Emma
+      C2: Sud
+      A3: C06
+      B3: Farid
+      C3: Est
+      A4: C07
+      B4: Gaël
+      C4: Nord
+      A6: C06
+      A7: C07
+    zone_nom: B6
+    formule: ''
+    note: "En B6, le nom du code C06 · en B7, la région du code C07"
+  voix: Commençons par le premier exercice. En B6, écris la formule RECHERCHEX qui donne le nom du conseiller C06. En
+    B7, écris celle qui donne la région du conseiller C07. Mets la vidéo en pause et cherche.
+  apres: 6
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 1
+    titre: Chercher un nom et une région
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: "mot:pause"
+- id: ex-01-correction
+  type: schema
+  colonnes: 3
+  lignes: 7
+  largeur_cellule: 260
+  hauteur_cellule: 52
+  fondu: 0
+  etats:
+  - valeurs: *e1
+    actif: B6
+    zone_nom: B6
+    formule: ''
+  - a: "mot:écrit"
+    formule: =RECHERCHEX(A6;A2:A4;B2:B4)
+    taper: true
+    hl: formule
+  - a: "mot:farid"
+    taper: false
+    hl: null
+    selection: A3:B3
+    valeurs: {<<: *e1, B6: Farid}
+  - a: "mot:change"
+    actif: B7
+    zone_nom: B7
+    selection: A4:C4
+    formule: =RECHERCHEX(A7;A2:A4;C2:C4)
+    valeurs: {<<: *e1, B6: Farid, B7: Nord}
+    resultat: "C06 : Farid · C07 : Nord"
+  voix: Voici maintenant la correction. En B6, on écrit =RECHERCHEX(A6;A2:A4;B2:B4). Le code C06 est sur la deuxième
+    ligne de la liste, donc le nom est Farid. En B7, seule la colonne à renvoyer change. On écrit
+    =RECHERCHEX(A7;A2:A4;C2:C4), et la région du code C07 est Nord.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCICE 1
+    titre: Correction · la colonne à renvoyer
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:change"
+# ---------------------------------------------------------------- exercice 2 : INDEX et EQUIV
+- id: ex-02-enonce
+  type: schema
+  colonnes: 3
+  lignes: 7
+  largeur_cellule: 260
+  hauteur_cellule: 52
+  etats:
+  - valeurs: &e2
+      <<: *e1
+      A6: EQUIV("C07";A2:A4;0)
+      A7: INDEX(C2:C4;B6)
+    zone_nom: B6
+    formule: ''
+    note: Que renvoie chaque formule ?
+  voix: Passons au deuxième exercice. En B6, on calcule =EQUIV("C07";A2:A4;0). En B7, on calcule =INDEX(C2:C4;B6), qui
+    utilise le résultat de B6. Que renvoie chaque formule ? Mets la vidéo en pause et cherche.
+  apres: 6
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 2
+    titre: Position, puis valeur
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: "mot:pause"
+- id: ex-02-correction
+  type: schema
+  colonnes: 3
+  lignes: 7
+  largeur_cellule: 260
+  hauteur_cellule: 52
+  fondu: 0
+  etats:
+  - valeurs: *e2
+    zone_nom: B6
+    formule: ''
+  - a: "mot:descend"
+    selection: A2:A4
+    calcul: "C05 non, C06 non, C07 oui"
+  - a: "mot:trois"
+    selection: A4
+    valeurs: {<<: *e2, B6: '3'}
+  - a: "mot:lit"
+    selection: C4
+    calcul: "INDEX(C2:C4 ; 3) = troisième région"
+    valeurs: {<<: *e2, B6: '3', B7: Nord}
+    resultat: "EQUIV donne 3 · INDEX donne Nord"
+  voix: Voici maintenant la correction. EQUIV descend la liste des codes. C05 et C06 ne conviennent pas. C07, c'est le bon. Le code est en
+    position trois, donc B6 vaut trois. Ensuite, INDEX lit la troisième valeur de la colonne des régions. La cellule B7
+    affiche Nord.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCICE 2
+    titre: Correction · EQUIV puis INDEX
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:lit"
+# ---------------------------------------------------------------- exercice 3 : SOMME.SI.ENS et NB.SI.ENS
+- id: ex-03-enonce
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 250
+  hauteur_cellule: 50
+  barre_formule: false
+  etats:
+  - valeurs: &e3
+      A1: Contrat
+      B1: Produit
+      C1: Prime
+      A2: P-201
+      B2: Santé
+      C2: 1 800 €
+      A3: P-202
+      B3: Auto
+      C3: 1 100 €
+      A4: P-203
+      B4: Santé
+      C4: 2 400 €
+      A5: P-204
+      B5: Habitation
+      C5: 1 300 €
+      A6: P-205
+      B6: Auto
+      C6: 700 €
+      D1: Primes Santé
+      D3: Nombre Auto
+      D5: Auto ≥ 1 000 €
+    tableau: {plage: "A1:C6", nom: Contrats}
+    zone_nom: D2
+    note: Trois formules à écrire, en D2, D4 et D6
+  voix: Voici le troisième exercice, sur le tableau Contrats. En D2, calcule le total des primes Santé. En D4, compte
+    les contrats Auto. En D6, calcule le total des primes Auto d'au moins mille euros. Mets la vidéo en pause et
+    cherche.
+  apres: 8
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 3
+    titre: Additionner et compter sous conditions
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: "mot:pause"
+- id: ex-03-correction
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 250
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs: *e3
+    tableau: {plage: "A1:C6", nom: Contrats}
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: "mot:somme"
+    formule: =SOMME.SI.ENS(Contrats[Prime];Contrats[Produit];"Santé")
+    remplissages: {B2: jaune, B4: jaune, C2: jaune, C4: jaune}
+    calcul: "1 800 + 2 400 = 4 200 €"
+    valeurs: {<<: *e3, D2: 4 200 €}
+  - a: "mot:compte"
+    actif: D4
+    zone_nom: D4
+    formule: =NB.SI.ENS(Contrats[Produit];"Auto")
+    remplissages: {B3: jaune, B6: jaune}
+    valeurs: {<<: *e3, D2: 4 200 €, D4: '2'}
+  - a: "mot:ajoute"
+    actif: D6
+    zone_nom: D6
+    formule: =SOMME.SI.ENS(Contrats[Prime];Contrats[Produit];"Auto";Contrats[Prime];">=1000")
+    remplissages: {B3: vert, C3: vert, B6: rouge, C6: rouge}
+    calcul: "1 100 € gardé · 700 € écarté, sous le seuil"
+    valeurs: {<<: *e3, D2: 4 200 €, D4: '2', D6: 1 100 €}
+    resultat: "4 200 € · 2 contrats · 1 100 €"
+  voix: Voici maintenant la correction. En D2, la somme des primes Santé donne mille huit cents plus deux mille quatre
+    cents, soit quatre mille deux cents euros. En D4, NB.SI.ENS compte deux contrats Auto. En D6, on ajoute la
+    deuxième condition sur la prime. Le contrat à sept cents euros est écarté, et il reste mille cent euros.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCICE 3
+    titre: Correction · une ou deux conditions
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:reste"
+# ---------------------------------------------------------------- exercice 4 : fonctions de texte
+- id: ex-04-enonce
+  type: schema
+  colonnes: 4
+  lignes: 4
+  largeur_cellule: 290
+  hauteur_cellule: 56
+  barre_formule: false
+  etats:
+  - valeurs: &e4
+      A1: Référence
+      B1: Produit
+      C1: Année
+      D1: Numéro
+      A2: HAB-2027-0058
+    zone_nom: B2
+    note: Une formule par colonne, le numéro doit être un vrai nombre
+  voix: Passons au quatrième exercice. La référence est HAB-2027-0058. En B2, extrais le code produit. En C2, extrais
+    l'année. En D2, extrais le numéro, sous la forme d'un vrai nombre. Mets la vidéo en pause et cherche.
+  apres: 8
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 4
+    titre: Découper une référence
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: "mot:pause"
+- id: ex-04-correction
+  type: schema
+  colonnes: 4
+  lignes: 4
+  largeur_cellule: 290
+  hauteur_cellule: 56
+  fondu: 0
+  etats:
+  - valeurs: *e4
+    actif: B2
+    zone_nom: B2
+    formule: ''
+  - a: "mot:gauche"
+    formule: =GAUCHE(A2;3)
+    valeurs: {<<: *e4, B2: HAB}
+  - a: "mot:cinq"
+    actif: C2
+    zone_nom: C2
+    formule: =STXT(A2;5;4)
+    valeurs: {<<: *e4, B2: HAB, C2: '2027'}
+    calcul: "Positions 5 à 8 : 2 0 2 7"
+  - a: "mot:convertit"
+    actif: D2
+    zone_nom: D2
+    formule: =CNUM(DROITE(A2;4))
+    valeurs: {<<: *e4, B2: HAB, C2: '2027', D2: '58'}
+    calcul: "DROITE donne le texte 0058 · CNUM donne le nombre 58"
+    resultat: "HAB · 2027 · 58"
+  voix: Voici maintenant la correction. En B2, =GAUCHE(A2;3) donne HAB. En C2, l'année commence à la position cinq, après
+    trois lettres et un tiret. On écrit =STXT(A2;5;4), qui donne deux mille vingt-sept. En D2, DROITE donne le texte
+    zéro zéro cinq huit, et CNUM le convertit en nombre, cinquante-huit.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCICE 4
+    titre: Correction · découper puis convertir
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:convertit"
+# ---------------------------------------------------------------- exercice 5 (type examen) : le piège du 31
+- id: ex-05-enonce
+  type: schema
+  colonnes: 3
+  lignes: 4
+  largeur_cellule: 300
+  hauteur_cellule: 56
+  etats:
+  - valeurs: &e5
+      A1: Date d'effet
+      B1: Résultat de Léo
+      C1: Fin de février
+      A2: 31/01/2026
+    zone_nom: B2
+    formule: =DATE(ANNEE(A2);MOIS(A2)+1;JOUR(A2))
+    note: Que renvoie la formule de Léo ? Quelle formule donne la fin de février ?
+  voix: Voici le cinquième exercice, de type examen. Un contrat prend effet le trente et un janvier deux mille vingt-six.
+    Léo veut la date un mois plus tard, et écrit =DATE(ANNEE(A2);MOIS(A2)+1;JOUR(A2)). Quelle date obtient-il
+    vraiment ? Et quelle formule donne le dernier jour de février ? Mets la vidéo en pause et cherche.
+  apres: 10
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 5 · TYPE EXAMEN
+    titre: Le piège du 31 janvier
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: "mot:pause"
+- id: ex-05-correction
+  type: schema
+  colonnes: 3
+  lignes: 4
+  largeur_cellule: 300
+  hauteur_cellule: 56
+  fondu: 0
+  etats:
+  - valeurs: *e5
+    actif: B2
+    zone_nom: B2
+    formule: =DATE(ANNEE(A2);MOIS(A2)+1;JOUR(A2))
+  - a: "mot:devient"
+    calcul: "DATE(2026 ; 2 ; 31)"
+  - a: "mot:déborde"
+    faux: true
+    valeurs: {<<: *e5, B2: 03/03/2026}
+    calcul: "Février 2026 : 28 jours · 31 = 28 + 3, donc le 3 mars"
+  - a: "mot:fin.mois#2"
+    faux: false
+    actif: C2
+    zone_nom: C2
+    formule: =FIN.MOIS(A2;1)
+    valeurs: {<<: *e5, B2: 03/03/2026, C2: 28/02/2026}
+    resultat: "Léo obtient le 03/03/2026 · FIN.MOIS donne le 28/02/2026"
+  voix: Voici maintenant la correction. La formule de Léo devient DATE de deux mille vingt-six, deux, trente et un. Or
+    février deux mille vingt-six n'a que vingt-huit jours. Excel déborde de trois jours, et renvoie le trois mars. Pour
+    la fin de février, on utilise FIN.MOIS. On écrit =FIN.MOIS(A2;1), qui donne le vingt-huit février.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCICE 5 · TYPE EXAMEN
+    titre: Correction · DATE déborde, FIN.MOIS non
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:fin.mois#2"
+# ---------------------------------------------------------------- exercice 6 (type examen) : TRIER et FILTRE
+- id: ex-06-enonce
+  type: schema
+  colonnes: 6
+  lignes: 7
+  largeur_cellule: 165
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &e6
+      A1: Contrat
+      B1: Produit
+      C1: Prime
+      A2: P-201
+      B2: Santé
+      C2: 1 800 €
+      A3: P-202
+      B3: Auto
+      C3: 1 100 €
+      A4: P-203
+      B4: Santé
+      C4: 2 400 €
+      A5: P-204
+      B5: Habitation
+      C5: 1 300 €
+      A6: P-205
+      B6: Auto
+      C6: 700 €
+    tableau: {plage: "A1:C6", nom: Contrats}
+    zone_nom: D2
+    formule: =TRIER(FILTRE(Contrats;Contrats[Produit]="Santé");3;-1)
+    note: Quel résultat ? Et si E3 n'est pas vide ?
+  voix: Voici le sixième exercice, de type examen. En D2, on écrit =TRIER(FILTRE(Contrats;Contrats[Produit]="Santé");3;-1).
+    Ici, le nom Contrats désigne tout le tableau, sans ses titres. Quelles lignes apparaissent, et dans quel ordre ? Et
+    que se passe-t-il si la cellule E3 contient déjà une valeur ? Mets la vidéo en pause et cherche.
+  apres: 10
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 6 · TYPE EXAMEN
+    titre: Filtrer et trier des lignes entières
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: "mot:pause"
+- id: ex-06-correction
+  type: schema
+  colonnes: 6
+  lignes: 7
+  largeur_cellule: 165
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs: *e6
+    tableau: {plage: "A1:C6", nom: Contrats}
+    actif: D2
+    zone_nom: D2
+    formule: =TRIER(FILTRE(Contrats;Contrats[Produit]="Santé");3;-1)
+  - a: "mot:garde"
+    remplissages: {A2:C2: vert, A4:C4: vert}
+    calcul: "Santé : P-201 (1 800 €) et P-203 (2 400 €)"
+  - a: "mot:troisième"
+    selection: D2:F3
+    valeurs: {<<: *e6, D2: P-203, E2: Santé, F2: 2 400 €, D3: P-201, E3: Santé, F3: 1 800 €}
+    calcul: "Colonne 3, ordre -1 : 2 400 € avant 1 800 €"
+  - a: "mot:propagation"
+    faux: true
+    selection: D2:F3
+    valeurs: {<<: *e6, D2: '#PROPAGATION!', E3: Note}
+    resultat: "2 lignes × 3 colonnes · E3 occupée : #PROPAGATION!"
+  voix: Voici maintenant la correction. FILTRE garde les deux lignes Santé, P-201 et P-203, avec leurs trois colonnes.
+    TRIER les range selon la troisième colonne, la prime, avec moins un pour l'ordre décroissant. P-203, à deux mille
+    quatre cents euros, passe donc avant P-201, à mille huit cents. Le résultat occupe deux lignes et trois colonnes,
+    de D2 à F3. Si E3 contient déjà une valeur, Excel affiche une erreur de propagation en D2.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCICE 6 · TYPE EXAMEN
+    titre: Correction · deux lignes, trois colonnes
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:troisième"
+# ---------------------------------------------------------------- projet du niveau : la question du début
+- id: ex-07-projet-enonce
+  type: schema
+  colonnes: 7
+  lignes: 11
+  largeur_cellule: 165
+  hauteur_cellule: 50
+  barre_formule: false
+  etats:
+  - valeurs: &p0
+      A1: Contrat
+      B1: Code
+      C1: Prime
+      D1: Région
+      A2: P-101
+      B2: C02
+      C2: 1 200 €
+      A3: P-102
+      B3: C01
+      C3: 2 500 €
+      A4: P-103
+      B4: C04
+      C4: 900 €
+      A5: P-104
+      B5: C03
+      C5: 1 600 €
+      A6: P-105
+      B6: C01
+      C6: 1 500 €
+      A7: P-106
+      B7: C02
+      C7: 2 000 €
+      E1: Code
+      F1: Région
+      E2: C01
+      F2: Nord
+      E3: C02
+      F3: Sud
+      E4: C03
+      F4: Nord
+      E5: C04
+      F5: Est
+    tableau: [{plage: "A1:D7", nom: Contrats}, {plage: "E1:F5", nom: Conseillers}]
+    zone_nom: D2
+    note: "1. Colonne Région par RECHERCHEX · 2. Total par région · 3. Contrôle · 4. Graphique"
+  voix: Voici enfin le projet du Niveau 4, la question du début. Il y a quatre étapes. Un, remplir la colonne Région du
+    tableau Contrats, avec une seule formule RECHERCHEX. Deux, calculer le total des primes du Nord, du Sud et de l'Est
+    avec SOMME.SI.ENS. Trois, contrôler que la somme des régions égale le total des primes. Quatre, choisir le graphique
+    qui compare les régions. Mets la vidéo en pause, et fais tout le projet.
+  apres: 10
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: PROJET DU NIVEAU 4
+    titre: Deux tables, une synthèse contrôlée
+    couleur: orange
+  perso:
+    image: john-prof-invite
+    bulle: À toi !
+    a_bulle: "mot:pause"
+- id: ex-07-projet-correction
+  type: schema
+  colonnes: 7
+  lignes: 11
+  largeur_cellule: 165
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs: *p0
+    tableau: [{plage: "A1:D7", nom: Contrats}, {plage: "E1:F5", nom: Conseillers}]
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: "mot:écrit"
+    formule: =RECHERCHEX([@Code];Conseillers[Code];Conseillers[Région])
+    taper: true
+    hl: formule
+  - a: "mot:remplit"
+    taper: false
+    hl: null
+    valeurs: &p1
+      <<: *p0
+      D2: Sud
+      D3: Nord
+      D4: Est
+      D5: Nord
+      D6: Nord
+      D7: Sud
+    note: Une formule, six régions
+  - a: "mot:nord#4"
+    actif: C9
+    zone_nom: C9
+    formule: =SOMME.SI.ENS(Contrats[Prime];Contrats[Région];"Nord")
+    remplissages: {D3: vert, D5: vert, D6: vert, C3: vert, C5: vert, C6: vert}
+    valeurs: {<<: *p1, B9: Nord, C9: 5 600 €}
+    calcul: "2 500 + 1 600 + 1 500 = 5 600 €"
+  - a: "mot:sud#3"
+    remplissages: {D2: jaune, D7: jaune, C2: jaune, C7: jaune, D4: rouge, C4: rouge}
+    valeurs: {<<: *p1, B9: Nord, C9: 5 600 €, B10: Sud, C10: 3 200 €, B11: Est, C11: 900 €}
+    calcul: "Sud : 1 200 + 2 000 = 3 200 € · Est : 900 €"
+  - a: "mot:contrôle"
+    remplissages: null
+    calcul: "5 600 + 3 200 + 900 = 9 700 € = total des primes"
+    resultat: "Nord : 5 600 € · contrôle juste"
+  voix: Voici maintenant la correction. En D2, on écrit =RECHERCHEX([@Code];Conseillers[Code];Conseillers[Région]). Le
+    tableau remplit toute la colonne, Sud, Nord, Est, Nord, Nord, Sud. Pour le Nord, SOMME.SI.ENS additionne deux mille
+    cinq cents, mille six cents et mille cinq cents, soit cinq mille six cents euros. De même, le Sud fait trois mille
+    deux cents euros, et l'Est neuf cents. Le contrôle donne neuf mille sept cents euros, exactement le total des primes.
+  apres: 2.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: PROJET DU NIVEAU 4
+    titre: Correction · rapprocher puis additionner
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:contrôle"
+- id: ex-08-projet-graphique
+  type: graphique
+  genre: colonnes
+  categories: [Nord, Sud, Est]
+  valeurs: [5600, 3200, 900]
+  unite: €
+  axe_max: 6000
+  pas: 1000
+  titre_graphique: Primes par région (€)
+  trace_a: "mot:colonnes"
+  duree_trace: 2.0
+  surligne: [{index: 0, a: "mot:nord"}]
+  notes:
+  - {texte: "5 600 + 3 200 + 900 = 9 700 €", a: "mot:total"}
+  resultat: {texte: "Le Nord mène avec 5 600 €", a: "mot:mène"}
+  voix: Pour comparer trois régions, on choisit des colonnes, qui partent de zéro. Le Nord domine nettement. Le total des
+    trois colonnes fait neuf mille sept cents euros, comme la somme des primes. La réponse à la question du début est
+    donc claire, et le Nord mène avec cinq mille six cents euros.
+  apres: 2.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: PROJET DU NIVEAU 4
+    titre: Correction · le graphique
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:mène"
+    bulle: Projet réussi !
+    a_bulle: "mot:mène"
+# ---------------------------------------------------------------- clôture (DEC-057, DEC-029, résumé)
+- id: ex-90-resume
+  type: carton
+  surtitre: RÉSUMÉ DU NIVEAU 4
+  texte: Ce qu'il faut retenir
+  points:
+  - {texte: "RECHERCHEX, ou INDEX et EQUIV avec le 0 final", a: "mot:chercher"}
+  - {texte: "SOMME.SI.ENS et NB.SI.ENS, critères entre guillemets", a: "mot:guillemets"}
+  - {texte: "GAUCHE, DROITE, STXT découpent · CNUM convertit", a: "mot:découpent"}
+  - {texte: "Une date est un nombre · FIN.MOIS pour la fin du mois", a: "mot:date"}
+  - {texte: "UNIQUE, FILTRE, TRIER se déversent · #PROPAGATION! si la place manque", a: "mot:déversent"}
+  voix: Résumons le Niveau 4. Pour chercher dans une autre table, on utilise RECHERCHEX, ou INDEX et EQUIV avec le zéro
+    final. SOMME.SI.ENS et NB.SI.ENS additionnent et comptent sous conditions, avec des critères entre guillemets.
+    GAUCHE, DROITE et STXT découpent un texte, et CNUM le convertit en nombre. Une date est un nombre de jours, et
+    FIN.MOIS trouve la fin du mois. Enfin, UNIQUE, FILTRE et TRIER déversent des listes entières, à condition de leur
+    laisser la place.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre
+- id: ex-91-action
+  type: carton
+  surtitre: À TOI DE JOUER
+  texte: Quelle fonction va te faire gagner le plus de temps ?
+  detail: Réponds en commentaire · clique sur j'aime · partage la vidéo · abonne-toi
+  voix: Si cette vidéo t'a aidé, clique sur j'aime, partage-la et abonne-toi. Et dis-moi en commentaire combien d'exercices
+    tu as réussis sur six, et quelle fonction va te faire gagner le plus de temps !
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-joie
+    bulle: Ton score ?
+    a_bulle: 1.0
+- id: ex-92-suite
+  type: carton
+  surtitre: LA SUITE
+  texte: 'Niveau 5 : Automatisation et productivité'
+  detail: Tableaux croisés dynamiques, segments, Power Query et premières macros. Bientôt sur la chaîne.
+  voix: La suite, ce sera le Niveau 5, l'automatisation et la productivité. Tu y apprendras à résumer un tableau en
+    quelques clics avec les tableaux croisés dynamiques, puis à automatiser un rapport qui revient chaque mois.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+- id: ex-93-merci
+  type: carton
+  surtitre: MERCI
+  texte: Bravo, tu as terminé le Niveau 4 !
+  detail: Parcours Excel · Actu-Basics
+  voix: Merci d'avoir suivi tout le Niveau 4. Bravo pour ton travail, et à très bientôt sur Actu-Basics !
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+    bulle: À bientôt !
+    a_bulle: 1.0
+- id: ex-99-fin
+  type: fin
+  texte: Merci et à bientôt !
+  lien: Actu-Basics Excel · Niveau 4 · Fonctions avancées
+  mentions:
+  - 'Données fictives · Actu-Basics Assurance est une entreprise fictive'
+  duree_min: 6

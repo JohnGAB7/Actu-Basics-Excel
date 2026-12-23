@@ -1,0 +1,271 @@
+# Excel Niveau 4 — leçon 4 : les fonctions de texte (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+langue: fr
+nom_fichier: actu-basics-n4-lecon-4-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+sequences:
+- id: l4-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Extraire une partie d'un texte, mesurer sa longueur, assembler des textes
+  points:
+  - {texte: "=GAUCHE(texte ; n) et =DROITE(texte ; n) : les n premiers ou les n derniers caractères", a: "mot:derniers"}
+  - {texte: "=STXT(texte ; départ ; n) : n caractères à partir de la position départ", a: "mot:milieu"}
+  - {texte: "=NBCAR(texte) : le nombre de caractères, espaces et tirets compris", a: "mot:longueur"}
+  - {texte: "Opérateur & : colle des textes bout à bout", a: "mot:esperluette"}
+  voix: Voici d'abord la définition, en quatre outils. GAUCHE renvoie les premiers caractères d'un texte, et DROITE
+    les derniers. STXT extrait des caractères au milieu, à partir d'une position de départ. NBCAR donne la longueur
+    d'un texte, en comptant chaque caractère, espaces et tirets compris. Enfin, le symbole esperluette colle des textes
+    bout à bout.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l4-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Des ciseaux pour découper, de la colle pour assembler
+  points:
+  - {texte: "Chaque caractère a une position, comme une case numérotée", a: "mot:case"}
+  - {texte: "Tu dis où couper, Excel découpe", a: "mot:découpe"}
+  voix: En clair, ce sont des ciseaux et de la colle. Chaque caractère occupe une case numérotée, de gauche à droite.
+    Tu dis où couper, et Excel découpe pour toi.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l4-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 290
+  hauteur_cellule: 54
+  etats:
+  - valeurs: &v0
+      A1: Référence
+      B1: Produit
+      C1: Numéro
+      D1: Longueur
+      A2: AUT-2026-0142
+      A3: SAN-2025-0087
+      A4: HAB-2026-0019
+    actif: B2
+    zone_nom: B2
+    formule: ''
+  - a: "mot:écrit"
+    formule: =GAUCHE(A2;3)
+    taper: true
+    hl: formule
+  - a: "mot:trois"
+    taper: false
+    hl: null
+    valeurs: {<<: *v0, B2: AUT}
+    calcul: "A U T, les 3 premiers caractères"
+  - a: "mot:derniers"
+    actif: C2
+    zone_nom: C2
+    formule: =DROITE(A2;4)
+    valeurs: {<<: *v0, B2: AUT, C2: '0142'}
+    calcul: "0 1 4 2, les 4 derniers caractères"
+  - a: "mot:compte"
+    actif: D2
+    zone_nom: D2
+    formule: =NBCAR(A2)
+    valeurs: {<<: *v0, B2: AUT, C2: '0142', D2: '13'}
+    calcul: "3 + 1 + 4 + 1 + 4 = 13 caractères"
+    resultat: Code produit, numéro et longueur
+  voix: Voici un premier exemple, sur la référence AUT-2026-0142. En B2, on écrit =GAUCHE(A2;3). Excel garde les trois
+    premiers caractères, A, U, T. En C2, on écrit =DROITE(A2;4), qui garde les quatre derniers, zéro un quatre deux. En
+    D2, =NBCAR(A2) compte les caractères. Trois lettres, un tiret, quatre chiffres, un tiret et quatre chiffres. Cela fait
+    treize caractères.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Le début, la fin et la longueur
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:treize"
+- id: l4-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 290
+  hauteur_cellule: 54
+  etats:
+  - valeurs: &v2
+      A1: Référence
+      B1: Année
+      A2: AUT-2026-0142
+      A3: SAN-2025-0087
+      A4: HAB-2026-0019
+    actif: B2
+    zone_nom: B2
+    formule: ''
+  - a: "mot:numérote"
+    note: "A=1  U=2  T=3  -=4  2=5  0=6  2=7  6=8"
+  - a: "mot:écrit"
+    formule: =STXT(A2;5;4)
+    taper: true
+    hl: formule
+  - a: "mot:cinq#2"
+    taper: false
+    hl: null
+    valeurs: {<<: *v2, B2: '2026'}
+    calcul: "Positions 5, 6, 7 et 8 : 2 0 2 6"
+  - a: "mot:recopie"
+    valeurs: {<<: *v2, B2: '2026', B3: '2025', B4: '2026'}
+    resultat: L'année de chaque contrat
+  voix: Passons au deuxième exemple, l'année cachée au milieu. On numérote les caractères. A est en un, U en deux, T en
+    trois, le tiret en quatre, et l'année commence en cinq. En B2, on écrit =STXT(A2;5;4). Excel part de la position
+    cinq et prend quatre caractères, deux zéro deux six. On recopie vers le bas, et chaque contrat a son année.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Extraire le milieu avec STXT
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:recopie"
+- id: l4-exemple-3
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 290
+  hauteur_cellule: 54
+  etats:
+  - valeurs: &v3
+      A1: Prénom
+      B1: Code
+      C1: Étiquette
+      A2: Awa
+      B2: C01
+      A3: Bruno
+      B3: C02
+    actif: C2
+    zone_nom: C2
+    formule: ''
+  - a: "mot:écrit"
+    formule: =A2&" ("&B2&")"
+    taper: true
+    hl: formule
+  - a: "mot:colle"
+    taper: false
+    hl: null
+    calcul: "Awa + espace et parenthèse + C01 + parenthèse"
+  - a: "mot:obtient"
+    valeurs: {<<: *v3, C2: Awa (C01), C3: Bruno (C02)}
+    resultat: Des étiquettes assemblées automatiquement
+  voix: Voici le troisième exemple, l'assemblage. On veut l'étiquette Awa, puis le code entre parenthèses. En C2, on
+    écrit =A2&" ("&B2&")". L'esperluette colle les morceaux dans l'ordre. Le prénom, puis un espace et une parenthèse
+    entre guillemets, puis le code, puis la parenthèse fermante. On obtient Awa, suivi de C01 entre parenthèses.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Assembler avec l'esperluette
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:obtient"
+- id: l4-erreur
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 290
+  hauteur_cellule: 54
+  etats:
+  - valeurs: &ve
+      A1: Référence
+      B1: Numéro
+      C1: Numéro (nombre)
+      A2: AUT-2026-0142
+      A3: SAN-2025-0087
+      A4: HAB-2026-0019
+      B2: '0142'
+      B3: '0087'
+      B4: '0019'
+      A5: Total
+      B5: '0'
+    actif: B5
+    zone_nom: B5
+    formule: =SOMME(B2:B4)
+    note: La somme des numéros vaut 0
+  - a: "mot:texte"
+    faux: true
+    selection: B2:B4
+    note: DROITE renvoie du texte, aligné à gauche, que SOMME ignore
+  - a: "mot:cnum#2"
+    faux: false
+    selection: null
+    actif: C2
+    zone_nom: C2
+    formule: =CNUM(DROITE(A2;4))
+    valeurs: {<<: *ve, C2: '142', C3: '87', C4: '19'}
+  - a: "mot:somme#3"
+    actif: C5
+    zone_nom: C5
+    formule: =SOMME(C2:C4)
+    valeurs: {<<: *ve, C2: '142', C3: '87', C4: '19', C5: '248'}
+    calcul: "142 + 87 + 19 = 248"
+    resultat: Des nombres, que SOMME additionne
+  voix: >-
+    Voici maintenant l'erreur fréquente. On additionne les numéros extraits, et la somme vaut zéro. La raison est que
+    GAUCHE, DROITE et STXT renvoient toujours du texte, même quand on voit des chiffres. Et la fonction SOMME ignore le
+    texte. La correction est la fonction CNUM, qui convertit un texte en nombre. On écrit donc =CNUM(DROITE(A2;4)). Cette
+    fois, la somme donne bien cent quarante-deux plus quatre-vingt-sept plus dix-neuf, soit deux cent quarante-huit.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Des chiffres qui sont du texte
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:cnum#2"
+    bulle: Du texte, pas des nombres !
+    a_bulle: "mot:texte"
+- id: l4-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: GAUCHE, DROITE et STXT découpent, NBCAR mesure, l'esperluette assemble
+  points:
+  - {texte: "Compter les positions caractère par caractère, tirets compris", a: "mot:positions"}
+  - {texte: "Le résultat est toujours du texte", a: "mot:toujours"}
+  - {texte: "CNUM pour le transformer en nombre", a: "mot:transformer"}
+  voix: Retenons l'essentiel de cette leçon. GAUCHE, DROITE et STXT découpent, NBCAR mesure, et l'esperluette assemble.
+    Compte les positions caractère par caractère, tirets compris. Le résultat d'un découpage est toujours du texte.
+    Pour le transformer en nombre, utilise CNUM.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

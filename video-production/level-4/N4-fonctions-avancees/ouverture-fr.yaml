@@ -37,7 +37,7 @@ sequences:
     a_bulle: 0.6
 - id: n4-02-accroche
   type: schema
-  colonnes: 8
+  colonnes: 7
   lignes: 7
   largeur_cellule: 165
   hauteur_cellule: 50
@@ -46,52 +46,45 @@ sequences:
   - valeurs:
       A1: Contrat
       B1: Code
-      C1: Produit
-      D1: Prime
+      C1: Prime
       A2: P-101
       B2: C02
-      C2: Auto
-      D2: 1 200 €
+      C2: 1 200 €
       A3: P-102
       B3: C01
-      C3: Santé
-      D3: 2 500 €
+      C3: 2 500 €
       A4: P-103
       B4: C04
-      C4: Auto
-      D4: 900 €
+      C4: 900 €
       A5: P-104
       B5: C03
-      C5: Habitation
-      D5: 1 600 €
+      C5: 1 600 €
       A6: P-105
       B6: C01
-      C6: Auto
-      D6: 1 500 €
+      C6: 1 500 €
       A7: P-106
       B7: C02
-      C7: Santé
-      D7: 2 000 €
-      F1: Code
-      G1: Nom
-      H1: Région
-      F2: C01
-      G2: Awa
-      H2: Nord
-      F3: C02
-      G3: Bruno
-      H3: Sud
-      F4: C03
-      G4: Chloé
-      H4: Nord
-      F5: C04
-      G5: Daniel
-      H5: Est
-    tableau: [{plage: "A1:D7", nom: Contrats}, {plage: "F1:H5", nom: Conseillers}]
+      C7: 2 000 €
+      E1: Code
+      F1: Nom
+      G1: Région
+      E2: C01
+      F2: Awa
+      G2: Nord
+      E3: C02
+      F3: Bruno
+      G3: Sud
+      E4: C03
+      F4: Chloé
+      G4: Nord
+      E5: C04
+      F5: Daniel
+      G5: Est
+    tableau: [{plage: "A1:C7", nom: Contrats}, {plage: "E1:G5", nom: Conseillers}]
     actif: A1
     zone_nom: A1
   - a: "mot:région#2"
-    selection: H2:H5
+    selection: G2:G5
     note: "Total des primes du Nord ?"
   voix: Commençons par une question d'examen. Tu as deux tables. La première liste les contrats, avec le code du
     conseiller qui les a vendus. La seconde donne, pour chaque code, le nom du conseiller et sa région. Quel est le total

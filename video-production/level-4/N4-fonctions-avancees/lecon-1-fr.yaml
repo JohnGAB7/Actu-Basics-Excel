@@ -106,59 +106,45 @@ sequences:
       a: "mot:renvoie"
 - id: l1-exemple-2
   type: schema
-  colonnes: 9
+  colonnes: 7
   lignes: 7
-  largeur_cellule: 150
+  largeur_cellule: 165
   hauteur_cellule: 52
   etats:
   - valeurs: &v2
       A1: Contrat
       B1: Code
-      C1: Produit
-      D1: Prime
-      E1: Nom
+      C1: Nom
       A2: P-101
       B2: C02
-      C2: Auto
-      D2: 1 200 €
       A3: P-102
       B3: C01
-      C3: Santé
-      D3: 2 500 €
       A4: P-103
       B4: C04
-      C4: Auto
-      D4: 900 €
       A5: P-104
       B5: C03
-      C5: Habitation
-      D5: 1 600 €
       A6: P-105
       B6: C01
-      C6: Auto
-      D6: 1 500 €
       A7: P-106
       B7: C02
-      C7: Santé
-      D7: 2 000 €
-      G1: Code
-      H1: Nom
-      I1: Région
-      G2: C01
-      H2: Awa
-      I2: Nord
-      G3: C02
-      H3: Bruno
-      I3: Sud
-      G4: C03
-      H4: Chloé
-      I4: Nord
-      G5: C04
-      H5: Daniel
-      I5: Est
-    tableau: [{plage: "A1:E7", nom: Contrats}, {plage: "G1:I5", nom: Conseillers}]
-    actif: E2
-    zone_nom: E2
+      E1: Code
+      F1: Nom
+      G1: Région
+      E2: C01
+      F2: Awa
+      G2: Nord
+      E3: C02
+      F3: Bruno
+      G3: Sud
+      E4: C03
+      F4: Chloé
+      G4: Nord
+      E5: C04
+      F5: Daniel
+      G5: Est
+    tableau: [{plage: "A1:C7", nom: Contrats}, {plage: "E1:G5", nom: Conseillers}]
+    actif: C2
+    zone_nom: C2
     formule: ''
   - a: "mot:écrit"
     formule: =RECHERCHEX([@Code];Conseillers[Code];Conseillers[Nom])
@@ -167,17 +153,17 @@ sequences:
   - a: "mot:bruno"
     taper: false
     hl: null
-    selection: G3:H3
-    valeurs: {<<: *v2, E2: Bruno}
+    selection: E3:F3
+    valeurs: {<<: *v2, C2: Bruno}
     calcul: "P-101 : code C02, donc Bruno"
   - a: "mot:remplit"
     selection: null
-    valeurs: {<<: *v2, E2: Bruno, E3: Awa, E4: Daniel, E5: Chloé, E6: Awa, E7: Bruno}
+    valeurs: {<<: *v2, C2: Bruno, C3: Awa, C4: Daniel, C5: Chloé, C6: Awa, C7: Bruno}
     note: Une seule formule, toute la colonne Nom est remplie
     resultat: Chaque contrat reçoit le nom de son conseiller
   voix: Passons au deuxième exemple. Les contrats et les conseillers sont deux tableaux structurés, nommés Contrats et
-    Conseillers. Dans le tableau Contrats, on ajoute une colonne Nom. En E2, on écrit
-    =RECHERCHEX([@Code];Conseillers[Code];Conseillers[Nom]). Pour le premier contrat, le code est C02, donc le nom est
+    Conseillers. Dans le tableau Contrats, on ajoute une colonne Nom. En C2, on écrit
+    =RECHERCHEX([@Code];Conseillers[Code];Conseillers[Nom]). Ici, arobase Code désigne le code de la même ligne. Pour le premier contrat, le code est C02, donc le nom est
     Bruno. Comme dans tout tableau structuré, Excel remplit aussitôt la colonne entière, sans recopie ni dollar.
   apres: 1.5
   bruitages: true
@@ -213,7 +199,7 @@ sequences:
     taper: true
     hl: formule
     valeurs: *c3
-  - a: "mot:inconnu#2"
+  - a: "mot:simplement"
     taper: false
     hl: null
     valeurs: {<<: *c3, B7: Inconnu}
@@ -221,7 +207,7 @@ sequences:
   voix: >-
     Voici le troisième exemple. On cherche maintenant le code C09, qui n'existe pas. Excel affiche alors l'erreur #N/A.
     Elle signifie que la valeur cherchée n'a pas été trouvée. Pour un message plus clair, on ajoute le quatrième argument.
-    On écrit =RECHERCHEX(A7;A2:A5;B2:B5;"Inconnu"). Cette fois, la cellule affiche simplement Inconnu.
+    On écrit alors =RECHERCHEX(A7;A2:A5;B2:B5;"Inconnu"). Cette fois, la cellule affiche simplement Inconnu.
   apres: 1.5
   bruitages: true
   zoom_continu: true
@@ -234,7 +220,7 @@ sequences:
     image: john-prof-montre
     poses:
     - image: john-prof-pouce
-      a: "mot:inconnu#2"
+      a: "mot:simplement"
 - id: l1-erreur
   type: schema
   colonnes: 3
@@ -255,7 +241,7 @@ sequences:
     faux: true
     selection: A7
     note: "« C03 » suivi d'un espace n'est pas égal à « C03 »"
-  - a: "mot:supprespace"
+  - a: "mot:entoure"
     faux: false
     selection: null
     formule: =RECHERCHEX(SUPPRESPACE(A7);A2:A5;B2:B5)
@@ -278,7 +264,7 @@ sequences:
     image: john-prof-determine
     poses:
     - image: john-prof-montre
-      a: "mot:supprespace"
+      a: "mot:entoure"
     bulle: Un espace caché !
     a_bulle: "mot:espace"
 - id: l1-retenir

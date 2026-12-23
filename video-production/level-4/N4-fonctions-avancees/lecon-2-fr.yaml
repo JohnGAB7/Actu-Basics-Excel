@@ -1,0 +1,249 @@
+# Excel Niveau 4 — leçon 2 : INDEX et EQUIV (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+langue: fr
+nom_fichier: actu-basics-n4-lecon-2-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+sequences:
+- id: l2-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: INDEX lit une position, EQUIV trouve une position
+  points:
+  - {texte: "=INDEX(plage ; numéro_de_ligne) renvoie la valeur placée à cette position", a: "mot:donnée"}
+  - {texte: "=EQUIV(valeur ; plage ; 0) renvoie la position de la valeur, 0 = correspondance exacte", a: "mot:zéro"}
+  - {texte: "Ensemble : =INDEX(colonne_à_renvoyer ; EQUIV(valeur ; colonne_où_chercher ; 0))", a: "mot:ensemble"}
+  voix: Voici d'abord la définition, en deux fonctions. La fonction INDEX renvoie la valeur placée à une position
+    donnée dans une plage. Par exemple, la troisième valeur de la liste. La fonction EQUIV fait l'inverse. Elle renvoie
+    la position d'une valeur dans une plage. Son troisième argument vaut zéro pour une correspondance exacte. Ensemble,
+    elles cherchent comme RECHERCHEX, et elles existent dans toutes les versions d'Excel.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l2-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: EQUIV dit « quelle ligne ? », INDEX dit « ce qu'il y a sur cette ligne »
+  points:
+  - {texte: "Au cinéma, EQUIV trouve ton numéro de rang", a: "mot:rang"}
+  - {texte: "INDEX va s'asseoir à ce rang, dans la bonne colonne", a: "mot:s'asseoir"}
+  voix: En clair, pense à une salle de cinéma. EQUIV trouve ton numéro de rang à partir de ton nom. Puis INDEX va
+    s'asseoir à ce rang, et lit ce qui s'y trouve dans la colonne choisie.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l2-exemple-1
+  type: schema
+  colonnes: 3
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  etats:
+  - valeurs: &c0
+      A1: Code
+      B1: Nom
+      C1: Région
+      A2: C01
+      B2: Awa
+      C2: Nord
+      A3: C02
+      B3: Bruno
+      C3: Sud
+      A4: C03
+      B4: Chloé
+      C4: Nord
+      A5: C04
+      B5: Daniel
+      C5: Est
+    tableau: {plage: "A1:C5", nom: Conseillers}
+    actif: B7
+    zone_nom: B7
+    formule: ''
+  - a: "mot:écrit"
+    formule: =INDEX(B2:B5;3)
+    taper: true
+    hl: formule
+  - a: "mot:compte"
+    taper: false
+    hl: null
+    selection: B2:B5
+    note: "Position 1 Awa, 2 Bruno, 3 Chloé"
+  - a: "mot:renvoie"
+    selection: B4
+    valeurs: {<<: *c0, B7: Chloé}
+    resultat: INDEX renvoie Chloé
+  voix: Voici un premier exemple, avec INDEX seule. En B7, on écrit =INDEX(B2:B5;3). Excel compte les positions dans
+    la colonne des noms. Awa est en position un, Bruno en position deux, Chloé en position trois. INDEX renvoie donc
+    Chloé.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Lire la troisième valeur
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:renvoie"
+- id: l2-exemple-2
+  type: schema
+  colonnes: 3
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  etats:
+  - valeurs: *c0
+    tableau: {plage: "A1:C5", nom: Conseillers}
+    actif: B7
+    zone_nom: B7
+    formule: ''
+  - a: "mot:écrit"
+    formule: =EQUIV("C04";A2:A5;0)
+    taper: true
+    hl: formule
+  - a: "mot:descend"
+    taper: false
+    hl: null
+    selection: A2:A5
+    calcul: "C01 non, C02 non, C03 non, C04 oui"
+  - a: "mot:quatrième"
+    selection: A5
+    valeurs: {<<: *c0, B7: '4'}
+    resultat: EQUIV renvoie 4, la position de C04
+  voix: Passons au deuxième exemple, avec EQUIV seule. On veut savoir où se trouve le code C04. En B7, on écrit
+    =EQUIV("C04";A2:A5;0). Excel descend la liste des codes. C01, ce n'est pas lui. C02 et C03 non plus. C04, c'est le bon. Le code est en
+    quatrième position, donc EQUIV renvoie quatre. Attention, c'est une position dans la plage, pas un numéro de ligne
+    de la feuille.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Trouver la position d'un code
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:quatrième"
+- id: l2-exemple-3
+  type: schema
+  colonnes: 3
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  etats:
+  - valeurs: &c3
+      <<: *c0
+      A7: C04
+    tableau: {plage: "A1:C5", nom: Conseillers}
+    actif: B7
+    zone_nom: B7
+    formule: ''
+  - a: "mot:écrit"
+    formule: =INDEX(C2:C5;EQUIV(A7;A2:A5;0))
+    taper: true
+    hl: formule
+  - a: "mot:calcule"
+    taper: false
+    hl: null
+    selection: A5
+    calcul: "EQUIV(A7;A2:A5;0) = 4"
+  - a: "mot:ensuite"
+    selection: C5
+    calcul: "INDEX(C2:C5;4) = Est"
+  - a: "mot:affiche"
+    valeurs: {<<: *c3, B7: Est}
+    resultat: "La région de C04 : Est"
+  voix: Voici le troisième exemple, les deux fonctions ensemble. En A7, on a le code C04, et on veut sa région. En B7,
+    on écrit =INDEX(C2:C5;EQUIV(A7;A2:A5;0)). Excel calcule d'abord la fonction de l'intérieur. EQUIV trouve C04 en
+    position quatre. Ensuite, INDEX lit la quatrième valeur de la colonne des régions. La cellule affiche Est.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Le duo INDEX et EQUIV
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:affiche"
+- id: l2-erreur
+  type: schema
+  colonnes: 3
+  lignes: 7
+  largeur_cellule: 230
+  hauteur_cellule: 52
+  etats:
+  - valeurs: &ce
+      <<: *c0
+      A7: C04
+      B7: '#N/A'
+    tableau: {plage: "A1:C5", nom: Conseillers}
+    actif: B7
+    zone_nom: B7
+    formule: =INDEX(C2:C5;EQUIV(A7;A2:A5))
+    note: Le troisième argument d'EQUIV est oublié
+  - a: "mot:approchée"
+    faux: true
+    hl: formule
+    note: Sans 0, EQUIV fait une recherche approchée dans une liste supposée triée
+  - a: "mot:ajoute"
+    faux: false
+    hl: null
+    formule: =INDEX(C2:C5;EQUIV(A7;A2:A5;0))
+    valeurs: {<<: *ce, B7: Est}
+    resultat: Avec 0, la correspondance est exacte
+  voix: >-
+    Voici maintenant l'erreur fréquente. On oublie le zéro à la fin d'EQUIV. Sans lui, EQUIV fait une recherche
+    approchée, prévue pour une liste triée. Le résultat peut être faux, ou donner #N/A, comme ici. La correction est
+    simple. On ajoute toujours le zéro comme troisième argument, et la recherche redevient exacte.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Oublier le 0 d'EQUIV
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:ajoute"
+    bulle: Et le zéro ?
+    a_bulle: "mot:oublie"
+- id: l2-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: EQUIV trouve la position, INDEX lit la valeur
+  points:
+  - {texte: "INDEX(plage ; n) renvoie la n-ième valeur", a: "mot:n-ième"}
+  - {texte: "EQUIV(valeur ; plage ; 0) renvoie une position", a: "mot:position"}
+  - {texte: "Toujours le 0 final, et INDEX autour d'EQUIV", a: "mot:autour"}
+  voix: Retenons l'essentiel de cette leçon. INDEX renvoie la n-ième valeur d'une plage. EQUIV renvoie la position
+    d'une valeur, avec le zéro final pour une recherche exacte. Pour chercher dans toutes les versions d'Excel, on place
+    EQUIV à l'intérieur, et INDEX autour.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

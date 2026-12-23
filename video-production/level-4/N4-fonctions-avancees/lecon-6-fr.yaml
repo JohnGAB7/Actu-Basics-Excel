@@ -1,0 +1,258 @@
+# Excel Niveau 4 — leçon 6 : FILTRE, TRIER et UNIQUE (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+langue: fr
+nom_fichier: actu-basics-n4-lecon-6-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+sequences:
+- id: l6-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Une formule qui renvoie une liste entière, déversée dans les cellules voisines
+  points:
+  - {texte: "=UNIQUE(plage) : chaque valeur une seule fois", a: "mot:seule"}
+  - {texte: "=FILTRE(plage ; condition) : les lignes où la condition est vraie", a: "mot:vraie"}
+  - {texte: "=TRIER(plage ; colonne ; 1 ou -1) : ordre croissant ou décroissant", a: "mot:décroissant"}
+  - {texte: "Le résultat se déverse et se met à jour tout seul", a: "mot:déverse"}
+  voix: Voici d'abord la définition. Ces trois fonctions renvoient une liste entière, et non une seule valeur. UNIQUE
+    renvoie chaque valeur d'une plage une seule fois. FILTRE renvoie les lignes où une condition est vraie. TRIER range
+    une plage, avec un pour l'ordre croissant et moins un pour l'ordre décroissant. On écrit la formule dans une seule
+    cellule, et le résultat se déverse dans les cellules voisines. Elles existent dans Microsoft 365 et Excel 2021.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l6-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Un rapport qui se refait tout seul
+  points:
+  - {texte: "Une seule formule, autant de lignes que nécessaire", a: "mot:autant"}
+  - {texte: "Un nouveau contrat ? La liste s'allonge d'elle-même", a: "mot:s'allonge"}
+  voix: En clair, c'est un rapport qui se refait tout seul. Une seule formule produit autant de lignes que nécessaire.
+    Ajoute un contrat dans le tableau, et la liste s'allonge d'elle-même.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l6-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 250
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &v0
+      A1: Contrat
+      B1: Produit
+      C1: Prime
+      A2: P-101
+      B2: Auto
+      C2: 1 200 €
+      A3: P-102
+      B3: Santé
+      C3: 2 500 €
+      A4: P-103
+      B4: Auto
+      C4: 900 €
+      A5: P-104
+      B5: Habitation
+      C5: 1 600 €
+      A6: P-105
+      B6: Auto
+      C6: 1 500 €
+      A7: P-106
+      B7: Santé
+      C7: 2 000 €
+      D1: Produits
+    tableau: {plage: "A1:C7", nom: Contrats}
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: "mot:écrit"
+    formule: =UNIQUE(Contrats[Produit])
+    taper: true
+    hl: formule
+  - a: "mot:lit"
+    taper: false
+    hl: null
+    selection: B2:B7
+    note: "Auto, Santé, Auto, Habitation, Auto, Santé"
+  - a: "mot:déverse"
+    selection: D2:D4
+    valeurs: {<<: *v0, D2: Auto, D3: Santé, D4: Habitation}
+    resultat: Trois produits, chacun une seule fois
+  voix: Voici un premier exemple. On veut la liste des produits vendus, sans doublon. En D2, on écrit
+    =UNIQUE(Contrats[Produit]). Excel lit la colonne Produit, avec ses six lignes. Il garde la première apparition de
+    chaque produit, et déverse le résultat sur trois cellules. Auto, Santé et Habitation.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: La liste sans doublon
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:déverse"
+- id: l6-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 250
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &v2
+      <<: *v0
+      D1: Contrats Auto
+    tableau: {plage: "A1:C7", nom: Contrats}
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: "mot:écrit"
+    formule: =FILTRE(Contrats[Contrat];Contrats[Produit]="Auto")
+    taper: true
+    hl: formule
+  - a: "mot:teste"
+    taper: false
+    hl: null
+    remplissages: {B2: vert, B3: rouge, B4: vert, B5: rouge, B6: vert, B7: rouge}
+    note: "VRAI, FAUX, VRAI, FAUX, VRAI, FAUX"
+  - a: "mot:renvoie"
+    selection: D2:D4
+    valeurs: {<<: *v2, D2: P-101, D3: P-103, D4: P-105}
+    resultat: Les trois contrats Auto
+  voix: Passons au deuxième exemple. On veut la liste des contrats Auto. En D2, on écrit
+    =FILTRE(Contrats[Contrat];Contrats[Produit]="Auto"). Pour chaque ligne, Excel teste si le produit vaut Auto. Il
+    obtient vrai, faux, vrai, faux, vrai, faux. FILTRE renvoie les contrats des lignes vraies, P-101, P-103 et P-105.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Filtrer avec une formule
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:renvoie"
+- id: l6-exemple-3
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 250
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &v3
+      <<: *v0
+      D1: Primes Auto triées
+    tableau: {plage: "A1:C7", nom: Contrats}
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: "mot:écrit"
+    formule: =TRIER(FILTRE(Contrats[Prime];Contrats[Produit]="Auto");1;-1)
+    taper: true
+    hl: formule
+  - a: "mot:calcule"
+    taper: false
+    hl: null
+    calcul: "FILTRE donne 1 200 €, 900 €, 1 500 €"
+  - a: "mot:range"
+    selection: D2:D4
+    valeurs: {<<: *v3, D2: 1 500 €, D3: 1 200 €, D4: 900 €}
+    calcul: "Moins un, donc du plus grand au plus petit"
+    resultat: Les primes Auto, de la plus forte à la plus faible
+  voix: Voici le troisième exemple, deux fonctions emboîtées. On veut les primes Auto, de la plus forte à la plus faible.
+    En D2, on écrit =TRIER(FILTRE(Contrats[Prime];Contrats[Produit]="Auto");1;-1). Excel calcule d'abord la fonction de
+    l'intérieur. FILTRE donne mille deux cents, neuf cents et mille cinq cents. Puis TRIER range cette liste sur sa
+    première colonne, avec moins un pour l'ordre décroissant. Le résultat est mille cinq cents, mille deux cents, neuf
+    cents.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Filtrer puis trier
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:range"
+- id: l6-erreur
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 250
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &ve
+      <<: *v0
+      D1: Contrats Auto
+      D2: '#PROPAGATION!'
+      D3: Note
+    tableau: {plage: "A1:C7", nom: Contrats}
+    actif: D2
+    zone_nom: D2
+    formule: =FILTRE(Contrats[Contrat];Contrats[Produit]="Auto")
+    note: La formule est juste, pourtant elle échoue
+  - a: "mot:occupée"
+    faux: true
+    selection: D2:D4
+    note: Le résultat a besoin de D2 à D4, mais D3 contient déjà « Note »
+  - a: "mot:vide"
+    faux: false
+    selection: null
+    valeurs: {<<: *ve, D2: P-101, D3: P-103, D4: P-105}
+    resultat: La place est libre, la liste se déverse
+  voix: >-
+    Voici maintenant l'erreur fréquente. La formule est juste, et pourtant Excel affiche #PROPAGATION! Le résultat doit
+    se déverser de D2 à D4, mais la cellule D3 est déjà occupée par un texte. Excel refuse d'écraser ton contenu. La
+    correction est simple. On vide la cellule D3, et la liste se déverse aussitôt.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: "#PROPAGATION!, la place est prise"
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:vide"
+    bulle: Il faut de la place !
+    a_bulle: "mot:occupée"
+- id: l6-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Une formule, une liste entière qui se met à jour
+  points:
+  - {texte: "UNIQUE sans doublon, FILTRE selon une condition, TRIER dans l'ordre", a: "mot:l'ordre"}
+  - {texte: "Les emboîter : TRIER(FILTRE(…))", a: "mot:emboîter"}
+  - {texte: "#PROPAGATION! : libérer les cellules de destination", a: "mot:libère"}
+  voix: Retenons l'essentiel de cette leçon. UNIQUE enlève les doublons, FILTRE garde les lignes qui respectent une
+    condition, et TRIER les met dans l'ordre. Tu peux les emboîter, par exemple trier le résultat d'un filtre. Et si
+    Excel affiche une erreur de propagation, libère les cellules où le résultat doit se déverser.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre
