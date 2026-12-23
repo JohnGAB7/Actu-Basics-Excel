@@ -81,14 +81,29 @@ shorts:
   hashtags: {fr: ["#Excel", "#FormuleExcel", "#Defi", "#Apprendre", "#Bureautique"],
              en: ["#Excel", "#ExcelFormula", "#Challenge", "#LearnExcel", "#Spreadsheet"]}
 - partie: exercices
-  nom: exercice-5
-  sequences: [ex-05-enonce, ex-05-correction]
-  titre: {fr: "Une seule formule pour tout le tableau", en: "One formula for the whole table"}
+  nom: exercice-2
+  sequences:
+  - ex-02-enonce
+  - ex-02-correction
+  titre:
+    fr: 'Une cellule vide : que renvoie MOYENNE ?'
+    en: 'One empty cell: what does AVERAGE return?'
   legende:
-    fr: "Exercice type examen : la référence mixte =$A2*B$1 recopiée sur tout un tableau à double entrée."
-    en: "Exam-style exercise: the mixed reference =$A2*B$1 copied across a whole two-way table."
-  hashtags: {fr: ["#Excel", "#ReferenceMixte", "#FormuleExcel", "#Apprendre", "#Bureautique"],
-             en: ["#Excel", "#MixedReference", "#ExcelFormula", "#LearnExcel", "#Spreadsheet"]}
+    fr: 'B4 est vide : que renvoient SOMME, MOYENNE, MIN et MAX ? Trouve avant la correction !'
+    en: 'B4 is empty: what do SUM, AVERAGE, MIN and MAX return? Find out before the solution!'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#FonctionsExcel'
+    - '#Defi'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#ExcelFunctions'
+    - '#Challenge'
+    - '#LearnExcel'
+    - '#Spreadsheet'
 - partie: exercices
   nom: exercice-3
   sequences: [ex-03-enonce, ex-03-correction]
@@ -98,6 +113,39 @@ shorts:
     en: "Some text, an empty cell and a number stored as text: count correctly before the solution."
   hashtags: {fr: ["#Excel", "#FonctionsExcel", "#Defi", "#Apprendre", "#Bureautique"],
              en: ["#Excel", "#ExcelFunctions", "#Challenge", "#LearnExcel", "#Spreadsheet"]}
+- partie: exercices
+  nom: exercice-4
+  sequences:
+  - ex-04-enonce
+  - ex-04-correction
+  titre:
+    fr: 'SI(ET…) ou SI(OU…) : qui a le bonus ?'
+    en: 'IF(AND…) or IF(OR…): who gets the bonus?'
+  legende:
+    fr: 'Une formule SI avec ET, puis avec OU : que renvoie-t-elle pour chaque conseiller ?'
+    en: 'An IF formula with AND, then with OR: what does it return for each advisor?'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#FonctionSI'
+    - '#Defi'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#IFfunction'
+    - '#Challenge'
+    - '#LearnExcel'
+    - '#Spreadsheet'
+- partie: exercices
+  nom: exercice-5
+  sequences: [ex-05-enonce, ex-05-correction]
+  titre: {fr: "Une seule formule pour tout le tableau", en: "One formula for the whole table"}
+  legende:
+    fr: "Exercice type examen : la référence mixte =$A2*B$1 recopiée sur tout un tableau à double entrée."
+    en: "Exam-style exercise: the mixed reference =$A2*B$1 copied across a whole two-way table."
+  hashtags: {fr: ["#Excel", "#ReferenceMixte", "#FormuleExcel", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#MixedReference", "#ExcelFormula", "#LearnExcel", "#Spreadsheet"]}
 - partie: exercices
   nom: exercice-6
   sequences: [ex-06-enonce, ex-06-correction]

@@ -72,6 +72,30 @@ shorts:
   hashtags: {fr: ["#Excel", "#NettoyageDonnees", "#ExcelAstuces", "#Apprendre", "#Bureautique"],
              en: ["#Excel", "#DataCleaning", "#ExcelTips", "#LearnExcel", "#Spreadsheet"]}
 - partie: exercices
+  nom: exercice-1
+  sequences:
+  - ex-01-enonce
+  - ex-01-correction
+  titre:
+    fr: 'Trie ce tableau : qui arrive 3e ?'
+    en: 'Sort this table: who comes 3rd?'
+  legende:
+    fr: 'Six conseillers, six primes : trie du plus grand au plus petit et trouve le troisième avant la correction !'
+    en: 'Six advisers, six premiums: sort from largest to smallest and find the third one before the solution!'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#TrierExcel'
+    - '#Defi'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#ExcelSort'
+    - '#Challenge'
+    - '#LearnExcel'
+    - '#Spreadsheet'
+- partie: exercices
   nom: exercice-2
   sequences: [ex-02-enonce, ex-02-correction]
   titre: {fr: "Tableau filtré : SOMME ou SOUS.TOTAL ?", en: "Filtered table: SUM or SUBTOTAL?"}
@@ -89,6 +113,30 @@ shorts:
     en: "A \"greater than 3000\" rule and a premium of exactly 3000: watch the trap."
   hashtags: {fr: ["#Excel", "#MiseEnFormeConditionnelle", "#Defi", "#Apprendre", "#Bureautique"],
              en: ["#Excel", "#ConditionalFormatting", "#Challenge", "#LearnExcel", "#Spreadsheet"]}
+- partie: exercices
+  nom: exercice-4
+  sequences:
+  - ex-04-enonce
+  - ex-04-correction
+  titre:
+    fr: '4 questions, 4 graphiques : lequel choisir ?'
+    en: '4 questions, 4 charts: which one?'
+  legende:
+    fr: Colonnes, courbe, secteurs ou barres ? Choisis le bon graphique pour chaque question, puis compare.
+    en: Columns, line, pie or bars? Pick the right chart for each question, then compare.
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#GraphiqueExcel'
+    - '#Defi'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#ExcelChart'
+    - '#Challenge'
+    - '#LearnExcel'
+    - '#Spreadsheet'
 - partie: exercices
   nom: exercice-5
   sequences: [ex-05-enonce, ex-05-correction]
