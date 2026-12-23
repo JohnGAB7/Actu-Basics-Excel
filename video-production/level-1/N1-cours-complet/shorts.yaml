@@ -56,27 +56,6 @@ shorts:
     en: "Save in the right format, share a workbook and get your printout right. Level 1, lesson 7."
   hashtags: {fr: ["#Excel", "#ExcelAstuces", "#Apprendre", "#Bureautique", "#Tutoriel"],
              en: ["#Excel", "#ExcelTips", "#LearnExcel", "#Spreadsheet", "#Tutorial"]}
-- exercice: 2
-  titre: {fr: "8 ou 800 % ? Le piège du format Pourcentage", en: "8% or 800%? The Percentage format trap"}
-  legende:
-    fr: "Tu tapes 8 puis tu appliques le format Pourcentage : qu'affiche Excel ? Réponds avant la correction !"
-    en: "You type 8, then apply the Percentage format: what does Excel show? Answer before the solution!"
-  hashtags: {fr: ["#Excel", "#ExcelAstuces", "#Bureautique", "#Apprendre", "#Pourcentage"],
-             en: ["#Excel", "#ExcelTips", "#Spreadsheet", "#LearnExcel", "#Percentage"]}
-- exercice: 5
-  titre: {fr: "Le dollar qui sauve ta formule Excel", en: "The dollar sign that saves your Excel formula"}
-  legende:
-    fr: "Recopie de formule et référence absolue $F$1 : un exercice type examen corrigé pas à pas."
-    en: "Copying a formula and the absolute reference $F$1: an exam-style exercise solved step by step."
-  hashtags: {fr: ["#Excel", "#FormuleExcel", "#ReferenceAbsolue", "#Apprendre", "#Bureautique"],
-             en: ["#Excel", "#ExcelFormula", "#AbsoluteReference", "#LearnExcel", "#Spreadsheet"]}
-- exercice: 3
-  titre: {fr: "2 erreurs dans ce tableau Excel. Tu les vois ?", en: "2 mistakes in this Excel table. Can you spot them?"}
-  legende:
-    fr: "En-têtes en double, ligne vide au milieu : les deux défauts qui faussent tri et filtres."
-    en: "A duplicate header and an empty row: the two mistakes that break sorting and filtering."
-  hashtags: {fr: ["#Excel", "#ExcelAstuces", "#Tableau", "#Apprendre", "#Bureautique"],
-             en: ["#Excel", "#ExcelTips", "#DataCleaning", "#LearnExcel", "#Spreadsheet"]}
 - exercice: 1
   titre: {fr: "Combien de cellules dans B3:E8 ?", en: "How many cells are in B3:E8?"}
   legende:
@@ -84,3 +63,64 @@ shorts:
     en: "The classic trap when counting an Excel range: don't forget the first row!"
   hashtags: {fr: ["#Excel", "#ExcelDebutant", "#Apprendre", "#Bureautique", "#Astuce"],
              en: ["#Excel", "#ExcelForBeginners", "#LearnExcel", "#Spreadsheet", "#Tips"]}
+- exercice: 2
+  titre: {fr: "8 ou 800 % ? Le piège du format Pourcentage", en: "8% or 800%? The Percentage format trap"}
+  legende:
+    fr: "Tu tapes 8 puis tu appliques le format Pourcentage : qu'affiche Excel ? Réponds avant la correction !"
+    en: "You type 8, then apply the Percentage format: what does Excel show? Answer before the solution!"
+  hashtags: {fr: ["#Excel", "#ExcelAstuces", "#Bureautique", "#Apprendre", "#Pourcentage"],
+             en: ["#Excel", "#ExcelTips", "#Spreadsheet", "#LearnExcel", "#Percentage"]}
+- exercice: 3
+  titre: {fr: "2 erreurs dans ce tableau Excel. Tu les vois ?", en: "2 mistakes in this Excel table. Can you spot them?"}
+  legende:
+    fr: "En-têtes en double, ligne vide au milieu : les deux défauts qui faussent tri et filtres."
+    en: "A duplicate header and an empty row: the two mistakes that break sorting and filtering."
+  hashtags: {fr: ["#Excel", "#ExcelAstuces", "#Tableau", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#ExcelTips", "#DataCleaning", "#LearnExcel", "#Spreadsheet"]}
+- exercice: 4
+  titre:
+    fr: 'Ta première formule Excel : 6 × 2,50 €'
+    en: 'Your first Excel formula: 6 × €2.50'
+  legende:
+    fr: 'Quantité en B2, prix en C2 : quelle formule écrire en D2, et quel total obtiens-tu ? Réponds avant la correction !'
+    en: 'Quantity in B2, price in C2: which formula goes in D2, and what total do you get? Answer before the solution!'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#FormuleExcel'
+    - '#ExcelDebutant'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#ExcelFormula'
+    - '#ExcelForBeginners'
+    - '#LearnExcel'
+    - '#Spreadsheet'
+- exercice: 5
+  titre: {fr: "Le dollar qui sauve ta formule Excel", en: "The dollar sign that saves your Excel formula"}
+  legende:
+    fr: "Recopie de formule et référence absolue $F$1 : un exercice type examen corrigé pas à pas."
+    en: "Copying a formula and the absolute reference $F$1: an exam-style exercise solved step by step."
+  hashtags: {fr: ["#Excel", "#FormuleExcel", "#ReferenceAbsolue", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#ExcelFormula", "#AbsoluteReference", "#LearnExcel", "#Spreadsheet"]}
+- exercice: 6
+  titre:
+    fr: .xlsx ou .xlsm ? Ne perds pas ta macro
+    en: .xlsx or .xlsm? Don't lose your macro
+  legende:
+    fr: 'Deux feuilles, des formules et une macro : dans quel format enregistrer ? Exercice type examen corrigé.'
+    en: 'Two sheets, formulas and a macro: which format do you save in? An exam-style exercise, solved.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#ExcelAstuces'
+    - '#Macro'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#ExcelTips'
+    - '#Macro'
+    - '#LearnExcel'
+    - '#Spreadsheet'
