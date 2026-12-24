@@ -42,3 +42,61 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # COPIE SUR CLOUDFLARE PAGES (JG, 24/12/2026) : au Cameroun, les adresses github.io ne s'ouvraient pas (même solution
+  # que JG's Learning English et que le site Actu-Basics, PR 341 de ce dépôt-là). Même site, même construction, seconde
+  # adresse : https://<projet>.pages.dev (projet « actu-basics-excel » par défaut, variable CLOUDFLARE_PROJET pour en
+  # changer). L'adresse GitHub Pages reste en service : rien ne change pour les liens déjà publiés.
+  # Prérequis, une seule fois (JG) : secrets CLOUDFLARE_API_TOKEN (droit « Cloudflare Pages : Edit ») et
+  # CLOUDFLARE_ACCOUNT_ID dans ce dépôt. Sans eux, ce travail s'arrête proprement avec une note, sans échec.
+  cloudflare:
+    needs: deploy
+    if: always() && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Clés Cloudflare présentes ?
+        id: cles
+        env:
+          JETON: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          COMPTE: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$JETON" ] && [ -n "$COMPTE" ]; then
+            echo "ok=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice title=Cloudflare::Secrets CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_ID absents : copie Cloudflare non publiée"
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.cles.outputs.ok == '1'
+        with:
+          name: github-pages
+          path: _artefact
+      - name: Préparation pour Cloudflare
+        if: steps.cles.outputs.ok == '1'
+        run: |
+          mkdir -p _publication
+          tar -xf _artefact/artifact.tar -C _publication
+          # Cloudflare Pages refuse tout fichier de plus de 25 Mio.
+          find _publication -type f -size +24M -print -delete
+          # Les liens absolus vers l'adresse github.io du site deviennent relatifs à la racine, pour rester sur Cloudflare.
+          grep -rlZ --include='*.html' --include='*.js' --include='*.xml' --include='*.txt' 'https://johngab7.github.io/Actu-Basics-Excel/' _publication \
+            | xargs -0 -r sed -i 's#https://johngab7.github.io/Actu-Basics-Excel/#/#g'
+          grep -rlZ --include='*.html' --include='*.js' 'https://johngab7.github.io/Actu-Basics-Excel"' _publication \
+            | xargs -0 -r sed -i 's#https://johngab7.github.io/Actu-Basics-Excel"#/"#g'
+          n=$(find _publication -type f | wc -l)
+          echo "Fichiers : $n"
+          [ "$n" -lt 19500 ] || { echo "::error title=Cloudflare::$n fichiers, au-delà de la limite de 20 000"; exit 1; }
+      - uses: actions/setup-node@v4
+        if: steps.cles.outputs.ok == '1'
+        with:
+          node-version: "22"
+      - name: Publication sur Cloudflare Pages
+        if: steps.cles.outputs.ok == '1'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PROJET: ${{ vars.CLOUDFLARE_PROJET || 'actu-basics-excel' }}
+        run: |
+          # Crée le projet au premier passage ; ensuite la commande dit seulement qu'il existe déjà.
+          npx --yes wrangler@4 pages project create "$PROJET" --production-branch=master || true
+          npx --yes wrangler@4 pages deploy _publication --project-name="$PROJET" --branch=master --commit-dirty=true
