@@ -27,8 +27,8 @@ videos:
   - ex-01-correction
   - l1-retenir
   titre:
-    fr: 'RECHERCHEX : leçon complète + exercice corrigé'
-    en: 'XLOOKUP: full lesson + worked exercise'
+    fr: RECHERCHEX
+    en: XLOOKUP
   legende:
     fr: 'RECHERCHEX de A à Z : la définition, trois exemples, l''erreur #N/A, puis un exercice corrigé. Niveau 4, compétence 1.'
     en: 'XLOOKUP from A to Z: the definition, three examples, the #N/A mistake, then a worked exercise. Level 4, skill 1.'
@@ -58,8 +58,8 @@ videos:
   - ex-02-correction
   - l2-retenir
   titre:
-    fr: 'INDEX + EQUIV : leçon complète + exercice corrigé'
-    en: 'INDEX + MATCH: full lesson + worked exercise'
+    fr: INDEX + EQUIV
+    en: INDEX + MATCH
   legende:
     fr: 'EQUIV trouve la position, INDEX lit la valeur : trois exemples, l''oubli du 0, puis un exercice corrigé. Niveau 4, compétence
       2.'
@@ -90,8 +90,8 @@ videos:
   - ex-03-correction
   - l3-retenir
   titre:
-    fr: 'SOMME.SI.ENS et NB.SI.ENS : leçon + exercice corrigé'
-    en: 'SUMIFS and COUNTIFS: lesson + worked exercise'
+    fr: SOMME.SI.ENS et NB.SI.ENS
+    en: SUMIFS and COUNTIFS
   legende:
     fr: Additionner et compter avec plusieurs conditions, le piège des guillemets, puis un exercice corrigé. Niveau 4, compétence 3.
     en: Add up and count with several conditions, the quotes trap, then a worked exercise. Level 4, skill 3.
@@ -121,8 +121,8 @@ videos:
   - ex-04-correction
   - l4-retenir
   titre:
-    fr: 'GAUCHE, STXT, DROITE : leçon + exercice corrigé'
-    en: 'LEFT, MID, RIGHT: lesson + worked exercise'
+    fr: GAUCHE, STXT, DROITE
+    en: LEFT, MID, RIGHT
   legende:
     fr: Découper une référence, joindre des textes, convertir avec CNUM, puis un exercice corrigé. Niveau 4, compétence 4.
     en: Cut a reference apart, join text, convert with VALUE, then a worked exercise. Level 4, skill 4.
@@ -152,8 +152,8 @@ videos:
   - ex-05-correction
   - l5-retenir
   titre:
-    fr: 'Les dates dans Excel : leçon + exercice type examen'
-    en: 'Dates in Excel: lesson + exam-style exercise'
+    fr: Les dates dans Excel
+    en: Dates in Excel
   legende:
     fr: 'Une date est un nombre : calculer des durées, FIN.MOIS, puis le piège du 31 janvier en exercice corrigé. Niveau 4, compétence
       5.'
@@ -184,8 +184,8 @@ videos:
   - ex-06-correction
   - l6-retenir
   titre:
-    fr: 'FILTRE, TRIER, UNIQUE : leçon + exercice type examen'
-    en: 'FILTER, SORT, UNIQUE: lesson + exam-style exercise'
+    fr: FILTRE, TRIER, UNIQUE
+    en: FILTER, SORT, UNIQUE
   legende:
     fr: 'Des listes qui se mettent à jour seules, l''erreur #PROPAGATION!, puis un exercice type examen corrigé. Niveau 4, compétence
       6.'

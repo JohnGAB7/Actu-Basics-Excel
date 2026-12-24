@@ -32,8 +32,8 @@ videos:
   - ex-02-correction
   - l1-retenir
   titre:
-    fr: 'Trier et filtrer : leçon complète + 2 exercices corrigés'
-    en: 'Sort and filter: full lesson + 2 worked exercises'
+    fr: Trier et filtrer
+    en: Sort and filter
   legende:
     fr: Trier sans casser son tableau, filtrer, additionner juste avec SOUS.TOTAL, puis deux exercices corrigés. Niveau 3, compétence
       1.
@@ -62,8 +62,8 @@ videos:
   - l2-erreur
   - l2-retenir
   titre:
-    fr: 'Ctrl+T : les tableaux structurés, leçon complète'
-    en: 'Ctrl+T: structured tables, full lesson'
+    fr: 'Ctrl+T : les tableaux structurés'
+    en: 'Ctrl+T: structured tables'
   legende:
     fr: Créer un tableau structuré, le nommer, l'agrandir et écrire des formules qui le suivent. Niveau 3, compétence 2.
     en: Create a structured table, name it, extend it and write formulas that follow it. Level 3, skill 2.
@@ -93,8 +93,8 @@ videos:
   - ex-03-correction
   - l3-retenir
   titre:
-    fr: 'Mise en forme conditionnelle : leçon + exercice corrigé'
-    en: 'Conditional formatting: lesson + worked exercise'
+    fr: Mise en forme conditionnelle
+    en: Conditional formatting
   legende:
     fr: Colorer selon une règle, le piège de la frontière, colorer une ligne entière avec un $, puis un exercice corrigé. Niveau 3,
       compétence 3.
@@ -122,8 +122,8 @@ videos:
   - l4-erreur
   - l4-retenir
   titre:
-    fr: 'Validation des données : la leçon complète'
-    en: 'Data validation: the full lesson'
+    fr: La validation des données
+    en: Data validation
   legende:
     fr: Bloquer les erreurs de saisie, créer une liste déroulante et entourer les données non valides. Niveau 3, compétence 4.
     en: Block entry mistakes, create a drop-down list and circle invalid data. Level 3, skill 4.
@@ -153,8 +153,8 @@ videos:
   - ex-04-correction
   - l5-retenir
   titre:
-    fr: 'Choisir le bon graphique : leçon + exercice corrigé'
-    en: 'Choosing the right chart: lesson + worked exercise'
+    fr: Choisir le bon graphique
+    en: Choosing the right chart
   legende:
     fr: 'Colonnes, courbe ou secteurs : quel graphique pour quelle question, le graphique qui ment, puis un exercice corrigé. Niveau
       3, compétence 5.'
@@ -186,8 +186,8 @@ videos:
   - ex-06-correction
   - l6-retenir
   titre:
-    fr: 'Nettoyer ses données : leçon + 2 exercices type examen'
-    en: 'Cleaning data: lesson + 2 exam-style exercises'
+    fr: Nettoyer ses données
+    en: Cleaning data
   legende:
     fr: Doublons, espaces cachés, nombres stockés en texte, puis les deux exercices type examen du niveau, corrigés. Niveau 3, compétence
       6.
