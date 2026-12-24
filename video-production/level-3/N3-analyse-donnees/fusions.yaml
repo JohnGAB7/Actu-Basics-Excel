@@ -1,0 +1,207 @@
+# Vidéos fusionnées pour TikTok et Instagram, Niveau 3 (JG, 24/12/2026 : fusion dès le Niveau 2).
+# Une compétence = une vidéo : la carte de chapitre (une seule introduction), la leçon complète, le ou les exercices
+# corrigés de la même compétence, puis « À retenir » comme conclusion unique. Les projets restent dans la vidéo longue.
+# Jamais de logo ; « Actu-Basics » en petit ; carte de fin « lien dans la bio », aucune mention de YouTube (DEC-071).
+# Les exercices gardent l'ordre 1 à 6 d'une vidéo à l'autre (jamais de numéro sauté) : l'exercice 5 (règle par formule)
+# rejoint donc l'exercice 6 dans la dernière vidéo, comme exercices type examen.
+# Rendu : python3 ../../level-1/tools/fusion.py fr --config fusions.yaml --cours <dossier de la vidéo longue> --sortie <dossier>
+marque:
+  fr: Actu-Basics · Excel Niveau 3
+  en: Actu-Basics · Excel Level 3
+fin:
+  fr:
+    titre: Le cours complet du Niveau 3
+    lien: lien dans la bio
+  en:
+    titre: The full Level 3 course
+    lien: link in bio
+videos:
+- nom: competence-1-trier-filtrer
+  morceaux:
+  - chapitre-1
+  - l1-definition
+  - l1-intuition
+  - l1-exemple-1
+  - l1-exemple-2
+  - l1-exemple-3
+  - l1-piege
+  - l1-erreur
+  - ex-01-enonce
+  - ex-01-correction
+  - ex-02-enonce
+  - ex-02-correction
+  - l1-retenir
+  titre:
+    fr: 'Trier et filtrer : leçon complète + 2 exercices corrigés'
+    en: 'Sort and filter: full lesson + 2 worked exercises'
+  legende:
+    fr: Trier sans casser son tableau, filtrer, additionner juste avec SOUS.TOTAL, puis deux exercices corrigés. Niveau 3, compétence
+      1.
+    en: Sort without breaking your table, filter, add up correctly with SUBTOTAL, then two worked exercises. Level 3, skill 1.
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#TrierFiltrer'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#SortFilter'
+    - '#ExcelTips'
+    - '#LearnExcel'
+    - '#Spreadsheet'
+- nom: competence-2-tableaux
+  morceaux:
+  - chapitre-2
+  - l2-definition
+  - l2-intuition
+  - l2-exemple-1
+  - l2-exemple-2
+  - l2-exemple-3
+  - l2-erreur
+  - l2-retenir
+  titre:
+    fr: 'Ctrl+T : les tableaux structurés, leçon complète'
+    en: 'Ctrl+T: structured tables, full lesson'
+  legende:
+    fr: Créer un tableau structuré, le nommer, l'agrandir et écrire des formules qui le suivent. Niveau 3, compétence 2.
+    en: Create a structured table, name it, extend it and write formulas that follow it. Level 3, skill 2.
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#TableauStructure'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#ExcelTables'
+    - '#ExcelTips'
+    - '#LearnExcel'
+    - '#Spreadsheet'
+- nom: competence-3-mise-en-forme
+  morceaux:
+  - chapitre-3
+  - l3-definition
+  - l3-intuition
+  - l3-exemple-1
+  - l3-exemple-2
+  - l3-exemple-3
+  - l3-erreur
+  - ex-03-enonce
+  - ex-03-correction
+  - l3-retenir
+  titre:
+    fr: 'Mise en forme conditionnelle : leçon + exercice corrigé'
+    en: 'Conditional formatting: lesson + worked exercise'
+  legende:
+    fr: Colorer selon une règle, le piège de la frontière, colorer une ligne entière avec un $, puis un exercice corrigé. Niveau 3,
+      compétence 3.
+    en: Colour cells by rule, the boundary trap, colour a whole row with a $, then a worked exercise. Level 3, skill 3.
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#MiseEnFormeConditionnelle'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#ConditionalFormatting'
+    - '#ExcelTips'
+    - '#LearnExcel'
+    - '#Spreadsheet'
+- nom: competence-4-validation
+  morceaux:
+  - chapitre-4
+  - l4-definition
+  - l4-intuition
+  - l4-exemple-1
+  - l4-exemple-2
+  - l4-erreur
+  - l4-retenir
+  titre:
+    fr: 'Validation des données : la leçon complète'
+    en: 'Data validation: the full lesson'
+  legende:
+    fr: Bloquer les erreurs de saisie, créer une liste déroulante et entourer les données non valides. Niveau 3, compétence 4.
+    en: Block entry mistakes, create a drop-down list and circle invalid data. Level 3, skill 4.
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#ValidationDesDonnees'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#DataValidation'
+    - '#ExcelTips'
+    - '#LearnExcel'
+    - '#Spreadsheet'
+- nom: competence-5-graphiques
+  morceaux:
+  - chapitre-5
+  - l5-definition
+  - l5-intuition
+  - l5-exemple-1
+  - l5-exemple-2
+  - l5-exemple-3
+  - l5-erreur
+  - ex-04-enonce
+  - ex-04-correction
+  - l5-retenir
+  titre:
+    fr: 'Choisir le bon graphique : leçon + exercice corrigé'
+    en: 'Choosing the right chart: lesson + worked exercise'
+  legende:
+    fr: 'Colonnes, courbe ou secteurs : quel graphique pour quelle question, le graphique qui ment, puis un exercice corrigé. Niveau
+      3, compétence 5.'
+    en: 'Columns, line or pie: which chart for which question, the misleading chart, then a worked exercise. Level 3, skill 5.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#GraphiqueExcel'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#ExcelCharts'
+    - '#ExcelTips'
+    - '#LearnExcel'
+    - '#Spreadsheet'
+- nom: competence-6-nettoyer
+  morceaux:
+  - chapitre-6
+  - l6-definition
+  - l6-intuition
+  - l6-exemple-1
+  - l6-exemple-2
+  - l6-erreur
+  - ex-05-enonce
+  - ex-05-correction
+  - ex-06-enonce
+  - ex-06-correction
+  - l6-retenir
+  titre:
+    fr: 'Nettoyer ses données : leçon + 2 exercices type examen'
+    en: 'Cleaning data: lesson + 2 exam-style exercises'
+  legende:
+    fr: Doublons, espaces cachés, nombres stockés en texte, puis les deux exercices type examen du niveau, corrigés. Niveau 3, compétence
+      6.
+    en: Duplicates, hidden spaces, numbers stored as text, then the level's two exam-style exercises, worked. Level 3, skill 6.
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#NettoyerDonnees'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#DataCleaning'
+    - '#ExcelTips'
+    - '#LearnExcel'
+    - '#Spreadsheet'

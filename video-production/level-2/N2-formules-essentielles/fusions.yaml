@@ -1,0 +1,207 @@
+# Vidéos fusionnées pour TikTok et Instagram, Niveau 2 (JG, 24/12/2026 : « on doit appliquer ça dès les vidéos du niveau 2 »).
+# Une compétence = une vidéo de 4 à 6 min : la carte de chapitre (une seule introduction), la leçon complète,
+# l'exercice corrigé de la même compétence, puis « À retenir » comme conclusion unique.
+# Jamais de logo ; « Actu-Basics » en petit ; carte de fin « lien dans la bio », aucune mention de YouTube (DEC-071).
+# Rendu : python3 ../../level-1/tools/fusion.py fr --config fusions.yaml --cours <dossier de la vidéo longue> --sortie <dossier>
+marque:
+  fr: Actu-Basics · Excel Niveau 2
+  en: Actu-Basics · Excel Level 2
+fin:
+  fr:
+    titre: Le cours complet du Niveau 2
+    lien: lien dans la bio
+  en:
+    titre: The full Level 2 course
+    lien: link in bio
+videos:
+- nom: competence-1-calculs
+  morceaux:
+  - chapitre-1
+  - l1-definition
+  - l1-priorite
+  - l1-intuition
+  - l1-exemple-1
+  - l1-exemple-2
+  - l1-erreur
+  - l1-piege
+  - ex-01-enonce
+  - ex-01-correction
+  - l1-retenir
+  titre:
+    fr: 'Priorité des calculs : leçon complète + exercice corrigé'
+    en: 'Order of operations: full lesson + worked exercise'
+  legende:
+    fr: 'Pourquoi =-2^2 donne 4 : l''ordre des calculs d''Excel, deux exemples, le piège du signe moins, puis un exercice corrigé. Niveau
+      2, compétence 1.'
+    en: 'Why =-2^2 gives 4: Excel''s order of operations, two examples, the minus-sign trap, then a worked exercise. Level 2, skill
+      1.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#PrioriteDesCalculs'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#OrderOfOperations'
+    - '#ExcelTips'
+    - '#LearnExcel'
+    - '#Spreadsheet'
+- nom: competence-2-somme-moyenne
+  morceaux:
+  - chapitre-2
+  - l2-definition
+  - l2-intuition
+  - l2-exemple-1
+  - l2-exemple-2
+  - l2-erreur
+  - l2-piege
+  - ex-02-enonce
+  - ex-02-correction
+  - l2-retenir
+  titre:
+    fr: 'SOMME, MOYENNE, MIN, MAX : leçon + exercice corrigé'
+    en: 'SUM, AVERAGE, MIN, MAX: lesson + worked exercise'
+  legende:
+    fr: Les quatre fonctions de base, ce qu'elles font des cellules vides, puis un exercice corrigé. Niveau 2, compétence 2.
+    en: The four basic functions, what they do with empty cells, then a worked exercise. Level 2, skill 2.
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#SOMME'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#SUM'
+    - '#ExcelTips'
+    - '#LearnExcel'
+    - '#Spreadsheet'
+- nom: competence-3-nb-nbval
+  morceaux:
+  - chapitre-3
+  - l3-definition
+  - l3-intuition
+  - l3-exemple-1
+  - l3-exemple-2
+  - l3-erreur
+  - ex-03-enonce
+  - ex-03-correction
+  - l3-retenir
+  titre:
+    fr: NB ou NBVAL ? Leçon complète + exercice corrigé
+    en: COUNT or COUNTA? Full lesson + worked exercise
+  legende:
+    fr: 'Compter des nombres ou des cellules remplies : la différence, l''erreur fréquente, puis un exercice corrigé. Niveau 2, compétence
+      3.'
+    en: 'Count numbers or filled cells: the difference, the common mistake, then a worked exercise. Level 2, skill 3.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#NBVAL'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#COUNTA'
+    - '#ExcelTips'
+    - '#LearnExcel'
+    - '#Spreadsheet'
+- nom: competence-4-si-et-ou
+  morceaux:
+  - chapitre-4
+  - l4-definition
+  - l4-et-ou
+  - l4-intuition
+  - l4-exemple-1
+  - l4-exemple-2
+  - l4-exemple-3
+  - l4-erreur
+  - ex-04-enonce
+  - ex-04-correction
+  - l4-retenir
+  titre:
+    fr: 'SI, ET, OU : leçon complète + exercice corrigé'
+    en: 'IF, AND, OR: full lesson + worked exercise'
+  legende:
+    fr: Décider dans une cellule avec SI, combiner des conditions avec ET et OU, trois exemples, puis un exercice corrigé. Niveau 2,
+      compétence 4.
+    en: Decide in a cell with IF, combine conditions with AND and OR, three examples, then a worked exercise. Level 2, skill 4.
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#FonctionSI'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#IFfunction'
+    - '#ExcelTips'
+    - '#LearnExcel'
+    - '#Spreadsheet'
+- nom: competence-5-references-absolues
+  morceaux:
+  - chapitre-5
+  - l5-definition
+  - l5-intuition
+  - l5-exemple-1
+  - l5-erreur
+  - l5-exemple-2
+  - ex-05-enonce
+  - ex-05-correction
+  - l5-retenir
+  titre:
+    fr: 'Le $ dans Excel : leçon complète + exercice type examen'
+    en: 'The $ in Excel: full lesson + exam-style exercise'
+  legende:
+    fr: Références relatives, absolues et mixtes, l'erreur de recopie, puis un exercice type examen corrigé. Niveau 2, compétence 5.
+    en: Relative, absolute and mixed references, the fill-down mistake, then a worked exam-style exercise. Level 2, skill 5.
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#ReferenceAbsolue'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#AbsoluteReference'
+    - '#ExcelTips'
+    - '#LearnExcel'
+    - '#Spreadsheet'
+- nom: competence-6-erreurs
+  morceaux:
+  - chapitre-6
+  - l6-definition
+  - l6-intuition
+  - l6-exemple-1
+  - l6-exemple-2
+  - l6-exemple-3
+  - l6-erreur
+  - ex-06-enonce
+  - ex-06-correction
+  - l6-retenir
+  titre:
+    fr: '#DIV/0!, #NOM?, #VALEUR! : leçon + exercice type examen'
+    en: '#DIV/0!, #NAME?, #VALUE!: lesson + exam-style exercise'
+  legende:
+    fr: Reconnaître et corriger les erreurs courantes d'Excel, trois exemples, puis un exercice type examen corrigé. Niveau 2, compétence
+      6.
+    en: Recognize and fix Excel's common errors, three examples, then a worked exam-style exercise. Level 2, skill 6.
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#ErreursExcel'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#ExcelErrors'
+    - '#ExcelTips'
+    - '#LearnExcel'
+    - '#Spreadsheet'
