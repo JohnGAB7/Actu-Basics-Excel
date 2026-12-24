@@ -1,0 +1,48 @@
+1
+00:00:00,503 --> 00:00:02,497
+Passons au quatrième exercice.
+
+2
+00:00:03,287 --> 00:00:07,758
+La référence est HAB-2027-0058.
+
+3
+00:00:08,548 --> 00:00:11,071
+En B2, extrais le code produit.
+
+4
+00:00:11,861 --> 00:00:13,739
+En C2, extrais l'année.
+
+5
+00:00:14,529 --> 00:00:18,750
+En D2, extrais le numéro, sous la forme d'un vrai nombre.
+
+6
+00:00:19,540 --> 00:00:21,789
+Mets la vidéo en pause et cherche.
+
+7
+00:00:30,329 --> 00:00:32,326
+Voici maintenant la correction.
+
+8
+00:00:33,116 --> 00:00:40,980
+En B2, =GAUCHE(A2;3) donne HAB.
+
+9
+00:00:41,770 --> 00:00:46,970
+En C2, l'année commence à la position cinq, après trois lettres et un tiret.
+
+10
+00:00:47,760 --> 00:00:58,633
+On écrit =STXT(A2;5;4), qui donne deux mille vingt-sept.
+
+11
+00:00:59,423 --> 00:01:05,207
+En D2, DROITE donne le texte zéro zéro cinq huit, et CNUM le convertit en nombre,
+
+12
+00:01:05,247 --> 00:01:06,285
+cinquante-huit.
+

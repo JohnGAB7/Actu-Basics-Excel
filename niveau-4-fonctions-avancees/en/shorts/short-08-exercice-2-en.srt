@@ -1,0 +1,48 @@
+1
+00:00:00,501 --> 00:00:01,936
+Let's move to the second exercise.
+
+2
+00:00:02,726 --> 00:00:09,812
+In B6, we compute =MATCH("C07",A2:A4,0).
+
+3
+00:00:10,602 --> 00:00:18,946
+In B7, we compute =INDEX(C2:C4,B6), which uses the result of B6.
+
+4
+00:00:19,736 --> 00:00:21,377
+What does each formula return?
+
+5
+00:00:22,317 --> 00:00:23,866
+Pause the video and work it out.
+
+6
+00:00:30,406 --> 00:00:31,412
+Here is the solution.
+
+7
+00:00:32,202 --> 00:00:33,925
+MATCH goes down the list of codes.
+
+8
+00:00:34,715 --> 00:00:36,604
+C05 and C06 do not match.
+
+9
+00:00:37,394 --> 00:00:38,550
+C07 is the right one.
+
+10
+00:00:39,340 --> 00:00:42,673
+The code is in position three, so B6 equals three.
+
+11
+00:00:43,463 --> 00:00:46,223
+Then INDEX reads the third value of the region column.
+
+12
+00:00:47,013 --> 00:00:48,432
+Cell B7 shows North.
+

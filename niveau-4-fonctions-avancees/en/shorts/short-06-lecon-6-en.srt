@@ -1,0 +1,156 @@
+1
+00:00:00,500 --> 00:00:01,910
+Here is the definition first.
+
+2
+00:00:02,700 --> 00:00:05,688
+These three functions return a whole list, not a single value.
+
+3
+00:00:06,478 --> 00:00:09,189
+UNIQUE returns each value of a range only once.
+
+4
+00:00:09,979 --> 00:00:12,707
+FILTER returns the rows where a condition is true.
+
+5
+00:00:13,497 --> 00:00:17,411
+SORT orders a range, with one for ascending order and minus one for
+
+6
+00:00:17,451 --> 00:00:18,414
+descending order.
+
+7
+00:00:19,204 --> 00:00:22,954
+You type the formula in a single cell, and the result spills into the neighbouring
+
+8
+00:00:22,994 --> 00:00:23,231
+cells.
+
+9
+00:00:24,021 --> 00:00:28,584
+They exist in Microsoft 365 and Excel 2021.
+
+10
+00:00:29,924 --> 00:00:32,897
+In plain words, it is a report that rebuilds itself.
+
+11
+00:00:33,687 --> 00:00:36,200
+A single formula produces as many rows as needed.
+
+12
+00:00:36,990 --> 00:00:39,436
+Add a policy to the table, and the list grows by itself.
+
+13
+00:00:40,779 --> 00:00:42,082
+Let's move to the second example.
+
+14
+00:00:42,872 --> 00:00:44,487
+We want the list of Auto policies.
+
+15
+00:00:45,277 --> 00:00:47,191
+In D2, we type
+
+16
+00:00:47,231 --> 00:00:54,308
+=FILTER(Policies[Policy],Policies[Product]="Auto").
+
+17
+00:00:55,098 --> 00:00:57,747
+For each row, Excel tests whether the product is Auto.
+
+18
+00:00:58,537 --> 00:01:01,548
+It gets true, false, true, false, true, false.
+
+19
+00:01:02,338 --> 00:01:07,985
+FILTER returns the policies of the true rows, P-101, P-103 and P-105.
+
+20
+00:01:10,025 --> 00:01:12,861
+Here is the third example, two nested functions.
+
+21
+00:01:13,651 --> 00:01:16,062
+We want the Auto premiums, from highest to lowest.
+
+22
+00:01:16,852 --> 00:01:19,029
+In D2, we type
+
+23
+00:01:19,069 --> 00:01:29,005
+=SORT(FILTER(Policies[Premium],Policies[Product]="Auto"),1,-1).
+
+24
+00:01:29,795 --> 00:01:31,788
+Excel first computes the inner function.
+
+25
+00:01:32,578 --> 00:01:35,283
+FILTER gives twelve hundred, nine hundred and fifteen hundred.
+
+26
+00:01:36,073 --> 00:01:39,852
+Then SORT orders this list on its first column, with minus one for descending
+
+27
+00:01:39,892 --> 00:01:40,150
+order.
+
+28
+00:01:40,940 --> 00:01:44,611
+The result is fifteen hundred, twelve hundred, nine hundred.
+
+29
+00:01:46,651 --> 00:01:47,751
+Now for the common mistake.
+
+30
+00:01:48,541 --> 00:01:52,327
+The formula is right, and yet Excel shows #SPILL!
+
+31
+00:01:52,967 --> 00:01:57,749
+The result must spill from D2 to D4, but cell D3 is already taken by a text.
+
+32
+00:01:58,539 --> 00:02:00,593
+Excel refuses to overwrite your content.
+
+33
+00:02:01,383 --> 00:02:02,315
+The fix is simple.
+
+34
+00:02:03,105 --> 00:02:05,749
+We clear cell D3, and the list spills at once.
+
+35
+00:02:07,789 --> 00:02:08,908
+Let's sum up this lesson.
+
+36
+00:02:09,698 --> 00:02:13,882
+UNIQUE removes duplicates, FILTER keeps the rows that meet a condition, and SORT
+
+37
+00:02:13,922 --> 00:02:14,885
+puts them in order.
+
+38
+00:02:15,675 --> 00:02:18,819
+You can nest them, for example to sort the result of a filter.
+
+39
+00:02:19,609 --> 00:02:23,404
+And if Excel shows a spill error, free up the cells where the result must spill.
+

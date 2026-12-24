@@ -1,0 +1,36 @@
+1
+00:00:00,504 --> 00:00:02,754
+Commençons par le premier exercice.
+
+2
+00:00:03,544 --> 00:00:09,173
+En B6, écris la formule RECHERCHEX qui donne le nom du conseiller C06.
+
+3
+00:00:09,963 --> 00:00:14,087
+En B7, écris celle qui donne la région du conseiller C07.
+
+4
+00:00:14,877 --> 00:00:17,126
+Mets la vidéo en pause et cherche.
+
+5
+00:00:23,666 --> 00:00:25,663
+Voici maintenant la correction.
+
+6
+00:00:26,453 --> 00:00:38,389
+En B6, on écrit =RECHERCHEX(A6;A2:A4;B2:B4).
+
+7
+00:00:39,179 --> 00:00:43,929
+Le code C06 est sur la deuxième ligne de la liste, donc le nom est Farid.
+
+8
+00:00:44,719 --> 00:00:48,110
+En B7, seule la colonne à renvoyer change.
+
+9
+00:00:48,900 --> 00:01:02,538
+On écrit =RECHERCHEX(A7;A2:A4;C2:C4), et la région du code C07 est Nord.
+

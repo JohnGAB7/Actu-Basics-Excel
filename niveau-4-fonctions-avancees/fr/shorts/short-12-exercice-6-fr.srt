@@ -1,0 +1,60 @@
+1
+00:00:00,503 --> 00:00:03,650
+Voici le sixième exercice, de type examen.
+
+2
+00:00:04,440 --> 00:00:08,339
+En D2, on écrit
+
+3
+00:00:08,379 --> 00:00:23,043
+=TRIER(FILTRE(Contrats;Contrats[Produit]="Santé");3;-1).
+
+4
+00:00:23,833 --> 00:00:27,961
+Ici, le nom Contrats désigne tout le tableau, sans ses titres.
+
+5
+00:00:28,751 --> 00:00:31,447
+Quelles lignes apparaissent, et dans quel ordre ?
+
+6
+00:00:32,387 --> 00:00:36,162
+Et que se passe-t-il si la cellule E3 contient déjà une valeur ?
+
+7
+00:00:37,102 --> 00:00:39,351
+Mets la vidéo en pause et cherche.
+
+8
+00:00:49,891 --> 00:00:51,888
+Voici maintenant la correction.
+
+9
+00:00:52,678 --> 00:00:58,658
+FILTRE garde les deux lignes Santé, P-201 et P-203, avec leurs trois colonnes.
+
+10
+00:00:59,448 --> 00:01:03,855
+TRIER les range selon la troisième colonne, la prime, avec moins un pour
+
+11
+00:01:03,895 --> 00:01:05,090
+l'ordre décroissant.
+
+12
+00:01:05,880 --> 00:01:11,766
+P-203, à deux mille quatre cents euros, passe donc avant P-201, à mille huit
+
+13
+00:01:11,806 --> 00:01:12,234
+cents.
+
+14
+00:01:13,024 --> 00:01:17,328
+Le résultat occupe deux lignes et trois colonnes, de D2 à F3.
+
+15
+00:01:18,118 --> 00:01:23,318
+Si E3 contient déjà une valeur, Excel affiche une erreur de propagation en D2.
+

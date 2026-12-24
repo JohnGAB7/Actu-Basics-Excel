@@ -1,0 +1,387 @@
+### chapitres
+ch-01	0.00-2.36	Let's begin with the first chapter, X lookup.
+ch-01	2.76-5.47	This function fetches information from another table for you.
+ch-02	0.00-1.74	You can look up values with X lookup.
+ch-02	2.14-7.02	The second chapter is the index and match pair, which does the same job in every version of Excel.
+ch-03	0.00-1.24	You can find information.
+ch-03	1.64-6.01	The third chapter is about adding up and counting only the rows that meet several conditions.
+ch-04	0.00-1.14	Numbers are sorted out.
+ch-04	1.54-5.81	The fourth chapter covers text functions, to cut a reference apart or join names together.
+ch-05	0.00-2.16	After text, it is time for dates.
+ch-05	2.56-8.19	The fifth chapter shows how to compute a due date, a duration or an end of month without mistakes.
+ch-06	0.00-4.16	Here is the last chapter before the exercises, the dynamic functions.
+ch-06	4.56-7.77	A single formula returns a whole list, which updates by itself.
+
+### exercices
+ex-00-methode	0.00-1.67	Now it's time for the exercises.
+ex-00-methode	2.07-7.40	There are six of them, from simple to exam style, then a project that answers the question from the start.
+ex-00-methode	7.80-12.06	For each one, read the question, pause the video and work it out before you watch the solution.
+ex-01-enonce	0.00-1.58	Let's start with the first exercise.
+ex-01-enonce	1.98-6.81	In B six, write the X lookup formula that gives the name of advisor C six.
+ex-01-enonce	7.21-10.55	In B seven, write the one that gives the region of advisor C seven.
+ex-01-enonce	10.95-12.54	Pause the video and work it out.
+ex-01-correction	0.00-1.05	Here is the solution.
+ex-01-correction	1.45-8.77	In B six, we type equals X lookup open bracket, ay six, comma, ay two to ay four, comma, B two to B four, close bracket.
+ex-01-correction	9.17-12.48	Code C six is on the second row of the list, so the name is Farid.
+ex-01-correction	12.88-15.61	In B seven, only the return column changes.
+ex-01-correction	16.01-24.13	We type equals X lookup open bracket, ay seven, comma, ay two to ay four, comma, C two to C four, close bracket, and the region of code C seven is North.
+ex-02-enonce	0.00-1.48	Let's move to the second exercise.
+ex-02-enonce	1.88-9.00	In B six, we compute equals match open bracket, quote, C seven, quote, comma, ay two to ay four, comma, 0, close bracket.
+ex-02-enonce	9.40-17.79	In B seven, we compute equals index open bracket, C two to C four, comma, B six, close bracket, which uses the result of B six.
+ex-02-enonce	18.18-19.87	What does each formula return?
+ex-02-enonce	20.47-22.05	Pause the video and work it out.
+ex-02-correction	0.00-1.05	Here is the solution.
+ex-02-correction	1.45-3.21	match goes down the list of codes.
+ex-02-correction	3.61-5.54	C five and C six do not match.
+ex-02-correction	5.94-7.13	C seven is the right one.
+ex-02-correction	7.53-10.91	The code is in position three, so B six equals three.
+ex-02-correction	11.31-14.11	Then index reads the third value of the region column.
+ex-02-correction	14.51-15.97	Cell B seven shows North.
+ex-03-enonce	0.00-2.44	Here is the third exercise, on the Policies table.
+ex-03-enonce	2.84-5.36	In D two, compute the total Health premium.
+ex-03-enonce	5.75-7.80	In D four, count the Auto policies.
+ex-03-enonce	8.20-12.58	In D six, compute the total Auto premium of at least one thousand euros.
+ex-03-enonce	12.98-14.57	Pause the video and work it out.
+ex-03-correction	0.00-1.05	Here is the solution.
+ex-03-correction	1.45-8.59	In D two, the sum of the Health premiums gives eighteen hundred plus twenty-four hundred, which is four thousand two hundred euros.
+ex-03-correction	8.99-11.95	In D four, count ifs counts two Auto policies.
+ex-03-correction	12.35-15.14	In D six, we add the second condition on the premium.
+ex-03-correction	15.54-19.35	The seven hundred euro policy is dropped, and eleven hundred euros are left.
+ex-04-enonce	0.00-1.76	Let's move to the fourth exercise.
+ex-04-enonce	2.16-6.09	The reference is HOM-2027-0058.
+ex-04-enonce	6.49-9.11	In B two, extract the product code.
+ex-04-enonce	9.51-11.39	In C two, extract the year.
+ex-04-enonce	11.79-15.06	In D two, extract the number, as a real number.
+ex-04-enonce	15.46-17.05	Pause the video and work it out.
+ex-04-correction	0.00-1.05	Here is the solution.
+ex-04-correction	1.45-6.63	In B two, equals left open bracket, ay two, comma, 3, close bracket gives HOM.
+ex-04-correction	7.03-10.89	In C two, the year starts at position five, after three letters and a hyphen.
+ex-04-correction	11.29-16.87	We type equals mid open bracket, ay two, comma, 5, comma, 4, close bracket, which gives twenty twenty-seven.
+ex-04-correction	17.27-23.32	In D two, right gives the text zero zero five eight, and value converts it into a number, fifty-eight.
+ex-05-enonce	0.00-2.52	Here is the fifth exercise, exam style.
+ex-05-enonce	2.92-6.30	A policy starts on January thirty-first, twenty twenty-six.
+ex-05-enonce	6.70-22.65	Leo wants the date one month later, and types equals date open bracket, year open bracket, ay two, close bracket, comma, month open bracket, ay two, close bracket plus 1, comma, day open bracket, ay two, close bracket, close bracket.
+ex-05-enonce	23.05-24.43	Which date does he really get?
+ex-05-enonce	25.03-27.46	And which formula gives the last day of February?
+ex-05-enonce	28.06-29.65	Pause the video and work it out.
+ex-05-correction	0.00-1.05	Here is the solution.
+ex-05-correction	1.45-4.76	Leo's formula becomes date of twenty twenty-six, two, thirty-one.
+ex-05-correction	5.16-7.96	But February twenty twenty-six has only twenty-eight days.
+ex-05-correction	8.36-11.83	Excel overflows by three days, and returns March third.
+ex-05-correction	12.23-14.47	For the end of February, we use end of month.
+ex-05-correction	14.87-20.24	We type equals end of month open bracket, ay two, comma, 1, close bracket, which gives February twenty-eighth.
+ex-06-enonce	0.00-2.52	Here is the sixth exercise, exam style.
+ex-06-enonce	2.92-13.41	In D two, we type equals sort open bracket, filter open bracket, Policies, comma, Policies, column Product, equals quote, Health, quote, close bracket, comma, 3, comma, minus 1, close bracket.
+ex-06-enonce	13.81-17.68	Here, the name Policies means the whole table, without its headers.
+ex-06-enonce	18.08-20.26	Which rows appear, and in what order?
+ex-06-enonce	20.86-23.99	And what happens if cell E three already holds a value?
+ex-06-enonce	24.59-26.18	Pause the video and work it out.
+ex-06-correction	0.00-1.05	Here is the solution.
+ex-06-correction	1.45-6.46	filter keeps the two Health rows, P-201 and P-203, with their three columns.
+ex-06-correction	6.86-11.68	sort orders them by the third column, the premium, with minus one for descending order.
+ex-06-correction	12.08-17.53	So P-203, at twenty-four hundred euros, comes before P-201, at eighteen hundred.
+ex-06-correction	17.93-22.59	The result takes two rows and three columns, from D two to F three.
+ex-06-correction	22.99-26.95	If E three already holds a value, Excel shows a spill error in D two.
+ex-07-projet-enonce	0.00-3.41	Here, finally, is the Level 4 project, the question from the start.
+ex-07-projet-enonce	3.81-4.93	There are four steps.
+ex-07-projet-enonce	5.33-10.14	One, fill the Region column of the Policies table, with a single X lookup formula.
+ex-07-projet-enonce	10.54-14.72	Two, compute the total premium of the North, the South and the East with sum ifs.
+ex-07-projet-enonce	15.12-18.53	Three, check that the sum of the regions equals the total premium.
+ex-07-projet-enonce	18.93-21.62	Four, choose the chart that compares the regions.
+ex-07-projet-enonce	22.02-24.59	Pause the video, and do the whole project.
+ex-07-projet-correction	0.00-1.05	Here is the solution.
+ex-07-projet-correction	1.45-10.45	In D two, we type equals X lookup open bracket, this row's Code, comma, Advisors, column Code, comma, Advisors, column Region, close bracket.
+ex-07-projet-correction	10.85-15.61	The table fills the whole column, South, North, East, North, North, South.
+ex-07-projet-correction	16.01-22.60	For the North, sum ifs adds twenty-five hundred, sixteen hundred and fifteen hundred, which is five thousand six hundred euros.
+ex-07-projet-correction	23.00-27.70	In the same way, the South makes three thousand two hundred euros, and the East nine hundred.
+ex-07-projet-correction	28.10-32.33	The check gives nine thousand seven hundred euros, exactly the total premium.
+ex-08-projet-graphique	0.00-3.92	To compare three regions, we choose columns, which start from zero.
+ex-08-projet-graphique	4.32-5.97	The North clearly dominates.
+ex-08-projet-graphique	6.37-11.63	The total of the three columns is nine thousand seven hundred euros, the same as the sum of the premiums.
+ex-08-projet-graphique	12.03-17.52	So the answer to the question from the start is clear, and the North leads with five thousand six hundred euros.
+ex-90-resume	0.00-1.19	Let's sum up Level 4.
+ex-90-resume	1.59-6.48	To look up a value in another table, use X lookup, or index and match with the final zero.
+ex-90-resume	6.88-11.72	sum ifs and count ifs add up and count with conditions, with criteria in quotes.
+ex-90-resume	12.12-15.57	left, right and mid cut a text, and value converts it into a number.
+ex-90-resume	15.97-19.62	A date is a number of days, and end of month finds the end of the month.
+ex-90-resume	20.02-24.77	Finally, unique, filter and sort spill whole lists, as long as you leave them room.
+ex-91-action	0.00-3.19	If this video helped you, like it, share it and subscribe.
+ex-91-action	3.59-9.66	And tell me in the comments how many exercises you got right out of six, and which function will save you the most time!
+ex-92-suite	0.00-3.19	Next comes Level 5, automation and productivity.
+ex-92-suite	3.59-9.06	You will learn to summarise a table in a few clicks with PivotTables, then to automate a report that comes back every month.
+ex-93-merci	0.00-1.80	Thank you for following all of Level 4.
+ex-93-merci	2.20-5.62	Well done for your work, and see you very soon on Actu Basics!
+
+### lecon-1
+l1-definition	0.00-1.45	Here is the definition first.
+l1-definition	1.85-7.58	The X lookup function looks for a value in a column, then returns the information on the same row in another column.
+l1-definition	7.98-13.28	It takes three required arguments, the value to find, the column to search and the column to return.
+l1-definition	13.68-17.88	A fourth argument, which is optional, says what to show if the value is not found.
+l1-definition	18.28-20.03	By default, the match is exact.
+l1-definition	20.43-25.60	This function exists in recent versions, Microsoft 365 and Excel 2021.
+l1-intuition	0.00-3.07	In plain words, X lookup reads a directory for you.
+l1-intuition	3.47-6.23	You give it a code, and it finds the right row in the list.
+l1-intuition	6.63-9.56	Then it reads you the name or the region written on that same row.
+l1-exemple-1	0.00-1.24	Here is a first example.
+l1-exemple-1	1.64-5.34	In ay seven, we entered the code C three, and we want the advisor's name.
+l1-exemple-1	5.74-14.04	In B seven, we type equals X lookup open bracket, ay seven, comma, ay two to ay five, comma, B two to B five, close bracket.
+l1-exemple-1	14.44-17.63	Excel scans the code column, from ay two to ay five.
+l1-exemple-1	18.03-20.45	It finds C three on the third row of the list.
+l1-exemple-1	20.84-23.89	It then returns the name written on that row, in column B.
+l1-exemple-1	24.29-25.77	The result is Chloé.
+l1-exemple-2	0.00-1.34	Let's move to the second example.
+l1-exemple-2	1.74-7.11	The policies and the advisors are two structured tables, named Policies and Advisors.
+l1-exemple-2	7.51-9.57	In the Policies table, we add a Name column.
+l1-exemple-2	9.97-19.64	In C two, we type equals X lookup open bracket, this row's Code, comma, Advisors, column Code, comma, Advisors, column Name, close bracket.
+l1-exemple-2	20.04-22.62	Here, at sign Code means the code on the same row.
+l1-exemple-2	23.02-26.46	For the first policy, the code is C two, so the name is Bruno.
+l1-exemple-2	26.86-32.83	As in any structured table, Excel immediately fills the whole column, with no copying and no dollar signs.
+l1-exemple-3	0.00-1.41	Here is the third example.
+l1-exemple-3	1.81-4.94	We now look for the code C nine, which does not exist.
+l1-exemple-3	5.34-7.39	Excel then shows the #N/A error.
+l1-exemple-3	7.79-9.59	It means the value was not found.
+l1-exemple-3	9.99-12.55	For a clearer message, we add the fourth argument.
+l1-exemple-3	12.95-21.63	We then type equals X lookup open bracket, ay seven, comma, ay two to ay five, comma, B two to B five, comma, quote, Unknown, quote, close bracket.
+l1-exemple-3	22.03-24.03	This time, the cell simply shows Unknown.
+l1-erreur	0.00-1.14	Now for the common mistake.
+l1-erreur	1.54-5.47	The formula returns #N/A, even though the code C three is in the list.
+l1-erreur	5.87-7.10	The cause is invisible.
+l1-erreur	7.50-12.80	The code typed in ay seven ends with a space, and for Excel, it is no longer the same text.
+l1-erreur	13.20-14.84	The fix comes from Level 3.
+l1-erreur	15.24-20.69	We wrap ay seven in the trim function, which removes the extra space, and Excel finds Chloé.
+l1-retenir	0.00-1.16	Let's sum up this lesson.
+l1-retenir	1.56-6.89	X lookup finds the row of the value you look for, then returns the information from the column you ask for.
+l1-retenir	7.29-10.64	Add the fourth argument to show a message when the value is not found.
+l1-retenir	11.04-14.66	With structured tables, you need no dollar signs and no copying.
+l1-retenir	15.06-18.97	And if a value that exists still cannot be found, look for a hidden space.
+
+### lecon-2
+l2-definition	0.00-2.47	Here is the definition first, in two functions.
+l2-definition	2.87-6.58	The index function returns the value at a given position in a range.
+l2-definition	6.98-9.07	For example, the third value of the list.
+l2-definition	9.47-11.07	The match function does the opposite.
+l2-definition	11.47-13.70	It returns the position of a value in a range.
+l2-definition	14.10-16.83	Its third argument is zero for an exact match.
+l2-definition	17.23-21.76	Together, they look up values like X lookup, and they exist in every version of Excel.
+l2-intuition	0.00-2.11	In plain words, think of a cinema.
+l2-intuition	2.51-4.52	match finds your row number from your name.
+l2-intuition	4.92-8.90	Then index goes and sits in that row, and reads what is in the chosen column.
+l2-exemple-1	0.00-2.46	Here is a first example, with index alone.
+l2-exemple-1	2.86-9.18	In B seven, we type equals index open bracket, B two to B five, comma, 3, close bracket.
+l2-exemple-1	9.58-11.84	Excel counts the positions in the name column.
+l2-exemple-1	12.24-17.10	Awa is in position one, Bruno in position two, Chloé in position three.
+l2-exemple-1	17.50-18.86	So index returns Chloé.
+l2-exemple-2	0.00-2.25	Let's move to the second example, with match alone.
+l2-exemple-2	2.65-4.69	We want to know where the code C four is.
+l2-exemple-2	5.09-11.88	In B seven, we type equals match open bracket, quote, C four, quote, comma, ay two to ay five, comma, 0, close bracket.
+l2-exemple-2	12.28-14.10	Excel goes down the list of codes.
+l2-exemple-2	14.50-16.03	C one is not the one.
+l2-exemple-2	16.43-17.96	Neither are C two and C three.
+l2-exemple-2	18.36-19.81	C four is the right one.
+l2-exemple-2	20.21-23.45	The code is in fourth position, so match returns four.
+l2-exemple-2	23.86-27.32	Be careful, this is a position in the range, not a row number of the sheet.
+l2-exemple-3	0.00-2.45	Here is the third example, both functions together.
+l2-exemple-3	2.85-6.48	In ay seven, we have the code C four, and we want its region.
+l2-exemple-3	6.88-19.02	In B seven, we type equals index open bracket, C two to C five, comma, match open bracket, ay seven, comma, ay two to ay five, comma, 0, close bracket, close bracket.
+l2-exemple-3	19.42-21.45	Excel first computes the inner function.
+l2-exemple-3	21.85-24.21	match finds C four in position four.
+l2-exemple-3	24.61-27.30	Then index reads the fourth value of the region column.
+l2-exemple-3	27.70-28.82	The cell shows East.
+l2-erreur	0.00-1.14	Now for the common mistake.
+l2-erreur	1.54-3.21	We forget the zero at the end of match.
+l2-erreur	3.61-7.28	Without it, match does an approximate match, meant for a sorted list.
+l2-erreur	7.68-10.92	The result can be wrong, or give #N/A, as here.
+l2-erreur	11.32-12.19	The fix is simple.
+l2-erreur	12.59-16.28	Always add the zero as the third argument, and the lookup becomes exact again.
+l2-retenir	0.00-1.16	Let's sum up this lesson.
+l2-retenir	1.56-3.97	index returns the n-th value of a range.
+l2-retenir	4.37-8.70	match returns the position of a value, with the final zero for an exact match.
+l2-retenir	9.10-13.80	To look up values in every version of Excel, put match inside, and index around it.
+
+### lecon-3
+l3-definition	0.00-1.45	Here is the definition first.
+l3-definition	1.85-6.02	The sum ifs function adds up a range, but only on the rows that meet conditions.
+l3-definition	6.42-9.30	Its first argument is the range to add up.
+l3-definition	9.70-13.64	Then come pairs, a range to test, then the criterion to meet.
+l3-definition	14.04-17.17	The count ifs function counts the rows, with the same pairs.
+l3-definition	17.57-20.07	A row is kept only if all the conditions are true.
+l3-definition	20.46-22.20	Each criterion is written in quotes.
+l3-intuition	0.00-2.82	In plain words, each condition works like a sieve.
+l3-intuition	3.22-5.36	Only the rows that pass every sieve are kept.
+l3-intuition	5.76-7.72	Then Excel adds them up or counts them.
+l3-exemple-1	0.00-1.24	Here is a first example.
+l3-exemple-1	1.64-4.12	We want the total premium of the Auto policies.
+l3-exemple-1	4.52-13.25	In D two, we type equals sum ifs open bracket, Policies, column Premium, comma, Policies, column Product, comma, quote, Auto, quote, close bracket.
+l3-exemple-1	13.65-16.17	Excel spots the rows whose product is Auto.
+l3-exemple-1	16.57-17.49	There are three of them.
+l3-exemple-1	17.89-21.78	It adds up their premiums, twelve hundred plus nine hundred plus fifteen hundred.
+l3-exemple-1	22.18-24.66	The cell shows three thousand six hundred euros.
+l3-exemple-2	0.00-1.34	Let's move to the second example.
+l3-exemple-2	1.74-3.42	How many Auto policies are there?
+l3-exemple-2	4.02-11.73	In D five, we type equals count ifs open bracket, Policies, column Product, comma, quote, Auto, quote, close bracket.
+l3-exemple-2	12.13-15.68	There is no range to add up, Excel only counts the rows that are kept.
+l3-exemple-2	16.08-17.00	There are three of them.
+l3-exemple-2	17.40-23.39	As a bonus, we get the average Auto premium, three thousand six hundred divided by three, which is twelve hundred euros.
+l3-exemple-3	0.00-2.66	Here is the third example, with two conditions.
+l3-exemple-3	3.06-6.22	We want the Auto premiums of at least one thousand euros.
+l3-exemple-3	6.62-23.95	In D eight, we type equals sum ifs open bracket, Policies, column Premium, comma, Policies, column Product, comma, quote, Auto, quote, comma, Policies, column Premium, comma, quote, greater than or equal to 1000, quote, close bracket.
+l3-exemple-3	24.35-26.59	The first sieve keeps the three Auto policies.
+l3-exemple-3	26.99-30.62	The second sieve drops the nine hundred euro policy, below the threshold.
+l3-exemple-3	31.02-35.73	What is left is twelve hundred plus fifteen hundred, which is two thousand seven hundred euros.
+l3-erreur	0.00-1.14	Now for the common mistake.
+l3-erreur	1.54-5.33	We type the criterion greater than or equal to one thousand without quotes.
+l3-erreur	5.72-8.90	Excel then rejects the formula and shows an error message.
+l3-erreur	9.30-13.02	The fix is to wrap the criterion in quotes, operator included.
+l3-erreur	13.41-16.95	Remember that in these functions, a criterion is always a text in quotes.
+l3-retenir	0.00-1.16	Let's sum up this lesson.
+l3-retenir	1.56-3.75	sum ifs adds up, count ifs counts.
+l3-retenir	4.15-8.74	For sum ifs, the range to add up comes first, then the pairs of range and criterion.
+l3-retenir	9.14-11.63	A row is kept only if all the conditions are true.
+l3-retenir	12.03-15.27	And each criterion is written in quotes, operator included.
+
+### lecon-4
+l4-definition	0.00-2.46	Here is the definition first, in four tools.
+l4-definition	2.86-6.37	left returns the first characters of a text, and right the last ones.
+l4-definition	6.76-10.59	mid extracts characters from the middle, starting at a given position.
+l4-definition	10.99-15.69	len gives the length of a text, counting every character, spaces and hyphens included.
+l4-definition	16.09-19.33	Finally, the ampersand symbol joins texts end to end.
+l4-intuition	0.00-2.69	In plain words, these are scissors and glue.
+l4-intuition	3.09-5.96	Each character sits in a numbered box, from left to right.
+l4-intuition	6.36-8.94	You say where to cut, and Excel cuts for you.
+l4-exemple-1	0.00-5.80	Here is a first example, on the reference AUT-2026-0142.
+l4-exemple-1	6.20-11.27	In B two, we type equals left open bracket, ay two, comma, 3, close bracket.
+l4-exemple-1	11.67-15.54	Excel keeps the first three characters, A, U, T.
+l4-exemple-1	15.94-24.17	In C two, we type equals right open bracket, ay two, comma, 4, close bracket, which keeps the last four, zero one four two.
+l4-exemple-1	24.57-30.39	In D two, equals len open bracket, ay two, close bracket counts the characters.
+l4-exemple-1	30.79-34.53	Three letters, a hyphen, four digits, a hyphen and four digits.
+l4-exemple-1	34.93-36.57	That makes thirteen characters.
+l4-exemple-2	0.00-3.07	Let's move to the second example, the year hidden in the middle.
+l4-exemple-2	3.47-4.68	We number the characters.
+l4-exemple-2	5.08-11.07	A is at one, U at two, T at three, the hyphen at four, and the year starts at five.
+l4-exemple-2	11.47-17.34	In B two, we type equals mid open bracket, ay two, comma, 5, comma, 4, close bracket.
+l4-exemple-2	17.74-22.22	Excel starts at position five and takes four characters, two zero two six.
+l4-exemple-2	22.62-25.09	We copy it down, and each policy gets its year.
+l4-exemple-3	0.00-2.34	Here is the third example, joining text.
+l4-exemple-3	2.74-5.67	We want a label with the first name, a hyphen, then the code.
+l4-exemple-3	6.07-11.50	In C two, we type equals ay two ampersand quote, hyphen, quote ampersand B two.
+l4-exemple-3	11.90-14.01	The ampersand joins the pieces in order.
+l4-exemple-3	14.41-19.38	The first name, then the hyphen written in quotes, because it is fixed text, then the code.
+l4-exemple-3	19.77-23.32	We get Awa-C one, and by copying down, Bruno-C two.
+l4-erreur	0.00-1.14	Now for the common mistake.
+l4-erreur	1.54-4.64	We add up the extracted numbers, and the sum is zero.
+l4-erreur	5.04-9.79	The reason is that left, right and mid always return text, even when you see digits.
+l4-erreur	10.19-11.96	And the sum function ignores text.
+l4-erreur	12.36-16.07	The fix is the value function, which converts a text into a number.
+l4-erreur	16.47-22.21	So we type equals value open bracket, right open bracket, ay two, comma, 4, close bracket, close bracket.
+l4-erreur	22.61-28.60	This time, the sum gives one hundred forty-two plus eighty-seven plus nineteen, which is two hundred forty-eight.
+l4-retenir	0.00-1.16	Let's sum up this lesson.
+l4-retenir	1.56-5.18	left, right and mid cut, len measures, and the ampersand joins.
+l4-retenir	5.58-8.90	Count positions character by character, hyphens included.
+l4-retenir	9.30-11.22	The result of a cut is always text.
+l4-retenir	11.62-13.88	To turn it into a number, use value.
+
+### lecon-5
+l5-definition	0.00-1.45	Here is the definition first.
+l5-definition	1.85-4.97	For Excel, a date is a whole number, its serial number.
+l5-definition	5.37-9.21	January first, nineteen hundred is one, and each day adds one.
+l5-definition	9.61-12.96	The date function builds a date from a year, a month and a day.
+l5-definition	13.36-15.93	The year, month and day functions split a date.
+l5-definition	16.33-18.56	end of month returns the last day of a month.
+l5-definition	18.96-23.38	Finally, today returns today's date, updated each time the file opens.
+l5-intuition	0.00-3.34	In plain words, picture a calendar where each day has a number.
+l5-intuition	3.74-6.94	Adding thirty to a date gives the date thirty days later.
+l5-intuition	7.34-10.50	And subtracting two dates gives the number of days between them.
+l5-exemple-1	0.00-1.24	Here is a first example.
+l5-exemple-1	1.64-5.59	In ay two, we have the date January first, twenty twenty-six.
+l5-exemple-1	5.99-8.83	In B two, we copy this date in the General format.
+l5-exemple-1	9.23-13.27	Excel shows forty-six thousand twenty-three, its serial number.
+l5-exemple-1	13.67-17.40	In C two, we add thirty days with equals ay two plus 30.
+l5-exemple-1	17.80-24.32	Excel computes forty-six thousand fifty-three, and shows it as a date, January thirty-first, twenty twenty-six.
+l5-exemple-2	0.00-1.34	Let's move to the second example.
+l5-exemple-2	1.74-6.11	A policy starts on March fifteenth, twenty twenty-six, and we want its anniversary date.
+l5-exemple-2	6.51-18.59	In B two, we type equals date open bracket, year open bracket, ay two, close bracket plus 1, comma, month open bracket, ay two, close bracket, comma, day open bracket, ay two, close bracket, close bracket.
+l5-exemple-2	18.99-22.82	Excel splits the date, year twenty twenty-six, month three, day fifteen.
+l5-exemple-2	23.22-27.92	It adds one to the year, then rebuilds the date, March fifteenth, twenty twenty-seven.
+l5-exemple-2	28.32-30.57	In C two, we subtract the two dates.
+l5-exemple-2	30.97-32.92	The policy covers three hundred sixty-five days.
+l5-exemple-3	0.00-1.41	Here is the third example.
+l5-exemple-3	1.81-4.00	The premium is due on the last day of the month.
+l5-exemple-3	4.40-10.05	In B two, we type equals end of month open bracket, ay two, comma, 0, close bracket.
+l5-exemple-3	10.45-15.27	The second argument is zero, so we stay in March, and Excel returns March thirty-first.
+l5-exemple-3	15.67-17.52	With one, we move forward one month.
+l5-exemple-3	17.92-22.51	end of month then returns April thirtieth, because April has only thirty days.
+l5-exemple-3	22.91-24.76	Excel knows the calendar for you.
+l5-erreur	0.00-1.14	Now for the common mistake.
+l5-erreur	1.54-4.40	We add thirty days, and Excel shows hash value
+l5-erreur	4.80-7.02	Look at the date, it is aligned left.
+l5-erreur	7.42-10.41	It was typed with dots, and Excel reads it as text.
+l5-erreur	10.81-15.52	The fix is to type the date with slashes, three slash fifteen slash twenty twenty-six.
+l5-erreur	15.92-19.36	The date then aligns right, and the calculation gives April fourteenth.
+l5-retenir	0.00-1.16	Let's sum up this lesson.
+l5-retenir	1.56-5.00	A date is a number of days, so you can add to it and subtract it.
+l5-retenir	5.41-8.36	date builds a date, year, month and day split it.
+l5-retenir	8.76-11.49	end of month gives the last day of the month, without mistakes.
+l5-retenir	11.89-15.50	And a date aligned left is text, to be typed again correctly.
+
+### lecon-6
+l6-definition	0.00-1.45	Here is the definition first.
+l6-definition	1.85-4.88	These three functions return a whole list, not a single value.
+l6-definition	5.28-8.03	unique returns each value of a range only once.
+l6-definition	8.43-11.20	filter returns the rows where a condition is true.
+l6-definition	11.60-16.55	sort orders a range, with one for ascending order and minus one for descending order.
+l6-definition	16.95-21.02	You type the formula in a single cell, and the result spills into the neighbouring cells.
+l6-definition	21.42-26.02	They exist in Microsoft 365 and Excel 2021.
+l6-intuition	0.00-3.01	In plain words, it is a report that rebuilds itself.
+l6-intuition	3.41-5.97	A single formula produces as many rows as needed.
+l6-intuition	6.37-8.85	Add a policy to the table, and the list grows by itself.
+l6-exemple-1	0.00-1.24	Here is a first example.
+l6-exemple-1	1.64-4.22	We want the list of products sold, without duplicates.
+l6-exemple-1	4.62-10.09	In D two, we type equals unique open bracket, Policies, column Product, close bracket.
+l6-exemple-1	10.48-13.48	Excel reads the Product column, with its six rows.
+l6-exemple-1	13.88-18.13	It keeps the first appearance of each product, and spills the result over three cells.
+l6-exemple-1	18.53-19.91	Auto, Health and Home.
+l6-exemple-2	0.00-1.34	Let's move to the second example.
+l6-exemple-2	1.74-3.40	We want the list of Auto policies.
+l6-exemple-2	3.80-12.87	In D two, we type equals filter open bracket, Policies, column Policy, comma, Policies, column Product, equals quote, Auto, quote, close bracket.
+l6-exemple-2	13.27-15.96	For each row, Excel tests whether the product is Auto.
+l6-exemple-2	16.36-19.41	It gets true, false, true, false, true, false.
+l6-exemple-2	19.81-25.50	filter returns the policies of the true rows, P-101, P-103 and P-105.
+l6-exemple-3	0.00-2.88	Here is the third example, two nested functions.
+l6-exemple-3	3.28-5.73	We want the Auto premiums, from highest to lowest.
+l6-exemple-3	6.13-18.32	In D two, we type equals sort open bracket, filter open bracket, Policies, column Premium, comma, Policies, column Product, equals quote, Auto, quote, close bracket, comma, 1, comma, minus 1, close bracket.
+l6-exemple-3	18.72-20.75	Excel first computes the inner function.
+l6-exemple-3	21.15-23.90	filter gives twelve hundred, nine hundred and fifteen hundred.
+l6-exemple-3	24.30-28.41	Then sort orders this list on its first column, with minus one for descending order.
+l6-exemple-3	28.82-32.53	The result is fifteen hundred, twelve hundred, nine hundred.
+l6-erreur	0.00-1.14	Now for the common mistake.
+l6-erreur	1.54-5.37	The formula is right, and yet Excel shows #SPILL!
+l6-erreur	5.77-10.59	The result must spill from D two to D four, but cell D three is already taken by a text.
+l6-erreur	10.99-13.08	Excel refuses to overwrite your content.
+l6-erreur	13.48-14.45	The fix is simple.
+l6-erreur	14.85-17.54	We clear cell D three, and the list spills at once.
+l6-retenir	0.00-1.16	Let's sum up this lesson.
+l6-retenir	1.56-6.79	unique removes duplicates, filter keeps the rows that meet a condition, and sort puts them in order.
+l6-retenir	7.19-10.37	You can nest them, for example to sort the result of a filter.
+l6-retenir	10.77-14.61	And if Excel shows a spill error, free up the cells where the result must spill.
+
+### ouverture
+n4-01-accueil	0.00-2.35	Hello and welcome to Actu Basics!
+n4-01-accueil	2.75-6.99	In this video, you will follow all of Excel Level 4, the advanced functions.
+n4-01-accueil	7.39-15.03	There are six lessons, then six fully solved exercises, and finally a project that matches two tables to build a checked summary.
+n4-02-accroche	0.00-1.35	Let's start with an exam question.
+n4-02-accroche	1.75-2.82	You have two tables.
+n4-02-accroche	3.22-7.07	The first one lists the policies, with the code of the advisor who sold each one.
+n4-02-accroche	7.46-10.94	The second one gives, for each code, the advisor's name and region.
+n4-02-accroche	11.34-15.28	What is the total premium of the North region, without copying anything by hand?
+n4-02-accroche	15.88-17.08	Keep your answer in mind.
+n4-02-accroche	17.48-20.38	By the end of the video, you will compute it with two formulas.
+n4-03-programme	0.00-1.13	Here is the plan of the video.
+n4-03-programme	1.53-6.49	First, you will learn to look up a value in another table, with X lookup, then with index and match.
+n4-03-programme	6.89-12.77	Next come sums and counts with several conditions, text functions, date functions, and finally dynamic functions.
+n4-03-programme	13.17-17.24	The examples follow the policies of Actu Basics Insurance, a fictional company.
+n4-03-programme	17.64-20.76	The chapters are in the description, so go at your own pace.
+n4-04-prerequis	0.00-2.61	Before we start, a word about versions.
+n4-04-prerequis	3.01-9.88	Recent functions, like X lookup and the dynamic functions, need Microsoft 365 or Excel 2021.
+n4-04-prerequis	10.28-13.18	The other functions of this level work in every version.
+n4-04-prerequis	13.58-17.10	And in English Excel, arguments are separated by a comma.
+

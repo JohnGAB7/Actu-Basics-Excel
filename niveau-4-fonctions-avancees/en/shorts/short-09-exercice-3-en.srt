@@ -1,0 +1,44 @@
+1
+00:00:00,502 --> 00:00:02,900
+Here is the third exercise, on the Policies table.
+
+2
+00:00:03,690 --> 00:00:06,167
+In D2, compute the total Health premium.
+
+3
+00:00:06,957 --> 00:00:08,960
+In D4, count the Auto policies.
+
+4
+00:00:09,750 --> 00:00:14,091
+In D6, compute the total Auto premium of at least one thousand euros.
+
+5
+00:00:14,881 --> 00:00:16,430
+Pause the video and work it out.
+
+6
+00:00:24,970 --> 00:00:25,976
+Here is the solution.
+
+7
+00:00:26,766 --> 00:00:31,059
+In D2, the sum of the Health premiums gives eighteen hundred plus twenty-four
+
+8
+00:00:31,099 --> 00:00:33,872
+hundred, which is four thousand two hundred euros.
+
+9
+00:00:34,662 --> 00:00:37,584
+In D4, COUNTIFS counts two Auto policies.
+
+10
+00:00:38,374 --> 00:00:41,125
+In D6, we add the second condition on the premium.
+
+11
+00:00:41,915 --> 00:00:45,682
+The seven hundred euro policy is dropped, and eleven hundred euros are left.
+

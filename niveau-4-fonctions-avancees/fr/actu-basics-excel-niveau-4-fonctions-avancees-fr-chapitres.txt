@@ -1,0 +1,15 @@
+0:00 Introduction et question d'examen
+1:52 1. RECHERCHEX
+5:51 2. INDEX et EQUIV
+9:27 3. SOMME.SI.ENS et NB.SI.ENS
+13:04 4. Les fonctions de texte
+16:54 5. Les fonctions de dates
+20:35 6. FILTRE, TRIER et UNIQUE
+24:20 Exercices résolus
+25:46 Exercice 2
+26:50 Exercice 3
+27:44 Exercice 4
+28:52 Exercice 5
+30:12 Exercice 6
+31:37 Projet du Niveau 4
+33:26 Résumé, défi et suite

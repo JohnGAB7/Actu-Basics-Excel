@@ -1,0 +1,44 @@
+1
+00:00:00,499 --> 00:00:04,087
+Voici le troisième exercice, sur le tableau Contrats.
+
+2
+00:00:04,877 --> 00:00:08,014
+En D2, calcule le total des primes Santé.
+
+3
+00:00:08,804 --> 00:00:11,407
+En D4, compte les contrats Auto.
+
+4
+00:00:12,197 --> 00:00:16,321
+En D6, calcule le total des primes Auto d'au moins mille euros.
+
+5
+00:00:17,111 --> 00:00:19,360
+Mets la vidéo en pause et cherche.
+
+6
+00:00:27,900 --> 00:00:29,897
+Voici maintenant la correction.
+
+7
+00:00:30,687 --> 00:00:35,205
+En D2, la somme des primes Santé donne mille huit cents plus deux mille quatre
+
+8
+00:00:35,245 --> 00:00:37,660
+cents, soit quatre mille deux cents euros.
+
+9
+00:00:38,450 --> 00:00:42,048
+En D4, NB.SI.ENS compte deux contrats Auto.
+
+10
+00:00:42,838 --> 00:00:46,438
+En D6, on ajoute la deuxième condition sur la prime.
+
+11
+00:00:47,228 --> 00:00:51,533
+Le contrat à sept cents euros est écarté, et il reste mille cent euros.
+

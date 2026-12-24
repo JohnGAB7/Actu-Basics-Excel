@@ -1,0 +1,48 @@
+1
+00:00:00,498 --> 00:00:02,399
+Passons au deuxième exercice.
+
+2
+00:00:03,189 --> 00:00:15,400
+En B6, on calcule =EQUIV("C07";A2:A4;0).
+
+3
+00:00:16,190 --> 00:00:28,303
+En B7, on calcule =INDEX(C2:C4;B6), qui utilise le résultat de B6.
+
+4
+00:00:29,093 --> 00:00:30,735
+Que renvoie chaque formule ?
+
+5
+00:00:31,675 --> 00:00:33,924
+Mets la vidéo en pause et cherche.
+
+6
+00:00:40,464 --> 00:00:42,461
+Voici maintenant la correction.
+
+7
+00:00:43,251 --> 00:00:45,246
+EQUIV descend la liste des codes.
+
+8
+00:00:46,036 --> 00:00:48,211
+C05 et C06 ne conviennent pas.
+
+9
+00:00:49,001 --> 00:00:50,538
+C07, c'est le bon.
+
+10
+00:00:51,328 --> 00:00:55,007
+Le code est en position trois, donc B6 vaut trois.
+
+11
+00:00:55,797 --> 00:00:59,841
+Ensuite, INDEX lit la troisième valeur de la colonne des régions.
+
+12
+00:01:00,631 --> 00:01:02,789
+La cellule B7 affiche Nord.
+

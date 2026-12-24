@@ -1,0 +1,15 @@
+0:00 Introduction and exam question
+1:34 1. XLOOKUP
+4:43 2. INDEX and MATCH
+7:33 3. SUMIFS and COUNTIFS
+10:31 4. Text functions
+13:38 5. Date functions
+16:44 6. FILTER, SORT and UNIQUE
+19:42 Worked exercises
+20:49 Exercise 2
+21:39 Exercise 3
+22:27 Exercise 4
+23:21 Exercise 5
+24:28 Exercise 6
+25:37 Level 4 project
+27:13 Summary, challenge and what's next

@@ -1,0 +1,148 @@
+1
+00:00:00,500 --> 00:00:01,910
+Here is the definition first.
+
+2
+00:00:02,700 --> 00:00:05,784
+For Excel, a date is a whole number, its serial number.
+
+3
+00:00:06,574 --> 00:00:10,371
+January first, nineteen hundred is one, and each day adds one.
+
+4
+00:00:11,161 --> 00:00:14,473
+The DATE function builds a date from a year, a month and a day.
+
+5
+00:00:15,263 --> 00:00:17,789
+The YEAR, MONTH and DAY functions split a date.
+
+6
+00:00:18,579 --> 00:00:20,772
+EOMONTH returns the last day of a month.
+
+7
+00:00:21,562 --> 00:00:25,939
+Finally, TODAY returns today's date, updated each time the file opens.
+
+8
+00:00:27,279 --> 00:00:30,576
+In plain words, picture a calendar where each day has a number.
+
+9
+00:00:31,366 --> 00:00:34,531
+Adding thirty to a date gives the date thirty days later.
+
+10
+00:00:35,321 --> 00:00:38,442
+And subtracting two dates gives the number of days between them.
+
+11
+00:00:39,782 --> 00:00:40,986
+Here is a first example.
+
+12
+00:00:41,776 --> 00:00:45,682
+In A2, we have the date January first, twenty twenty-six.
+
+13
+00:00:46,472 --> 00:00:49,273
+In B2, we copy this date in the General format.
+
+14
+00:00:50,063 --> 00:00:54,063
+Excel shows forty-six thousand twenty-three, its serial number.
+
+15
+00:00:54,853 --> 00:00:58,541
+In C2, we add thirty days with =A2+30.
+
+16
+00:00:59,331 --> 00:01:03,437
+Excel computes forty-six thousand fifty-three, and shows it as a date,
+
+17
+00:01:03,477 --> 00:01:05,806
+January thirty-first, twenty twenty-six.
+
+18
+00:01:07,845 --> 00:01:09,213
+Here is the third example.
+
+19
+00:01:10,003 --> 00:01:12,158
+The premium is due on the last day of the month.
+
+20
+00:01:12,948 --> 00:01:18,557
+In B2, we type =EOMONTH(A2,0).
+
+21
+00:01:19,347 --> 00:01:23,398
+The second argument is zero, so we stay in March, and Excel returns March
+
+22
+00:01:23,438 --> 00:01:24,127
+thirty-first.
+
+23
+00:01:24,917 --> 00:01:26,728
+With one, we move forward one month.
+
+24
+00:01:27,518 --> 00:01:32,065
+EOMONTH then returns April thirtieth, because April has only thirty days.
+
+25
+00:01:32,855 --> 00:01:34,661
+Excel knows the calendar for you.
+
+26
+00:01:36,701 --> 00:01:37,801
+Now for the common mistake.
+
+27
+00:01:38,591 --> 00:01:41,408
+We add thirty days, and Excel shows #VALUE!
+
+28
+00:01:42,048 --> 00:01:44,230
+Look at the date, it is aligned left.
+
+29
+00:01:45,020 --> 00:01:47,971
+It was typed with dots, and Excel reads it as text.
+
+30
+00:01:48,761 --> 00:01:52,821
+The fix is to type the date with slashes, three slash fifteen slash twenty
+
+31
+00:01:52,861 --> 00:01:53,431
+twenty-six.
+
+32
+00:01:54,221 --> 00:01:57,615
+The date then aligns right, and the calculation gives April fourteenth.
+
+33
+00:01:59,655 --> 00:02:00,774
+Let's sum up this lesson.
+
+34
+00:02:01,564 --> 00:02:04,970
+A date is a number of days, so you can add to it and subtract it.
+
+35
+00:02:05,760 --> 00:02:08,671
+DATE builds a date, YEAR, MONTH and DAY split it.
+
+36
+00:02:09,461 --> 00:02:12,152
+EOMONTH gives the last day of the month, without mistakes.
+
+37
+00:02:12,942 --> 00:02:16,515
+And a date aligned left is text, to be typed again correctly.
+

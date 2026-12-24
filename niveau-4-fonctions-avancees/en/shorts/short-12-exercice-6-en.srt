@@ -1,0 +1,56 @@
+1
+00:00:00,496 --> 00:00:02,980
+Here is the sixth exercise, exam style.
+
+2
+00:00:03,770 --> 00:00:05,828
+In D2, we type
+
+3
+00:00:05,868 --> 00:00:14,220
+=SORT(FILTER(Policies,Policies[Product]="Health"),3,-1).
+
+4
+00:00:15,010 --> 00:00:18,837
+Here, the name Policies means the whole table, without its headers.
+
+5
+00:00:19,627 --> 00:00:21,762
+Which rows appear, and in what order?
+
+6
+00:00:22,702 --> 00:00:25,796
+And what happens if cell E3 already holds a value?
+
+7
+00:00:26,736 --> 00:00:28,285
+Pause the video and work it out.
+
+8
+00:00:38,825 --> 00:00:39,831
+Here is the solution.
+
+9
+00:00:40,621 --> 00:00:45,598
+FILTER keeps the two Health rows, P-201 and P-203, with their three columns.
+
+10
+00:00:46,388 --> 00:00:50,828
+SORT orders them by the third column, the premium, with minus one for descending
+
+11
+00:00:50,868 --> 00:00:51,164
+order.
+
+12
+00:00:51,954 --> 00:00:57,369
+So P-203, at twenty-four hundred euros, comes before P-201, at eighteen hundred.
+
+13
+00:00:58,159 --> 00:01:02,776
+The result takes two rows and three columns, from D2 to F3.
+
+14
+00:01:03,566 --> 00:01:07,480
+If E3 already holds a value, Excel shows a spill error in D2.
+

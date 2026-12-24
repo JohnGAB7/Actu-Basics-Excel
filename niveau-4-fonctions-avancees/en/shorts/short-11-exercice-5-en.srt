@@ -1,0 +1,48 @@
+1
+00:00:00,504 --> 00:00:02,986
+Here is the fifth exercise, exam style.
+
+2
+00:00:03,776 --> 00:00:07,114
+A policy starts on January thirty-first, twenty twenty-six.
+
+3
+00:00:07,904 --> 00:00:23,815
+Leo wants the date one month later, and types =DATE(YEAR(A2),MONTH(A2)+1,DAY(A2)).
+
+4
+00:00:24,605 --> 00:00:25,946
+Which date does he really get?
+
+5
+00:00:26,886 --> 00:00:29,273
+And which formula gives the last day of February?
+
+6
+00:00:30,213 --> 00:00:31,762
+Pause the video and work it out.
+
+7
+00:00:42,302 --> 00:00:43,308
+Here is the solution.
+
+8
+00:00:44,098 --> 00:00:47,370
+Leo's formula becomes DATE of twenty twenty-six, two, thirty-one.
+
+9
+00:00:48,160 --> 00:00:50,922
+But February twenty twenty-six has only twenty-eight days.
+
+10
+00:00:51,712 --> 00:00:55,142
+Excel overflows by three days, and returns March third.
+
+11
+00:00:55,932 --> 00:00:58,136
+For the end of February, we use EOMONTH.
+
+12
+00:00:58,926 --> 00:01:04,256
+We type =EOMONTH(A2,1), which gives February twenty-eighth.
+

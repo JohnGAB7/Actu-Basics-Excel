@@ -1,0 +1,148 @@
+1
+00:00:00,500 --> 00:00:02,922
+Here is the definition first, in four tools.
+
+2
+00:00:03,712 --> 00:00:07,175
+LEFT returns the first characters of a text, and RIGHT the last ones.
+
+3
+00:00:07,965 --> 00:00:11,753
+MID extracts characters from the middle, starting at a given position.
+
+4
+00:00:12,543 --> 00:00:16,701
+LEN gives the length of a text, counting every character, spaces and hyphens
+
+5
+00:00:16,741 --> 00:00:17,198
+included.
+
+6
+00:00:17,988 --> 00:00:21,193
+Finally, the ampersand symbol joins texts end to end.
+
+7
+00:00:22,533 --> 00:00:25,180
+In plain words, these are scissors and glue.
+
+8
+00:00:25,970 --> 00:00:28,805
+Each character sits in a numbered box, from left to right.
+
+9
+00:00:29,595 --> 00:00:32,135
+You say where to cut, and Excel cuts for you.
+
+10
+00:00:33,475 --> 00:00:39,231
+Here is a first example, on the reference AUT-2026-0142.
+
+11
+00:00:40,021 --> 00:00:45,053
+In B2, we type =LEFT(A2,3).
+
+12
+00:00:45,843 --> 00:00:49,670
+Excel keeps the first three characters, A, U, T.
+
+13
+00:00:50,460 --> 00:00:58,657
+In C2, we type =RIGHT(A2,4), which keeps the last four, zero one four two.
+
+14
+00:00:59,447 --> 00:01:05,226
+In D2, =LEN(A2) counts the characters.
+
+15
+00:01:06,016 --> 00:01:09,711
+Three letters, a hyphen, four digits, a hyphen and four digits.
+
+16
+00:01:10,501 --> 00:01:12,106
+That makes thirteen characters.
+
+17
+00:01:14,146 --> 00:01:17,173
+Let's move to the second example, the year hidden in the middle.
+
+18
+00:01:17,963 --> 00:01:19,138
+We number the characters.
+
+19
+00:01:19,928 --> 00:01:25,510
+A is at one, U at two, T at three, the hyphen at four, and the year starts at
+
+20
+00:01:25,550 --> 00:01:25,875
+five.
+
+21
+00:01:26,665 --> 00:01:32,496
+In B2, we type =MID(A2,5,4).
+
+22
+00:01:33,286 --> 00:01:37,722
+Excel starts at position five and takes four characters, two zero two six.
+
+23
+00:01:38,512 --> 00:01:40,943
+We copy it down, and each policy gets its year.
+
+24
+00:01:42,975 --> 00:01:44,075
+Now for the common mistake.
+
+25
+00:01:44,865 --> 00:01:47,927
+We add up the extracted numbers, and the sum is zero.
+
+26
+00:01:48,717 --> 00:01:53,028
+The reason is that LEFT, RIGHT and MID always return text, even when you see
+
+27
+00:01:53,068 --> 00:01:53,429
+digits.
+
+28
+00:01:54,219 --> 00:01:55,945
+And the SUM function ignores text.
+
+29
+00:01:56,735 --> 00:02:00,402
+The fix is the VALUE function, which converts a text into a number.
+
+30
+00:02:01,192 --> 00:02:06,901
+So we type =VALUE(RIGHT(A2,4)).
+
+31
+00:02:07,691 --> 00:02:11,870
+This time, the sum gives one hundred forty-two plus eighty-seven plus nineteen,
+
+32
+00:02:11,910 --> 00:02:13,632
+which is two hundred forty-eight.
+
+33
+00:02:15,672 --> 00:02:16,791
+Let's sum up this lesson.
+
+34
+00:02:17,581 --> 00:02:21,162
+LEFT, RIGHT and MID cut, LEN measures, and the ampersand joins.
+
+35
+00:02:21,952 --> 00:02:25,229
+Count positions character by character, hyphens included.
+
+36
+00:02:26,019 --> 00:02:27,899
+The result of a cut is always text.
+
+37
+00:02:28,689 --> 00:02:30,911
+To turn it into a number, use VALUE.
+

@@ -1,0 +1,2003 @@
+1
+00:00:10,667 --> 00:00:13,364
+Bonjour et bienvenue sur Actu-Basics !
+
+2
+00:00:14,004 --> 00:00:19,015
+Dans cette vidéo, tu suis tout le Niveau
+4 d'Excel, les fonctions avancées.
+
+3
+00:00:19,805 --> 00:00:24,327
+Il y a six leçons, puis six exercices
+entièrement corrigés, et enfin un projet
+
+4
+00:00:24,367 --> 00:00:28,012
+qui rapproche deux tables pour
+produire une synthèse contrôlée.
+
+5
+00:00:29,352 --> 00:00:31,522
+Commençons par une question d'examen.
+
+6
+00:00:32,312 --> 00:00:33,239
+Tu as deux tables.
+
+7
+00:00:34,029 --> 00:00:38,605
+La première liste les contrats, avec
+le code du conseiller qui les a vendus.
+
+8
+00:00:39,395 --> 00:00:44,227
+La seconde donne, pour chaque code,
+le nom du conseiller et sa région.
+
+9
+00:00:45,017 --> 00:00:49,327
+Quel est le total des primes de la région
+Nord, sans rien recopier à la main ?
+
+10
+00:00:50,267 --> 00:00:51,992
+Garde ta réponse en tête.
+
+11
+00:00:52,782 --> 00:00:56,556
+À la fin de la vidéo, tu sauras
+le calculer en deux formules.
+
+12
+00:00:58,296 --> 00:01:00,189
+Voici le programme de la vidéo.
+
+13
+00:01:00,979 --> 00:01:05,239
+Tu apprendras d'abord à chercher une
+valeur dans une autre table, avec
+
+14
+00:01:05,279 --> 00:01:07,512
+RECHERCHEX, puis avec INDEX et EQUIV.
+
+15
+00:01:08,302 --> 00:01:12,637
+Viendront ensuite les sommes et les
+comptages à plusieurs conditions, les
+
+16
+00:01:12,677 --> 00:01:17,311
+fonctions de texte, les fonctions de
+dates, et enfin les fonctions dynamiques.
+
+17
+00:01:18,101 --> 00:01:22,779
+Les exemples suivent les contrats
+d'Actu-Basics Assurance, une entreprise
+
+18
+00:01:22,819 --> 00:01:23,296
+fictive.
+
+19
+00:01:24,086 --> 00:01:28,661
+Les chapitres sont dans la
+description, alors avance à ton rythme.
+
+20
+00:01:30,201 --> 00:01:33,080
+Avant de commencer, un
+mot sur les versions.
+
+21
+00:01:33,870 --> 00:01:39,796
+Les fonctions récentes, comme RECHERCHEX
+et les fonctions dynamiques, demandent
+
+22
+00:01:39,836 --> 00:01:41,911
+Microsoft 365 ou Excel 2021.
+
+23
+00:01:42,701 --> 00:01:46,029
+Les autres fonctions de ce niveau
+marchent dans toutes les versions.
+
+24
+00:01:46,819 --> 00:01:51,215
+Et dans Excel en français, les arguments
+sont séparés par un point-virgule.
+
+25
+00:01:53,443 --> 00:01:57,031
+Commençons par le premier
+chapitre, RECHERCHEX.
+
+26
+00:01:57,821 --> 00:02:01,947
+Cette fonction va chercher une information
+dans une autre table, à ta place.
+
+27
+00:02:03,483 --> 00:02:05,395
+Voici d'abord la définition.
+
+28
+00:02:06,185 --> 00:02:10,287
+La fonction RECHERCHEX cherche une
+valeur dans une colonne, puis renvoie
+
+29
+00:02:10,327 --> 00:02:13,854
+l'information placée sur la même
+ligne dans une autre colonne.
+
+30
+00:02:14,644 --> 00:02:19,775
+Elle prend trois arguments obligatoires,
+la valeur cherchée, la colonne où chercher
+
+31
+00:02:19,815 --> 00:02:21,333
+et la colonne à renvoyer.
+
+32
+00:02:22,123 --> 00:02:26,769
+Un quatrième argument, facultatif,
+dit quoi afficher si la valeur est
+
+33
+00:02:26,809 --> 00:02:27,584
+introuvable.
+
+34
+00:02:28,374 --> 00:02:31,338
+Par défaut, la correspondance est exacte.
+
+35
+00:02:32,128 --> 00:02:38,476
+Cette fonction existe dans les versions
+récentes, Microsoft 365 et Excel 2021.
+
+36
+00:02:39,816 --> 00:02:43,751
+En clair, RECHERCHEX consulte
+un annuaire à ta place.
+
+37
+00:02:44,541 --> 00:02:48,218
+Tu lui donnes un code, il trouve
+la bonne ligne dans la liste.
+
+38
+00:02:49,008 --> 00:02:52,873
+Puis il te lit le nom ou la région
+écrits sur cette même ligne.
+
+39
+00:02:54,213 --> 00:02:55,928
+Voici un premier exemple.
+
+40
+00:02:56,718 --> 00:03:01,382
+En A7, on a saisi le code C03,
+et on veut le nom du conseiller.
+
+41
+00:03:02,172 --> 00:03:14,205
+En B7, on écrit
+=RECHERCHEX(A7;A2:A5;B2:B5).
+
+42
+00:03:14,995 --> 00:03:18,854
+Excel parcourt la colonne
+des codes, de A2 à A5.
+
+43
+00:03:19,644 --> 00:03:22,611
+Il trouve C03 sur la
+troisième ligne de la liste.
+
+44
+00:03:23,401 --> 00:03:27,425
+Il renvoie alors le nom écrit sur
+cette ligne, dans la colonne B.
+
+45
+00:03:28,215 --> 00:03:29,593
+Le résultat est Chloé.
+
+46
+00:03:31,633 --> 00:03:33,347
+Passons au deuxième exemple.
+
+47
+00:03:34,137 --> 00:03:38,650
+Les contrats et les conseillers sont deux
+tableaux structurés, nommés Contrats et
+
+48
+00:03:38,690 --> 00:03:39,324
+Conseillers.
+
+49
+00:03:40,114 --> 00:03:43,251
+Dans le tableau Contrats,
+on ajoute une colonne Nom.
+
+50
+00:03:44,041 --> 00:03:46,834
+En C2, on écrit
+
+51
+00:03:46,874 --> 00:03:57,412
+=RECHERCHEX([@Code];Conseillers[Code];Conseillers[Nom]).
+
+52
+00:03:58,202 --> 00:04:01,801
+Ici, arobase Code désigne
+le code de la même ligne.
+
+53
+00:04:02,591 --> 00:04:06,805
+Pour le premier contrat, le code
+est C02, donc le nom est Bruno.
+
+54
+00:04:07,595 --> 00:04:12,793
+Comme dans tout tableau structuré, Excel
+remplit aussitôt la colonne entière, sans
+
+55
+00:04:12,833 --> 00:04:13,943
+recopie ni dollar.
+
+56
+00:04:15,983 --> 00:04:17,785
+Voici le troisième exemple.
+
+57
+00:04:18,575 --> 00:04:21,901
+On cherche maintenant le
+code C09, qui n'existe pas.
+
+58
+00:04:22,691 --> 00:04:26,093
+Excel affiche alors l'erreur #N/A.
+
+59
+00:04:26,883 --> 00:04:29,915
+Elle signifie que la valeur
+cherchée n'a pas été trouvée.
+
+60
+00:04:30,705 --> 00:04:34,477
+Pour un message plus clair, on
+ajoute le quatrième argument.
+
+61
+00:04:35,267 --> 00:04:49,970
+On écrit alors
+=RECHERCHEX(A7;A2:A5;B2:B5;"Inconnu").
+
+62
+00:04:50,760 --> 00:04:53,645
+Cette fois, la cellule
+affiche simplement Inconnu.
+
+63
+00:04:55,685 --> 00:04:57,843
+Voici maintenant l'erreur fréquente.
+
+64
+00:04:58,633 --> 00:05:04,091
+La formule renvoie #N/A, alors que le
+code C03 existe bien dans la liste.
+
+65
+00:05:04,881 --> 00:05:06,521
+La cause est invisible.
+
+66
+00:05:07,311 --> 00:05:12,623
+Le code saisi en A7 se termine par un
+espace, et pour Excel, ce n'est plus le
+
+67
+00:05:12,663 --> 00:05:13,388
+même texte.
+
+68
+00:05:14,178 --> 00:05:16,259
+La correction vient du Niveau 3.
+
+69
+00:05:17,049 --> 00:05:22,378
+On entoure A7 de la fonction SUPPRESPACE,
+qui retire l'espace en trop, et Excel
+
+70
+00:05:22,418 --> 00:05:23,398
+retrouve Chloé.
+
+71
+00:05:25,438 --> 00:05:27,869
+Retenons l'essentiel de cette leçon.
+
+72
+00:05:28,659 --> 00:05:33,475
+RECHERCHEX trouve la ligne de la valeur
+cherchée, puis renvoie l'information de la
+
+73
+00:05:33,515 --> 00:05:34,482
+colonne demandée.
+
+74
+00:05:35,272 --> 00:05:40,471
+Ajoute le quatrième argument pour afficher
+un message si la valeur est introuvable.
+
+75
+00:05:41,261 --> 00:05:45,643
+Avec des tableaux structurés, tu n'as
+besoin ni de dollar ni de recopie.
+
+76
+00:05:46,433 --> 00:05:50,562
+Et si une valeur présente reste
+introuvable, cherche un espace caché.
+
+77
+00:05:52,925 --> 00:05:55,000
+Tu sais chercher avec RECHERCHEX.
+
+78
+00:05:55,790 --> 00:06:00,966
+Deuxième chapitre, le duo INDEX et EQUIV,
+qui fait le même travail dans toutes les
+
+79
+00:06:01,006 --> 00:06:02,047
+versions d'Excel.
+
+80
+00:06:03,591 --> 00:06:07,009
+Voici d'abord la définition,
+en deux fonctions.
+
+81
+00:06:07,799 --> 00:06:12,451
+La fonction INDEX renvoie la valeur placée
+à une position donnée dans une plage.
+
+82
+00:06:13,241 --> 00:06:16,287
+Par exemple, la troisième
+valeur de la liste.
+
+83
+00:06:17,077 --> 00:06:19,243
+La fonction EQUIV fait l'inverse.
+
+84
+00:06:20,033 --> 00:06:22,902
+Elle renvoie la position
+d'une valeur dans une plage.
+
+85
+00:06:23,692 --> 00:06:27,098
+Son troisième argument vaut zéro
+pour une correspondance exacte.
+
+86
+00:06:27,888 --> 00:06:32,395
+Ensemble, elles cherchent comme
+RECHERCHEX, et elles existent dans toutes
+
+87
+00:06:32,435 --> 00:06:33,703
+les versions d'Excel.
+
+88
+00:06:35,043 --> 00:06:37,746
+En clair, pense à une salle de cinéma.
+
+89
+00:06:38,536 --> 00:06:41,405
+EQUIV trouve ton numéro de
+rang à partir de ton nom.
+
+90
+00:06:42,195 --> 00:06:46,851
+Puis INDEX va s'asseoir à ce rang, et lit
+ce qui s'y trouve dans la colonne choisie.
+
+91
+00:06:48,191 --> 00:06:51,611
+Voici un premier exemple,
+avec INDEX seule.
+
+92
+00:06:52,401 --> 00:07:01,139
+En B7, on écrit =INDEX(B2:B5;3).
+
+93
+00:07:01,929 --> 00:07:04,722
+Excel compte les positions
+dans la colonne des noms.
+
+94
+00:07:05,512 --> 00:07:10,795
+Awa est en position un, Bruno en
+position deux, Chloé en position trois.
+
+95
+00:07:11,585 --> 00:07:13,320
+INDEX renvoie donc Chloé.
+
+96
+00:07:15,360 --> 00:07:18,858
+Passons au deuxième
+exemple, avec EQUIV seule.
+
+97
+00:07:19,648 --> 00:07:22,078
+On veut savoir où se trouve le code C04.
+
+98
+00:07:22,868 --> 00:07:35,348
+En B7, on écrit =EQUIV("C04";A2:A5;0).
+
+99
+00:07:36,138 --> 00:07:38,222
+Excel descend la liste des codes.
+
+100
+00:07:39,012 --> 00:07:40,475
+C01, ce n'est pas lui.
+
+101
+00:07:41,265 --> 00:07:42,908
+C02 et C03 non plus.
+
+102
+00:07:43,698 --> 00:07:44,974
+C04, c'est le bon.
+
+103
+00:07:45,764 --> 00:07:50,060
+Le code est en quatrième position,
+donc EQUIV renvoie quatre.
+
+104
+00:07:50,850 --> 00:07:55,282
+Attention, c'est une position dans la
+plage, pas un numéro de ligne de la
+
+105
+00:07:55,322 --> 00:07:55,772
+feuille.
+
+106
+00:07:57,812 --> 00:08:01,412
+Voici le troisième exemple,
+les deux fonctions ensemble.
+
+107
+00:08:02,202 --> 00:08:06,240
+En A7, on a le code C04,
+et on veut sa région.
+
+108
+00:08:07,030 --> 00:08:24,302
+En B7, on écrit
+=INDEX(C2:C5;EQUIV(A7;A2:A5;0)).
+
+109
+00:08:25,092 --> 00:08:28,059
+Excel calcule d'abord la
+fonction de l'intérieur.
+
+110
+00:08:28,849 --> 00:08:31,362
+EQUIV trouve C04 en position quatre.
+
+111
+00:08:32,152 --> 00:08:36,278
+Ensuite, INDEX lit la quatrième
+valeur de la colonne des régions.
+
+112
+00:08:37,068 --> 00:08:38,876
+La cellule affiche Est.
+
+113
+00:08:40,916 --> 00:08:43,172
+Voici maintenant l'erreur fréquente.
+
+114
+00:08:43,962 --> 00:08:46,045
+On oublie le zéro à la fin d'EQUIV.
+
+115
+00:08:46,835 --> 00:08:51,769
+Sans lui, EQUIV fait une recherche
+approchée, prévue pour une liste triée.
+
+116
+00:08:52,559 --> 00:08:57,840
+Le résultat peut être faux,
+ou donner #N/A, comme ici.
+
+117
+00:08:58,630 --> 00:09:00,255
+La correction est simple.
+
+118
+00:09:01,045 --> 00:09:05,558
+On ajoute toujours le zéro comme troisième
+argument, et la recherche redevient
+
+119
+00:09:05,598 --> 00:09:05,967
+exacte.
+
+120
+00:09:08,007 --> 00:09:10,267
+Retenons l'essentiel de cette leçon.
+
+121
+00:09:11,057 --> 00:09:13,837
+INDEX renvoie la n-ième
+valeur d'une plage.
+
+122
+00:09:14,627 --> 00:09:19,544
+EQUIV renvoie la position d'une valeur,
+avec le zéro final pour une recherche
+
+123
+00:09:19,584 --> 00:09:19,995
+exacte.
+
+124
+00:09:20,785 --> 00:09:25,930
+Pour chercher dans toutes les versions
+d'Excel, on place EQUIV à l'intérieur, et
+
+125
+00:09:25,970 --> 00:09:26,772
+INDEX autour.
+
+126
+00:09:29,129 --> 00:09:31,110
+Tu sais retrouver une information.
+
+127
+00:09:31,900 --> 00:09:35,986
+Troisième chapitre, additionner et compter
+seulement les lignes qui respectent
+
+128
+00:09:36,026 --> 00:09:37,097
+plusieurs conditions.
+
+129
+00:09:38,633 --> 00:09:40,545
+Voici d'abord la définition.
+
+130
+00:09:41,335 --> 00:09:46,122
+La fonction SOMME.SI.ENS additionne une
+plage, mais seulement sur les lignes qui
+
+131
+00:09:46,162 --> 00:09:47,691
+respectent des conditions.
+
+132
+00:09:48,481 --> 00:09:51,084
+Son premier argument est
+la plage à additionner.
+
+133
+00:09:51,874 --> 00:09:56,716
+Viennent ensuite des paires, une plage
+à tester, puis le critère à respecter.
+
+134
+00:09:57,506 --> 00:10:02,063
+La fonction NB.SI.ENS compte les
+lignes, avec les mêmes paires.
+
+135
+00:10:02,853 --> 00:10:06,361
+Une ligne n'est retenue que si
+toutes les conditions sont vraies.
+
+136
+00:10:07,151 --> 00:10:09,059
+Chaque critère s'écrit entre guillemets.
+
+137
+00:10:10,399 --> 00:10:13,536
+En clair, chaque condition
+agit comme un tamis.
+
+138
+00:10:14,326 --> 00:10:16,859
+Seules les lignes qui passent
+tous les tamis sont gardées.
+
+139
+00:10:17,649 --> 00:10:20,705
+Ensuite, Excel les
+additionne ou les compte.
+
+140
+00:10:22,045 --> 00:10:23,760
+Voici un premier exemple.
+
+141
+00:10:24,550 --> 00:10:27,135
+On veut le total des
+primes des contrats Auto.
+
+142
+00:10:27,925 --> 00:10:30,903
+En D2, on écrit
+
+143
+00:10:30,943 --> 00:10:42,171
+=SOMME.SI.ENS(Contrats[Prime];Contrats[Produit];"Auto").
+
+144
+00:10:42,961 --> 00:10:45,753
+Excel repère les lignes
+dont le produit est Auto.
+
+145
+00:10:46,543 --> 00:10:47,476
+Il y en a trois.
+
+146
+00:10:48,266 --> 00:10:52,172
+Il additionne leurs primes, mille deux
+cents plus neuf cents plus mille cinq
+
+147
+00:10:52,212 --> 00:10:52,484
+cents.
+
+148
+00:10:53,274 --> 00:10:55,860
+La cellule affiche trois
+mille six cents euros.
+
+149
+00:10:57,900 --> 00:10:59,614
+Passons au deuxième exemple.
+
+150
+00:11:00,404 --> 00:11:02,490
+Combien y a-t-il de contrats Auto ?
+
+151
+00:11:03,430 --> 00:11:14,225
+En D5, on écrit
+=NB.SI.ENS(Contrats[Produit];"Auto").
+
+152
+00:11:15,015 --> 00:11:19,233
+Il n'y a pas de plage à additionner, Excel
+compte seulement les lignes retenues.
+
+153
+00:11:20,023 --> 00:11:20,956
+Il y en a trois.
+
+154
+00:11:21,746 --> 00:11:26,667
+Bonus, on en déduit la prime moyenne Auto,
+trois mille six cents divisé par trois,
+
+155
+00:11:26,707 --> 00:11:28,361
+soit mille deux cents euros.
+
+156
+00:11:30,401 --> 00:11:33,816
+Voici le troisième exemple,
+avec deux conditions.
+
+157
+00:11:34,606 --> 00:11:36,764
+On veut les primes Auto
+d'au moins mille euros.
+
+158
+00:11:37,554 --> 00:11:41,137
+En D8, on écrit
+
+159
+00:11:41,177 --> 00:12:00,698
+=SOMME.SI.ENS(Contrats[Prime];Contrats[Produit];"Auto";Contrats[Prime];">=1000").
+
+160
+00:12:01,488 --> 00:12:04,377
+Le premier tamis garde
+les trois contrats Auto.
+
+161
+00:12:05,167 --> 00:12:09,547
+Le second tamis écarte le contrat
+à neuf cents euros, sous le seuil.
+
+162
+00:12:10,337 --> 00:12:14,459
+Il reste mille deux cents plus mille cinq
+cents, soit deux mille sept cents euros.
+
+163
+00:12:16,499 --> 00:12:18,657
+Voici maintenant l'erreur fréquente.
+
+164
+00:12:19,447 --> 00:12:22,866
+On écrit le critère supérieur
+ou égal à mille sans guillemets.
+
+165
+00:12:23,656 --> 00:12:27,343
+Excel refuse alors la formule
+et affiche un message d'erreur.
+
+166
+00:12:28,133 --> 00:12:32,883
+La correction consiste à entourer le
+critère de guillemets, opérateur compris.
+
+167
+00:12:33,673 --> 00:12:38,332
+Retiens que dans ces fonctions, un critère
+est toujours un texte entre guillemets.
+
+168
+00:12:40,372 --> 00:12:42,803
+Retenons l'essentiel de cette leçon.
+
+169
+00:12:43,593 --> 00:12:47,279
+SOMME.SI.ENS additionne, NB.SI.ENS compte.
+
+170
+00:12:48,069 --> 00:12:53,500
+Pour SOMME.SI.ENS, la plage à additionner
+vient en premier, puis les paires de plage
+
+171
+00:12:53,540 --> 00:12:54,412
+et de critère.
+
+172
+00:12:55,202 --> 00:12:58,710
+Une ligne n'est retenue que si
+toutes les conditions sont vraies.
+
+173
+00:12:59,500 --> 00:13:03,187
+Et chaque critère s'écrit entre
+guillemets, opérateur compris.
+
+174
+00:13:05,625 --> 00:13:07,162
+Les nombres sont réglés.
+
+175
+00:13:07,952 --> 00:13:12,436
+Quatrième chapitre, les fonctions de
+texte, pour découper une référence ou
+
+176
+00:13:12,476 --> 00:13:13,597
+assembler des noms.
+
+177
+00:13:15,141 --> 00:13:18,382
+Voici d'abord la définition,
+en quatre outils.
+
+178
+00:13:19,172 --> 00:13:23,196
+GAUCHE renvoie les premiers caractères
+d'un texte, et DROITE les derniers.
+
+179
+00:13:23,986 --> 00:13:28,825
+STXT extrait des caractères au milieu,
+à partir d'une position de départ.
+
+180
+00:13:29,615 --> 00:13:34,837
+NBCAR donne la longueur d'un texte, en
+comptant chaque caractère, espaces et
+
+181
+00:13:34,877 --> 00:13:35,876
+tirets compris.
+
+182
+00:13:36,666 --> 00:13:40,617
+Enfin, le symbole esperluette
+colle des textes bout à bout.
+
+183
+00:13:41,957 --> 00:13:44,839
+En clair, ce sont des
+ciseaux et de la colle.
+
+184
+00:13:45,629 --> 00:13:49,393
+Chaque caractère occupe une case
+numérotée, de gauche à droite.
+
+185
+00:13:50,183 --> 00:13:53,151
+Tu dis où couper, et
+Excel découpe pour toi.
+
+186
+00:13:54,491 --> 00:14:00,483
+Voici un premier exemple, sur
+la référence AUT-2026-0142.
+
+187
+00:14:01,273 --> 00:14:08,497
+En B2, on écrit =GAUCHE(A2;3).
+
+188
+00:14:09,287 --> 00:14:13,062
+Excel garde les trois
+premiers caractères, A, U, T.
+
+189
+00:14:13,852 --> 00:14:25,007
+En C2, on écrit =DROITE(A2;4), qui garde
+les quatre derniers, zéro un quatre deux.
+
+190
+00:14:25,797 --> 00:14:32,589
+En D2, =NBCAR(A2) compte les caractères.
+
+191
+00:14:33,379 --> 00:14:38,117
+Trois lettres, un tiret, quatre
+chiffres, un tiret et quatre chiffres.
+
+192
+00:14:38,907 --> 00:14:40,544
+Cela fait treize caractères.
+
+193
+00:14:42,584 --> 00:14:46,269
+Passons au deuxième exemple,
+l'année cachée au milieu.
+
+194
+00:14:47,059 --> 00:14:48,699
+On numérote les caractères.
+
+195
+00:14:49,489 --> 00:14:54,367
+A est en un, U en deux, T en trois, le
+tiret en quatre, et l'année commence en
+
+196
+00:14:54,407 --> 00:14:54,682
+cinq.
+
+197
+00:14:55,472 --> 00:15:05,282
+En B2, on écrit =STXT(A2;5;4).
+
+198
+00:15:06,072 --> 00:15:11,348
+Excel part de la position cinq et prend
+quatre caractères, deux zéro deux six.
+
+199
+00:15:12,138 --> 00:15:15,524
+On recopie vers le bas, et
+chaque contrat a son année.
+
+200
+00:15:17,564 --> 00:15:20,529
+Voici le troisième exemple, l'assemblage.
+
+201
+00:15:21,319 --> 00:15:25,432
+On veut une étiquette avec le
+prénom, un tiret, puis le code.
+
+202
+00:15:26,222 --> 00:15:33,021
+En C2, on écrit =A2&"-"&B2.
+
+203
+00:15:33,811 --> 00:15:36,404
+L'esperluette colle les
+morceaux dans l'ordre.
+
+204
+00:15:37,194 --> 00:15:42,714
+Le prénom, puis le tiret écrit entre
+guillemets, car c'est un texte fixe, puis
+
+205
+00:15:42,754 --> 00:15:43,284
+le code.
+
+206
+00:15:44,074 --> 00:15:47,845
+On obtient Awa-C01, et
+en recopiant, Bruno-C02.
+
+207
+00:15:49,885 --> 00:15:52,043
+Voici maintenant l'erreur fréquente.
+
+208
+00:15:52,833 --> 00:15:56,340
+On additionne les numéros
+extraits, et la somme vaut zéro.
+
+209
+00:15:57,130 --> 00:16:02,629
+La raison est que GAUCHE, DROITE et STXT
+renvoient toujours du texte, même quand on
+
+210
+00:16:02,669 --> 00:16:03,830
+voit des chiffres.
+
+211
+00:16:04,620 --> 00:16:06,873
+Et la fonction SOMME ignore le texte.
+
+212
+00:16:07,663 --> 00:16:12,064
+La correction est la fonction CNUM,
+qui convertit un texte en nombre.
+
+213
+00:16:12,854 --> 00:16:22,227
+On écrit donc =CNUM(DROITE(A2;4)).
+
+214
+00:16:23,017 --> 00:16:27,236
+Cette fois, la somme donne bien cent
+quarante-deux plus quatre-vingt-sept plus
+
+215
+00:16:27,276 --> 00:16:29,365
+dix-neuf, soit deux cent quarante-huit.
+
+216
+00:16:31,405 --> 00:16:33,836
+Retenons l'essentiel de cette leçon.
+
+217
+00:16:34,626 --> 00:16:41,151
+GAUCHE, DROITE et STXT découpent, NBCAR
+mesure, et l'esperluette assemble.
+
+218
+00:16:41,941 --> 00:16:45,718
+Compte les positions caractère
+par caractère, tirets compris.
+
+219
+00:16:46,508 --> 00:16:49,469
+Le résultat d'un découpage
+est toujours du texte.
+
+220
+00:16:50,259 --> 00:16:53,495
+Pour le transformer en
+nombre, utilise CNUM.
+
+221
+00:16:55,925 --> 00:16:57,910
+Après le texte, les dates.
+
+222
+00:16:58,700 --> 00:17:03,578
+Cinquième chapitre, calculer une échéance,
+une durée ou une fin de mois sans se
+
+223
+00:17:03,618 --> 00:17:04,076
+tromper.
+
+224
+00:17:05,619 --> 00:17:07,531
+Voici d'abord la définition.
+
+225
+00:17:08,321 --> 00:17:12,625
+Pour Excel, une date est un nombre
+entier, son numéro de série.
+
+226
+00:17:13,415 --> 00:17:17,428
+Le premier janvier mil neuf cent
+vaut un, et chaque jour ajoute un.
+
+227
+00:17:18,218 --> 00:17:22,578
+La fonction DATE fabrique une date à
+partir d'une année, d'un mois et d'un
+
+228
+00:17:22,618 --> 00:17:22,875
+jour.
+
+229
+00:17:23,665 --> 00:17:27,163
+Les fonctions ANNEE, MOIS et
+JOUR décomposent une date.
+
+230
+00:17:27,953 --> 00:17:30,217
+FIN.MOIS renvoie le
+dernier jour d'un mois.
+
+231
+00:17:31,007 --> 00:17:36,378
+Enfin, AUJOURDHUI renvoie la date du jour,
+mise à jour à chaque ouverture du fichier.
+
+232
+00:17:37,718 --> 00:17:41,935
+En clair, imagine un calendrier
+où chaque jour porte un numéro.
+
+233
+00:17:42,725 --> 00:17:45,960
+Ajouter trente à une date donne
+la date trente jours plus tard.
+
+234
+00:17:46,750 --> 00:17:50,167
+Et soustraire deux dates donne le
+nombre de jours qui les séparent.
+
+235
+00:17:51,507 --> 00:17:53,222
+Voici un premier exemple.
+
+236
+00:17:54,012 --> 00:17:57,772
+En A2, on a la date du premier
+janvier deux mille vingt-six.
+
+237
+00:17:58,562 --> 00:18:02,232
+En B2, on recopie cette
+date au format Standard.
+
+238
+00:18:03,022 --> 00:18:06,709
+Excel affiche quarante-six mille
+vingt-trois, son numéro de série.
+
+239
+00:18:07,499 --> 00:18:11,616
+En C2, on ajoute trente jours avec =A2+30.
+
+240
+00:18:12,406 --> 00:18:16,411
+Excel calcule quarante-six mille
+cinquante-trois, et l'affiche comme une
+
+241
+00:18:16,451 --> 00:18:19,276
+date, le trente et un
+janvier deux mille vingt-six.
+
+242
+00:18:21,316 --> 00:18:23,030
+Passons au deuxième exemple.
+
+243
+00:18:23,820 --> 00:18:28,415
+Un contrat prend effet le quinze mars
+deux mille vingt-six, et on veut sa date
+
+244
+00:18:28,455 --> 00:18:29,187
+anniversaire.
+
+245
+00:18:29,977 --> 00:18:48,757
+En B2, on écrit
+=DATE(ANNEE(A2)+1;MOIS(A2);JOUR(A2)).
+
+246
+00:18:49,547 --> 00:18:54,564
+Excel décompose la date, année deux
+mille vingt-six, mois trois, jour quinze.
+
+247
+00:18:55,354 --> 00:18:59,792
+Il ajoute un à l'année, puis reconstruit
+la date, le quinze mars deux mille
+
+248
+00:18:59,832 --> 00:19:00,449
+vingt-sept.
+
+249
+00:19:01,239 --> 00:19:03,931
+En C2, on soustrait les deux dates.
+
+250
+00:19:04,721 --> 00:19:07,598
+Le contrat couvre trois
+cent soixante-cinq jours.
+
+251
+00:19:09,638 --> 00:19:11,440
+Voici le troisième exemple.
+
+252
+00:19:12,230 --> 00:19:14,643
+La prime est due le dernier jour du mois.
+
+253
+00:19:15,433 --> 00:19:23,102
+En B2, on écrit =FIN.MOIS(A2;0).
+
+254
+00:19:23,892 --> 00:19:29,778
+Le deuxième argument vaut zéro, donc on
+reste en mars, et Excel renvoie le trente
+
+255
+00:19:29,818 --> 00:19:30,583
+et un mars.
+
+256
+00:19:31,373 --> 00:19:33,367
+Avec un, on avance d'un mois.
+
+257
+00:19:34,157 --> 00:19:38,626
+FIN.MOIS renvoie alors le trente
+avril, car avril n'a que trente jours.
+
+258
+00:19:39,416 --> 00:19:41,674
+Excel connaît le calendrier pour toi.
+
+259
+00:19:43,714 --> 00:19:45,872
+Voici maintenant l'erreur fréquente.
+
+260
+00:19:46,662 --> 00:19:50,084
+On ajoute trente jours,
+et Excel affiche #VALEUR!
+
+261
+00:19:50,724 --> 00:19:53,695
+Regarde la date, elle
+est alignée à gauche.
+
+262
+00:19:54,485 --> 00:19:58,425
+Elle a été saisie avec des points,
+et Excel la lit comme un texte.
+
+263
+00:19:59,215 --> 00:20:03,553
+La correction est de saisir la date avec
+des barres obliques, quinze barre zéro
+
+264
+00:20:03,593 --> 00:20:05,382
+trois barre deux mille vingt-six.
+
+265
+00:20:06,172 --> 00:20:10,651
+La date s'aligne alors à droite, et
+le calcul donne le quatorze avril.
+
+266
+00:20:12,691 --> 00:20:15,122
+Retenons l'essentiel de cette leçon.
+
+267
+00:20:15,912 --> 00:20:20,218
+Une date est un nombre de jours, donc
+on peut l'additionner et la soustraire.
+
+268
+00:20:21,008 --> 00:20:25,300
+DATE construit une date, ANNEE,
+MOIS et JOUR la décomposent.
+
+269
+00:20:26,090 --> 00:20:29,057
+FIN.MOIS donne le dernier
+jour du mois, sans erreur.
+
+270
+00:20:29,847 --> 00:20:34,155
+Et une date alignée à gauche est un
+texte, à saisir de nouveau correctement.
+
+271
+00:20:36,568 --> 00:20:40,420
+Dernier chapitre avant les
+exercices, les fonctions dynamiques.
+
+272
+00:20:41,210 --> 00:20:45,331
+Une seule formule renvoie toute une
+liste, qui se met à jour toute seule.
+
+273
+00:20:46,871 --> 00:20:48,852
+Voici d'abord la définition.
+
+274
+00:20:49,642 --> 00:20:53,658
+Ces trois fonctions renvoient une
+liste entière, et non une seule valeur.
+
+275
+00:20:54,448 --> 00:20:57,585
+UNIQUE renvoie chaque valeur
+d'une plage une seule fois.
+
+276
+00:20:58,375 --> 00:21:01,080
+FILTRE renvoie les lignes
+où une condition est vraie.
+
+277
+00:21:01,870 --> 00:21:06,680
+TRIER range une plage, avec un pour
+l'ordre croissant et moins un pour l'ordre
+
+278
+00:21:06,720 --> 00:21:07,426
+décroissant.
+
+279
+00:21:08,216 --> 00:21:12,484
+On écrit la formule dans une seule
+cellule, et le résultat se déverse dans
+
+280
+00:21:12,524 --> 00:21:13,765
+les cellules voisines.
+
+281
+00:21:14,555 --> 00:21:19,292
+Elles existent dans
+Microsoft 365 et Excel 2021.
+
+282
+00:21:20,632 --> 00:21:23,787
+En clair, c'est un rapport
+qui se refait tout seul.
+
+283
+00:21:24,577 --> 00:21:27,714
+Une seule formule produit
+autant de lignes que nécessaire.
+
+284
+00:21:28,504 --> 00:21:32,544
+Ajoute un contrat dans le tableau,
+et la liste s'allonge d'elle-même.
+
+285
+00:21:33,884 --> 00:21:35,686
+Voici un premier exemple.
+
+286
+00:21:36,476 --> 00:21:39,272
+On veut la liste des produits
+vendus, sans doublon.
+
+287
+00:21:40,062 --> 00:21:47,386
+En D2, on écrit
+=UNIQUE(Contrats[Produit]).
+
+288
+00:21:48,176 --> 00:21:51,414
+Excel lit la colonne
+Produit, avec ses six lignes.
+
+289
+00:21:52,204 --> 00:21:57,131
+Il garde la première apparition de chaque
+produit, et déverse le résultat sur trois
+
+290
+00:21:57,171 --> 00:21:57,670
+cellules.
+
+291
+00:21:58,460 --> 00:22:00,902
+Auto, Santé et Habitation.
+
+292
+00:22:02,942 --> 00:22:05,014
+Passons au deuxième exemple.
+
+293
+00:22:05,804 --> 00:22:07,791
+On veut la liste des contrats Auto.
+
+294
+00:22:08,581 --> 00:22:11,424
+En D2, on écrit
+
+295
+00:22:11,464 --> 00:22:21,419
+=FILTRE(Contrats[Contrat];Contrats[Produit]="Auto").
+
+296
+00:22:22,209 --> 00:22:25,716
+Pour chaque ligne, Excel
+teste si le produit vaut Auto.
+
+297
+00:22:26,506 --> 00:22:30,441
+Il obtient vrai, faux,
+vrai, faux, vrai, faux.
+
+298
+00:22:31,231 --> 00:22:37,748
+FILTRE renvoie les contrats des
+lignes vraies, P-101, P-103 et P-105.
+
+299
+00:22:39,788 --> 00:22:43,562
+Voici le troisième exemple,
+deux fonctions emboîtées.
+
+300
+00:22:44,352 --> 00:22:47,678
+On veut les primes Auto, de la
+plus forte à la plus faible.
+
+301
+00:22:48,468 --> 00:22:52,354
+En D2, on écrit
+
+302
+00:22:52,394 --> 00:23:08,581
+=TRIER(FILTRE(Contrats[Prime];Contrats[Produit]="Auto");1;-1).
+
+303
+00:23:09,371 --> 00:23:12,338
+Excel calcule d'abord la
+fonction de l'intérieur.
+
+304
+00:23:13,128 --> 00:23:16,895
+FILTRE donne mille deux cents,
+neuf cents et mille cinq cents.
+
+305
+00:23:17,685 --> 00:23:22,086
+Puis TRIER range cette liste sur sa
+première colonne, avec moins un pour
+
+306
+00:23:22,126 --> 00:23:23,319
+l'ordre décroissant.
+
+307
+00:23:24,109 --> 00:23:28,131
+Le résultat est mille cinq cents,
+mille deux cents, neuf cents.
+
+308
+00:23:30,171 --> 00:23:32,427
+Voici maintenant l'erreur fréquente.
+
+309
+00:23:33,217 --> 00:23:37,440
+La formule est juste, et pourtant
+Excel affiche #PROPAGATION!
+
+310
+00:23:38,080 --> 00:23:44,392
+Le résultat doit se déverser de D2 à D4,
+mais la cellule D3 est déjà occupée par un
+
+311
+00:23:44,432 --> 00:23:44,851
+texte.
+
+312
+00:23:45,641 --> 00:23:47,894
+Excel refuse d'écraser ton contenu.
+
+313
+00:23:48,684 --> 00:23:50,309
+La correction est simple.
+
+314
+00:23:51,099 --> 00:23:54,960
+On vide la cellule D3, et la
+liste se déverse aussitôt.
+
+315
+00:23:57,000 --> 00:23:59,260
+Retenons l'essentiel de cette leçon.
+
+316
+00:24:00,050 --> 00:24:05,710
+UNIQUE enlève les doublons, FILTRE garde
+les lignes qui respectent une condition,
+
+317
+00:24:05,750 --> 00:24:07,821
+et TRIER les met dans l'ordre.
+
+318
+00:24:08,611 --> 00:24:12,643
+Tu peux les emboîter, par exemple
+trier le résultat d'un filtre.
+
+319
+00:24:13,433 --> 00:24:17,889
+Et si Excel affiche une erreur de
+propagation, libère les cellules où le
+
+320
+00:24:17,929 --> 00:24:19,512
+résultat doit se déverser.
+
+321
+00:24:25,233 --> 00:24:27,219
+Place maintenant aux exercices.
+
+322
+00:24:28,009 --> 00:24:32,851
+Il y en a six, du plus simple au type
+examen, puis un projet qui répond à la
+
+323
+00:24:32,891 --> 00:24:34,007
+question du début.
+
+324
+00:24:34,797 --> 00:24:39,916
+Pour chacun, lis l'énoncé, mets la vidéo
+en pause et cherche avant de regarder la
+
+325
+00:24:39,956 --> 00:24:40,617
+correction.
+
+326
+00:24:41,957 --> 00:24:44,207
+Commençons par le premier exercice.
+
+327
+00:24:44,997 --> 00:24:50,626
+En B6, écris la formule RECHERCHEX
+qui donne le nom du conseiller C06.
+
+328
+00:24:51,416 --> 00:24:55,540
+En B7, écris celle qui donne
+la région du conseiller C07.
+
+329
+00:24:56,330 --> 00:24:58,579
+Mets la vidéo en pause et cherche.
+
+330
+00:25:05,119 --> 00:25:07,116
+Voici maintenant la correction.
+
+331
+00:25:07,906 --> 00:25:19,842
+En B6, on écrit
+=RECHERCHEX(A6;A2:A4;B2:B4).
+
+332
+00:25:20,632 --> 00:25:25,382
+Le code C06 est sur la deuxième ligne
+de la liste, donc le nom est Farid.
+
+333
+00:25:26,172 --> 00:25:29,563
+En B7, seule la colonne à renvoyer change.
+
+334
+00:25:30,353 --> 00:25:43,991
+On écrit =RECHERCHEX(A7;A2:A4;C2:C4),
+et la région du code C07 est Nord.
+
+335
+00:25:46,531 --> 00:25:48,432
+Passons au deuxième exercice.
+
+336
+00:25:49,222 --> 00:26:01,433
+En B6, on calcule =EQUIV("C07";A2:A4;0).
+
+337
+00:26:02,223 --> 00:26:14,336
+En B7, on calcule =INDEX(C2:C4;B6),
+qui utilise le résultat de B6.
+
+338
+00:26:15,126 --> 00:26:16,768
+Que renvoie chaque formule ?
+
+339
+00:26:17,708 --> 00:26:19,957
+Mets la vidéo en pause et cherche.
+
+340
+00:26:26,497 --> 00:26:28,494
+Voici maintenant la correction.
+
+341
+00:26:29,284 --> 00:26:31,279
+EQUIV descend la liste des codes.
+
+342
+00:26:32,069 --> 00:26:34,244
+C05 et C06 ne conviennent pas.
+
+343
+00:26:35,034 --> 00:26:36,571
+C07, c'est le bon.
+
+344
+00:26:37,361 --> 00:26:41,040
+Le code est en position
+trois, donc B6 vaut trois.
+
+345
+00:26:41,830 --> 00:26:45,874
+Ensuite, INDEX lit la troisième
+valeur de la colonne des régions.
+
+346
+00:26:46,664 --> 00:26:48,822
+La cellule B7 affiche Nord.
+
+347
+00:26:51,362 --> 00:26:54,950
+Voici le troisième exercice,
+sur le tableau Contrats.
+
+348
+00:26:55,740 --> 00:26:58,877
+En D2, calcule le total des primes Santé.
+
+349
+00:26:59,667 --> 00:27:02,270
+En D4, compte les contrats Auto.
+
+350
+00:27:03,060 --> 00:27:07,184
+En D6, calcule le total des primes
+Auto d'au moins mille euros.
+
+351
+00:27:07,974 --> 00:27:10,223
+Mets la vidéo en pause et cherche.
+
+352
+00:27:18,763 --> 00:27:20,760
+Voici maintenant la correction.
+
+353
+00:27:21,550 --> 00:27:26,068
+En D2, la somme des primes Santé donne
+mille huit cents plus deux mille quatre
+
+354
+00:27:26,108 --> 00:27:28,523
+cents, soit quatre mille deux cents euros.
+
+355
+00:27:29,313 --> 00:27:32,911
+En D4, NB.SI.ENS compte
+deux contrats Auto.
+
+356
+00:27:33,701 --> 00:27:37,301
+En D6, on ajoute la deuxième
+condition sur la prime.
+
+357
+00:27:38,091 --> 00:27:42,396
+Le contrat à sept cents euros est
+écarté, et il reste mille cent euros.
+
+358
+00:27:44,936 --> 00:27:46,930
+Passons au quatrième exercice.
+
+359
+00:27:47,720 --> 00:27:52,191
+La référence est HAB-2027-0058.
+
+360
+00:27:52,981 --> 00:27:55,504
+En B2, extrais le code produit.
+
+361
+00:27:56,294 --> 00:27:58,172
+En C2, extrais l'année.
+
+362
+00:27:58,962 --> 00:28:03,183
+En D2, extrais le numéro, sous
+la forme d'un vrai nombre.
+
+363
+00:28:03,973 --> 00:28:06,222
+Mets la vidéo en pause et cherche.
+
+364
+00:28:14,762 --> 00:28:16,759
+Voici maintenant la correction.
+
+365
+00:28:17,549 --> 00:28:25,413
+En B2, =GAUCHE(A2;3) donne HAB.
+
+366
+00:28:26,203 --> 00:28:31,403
+En C2, l'année commence à la position
+cinq, après trois lettres et un tiret.
+
+367
+00:28:32,193 --> 00:28:43,066
+On écrit =STXT(A2;5;4), qui
+donne deux mille vingt-sept.
+
+368
+00:28:43,856 --> 00:28:49,640
+En D2, DROITE donne le texte zéro zéro
+cinq huit, et CNUM le convertit en nombre,
+
+369
+00:28:49,680 --> 00:28:50,718
+cinquante-huit.
+
+370
+00:28:53,258 --> 00:28:56,304
+Voici le cinquième
+exercice, de type examen.
+
+371
+00:28:57,094 --> 00:29:00,852
+Un contrat prend effet le trente
+et un janvier deux mille vingt-six.
+
+372
+00:29:01,642 --> 00:29:12,598
+Léo veut la date un
+mois plus tard, et écrit
+
+373
+00:29:12,638 --> 00:29:21,845
+=DATE(ANNEE(A2);MOIS(A2)+1;JOUR(A2)).
+
+374
+00:29:22,635 --> 00:29:24,423
+Quelle date obtient-il vraiment ?
+
+375
+00:29:25,363 --> 00:29:28,217
+Et quelle formule donne le
+dernier jour de février ?
+
+376
+00:29:29,157 --> 00:29:31,406
+Mets la vidéo en pause et cherche.
+
+377
+00:29:41,946 --> 00:29:43,943
+Voici maintenant la correction.
+
+378
+00:29:44,733 --> 00:29:49,657
+La formule de Léo devient DATE de deux
+mille vingt-six, deux, trente et un.
+
+379
+00:29:50,447 --> 00:29:53,508
+Or février deux mille vingt-six
+n'a que vingt-huit jours.
+
+380
+00:29:54,298 --> 00:29:57,619
+Excel déborde de trois jours,
+et renvoie le trois mars.
+
+381
+00:29:58,409 --> 00:30:01,278
+Pour la fin de février,
+on utilise FIN.MOIS.
+
+382
+00:30:02,068 --> 00:30:10,196
+On écrit =FIN.MOIS(A2;1), qui
+donne le vingt-huit février.
+
+383
+00:30:12,736 --> 00:30:15,883
+Voici le sixième exercice, de type examen.
+
+384
+00:30:16,673 --> 00:30:20,572
+En D2, on écrit
+
+385
+00:30:20,612 --> 00:30:35,276
+=TRIER(FILTRE(Contrats;Contrats[Produit]="Santé");3;-1).
+
+386
+00:30:36,066 --> 00:30:40,194
+Ici, le nom Contrats désigne
+tout le tableau, sans ses titres.
+
+387
+00:30:40,984 --> 00:30:43,680
+Quelles lignes apparaissent,
+et dans quel ordre ?
+
+388
+00:30:44,620 --> 00:30:48,395
+Et que se passe-t-il si la cellule
+E3 contient déjà une valeur ?
+
+389
+00:30:49,335 --> 00:30:51,584
+Mets la vidéo en pause et cherche.
+
+390
+00:31:02,124 --> 00:31:04,121
+Voici maintenant la correction.
+
+391
+00:31:04,911 --> 00:31:10,891
+FILTRE garde les deux lignes Santé, P-201
+et P-203, avec leurs trois colonnes.
+
+392
+00:31:11,681 --> 00:31:16,088
+TRIER les range selon la troisième
+colonne, la prime, avec moins un pour
+
+393
+00:31:16,128 --> 00:31:17,323
+l'ordre décroissant.
+
+394
+00:31:18,113 --> 00:31:23,999
+P-203, à deux mille quatre cents euros,
+passe donc avant P-201, à mille huit
+
+395
+00:31:24,039 --> 00:31:24,467
+cents.
+
+396
+00:31:25,257 --> 00:31:29,561
+Le résultat occupe deux lignes
+et trois colonnes, de D2 à F3.
+
+397
+00:31:30,351 --> 00:31:35,551
+Si E3 contient déjà une valeur, Excel
+affiche une erreur de propagation en D2.
+
+398
+00:31:38,091 --> 00:31:42,204
+Voici enfin le projet du
+Niveau 4, la question du début.
+
+399
+00:31:42,994 --> 00:31:44,271
+Il y a quatre étapes.
+
+400
+00:31:45,061 --> 00:31:49,952
+Un, remplir la colonne Région du
+tableau Contrats, avec une seule formule
+
+401
+00:31:49,992 --> 00:31:50,695
+RECHERCHEX.
+
+402
+00:31:51,485 --> 00:31:56,425
+Deux, calculer le total des primes
+du Nord, du Sud et de l'Est avec
+
+403
+00:31:56,465 --> 00:31:57,391
+SOMME.SI.ENS.
+
+404
+00:31:58,181 --> 00:32:02,312
+Trois, contrôler que la somme des
+régions égale le total des primes.
+
+405
+00:32:03,102 --> 00:32:06,342
+Quatre, choisir le graphique
+qui compare les régions.
+
+406
+00:32:07,132 --> 00:32:10,163
+Mets la vidéo en pause,
+et fais tout le projet.
+
+407
+00:32:20,703 --> 00:32:22,700
+Voici maintenant la correction.
+
+408
+00:32:23,490 --> 00:32:26,131
+En D2, on écrit
+
+409
+00:32:26,171 --> 00:32:36,676
+=RECHERCHEX([@Code];Conseillers[Code];Conseillers[Région]).
+
+410
+00:32:37,466 --> 00:32:43,014
+Le tableau remplit toute la colonne,
+Sud, Nord, Est, Nord, Nord, Sud.
+
+411
+00:32:43,804 --> 00:32:48,855
+Pour le Nord, SOMME.SI.ENS additionne deux
+mille cinq cents, mille six cents et mille
+
+412
+00:32:48,895 --> 00:32:51,491
+cinq cents, soit cinq
+mille six cents euros.
+
+413
+00:32:52,281 --> 00:32:56,582
+De même, le Sud fait trois mille deux
+cents euros, et l'Est neuf cents.
+
+414
+00:32:57,372 --> 00:33:02,095
+Le contrôle donne neuf mille sept cents
+euros, exactement le total des primes.
+
+415
+00:33:05,135 --> 00:33:09,792
+Pour comparer trois régions, on choisit
+des colonnes, qui partent de zéro.
+
+416
+00:33:10,582 --> 00:33:12,221
+Le Nord domine nettement.
+
+417
+00:33:13,011 --> 00:33:17,540
+Le total des trois colonnes fait neuf
+mille sept cents euros, comme la somme des
+
+418
+00:33:17,580 --> 00:33:17,940
+primes.
+
+419
+00:33:18,730 --> 00:33:23,429
+La réponse à la question du début est donc
+claire, et le Nord mène avec cinq mille
+
+420
+00:33:23,469 --> 00:33:24,354
+six cents euros.
+
+421
+00:33:27,394 --> 00:33:29,031
+Résumons le Niveau 4.
+
+422
+00:33:29,821 --> 00:33:35,444
+Pour chercher dans une autre table, on
+utilise RECHERCHEX, ou INDEX et EQUIV avec
+
+423
+00:33:35,484 --> 00:33:36,423
+le zéro final.
+
+424
+00:33:37,213 --> 00:33:41,858
+SOMME.SI.ENS et NB.SI.ENS additionnent
+et comptent sous conditions, avec des
+
+425
+00:33:41,898 --> 00:33:43,461
+critères entre guillemets.
+
+426
+00:33:44,251 --> 00:33:49,881
+GAUCHE, DROITE et STXT découpent un
+texte, et CNUM le convertit en nombre.
+
+427
+00:33:50,671 --> 00:33:54,535
+Une date est un nombre de jours,
+et FIN.MOIS trouve la fin du mois.
+
+428
+00:33:55,325 --> 00:34:00,848
+Enfin, UNIQUE, FILTRE et TRIER déversent
+des listes entières, à condition de leur
+
+429
+00:34:00,888 --> 00:34:02,016
+laisser la place.
+
+430
+00:34:04,056 --> 00:34:08,629
+Si cette vidéo t'a aidé, clique sur
+j'aime, partage-la et abonne-toi.
+
+431
+00:34:09,419 --> 00:34:13,239
+Et dis-moi en commentaire combien
+d'exercices tu as réussis sur six, et
+
+432
+00:34:13,279 --> 00:34:16,120
+quelle fonction va te faire
+gagner le plus de temps !
+
+433
+00:34:17,660 --> 00:34:23,201
+La suite, ce sera le Niveau 5,
+l'automatisation et la productivité.
+
+434
+00:34:23,991 --> 00:34:28,329
+Tu y apprendras à résumer un tableau en
+quelques clics avec les tableaux croisés
+
+435
+00:34:28,369 --> 00:34:31,941
+dynamiques, puis à automatiser un
+rapport qui revient chaque mois.
+
+436
+00:34:33,281 --> 00:34:35,617
+Merci d'avoir suivi tout le Niveau 4.
+
+437
+00:34:36,407 --> 00:34:40,538
+Bravo pour ton travail, et à
+très bientôt sur Actu-Basics !
+

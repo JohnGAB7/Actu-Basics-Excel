@@ -1,0 +1,36 @@
+1
+00:00:00,500 --> 00:00:02,038
+Let's start with the first exercise.
+
+2
+00:00:02,828 --> 00:00:07,622
+In B6, write the XLOOKUP formula that gives the name of advisor C06.
+
+3
+00:00:08,412 --> 00:00:11,712
+In B7, write the one that gives the region of advisor C07.
+
+4
+00:00:12,502 --> 00:00:14,051
+Pause the video and work it out.
+
+5
+00:00:20,591 --> 00:00:21,597
+Here is the solution.
+
+6
+00:00:22,387 --> 00:00:29,667
+In B6, we type =XLOOKUP(A6,A2:A4,B2:B4).
+
+7
+00:00:30,457 --> 00:00:33,733
+Code C06 is on the second row of the list, so the name is Farid.
+
+8
+00:00:34,523 --> 00:00:37,210
+In B7, only the return column changes.
+
+9
+00:00:38,000 --> 00:00:46,081
+We type =XLOOKUP(A7,A2:A4,C2:C4), and the region of code C07 is North.
+

@@ -1,0 +1,148 @@
+1
+00:00:00,500 --> 00:00:01,910
+Here is the definition first.
+
+2
+00:00:02,700 --> 00:00:06,829
+The SUMIFS function adds up a range, but only on the rows that meet conditions.
+
+3
+00:00:07,619 --> 00:00:10,461
+Its first argument is the range to add up.
+
+4
+00:00:11,251 --> 00:00:15,147
+Then come pairs, a range to test, then the criterion to meet.
+
+5
+00:00:15,937 --> 00:00:19,032
+The COUNTIFS function counts the rows, with the same pairs.
+
+6
+00:00:19,822 --> 00:00:22,276
+A row is kept only if all the conditions are true.
+
+7
+00:00:23,066 --> 00:00:24,760
+Each criterion is written in quotes.
+
+8
+00:00:26,100 --> 00:00:28,878
+In plain words, each condition works like a sieve.
+
+9
+00:00:29,668 --> 00:00:31,771
+Only the rows that pass every sieve are kept.
+
+10
+00:00:32,561 --> 00:00:34,481
+Then Excel adds them up or counts them.
+
+11
+00:00:35,821 --> 00:00:37,025
+Here is a first example.
+
+12
+00:00:37,815 --> 00:00:40,254
+We want the total premium of the Auto policies.
+
+13
+00:00:41,044 --> 00:00:42,856
+In D2, we type
+
+14
+00:00:42,896 --> 00:00:49,733
+=SUMIFS(Policies[Premium],Policies[Product],"Auto").
+
+15
+00:00:50,523 --> 00:00:52,999
+Excel spots the rows whose product is Auto.
+
+16
+00:00:53,789 --> 00:00:54,671
+There are three of them.
+
+17
+00:00:55,461 --> 00:00:59,313
+It adds up their premiums, twelve hundred plus nine hundred plus fifteen hundred.
+
+18
+00:01:00,103 --> 00:01:02,540
+The cell shows three thousand six hundred euros.
+
+19
+00:01:04,577 --> 00:01:07,201
+Here is the third example, with two conditions.
+
+20
+00:01:07,991 --> 00:01:11,103
+We want the Auto premiums of at least one thousand euros.
+
+21
+00:01:11,893 --> 00:01:14,462
+In D8, we type
+
+22
+00:01:14,502 --> 00:01:29,187
+=SUMIFS(Policies[Premium],Policies[Product],"Auto",Policies[Premium],">=1000").
+
+23
+00:01:29,977 --> 00:01:32,178
+The first sieve keeps the three Auto policies.
+
+24
+00:01:32,968 --> 00:01:36,563
+The second sieve drops the nine hundred euro policy, below the threshold.
+
+25
+00:01:37,353 --> 00:01:41,015
+What is left is twelve hundred plus fifteen hundred, which is two thousand
+
+26
+00:01:41,055 --> 00:01:42,016
+seven hundred euros.
+
+27
+00:01:44,056 --> 00:01:45,156
+Now for the common mistake.
+
+28
+00:01:45,946 --> 00:01:49,691
+We type the criterion greater than or equal to one thousand without quotes.
+
+29
+00:01:50,481 --> 00:01:53,618
+Excel then rejects the formula and shows an error message.
+
+30
+00:01:54,408 --> 00:01:58,081
+The fix is to wrap the criterion in quotes, operator included.
+
+31
+00:01:58,871 --> 00:02:02,367
+Remember that in these functions, a criterion is always a text in quotes.
+
+32
+00:02:04,407 --> 00:02:05,526
+Let's sum up this lesson.
+
+33
+00:02:06,316 --> 00:02:08,469
+SUMIFS adds up, COUNTIFS counts.
+
+34
+00:02:09,259 --> 00:02:13,247
+For SUMIFS, the range to add up comes first, then the pairs of range and
+
+35
+00:02:13,287 --> 00:02:13,807
+criterion.
+
+36
+00:02:14,597 --> 00:02:17,051
+A row is kept only if all the conditions are true.
+
+37
+00:02:17,841 --> 00:02:21,040
+And each criterion is written in quotes, operator included.
+

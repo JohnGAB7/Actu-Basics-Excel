@@ -1,0 +1,387 @@
+### chapitres
+ch-01	0.00-3.63	Commençons par le premier chapitre, recherche X.
+ch-01	4.03-8.19	Cette fonction va chercher une information dans une autre table, à ta place.
+ch-02	0.00-2.12	Tu sais chercher avec recherche X.
+ch-02	2.52-8.81	Deuxième chapitre, le duo index et équiv, qui fait le même travail dans toutes les versions d'Excel.
+ch-03	0.00-2.02	Tu sais retrouver une information.
+ch-03	2.42-7.66	Troisième chapitre, additionner et compter seulement les lignes qui respectent plusieurs conditions.
+ch-04	0.00-1.58	Les nombres sont réglés.
+ch-04	1.98-7.66	Quatrième chapitre, les fonctions de texte, pour découper une référence ou assembler des noms.
+ch-05	0.00-2.02	Après le texte, les dates.
+ch-05	2.42-7.84	Cinquième chapitre, calculer une échéance, une durée ou une fin de mois sans se tromper.
+ch-06	0.00-3.89	Dernier chapitre avant les exercices, les fonctions dynamiques.
+ch-06	4.29-8.45	Une seule formule renvoie toute une liste, qui se met à jour toute seule.
+
+### exercices
+ex-00-methode	0.00-2.03	Place maintenant aux exercices.
+ex-00-methode	2.43-8.46	Il y en a six, du plus simple au type examen, puis un projet qui répond à la question du début.
+ex-00-methode	8.86-14.72	Pour chacun, lis l'énoncé, mets la vidéo en pause et cherche avant de regarder la correction.
+ex-01-enonce	0.00-2.29	Commençons par le premier exercice.
+ex-01-enonce	2.69-8.36	En bé six, écris la formule recherche X qui donne le nom du conseiller cé six.
+ex-01-enonce	8.76-12.92	En bé sept, écris celle qui donne la région du conseiller cé sept.
+ex-01-enonce	13.32-15.61	Mets la vidéo en pause et cherche.
+ex-01-correction	0.00-2.04	Voici maintenant la correction.
+ex-01-correction	2.44-14.41	En bé six, on écrit égal recherche X parenthèse ouvrante, a six, point-virgule, a deux deux-points a quatre, point-virgule, bé deux deux-points bé quatre, parenthèse fermante.
+ex-01-correction	14.81-19.60	Le code cé six est sur la deuxième ligne de la liste, donc le nom est Farid.
+ex-01-correction	20.00-23.43	En bé sept, seule la colonne à renvoyer change.
+ex-01-correction	23.83-37.51	On écrit égal recherche X parenthèse ouvrante, a sept, point-virgule, a deux deux-points a quatre, point-virgule, cé deux deux-points cé quatre, parenthèse fermante, et la région du code cé sept est Nord.
+ex-02-enonce	0.00-1.94	Passons au deuxième exercice.
+ex-02-enonce	2.34-14.59	En bé six, on calcule égal équiv parenthèse ouvrante, guillemets, cé sept, guillemets, point-virgule, a deux deux-points a quatre, point-virgule, 0, parenthèse fermante.
+ex-02-enonce	14.99-27.14	En bé sept, on calcule égal index parenthèse ouvrante, cé deux deux-points cé quatre, point-virgule, bé six, parenthèse fermante, qui utilise le résultat de bé six.
+ex-02-enonce	27.54-29.23	Que renvoie chaque formule ?
+ex-02-enonce	29.83-32.12	Mets la vidéo en pause et cherche.
+ex-02-correction	0.00-2.04	Voici maintenant la correction.
+ex-02-correction	2.44-4.47	Équiv descend la liste des codes.
+ex-02-correction	4.87-7.09	Cé cinq et cé six ne conviennent pas.
+ex-02-correction	7.49-9.06	Cé sept, c'est le bon.
+ex-02-correction	9.46-13.18	Le code est en position trois, donc bé six vaut trois.
+ex-02-correction	13.58-17.67	Ensuite, index lit la troisième valeur de la colonne des régions.
+ex-02-correction	18.07-20.27	La cellule bé sept affiche Nord.
+ex-03-enonce	0.00-3.63	Voici le troisième exercice, sur le tableau Contrats.
+ex-03-enonce	4.03-7.21	En dé deux, calcule le total des primes Santé.
+ex-03-enonce	7.61-10.25	En dé quatre, compte les contrats Auto.
+ex-03-enonce	10.65-14.81	En dé six, calcule le total des primes Auto d'au moins mille euros.
+ex-03-enonce	15.21-17.50	Mets la vidéo en pause et cherche.
+ex-03-correction	0.00-2.04	Voici maintenant la correction.
+ex-03-correction	2.44-9.45	En dé deux, la somme des primes Santé donne mille huit cents plus deux mille quatre cents, soit quatre mille deux cents euros.
+ex-03-correction	9.85-13.49	En dé quatre, èn bé si ensemble compte deux contrats Auto.
+ex-03-correction	13.89-17.53	En dé six, on ajoute la deuxième condition sur la prime.
+ex-03-correction	17.93-22.27	Le contrat à sept cents euros est écarté, et il reste mille cent euros.
+ex-04-enonce	0.00-2.03	Passons au quatrième exercice.
+ex-04-enonce	2.43-6.95	La référence est HAB-2027-0058.
+ex-04-enonce	7.34-9.91	En bé deux, extrais le code produit.
+ex-04-enonce	10.31-12.23	En cé deux, extrais l'année.
+ex-04-enonce	12.63-16.89	En dé deux, extrais le numéro, sous la forme d'un vrai nombre.
+ex-04-enonce	17.29-19.57	Mets la vidéo en pause et cherche.
+ex-04-correction	0.00-2.04	Voici maintenant la correction.
+ex-04-correction	2.44-10.34	En bé deux, égal gauche parenthèse ouvrante, a deux, point-virgule, 3, parenthèse fermante donne HAB.
+ex-04-correction	10.74-15.98	En cé deux, l'année commence à la position cinq, après trois lettres et un tiret.
+ex-04-correction	16.38-27.29	On écrit égal esse té ixe té parenthèse ouvrante, a deux, point-virgule, 5, point-virgule, 4, parenthèse fermante, qui donne deux mille vingt-sept.
+ex-04-correction	27.69-34.60	En dé deux, droite donne le texte zéro zéro cinq huit, et cé num le convertit en nombre, cinquante-huit.
+ex-05-enonce	0.00-3.09	Voici le cinquième exercice, de type examen.
+ex-05-enonce	3.49-7.28	Un contrat prend effet le trente et un janvier deux mille vingt-six.
+ex-05-enonce	7.68-27.93	Léo veut la date un mois plus tard, et écrit égal date parenthèse ouvrante, année parenthèse ouvrante, a deux, parenthèse fermante, point-virgule, mois parenthèse ouvrante, a deux, parenthèse fermante plus 1, point-virgule, jour parenthèse ouvrante, a deux, parenthèse fermante, parenthèse fermante.
+ex-05-enonce	28.33-30.16	Quelle date obtient-il vraiment ?
+ex-05-enonce	30.75-33.65	Et quelle formule donne le dernier jour de février ?
+ex-05-enonce	34.25-36.54	Mets la vidéo en pause et cherche.
+ex-05-correction	0.00-2.04	Voici maintenant la correction.
+ex-05-correction	2.44-7.40	La formule de Léo devient date de deux mille vingt-six, deux, trente et un.
+ex-05-correction	7.80-10.90	Or février deux mille vingt-six n'a que vingt-huit jours.
+ex-05-correction	11.30-14.66	Excel déborde de trois jours, et renvoie le trois mars.
+ex-05-correction	15.06-17.97	Pour la fin de février, on utilise fin mois.
+ex-05-correction	18.37-26.54	On écrit égal fin mois parenthèse ouvrante, a deux, point-virgule, 1, parenthèse fermante, qui donne le vingt-huit février.
+ex-06-enonce	0.00-3.19	Voici le sixième exercice, de type examen.
+ex-06-enonce	3.59-22.23	En dé deux, on écrit égal trier parenthèse ouvrante, filtre parenthèse ouvrante, Contrats, point-virgule, Contrats, colonne Produit, égal à guillemets, Santé, guillemets, parenthèse fermante, point-virgule, 3, point-virgule, moins 1, parenthèse fermante.
+ex-06-enonce	22.63-26.80	Ici, le nom Contrats désigne tout le tableau, sans ses titres.
+ex-06-enonce	27.20-29.93	Quelles lignes apparaissent, et dans quel ordre ?
+ex-06-enonce	30.53-34.35	Et que se passe-t-il si la cellule eu trois contient déjà une valeur ?
+ex-06-enonce	34.95-37.24	Mets la vidéo en pause et cherche.
+ex-06-correction	0.00-2.04	Voici maintenant la correction.
+ex-06-correction	2.44-8.46	Filtre garde les deux lignes Santé, P-201 et P-203, avec leurs trois colonnes.
+ex-06-correction	8.86-14.54	Trier les range selon la troisième colonne, la prime, avec moins un pour l'ordre décroissant.
+ex-06-correction	14.94-21.33	P-203, à deux mille quatre cents euros, passe donc avant P-201, à mille huit cents.
+ex-06-correction	21.73-26.08	Le résultat occupe deux lignes et trois colonnes, de dé deux à èf trois.
+ex-06-correction	26.48-31.72	Si eu trois contient déjà une valeur, Excel affiche une erreur de propagation en dé deux.
+ex-07-projet-enonce	0.00-4.15	Voici enfin le projet du Niveau 4, la question du début.
+ex-07-projet-enonce	4.55-5.87	Il y a quatre étapes.
+ex-07-projet-enonce	6.27-11.94	Un, remplir la colonne Région du tableau Contrats, avec une seule formule recherche X.
+ex-07-projet-enonce	12.34-18.29	Deux, calculer le total des primes du Nord, du Sud et de l'Est avec somme si ensemble.
+ex-07-projet-enonce	18.69-22.86	Trois, contrôler que la somme des régions égale le total des primes.
+ex-07-projet-enonce	23.26-26.54	Quatre, choisir le graphique qui compare les régions.
+ex-07-projet-enonce	26.94-30.01	Mets la vidéo en pause, et fais tout le projet.
+ex-07-projet-correction	0.00-2.04	Voici maintenant la correction.
+ex-07-projet-correction	2.44-15.66	En dé deux, on écrit égal recherche X parenthèse ouvrante, Code de cette ligne, point-virgule, Conseillers, colonne Code, point-virgule, Conseillers, colonne Région, parenthèse fermante.
+ex-07-projet-correction	16.06-21.65	Le tableau remplit toute la colonne, Sud, Nord, Est, Nord, Nord, Sud.
+ex-07-projet-correction	22.05-29.78	Pour le Nord, somme si ensemble additionne deux mille cinq cents, mille six cents et mille cinq cents, soit cinq mille six cents euros.
+ex-07-projet-correction	30.18-34.52	De même, le Sud fait trois mille deux cents euros, et l'Est neuf cents.
+ex-07-projet-correction	34.92-39.68	Le contrôle donne neuf mille sept cents euros, exactement le total des primes.
+ex-08-projet-graphique	0.00-4.70	Pour comparer trois régions, on choisit des colonnes, qui partent de zéro.
+ex-08-projet-graphique	5.10-6.78	Le Nord domine nettement.
+ex-08-projet-graphique	7.18-12.14	Le total des trois colonnes fait neuf mille sept cents euros, comme la somme des primes.
+ex-08-projet-graphique	12.54-18.21	La réponse à la question du début est donc claire, et le Nord mène avec cinq mille six cents euros.
+ex-90-resume	0.00-1.68	Résumons le Niveau 4.
+ex-90-resume	2.08-8.72	Pour chercher dans une autre table, on utilise recherche X, ou index et équiv avec le zéro final.
+ex-90-resume	9.12-15.41	Somme si ensemble et èn bé si ensemble additionnent et comptent sous conditions, avec des critères entre guillemets.
+ex-90-resume	15.81-21.48	Gauche, droite et esse té ixe té découpent un texte, et cé num le convertit en nombre.
+ex-90-resume	21.88-25.78	Une date est un nombre de jours, et fin mois trouve la fin du mois.
+ex-90-resume	26.18-32.91	Enfin, unique, filtre et trier déversent des listes entières, à condition de leur laisser la place.
+ex-91-action	0.00-4.61	Si cette vidéo t'a aidé, clique sur j'aime, partage-la et abonne-toi.
+ex-91-action	5.01-11.75	Et dis-moi en commentaire combien d'exercices tu as réussis sur six, et quelle fonction va te faire gagner le plus de temps !
+ex-92-suite	0.00-5.58	La suite, ce sera le Niveau 5, l'automatisation et la productivité.
+ex-92-suite	5.98-13.97	Tu y apprendras à résumer un tableau en quelques clics avec les tableaux croisés dynamiques, puis à automatiser un rapport qui revient chaque mois.
+ex-93-merci	0.00-2.38	Merci d'avoir suivi tout le Niveau 4.
+ex-93-merci	2.78-6.95	Bravo pour ton travail, et à très bientôt sur Actu Bèyssixe !
+
+### lecon-1
+l1-definition	0.00-1.95	Voici d'abord la définition.
+l1-definition	2.35-10.06	La fonction recherche X cherche une valeur dans une colonne, puis renvoie l'information placée sur la même ligne dans une autre colonne.
+l1-definition	10.46-17.19	Elle prend trois arguments obligatoires, la valeur cherchée, la colonne où chercher et la colonne à renvoyer.
+l1-definition	17.59-23.09	Un quatrième argument, facultatif, dit quoi afficher si la valeur est introuvable.
+l1-definition	23.49-26.50	Par défaut, la correspondance est exacte.
+l1-definition	26.89-33.28	Cette fonction existe dans les versions récentes, Microsoft 365 et Excel 2021.
+l1-intuition	0.00-3.98	En clair, recherche X consulte un annuaire à ta place.
+l1-intuition	4.38-8.09	Tu lui donnes un code, il trouve la bonne ligne dans la liste.
+l1-intuition	8.49-12.40	Puis il te lit le nom ou la région écrits sur cette même ligne.
+l1-exemple-1	0.00-1.75	Voici un premier exemple.
+l1-exemple-1	2.15-6.86	En a sept, on a saisi le code cé trois, et on veut le nom du conseiller.
+l1-exemple-1	7.26-19.33	En bé sept, on écrit égal recherche X parenthèse ouvrante, a sept, point-virgule, a deux deux-points a cinq, point-virgule, bé deux deux-points bé cinq, parenthèse fermante.
+l1-exemple-1	19.73-23.63	Excel parcourt la colonne des codes, de a deux à a cinq.
+l1-exemple-1	24.03-27.04	Il trouve cé trois sur la troisième ligne de la liste.
+l1-exemple-1	27.44-31.50	Il renvoie alors le nom écrit sur cette ligne, dans la colonne B.
+l1-exemple-1	31.90-33.32	Le résultat est Chloé.
+l1-exemple-2	0.00-1.75	Passons au deuxième exemple.
+l1-exemple-2	2.15-7.38	Les contrats et les conseillers sont deux tableaux structurés, nommés Contrats et Conseillers.
+l1-exemple-2	7.78-10.96	Dans le tableau Contrats, on ajoute une colonne Nom.
+l1-exemple-2	11.36-24.77	En cé deux, on écrit égal recherche X parenthèse ouvrante, Code de cette ligne, point-virgule, Conseillers, colonne Code, point-virgule, Conseillers, colonne Nom, parenthèse fermante.
+l1-exemple-2	25.17-28.81	Ici, arobase Code désigne le code de la même ligne.
+l1-exemple-2	29.21-33.46	Pour le premier contrat, le code est cé deux, donc le nom est Bruno.
+l1-exemple-2	33.86-40.25	Comme dans tout tableau structuré, Excel remplit aussitôt la colonne entière, sans recopie ni dollar.
+l1-exemple-3	0.00-1.84	Voici le troisième exemple.
+l1-exemple-3	2.24-5.61	On cherche maintenant le code cé neuf, qui n'existe pas.
+l1-exemple-3	6.01-9.45	Excel affiche alors l'erreur #N/A.
+l1-exemple-3	9.85-12.92	Elle signifie que la valeur cherchée n'a pas été trouvée.
+l1-exemple-3	13.32-17.14	Pour un message plus clair, on ajoute le quatrième argument.
+l1-exemple-3	17.54-32.28	On écrit alors égal recherche X parenthèse ouvrante, a sept, point-virgule, a deux deux-points a cinq, point-virgule, bé deux deux-points bé cinq, point-virgule, guillemets, Inconnu, guillemets, parenthèse fermante.
+l1-exemple-3	32.68-35.60	Cette fois, la cellule affiche simplement Inconnu.
+l1-erreur	0.00-2.20	Voici maintenant l'erreur fréquente.
+l1-erreur	2.60-8.10	La formule renvoie #N/A, alors que le code cé trois existe bien dans la liste.
+l1-erreur	8.50-10.18	La cause est invisible.
+l1-erreur	10.58-16.69	Le code saisi en a sept se termine par un espace, et pour Excel, ce n'est plus le même texte.
+l1-erreur	17.09-19.21	La correction vient du Niveau 3.
+l1-erreur	19.61-26.00	On entoure a sept de la fonction supprime espace, qui retire l'espace en trop, et Excel retrouve Chloé.
+l1-retenir	0.00-2.47	Retenons l'essentiel de cette leçon.
+l1-retenir	2.87-8.73	Recherche X trouve la ligne de la valeur cherchée, puis renvoie l'information de la colonne demandée.
+l1-retenir	9.13-14.37	Ajoute le quatrième argument pour afficher un message si la valeur est introuvable.
+l1-retenir	14.77-19.20	Avec des tableaux structurés, tu n'as besoin ni de dollar ni de recopie.
+l1-retenir	19.59-23.76	Et si une valeur présente reste introuvable, cherche un espace caché.
+
+### lecon-2
+l2-definition	0.00-3.46	Voici d'abord la définition, en deux fonctions.
+l2-definition	3.86-8.55	La fonction index renvoie la valeur placée à une position donnée dans une plage.
+l2-definition	8.95-12.04	Par exemple, la troisième valeur de la liste.
+l2-definition	12.44-14.64	La fonction équiv fait l'inverse.
+l2-definition	15.04-17.95	Elle renvoie la position d'une valeur dans une plage.
+l2-definition	18.35-21.80	Son troisième argument vaut zéro pour une correspondance exacte.
+l2-definition	22.20-28.05	Ensemble, elles cherchent comme recherche X, et elles existent dans toutes les versions d'Excel.
+l2-intuition	0.00-2.74	En clair, pense à une salle de cinéma.
+l2-intuition	3.14-6.05	Équiv trouve ton numéro de rang à partir de ton nom.
+l2-intuition	6.45-11.15	Puis index va s'asseoir à ce rang, et lit ce qui s'y trouve dans la colonne choisie.
+l2-exemple-1	0.00-3.46	Voici un premier exemple, avec index seule.
+l2-exemple-1	3.86-12.64	En bé sept, on écrit égal index parenthèse ouvrante, bé deux deux-points bé cinq, point-virgule, 3, parenthèse fermante.
+l2-exemple-1	13.04-15.87	Excel compte les positions dans la colonne des noms.
+l2-exemple-1	16.27-21.59	Awa est en position un, Bruno en position deux, Chloé en position trois.
+l2-exemple-1	21.99-23.77	Index renvoie donc Chloé.
+l2-exemple-2	0.00-3.54	Passons au deuxième exemple, avec équiv seule.
+l2-exemple-2	3.94-6.41	On veut savoir où se trouve le code cé quatre.
+l2-exemple-2	6.81-19.33	En bé sept, on écrit égal équiv parenthèse ouvrante, guillemets, cé quatre, guillemets, point-virgule, a deux deux-points a cinq, point-virgule, 0, parenthèse fermante.
+l2-exemple-2	19.73-21.85	Excel descend la liste des codes.
+l2-exemple-2	22.25-23.75	Cé un, ce n'est pas lui.
+l2-exemple-2	24.15-25.84	Cé deux et cé trois non plus.
+l2-exemple-2	26.24-27.55	Cé quatre, c'est le bon.
+l2-exemple-2	27.95-32.29	Le code est en quatrième position, donc équiv renvoie quatre.
+l2-exemple-2	32.69-37.65	Attention, c'est une position dans la plage, pas un numéro de ligne de la feuille.
+l2-exemple-3	0.00-3.64	Voici le troisième exemple, les deux fonctions ensemble.
+l2-exemple-3	4.04-8.12	En a sept, on a le code cé quatre, et on veut sa région.
+l2-exemple-3	8.52-25.83	En bé sept, on écrit égal index parenthèse ouvrante, cé deux deux-points cé cinq, point-virgule, équiv parenthèse ouvrante, a sept, point-virgule, a deux deux-points a cinq, point-virgule, 0, parenthèse fermante, parenthèse fermante.
+l2-exemple-3	26.23-29.24	Excel calcule d'abord la fonction de l'intérieur.
+l2-exemple-3	29.64-32.19	Équiv trouve cé quatre en position quatre.
+l2-exemple-3	32.59-36.76	Ensuite, index lit la quatrième valeur de la colonne des régions.
+l2-exemple-3	37.16-39.00	La cellule affiche Est.
+l2-erreur	0.00-2.30	Voici maintenant l'erreur fréquente.
+l2-erreur	2.70-4.82	On oublie le zéro à la fin d'équiv.
+l2-erreur	5.22-10.19	Sans lui, équiv fait une recherche approchée, prévue pour une liste triée.
+l2-erreur	10.59-15.91	Le résultat peut être faux, ou donner #N/A, comme ici.
+l2-erreur	16.31-17.98	La correction est simple.
+l2-erreur	18.38-23.34	On ajoute toujours le zéro comme troisième argument, et la recherche redevient exacte.
+l2-retenir	0.00-2.30	Retenons l'essentiel de cette leçon.
+l2-retenir	2.70-5.52	Index renvoie la n-ième valeur d'une plage.
+l2-retenir	5.92-11.33	Équiv renvoie la position d'une valeur, avec le zéro final pour une recherche exacte.
+l2-retenir	11.73-17.76	Pour chercher dans toutes les versions d'Excel, on place équiv à l'intérieur, et index autour.
+
+### lecon-3
+l3-definition	0.00-1.95	Voici d'abord la définition.
+l3-definition	2.35-8.75	La fonction somme si ensemble additionne une plage, mais seulement sur les lignes qui respectent des conditions.
+l3-definition	9.15-11.79	Son premier argument est la plage à additionner.
+l3-definition	12.19-17.07	Viennent ensuite des paires, une plage à tester, puis le critère à respecter.
+l3-definition	17.47-22.07	La fonction èn bé si ensemble compte les lignes, avec les mêmes paires.
+l3-definition	22.47-26.02	Une ligne n'est retenue que si toutes les conditions sont vraies.
+l3-definition	26.42-28.37	Chaque critère s'écrit entre guillemets.
+l3-intuition	0.00-3.18	En clair, chaque condition agit comme un tamis.
+l3-intuition	3.58-6.15	Seules les lignes qui passent tous les tamis sont gardées.
+l3-intuition	6.55-9.64	Ensuite, Excel les additionne ou les compte.
+l3-exemple-1	0.00-1.75	Voici un premier exemple.
+l3-exemple-1	2.15-4.78	On veut le total des primes des contrats Auto.
+l3-exemple-1	5.18-19.47	En dé deux, on écrit égal somme si ensemble parenthèse ouvrante, Contrats, colonne Prime, point-virgule, Contrats, colonne Produit, point-virgule, guillemets, Auto, guillemets, parenthèse fermante.
+l3-exemple-1	19.87-22.70	Excel repère les lignes dont le produit est Auto.
+l3-exemple-1	23.10-24.07	Il y en a trois.
+l3-exemple-1	24.47-28.73	Il additionne leurs primes, mille deux cents plus neuf cents plus mille cinq cents.
+l3-exemple-1	29.13-31.75	La cellule affiche trois mille six cents euros.
+l3-exemple-2	0.00-1.75	Passons au deuxième exemple.
+l3-exemple-2	2.15-4.28	Combien y a-t-il de contrats Auto ?
+l3-exemple-2	4.88-15.71	En dé cinq, on écrit égal èn bé si ensemble parenthèse ouvrante, Contrats, colonne Produit, point-virgule, guillemets, Auto, guillemets, parenthèse fermante.
+l3-exemple-2	16.11-20.37	Il n'y a pas de plage à additionner, Excel compte seulement les lignes retenues.
+l3-exemple-2	20.77-21.75	Il y en a trois.
+l3-exemple-2	22.14-28.80	Bonus, on en déduit la prime moyenne Auto, trois mille six cents divisé par trois, soit mille deux cents euros.
+l3-exemple-3	0.00-3.46	Voici le troisième exemple, avec deux conditions.
+l3-exemple-3	3.85-6.05	On veut les primes Auto d'au moins mille euros.
+l3-exemple-3	6.45-29.64	En dé huit, on écrit égal somme si ensemble parenthèse ouvrante, Contrats, colonne Prime, point-virgule, Contrats, colonne Produit, point-virgule, guillemets, Auto, guillemets, point-virgule, Contrats, colonne Prime, point-virgule, guillemets, supérieur ou égal à 1000, guillemets, parenthèse fermante.
+l3-exemple-3	30.04-32.97	Le premier tamis garde les trois contrats Auto.
+l3-exemple-3	33.37-37.79	Le second tamis écarte le contrat à neuf cents euros, sous le seuil.
+l3-exemple-3	38.19-42.35	Il reste mille deux cents plus mille cinq cents, soit deux mille sept cents euros.
+l3-erreur	0.00-2.20	Voici maintenant l'erreur fréquente.
+l3-erreur	2.60-6.06	On écrit le critère supérieur ou égal à mille sans guillemets.
+l3-erreur	6.46-10.19	Excel refuse alors la formule et affiche un message d'erreur.
+l3-erreur	10.59-15.38	La correction consiste à entourer le critère de guillemets, opérateur compris.
+l3-erreur	15.78-20.47	Retiens que dans ces fonctions, un critère est toujours un texte entre guillemets.
+l3-retenir	0.00-2.47	Retenons l'essentiel de cette leçon.
+l3-retenir	2.87-6.60	Somme si ensemble additionne, èn bé si ensemble compte.
+l3-retenir	7.00-13.38	Pour somme si ensemble, la plage à additionner vient en premier, puis les paires de plage et de critère.
+l3-retenir	13.78-17.33	Une ligne n'est retenue que si toutes les conditions sont vraies.
+l3-retenir	17.73-21.45	Et chaque critère s'écrit entre guillemets, opérateur compris.
+
+### lecon-4
+l4-definition	0.00-3.28	Voici d'abord la définition, en quatre outils.
+l4-definition	3.68-7.75	Gauche renvoie les premiers caractères d'un texte, et droite les derniers.
+l4-definition	8.14-13.02	Esse té ixe té extrait des caractères au milieu, à partir d'une position de départ.
+l4-definition	13.42-19.73	Èn bé car donne la longueur d'un texte, en comptant chaque caractère, espaces et tirets compris.
+l4-definition	20.13-24.12	Enfin, le symbole esperluette colle des textes bout à bout.
+l4-intuition	0.00-2.92	En clair, ce sont des ciseaux et de la colle.
+l4-intuition	3.32-7.13	Chaque caractère occupe une case numérotée, de gauche à droite.
+l4-intuition	7.53-10.53	Tu dis où couper, et Excel découpe pour toi.
+l4-exemple-1	0.00-6.03	Voici un premier exemple, sur la référence AUT-2026-0142.
+l4-exemple-1	6.43-13.70	En bé deux, on écrit égal gauche parenthèse ouvrante, a deux, point-virgule, 3, parenthèse fermante.
+l4-exemple-1	14.10-17.91	Excel garde les trois premiers caractères, A, U, T.
+l4-exemple-1	18.31-29.51	En cé deux, on écrit égal droite parenthèse ouvrante, a deux, point-virgule, 4, parenthèse fermante, qui garde les quatre derniers, zéro un quatre deux.
+l4-exemple-1	29.91-36.74	En dé deux, égal èn bé car parenthèse ouvrante, a deux, parenthèse fermante compte les caractères.
+l4-exemple-1	37.14-41.91	Trois lettres, un tiret, quatre chiffres, un tiret et quatre chiffres.
+l4-exemple-1	42.31-43.99	Cela fait treize caractères.
+l4-exemple-2	0.00-3.73	Passons au deuxième exemple, l'année cachée au milieu.
+l4-exemple-2	4.12-5.80	On numérote les caractères.
+l4-exemple-2	6.21-11.44	A est en un, U en deux, T en trois, le tiret en quatre, et l'année commence en cinq.
+l4-exemple-2	11.84-21.69	En bé deux, on écrit égal esse té ixe té parenthèse ouvrante, a deux, point-virgule, 5, point-virgule, 4, parenthèse fermante.
+l4-exemple-2	22.09-27.40	Excel part de la position cinq et prend quatre caractères, deux zéro deux six.
+l4-exemple-2	27.80-31.23	On recopie vers le bas, et chaque contrat a son année.
+l4-exemple-3	0.00-3.00	Voici le troisième exemple, l'assemblage.
+l4-exemple-3	3.40-7.56	On veut une étiquette avec le prénom, un tiret, puis le code.
+l4-exemple-3	7.96-14.80	En cé deux, on écrit égal a deux esperluette guillemets, tiret, guillemets esperluette bé deux.
+l4-exemple-3	15.20-17.83	L'esperluette colle les morceaux dans l'ordre.
+l4-exemple-3	18.23-24.36	Le prénom, puis le tiret écrit entre guillemets, car c'est un texte fixe, puis le code.
+l4-exemple-3	24.76-28.57	On obtient Awa-cé un, et en recopiant, Bruno-cé deux.
+l4-erreur	0.00-2.20	Voici maintenant l'erreur fréquente.
+l4-erreur	2.60-6.14	On additionne les numéros extraits, et la somme vaut zéro.
+l4-erreur	6.54-13.29	La raison est que gauche, droite et esse té ixe té renvoient toujours du texte, même quand on voit des chiffres.
+l4-erreur	13.69-15.98	Et la fonction somme ignore le texte.
+l4-erreur	16.38-20.82	La correction est la fonction cé num, qui convertit un texte en nombre.
+l4-erreur	21.22-30.63	On écrit donc égal cé num parenthèse ouvrante, droite parenthèse ouvrante, a deux, point-virgule, 4, parenthèse fermante, parenthèse fermante.
+l4-erreur	31.03-37.42	Cette fois, la somme donne bien cent quarante-deux plus quatre-vingt-sept plus dix-neuf, soit deux cent quarante-huit.
+l4-retenir	0.00-2.47	Retenons l'essentiel de cette leçon.
+l4-retenir	2.87-9.44	Gauche, droite et esse té ixe té découpent, èn bé car mesure, et l'esperluette assemble.
+l4-retenir	9.84-13.65	Compte les positions caractère par caractère, tirets compris.
+l4-retenir	14.05-17.05	Le résultat d'un découpage est toujours du texte.
+l4-retenir	17.45-20.73	Pour le transformer en nombre, utilise cé num.
+
+### lecon-5
+l5-definition	0.00-1.95	Voici d'abord la définition.
+l5-definition	2.35-6.70	Pour Excel, une date est un nombre entier, son numéro de série.
+l5-definition	7.10-11.15	Le premier janvier mil neuf cent vaut un, et chaque jour ajoute un.
+l5-definition	11.55-16.25	La fonction date fabrique une date à partir d'une année, d'un mois et d'un jour.
+l5-definition	16.65-20.18	Les fonctions année, mois et jour décomposent une date.
+l5-definition	20.59-22.89	Fin mois renvoie le dernier jour d'un mois.
+l5-definition	23.29-28.70	Enfin, aujourd'hui renvoie la date du jour, mise à jour à chaque ouverture du fichier.
+l5-intuition	0.00-4.26	En clair, imagine un calendrier où chaque jour porte un numéro.
+l5-intuition	4.66-7.93	Ajouter trente à une date donne la date trente jours plus tard.
+l5-intuition	8.33-11.79	Et soustraire deux dates donne le nombre de jours qui les séparent.
+l5-exemple-1	0.00-1.75	Voici un premier exemple.
+l5-exemple-1	2.15-5.96	En a deux, on a la date du premier janvier deux mille vingt-six.
+l5-exemple-1	6.36-10.07	En bé deux, on recopie cette date au format Standard.
+l5-exemple-1	10.47-14.19	Excel affiche quarante-six mille vingt-trois, son numéro de série.
+l5-exemple-1	14.59-18.75	En cé deux, on ajoute trente jours avec égal a deux plus 30.
+l5-exemple-1	19.15-26.06	Excel calcule quarante-six mille cinquante-trois, et l'affiche comme une date, le trente et un janvier deux mille vingt-six.
+l5-exemple-2	0.00-1.75	Passons au deuxième exemple.
+l5-exemple-2	2.15-7.56	Un contrat prend effet le quinze mars deux mille vingt-six, et on veut sa date anniversaire.
+l5-exemple-2	7.96-26.78	En bé deux, on écrit égal date parenthèse ouvrante, année parenthèse ouvrante, a deux, parenthèse fermante plus 1, point-virgule, mois parenthèse ouvrante, a deux, parenthèse fermante, point-virgule, jour parenthèse ouvrante, a deux, parenthèse fermante, parenthèse fermante.
+l5-exemple-2	27.18-32.24	Excel décompose la date, année deux mille vingt-six, mois trois, jour quinze.
+l5-exemple-2	32.64-37.77	Il ajoute un à l'année, puis reconstruit la date, le quinze mars deux mille vingt-sept.
+l5-exemple-2	38.17-40.90	En cé deux, on soustrait les deux dates.
+l5-exemple-2	41.30-44.22	Le contrat couvre trois cent soixante-cinq jours.
+l5-exemple-3	0.00-1.84	Voici le troisième exemple.
+l5-exemple-3	2.24-4.70	La prime est due le dernier jour du mois.
+l5-exemple-3	5.09-12.80	En bé deux, on écrit égal fin mois parenthèse ouvrante, a deux, point-virgule, 0, parenthèse fermante.
+l5-exemple-3	13.20-19.93	Le deuxième argument vaut zéro, donc on reste en mars, et Excel renvoie le trente et un mars.
+l5-exemple-3	20.33-22.37	Avec un, on avance d'un mois.
+l5-exemple-3	22.77-27.28	Fin mois renvoie alors le trente avril, car avril n'a que trente jours.
+l5-exemple-3	27.68-29.98	Excel connaît le calendrier pour toi.
+l5-erreur	0.00-2.20	Voici maintenant l'erreur fréquente.
+l5-erreur	2.60-6.06	On ajoute trente jours, et Excel affiche dièse valeur
+l5-erreur	6.46-9.47	Regarde la date, elle est alignée à gauche.
+l5-erreur	9.87-13.85	Elle a été saisie avec des points, et Excel la lit comme un texte.
+l5-erreur	14.25-20.46	La correction est de saisir la date avec des barres obliques, quinze barre zéro trois barre deux mille vingt-six.
+l5-erreur	20.86-25.38	La date s'aligne alors à droite, et le calcul donne le quatorze avril.
+l5-retenir	0.00-2.47	Retenons l'essentiel de cette leçon.
+l5-retenir	2.87-7.22	Une date est un nombre de jours, donc on peut l'additionner et la soustraire.
+l5-retenir	7.62-11.95	Date construit une date, année, mois et jour la décomposent.
+l5-retenir	12.35-15.36	Fin mois donne le dernier jour du mois, sans erreur.
+l5-retenir	15.76-20.11	Et une date alignée à gauche est un texte, à saisir de nouveau correctement.
+
+### lecon-6
+l6-definition	0.00-2.02	Voici d'abord la définition.
+l6-definition	2.42-6.48	Ces trois fonctions renvoient une liste entière, et non une seule valeur.
+l6-definition	6.88-10.05	Unique renvoie chaque valeur d'une plage une seule fois.
+l6-definition	10.45-13.20	Filtre renvoie les lignes où une condition est vraie.
+l6-definition	13.60-19.20	Trier range une plage, avec un pour l'ordre croissant et moins un pour l'ordre décroissant.
+l6-definition	19.59-25.18	On écrit la formule dans une seule cellule, et le résultat se déverse dans les cellules voisines.
+l6-definition	25.58-30.36	Elles existent dans Microsoft 365 et Excel 2021.
+l6-intuition	0.00-3.19	En clair, c'est un rapport qui se refait tout seul.
+l6-intuition	3.60-6.77	Une seule formule produit autant de lignes que nécessaire.
+l6-intuition	7.17-11.25	Ajoute un contrat dans le tableau, et la liste s'allonge d'elle-même.
+l6-exemple-1	0.00-1.84	Voici un premier exemple.
+l6-exemple-1	2.24-5.08	On veut la liste des produits vendus, sans doublon.
+l6-exemple-1	5.48-12.84	En dé deux, on écrit égal unique parenthèse ouvrante, Contrats, colonne Produit, parenthèse fermante.
+l6-exemple-1	13.24-16.52	Excel lit la colonne Produit, avec ses six lignes.
+l6-exemple-1	16.92-22.43	Il garde la première apparition de chaque produit, et déverse le résultat sur trois cellules.
+l6-exemple-1	22.83-25.31	Auto, Santé et Habitation.
+l6-exemple-2	0.00-2.11	Passons au deuxième exemple.
+l6-exemple-2	2.51-4.54	On veut la liste des contrats Auto.
+l6-exemple-2	4.94-17.82	En dé deux, on écrit égal filtre parenthèse ouvrante, Contrats, colonne Contrat, point-virgule, Contrats, colonne Produit, égal à guillemets, Auto, guillemets, parenthèse fermante.
+l6-exemple-2	18.22-21.77	Pour chaque ligne, Excel teste si le produit vaut Auto.
+l6-exemple-2	22.16-26.14	Il obtient vrai, faux, vrai, faux, vrai, faux.
+l6-exemple-2	26.54-33.10	Filtre renvoie les contrats des lignes vraies, P-101, P-103 et P-105.
+l6-exemple-3	0.00-3.81	Voici le troisième exemple, deux fonctions emboîtées.
+l6-exemple-3	4.21-7.58	On veut les primes Auto, de la plus forte à la plus faible.
+l6-exemple-3	7.98-28.13	En dé deux, on écrit égal trier parenthèse ouvrante, filtre parenthèse ouvrante, Contrats, colonne Prime, point-virgule, Contrats, colonne Produit, égal à guillemets, Auto, guillemets, parenthèse fermante, point-virgule, 1, point-virgule, moins 1, parenthèse fermante.
+l6-exemple-3	28.53-31.54	Excel calcule d'abord la fonction de l'intérieur.
+l6-exemple-3	31.94-35.75	Filtre donne mille deux cents, neuf cents et mille cinq cents.
+l6-exemple-3	36.15-41.82	Puis trier range cette liste sur sa première colonne, avec moins un pour l'ordre décroissant.
+l6-exemple-3	42.22-46.28	Le résultat est mille cinq cents, mille deux cents, neuf cents.
+l6-erreur	0.00-2.30	Voici maintenant l'erreur fréquente.
+l6-erreur	2.70-6.96	La formule est juste, et pourtant Excel affiche #PROPAGATION!
+l6-erreur	7.36-14.17	Le résultat doit se déverser de dé deux à dé quatre, mais la cellule dé trois est déjà occupée par un texte.
+l6-erreur	14.57-16.86	Excel refuse d'écraser ton contenu.
+l6-erreur	17.26-18.93	La correction est simple.
+l6-erreur	19.33-23.23	On vide la cellule dé trois, et la liste se déverse aussitôt.
+l6-retenir	0.00-2.30	Retenons l'essentiel de cette leçon.
+l6-retenir	2.70-10.51	Unique enlève les doublons, filtre garde les lignes qui respectent une condition, et trier les met dans l'ordre.
+l6-retenir	10.91-14.98	Tu peux les emboîter, par exemple trier le résultat d'un filtre.
+l6-retenir	15.38-21.50	Et si Excel affiche une erreur de propagation, libère les cellules où le résultat doit se déverser.
+
+### ouverture
+n4-01-accueil	0.00-2.74	Bonjour et bienvenue sur Actu Bèyssixe !
+n4-01-accueil	3.14-8.19	Dans cette vidéo, tu suis tout le Niveau 4 d'Excel, les fonctions avancées.
+n4-01-accueil	8.59-16.83	Il y a six leçons, puis six exercices entièrement corrigés, et enfin un projet qui rapproche deux tables pour produire une synthèse contrôlée.
+n4-02-accroche	0.00-2.21	Commençons par une question d'examen.
+n4-02-accroche	2.61-3.58	Tu as deux tables.
+n4-02-accroche	3.98-8.59	La première liste les contrats, avec le code du conseiller qui les a vendus.
+n4-02-accroche	8.99-13.87	La seconde donne, pour chaque code, le nom du conseiller et sa région.
+n4-02-accroche	14.27-18.61	Quel est le total des primes de la région Nord, sans rien recopier à la main ?
+n4-02-accroche	19.21-20.98	Garde ta réponse en tête.
+n4-02-accroche	21.38-25.20	À la fin de la vidéo, tu sauras le calculer en deux formules.
+n4-03-programme	0.00-1.93	Voici le programme de la vidéo.
+n4-03-programme	2.33-8.91	Tu apprendras d'abord à chercher une valeur dans une autre table, avec recherche X, puis avec index et équiv.
+n4-03-programme	9.31-18.36	Viendront ensuite les sommes et les comptages à plusieurs conditions, les fonctions de texte, les fonctions de dates, et enfin les fonctions dynamiques.
+n4-03-programme	18.75-23.99	Les exemples suivent les contrats d'Actu Bèyssixe Assurance, une entreprise fictive.
+n4-03-programme	24.39-29.00	Les chapitres sont dans la description, alors avance à ton rythme.
+n4-04-prerequis	0.00-2.92	Avant de commencer, un mot sur les versions.
+n4-04-prerequis	3.32-11.40	Les fonctions récentes, comme recherche X et les fonctions dynamiques, demandent Microsoft 365 ou Excel 2021.
+n4-04-prerequis	11.80-15.17	Les autres fonctions de ce niveau marchent dans toutes les versions.
+n4-04-prerequis	15.57-20.00	Et dans Excel en français, les arguments sont séparés par un point-virgule.
+

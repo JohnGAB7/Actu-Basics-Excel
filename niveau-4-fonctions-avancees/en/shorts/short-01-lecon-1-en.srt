@@ -1,0 +1,156 @@
+1
+00:00:00,500 --> 00:00:01,910
+Here is the definition first.
+
+2
+00:00:02,700 --> 00:00:06,832
+The XLOOKUP function looks for a value in a column, then returns the information on
+
+3
+00:00:06,872 --> 00:00:08,390
+the same row in another column.
+
+4
+00:00:09,180 --> 00:00:13,313
+It takes three required arguments, the value to find, the column to search and
+
+5
+00:00:13,353 --> 00:00:14,436
+the column to return.
+
+6
+00:00:15,226 --> 00:00:19,391
+A fourth argument, which is optional, says what to show if the value is not found.
+
+7
+00:00:20,181 --> 00:00:21,895
+By default, the match is exact.
+
+8
+00:00:22,685 --> 00:00:27,813
+This function exists in recent versions, Microsoft 365 and Excel 2021.
+
+9
+00:00:29,153 --> 00:00:32,187
+In plain words, XLOOKUP reads a directory for you.
+
+10
+00:00:32,977 --> 00:00:35,689
+You give it a code, and it finds the right row in the list.
+
+11
+00:00:36,479 --> 00:00:39,373
+Then it reads you the name or the region written on that same row.
+
+12
+00:00:40,713 --> 00:00:41,917
+Here is a first example.
+
+13
+00:00:42,707 --> 00:00:46,366
+In A7, we entered the code C03, and we want the advisor's name.
+
+14
+00:00:47,156 --> 00:00:55,411
+In B7, we type =XLOOKUP(A7,A2:A5,B2:B5).
+
+15
+00:00:56,201 --> 00:00:59,352
+Excel scans the code column, from A2 to A5.
+
+16
+00:01:00,142 --> 00:01:02,518
+It finds C03 on the third row of the list.
+
+17
+00:01:03,308 --> 00:01:06,317
+It then returns the name written on that row, in column B.
+
+18
+00:01:07,107 --> 00:01:08,537
+The result is Chloé.
+
+19
+00:01:10,578 --> 00:01:11,946
+Here is the third example.
+
+20
+00:01:12,736 --> 00:01:15,828
+We now look for the code C09, which does not exist.
+
+21
+00:01:16,618 --> 00:01:18,632
+Excel then shows the #N/A error.
+
+22
+00:01:19,422 --> 00:01:21,173
+It means the value was not found.
+
+23
+00:01:21,963 --> 00:01:24,488
+For a clearer message, we add the fourth argument.
+
+24
+00:01:25,278 --> 00:01:33,921
+We then type =XLOOKUP(A7,A2:A5,B2:B5,"Unknown").
+
+25
+00:01:34,711 --> 00:01:36,664
+This time, the cell simply shows Unknown.
+
+26
+00:01:38,704 --> 00:01:39,804
+Now for the common mistake.
+
+27
+00:01:40,594 --> 00:01:44,480
+The formula returns #N/A, even though the code C03 is in the list.
+
+28
+00:01:45,270 --> 00:01:46,467
+The cause is invisible.
+
+29
+00:01:47,257 --> 00:01:52,197
+The code typed in A7 ends with a space, and for Excel, it is no longer the same
+
+30
+00:01:52,237 --> 00:01:52,512
+text.
+
+31
+00:01:53,302 --> 00:01:54,901
+The fix comes from Level 3.
+
+32
+00:01:55,691 --> 00:02:00,717
+We wrap A7 in the TRIM function, which removes the extra space, and Excel finds
+
+33
+00:02:00,757 --> 00:02:01,102
+Chloé.
+
+34
+00:02:03,142 --> 00:02:04,261
+Let's sum up this lesson.
+
+35
+00:02:05,051 --> 00:02:08,920
+XLOOKUP finds the row of the value you look for, then returns the information
+
+36
+00:02:08,960 --> 00:02:10,342
+from the column you ask for.
+
+37
+00:02:11,132 --> 00:02:14,439
+Add the fourth argument to show a message when the value is not found.
+
+38
+00:02:15,229 --> 00:02:18,815
+With structured tables, you need no dollar signs and no copying.
+
+39
+00:02:19,605 --> 00:02:23,468
+And if a value that exists still cannot be found, look for a hidden space.
+
