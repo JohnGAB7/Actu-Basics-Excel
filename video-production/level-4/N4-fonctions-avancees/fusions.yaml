@@ -1,0 +1,205 @@
+# Vidéos fusionnées pour TikTok et Instagram, Niveau 4 (JG, 24/12/2026 : fusion dès le Niveau 2).
+# Une compétence = une vidéo : la carte de chapitre (une seule introduction), la leçon complète, le ou les exercices
+# corrigés de la même compétence, puis « À retenir » comme conclusion unique. Les projets restent dans la vidéo longue.
+# Jamais de logo ; « Actu-Basics » en petit ; carte de fin « lien dans la bio », aucune mention de YouTube (DEC-071).
+# Rendu : python3 ../../level-1/tools/fusion.py fr --config fusions.yaml --cours <dossier de la vidéo longue> --sortie <dossier>
+marque:
+  fr: Actu-Basics · Excel Niveau 4
+  en: Actu-Basics · Excel Level 4
+fin:
+  fr:
+    titre: Le cours complet du Niveau 4
+    lien: lien dans la bio
+  en:
+    titre: The full Level 4 course
+    lien: link in bio
+videos:
+- nom: competence-1-recherchex
+  morceaux:
+  - chapitre-1
+  - l1-definition
+  - l1-intuition
+  - l1-exemple-1
+  - l1-exemple-2
+  - l1-exemple-3
+  - l1-erreur
+  - ex-01-enonce
+  - ex-01-correction
+  - l1-retenir
+  titre:
+    fr: 'RECHERCHEX : leçon complète + exercice corrigé'
+    en: 'XLOOKUP: full lesson + worked exercise'
+  legende:
+    fr: 'RECHERCHEX de A à Z : la définition, trois exemples, l''erreur #N/A, puis un exercice corrigé. Niveau 4, compétence 1.'
+    en: 'XLOOKUP from A to Z: the definition, three examples, the #N/A mistake, then a worked exercise. Level 4, skill 1.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#RECHERCHEX'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#XLOOKUP'
+    - '#ExcelTips'
+    - '#LearnExcel'
+    - '#Spreadsheet'
+- nom: competence-2-index-equiv
+  morceaux:
+  - chapitre-2
+  - l2-definition
+  - l2-intuition
+  - l2-exemple-1
+  - l2-exemple-2
+  - l2-exemple-3
+  - l2-erreur
+  - ex-02-enonce
+  - ex-02-correction
+  - l2-retenir
+  titre:
+    fr: 'INDEX + EQUIV : leçon complète + exercice corrigé'
+    en: 'INDEX + MATCH: full lesson + worked exercise'
+  legende:
+    fr: 'EQUIV trouve la position, INDEX lit la valeur : trois exemples, l''oubli du 0, puis un exercice corrigé. Niveau 4, compétence
+      2.'
+    en: 'MATCH finds the position, INDEX reads the value: three examples, the missing 0, then a worked exercise. Level 4, skill 2.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#INDEXEQUIV'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#IndexMatch'
+    - '#ExcelTips'
+    - '#LearnExcel'
+    - '#Spreadsheet'
+- nom: competence-3-somme-si-ens
+  morceaux:
+  - chapitre-3
+  - l3-definition
+  - l3-intuition
+  - l3-exemple-1
+  - l3-exemple-2
+  - l3-exemple-3
+  - l3-erreur
+  - ex-03-enonce
+  - ex-03-correction
+  - l3-retenir
+  titre:
+    fr: 'SOMME.SI.ENS et NB.SI.ENS : leçon + exercice corrigé'
+    en: 'SUMIFS and COUNTIFS: lesson + worked exercise'
+  legende:
+    fr: Additionner et compter avec plusieurs conditions, le piège des guillemets, puis un exercice corrigé. Niveau 4, compétence 3.
+    en: Add up and count with several conditions, the quotes trap, then a worked exercise. Level 4, skill 3.
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#SOMMESIENS'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#SUMIFS'
+    - '#ExcelTips'
+    - '#LearnExcel'
+    - '#Spreadsheet'
+- nom: competence-4-texte
+  morceaux:
+  - chapitre-4
+  - l4-definition
+  - l4-intuition
+  - l4-exemple-1
+  - l4-exemple-2
+  - l4-exemple-3
+  - l4-erreur
+  - ex-04-enonce
+  - ex-04-correction
+  - l4-retenir
+  titre:
+    fr: 'GAUCHE, STXT, DROITE : leçon + exercice corrigé'
+    en: 'LEFT, MID, RIGHT: lesson + worked exercise'
+  legende:
+    fr: Découper une référence, joindre des textes, convertir avec CNUM, puis un exercice corrigé. Niveau 4, compétence 4.
+    en: Cut a reference apart, join text, convert with VALUE, then a worked exercise. Level 4, skill 4.
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#FonctionsTexte'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#TextFunctions'
+    - '#ExcelTips'
+    - '#LearnExcel'
+    - '#Spreadsheet'
+- nom: competence-5-dates
+  morceaux:
+  - chapitre-5
+  - l5-definition
+  - l5-intuition
+  - l5-exemple-1
+  - l5-exemple-2
+  - l5-exemple-3
+  - l5-erreur
+  - ex-05-enonce
+  - ex-05-correction
+  - l5-retenir
+  titre:
+    fr: 'Les dates dans Excel : leçon + exercice type examen'
+    en: 'Dates in Excel: lesson + exam-style exercise'
+  legende:
+    fr: 'Une date est un nombre : calculer des durées, FIN.MOIS, puis le piège du 31 janvier en exercice corrigé. Niveau 4, compétence
+      5.'
+    en: 'A date is a number: compute durations, EOMONTH, then the January 31 trap as a worked exercise. Level 4, skill 5.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#DatesExcel'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#ExcelDates'
+    - '#ExcelTips'
+    - '#LearnExcel'
+    - '#Spreadsheet'
+- nom: competence-6-filtre-trier
+  morceaux:
+  - chapitre-6
+  - l6-definition
+  - l6-intuition
+  - l6-exemple-1
+  - l6-exemple-2
+  - l6-exemple-3
+  - l6-erreur
+  - ex-06-enonce
+  - ex-06-correction
+  - l6-retenir
+  titre:
+    fr: 'FILTRE, TRIER, UNIQUE : leçon + exercice type examen'
+    en: 'FILTER, SORT, UNIQUE: lesson + exam-style exercise'
+  legende:
+    fr: 'Des listes qui se mettent à jour seules, l''erreur #PROPAGATION!, puis un exercice type examen corrigé. Niveau 4, compétence
+      6.'
+    en: 'Lists that update themselves, the #SPILL! error, then a worked exam-style exercise. Level 4, skill 6.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#FonctionFILTRE'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#FILTERfunction'
+    - '#ExcelTips'
+    - '#LearnExcel'
+    - '#Spreadsheet'
