@@ -1,0 +1,266 @@
+# Excel Niveau 4 — leçon 3 : SOMME.SI.ENS et NB.SI.ENS (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+langue: fr
+nom_fichier: actu-basics-n4-lecon-3-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+sequences:
+- id: l3-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Additionner ou compter seulement les lignes qui respectent des conditions
+  points:
+  - {texte: "=SOMME.SI.ENS(plage_à_additionner ; plage_critère1 ; critère1 ; [plage_critère2 ; critère2] …)", a: "mot:paires"}
+  - {texte: "=NB.SI.ENS(plage_critère1 ; critère1 ; [plage_critère2 ; critère2] …)", a: "mot:compte"}
+  - {texte: "Une ligne compte seulement si toutes les conditions sont vraies", a: "mot:toutes"}
+  - {texte: "Critère entre guillemets : \"Auto\", \">=1000\"", a: "mot:guillemets"}
+  voix: Voici d'abord la définition. La fonction SOMME.SI.ENS additionne une plage, mais seulement sur les lignes qui
+    respectent des conditions. Son premier argument est la plage à additionner. Viennent ensuite des paires, une plage
+    à tester, puis le critère à respecter. La fonction NB.SI.ENS compte les lignes, avec les mêmes paires. Une ligne
+    n'est retenue que si toutes les conditions sont vraies. Chaque critère s'écrit entre guillemets.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l3-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Un tamis qui garde les bonnes lignes, puis une calculatrice
+  points:
+  - {texte: "Chaque condition est un tamis", a: "mot:tamis"}
+  - {texte: "Les lignes qui passent tous les tamis sont additionnées ou comptées", a: "mot:passent"}
+  voix: En clair, chaque condition agit comme un tamis. Seules les lignes qui passent tous les tamis sont gardées.
+    Ensuite, Excel les additionne ou les compte.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l3-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 9
+  largeur_cellule: 250
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &v0
+      A1: Contrat
+      B1: Produit
+      C1: Prime
+      A2: P-101
+      B2: Auto
+      C2: 1 200 €
+      A3: P-102
+      B3: Santé
+      C3: 2 500 €
+      A4: P-103
+      B4: Auto
+      C4: 900 €
+      A5: P-104
+      B5: Habitation
+      C5: 1 600 €
+      A6: P-105
+      B6: Auto
+      C6: 1 500 €
+      A7: P-106
+      B7: Santé
+      C7: 2 000 €
+      D1: Primes Auto
+    tableau: {plage: "A1:C7", nom: Contrats}
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: "mot:écrit"
+    formule: =SOMME.SI.ENS(Contrats[Prime];Contrats[Produit];"Auto")
+    taper: true
+    hl: formule
+  - a: "mot:repère"
+    taper: false
+    hl: null
+    remplissages: {B2: jaune, B4: jaune, B6: jaune}
+    note: Trois lignes Auto
+  - a: "mot:additionne"
+    remplissages: {B2: jaune, B4: jaune, B6: jaune, C2: jaune, C4: jaune, C6: jaune}
+    calcul: "1 200 + 900 + 1 500 = 3 600 €"
+  - a: "mot:affiche"
+    valeurs: {<<: *v0, D2: 3 600 €}
+    resultat: Total des primes Auto, 3 600 €
+  voix: Voici un premier exemple. On veut le total des primes des contrats Auto. En D2, on écrit
+    =SOMME.SI.ENS(Contrats[Prime];Contrats[Produit];"Auto"). Excel repère les lignes dont le produit est Auto. Il y en
+    a trois. Il additionne leurs primes, mille deux cents plus neuf cents plus mille cinq cents. La cellule affiche
+    trois mille six cents euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Additionner sous une condition
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:affiche"
+- id: l3-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 9
+  largeur_cellule: 250
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &v2
+      <<: *v0
+      D2: 3 600 €
+      D4: Nombre Auto
+    tableau: {plage: "A1:C7", nom: Contrats}
+    actif: D5
+    zone_nom: D5
+    formule: ''
+  - a: "mot:écrit"
+    formule: =NB.SI.ENS(Contrats[Produit];"Auto")
+    taper: true
+    hl: formule
+  - a: "mot:compte"
+    taper: false
+    hl: null
+    remplissages: {B2: jaune, B4: jaune, B6: jaune}
+    calcul: "1 + 1 + 1 = 3"
+  - a: "mot:moyenne"
+    valeurs: {<<: *v2, D5: '3'}
+    calcul: "Prime moyenne Auto = 3 600 € ÷ 3 = 1 200 €"
+    resultat: Trois contrats Auto
+  voix: Passons au deuxième exemple. Combien y a-t-il de contrats Auto ? En D5, on écrit
+    =NB.SI.ENS(Contrats[Produit];"Auto"). Il n'y a pas de plage à additionner, Excel compte seulement les lignes
+    retenues. Il y en a trois. Bonus, on en déduit la prime moyenne Auto, trois mille six cents divisé par trois, soit
+    mille deux cents euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Compter sous une condition
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:moyenne"
+- id: l3-exemple-3
+  type: schema
+  colonnes: 4
+  lignes: 9
+  largeur_cellule: 250
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &v3
+      <<: *v0
+      D2: 3 600 €
+      D4: Nombre Auto
+      D5: '3'
+      D7: Auto ≥ 1 000 €
+    tableau: {plage: "A1:C7", nom: Contrats}
+    actif: D8
+    zone_nom: D8
+    formule: ''
+  - a: "mot:écrit"
+    formule: =SOMME.SI.ENS(Contrats[Prime];Contrats[Produit];"Auto";Contrats[Prime];">=1000")
+    taper: true
+    hl: formule
+  - a: "mot:premier"
+    taper: false
+    hl: null
+    remplissages: {B2: jaune, B4: jaune, B6: jaune}
+    note: "Tamis 1 : produit Auto"
+  - a: "mot:second"
+    remplissages: {B2: vert, B6: vert, B4: rouge, C4: rouge}
+    note: "Tamis 2 : 900 € est sous 1 000 €, la ligne est écartée"
+  - a: "mot:reste"
+    remplissages: {B2: vert, B6: vert, C2: vert, C6: vert}
+    calcul: "1 200 + 1 500 = 2 700 €"
+    valeurs: {<<: *v3, D8: 2 700 €}
+    resultat: Deux conditions, 2 700 €
+  voix: Voici le troisième exemple, avec deux conditions. On veut les primes Auto d'au moins mille euros. En D8, on
+    écrit =SOMME.SI.ENS(Contrats[Prime];Contrats[Produit];"Auto";Contrats[Prime];">=1000"). Le premier tamis garde les
+    trois contrats Auto. Le second tamis écarte le contrat à neuf cents euros, sous le seuil. Il reste mille deux cents
+    plus mille cinq cents, soit deux mille sept cents euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Deux conditions à la fois
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:reste"
+- id: l3-erreur
+  type: schema
+  colonnes: 4
+  lignes: 9
+  largeur_cellule: 250
+  hauteur_cellule: 50
+  etats:
+  - valeurs: *v3
+    tableau: {plage: "A1:C7", nom: Contrats}
+    actif: D8
+    zone_nom: D8
+    formule: =SOMME.SI.ENS(Contrats[Prime];Contrats[Produit];"Auto";Contrats[Prime];>=1000)
+    hl: formule
+    note: Le critère >=1000 est écrit sans guillemets
+  - a: "mot:refuse"
+    faux: true
+    alerte: {titre: Problème avec cette formule, texte: "Excel ne peut pas valider cette formule."}
+  - a: "mot:entourer"
+    faux: false
+    alerte: null
+    formule: =SOMME.SI.ENS(Contrats[Prime];Contrats[Produit];"Auto";Contrats[Prime];">=1000")
+    valeurs: {<<: *v3, D8: 2 700 €}
+    resultat: Avec les guillemets, le critère est compris
+  voix: >-
+    Voici maintenant l'erreur fréquente. On écrit le critère supérieur ou égal à mille sans guillemets. Excel refuse
+    alors la formule et affiche un message d'erreur. La correction consiste à entourer le critère de guillemets, opérateur
+    compris. Retiens que dans ces fonctions, un critère est toujours un texte entre guillemets.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Le critère sans guillemets
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:entourer"
+    bulle: Les guillemets !
+    a_bulle: "mot:refuse"
+- id: l3-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: La plage à additionner d'abord, puis les paires plage et critère
+  points:
+  - {texte: "SOMME.SI.ENS additionne, NB.SI.ENS compte", a: "mot:compte"}
+  - {texte: "Toutes les conditions doivent être vraies", a: "mot:vraies"}
+  - {texte: "Critères entre guillemets, opérateur compris", a: "mot:guillemets"}
+  voix: Retenons l'essentiel de cette leçon. SOMME.SI.ENS additionne, NB.SI.ENS compte. Pour SOMME.SI.ENS, la plage à
+    additionner vient en premier, puis les paires de plage et de critère. Une ligne n'est retenue que si toutes les
+    conditions sont vraies. Et chaque critère s'écrit entre guillemets, opérateur compris.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

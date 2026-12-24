@@ -7,7 +7,7 @@ et les vidéos disent exactement la même chose.
 Règles du site (DEC-098) : seule la vidéo longue est intégrée ; les Shorts ne sont qu'un lien,
 dans la zone « Format court ».
 
-Usage : python3 scripts/build_level_pages.py   (réécrit formules*.html et analyse*.html)
+Usage : python3 scripts/build_level_pages.py   (réécrit formules*.html, analyse*.html et fonctions*.html)
 Pour un nouveau niveau : ajouter une entrée à NIVEAUX, puis relancer.
 """
 from __future__ import annotations
@@ -61,17 +61,38 @@ NIVEAUX = [
         "sortie": {"fr": "Vidéo en cours de production : elle rejoindra la chaîne Actu-Basics Excel juste après le Niveau 2.",
                    "en": "Video in production: it will join the Actu-Basics Excel channel right after Level 2."},
     },
+    {
+        "page": "fonctions",
+        "numero": 4,
+        "dossier": "video-production/level-4/N4-fonctions-avancees",
+        "nom": {"fr": "Fonctions avancées", "en": "Advanced functions"},
+        "titre": {"fr": "Rapprocher des tables, compter sous conditions, maîtriser textes et dates",
+                  "en": "Match tables, count with conditions, master text and dates"},
+        "intro": {"fr": "Six compétences pour aller plus loin : RECHERCHEX, INDEX et EQUIV, SOMME.SI.ENS et NB.SI.ENS, "
+                        "les fonctions de texte, les fonctions de dates et les fonctions dynamiques FILTRE, TRIER et UNIQUE.",
+                  "en": "Six skills to go further: XLOOKUP, INDEX and MATCH, SUMIFS and COUNTIFS, text functions, "
+                        "date functions and the dynamic functions FILTER, SORT and UNIQUE."},
+        "lecons": {"fr": ["RECHERCHEX", "INDEX et EQUIV", "SOMME.SI.ENS et NB.SI.ENS", "Les fonctions de texte",
+                          "Les fonctions de dates", "FILTRE, TRIER et UNIQUE"],
+                   "en": ["XLOOKUP", "INDEX and MATCH", "SUMIFS and COUNTIFS", "Text functions", "Date functions",
+                          "FILTER, SORT and UNIQUE"]},
+        "video": {"fr": None, "en": None},
+        "sortie": {"fr": "Sortie prévue le lundi 11 janvier 2027 sur la chaîne Actu-Basics Excel.",
+                   "en": "Coming on Monday 11 January 2027 on the Actu-Basics Excel channel."},
+    },
 ]
 
 SUIVANT = {
     2: {"fr": ("Niveau 03 · Analyse de données", "./analyse.html"), "en": ("Level 03 · Data analysis", "./analyse.html")},
-    3: {"fr": ("Niveau 04 · Fonctions avancées (en préparation)", "./parcours.html"),
-        "en": ("Level 04 · Advanced functions (in preparation)", "./parcours.html")},
+    3: {"fr": ("Niveau 04 · Fonctions avancées", "./fonctions.html"), "en": ("Level 04 · Advanced functions", "./fonctions.html")},
+    4: {"fr": ("Niveau 05 · Automatisation (en préparation)", "./parcours.html"),
+        "en": ("Level 05 · Automation (in preparation)", "./parcours.html")},
 }
 PRECEDENT = {
     2: {"fr": ("Niveau 01 · Fondations", "./fondations.html"), "en": ("Level 01 · Foundations", "./fondations.html")},
     3: {"fr": ("Niveau 02 · Formules essentielles", "./formules.html"),
         "en": ("Level 02 · Essential formulas", "./formules.html")},
+    4: {"fr": ("Niveau 03 · Analyse de données", "./analyse.html"), "en": ("Level 03 · Data analysis", "./analyse.html")},
 }
 
 
@@ -118,6 +139,7 @@ def sidebar(actif: str) -> str:
         ("./fondations.html", "foundationsNav", "Fondations", "fondations"),
         ("./formules.html", "level2Nav", "Niveau 2 · Formules", "formules"),
         ("./analyse.html", "level3Nav", "Niveau 3 · Analyse", "analyse"),
+        ("./fonctions.html", "level4Nav", "Niveau 4 · Fonctions", "fonctions"),
         ("./bibliotheque.html", "resources", "Bibliothèque", "bibliotheque"),
         ("./pratique.html", "practiceNav", "Pratiquer dans Excel", "pratique"),
     ]

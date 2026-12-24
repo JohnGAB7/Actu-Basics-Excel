@@ -1,0 +1,249 @@
+# Excel Niveau 4 — leçon 5 : les fonctions de dates (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+langue: fr
+nom_fichier: actu-basics-n4-lecon-5-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+sequences:
+- id: l5-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Pour Excel, une date est un nombre de jours
+  points:
+  - {texte: "1 = 01/01/1900 · 46 023 = 01/01/2026 (numéro de série)", a: "mot:série"}
+  - {texte: "=DATE(année ; mois ; jour) fabrique une date · ANNEE, MOIS, JOUR la décomposent", a: "mot:décomposent"}
+  - {texte: "=FIN.MOIS(date ; n) : dernier jour du mois, n mois plus tard", a: "mot:dernier"}
+  - {texte: "=AUJOURDHUI() : la date du jour, mise à jour à chaque ouverture", a: "mot:ouverture"}
+  voix: Voici d'abord la définition. Pour Excel, une date est un nombre entier, son numéro de série. Le premier janvier
+    mil neuf cent vaut un, et chaque jour ajoute un. La fonction DATE fabrique une date à partir d'une année, d'un mois
+    et d'un jour. Les fonctions ANNEE, MOIS et JOUR décomposent une date. FIN.MOIS renvoie le dernier jour d'un mois.
+    Enfin, AUJOURDHUI renvoie la date du jour, mise à jour à chaque ouverture du fichier.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l5-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Un calendrier où chaque jour porte un numéro
+  points:
+  - {texte: "Date + 30 = trente jours plus tard", a: "mot:trente"}
+  - {texte: "Date − date = nombre de jours entre les deux", a: "mot:soustraire"}
+  voix: En clair, imagine un calendrier où chaque jour porte un numéro. Ajouter trente à une date donne la date trente
+    jours plus tard. Et soustraire deux dates donne le nombre de jours qui les séparent.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l5-exemple-1
+  type: schema
+  colonnes: 3
+  lignes: 5
+  largeur_cellule: 280
+  hauteur_cellule: 56
+  etats:
+  - valeurs: &v0
+      A1: Date
+      B1: Format Standard
+      C1: Date + 30
+      A2: 01/01/2026
+    actif: A2
+    zone_nom: A2
+    formule: 01/01/2026
+  - a: "mot:standard"
+    actif: B2
+    zone_nom: B2
+    formule: =A2
+    valeurs: {<<: *v0, B2: 46 023}
+    calcul: "Le 01/01/2026 est le jour numéro 46 023"
+  - a: "mot:ajoute"
+    actif: C2
+    zone_nom: C2
+    formule: =A2+30
+    valeurs: {<<: *v0, B2: 46 023, C2: 31/01/2026}
+    calcul: "46 023 + 30 = 46 053, soit le 31/01/2026"
+    resultat: Une date se calcule comme un nombre
+  voix: Voici un premier exemple. En A2, on a la date du premier janvier deux mille vingt-six. En B2, on recopie cette
+    date au format Standard. Excel affiche quarante-six mille vingt-trois, son numéro de série. En C2, on ajoute trente
+    jours avec =A2+30. Excel calcule quarante-six mille cinquante-trois, et l'affiche comme une date, le trente et un
+    janvier deux mille vingt-six.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Une date est un nombre
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:ajoute"
+- id: l5-exemple-2
+  type: schema
+  colonnes: 3
+  lignes: 5
+  largeur_cellule: 280
+  hauteur_cellule: 56
+  etats:
+  - valeurs: &v2
+      A1: Date d'effet
+      B1: Anniversaire
+      C1: Jours
+      A2: 15/03/2026
+    actif: B2
+    zone_nom: B2
+    formule: ''
+  - a: "mot:écrit"
+    formule: =DATE(ANNEE(A2)+1;MOIS(A2);JOUR(A2))
+    taper: true
+    hl: formule
+  - a: "mot:décompose"
+    taper: false
+    hl: null
+    calcul: "ANNEE = 2026, MOIS = 3, JOUR = 15"
+  - a: "mot:reconstruit"
+    valeurs: {<<: *v2, B2: 15/03/2027}
+    calcul: "DATE(2026 + 1 ; 3 ; 15) = 15/03/2027"
+  - a: "mot:soustrait"
+    actif: C2
+    zone_nom: C2
+    formule: =B2-A2
+    valeurs: {<<: *v2, B2: 15/03/2027, C2: '365'}
+    resultat: Un an de couverture, 365 jours
+  voix: Passons au deuxième exemple. Un contrat prend effet le quinze mars deux mille vingt-six, et on veut sa date
+    anniversaire. En B2, on écrit =DATE(ANNEE(A2)+1;MOIS(A2);JOUR(A2)). Excel décompose la date, année deux mille
+    vingt-six, mois trois, jour quinze. Il ajoute un à l'année, puis reconstruit la date, le quinze mars deux mille
+    vingt-sept. En C2, on soustrait les deux dates. Le contrat couvre trois cent soixante-cinq jours.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Date anniversaire et durée
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:soustrait"
+- id: l5-exemple-3
+  type: schema
+  colonnes: 3
+  lignes: 5
+  largeur_cellule: 280
+  hauteur_cellule: 56
+  etats:
+  - valeurs: &v3
+      A1: Date d'effet
+      B1: Fin du mois
+      C1: Fin du mois suivant
+      A2: 15/03/2026
+    actif: B2
+    zone_nom: B2
+    formule: ''
+  - a: "mot:écrit"
+    formule: =FIN.MOIS(A2;0)
+    taper: true
+    hl: formule
+  - a: "mot:zéro"
+    taper: false
+    hl: null
+    valeurs: {<<: *v3, B2: 31/03/2026}
+    calcul: "0 mois plus tard : fin de mars, le 31/03/2026"
+  - a: "mot:avril"
+    actif: C2
+    zone_nom: C2
+    formule: =FIN.MOIS(A2;1)
+    valeurs: {<<: *v3, B2: 31/03/2026, C2: 30/04/2026}
+    calcul: "1 mois plus tard : fin d'avril, le 30/04/2026"
+    resultat: Le bon dernier jour, 31 ou 30
+  voix: Voici le troisième exemple. La prime est due le dernier jour du mois. En B2, on écrit =FIN.MOIS(A2;0). Le
+    deuxième argument vaut zéro, donc on reste en mars, et Excel renvoie le trente et un mars. Avec un, on avance d'un
+    mois. FIN.MOIS renvoie alors le trente avril, car avril n'a que trente jours. Excel connaît le calendrier pour toi.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: La fin du mois avec FIN.MOIS
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:avril"
+- id: l5-erreur
+  type: schema
+  colonnes: 3
+  lignes: 5
+  largeur_cellule: 280
+  hauteur_cellule: 56
+  etats:
+  - valeurs: &ve
+      A1: Date d'effet
+      B1: Date + 30
+      A2: 15.03.2026
+      B2: '#VALEUR!'
+    actif: B2
+    zone_nom: B2
+    formule: =A2+30
+    note: La date est alignée à gauche
+  - a: "mot:points"
+    faux: true
+    selection: A2
+    note: "« 15.03.2026 » avec des points est un texte, pas une date"
+  - a: "mot:barres"
+    faux: false
+    selection: null
+    valeurs: {<<: *ve, A2: 15/03/2026, B2: 14/04/2026}
+    calcul: "15/03/2026 + 30 = 14/04/2026"
+    resultat: Une vraie date s'aligne à droite
+  voix: >-
+    Voici maintenant l'erreur fréquente. On ajoute trente jours, et Excel affiche #VALEUR! Regarde la date, elle est
+    alignée à gauche. Elle a été saisie avec des points, et Excel la lit comme un texte. La correction est de saisir la
+    date avec des barres obliques, quinze barre zéro trois barre deux mille vingt-six. La date s'aligne alors à droite,
+    et le calcul donne le quatorze avril.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: La date saisie comme un texte
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:barres"
+    bulle: Ce n'est pas une date !
+    a_bulle: "mot:points"
+- id: l5-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Une date est un nombre de jours, Excel calcule avec
+  points:
+  - {texte: "DATE construit, ANNEE, MOIS et JOUR décomposent", a: "mot:construit"}
+  - {texte: "FIN.MOIS donne le dernier jour, 28, 30 ou 31", a: "mot:dernier"}
+  - {texte: "Date alignée à gauche = texte, à corriger", a: "mot:gauche"}
+  voix: Retenons l'essentiel de cette leçon. Une date est un nombre de jours, donc on peut l'additionner et la
+    soustraire. DATE construit une date, ANNEE, MOIS et JOUR la décomposent. FIN.MOIS donne le dernier jour du mois,
+    sans erreur. Et une date alignée à gauche est un texte, à saisir de nouveau correctement.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

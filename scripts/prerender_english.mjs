@@ -16,6 +16,7 @@ const pageNames = [
   "laboratoires-en.html",
   "formules-en.html",
   "analyse-en.html",
+  "fonctions-en.html",
 ];
 const routeNames = new Set([
   "index.html",
@@ -25,6 +26,7 @@ const routeNames = new Set([
   "laboratoires.html",
   "formules.html",
   "analyse.html",
+  "fonctions.html",
 ]);
 
 function extractTranslations(source) {

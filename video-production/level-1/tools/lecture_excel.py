@@ -74,10 +74,21 @@ REF = r"\$?[A-Z]{1,3}\$?\d{1,4}"
 FONCTIONS_DITES = {
     "fr": {"SOMME": "somme", "MOYENNE": "moyenne", "MIN": "min", "MAX": "max", "NB": "èn bé", "NBVAL": "èn bé val",
            "SI": "si", "ET": "et", "OU": "ou", "SIERREUR": "si erreur", "NB.VIDE": "èn bé vide", "ARRONDI": "arrondi",
-           "SOUS.TOTAL": "sous-total", "SUPPRESPACE": "supprime espace", "NB.SI": "èn bé si"},
+           "SOUS.TOTAL": "sous-total", "SUPPRESPACE": "supprime espace", "NB.SI": "èn bé si",
+           # Niveau 4
+           "RECHERCHEX": "recherche X", "INDEX": "index", "EQUIV": "équiv", "SOMME.SI.ENS": "somme si ensemble",
+           "NB.SI.ENS": "èn bé si ensemble", "GAUCHE": "gauche", "DROITE": "droite", "STXT": "esse té ixe té",
+           "NBCAR": "èn bé car", "CNUM": "cé num", "DATE": "date", "ANNEE": "année", "MOIS": "mois", "JOUR": "jour",
+           "FIN.MOIS": "fin mois", "AUJOURDHUI": "aujourd'hui", "FILTRE": "filtre", "TRIER": "trier",
+           "UNIQUE": "unique", "RECHERCHEV": "recherche V"},
     "en": {"SUM": "sum", "AVERAGE": "average", "MIN": "min", "MAX": "max", "COUNT": "count", "COUNTA": "count A",
            "IF": "if", "AND": "and", "OR": "or", "IFERROR": "if error", "COUNTBLANK": "count blank", "ROUND": "round",
-           "SUBTOTAL": "subtotal", "TRIM": "trim", "COUNTIF": "count if"},
+           "SUBTOTAL": "subtotal", "TRIM": "trim", "COUNTIF": "count if",
+           # Level 4
+           "XLOOKUP": "X lookup", "INDEX": "index", "MATCH": "match", "SUMIFS": "sum ifs", "COUNTIFS": "count ifs",
+           "LEFT": "left", "RIGHT": "right", "MID": "mid", "LEN": "len", "VALUE": "value", "DATE": "date",
+           "YEAR": "year", "MONTH": "month", "DAY": "day", "EOMONTH": "end of month", "TODAY": "today",
+           "FILTER": "filter", "SORT": "sort", "UNIQUE": "unique", "VLOOKUP": "V lookup"},
 }
 
 
@@ -86,7 +97,7 @@ def formule_fonctions(f: str, langue: str) -> str:
     fr = langue == "fr"
     mots = {"=": "égal à" if fr else "equals", "*": "fois" if fr else "times", "+": "plus",
             "-": "moins" if fr else "minus", "/": "divisé par" if fr else "divided by",
-            "^": "puissance" if fr else "to the power of", "&": "et commercial" if fr else "ampersand",
+            "^": "puissance" if fr else "to the power of", "&": "esperluette" if fr else "ampersand",
             "%": "pour cent" if fr else "percent",
             ">=": "supérieur ou égal à" if fr else "greater than or equal to",
             "<=": "inférieur ou égal à" if fr else "less than or equal to",
@@ -96,7 +107,9 @@ def formule_fonctions(f: str, langue: str) -> str:
             ";": ", point-virgule," if fr else ", comma,", ",": ", point-virgule," if fr else ", comma,"}
     out = ["égal" if fr else "equals"]
     corps = f[1:]
-    jetons = re.findall(rf'"[^"]*"|[A-Za-zÀ-ÿ_]*\[@?[^\]]*\]|{REF}:{REF}|{REF}|[A-Z][A-Z.]*(?=\()|\d+(?:[.,]\d+)?|>=|<=|<>|[=*+\-/^&%()<>;,]', corps)
+    nb = r"\d+(?:,\d+)?" if fr else r"\d+(?:\.\d+)?"     # en anglais, la virgule sépare les arguments (MID(A2,5,4))
+    jetons = re.findall(rf'"[^"]*"|[A-Za-zÀ-ÿ_]*\[@?[^\]]*\]|{REF}:{REF}|{REF}|[A-Z][A-Z.]*(?=\()|{nb}|>=|<=|<>|[=*+\-/^&%()<>;,]'
+                        r"|[A-Za-zÀ-ÿ_]{2,}", corps)       # nom de tableau seul (FILTRE(Contrats;…), Niveau 4)
     for j in jetons:
         if "[" in j:                              # références structurées d'un tableau (Niveau 3)
             nom_t, col = j.split("[", 1)
@@ -107,8 +120,16 @@ def formule_fonctions(f: str, langue: str) -> str:
                 out.append(f"{nom_t}, colonne {col}," if fr else f"{nom_t}, column {col},")
             continue
         if j.startswith('"'):
-            out.append((f"guillemets, {j[1:-1]}, guillemets" if j[1:-1] else "guillemets vides") if fr
-                       else (f"quote, {j[1:-1]}, quote" if j[1:-1] else "empty quotes"))
+            dedans = j[1:-1]
+            # critère entre guillemets (Niveau 4) : ">=1000" se dit « supérieur ou égal à 1000 »
+            for op in (">=", "<=", "<>", ">", "<", "="):
+                if dedans.startswith(op) and op in mots:
+                    dedans = mots[op] + " " + dedans[len(op):]
+                    break
+            if dedans == "-":
+                dedans = "tiret" if fr else "hyphen"
+            out.append((f"guillemets, {dedans}, guillemets" if dedans else "guillemets vides") if fr
+                       else (f"quote, {dedans}, quote" if dedans else "empty quotes"))
         elif ":" in j and re.fullmatch(rf"{REF}:{REF}", j):
             a, b = j.split(":")
             out.append(reference(a, langue) + (" deux-points " if fr else " to ") + reference(b, langue))
@@ -134,7 +155,7 @@ def lire(texte: str, langue: str, lexique: dict | None = None) -> str:
                lambda m: formule_fonctions(m.group(0), langue), t)
     # noms de fonctions cités hors formule (« la fonction SOMME ») : dits comme un mot, jamais épelés
     for nom, dit in sorted(FONCTIONS_DITES[langue].items(), key=lambda x: -len(x[0])):
-        t = re.sub(rf"(?<![\w=.]){re.escape(nom)}(?![\w(]|\.\w)", dit, t)
+        t = re.sub(rf"(?<![\w=.#]){re.escape(nom)}(?![\w(]|\.\w)", dit, t)
     # plages A1:C4
     sep = " deux-points " if langue == "fr" else " to "
     t = re.sub(rf"(?<![\w$])({REF}):({REF})(?![\w])", lambda m: reference(m[1], langue) + sep + reference(m[2], langue), t)

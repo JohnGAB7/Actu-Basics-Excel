@@ -966,8 +966,16 @@ class Montage:
                     refs.append(r)
         couleur_ref = {r: COULEURS_REF[i % len(COULEURS_REF)] for i, r in enumerate(refs)}
 
-        def pill(x, y, w, label, value, hl, colore=False):
+        def pill(x, y, w, label, value, hl, colore=False, plein=None):
             ctx.save()
+            # Niveau 4 : une formule longue allonge la barre jusqu'au bord de l'image, puis réduit sa police
+            taille = 36
+            if plein:
+                set_font(ctx, 36, bold=True)
+                besoin = text_w(ctx, plein) + 50
+                w = max(w, min(besoin, W - 40 - x))
+                if besoin > w:
+                    taille = max(20, int(36 * (w - 50) / (besoin - 50)))
             rrect(ctx, x, y, w, 70, 12)
             ctx.set_source_rgba(1, 1, 1, 0.08 * a_in)
             ctx.fill_preserve()
@@ -978,7 +986,7 @@ class Montage:
             ctx.set_source_rgba(0.75, 0.85, 0.9, a_in)
             ctx.move_to(x + 18, y - 12)
             ctx.show_text(label)
-            set_font(ctx, 36, bold=True)
+            set_font(ctx, taille, bold=True)
             xx = x + 20
             # références en couleur dans la barre de formule, comme Excel pendant la saisie
             morceaux = re.split(f"({REF_PLAGE})", value or "") if colore else [value or ""]
@@ -988,7 +996,7 @@ class Montage:
                 if c:
                     c = tuple(min(1.0, v + 0.25) for v in c)
                 ctx.set_source_rgba(*(c or WHITE), a_in)
-                ctx.move_to(xx, y + 47)
+                ctx.move_to(xx, y + 35 + taille // 3)
                 ctx.show_text(mo)
                 xx += text_w(ctx, mo)
             if curseur:
@@ -1000,7 +1008,7 @@ class Montage:
             pill(x0, 215, 230, txt.get("zone_nom", "Zone de nom"), cur.get("zone_nom", ""), cur.get("hl") == "zone_nom")
         if d.get("barre_formule", True):
             pill(x0 + 260, 215, gw - 260, txt.get("barre_formule", "Barre de formule"), formule_vue,
-                 cur.get("hl") == "formule", colore=bool(d.get("bandeau")))
+                 cur.get("hl") == "formule", colore=bool(d.get("bandeau")), plein=formule)
         # grille
         ctx.save()
         rrect(ctx, x0, y0, gw, gh, 10)
@@ -1070,9 +1078,12 @@ class Montage:
                     yield f"{nom}{r + 1}"
 
         # Niveau 3 (opt-in) : tableau structuré (« tableau: {plage, nom} »), en-tête foncé et lignes à bandes
-        tab = cur.get("tableau")
+        # Niveau 4 : plusieurs tableaux côte à côte (« tableau: [{plage, nom}, {plage, nom}] »)
+        tabs = cur.get("tableau") or []
+        if isinstance(tabs, dict):
+            tabs = [tabs]
         entete_tab = set()
-        if tab:
+        for tab in tabs:
             ta, tb = tab["plage"].split(":")
             ca_, ra_ = self._ref(ta)
             cb_, rb_ = self._ref(tb)
@@ -1152,6 +1163,9 @@ class Montage:
             ctx.set_source_rgba(*(WHITE if ref in entete_tab else couleur_texte.get(ref, NAVY)), a_in)
             vs = str(v)
             e = ctx.text_extents(vs)
+            if e.x_advance > cw - 22:              # Niveau 4 : un texte trop long rétrécit pour rester dans sa cellule
+                set_font(ctx, max(18, int(30 * (cw - 22) / e.x_advance)), bold=ref in entete_tab)
+                e = ctx.text_extents(vs)
             num = bool(re.fullmatch(r"[-\d.,  %€]+", vs))
             ctx.move_to(x + (cw - e.x_advance - 14 if num else 14), y + ch / 2 + 11)
             ctx.show_text(vs)
@@ -1976,7 +1990,7 @@ class Montage:
                 score = max(len(a), len(b))
                 if best is None or score < best[0]:
                     best = (score, a + "\n" + b)
-            return best[1]
+            return best[1] if best else c   # un seul mot très long (formule) : laissé sur une ligne
 
         with path.open("w", encoding="utf-8") as f:
             for i, (a, b, c) in enumerate(self.cues(), 1):
