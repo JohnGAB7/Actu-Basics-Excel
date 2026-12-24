@@ -28,8 +28,8 @@ videos:
   - ex-01-correction
   - l1-retenir
   titre:
-    fr: 'Priorité des calculs : leçon complète + exercice corrigé'
-    en: 'Order of operations: full lesson + worked exercise'
+    fr: Priorité des calculs
+    en: Order of operations
   legende:
     fr: 'Pourquoi =-2^2 donne 4 : l''ordre des calculs d''Excel, deux exemples, le piège du signe moins, puis un exercice corrigé. Niveau
       2, compétence 1.'
@@ -61,8 +61,8 @@ videos:
   - ex-02-correction
   - l2-retenir
   titre:
-    fr: 'SOMME, MOYENNE, MIN, MAX : leçon + exercice corrigé'
-    en: 'SUM, AVERAGE, MIN, MAX: lesson + worked exercise'
+    fr: SOMME, MOYENNE, MIN, MAX
+    en: SUM, AVERAGE, MIN, MAX
   legende:
     fr: Les quatre fonctions de base, ce qu'elles font des cellules vides, puis un exercice corrigé. Niveau 2, compétence 2.
     en: The four basic functions, what they do with empty cells, then a worked exercise. Level 2, skill 2.
@@ -91,8 +91,8 @@ videos:
   - ex-03-correction
   - l3-retenir
   titre:
-    fr: NB ou NBVAL ? Leçon complète + exercice corrigé
-    en: COUNT or COUNTA? Full lesson + worked exercise
+    fr: NB ou NBVAL ?
+    en: COUNT or COUNTA?
   legende:
     fr: 'Compter des nombres ou des cellules remplies : la différence, l''erreur fréquente, puis un exercice corrigé. Niveau 2, compétence
       3.'
@@ -124,8 +124,8 @@ videos:
   - ex-04-correction
   - l4-retenir
   titre:
-    fr: 'SI, ET, OU : leçon complète + exercice corrigé'
-    en: 'IF, AND, OR: full lesson + worked exercise'
+    fr: SI, ET, OU
+    en: IF, AND, OR
   legende:
     fr: Décider dans une cellule avec SI, combiner des conditions avec ET et OU, trois exemples, puis un exercice corrigé. Niveau 2,
       compétence 4.
@@ -155,8 +155,8 @@ videos:
   - ex-05-correction
   - l5-retenir
   titre:
-    fr: 'Le $ dans Excel : leçon complète + exercice type examen'
-    en: 'The $ in Excel: full lesson + exam-style exercise'
+    fr: Le $ dans Excel
+    en: The $ in Excel
   legende:
     fr: Références relatives, absolues et mixtes, l'erreur de recopie, puis un exercice type examen corrigé. Niveau 2, compétence 5.
     en: Relative, absolute and mixed references, the fill-down mistake, then a worked exam-style exercise. Level 2, skill 5.
@@ -186,8 +186,8 @@ videos:
   - ex-06-correction
   - l6-retenir
   titre:
-    fr: '#DIV/0!, #NOM?, #VALEUR! : leçon + exercice type examen'
-    en: '#DIV/0!, #NAME?, #VALUE!: lesson + exam-style exercise'
+    fr: '#DIV/0!, #NOM?, #VALEUR!'
+    en: '#DIV/0!, #NAME?, #VALUE!'
   legende:
     fr: Reconnaître et corriger les erreurs courantes d'Excel, trois exemples, puis un exercice type examen corrigé. Niveau 2, compétence
       6.
