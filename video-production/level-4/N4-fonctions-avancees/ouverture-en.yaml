@@ -1,0 +1,146 @@
+# Excel Level 4 "Advanced functions" — ouverture (EN), generated from the FR timeline then translated.
+# Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n4-opening-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  tableau: Table
+sequences:
+- id: n4-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · LEVEL 4 · FULL COURSE
+  titre: Excel advanced functions
+  soustitre: 6 lessons, 6 solved exercises and a project
+  duree_min: 5
+  fondu: 0
+- id: n4-01-accueil
+  type: carton
+  surtitre: HELLO AND WELCOME
+  texte: All of Excel Level 4 in a single video
+  points:
+  - texte: Six lessons, with definitions and solved examples
+    a: mot:lessons
+  - texte: Six exercises, from simple to exam style
+    a: mot:exercises
+  - texte: A project, two tables matched and checked
+    a: mot:project
+  voix: Hello and welcome to Actu-Basics! In this video, you will follow all of Excel Level 4, the advanced functions. There
+    are six lessons, then six fully solved exercises, and finally a project that matches two tables to build a checked summary.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+    bulle: Welcome!
+    a_bulle: 0.6
+- id: n4-02-accroche
+  type: schema
+  colonnes: 7
+  lignes: 7
+  largeur_cellule: 165
+  hauteur_cellule: 50
+  barre_formule: false
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Code
+      C1: Premium
+      A2: P-101
+      B2: C02
+      C2: €1,200
+      A3: P-102
+      B3: C01
+      C3: €2,500
+      A4: P-103
+      B4: C04
+      C4: €900
+      A5: P-104
+      B5: C03
+      C5: €1,600
+      A6: P-105
+      B6: C01
+      C6: €1,500
+      A7: P-106
+      B7: C02
+      C7: €2,000
+      E1: Code
+      F1: Name
+      G1: Region
+      E2: C01
+      F2: Awa
+      G2: North
+      E3: C02
+      F3: Bruno
+      G3: South
+      E4: C03
+      F4: Chloé
+      G4: North
+      E5: C04
+      F5: Daniel
+      G5: East
+    tableau:
+    - plage: A1:C7
+      nom: Policies
+    - plage: E1:G5
+      nom: Advisors
+    actif: A1
+    zone_nom: A1
+  - a: mot:region#2
+    selection: G2:G5
+    note: Total premium of the North?
+  voix: Let's start with an exam question. You have two tables. The first one lists the policies, with the code of the advisor
+    who sold each one. The second one gives, for each code, the advisor's name and region. What is the total premium of the
+    North region, without copying anything by hand? Keep your answer in mind. By the end of the video, you will compute it
+    with two formulas.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: THE EXAM QUESTION
+    titre: Two tables, one answer
+    couleur: or
+  perso:
+    image: john-prof-determine
+    bulle: Your answer?
+    a_bulle: 1.0
+- id: n4-03-programme
+  type: carton
+  surtitre: WHAT YOU WILL LEARN
+  texte: Six lessons, then the exercises and the project
+  detail: 1. XLOOKUP · 2. INDEX and MATCH · 3. SUMIFS and COUNTIFS · 4. Text functions · 5. Date functions · 6. FILTER, SORT
+    and UNIQUE
+  voix: Here is the plan of the video. First, you will learn to look up a value in another table, with XLOOKUP, then with
+    INDEX and MATCH. Next come sums and counts with several conditions, text functions, date functions, and finally dynamic
+    functions. The examples follow the policies of Actu-Basics Insurance, a fictional company. The chapters are in the description,
+    so go at your own pace.
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+    bulle: At your own pace!
+    a_bulle: 1.0
+- id: n4-04-prerequis
+  type: carton
+  surtitre: BEFORE WE START
+  texte: Recent functions need Microsoft 365 or Excel 2021
+  points:
+  - texte: 'XLOOKUP, FILTER, SORT and UNIQUE: Microsoft 365, Excel 2021 and later'
+    a: mot:recent
+  - texte: 'INDEX, MATCH, SUMIFS, text and dates: every version'
+    a: mot:every
+  - texte: 'English Excel: comma separator'
+    a: mot:comma
+  voix: Before we start, a word about versions. Recent functions, like XLOOKUP and the dynamic functions, need Microsoft 365
+    or Excel 2021. The other functions of this level work in every version. And in English Excel, arguments are separated
+    by a comma.
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-montre

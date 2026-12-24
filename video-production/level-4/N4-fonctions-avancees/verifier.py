@@ -137,7 +137,8 @@ attendu("lecon-4", "l4-exemple-1", "D2", 13)
 for k, x in enumerate(REFS, 2):
     attendu("lecon-4", "l4-exemple-2", f"B{k}", x[4:8])
     attendu("lecon-4", "l4-erreur", f"C{k}", int(x[-4:]))
-ok("Awa" + " (" + "C01" + ")" == "Awa (C01)", "l4 esperluette")
+ok("Awa" + "-" + "C01" == "Awa-C01", "l4 esperluette")
+attendu("lecon-4", "l4-exemple-3", "C2", "Awa-C01")
 ok(sum(int(x[-4:]) for x in REFS) == 248, "l4 erreur CNUM")
 attendu("lecon-4", "l4-erreur", "C5", 248)
 

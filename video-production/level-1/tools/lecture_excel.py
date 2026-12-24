@@ -97,7 +97,7 @@ def formule_fonctions(f: str, langue: str) -> str:
     fr = langue == "fr"
     mots = {"=": "égal à" if fr else "equals", "*": "fois" if fr else "times", "+": "plus",
             "-": "moins" if fr else "minus", "/": "divisé par" if fr else "divided by",
-            "^": "puissance" if fr else "to the power of", "&": "et commercial" if fr else "ampersand",
+            "^": "puissance" if fr else "to the power of", "&": "esperluette" if fr else "ampersand",
             "%": "pour cent" if fr else "percent",
             ">=": "supérieur ou égal à" if fr else "greater than or equal to",
             "<=": "inférieur ou égal à" if fr else "less than or equal to",
@@ -107,7 +107,9 @@ def formule_fonctions(f: str, langue: str) -> str:
             ";": ", point-virgule," if fr else ", comma,", ",": ", point-virgule," if fr else ", comma,"}
     out = ["égal" if fr else "equals"]
     corps = f[1:]
-    jetons = re.findall(rf'"[^"]*"|[A-Za-zÀ-ÿ_]*\[@?[^\]]*\]|{REF}:{REF}|{REF}|[A-Z][A-Z.]*(?=\()|\d+(?:[.,]\d+)?|>=|<=|<>|[=*+\-/^&%()<>;,]', corps)
+    nb = r"\d+(?:,\d+)?" if fr else r"\d+(?:\.\d+)?"     # en anglais, la virgule sépare les arguments (MID(A2,5,4))
+    jetons = re.findall(rf'"[^"]*"|[A-Za-zÀ-ÿ_]*\[@?[^\]]*\]|{REF}:{REF}|{REF}|[A-Z][A-Z.]*(?=\()|{nb}|>=|<=|<>|[=*+\-/^&%()<>;,]'
+                        r"|[A-Za-zÀ-ÿ_]{2,}", corps)       # nom de tableau seul (FILTRE(Contrats;…), Niveau 4)
     for j in jetons:
         if "[" in j:                              # références structurées d'un tableau (Niveau 3)
             nom_t, col = j.split("[", 1)
@@ -124,6 +126,8 @@ def formule_fonctions(f: str, langue: str) -> str:
                 if dedans.startswith(op) and op in mots:
                     dedans = mots[op] + " " + dedans[len(op):]
                     break
+            if dedans == "-":
+                dedans = "tiret" if fr else "hyphen"
             out.append((f"guillemets, {dedans}, guillemets" if dedans else "guillemets vides") if fr
                        else (f"quote, {dedans}, quote" if dedans else "empty quotes"))
         elif ":" in j and re.fullmatch(rf"{REF}:{REF}", j):
@@ -151,7 +155,7 @@ def lire(texte: str, langue: str, lexique: dict | None = None) -> str:
                lambda m: formule_fonctions(m.group(0), langue), t)
     # noms de fonctions cités hors formule (« la fonction SOMME ») : dits comme un mot, jamais épelés
     for nom, dit in sorted(FONCTIONS_DITES[langue].items(), key=lambda x: -len(x[0])):
-        t = re.sub(rf"(?<![\w=.]){re.escape(nom)}(?![\w(]|\.\w)", dit, t)
+        t = re.sub(rf"(?<![\w=.#]){re.escape(nom)}(?![\w(]|\.\w)", dit, t)
     # plages A1:C4
     sep = " deux-points " if langue == "fr" else " to "
     t = re.sub(rf"(?<![\w$])({REF}):({REF})(?![\w])", lambda m: reference(m[1], langue) + sep + reference(m[2], langue), t)

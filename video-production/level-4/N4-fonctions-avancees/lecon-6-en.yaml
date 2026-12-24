@@ -1,0 +1,440 @@
+# Excel Level 4 "Advanced functions" — lecon-6 (EN), generated from the FR timeline then translated.
+# Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n4-lesson-6-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+sequences:
+- id: l6-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: A formula that returns a whole list, spilled into the neighbouring cells
+  points:
+  - texte: '=UNIQUE(array): each value only once'
+    a: mot:once
+  - texte: '=FILTER(array, include): the rows where the condition is true'
+    a: mot:true
+  - texte: '=SORT(array, sort_index, 1 or -1): ascending or descending order'
+    a: mot:descending
+  - texte: The result spills and updates by itself
+    a: mot:spills
+  voix: Here is the definition first. These three functions return a whole list, not a single value. UNIQUE returns each value
+    of a range only once. FILTER returns the rows where a condition is true. SORT orders a range, with one for ascending order
+    and minus one for descending order. You type the formula in a single cell, and the result spills into the neighbouring
+    cells. They exist in Microsoft 365 and Excel 2021.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l6-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: A report that rebuilds itself
+  points:
+  - texte: One formula, as many rows as needed
+    a: mot:many
+  - texte: A new policy? The list grows by itself
+    a: mot:grows
+  voix: In plain words, it is a report that rebuilds itself. A single formula produces as many rows as needed. Add a policy
+    to the table, and the list grows by itself.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l6-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 250
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Product
+      C1: Premium
+      A2: P-101
+      B2: Auto
+      C2: €1,200
+      A3: P-102
+      B3: Health
+      C3: €2,500
+      A4: P-103
+      B4: Auto
+      C4: €900
+      A5: P-104
+      B5: Home
+      C5: €1,600
+      A6: P-105
+      B6: Auto
+      C6: €1,500
+      A7: P-106
+      B7: Health
+      C7: €2,000
+      D1: Products
+    tableau:
+      plage: A1:C7
+      nom: Policies
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: mot:type
+    formule: =UNIQUE(Policies[Product])
+    taper: true
+    hl: formule
+  - a: mot:reads
+    taper: false
+    hl: null
+    selection: B2:B7
+    note: Auto, Health, Auto, Home, Auto, Health
+  - a: mot:spills
+    selection: D2:D4
+    valeurs:
+      A1: Policy
+      B1: Product
+      C1: Premium
+      A2: P-101
+      B2: Auto
+      C2: €1,200
+      A3: P-102
+      B3: Health
+      C3: €2,500
+      A4: P-103
+      B4: Auto
+      C4: €900
+      A5: P-104
+      B5: Home
+      C5: €1,600
+      A6: P-105
+      B6: Auto
+      C6: €1,500
+      A7: P-106
+      B7: Health
+      C7: €2,000
+      D1: Products
+      D2: Auto
+      D3: Health
+      D4: Home
+    resultat: Three products, each one only once
+  voix: Here is a first example. We want the list of products sold, without duplicates. In D2, we type =UNIQUE(Policies[Product]).
+    Excel reads the Product column, with its six rows. It keeps the first appearance of each product, and spills the result
+    over three cells. Auto, Health and Home.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: The list without duplicates
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:spills
+- id: l6-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 250
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Product
+      C1: Premium
+      A2: P-101
+      B2: Auto
+      C2: €1,200
+      A3: P-102
+      B3: Health
+      C3: €2,500
+      A4: P-103
+      B4: Auto
+      C4: €900
+      A5: P-104
+      B5: Home
+      C5: €1,600
+      A6: P-105
+      B6: Auto
+      C6: €1,500
+      A7: P-106
+      B7: Health
+      C7: €2,000
+      D1: Auto policies
+    tableau:
+      plage: A1:C7
+      nom: Policies
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: mot:type
+    formule: =FILTER(Policies[Policy],Policies[Product]="Auto")
+    taper: true
+    hl: formule
+  - a: mot:tests
+    taper: false
+    hl: null
+    remplissages:
+      B2: vert
+      B3: rouge
+      B4: vert
+      B5: rouge
+      B6: vert
+      B7: rouge
+    note: TRUE, FALSE, TRUE, FALSE, TRUE, FALSE
+  - a: mot:returns
+    selection: D2:D4
+    valeurs:
+      A1: Policy
+      B1: Product
+      C1: Premium
+      A2: P-101
+      B2: Auto
+      C2: €1,200
+      A3: P-102
+      B3: Health
+      C3: €2,500
+      A4: P-103
+      B4: Auto
+      C4: €900
+      A5: P-104
+      B5: Home
+      C5: €1,600
+      A6: P-105
+      B6: Auto
+      C6: €1,500
+      A7: P-106
+      B7: Health
+      C7: €2,000
+      D1: Auto policies
+      D2: P-101
+      D3: P-103
+      D4: P-105
+    resultat: The three Auto policies
+  voix: Let's move to the second example. We want the list of Auto policies. In D2, we type =FILTER(Policies[Policy],Policies[Product]="Auto").
+    For each row, Excel tests whether the product is Auto. It gets true, false, true, false, true, false. FILTER returns the
+    policies of the true rows, P-101, P-103 and P-105.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: Filter with a formula
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:returns
+- id: l6-exemple-3
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 250
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Product
+      C1: Premium
+      A2: P-101
+      B2: Auto
+      C2: €1,200
+      A3: P-102
+      B3: Health
+      C3: €2,500
+      A4: P-103
+      B4: Auto
+      C4: €900
+      A5: P-104
+      B5: Home
+      C5: €1,600
+      A6: P-105
+      B6: Auto
+      C6: €1,500
+      A7: P-106
+      B7: Health
+      C7: €2,000
+      D1: Sorted Auto
+    tableau:
+      plage: A1:C7
+      nom: Policies
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: mot:type
+    formule: =SORT(FILTER(Policies[Premium],Policies[Product]="Auto"),1,-1)
+    taper: true
+    hl: formule
+  - a: mot:computes
+    taper: false
+    hl: null
+    calcul: FILTER gives €1,200, €900, €1,500
+  - a: mot:orders
+    selection: D2:D4
+    valeurs:
+      A1: Policy
+      B1: Product
+      C1: Premium
+      A2: P-101
+      B2: Auto
+      C2: €1,200
+      A3: P-102
+      B3: Health
+      C3: €2,500
+      A4: P-103
+      B4: Auto
+      C4: €900
+      A5: P-104
+      B5: Home
+      C5: €1,600
+      A6: P-105
+      B6: Auto
+      C6: €1,500
+      A7: P-106
+      B7: Health
+      C7: €2,000
+      D1: Sorted Auto
+      D2: €1,500
+      D3: €1,200
+      D4: €900
+    calcul: Minus one, so from largest to smallest
+    resultat: Auto premiums, from highest to lowest
+  voix: Here is the third example, two nested functions. We want the Auto premiums, from highest to lowest. In D2, we type
+    =SORT(FILTER(Policies[Premium],Policies[Product]="Auto"),1,-1). Excel first computes the inner function. FILTER gives
+    twelve hundred, nine hundred and fifteen hundred. Then SORT orders this list on its first column, with minus one for descending
+    order. The result is fifteen hundred, twelve hundred, nine hundred.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: Filter, then sort
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:orders
+- id: l6-erreur
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 250
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Product
+      C1: Premium
+      A2: P-101
+      B2: Auto
+      C2: €1,200
+      A3: P-102
+      B3: Health
+      C3: €2,500
+      A4: P-103
+      B4: Auto
+      C4: €900
+      A5: P-104
+      B5: Home
+      C5: €1,600
+      A6: P-105
+      B6: Auto
+      C6: €1,500
+      A7: P-106
+      B7: Health
+      C7: €2,000
+      D1: Auto policies
+      D2: '#SPILL!'
+      D3: Note
+    tableau:
+      plage: A1:C7
+      nom: Policies
+    actif: D2
+    zone_nom: D2
+    formule: =FILTER(Policies[Policy],Policies[Product]="Auto")
+    note: The formula is right, yet it fails
+  - a: mot:taken
+    faux: true
+    selection: D2:D4
+    note: The result needs D2 to D4, but D3 already holds "Note"
+  - a: mot:clear
+    faux: false
+    selection: null
+    valeurs:
+      A1: Policy
+      B1: Product
+      C1: Premium
+      A2: P-101
+      B2: Auto
+      C2: €1,200
+      A3: P-102
+      B3: Health
+      C3: €2,500
+      A4: P-103
+      B4: Auto
+      C4: €900
+      A5: P-104
+      B5: Home
+      C5: €1,600
+      A6: P-105
+      B6: Auto
+      C6: €1,500
+      A7: P-106
+      B7: Health
+      C7: €2,000
+      D1: Auto policies
+      D2: P-101
+      D3: P-103
+      D4: P-105
+    resultat: The space is free, the list spills
+  voix: 'Now for the common mistake. The formula is right, and yet Excel shows #SPILL! The result must spill from D2 to D4,
+    but cell D3 is already taken by a text. Excel refuses to overwrite your content. The fix is simple. We clear cell D3,
+    and the list spills at once.'
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: '#SPILL!, the space is taken'
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: mot:clear
+    bulle: It needs room!
+    a_bulle: mot:taken
+- id: l6-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: One formula, a whole list that updates
+  points:
+  - texte: UNIQUE without duplicates, FILTER by a condition, SORT in order
+    a: mot:order
+  - texte: 'Nest them: SORT(FILTER(…))'
+    a: mot:nest
+  - texte: '#SPILL!: free up the destination cells'
+    a: mot:free
+  voix: Let's sum up this lesson. UNIQUE removes duplicates, FILTER keeps the rows that meet a condition, and SORT puts them
+    in order. You can nest them, for example to sort the result of a filter. And if Excel shows a spill error, free up the
+    cells where the result must spill.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

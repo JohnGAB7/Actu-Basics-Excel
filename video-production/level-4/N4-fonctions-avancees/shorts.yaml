@@ -1,0 +1,127 @@
+# Shorts TikTok / YouTube Shorts d'« Excel, les fonctions avancées » (Niveau 4) — DEC-071, DEC-091, DEC-111.
+# Un Short par leçon, dans l'ordre du cours, puis les six exercices corrigés dans l'ordre 1 à 6 (jamais de numéro sauté).
+# Chaque Short garde la définition, l'essentiel des exemples et « À retenir » ;
+# si le rendu réel dépasse 3 min, les séquences de si_trop_long sont retirées dans l'ordre.
+# Jamais de logo ; « Actu-Basics » en petit ; carte de fin « lien dans la bio », sans mention de YouTube.
+marque: {fr: "Actu-Basics · Excel Niveau 4", en: "Actu-Basics · Excel Level 4"}
+fin:
+  fr: {titre: "Le cours complet du Niveau 4", lien: "lien dans la bio"}
+  en: {titre: "The full Level 4 course", lien: "link in bio"}
+publication:          # deux Shorts par jour et par langue (DEC-111), jamais avant la vidéo longue (lundi 11/01)
+  premier_jour: 2027-01-12
+  heure: {fr: ["11 h", "15 h"], en: ["20:00", "22:00"]}   # dates proposées ; le fil Diffusion fixe la file réelle
+shorts:
+- partie: lecon-1
+  nom: lecon-1
+  sequences: [l1-definition, l1-intuition, l1-exemple-1, l1-exemple-3, l1-erreur, l1-retenir]
+  si_trop_long: [l1-intuition, l1-exemple-3]
+  titre: {fr: "RECHERCHEX : chercher une info en 1 formule", en: "XLOOKUP: find any value in 1 formula"}
+  legende:
+    fr: "RECHERCHEX va chercher le nom ou la région dans une autre table, et gère les valeurs introuvables. Leçon 1 du Niveau 4."
+    en: "XLOOKUP fetches a name or a region from another table, and handles missing values. Level 4, lesson 1."
+  hashtags: {fr: ["#Excel", "#RECHERCHEX", "#ExcelAstuces", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#XLOOKUP", "#ExcelTips", "#LearnExcel", "#Spreadsheet"]}
+- partie: lecon-2
+  nom: lecon-2
+  sequences: [l2-definition, l2-intuition, l2-exemple-1, l2-exemple-3, l2-erreur, l2-retenir]
+  si_trop_long: [l2-intuition, l2-exemple-1]
+  titre: {fr: "INDEX + EQUIV : chercher dans toutes les versions", en: "INDEX + MATCH: look up in any Excel version"}
+  legende:
+    fr: "EQUIV trouve la position, INDEX lit la valeur : le duo qui marche partout. N'oublie pas le 0 ! Leçon 2 du Niveau 4."
+    en: "MATCH finds the position, INDEX reads the value: the pair that works everywhere. Don't forget the 0! Level 4, lesson 2."
+  hashtags: {fr: ["#Excel", "#INDEXEQUIV", "#ExcelAstuces", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#IndexMatch", "#ExcelTips", "#LearnExcel", "#Spreadsheet"]}
+- partie: lecon-3
+  nom: lecon-3
+  sequences: [l3-definition, l3-intuition, l3-exemple-1, l3-exemple-3, l3-erreur, l3-retenir]
+  si_trop_long: [l3-intuition, l3-erreur]
+  titre: {fr: "SOMME.SI.ENS : additionner avec 2 conditions", en: "SUMIFS: add up with 2 conditions"}
+  legende:
+    fr: "Total des primes Auto d'au moins 1 000 € en une formule, et le piège des guillemets. Leçon 3 du Niveau 4."
+    en: "Total Auto premiums of at least €1,000 in one formula, and the quotes trap. Level 4, lesson 3."
+  hashtags: {fr: ["#Excel", "#SOMMESIENS", "#ExcelAstuces", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#SUMIFS", "#ExcelTips", "#LearnExcel", "#Spreadsheet"]}
+- partie: lecon-4
+  nom: lecon-4
+  sequences: [l4-definition, l4-intuition, l4-exemple-1, l4-exemple-2, l4-erreur, l4-retenir]
+  si_trop_long: [l4-intuition, l4-exemple-1]
+  titre: {fr: "Découper un texte dans Excel : GAUCHE, STXT, DROITE", en: "Cut text in Excel: LEFT, MID, RIGHT"}
+  legende:
+    fr: "Extraire le code, l'année et le numéro d'une référence, puis convertir avec CNUM. Leçon 4 du Niveau 4."
+    en: "Extract the code, the year and the number from a reference, then convert with VALUE. Level 4, lesson 4."
+  hashtags: {fr: ["#Excel", "#FonctionsTexte", "#ExcelAstuces", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#TextFunctions", "#ExcelTips", "#LearnExcel", "#Spreadsheet"]}
+- partie: lecon-5
+  nom: lecon-5
+  sequences: [l5-definition, l5-intuition, l5-exemple-1, l5-exemple-3, l5-erreur, l5-retenir]
+  si_trop_long: [l5-intuition, l5-exemple-1]
+  titre: {fr: "Dates Excel : pourquoi 46 023 ?", en: "Excel dates: why 46,023?"}
+  legende:
+    fr: "Une date est un nombre de jours : ajoute, soustrais, et trouve la fin du mois avec FIN.MOIS. Leçon 5 du Niveau 4."
+    en: "A date is a number of days: add, subtract, and find the end of the month with EOMONTH. Level 4, lesson 5."
+  hashtags: {fr: ["#Excel", "#DatesExcel", "#ExcelAstuces", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#ExcelDates", "#ExcelTips", "#LearnExcel", "#Spreadsheet"]}
+- partie: lecon-6
+  nom: lecon-6
+  sequences: [l6-definition, l6-intuition, l6-exemple-2, l6-exemple-3, l6-erreur, l6-retenir]
+  si_trop_long: [l6-intuition, l6-exemple-2]
+  titre: {fr: "FILTRE + TRIER : un rapport qui se refait seul", en: "FILTER + SORT: a report that rebuilds itself"}
+  legende:
+    fr: "Une seule formule renvoie toute une liste triée, et #PROPAGATION! s'explique en 5 secondes. Leçon 6 du Niveau 4."
+    en: "One formula returns a whole sorted list, and #SPILL! explained in 5 seconds. Level 4, lesson 6."
+  hashtags: {fr: ["#Excel", "#FILTRE", "#ExcelAstuces", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#FILTERfunction", "#ExcelTips", "#LearnExcel", "#Spreadsheet"]}
+- partie: exercices
+  nom: exercice-1
+  sequences: [ex-01-enonce, ex-01-correction]
+  titre: {fr: "RECHERCHEX : trouve le nom et la région", en: "XLOOKUP: find the name and the region"}
+  legende:
+    fr: "Deux formules RECHERCHEX à écrire : seule la colonne à renvoyer change. Trouve avant la correction !"
+    en: "Two XLOOKUP formulas to write: only the return column changes. Find them before the solution!"
+  hashtags: {fr: ["#Excel", "#RECHERCHEX", "#Defi", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#XLOOKUP", "#Challenge", "#LearnExcel", "#Spreadsheet"]}
+- partie: exercices
+  nom: exercice-2
+  sequences: [ex-02-enonce, ex-02-correction]
+  titre: {fr: "EQUIV puis INDEX : que renvoient-elles ?", en: "MATCH then INDEX: what do they return?"}
+  legende:
+    fr: "Une position, puis une valeur : calcule les deux résultats avant la correction !"
+    en: "A position, then a value: work out both results before the solution!"
+  hashtags: {fr: ["#Excel", "#INDEXEQUIV", "#Defi", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#IndexMatch", "#Challenge", "#LearnExcel", "#Spreadsheet"]}
+- partie: exercices
+  nom: exercice-3
+  sequences: [ex-03-enonce, ex-03-correction]
+  titre: {fr: "3 formules SOMME.SI.ENS et NB.SI.ENS", en: "3 SUMIFS and COUNTIFS formulas"}
+  legende:
+    fr: "Primes Santé, nombre d'Auto, Auto d'au moins 1 000 € : trois résultats à trouver."
+    en: "Health premiums, Auto count, Auto of at least €1,000: three results to find."
+  hashtags: {fr: ["#Excel", "#SOMMESIENS", "#Defi", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#SUMIFS", "#Challenge", "#LearnExcel", "#Spreadsheet"]}
+- partie: exercices
+  nom: exercice-4
+  sequences: [ex-04-enonce, ex-04-correction]
+  titre: {fr: "Découpe cette référence en 3 formules", en: "Cut this reference apart in 3 formulas"}
+  legende:
+    fr: "Code produit, année, numéro en vrai nombre : à toi de jouer avant la correction !"
+    en: "Product code, year, number as a real number: your turn before the solution!"
+  hashtags: {fr: ["#Excel", "#FonctionsTexte", "#Defi", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#TextFunctions", "#Challenge", "#LearnExcel", "#Spreadsheet"]}
+- partie: exercices
+  nom: exercice-5
+  sequences: [ex-05-enonce, ex-05-correction]
+  titre: {fr: "31 janvier + 1 mois = 3 mars ?! Le piège", en: "January 31 + 1 month = March 3?! The trap"}
+  legende:
+    fr: "Exercice type examen : DATE déborde en février, FIN.MOIS non. Quelle date obtient Léo ?"
+    en: "Exam-style exercise: DATE overflows in February, EOMONTH does not. Which date does Leo get?"
+  hashtags: {fr: ["#Excel", "#DatesExcel", "#Defi", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#ExcelDates", "#Challenge", "#LearnExcel", "#Spreadsheet"]}
+- partie: exercices
+  nom: exercice-6
+  sequences: [ex-06-enonce, ex-06-correction]
+  titre: {fr: "TRIER(FILTRE(...)) : quel résultat ?", en: "SORT(FILTER(...)): what result?"}
+  legende:
+    fr: "Exercice type examen : lignes entières filtrées puis triées, et le piège de #PROPAGATION!"
+    en: "Exam-style exercise: whole rows filtered then sorted, and the #SPILL! trap."
+  hashtags: {fr: ["#Excel", "#FILTRE", "#Defi", "#Apprendre", "#Bureautique"],
+             en: ["#Excel", "#FILTERfunction", "#Challenge", "#LearnExcel", "#Spreadsheet"]}

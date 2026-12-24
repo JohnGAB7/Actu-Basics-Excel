@@ -1,0 +1,120 @@
+# Excel Level 4 "Advanced functions" — chapitres (EN), generated from the FR timeline then translated.
+# Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n4-chapters-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes: {}
+sequences:
+- id: ch-01
+  type: chapitre
+  numero: 1
+  etapes: &id001
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPTER 1 OF 6
+  titre: XLOOKUP
+  detail: Fetch a value from another table
+  voix: Let's begin with the first chapter, XLOOKUP. This function fetches information from another table for you.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+- id: ch-02
+  type: chapitre
+  numero: 2
+  etapes: *id001
+  surtitre: CHAPTER 2 OF 6
+  titre: INDEX and MATCH
+  detail: Look up values in every version of Excel
+  voix: You can look up values with XLOOKUP. The second chapter is the INDEX and MATCH pair, which does the same job in every
+    version of Excel.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: ch-03
+  type: chapitre
+  numero: 3
+  etapes: *id001
+  surtitre: CHAPTER 3 OF 6
+  titre: SUMIFS and COUNTIFS
+  detail: Add up and count with conditions
+  voix: You can find information. The third chapter is about adding up and counting only the rows that meet several conditions.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+- id: ch-04
+  type: chapitre
+  numero: 4
+  etapes: *id001
+  surtitre: CHAPTER 4 OF 6
+  titre: Text functions
+  detail: Cut and join text
+  voix: Numbers are sorted out. The fourth chapter covers text functions, to cut a reference apart or join names together.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-determine
+- id: ch-05
+  type: chapitre
+  numero: 5
+  etapes: *id001
+  surtitre: CHAPTER 5 OF 6
+  titre: Date functions
+  detail: Calculate with the calendar
+  voix: After text, it is time for dates. The fifth chapter shows how to compute a due date, a duration or an end of month
+    without mistakes.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-neutre
+- id: ch-06
+  type: chapitre
+  numero: 6
+  etapes: *id001
+  surtitre: CHAPTER 6 OF 6
+  titre: FILTER, SORT and UNIQUE
+  detail: Results that spill by themselves
+  voix: Here is the last chapter before the exercises, the dynamic functions. A single formula returns a whole list, which
+    updates by itself.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-livre

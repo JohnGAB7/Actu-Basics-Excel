@@ -165,19 +165,19 @@ sequences:
     zone_nom: C2
     formule: ''
   - a: "mot:écrit"
-    formule: =A2&" ("&B2&")"
+    formule: =A2&"-"&B2
     taper: true
     hl: formule
   - a: "mot:colle"
     taper: false
     hl: null
-    calcul: "Awa + espace et parenthèse + C01 + parenthèse"
+    calcul: "Awa + « - » + C01"
   - a: "mot:obtient"
-    valeurs: {<<: *v3, C2: Awa (C01), C3: Bruno (C02)}
+    valeurs: {<<: *v3, C2: Awa-C01, C3: Bruno-C02}
     resultat: Des étiquettes assemblées automatiquement
-  voix: Voici le troisième exemple, l'assemblage. On veut l'étiquette Awa, puis le code entre parenthèses. En C2, on
-    écrit =A2&" ("&B2&")". L'esperluette colle les morceaux dans l'ordre. Le prénom, puis un espace et une parenthèse
-    entre guillemets, puis le code, puis la parenthèse fermante. On obtient Awa, suivi de C01 entre parenthèses.
+  voix: Voici le troisième exemple, l'assemblage. On veut une étiquette avec le prénom, un tiret, puis le code. En C2, on
+    écrit =A2&"-"&B2. L'esperluette colle les morceaux dans l'ordre. Le prénom, puis le tiret écrit entre guillemets,
+    car c'est un texte fixe, puis le code. On obtient Awa-C01, et en recopiant, Bruno-C02.
   apres: 1.5
   bruitages: true
   zoom_continu: true

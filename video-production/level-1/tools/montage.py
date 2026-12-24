@@ -1163,6 +1163,9 @@ class Montage:
             ctx.set_source_rgba(*(WHITE if ref in entete_tab else couleur_texte.get(ref, NAVY)), a_in)
             vs = str(v)
             e = ctx.text_extents(vs)
+            if e.x_advance > cw - 22:              # Niveau 4 : un texte trop long rétrécit pour rester dans sa cellule
+                set_font(ctx, max(18, int(30 * (cw - 22) / e.x_advance)), bold=ref in entete_tab)
+                e = ctx.text_extents(vs)
             num = bool(re.fullmatch(r"[-\d.,  %€]+", vs))
             ctx.move_to(x + (cw - e.x_advance - 14 if num else 14), y + ch / 2 + 11)
             ctx.show_text(vs)
