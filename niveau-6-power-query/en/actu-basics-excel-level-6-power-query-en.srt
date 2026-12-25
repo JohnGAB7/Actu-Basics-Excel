@@ -1,0 +1,2166 @@
+1
+00:00:10,667 --> 00:00:12,973
+Hello and welcome to Actu-Basics!
+
+2
+00:00:13,613 --> 00:00:17,757
+In this video, you will follow
+all of Excel Level 6, Power Query.
+
+3
+00:00:18,547 --> 00:00:22,939
+There are six lessons, then six fully
+solved exercises, and finally a project,
+
+4
+00:00:22,979 --> 00:00:25,382
+the automatic monthly
+report of an insurer.
+
+5
+00:00:26,722 --> 00:00:28,111
+Let's start with an exam question.
+
+6
+00:00:28,901 --> 00:00:32,753
+Every month, the sales team sends a file
+of policies, with the advisor's code but
+
+7
+00:00:32,793 --> 00:00:33,762
+without their region.
+
+8
+00:00:34,552 --> 00:00:36,156
+The region sits in another workbook.
+
+9
+00:00:36,946 --> 00:00:38,936
+What is the total premium of each region?
+
+10
+00:00:39,876 --> 00:00:43,393
+And when the April file arrives, how do
+you redo the whole calculation without
+
+11
+00:00:43,433 --> 00:00:44,168
+copying anything?
+
+12
+00:00:45,108 --> 00:00:46,014
+Keep your method in mind.
+
+13
+00:00:46,804 --> 00:00:49,056
+By the end of the video, you
+will do it in a single click.
+
+14
+00:00:50,796 --> 00:00:51,887
+Here is the plan of the video.
+
+15
+00:00:52,677 --> 00:00:56,488
+First, you will learn to import a file
+with Power Query, then to clean the data.
+
+16
+00:00:57,278 --> 00:01:01,641
+Next come unpivoting, merging two queries,
+combining a whole folder, and finally
+
+17
+00:01:01,681 --> 00:01:03,568
+conditional columns and parameters.
+
+18
+00:01:04,358 --> 00:01:08,003
+The examples follow the policies of
+Actu-Basics Insurance, a fictional
+
+19
+00:01:08,043 --> 00:01:08,424
+company.
+
+20
+00:01:09,214 --> 00:01:12,294
+The chapters are in the
+description, so go at your own pace.
+
+21
+00:01:13,834 --> 00:01:15,890
+Before we start, a word
+about what you need.
+
+22
+00:01:16,680 --> 00:01:21,120
+This level builds on the structured tables
+of Level 3 and on the PivotTables of Level
+
+23
+00:01:21,160 --> 00:01:21,225
+5.
+
+24
+00:01:22,015 --> 00:01:27,875
+Power Query has been built into Excel
+since version 2016, and into Microsoft
+
+25
+00:01:27,915 --> 00:01:28,185
+365.
+
+26
+00:01:28,975 --> 00:01:33,273
+On Mac, you need a recent version of
+Microsoft 365, with the same editor.
+
+27
+00:01:35,459 --> 00:01:38,135
+Let's begin with the first
+chapter, Power Query.
+
+28
+00:01:38,925 --> 00:01:43,415
+It imports a file and records every step,
+so you can redo everything in one click.
+
+29
+00:01:44,959 --> 00:01:46,272
+Let's start with the definition.
+
+30
+00:01:47,062 --> 00:01:51,173
+Power Query is the Excel tool that imports
+data and prepares it before putting it on
+
+31
+00:01:51,213 --> 00:01:51,766
+a worksheet.
+
+32
+00:01:52,556 --> 00:01:56,445
+You open it from the Data tab, with Get
+Data, from a text file, a workbook, a
+
+33
+00:01:56,485 --> 00:01:57,363
+folder or a table.
+
+34
+00:01:58,153 --> 00:02:01,855
+The Power Query Editor shows a preview of
+the data and the list of applied steps.
+
+35
+00:02:02,645 --> 00:02:04,868
+Every transformation
+becomes a recorded step.
+
+36
+00:02:05,658 --> 00:02:09,930
+Close and Load sends the result to a
+worksheet, and Refresh replays every step
+
+37
+00:02:09,970 --> 00:02:10,814
+on the new data.
+
+38
+00:02:12,154 --> 00:02:14,774
+In plain words, Power
+Query writes a recipe.
+
+39
+00:02:15,564 --> 00:02:17,850
+Each cleaning step is
+one line of the recipe.
+
+40
+00:02:18,640 --> 00:02:21,965
+The next month, the ingredients
+change, but the recipe stays the same.
+
+41
+00:02:22,755 --> 00:02:25,189
+You refresh, and Excel
+does all the work again.
+
+42
+00:02:26,529 --> 00:02:27,733
+Here is a first example.
+
+43
+00:02:28,523 --> 00:02:31,542
+Every month, the sales team sends
+a text file with the new policies.
+
+44
+00:02:32,332 --> 00:02:35,406
+On the Data tab, you click
+Get Data, then From Text.
+
+45
+00:02:36,196 --> 00:02:40,170
+Excel shows a preview, and it has
+recognized the semicolon that separates
+
+46
+00:02:40,210 --> 00:02:40,830
+the columns.
+
+47
+00:02:41,620 --> 00:02:44,689
+You click Transform Data, and
+the Power Query Editor opens.
+
+48
+00:02:45,479 --> 00:02:49,644
+On the right, three steps are already
+recorded, the source, the promoted headers
+
+49
+00:02:49,684 --> 00:02:50,748
+and the changed type.
+
+50
+00:02:51,538 --> 00:02:54,659
+You click Close and Load, and the
+four policies arrive in a table.
+
+51
+00:02:55,449 --> 00:02:58,764
+The check gives six thousand
+euros of premium, as in the file.
+
+52
+00:03:00,804 --> 00:03:02,279
+Let's move on to the second example.
+
+53
+00:03:03,069 --> 00:03:06,631
+The advisors table is already in
+the workbook, as a structured table.
+
+54
+00:03:07,421 --> 00:03:11,347
+You click inside it, then on the
+Data tab, From Table or Range.
+
+55
+00:03:12,137 --> 00:03:14,604
+The editor opens with
+a query named Advisors.
+
+56
+00:03:15,394 --> 00:03:17,514
+Here, there is nothing to transform.
+
+57
+00:03:18,304 --> 00:03:21,605
+You choose Close and Load To,
+then Only Create Connection.
+
+58
+00:03:22,395 --> 00:03:25,193
+The query is ready, without
+making a copy on a worksheet.
+
+59
+00:03:25,983 --> 00:03:27,530
+It will be used in lesson four.
+
+60
+00:03:29,570 --> 00:03:32,584
+Here is the third example, to
+understand the applied steps.
+
+61
+00:03:33,374 --> 00:03:35,026
+You click the first step, Source.
+
+62
+00:03:35,816 --> 00:03:37,454
+Power Query shows the raw file.
+
+63
+00:03:38,244 --> 00:03:42,536
+The columns are called Column1 to Column5,
+and the real titles sit on the first row
+
+64
+00:03:42,576 --> 00:03:42,953
+of data.
+
+65
+00:03:43,743 --> 00:03:45,881
+You click the next step, Promoted Headers.
+
+66
+00:03:46,671 --> 00:03:47,941
+The first row becomes the header.
+
+67
+00:03:48,731 --> 00:03:51,095
+Then the next step changes
+the type of the columns.
+
+68
+00:03:51,885 --> 00:03:55,093
+The date becomes a real date,
+and the premium a number.
+
+69
+00:03:55,883 --> 00:03:59,545
+At every refresh, Power Query replays
+these steps in the same order.
+
+70
+00:04:01,585 --> 00:04:03,330
+Now here is the common mistake.
+
+71
+00:04:04,120 --> 00:04:08,679
+This time, the file starts with a title
+row, Export of January thirty first.
+
+72
+00:04:09,469 --> 00:04:13,331
+Power Query takes this row as the header,
+and the real titles end up in the data.
+
+73
+00:04:14,121 --> 00:04:17,418
+If you load it as it is, the
+Premium column does not exist.
+
+74
+00:04:18,208 --> 00:04:19,469
+The fix is made in the editor.
+
+75
+00:04:20,259 --> 00:04:23,133
+You choose Remove Top
+Rows, with a single row.
+
+76
+00:04:23,923 --> 00:04:26,115
+Then you click Use First Row as Headers.
+
+77
+00:04:26,905 --> 00:04:28,386
+The columns get their names back.
+
+78
+00:04:30,426 --> 00:04:31,545
+Let's sum up this lesson.
+
+79
+00:04:32,335 --> 00:04:36,104
+You import a file with Get Data,
+then you click Transform Data.
+
+80
+00:04:36,894 --> 00:04:40,463
+Every action becomes an applied step,
+which you can review by clicking it.
+
+81
+00:04:41,253 --> 00:04:45,298
+You finish with Close and Load, or with
+Only Create Connection for a lookup table.
+
+82
+00:04:46,088 --> 00:04:48,524
+And before loading, you
+always check the headers.
+
+83
+00:04:51,165 --> 00:04:52,248
+You can import a file.
+
+84
+00:04:53,038 --> 00:04:56,890
+The second chapter is about cleaning the
+data, so that every column is usable in
+
+85
+00:04:56,930 --> 00:04:57,522
+calculations.
+
+86
+00:04:59,059 --> 00:05:00,417
+Let's start with the definition.
+
+87
+00:05:01,207 --> 00:05:04,462
+Cleaning data means making every
+column usable for calculations.
+
+88
+00:05:05,252 --> 00:05:09,096
+A column must hold a single piece of
+information, otherwise you cut it with
+
+89
+00:05:09,136 --> 00:05:09,769
+Split Column.
+
+90
+00:05:10,559 --> 00:05:13,655
+The table must contain no
+blank rows and no duplicates.
+
+91
+00:05:14,445 --> 00:05:18,855
+Text must be written the same way, thanks
+to Replace Values and the format tools.
+
+92
+00:05:19,645 --> 00:05:24,119
+Finally, each column gets a single data
+type, for example text, whole number or
+
+93
+00:05:24,159 --> 00:05:24,405
+date.
+
+94
+00:05:25,745 --> 00:05:28,868
+In plain words, it is like sorting
+the laundry before the machine.
+
+95
+00:05:29,658 --> 00:05:32,063
+You separate what is mixed,
+and you remove what is doubled.
+
+96
+00:05:32,853 --> 00:05:36,260
+The difference is that Power Query
+remembers the sorting, and does it again
+
+97
+00:05:36,300 --> 00:05:37,271
+on its own next month.
+
+98
+00:05:38,611 --> 00:05:41,369
+Here is a first example,
+with the raw February export.
+
+99
+00:05:42,159 --> 00:05:46,686
+The Code-Product column mixes two pieces
+of information, the advisor's code and the
+
+100
+00:05:46,726 --> 00:05:48,392
+product, separated by a hyphen.
+
+101
+00:05:49,182 --> 00:05:53,010
+You select the column, then click Split
+Column, by delimiter, with the hyphen.
+
+102
+00:05:53,800 --> 00:05:55,547
+Power Query creates two columns.
+
+103
+00:05:56,337 --> 00:05:59,125
+You rename them Code and Product,
+by double clicking their title.
+
+104
+00:05:59,915 --> 00:06:02,315
+Each column now holds a
+single piece of information.
+
+105
+00:06:04,355 --> 00:06:05,828
+Let's move on to the second example.
+
+106
+00:06:06,618 --> 00:06:10,303
+The table has a blank row, and
+policy P-306 appears twice.
+
+107
+00:06:11,093 --> 00:06:13,761
+You click Remove Rows,
+then Remove Blank Rows.
+
+108
+00:06:14,551 --> 00:06:18,211
+Next, you select the Policy column,
+and choose Remove Duplicates.
+
+109
+00:06:19,001 --> 00:06:21,515
+Power Query keeps the
+first row of each policy.
+
+110
+00:06:22,305 --> 00:06:28,273
+Three policies remain, P-305, P-306 and
+P-307, as in the real February file.
+
+111
+00:06:30,313 --> 00:06:31,681
+Here is the third example.
+
+112
+00:06:32,471 --> 00:06:36,167
+The products are written in capitals,
+and Health has been typed with a missing
+
+113
+00:06:36,207 --> 00:06:36,502
+letter.
+
+114
+00:06:37,292 --> 00:06:40,181
+The PivotTable would therefore count two
+different products for the same health
+
+115
+00:06:40,221 --> 00:06:40,403
+cover.
+
+116
+00:06:41,193 --> 00:06:44,361
+You select the Product column, then
+Format, and Capitalize Each Word.
+
+117
+00:06:45,151 --> 00:06:49,095
+Next, you click Replace Values,
+and you replace Helth with Health.
+
+118
+00:06:49,885 --> 00:06:52,751
+The products now carry the same
+names as in the other tables.
+
+119
+00:06:54,791 --> 00:06:56,536
+Now here is the common mistake.
+
+120
+00:06:57,326 --> 00:07:00,672
+The premium is text, with the
+euro sign and a thousands comma.
+
+121
+00:07:01,462 --> 00:07:05,501
+If you apply the whole number type
+right away, every cell shows Error.
+
+122
+00:07:06,291 --> 00:07:09,026
+Power Query cannot read the
+euro sign inside a number.
+
+123
+00:07:09,816 --> 00:07:11,700
+The fix is to clean the text first.
+
+124
+00:07:12,490 --> 00:07:16,164
+You replace the euro sign with
+nothing, then the comma with nothing.
+
+125
+00:07:16,954 --> 00:07:21,059
+Only then do you apply the whole number
+type, and the sum gives four thousand five
+
+126
+00:07:21,099 --> 00:07:21,767
+hundred euros.
+
+127
+00:07:23,807 --> 00:07:24,926
+Let's sum up this lesson.
+
+128
+00:07:25,716 --> 00:07:27,801
+You cut a mixed column with Split Column.
+
+129
+00:07:28,591 --> 00:07:30,907
+You remove blank rows, then duplicates.
+
+130
+00:07:31,697 --> 00:07:35,023
+You make the text consistent with
+the format tools and Replace Values.
+
+131
+00:07:35,813 --> 00:07:38,963
+And you always clean the text before
+changing the type of a column.
+
+132
+00:07:41,650 --> 00:07:42,618
+The columns are clean.
+
+133
+00:07:43,408 --> 00:07:47,438
+The third chapter is about unpivoting a
+wide table into a long one, and going back
+
+134
+00:07:47,478 --> 00:07:47,736
+again.
+
+135
+00:07:49,277 --> 00:07:50,635
+Let's start with the definition.
+
+136
+00:07:51,425 --> 00:07:55,542
+A table is in long format when each row
+holds a single observation, and each
+
+137
+00:07:55,582 --> 00:07:56,910
+column a single variable.
+
+138
+00:07:57,700 --> 00:07:59,801
+Unpivoting turns columns into rows.
+
+139
+00:08:00,591 --> 00:08:04,477
+The headers Jan, Feb and Mar become
+the values of a new column, the month.
+
+140
+00:08:05,267 --> 00:08:06,402
+Pivoting does the opposite.
+
+141
+00:08:07,192 --> 00:08:11,964
+The values of a column become headers, and
+Power Query aggregates them, for example
+
+142
+00:08:12,004 --> 00:08:12,602
+with a sum.
+
+143
+00:08:13,392 --> 00:08:16,408
+Be careful, when you unpivot,
+blank cells produce no row.
+
+144
+00:08:17,748 --> 00:08:21,336
+In plain words, a month is
+a value, like North or Auto.
+
+145
+00:08:22,126 --> 00:08:26,178
+If each month has its own column, each new
+month would add a column, and you would
+
+146
+00:08:26,218 --> 00:08:27,625
+have to change every formula.
+
+147
+00:08:28,415 --> 00:08:32,771
+In long format, a new month only adds
+rows, and the PivotTable picks them up on
+
+148
+00:08:32,811 --> 00:08:33,216
+its own.
+
+149
+00:08:34,556 --> 00:08:35,760
+Here is a first example.
+
+150
+00:08:36,550 --> 00:08:40,281
+The finance team sends the premiums
+by region, with one month per column.
+
+151
+00:08:41,071 --> 00:08:45,371
+You select the Region column, then, with
+a right click, you choose Unpivot Other
+
+152
+00:08:45,411 --> 00:08:45,805
+Columns.
+
+153
+00:08:46,595 --> 00:08:50,083
+Power Query creates two
+columns, Attribute and Value.
+
+154
+00:08:50,873 --> 00:08:52,821
+You rename them Month and Premium.
+
+155
+00:08:53,611 --> 00:08:54,725
+You get eight rows.
+
+156
+00:08:55,515 --> 00:08:59,360
+Three regions times three months make
+nine, minus the blank cell of the East in
+
+157
+00:08:59,400 --> 00:08:59,753
+January.
+
+158
+00:09:01,793 --> 00:09:04,395
+Let's move on to the second
+example, the other way round.
+
+159
+00:09:05,185 --> 00:09:09,489
+The table holds the ten policies, with
+the product, the month and the premium.
+
+160
+00:09:10,279 --> 00:09:12,992
+You select the Month column,
+then click Pivot Column.
+
+161
+00:09:13,782 --> 00:09:17,519
+You choose Premium for the values,
+and the sum for the aggregation.
+
+162
+00:09:18,309 --> 00:09:20,265
+Three rows remain, one per product.
+
+163
+00:09:21,055 --> 00:09:25,079
+In February, Auto gives one thousand plus
+one thousand five hundred, so two thousand
+
+164
+00:09:25,119 --> 00:09:25,708
+five hundred.
+
+165
+00:09:26,498 --> 00:09:30,022
+A cell stays blank when there is no
+policy, for example Health in March.
+
+166
+00:09:32,062 --> 00:09:33,430
+Here is the third example.
+
+167
+00:09:34,220 --> 00:09:38,275
+Once the table is in long format, you
+can summarize it directly in Power Query.
+
+168
+00:09:39,065 --> 00:09:40,852
+You click Group By, on the Home tab.
+
+169
+00:09:41,642 --> 00:09:44,148
+You group by region, with
+the sum of the premium.
+
+170
+00:09:44,938 --> 00:09:48,244
+For the North, you add three thousand six
+hundred, two thousand and one thousand
+
+171
+00:09:48,284 --> 00:09:50,085
+three hundred, so six
+thousand nine hundred.
+
+172
+00:09:50,875 --> 00:09:54,359
+The South makes four thousand three
+hundred, and the East two thousand two
+
+173
+00:09:54,399 --> 00:09:54,740
+hundred.
+
+174
+00:09:55,530 --> 00:09:59,600
+The total is thirteen thousand four
+hundred euros, like the ten policies.
+
+175
+00:10:01,640 --> 00:10:03,385
+Now here is the common mistake.
+
+176
+00:10:04,175 --> 00:10:06,873
+You selected the three months,
+then clicked Unpivot Columns.
+
+177
+00:10:07,663 --> 00:10:10,908
+The step has kept the
+names Jan, Feb and Mar.
+
+178
+00:10:11,698 --> 00:10:14,467
+In April, the finance
+team adds an Apr column.
+
+179
+00:10:15,257 --> 00:10:19,093
+After the refresh, Apr stays a
+separate column, repeated on every row.
+
+180
+00:10:19,883 --> 00:10:22,277
+The April premiums are missing
+from the Premium column.
+
+181
+00:10:23,067 --> 00:10:27,174
+The fix is to select the Region
+column, then Unpivot Other Columns.
+
+182
+00:10:27,964 --> 00:10:29,953
+Every new month then becomes rows.
+
+183
+00:10:31,993 --> 00:10:33,112
+Let's sum up this lesson.
+
+184
+00:10:33,902 --> 00:10:37,279
+You select the fixed columns,
+then choose Unpivot Other Columns.
+
+185
+00:10:38,069 --> 00:10:40,478
+Remember to rename Attribute
+and Value afterwards.
+
+186
+00:10:41,268 --> 00:10:45,346
+To go back to a wide table, you use
+Pivot Column, with an aggregation.
+
+187
+00:10:46,136 --> 00:10:48,811
+And to summarize a long
+table, you use Group By.
+
+188
+00:10:51,524 --> 00:10:53,202
+You can change the shape of a table.
+
+189
+00:10:53,992 --> 00:10:58,303
+The fourth chapter is about merging two
+queries, to add the advisor and the region
+
+190
+00:10:58,343 --> 00:10:59,152
+to every policy.
+
+191
+00:11:00,695 --> 00:11:02,053
+Let's start with the definition.
+
+192
+00:11:02,843 --> 00:11:06,926
+Merge Queries adds to a table some columns
+coming from another table, through a
+
+193
+00:11:06,966 --> 00:11:08,127
+common column, the key.
+
+194
+00:11:08,917 --> 00:11:12,646
+On the Home tab, you click Merge Queries,
+and you pick the key column in both
+
+195
+00:11:12,686 --> 00:11:12,989
+tables.
+
+196
+00:11:13,779 --> 00:11:15,823
+The join kind decides which rows you keep.
+
+197
+00:11:16,613 --> 00:11:19,729
+The left outer join keeps
+every row of the first table.
+
+198
+00:11:20,519 --> 00:11:23,642
+The inner join keeps only
+the rows found on both sides.
+
+199
+00:11:24,432 --> 00:11:28,186
+And the left anti join keeps the rows
+of the first table that have no match.
+
+200
+00:11:29,526 --> 00:11:33,574
+In plain words, merging is like the
+XLOOKUP function from level four.
+
+201
+00:11:34,364 --> 00:11:37,220
+The advisor's code looks up their
+name and region in another table.
+
+202
+00:11:38,010 --> 00:11:40,431
+But here, there is no
+formula to copy down.
+
+203
+00:11:41,221 --> 00:11:42,831
+The step replays at every refresh.
+
+204
+00:11:44,171 --> 00:11:45,375
+Here is a first example.
+
+205
+00:11:46,165 --> 00:11:49,302
+The Policies query holds ten
+rows, with the advisor's code.
+
+206
+00:11:50,092 --> 00:11:51,176
+You click Merge Queries.
+
+207
+00:11:51,966 --> 00:11:54,462
+At the top, you choose
+Policies and the Code column.
+
+208
+00:11:55,252 --> 00:11:57,878
+At the bottom, Advisors
+and its Code column.
+
+209
+00:11:58,668 --> 00:12:00,148
+You keep the left outer join.
+
+210
+00:12:00,938 --> 00:12:03,872
+Power Query adds a column where
+each row holds a small table.
+
+211
+00:12:04,662 --> 00:12:08,254
+You click the double arrow button,
+and you expand only Name and Region.
+
+212
+00:12:09,044 --> 00:12:11,674
+Each policy now knows its
+advisor and its region.
+
+213
+00:12:13,714 --> 00:12:15,187
+Let's move on to the second example.
+
+214
+00:12:15,977 --> 00:12:18,321
+You start from the merged
+table, and click Group By.
+
+215
+00:12:19,111 --> 00:12:21,617
+You group by region, with
+the sum of the premium.
+
+216
+00:12:22,407 --> 00:12:24,141
+The North brings two advisors together.
+
+217
+00:12:24,931 --> 00:12:28,439
+Awa has three policies, for
+four thousand one hundred euros.
+
+218
+00:12:29,229 --> 00:12:32,005
+Chloé has two, for two
+thousand eight hundred euros.
+
+219
+00:12:32,795 --> 00:12:35,507
+So the North makes six
+thousand nine hundred euros.
+
+220
+00:12:36,297 --> 00:12:39,893
+The total of the three regions gives
+thirteen thousand four hundred euros
+
+221
+00:12:39,933 --> 00:12:40,192
+again.
+
+222
+00:12:42,232 --> 00:12:43,600
+Here is the third example.
+
+223
+00:12:44,390 --> 00:12:47,821
+The manager wants to know which
+advisors have not signed any policy.
+
+224
+00:12:48,611 --> 00:12:51,913
+This time, you merge starting from the
+advisors, with the policies second.
+
+225
+00:12:52,703 --> 00:12:54,205
+You choose the left anti join.
+
+226
+00:12:54,995 --> 00:12:58,071
+It keeps the advisors whose
+code appears in no policy.
+
+227
+00:12:58,861 --> 00:13:02,604
+A single row remains, Emma, who
+arrived in March and has no policy yet.
+
+228
+00:13:04,644 --> 00:13:06,389
+Now here is the common mistake.
+
+229
+00:13:07,179 --> 00:13:10,823
+In one file, the code was typed in
+lowercase, with a space at the end.
+
+230
+00:13:11,613 --> 00:13:13,846
+For Power Query, it is not the same code.
+
+231
+00:13:14,636 --> 00:13:18,202
+The merge finds nothing, and shows
+null for the name and the region.
+
+232
+00:13:18,992 --> 00:13:20,627
+The fix is made before the merge.
+
+233
+00:13:21,417 --> 00:13:23,714
+You select the Code column,
+then Format, and Trim.
+
+234
+00:13:24,504 --> 00:13:26,114
+Then you put the code in uppercase.
+
+235
+00:13:26,904 --> 00:13:28,920
+The policy finds Chloé
+and the North again.
+
+236
+00:13:30,960 --> 00:13:32,079
+Let's sum up this lesson.
+
+237
+00:13:32,869 --> 00:13:36,569
+You merge queries through a key, then
+remember to expand only the useful
+
+238
+00:13:36,609 --> 00:13:36,985
+columns.
+
+239
+00:13:37,775 --> 00:13:42,024
+The left outer join completes a table, and
+the left anti join finds what is missing.
+
+240
+00:13:42,814 --> 00:13:46,614
+And before merging, you clean the key,
+removing the spaces and making the case
+
+241
+00:13:46,654 --> 00:13:47,156
+consistent.
+
+242
+00:13:49,794 --> 00:13:51,111
+The tables now complete each other.
+
+243
+00:13:51,901 --> 00:13:55,649
+The fifth chapter is about stacking the
+files of each month, and combining a whole
+
+244
+00:13:55,689 --> 00:13:56,665
+folder into one query.
+
+245
+00:13:58,207 --> 00:13:59,520
+Let's start with the definition.
+
+246
+00:14:00,310 --> 00:14:03,204
+Append Queries stacks tables
+that have the same columns.
+
+247
+00:14:03,994 --> 00:14:06,551
+The rows of the second table
+go below those of the first.
+
+248
+00:14:07,341 --> 00:14:11,130
+Power Query matches the columns by
+their name, not by their position.
+
+249
+00:14:11,920 --> 00:14:16,769
+To stack every file of a folder,
+you use Get Data, From Folder.
+
+250
+00:14:17,559 --> 00:14:20,986
+A new file dropped into that folder
+then comes in at the next refresh.
+
+251
+00:14:22,326 --> 00:14:26,083
+In plain words, merging and
+appending do not do the same thing.
+
+252
+00:14:26,873 --> 00:14:29,418
+Merging adds columns on the
+right, as in lesson four.
+
+253
+00:14:30,208 --> 00:14:34,118
+Appending adds rows below, to bring
+the months together in a single table.
+
+254
+00:14:35,458 --> 00:14:36,662
+Here is a first example.
+
+255
+00:14:37,452 --> 00:14:40,976
+You have two queries, January with
+four policies, and February with three
+
+256
+00:14:41,016 --> 00:14:41,415
+policies.
+
+257
+00:14:42,205 --> 00:14:45,516
+You click Append Queries, and
+choose January, then February.
+
+258
+00:14:46,306 --> 00:14:47,834
+The February rows go below.
+
+259
+00:14:48,624 --> 00:14:52,681
+The new table has seven rows, and its
+premiums make six thousand plus four
+
+260
+00:14:52,721 --> 00:14:55,893
+thousand five hundred, so ten
+thousand five hundred euros.
+
+261
+00:14:57,933 --> 00:14:59,408
+Let's move on to the second example.
+
+262
+00:15:00,198 --> 00:15:03,561
+The monthly files are stored
+in a folder, Policies 2026.
+
+263
+00:15:04,351 --> 00:15:07,533
+You click Get Data, From
+Folder, and choose this folder.
+
+264
+00:15:08,323 --> 00:15:10,169
+Power Query lists the three files.
+
+265
+00:15:10,959 --> 00:15:12,881
+You click Combine and Transform Data.
+
+266
+00:15:13,671 --> 00:15:17,333
+The first file is used as the sample,
+and its steps apply to all the others.
+
+267
+00:15:18,123 --> 00:15:21,281
+The Source.Name column tells
+which file each row comes from.
+
+268
+00:15:22,071 --> 00:15:26,251
+You get ten rows, and thirteen
+thousand four hundred euros of premium.
+
+269
+00:15:28,291 --> 00:15:31,359
+Here is the third example, the
+one that saves the most time.
+
+270
+00:15:32,149 --> 00:15:34,311
+In early May, the April file arrives.
+
+271
+00:15:35,101 --> 00:15:38,139
+You simply drop it into
+the Policies 2026 folder.
+
+272
+00:15:38,929 --> 00:15:41,577
+In Excel, you click Refresh
+All, on the Data tab.
+
+273
+00:15:42,367 --> 00:15:44,246
+Power Query replays every step.
+
+274
+00:15:45,036 --> 00:15:48,341
+The table grows to twelve rows,
+with the two April policies.
+
+275
+00:15:49,131 --> 00:15:53,075
+The total is thirteen thousand four
+hundred, plus one thousand one hundred,
+
+276
+00:15:53,115 --> 00:15:56,846
+plus one thousand nine hundred, so
+sixteen thousand four hundred euros.
+
+277
+00:15:58,886 --> 00:16:00,631
+Now here is the common mistake.
+
+278
+00:16:01,421 --> 00:16:05,261
+In the April file, someone named the
+column Amount instead of Premium.
+
+279
+00:16:06,051 --> 00:16:10,439
+Since Power Query matches columns by their
+name, it creates a separate Amount column.
+
+280
+00:16:11,229 --> 00:16:14,849
+The April policies have null in the
+Premium column, and the total stays at
+
+281
+00:16:14,889 --> 00:16:16,679
+thirteen thousand four hundred euros.
+
+282
+00:16:17,469 --> 00:16:18,299
+The fix is simple.
+
+283
+00:16:19,089 --> 00:16:22,983
+You correct the header of the file, or
+you rename Amount to Premium in the sample
+
+284
+00:16:23,023 --> 00:16:23,274
+query.
+
+285
+00:16:24,064 --> 00:16:27,158
+The total goes back up to sixteen
+thousand four hundred euros.
+
+286
+00:16:29,198 --> 00:16:30,317
+Let's sum up this lesson.
+
+287
+00:16:31,107 --> 00:16:33,751
+You use Append Queries
+to stack two tables.
+
+288
+00:16:34,541 --> 00:16:38,040
+For a whole folder, you choose From
+Folder, then Combine and Transform.
+
+289
+00:16:38,830 --> 00:16:41,869
+Every month, you just drop the
+new file, then click Refresh All.
+
+290
+00:16:42,659 --> 00:16:44,913
+And every file must keep
+the same column names.
+
+291
+00:16:47,597 --> 00:16:49,897
+Here is the last chapter
+before the exercises.
+
+292
+00:16:50,687 --> 00:16:54,981
+Conditional columns and parameters let you
+write rules that recalculate on their own.
+
+293
+00:16:56,519 --> 00:16:57,877
+Let's start with the definition.
+
+294
+00:16:58,667 --> 00:17:01,680
+A conditional column is
+created on the Add Column tab.
+
+295
+00:17:02,470 --> 00:17:04,762
+You write rules of the
+form if, then, else.
+
+296
+00:17:05,552 --> 00:17:09,617
+Power Query tests the rules from top to
+bottom, and the first true rule wins.
+
+297
+00:17:10,407 --> 00:17:15,205
+A parameter is a named value, created with
+Manage Parameters, that the steps can use.
+
+298
+00:17:15,995 --> 00:17:20,253
+Finally, a custom column computes one
+result per row, for example the premium
+
+299
+00:17:20,293 --> 00:17:21,537
+multiplied by the rate.
+
+300
+00:17:22,877 --> 00:17:25,587
+In plain words, you write
+the business rules only once.
+
+301
+00:17:26,377 --> 00:17:30,473
+If the commission rate changes, you
+change it in a single place, and the whole
+
+302
+00:17:30,513 --> 00:17:31,534
+calculation follows.
+
+303
+00:17:32,324 --> 00:17:35,230
+And the same rule applies to the
+policies of the following months.
+
+304
+00:17:36,570 --> 00:17:37,774
+Here is a first example.
+
+305
+00:17:38,564 --> 00:17:40,932
+Management sorts the
+policies into three bands.
+
+306
+00:17:41,722 --> 00:17:44,256
+You click Conditional Column,
+on the Add Column tab.
+
+307
+00:17:45,046 --> 00:17:49,109
+First rule, if the premium is greater
+than or equal to two thousand, then Large.
+
+308
+00:17:49,899 --> 00:17:54,010
+Second rule, if it is greater than or
+equal to one thousand, then Medium.
+
+309
+00:17:54,800 --> 00:17:56,347
+Otherwise, the policy is Small.
+
+310
+00:17:57,137 --> 00:18:01,090
+Policy P-302, at two thousand
+four hundred, is a large policy.
+
+311
+00:18:01,880 --> 00:18:05,894
+You count two large, five medium and
+three small, which makes the ten policies.
+
+312
+00:18:07,934 --> 00:18:09,407
+Let's move on to the second example.
+
+313
+00:18:10,197 --> 00:18:12,760
+The advisors' commission is
+ten percent of the premium.
+
+314
+00:18:13,550 --> 00:18:16,675
+First, you create a parameter,
+with Manage Parameters.
+
+315
+00:18:17,465 --> 00:18:20,848
+You call it Rate, and give it
+the value zero point one zero.
+
+316
+00:18:21,638 --> 00:18:24,755
+Then you add a custom column,
+the premium multiplied by Rate.
+
+317
+00:18:25,545 --> 00:18:30,718
+For P-301, one thousand two hundred times
+zero point one zero gives one hundred
+
+318
+00:18:30,758 --> 00:18:31,576
+twenty euros.
+
+319
+00:18:32,366 --> 00:18:35,910
+In total, the commissions make one
+thousand three hundred forty euros.
+
+320
+00:18:36,700 --> 00:18:40,530
+If the rate goes up to twelve percent, you
+only change the parameter, and the total
+
+321
+00:18:40,570 --> 00:18:42,628
+becomes one thousand
+six hundred eight euros.
+
+322
+00:18:44,668 --> 00:18:46,036
+Here is the third example.
+
+323
+00:18:46,826 --> 00:18:50,371
+The Summary query groups the policies
+by band, with their count and their
+
+324
+00:18:50,411 --> 00:18:50,911
+commission.
+
+325
+00:18:51,701 --> 00:18:55,329
+You drop the April file into the
+folder, then click Refresh All.
+
+326
+00:18:56,119 --> 00:19:00,886
+P-311, at one thousand one hundred euros,
+and P-312, at one thousand nine hundred
+
+327
+00:19:00,926 --> 00:19:02,845
+euros, fall into the Medium band.
+
+328
+00:19:03,635 --> 00:19:08,130
+The Medium band grows to seven policies,
+and its commission to six hundred sixty,
+
+329
+00:19:08,170 --> 00:19:12,329
+plus one hundred ten, plus one hundred
+ninety, so nine hundred sixty euros.
+
+330
+00:19:14,369 --> 00:19:16,114
+Now here is the common mistake.
+
+331
+00:19:16,904 --> 00:19:19,066
+The Medium rule was written
+before the Large rule.
+
+332
+00:19:19,856 --> 00:19:24,181
+Policy P-302, at two thousand four hundred
+euros, is first tested with the Medium
+
+333
+00:19:24,221 --> 00:19:25,259
+rule, which is true.
+
+334
+00:19:26,049 --> 00:19:27,410
+Power Query stops there.
+
+335
+00:19:28,200 --> 00:19:32,549
+The Large rule is therefore never reached,
+and you get zero large policies and seven
+
+336
+00:19:32,589 --> 00:19:33,176
+medium ones.
+
+337
+00:19:33,966 --> 00:19:37,564
+The fix is to click the Move Up arrow,
+to put the strictest rule first.
+
+338
+00:19:39,604 --> 00:19:40,723
+Let's sum up this lesson.
+
+339
+00:19:41,513 --> 00:19:45,462
+In a conditional column, you write the
+rules from the strictest to the broadest.
+
+340
+00:19:46,252 --> 00:19:49,945
+You create a parameter for every
+value that may change, such as a rate.
+
+341
+00:19:50,735 --> 00:19:53,225
+A custom column computes
+one result per row.
+
+342
+00:19:54,015 --> 00:19:57,662
+And Refresh All recalculates
+everything, new policies included.
+
+343
+00:20:03,685 --> 00:20:05,392
+Now it is time for the exercises.
+
+344
+00:20:06,182 --> 00:20:10,249
+There are six of them, from simple to exam
+style, then a project that answers the
+
+345
+00:20:10,289 --> 00:20:11,466
+question from the start.
+
+346
+00:20:12,256 --> 00:20:14,043
+They use the policies from the lessons.
+
+347
+00:20:14,833 --> 00:20:18,450
+For each one, read the question, pause the
+video and work it out before you look at
+
+348
+00:20:18,490 --> 00:20:19,023
+the solution.
+
+349
+00:20:20,363 --> 00:20:21,901
+Let's start with the first exercise.
+
+350
+00:20:22,691 --> 00:20:26,204
+You import the February file, and
+Power Query shows this preview.
+
+351
+00:20:26,994 --> 00:20:30,777
+Which three steps must you apply, and
+in which order, to get a clean table?
+
+352
+00:20:31,717 --> 00:20:33,204
+And what is the total premium?
+
+353
+00:20:34,144 --> 00:20:35,693
+Pause the video and work it out.
+
+354
+00:20:42,233 --> 00:20:43,239
+Here is the solution.
+
+355
+00:20:44,029 --> 00:20:47,118
+First, you remove one top
+row, the title of the export.
+
+356
+00:20:47,908 --> 00:20:50,616
+Next, you use the first row as headers.
+
+357
+00:20:51,406 --> 00:20:54,292
+Finally, you change the type
+of the premium to a number.
+
+358
+00:20:55,082 --> 00:20:58,810
+The total is one thousand plus one
+thousand five hundred plus two thousand,
+
+359
+00:20:58,850 --> 00:21:02,126
+so four thousand five hundred
+euros, as for the month of February.
+
+360
+00:21:04,666 --> 00:21:07,969
+Let's move on to the second
+exercise, with the raw March export.
+
+361
+00:21:08,759 --> 00:21:12,286
+Which transformations do you need
+to get a clean and usable table?
+
+362
+00:21:13,226 --> 00:21:15,826
+How many rows will remain, and
+what will the total premium be?
+
+363
+00:21:16,766 --> 00:21:18,315
+Pause the video and work it out.
+
+364
+00:21:24,855 --> 00:21:25,861
+Here is the solution.
+
+365
+00:21:26,651 --> 00:21:30,518
+You split the Code-Product column at the
+hyphen, then capitalize each word of the
+
+366
+00:21:30,558 --> 00:21:30,952
+products.
+
+367
+00:21:31,742 --> 00:21:34,991
+You remove the blank row,
+then the duplicate of P-309.
+
+368
+00:21:35,781 --> 00:21:39,657
+You replace the euro sign and the comma
+with nothing, and apply the whole number
+
+369
+00:21:39,697 --> 00:21:39,902
+type.
+
+370
+00:21:40,692 --> 00:21:45,191
+Three rows remain, for seven hundred
+plus one thousand three hundred plus nine
+
+371
+00:21:45,231 --> 00:21:47,751
+hundred, so two thousand
+nine hundred euros.
+
+372
+00:21:50,291 --> 00:21:51,751
+Here is the third exercise.
+
+373
+00:21:52,541 --> 00:21:56,310
+You unpivot this table, by selecting
+Product then Unpivot Other Columns.
+
+374
+00:21:57,100 --> 00:21:58,326
+How many rows do you get?
+
+375
+00:21:59,266 --> 00:22:01,676
+Then you group by month,
+with the sum of the premiums.
+
+376
+00:22:02,466 --> 00:22:03,504
+What are the three sums?
+
+377
+00:22:04,444 --> 00:22:05,993
+Pause the video and work it out.
+
+378
+00:22:12,533 --> 00:22:13,539
+Here is the solution.
+
+379
+00:22:14,329 --> 00:22:18,332
+Three products times three months give
+nine cells, but the two blank cells
+
+380
+00:22:18,372 --> 00:22:19,151
+produce no row.
+
+381
+00:22:19,941 --> 00:22:21,415
+So you get seven rows.
+
+382
+00:22:22,205 --> 00:22:26,299
+Grouping by month, January makes one
+thousand two hundred plus four thousand
+
+383
+00:22:26,339 --> 00:22:28,257
+plus eight hundred, so six thousand.
+
+384
+00:22:29,047 --> 00:22:32,829
+February makes four thousand five hundred,
+and March two thousand nine hundred.
+
+385
+00:22:33,619 --> 00:22:36,417
+In total, thirteen thousand
+four hundred euros.
+
+386
+00:22:38,957 --> 00:22:41,318
+Here is the fourth exercise, exam style.
+
+387
+00:22:42,108 --> 00:22:46,546
+You merge these policies with the advisors
+table, through the code, with a left outer
+
+388
+00:22:46,586 --> 00:22:46,809
+join.
+
+389
+00:22:47,599 --> 00:22:48,927
+Fill in the name and the region.
+
+390
+00:22:49,717 --> 00:22:53,128
+Be careful, the code of P-308 was
+typed in lowercase, with a space.
+
+391
+00:22:53,918 --> 00:22:55,664
+What does the merge give for this policy?
+
+392
+00:22:56,604 --> 00:22:58,915
+And what is the East total,
+once the key is clean?
+
+393
+00:22:59,855 --> 00:23:01,404
+Pause the video and work it out.
+
+394
+00:23:07,944 --> 00:23:08,950
+Here is the solution.
+
+395
+00:23:09,740 --> 00:23:12,070
+P-305 goes to Bruno, in the South.
+
+396
+00:23:12,860 --> 00:23:14,854
+P-306 to Daniel, in the East.
+
+397
+00:23:15,644 --> 00:23:17,946
+P-307 to Chloé, in the North.
+
+398
+00:23:18,736 --> 00:23:22,037
+For P-308, the merge does not
+find the code, and shows null.
+
+399
+00:23:22,827 --> 00:23:26,246
+So you trim the spaces and put the
+code in uppercase before the merge.
+
+400
+00:23:27,036 --> 00:23:28,407
+P-308 then goes to Daniel.
+
+401
+00:23:29,197 --> 00:23:33,262
+The East total is one thousand five
+hundred plus seven hundred, so two
+
+402
+00:23:33,302 --> 00:23:34,846
+thousand two hundred euros.
+
+403
+00:23:37,386 --> 00:23:39,147
+Let's move on to the fifth exercise.
+
+404
+00:23:39,937 --> 00:23:44,560
+The Policies 2026 folder now holds
+four files, from January to April.
+
+405
+00:23:45,350 --> 00:23:47,900
+In the April one, the
+column is called Amount.
+
+406
+00:23:48,690 --> 00:23:51,215
+How many rows come from
+each file, and what premium?
+
+407
+00:23:52,155 --> 00:23:55,287
+What total do you get before,
+then after fixing the header?
+
+408
+00:23:56,227 --> 00:23:57,776
+Pause the video and work it out.
+
+409
+00:24:04,316 --> 00:24:05,322
+Here is the solution.
+
+410
+00:24:06,112 --> 00:24:10,117
+The files give four, three, three
+and two rows, so twelve rows.
+
+411
+00:24:10,907 --> 00:24:14,847
+Before the fix, the April policies have
+null in the Premium column, and the total
+
+412
+00:24:14,887 --> 00:24:17,108
+stays at thirteen thousand
+four hundred euros.
+
+413
+00:24:17,898 --> 00:24:22,616
+After renaming Amount to Premium, April
+brings one thousand one hundred plus one
+
+414
+00:24:22,656 --> 00:24:25,055
+thousand nine hundred, so three thousand.
+
+415
+00:24:25,845 --> 00:24:28,318
+The total becomes sixteen
+thousand four hundred euros.
+
+416
+00:24:30,858 --> 00:24:33,342
+Here is the sixth exercise, exam style.
+
+417
+00:24:34,132 --> 00:24:36,535
+You work on the twelve
+policies, from January to April.
+
+418
+00:24:37,325 --> 00:24:41,882
+The band is Large from two thousand euros,
+Medium from one thousand euros, and Small
+
+419
+00:24:41,922 --> 00:24:42,429
+otherwise.
+
+420
+00:24:43,219 --> 00:24:45,787
+The Rate parameter is now
+zero point zero eight.
+
+421
+00:24:46,577 --> 00:24:50,093
+Fill in the number of policies, the
+premiums and the commission of each band.
+
+422
+00:24:50,883 --> 00:24:52,432
+Pause the video and work it out.
+
+423
+00:24:58,972 --> 00:24:59,978
+Here is the solution.
+
+424
+00:25:00,768 --> 00:25:05,446
+The large policies are P-302 and P-307,
+for four thousand four hundred euros, and
+
+425
+00:25:05,486 --> 00:25:08,125
+a commission of three
+hundred fifty two euros.
+
+426
+00:25:08,915 --> 00:25:12,803
+The Medium band has seven policies, for
+nine thousand six hundred euros, so seven
+
+427
+00:25:12,843 --> 00:25:14,743
+hundred sixty eight euros of commission.
+
+428
+00:25:15,533 --> 00:25:19,476
+The three small ones make two thousand
+four hundred euros, and one hundred ninety
+
+429
+00:25:19,516 --> 00:25:20,656
+two euros of commission.
+
+430
+00:25:21,446 --> 00:25:25,587
+The check gives sixteen thousand four
+hundred times zero point zero eight, so
+
+431
+00:25:25,627 --> 00:25:27,759
+one thousand three hundred twelve euros.
+
+432
+00:25:30,299 --> 00:25:33,802
+Finally, here is the Level 6
+project, the question from the start.
+
+433
+00:25:34,592 --> 00:25:35,670
+There are four steps.
+
+434
+00:25:36,460 --> 00:25:40,319
+One, combine the folder of the three
+monthly files, and clean the table.
+
+435
+00:25:41,109 --> 00:25:43,638
+Two, merge with the
+advisors to get the region.
+
+436
+00:25:44,428 --> 00:25:48,594
+Three, load the query and build the
+PivotTable of premiums, with the region in
+
+437
+00:25:48,634 --> 00:25:50,212
+rows and the month in columns.
+
+438
+00:25:51,002 --> 00:25:53,375
+Four, add the April file and refresh all.
+
+439
+00:25:54,165 --> 00:25:56,693
+Pause the video, and do the whole project.
+
+440
+00:26:07,233 --> 00:26:08,239
+Here is the solution.
+
+441
+00:26:09,029 --> 00:26:11,276
+The merge gives the
+region of every policy.
+
+442
+00:26:12,066 --> 00:26:16,510
+For the North in January, Awa brings one
+thousand two hundred plus one thousand six
+
+443
+00:26:16,550 --> 00:26:20,291
+hundred, and Chloé eight hundred,
+so three thousand six hundred euros.
+
+444
+00:26:21,081 --> 00:26:24,559
+The East has no policy in
+January, and its cell stays blank.
+
+445
+00:26:25,349 --> 00:26:29,300
+The totals of each month give six
+thousand, four thousand five hundred and
+
+446
+00:26:29,340 --> 00:26:31,026
+two thousand nine hundred euros.
+
+447
+00:26:31,816 --> 00:26:34,009
+Then you drop the April
+file and click Refresh All.
+
+448
+00:26:34,799 --> 00:26:37,596
+An Apr column appears, with
+three thousand euros more.
+
+449
+00:26:38,386 --> 00:26:42,710
+The total grows to sixteen thousand four
+hundred euros, without copying anything.
+
+450
+00:26:45,750 --> 00:26:48,719
+The column PivotChart follows
+the table at every refresh.
+
+451
+00:26:49,509 --> 00:26:53,320
+With April, the North reaches eight
+thousand euros, the South stays at four
+
+452
+00:26:53,360 --> 00:26:57,017
+thousand three hundred, and the East
+rises to four thousand one hundred.
+
+453
+00:26:57,807 --> 00:27:01,916
+The total of the three columns makes
+sixteen thousand four hundred euros.
+
+454
+00:27:02,706 --> 00:27:04,138
+So the North clearly leads.
+
+455
+00:27:07,178 --> 00:27:08,486
+Let's sum up Level 6.
+
+456
+00:27:09,276 --> 00:27:13,239
+Power Query imports data, and every
+action becomes a step that replays.
+
+457
+00:27:14,029 --> 00:27:18,738
+You clean the data to get one piece of
+information and one type per column, and
+
+458
+00:27:18,778 --> 00:27:19,880
+one row per policy.
+
+459
+00:27:20,670 --> 00:27:23,222
+You unpivot the other columns
+to get the long format.
+
+460
+00:27:24,012 --> 00:27:26,847
+You merge through a clean key,
+and you combine a whole folder.
+
+461
+00:27:27,637 --> 00:27:31,330
+Finally, you write the rules from
+the strictest to the broadest, with
+
+462
+00:27:31,370 --> 00:27:34,143
+parameters, and you refresh
+everything in one click.
+
+463
+00:27:36,183 --> 00:27:39,330
+If this video helped you, like
+it, share it and subscribe.
+
+464
+00:27:40,120 --> 00:27:43,960
+And tell me in the comments how many
+exercises out of six you got right, and
+
+465
+00:27:44,000 --> 00:27:46,411
+which report you will
+automate with Power Query!
+
+466
+00:27:47,751 --> 00:27:50,161
+Coming next is Level 7, with macros.
+
+467
+00:27:50,951 --> 00:27:54,614
+You will learn to record a sequence of
+actions, then run it again in one click.
+
+468
+00:27:55,954 --> 00:27:57,793
+Thank you for following all of Level 6.
+
+469
+00:27:58,583 --> 00:28:01,968
+Well done for your work, and see
+you very soon on Actu-Basics!
+

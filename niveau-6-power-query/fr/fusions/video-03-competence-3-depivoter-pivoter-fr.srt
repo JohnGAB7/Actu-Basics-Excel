@@ -1,0 +1,284 @@
+1
+00:00:01,197 --> 00:00:02,741
+Les colonnes sont propres.
+
+2
+00:00:03,531 --> 00:00:08,567
+Troisième chapitre, dépivoter un tableau large pour obtenir une table longue, et
+
+3
+00:00:08,607 --> 00:00:09,772
+revenir en arrière.
+
+4
+00:00:11,310 --> 00:00:13,291
+Voici d'abord la définition.
+
+5
+00:00:14,081 --> 00:00:18,612
+Une table est au format long quand chaque ligne contient une seule observation, et
+
+6
+00:00:18,652 --> 00:00:20,508
+chaque colonne une seule variable.
+
+7
+00:00:21,298 --> 00:00:23,919
+Dépivoter transforme des colonnes en lignes.
+
+8
+00:00:24,709 --> 00:00:29,679
+Les en-têtes Janv, Févr et Mars deviennent des valeurs d'une nouvelle colonne, le
+
+9
+00:00:29,719 --> 00:00:29,988
+mois.
+
+10
+00:00:30,778 --> 00:00:32,925
+Pivoter fait exactement l'inverse.
+
+11
+00:00:33,715 --> 00:00:38,722
+Les valeurs d'une colonne deviennent des en-têtes, et Power Query les agrège, par
+
+12
+00:00:38,762 --> 00:00:40,155
+exemple avec une somme.
+
+13
+00:00:40,945 --> 00:00:45,784
+Attention, lors d'un dépivotage, les cases vides ne produisent aucune ligne.
+
+14
+00:00:47,124 --> 00:00:51,069
+En clair, un mois est une valeur, comme Nord ou Auto.
+
+15
+00:00:51,859 --> 00:00:56,235
+Si chaque mois a sa colonne, chaque nouveau mois ajouterait une colonne, et il
+
+16
+00:00:56,275 --> 00:00:58,387
+faudrait modifier toutes les formules.
+
+17
+00:00:59,177 --> 00:01:04,049
+Au format long, un nouveau mois ajoute seulement des lignes, et le tableau croisé
+
+18
+00:01:04,089 --> 00:01:05,262
+les prend tout seul.
+
+19
+00:01:06,602 --> 00:01:08,404
+Voici un premier exemple.
+
+20
+00:01:09,194 --> 00:01:13,400
+La finance envoie les primes par région, avec un mois par colonne.
+
+21
+00:01:14,190 --> 00:01:19,264
+On sélectionne la colonne Région, puis, avec un clic droit, on choisit Dépivoter
+
+22
+00:01:19,304 --> 00:01:20,542
+les autres colonnes.
+
+23
+00:01:21,332 --> 00:01:25,548
+Power Query crée deux colonnes, Attribut et Valeur.
+
+24
+00:01:26,338 --> 00:01:28,129
+On les renomme Mois et Prime.
+
+25
+00:01:28,919 --> 00:01:30,284
+On obtient huit lignes.
+
+26
+00:01:31,074 --> 00:01:34,965
+Trois régions fois trois mois donnent neuf, moins la case vide de l'Est en
+
+27
+00:01:35,005 --> 00:01:35,390
+janvier.
+
+28
+00:01:37,430 --> 00:01:41,016
+Passons au deuxième exemple, dans l'autre sens.
+
+29
+00:01:41,806 --> 00:01:46,727
+La table contient les dix contrats, avec le produit, le mois et la prime.
+
+30
+00:01:47,517 --> 00:01:51,559
+On sélectionne la colonne Mois, puis on clique sur Pivoter la colonne.
+
+31
+00:01:52,349 --> 00:01:56,210
+On choisit Prime pour les valeurs, et la somme pour l'agrégation.
+
+32
+00:01:57,000 --> 00:01:59,529
+Il reste trois lignes, une par produit.
+
+33
+00:02:00,319 --> 00:02:05,342
+En février, l'auto donne mille plus mille cinq cents, soit deux mille cinq cents.
+
+34
+00:02:06,132 --> 00:02:11,326
+Une case reste vide quand il n'y a aucun contrat, par exemple la santé en mars.
+
+35
+00:02:13,366 --> 00:02:15,263
+Voici le troisième exemple.
+
+36
+00:02:16,053 --> 00:02:20,982
+Une fois la table au format long, on peut la résumer directement dans Power Query.
+
+37
+00:02:21,772 --> 00:02:24,635
+On clique sur Regrouper par, dans l'onglet Accueil.
+
+38
+00:02:25,425 --> 00:02:28,753
+On regroupe par région, avec la somme de la prime.
+
+39
+00:02:29,543 --> 00:02:33,648
+Pour le Nord, on additionne trois mille six cents, deux mille et mille trois
+
+40
+00:02:33,688 --> 00:02:35,448
+cents, soit six mille neuf cents.
+
+41
+00:02:36,238 --> 00:02:40,252
+Le Sud fait quatre mille trois cents, et l'Est deux mille deux cents.
+
+42
+00:02:41,042 --> 00:02:45,066
+Le total vaut treize mille quatre cents euros, comme les dix contrats.
+
+43
+00:02:47,106 --> 00:02:49,362
+Voici maintenant l'erreur fréquente.
+
+44
+00:02:50,152 --> 00:02:54,606
+On a sélectionné les trois mois, puis cliqué sur Dépivoter les colonnes.
+
+45
+00:02:55,396 --> 00:02:58,798
+L'étape a retenu les noms Janv, Févr et Mars.
+
+46
+00:02:59,588 --> 00:03:02,907
+En avril, la finance ajoute une colonne Avr.
+
+47
+00:03:03,697 --> 00:03:10,044
+Après l'actualisation, Avr reste une colonne à part, répétée sur chaque ligne.
+
+48
+00:03:10,834 --> 00:03:13,526
+Les primes d'avril manquent dans la colonne Prime.
+
+49
+00:03:14,316 --> 00:03:19,478
+La correction consiste à sélectionner la colonne Région, puis Dépivoter les autres
+
+50
+00:03:19,518 --> 00:03:20,049
+colonnes.
+
+51
+00:03:20,839 --> 00:03:23,184
+Chaque nouveau mois devient alors des lignes.
+
+52
+00:03:25,216 --> 00:03:27,114
+Voici le troisième exercice.
+
+53
+00:03:27,904 --> 00:03:32,371
+On dépivote ce tableau, en sélectionnant Produit puis Dépivoter les autres
+
+54
+00:03:32,411 --> 00:03:32,919
+colonnes.
+
+55
+00:03:33,709 --> 00:03:35,511
+Combien de lignes obtient-on ?
+
+56
+00:03:36,451 --> 00:03:39,689
+Puis on regroupe par mois, avec la somme des primes.
+
+57
+00:03:40,479 --> 00:03:41,925
+Quelles sont les trois sommes ?
+
+58
+00:03:42,865 --> 00:03:45,114
+Mets la vidéo en pause et cherche.
+
+59
+00:03:51,654 --> 00:03:53,651
+Voici maintenant la correction.
+
+60
+00:03:54,441 --> 00:03:58,416
+Trois produits fois trois mois donnent neuf cases, mais les deux cases vides ne
+
+61
+00:03:58,456 --> 00:03:59,636
+produisent aucune ligne.
+
+62
+00:04:00,426 --> 00:04:02,075
+On obtient donc sept lignes.
+
+63
+00:04:02,865 --> 00:04:07,433
+En regroupant par mois, janvier fait mille deux cents plus quatre mille plus huit
+
+64
+00:04:07,473 --> 00:04:08,685
+cents, soit six mille.
+
+65
+00:04:09,475 --> 00:04:13,340
+Février fait quatre mille cinq cents, et mars deux mille neuf cents.
+
+66
+00:04:14,130 --> 00:04:16,924
+Au total, treize mille quatre cents euros.
+
+67
+00:04:19,464 --> 00:04:21,724
+Retenons l'essentiel de cette leçon.
+
+68
+00:04:22,514 --> 00:04:27,179
+On sélectionne les colonnes fixes, puis on choisit Dépivoter les autres colonnes.
+
+69
+00:04:27,969 --> 00:04:30,768
+On pense à renommer ensuite Attribut et Valeur.
+
+70
+00:04:31,558 --> 00:04:37,374
+Pour revenir à une table large, on utilise Pivoter la colonne, avec une agrégation.
+
+71
+00:04:38,164 --> 00:04:41,846
+Et pour résumer une table longue, on utilise Regrouper par.
+

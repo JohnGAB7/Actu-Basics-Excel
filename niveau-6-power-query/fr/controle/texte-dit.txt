@@ -1,0 +1,410 @@
+### chapitres
+ch-01	0.00-3.43	Commençons par le premier chapitre, Power Query.
+ch-01	3.83-8.62	Il importe un fichier et enregistre chaque étape, pour tout refaire en un clic.
+ch-02	0.00-1.51	Tu sais importer un fichier.
+ch-02	1.91-8.39	Deuxième chapitre, nettoyer les données pour que chaque colonne soit utilisable dans les calculs.
+ch-03	0.00-1.58	Les colonnes sont propres.
+ch-03	1.98-8.27	Troisième chapitre, dépivoter un tableau large pour obtenir une table longue, et revenir en arrière.
+ch-04	0.00-2.13	Tu sais changer la forme d'une table.
+ch-04	2.53-8.55	Quatrième chapitre, fusionner deux requêtes pour ajouter le conseiller et la région à chaque contrat.
+ch-05	0.00-1.77	Les tables se complètent.
+ch-05	2.17-8.03	Cinquième chapitre, empiler les fichiers de chaque mois, et combiner tout un dossier en une seule requête.
+ch-06	0.00-7.71	Dernier chapitre avant les exercices, les colonnes conditionnelles et les paramètres, pour écrire des règles qui se recalculent seules.
+
+### exercices
+ex-00-methode	0.00-2.03	Place maintenant aux exercices.
+ex-00-methode	2.43-8.46	Il y en a six, du plus simple au type examen, puis un projet qui répond à la question du début.
+ex-00-methode	8.86-10.90	Ils utilisent les contrats des leçons.
+ex-00-methode	11.30-17.16	Pour chacun, lis l'énoncé, mets la vidéo en pause et cherche avant de regarder la correction.
+ex-01-enonce	0.00-2.29	Commençons par le premier exercice.
+ex-01-enonce	2.69-7.30	On importe le fichier de février, et Power Query affiche cet aperçu.
+ex-01-enonce	7.70-12.92	Quelles trois étapes faut-il appliquer, et dans quel ordre, pour obtenir un tableau propre ?
+ex-01-enonce	13.52-15.38	Et quel est le total des primes ?
+ex-01-enonce	15.97-18.26	Mets la vidéo en pause et cherche.
+ex-01-correction	0.00-2.04	Voici maintenant la correction.
+ex-01-correction	2.44-6.78	D'abord, on supprime une ligne du haut, celle du titre de l'export.
+ex-01-correction	7.18-10.54	Ensuite, on utilise la première ligne pour les en-têtes.
+ex-01-correction	10.94-14.01	Enfin, on change le type de la prime en nombre.
+ex-01-correction	14.41-21.34	Le total vaut mille plus mille cinq cents plus deux mille, soit quatre mille cinq cents euros, comme le mois de février.
+ex-02-enonce	0.00-4.33	Passons au deuxième exercice, avec l'export brut de mars.
+ex-02-enonce	4.73-8.90	Quelles transformations faut-il pour obtenir une table propre et utilisable ?
+ex-02-enonce	9.50-13.67	Combien de lignes restera-t-il, et quel sera le total des primes ?
+ex-02-enonce	14.27-16.56	Mets la vidéo en pause et cherche.
+ex-02-correction	0.00-2.04	Voici maintenant la correction.
+ex-02-correction	2.44-7.85	On fractionne la colonne Code-Produit au tiret, puis on met les produits en majuscule à chaque mot.
+ex-02-correction	8.25-11.87	On supprime la ligne vide, puis le doublon de P-309.
+ex-02-correction	12.27-17.42	On remplace le symbole euro et l'espace par rien, et on applique le type nombre entier.
+ex-02-correction	17.82-23.86	Il reste trois lignes, pour sept cents plus mille trois cents plus neuf cents, soit deux mille neuf cents euros.
+ex-03-enonce	0.00-1.94	Voici le troisième exercice.
+ex-03-enonce	2.34-7.39	On dépivote ce tableau, en sélectionnant Produit puis Dépivoter les autres colonnes.
+ex-03-enonce	7.79-9.63	Combien de lignes obtient-on ?
+ex-03-enonce	10.23-13.51	Puis on regroupe par mois, avec la somme des primes.
+ex-03-enonce	13.91-15.40	Quelles sont les trois sommes ?
+ex-03-enonce	16.00-18.29	Mets la vidéo en pause et cherche.
+ex-03-correction	0.00-2.04	Voici maintenant la correction.
+ex-03-correction	2.44-7.67	Trois produits fois trois mois donnent neuf cases, mais les deux cases vides ne produisent aucune ligne.
+ex-03-correction	8.07-9.76	On obtient donc sept lignes.
+ex-03-correction	10.16-16.02	En regroupant par mois, janvier fait mille deux cents plus quatre mille plus huit cents, soit six mille.
+ex-03-correction	16.42-20.33	Février fait quatre mille cinq cents, et mars deux mille neuf cents.
+ex-03-correction	20.73-23.56	Au total, treize mille quatre cents euros.
+ex-04-enonce	0.00-3.35	Voici le quatrième exercice, de type examen.
+ex-04-enonce	3.75-9.60	On fusionne ces contrats avec la table des conseillers, par le code, en jointure externe gauche.
+ex-04-enonce	10.00-11.59	Complète le nom et la région.
+ex-04-enonce	11.99-17.84	Attention, le code de P-308 a été saisi en minuscules, avec une espace.
+ex-04-enonce	18.24-20.35	Que donne la fusion pour ce contrat ?
+ex-04-enonce	20.95-24.23	Et quel est le total de l'Est, une fois la clé nettoyée ?
+ex-04-enonce	24.83-27.12	Mets la vidéo en pause et cherche.
+ex-04-correction	0.00-2.04	Voici maintenant la correction.
+ex-04-correction	2.44-6.06	P-305 revient à Bruno, au Sud.
+ex-04-correction	6.46-9.47	P-306 à Daniel, à l'Est.
+ex-04-correction	9.87-12.70	P-307 à Chloé, au Nord.
+ex-04-correction	13.10-18.07	Pour P-308, la fusion ne trouve pas le code, et affiche null.
+ex-04-correction	18.47-22.73	On supprime donc les espaces et on met le code en majuscules avant la fusion.
+ex-04-correction	23.13-25.95	P-308 revient alors à Daniel.
+ex-04-correction	26.35-31.31	Le total de l'Est vaut mille cinq cents plus sept cents, soit deux mille deux cents euros.
+ex-05-enonce	0.00-1.92	Passons au cinquième exercice.
+ex-05-enonce	2.32-8.18	Le dossier Contrats 2026 contient maintenant quatre fichiers, de janvier à avril.
+ex-05-enonce	8.58-11.95	Dans celui d'avril, la colonne s'appelle Montant.
+ex-05-enonce	12.35-15.81	Combien de lignes vient de chaque fichier, et quelle prime ?
+ex-05-enonce	16.41-20.75	Quel total obtient-on avant, puis après la correction de l'en-tête ?
+ex-05-enonce	21.35-23.64	Mets la vidéo en pause et cherche.
+ex-05-correction	0.00-2.04	Voici maintenant la correction.
+ex-05-correction	2.44-7.05	Les fichiers donnent quatre, trois, trois et deux lignes, soit douze lignes.
+ex-05-correction	7.46-15.45	Avant la correction, les contrats d'avril ont null dans la colonne Prime, et le total reste à treize mille quatre cents euros.
+ex-05-correction	15.85-23.12	Après avoir renommé Montant en Prime, avril apporte mille cent plus mille neuf cents, soit trois mille.
+ex-05-correction	23.52-26.37	Le total devient seize mille quatre cents euros.
+ex-06-enonce	0.00-3.19	Voici le sixième exercice, de type examen.
+ex-06-enonce	3.59-7.02	On travaille sur les douze contrats, de janvier à avril.
+ex-06-enonce	7.42-12.30	La tranche vaut Gros dès deux mille euros, Moyen dès mille euros, et Petit sinon.
+ex-06-enonce	12.70-16.23	Le paramètre Taux vaut maintenant zéro virgule zéro huit.
+ex-06-enonce	16.64-21.15	Complète le nombre de contrats, les primes et la commission de chaque tranche.
+ex-06-enonce	21.55-23.84	Mets la vidéo en pause et cherche.
+ex-06-correction	0.00-2.04	Voici maintenant la correction.
+ex-06-correction	2.44-11.39	Les gros contrats sont P-302 et P-307, pour quatre mille quatre cents euros, et une commission de trois cent cinquante-deux euros.
+ex-06-correction	11.79-18.72	La tranche Moyen compte sept contrats, pour neuf mille six cents euros, soit sept cent soixante-huit euros de commission.
+ex-06-correction	19.12-24.35	Les trois petits font deux mille quatre cents euros, et cent quatre-vingt-douze euros de commission.
+ex-06-correction	24.75-30.97	Le contrôle donne seize mille quatre cents fois zéro virgule zéro huit, soit mille trois cent douze euros.
+ex-07-projet-enonce	0.00-3.81	Voici enfin le projet du Niveau 6, la question du début.
+ex-07-projet-enonce	4.21-5.53	Il y a quatre étapes.
+ex-07-projet-enonce	5.93-10.89	Un, combiner le dossier des trois fichiers mensuels, et nettoyer la table.
+ex-07-projet-enonce	11.29-15.10	Deux, fusionner avec les conseillers pour obtenir la région.
+ex-07-projet-enonce	15.50-22.23	Trois, charger la requête et construire le tableau croisé des primes, avec la région en lignes et le mois en colonnes.
+ex-07-projet-enonce	22.63-26.18	Quatre, ajouter le fichier d'avril et actualiser tout.
+ex-07-projet-enonce	26.58-29.65	Mets la vidéo en pause, et fais tout le projet.
+ex-07-projet-correction	0.00-2.04	Voici maintenant la correction.
+ex-07-projet-correction	2.44-5.35	La fusion donne la région de chaque contrat.
+ex-07-projet-correction	5.75-13.39	Pour le Nord en janvier, Awa apporte mille deux cents plus mille six cents, et Chloé huit cents, soit trois mille six cents euros.
+ex-07-projet-correction	13.79-17.85	L'Est n'a aucun contrat en janvier, et sa case reste vide.
+ex-07-projet-correction	18.25-23.30	Les totaux des mois donnent six mille, quatre mille cinq cents et deux mille neuf cents euros.
+ex-07-projet-correction	23.70-28.22	Puis on dépose le fichier d'avril et on clique sur Actualiser tout.
+ex-07-projet-correction	28.62-32.33	Une colonne Avr apparaît, avec trois mille euros de plus.
+ex-07-projet-correction	32.73-36.91	Le total passe à seize mille quatre cents euros, sans rien recopier.
+ex-08-projet-graphique	0.00-4.51	Le graphique croisé en colonnes suit le tableau à chaque actualisation.
+ex-08-projet-graphique	4.91-12.11	Avec avril, le Nord atteint huit mille euros, le Sud reste à quatre mille trois cents, et l'Est passe à quatre mille cent.
+ex-08-projet-graphique	12.51-16.05	Le total des trois colonnes fait seize mille quatre cents euros.
+ex-08-projet-graphique	16.45-18.37	Le Nord mène donc nettement.
+ex-90-resume	0.00-1.84	Résumons le Niveau 6.
+ex-90-resume	2.24-7.57	Power Query importe des données, et chaque action devient une étape qui se rejoue.
+ex-90-resume	7.97-12.84	On nettoie pour avoir une information et un type par colonne, et une ligne par contrat.
+ex-90-resume	13.24-16.61	On dépivote les autres colonnes pour obtenir le format long.
+ex-90-resume	17.01-20.65	On fusionne par une clé propre, et on combine tout un dossier.
+ex-90-resume	21.05-28.57	Enfin, on écrit les règles de la plus stricte à la plus large, avec des paramètres, et on actualise tout en un clic.
+ex-91-action	0.00-4.61	Si cette vidéo t'a aidé, clique sur j'aime, partage-la et abonne-toi.
+ex-91-action	5.01-12.29	Et dis-moi en commentaire combien d'exercices tu as réussis sur six, et quel rapport tu vas automatiser avec Power Query !
+ex-92-suite	0.00-3.71	La suite, ce sera le Niveau 7, avec les macros.
+ex-92-suite	4.11-8.80	Tu y apprendras à enregistrer une suite d'actions, puis à la relancer en un clic.
+ex-93-merci	0.00-2.47	Merci d'avoir suivi tout le Niveau 6.
+ex-93-merci	2.87-7.04	Bravo pour ton travail, et à très bientôt sur Actu Bèyssixe !
+
+### lecon-1
+l1-definition	0.00-2.02	Voici d'abord la définition.
+l1-definition	2.42-8.80	Power Query est l'outil d'Excel qui importe des données et les prépare avant de les mettre dans une feuille.
+l1-definition	9.20-16.84	On l'ouvre dans l'onglet Données, avec Obtenir des données, depuis un fichier texte, un classeur, un dossier ou un tableau.
+l1-definition	17.24-22.56	L'éditeur Power Query montre un aperçu des données et la liste des étapes appliquées.
+l1-definition	22.96-25.78	Chaque transformation devient une étape enregistrée.
+l1-definition	26.18-32.57	Fermer et charger renvoie le résultat dans une feuille, et Actualiser rejoue toutes les étapes sur les nouvelles données.
+l1-intuition	0.00-3.25	En clair, Power Query écrit une recette.
+l1-intuition	3.65-6.74	Chaque étape de nettoyage est une ligne de la recette.
+l1-intuition	7.14-11.92	Le mois suivant, les ingrédients changent, mais la recette reste la même.
+l1-intuition	12.32-15.33	On actualise, et Excel refait tout le travail.
+l1-exemple-1	0.00-1.84	Voici un premier exemple.
+l1-exemple-1	2.24-6.94	Le service commercial envoie chaque mois un fichier texte avec les nouveaux contrats.
+l1-exemple-1	7.34-12.93	Dans l'onglet Données, on clique sur Obtenir des données, puis À partir d'un fichier texte.
+l1-exemple-1	13.33-18.30	Excel affiche un aperçu, et il a reconnu le point-virgule qui sépare les colonnes.
+l1-exemple-1	18.70-23.04	On clique sur Transformer les données, et l'éditeur Power Query s'ouvre.
+l1-exemple-1	23.44-30.16	À droite, trois étapes sont déjà enregistrées, la source, les en-têtes promus et le type modifié.
+l1-exemple-1	30.56-35.24	On clique sur Fermer et charger, et les quatre contrats arrivent dans un tableau.
+l1-exemple-1	35.64-39.55	Le contrôle donne six mille euros de primes, comme dans le fichier.
+l1-exemple-2	0.00-2.11	Passons au deuxième exemple.
+l1-exemple-2	2.51-7.66	La table des conseillers est déjà dans le classeur, sous forme de tableau structuré.
+l1-exemple-2	8.06-13.55	On clique dedans, puis dans l'onglet Données, sur À partir d'un tableau ou d'une plage.
+l1-exemple-2	13.95-17.20	L'éditeur s'ouvre avec une requête nommée Conseillers.
+l1-exemple-2	17.60-19.99	Ici, on n'a rien à transformer.
+l1-exemple-2	20.39-24.20	On choisit Fermer et charger dans, puis Connexion uniquement.
+l1-exemple-2	24.60-28.23	La requête est prête, sans créer de copie dans une feuille.
+l1-exemple-2	28.63-30.57	Elle servira à la leçon quatre.
+l1-exemple-3	0.00-4.26	Voici le troisième exemple, pour comprendre les étapes appliquées.
+l1-exemple-3	4.66-7.21	On clique sur la première étape, Source.
+l1-exemple-3	7.62-10.44	Power Query montre le fichier brut.
+l1-exemple-3	10.84-16.79	Les colonnes s'appellent Column1 à Column5, et les vrais titres sont sur la première ligne de données.
+l1-exemple-3	17.18-20.36	On clique sur l'étape suivante, En-têtes promus.
+l1-exemple-3	20.76-23.05	La première ligne devient l'en-tête.
+l1-exemple-3	23.45-26.81	Puis l'étape suivante change le type des colonnes.
+l1-exemple-3	27.21-30.75	La date devient une vraie date, et la prime un nombre.
+l1-exemple-3	31.14-35.84	À chaque actualisation, Power Query rejoue ces étapes dans le même ordre.
+l1-erreur	0.00-2.30	Voici maintenant l'erreur fréquente.
+l1-erreur	2.70-7.84	Cette fois, le fichier commence par une ligne de titre, Export du trente et un janvier.
+l1-erreur	8.24-13.84	Power Query prend cette ligne pour l'en-tête, et les vrais titres se retrouvent dans les données.
+l1-erreur	14.24-17.61	Si on charge tel quel, la colonne Prime n'existe pas.
+l1-erreur	18.00-20.13	La correction se fait dans l'éditeur.
+l1-erreur	20.53-24.14	On choisit Supprimer les lignes du haut, avec une seule ligne.
+l1-erreur	24.54-28.16	Puis on clique sur Utiliser la première ligne pour les en-têtes.
+l1-erreur	28.56-30.48	Les colonnes retrouvent leurs noms.
+l1-retenir	0.00-2.30	Retenons l'essentiel de cette leçon.
+l1-retenir	2.70-7.67	On importe un fichier avec Obtenir des données, puis on clique sur Transformer les données.
+l1-retenir	8.07-12.34	Chaque action devient une étape appliquée, qu'on peut revoir en cliquant dessus.
+l1-retenir	12.74-17.87	On termine par Fermer et charger, ou par Connexion uniquement pour une table d'appoint.
+l1-retenir	18.27-21.72	Et avant de charger, on vérifie toujours les en-têtes.
+
+### lecon-2
+l2-definition	0.00-2.02	Voici d'abord la définition.
+l2-definition	2.42-6.94	Nettoyer des données, c'est rendre chaque colonne utilisable pour les calculs.
+l2-definition	7.34-13.29	Une colonne ne doit contenir qu'une seule information, sinon on la découpe avec Fractionner la colonne.
+l2-definition	13.69-17.14	La table ne doit contenir ni ligne vide ni doublons.
+l2-definition	17.54-23.84	Les textes doivent être écrits de la même façon, grâce à Remplacer les valeurs et aux outils de mise en forme.
+l2-definition	24.25-30.80	Enfin, chaque colonne reçoit un seul type de données, par exemple texte, nombre entier ou date.
+l2-intuition	0.00-3.37	En clair, c'est comme trier le linge avant la machine.
+l2-intuition	3.77-7.50	On sépare ce qui est mélangé, et on retire ce qui est en double.
+l2-intuition	7.90-13.59	La différence, c'est que Power Query retient le tri, et le refait seul le mois suivant.
+l2-exemple-1	0.00-4.17	Voici un premier exemple, avec l'export brut de février.
+l2-exemple-1	4.57-11.95	La colonne Code-Produit mélange deux informations, le code du conseiller et le produit, séparés par un tiret.
+l2-exemple-1	12.35-18.74	On sélectionne la colonne, puis on clique sur Fractionner la colonne, par délimiteur, avec le tiret.
+l2-exemple-1	19.14-21.60	Power Query crée deux colonnes.
+l2-exemple-1	22.00-26.07	On les renomme Code et Produit, en double cliquant sur leur titre.
+l2-exemple-1	26.47-29.31	Chaque colonne ne contient plus qu'une seule information.
+l2-exemple-2	0.00-2.11	Passons au deuxième exemple.
+l2-exemple-2	2.51-7.29	La table a une ligne vide, et le contrat P-306 apparaît deux fois.
+l2-exemple-2	7.69-11.32	On clique sur Supprimer les lignes, puis Supprimer les lignes vides.
+l2-exemple-2	11.72-16.87	Ensuite, on sélectionne la colonne Contrat, et on choisit Supprimer les doublons.
+l2-exemple-2	17.27-20.99	Power Query garde la première ligne de chaque contrat.
+l2-exemple-2	21.39-29.71	Il reste trois contrats, P-305, P-306 et P-307, comme dans le vrai fichier de février.
+l2-exemple-3	0.00-1.94	Voici le troisième exemple.
+l2-exemple-3	2.34-6.86	Les produits sont écrits en majuscules, et Santé a perdu son accent.
+l2-exemple-3	7.26-11.86	Le tableau croisé compterait donc deux produits différents pour la même santé.
+l2-exemple-3	12.26-16.77	On sélectionne la colonne Produit, puis Format, et Majuscule à chaque mot.
+l2-exemple-3	17.17-22.14	Ensuite, on clique sur Remplacer les valeurs, et on remplace Sante par Santé.
+l2-exemple-3	22.54-26.32	Les produits portent maintenant les mêmes noms que dans les autres tables.
+l2-erreur	0.00-2.30	Voici maintenant l'erreur fréquente.
+l2-erreur	2.70-6.59	La prime est du texte, avec un espace et le symbole euro.
+l2-erreur	6.99-11.49	Si on applique tout de suite le type nombre entier, chaque case affiche Error.
+l2-erreur	11.89-15.87	Power Query ne sait pas lire le symbole euro dans un nombre.
+l2-erreur	16.27-19.64	La correction consiste à nettoyer le texte d'abord.
+l2-erreur	20.04-24.02	On remplace le symbole euro par rien, puis l'espace par rien.
+l2-erreur	24.43-30.29	Ensuite seulement, on applique le type nombre entier, et la somme donne quatre mille cinq cents euros.
+l2-retenir	0.00-2.30	Retenons l'essentiel de cette leçon.
+l2-retenir	2.70-6.07	On découpe une colonne mélangée avec Fractionner la colonne.
+l2-retenir	6.47-8.86	On supprime les lignes vides, puis les doublons.
+l2-retenir	9.26-13.60	On uniformise les textes avec la mise en forme et Remplacer les valeurs.
+l2-retenir	14.00-17.64	Et on nettoie toujours le texte avant de changer le type d'une colonne.
+
+### lecon-3
+l3-definition	0.00-2.02	Voici d'abord la définition.
+l3-definition	2.42-8.89	Une table est au format long quand chaque ligne contient une seule observation, et chaque colonne une seule variable.
+l3-definition	9.29-11.95	Dépivoter transforme des colonnes en lignes.
+l3-definition	12.35-17.67	Les en-têtes Janv, Févr et Mars deviennent des valeurs d'une nouvelle colonne, le mois.
+l3-definition	18.07-20.25	Pivoter fait exactement l'inverse.
+l3-definition	20.66-27.14	Les valeurs d'une colonne deviennent des en-têtes, et Power Query les agrège, par exemple avec une somme.
+l3-definition	27.54-32.41	Attention, lors d'un dépivotage, les cases vides ne produisent aucune ligne.
+l3-intuition	0.00-3.98	En clair, un mois est une valeur, comme Nord ou Auto.
+l3-intuition	4.38-10.95	Si chaque mois a sa colonne, chaque nouveau mois ajouterait une colonne, et il faudrait modifier toutes les formules.
+l3-intuition	11.35-17.48	Au format long, un nouveau mois ajoute seulement des lignes, et le tableau croisé les prend tout seul.
+l3-exemple-1	0.00-1.84	Voici un premier exemple.
+l3-exemple-1	2.24-6.49	La finance envoie les primes par région, avec un mois par colonne.
+l3-exemple-1	6.89-13.28	On sélectionne la colonne Région, puis, avec un clic droit, on choisit Dépivoter les autres colonnes.
+l3-exemple-1	13.68-17.94	Power Query crée deux colonnes, Attribut et Valeur.
+l3-exemple-1	18.34-20.17	On les renomme Mois et Prime.
+l3-exemple-1	20.57-21.97	On obtient huit lignes.
+l3-exemple-1	22.37-26.73	Trois régions fois trois mois donnent neuf, moins la case vide de l'Est en janvier.
+l3-exemple-2	0.00-3.63	Passons au deuxième exemple, dans l'autre sens.
+l3-exemple-2	4.03-8.99	La table contient les dix contrats, avec le produit, le mois et la prime.
+l3-exemple-2	9.39-13.47	On sélectionne la colonne Mois, puis on clique sur Pivoter la colonne.
+l3-exemple-2	13.87-17.77	On choisit Prime pour les valeurs, et la somme pour l'agrégation.
+l3-exemple-2	18.17-20.74	Il reste trois lignes, une par produit.
+l3-exemple-2	21.14-26.20	En février, l'auto donne mille plus mille cinq cents, soit deux mille cinq cents.
+l3-exemple-2	26.60-31.84	Une case reste vide quand il n'y a aucun contrat, par exemple la santé en mars.
+l3-exemple-3	0.00-1.94	Voici le troisième exemple.
+l3-exemple-3	2.34-7.30	Une fois la table au format long, on peut la résumer directement dans Power Query.
+l3-exemple-3	7.71-10.61	On clique sur Regrouper par, dans l'onglet Accueil.
+l3-exemple-3	11.01-14.38	On regroupe par région, avec la somme de la prime.
+l3-exemple-3	14.78-20.72	Pour le Nord, on additionne trois mille six cents, deux mille et mille trois cents, soit six mille neuf cents.
+l3-exemple-3	21.12-25.18	Le Sud fait quatre mille trois cents, et l'Est deux mille deux cents.
+l3-exemple-3	25.58-29.64	Le total vaut treize mille quatre cents euros, comme les dix contrats.
+l3-erreur	0.00-2.30	Voici maintenant l'erreur fréquente.
+l3-erreur	2.70-7.19	On a sélectionné les trois mois, puis cliqué sur Dépivoter les colonnes.
+l3-erreur	7.59-11.03	L'étape a retenu les noms Janv, Févr et Mars.
+l3-erreur	11.43-14.79	En avril, la finance ajoute une colonne Avr.
+l3-erreur	15.19-21.58	Après l'actualisation, Avr reste une colonne à part, répétée sur chaque ligne.
+l3-erreur	21.98-24.71	Les primes d'avril manquent dans la colonne Prime.
+l3-erreur	25.11-30.88	La correction consiste à sélectionner la colonne Région, puis Dépivoter les autres colonnes.
+l3-erreur	31.28-33.67	Chaque nouveau mois devient alors des lignes.
+l3-retenir	0.00-2.30	Retenons l'essentiel de cette leçon.
+l3-retenir	2.70-7.41	On sélectionne les colonnes fixes, puis on choisit Dépivoter les autres colonnes.
+l3-retenir	7.80-10.64	On pense à renommer ensuite Attribut et Valeur.
+l3-retenir	11.04-16.90	Pour revenir à une table large, on utilise Pivoter la colonne, avec une agrégation.
+l3-retenir	17.30-21.02	Et pour résumer une table longue, on utilise Regrouper par.
+
+### lecon-4
+l4-definition	0.00-1.95	Voici d'abord la définition.
+l4-definition	2.35-9.10	Fusionner des requêtes ajoute à une table des colonnes venues d'une autre table, grâce à une colonne commune, la clé.
+l4-definition	9.50-15.79	Dans l'onglet Accueil, on clique sur Fusionner des requêtes, et on choisit la colonne clé dans les deux tables.
+l4-definition	16.19-18.94	Le type de jointure dit quelles lignes on garde.
+l4-definition	19.34-23.51	La jointure externe gauche garde toutes les lignes de la première table.
+l4-definition	23.91-27.89	La jointure interne garde seulement les lignes trouvées des deux côtés.
+l4-definition	28.29-33.51	Et la jointure anti gauche garde les lignes de la première table qui n'ont aucune correspondance.
+l4-intuition	0.00-4.78	En clair, fusionner ressemble à la fonction recherche X du niveau quatre.
+l4-intuition	5.18-9.61	Le code du conseiller va chercher son nom et sa région dans une autre table.
+l4-intuition	10.01-13.09	Mais ici, il n'y a aucune formule à recopier.
+l4-intuition	13.48-16.14	L'étape se rejoue à chaque actualisation.
+l4-exemple-1	0.00-1.75	Voici un premier exemple.
+l4-exemple-1	2.15-6.32	La requête Contrats contient dix lignes, avec le code du conseiller.
+l4-exemple-1	6.72-8.76	On clique sur Fusionner des requêtes.
+l4-exemple-1	9.15-12.35	En haut, on choisit Contrats et la colonne Code.
+l4-exemple-1	12.74-15.58	En bas, Conseillers et sa colonne Code.
+l4-exemple-1	15.98-18.09	On garde la jointure externe gauche.
+l4-exemple-1	18.49-23.20	Power Query ajoute une colonne où chaque ligne contient une petite table.
+l4-exemple-1	23.60-28.21	On clique sur le bouton à double flèche, et on développe seulement Nom et Région.
+l4-exemple-1	28.61-31.99	Chaque contrat connaît maintenant son conseiller et sa région.
+l4-exemple-2	0.00-1.75	Passons au deuxième exemple.
+l4-exemple-2	2.15-5.96	On part de la table fusionnée, et on clique sur Regrouper par.
+l4-exemple-2	6.36-9.64	On regroupe par région, avec la somme de la prime.
+l4-exemple-2	10.04-12.15	Le Nord réunit deux conseillers.
+l4-exemple-2	12.55-16.00	Awa a trois contrats, pour quatre mille cent euros.
+l4-exemple-2	16.41-19.42	Chloé en a deux, pour deux mille huit cents euros.
+l4-exemple-2	19.82-22.39	Le Nord fait donc six mille neuf cents euros.
+l4-exemple-2	22.79-26.50	Le total des trois régions redonne treize mille quatre cents euros.
+l4-exemple-3	0.00-1.84	Voici le troisième exemple.
+l4-exemple-3	2.24-6.41	Le directeur veut savoir quels conseillers n'ont signé aucun contrat.
+l4-exemple-3	6.81-11.67	Cette fois, on fusionne en partant des conseillers, avec les contrats en second.
+l4-exemple-3	12.07-14.10	On choisit la jointure anti gauche.
+l4-exemple-3	14.50-18.13	Elle garde les conseillers dont le code ne se trouve dans aucun contrat.
+l4-exemple-3	18.53-23.85	Il reste une seule ligne, Emma, arrivée en mars, qui n'a pas encore de contrat.
+l4-erreur	0.00-2.20	Voici maintenant l'erreur fréquente.
+l4-erreur	2.60-7.83	Dans un fichier, le code a été saisi en minuscules, avec une espace à la fin.
+l4-erreur	8.23-11.16	Pour Power Query, ce n'est pas le même code.
+l4-erreur	11.56-15.91	La fusion ne trouve rien, et affiche null pour le nom et la région.
+l4-erreur	16.31-18.69	La correction se fait avant la fusion.
+l4-erreur	19.09-23.52	On sélectionne la colonne Code, puis Format, et Supprimer les espaces.
+l4-erreur	23.92-25.95	Puis on met le code en majuscules.
+l4-erreur	26.35-28.82	Le contrat retrouve Chloé et le Nord.
+l4-retenir	0.00-2.47	Retenons l'essentiel de cette leçon.
+l4-retenir	2.87-8.02	On fusionne des requêtes par une clé, puis on pense à développer seulement les colonnes utiles.
+l4-retenir	8.42-13.74	La jointure externe gauche complète une table, et la jointure anti gauche trouve les absents.
+l4-retenir	14.14-20.62	Et avant de fusionner, on nettoie la clé, en retirant les espaces et en uniformisant les majuscules.
+
+### lecon-5
+l5-definition	0.00-1.95	Voici d'abord la définition.
+l5-definition	2.35-6.07	Ajouter des requêtes empile des tables qui ont les mêmes colonnes.
+l5-definition	6.47-10.01	Les lignes de la deuxième table viennent sous celles de la première.
+l5-definition	10.41-15.35	Power Query associe les colonnes par leur nom, et non par leur position.
+l5-definition	15.75-21.61	Pour empiler tous les fichiers d'un dossier, on utilise Obtenir des données, À partir d'un dossier.
+l5-definition	22.01-26.72	Un nouveau fichier déposé dans ce dossier entre alors à la prochaine actualisation.
+l5-intuition	0.00-3.79	En clair, fusionner et ajouter ne font pas la même chose.
+l5-intuition	4.19-8.00	Fusionner ajoute des colonnes à droite, comme à la leçon quatre.
+l5-intuition	8.40-13.01	Ajouter ajoute des lignes en dessous, pour réunir les mois dans une seule table.
+l5-exemple-1	0.00-1.75	Voici un premier exemple.
+l5-exemple-1	2.15-7.56	On a deux requêtes, Janvier avec quatre contrats, et Février avec trois contrats.
+l5-exemple-1	7.96-12.48	On clique sur Ajouter des requêtes, et on choisit Janvier, puis Février.
+l5-exemple-1	12.88-15.10	Les lignes de février viennent dessous.
+l5-exemple-1	15.50-22.51	La nouvelle table a sept lignes, et ses primes font six mille plus quatre mille cinq cents, soit dix mille cinq cents euros.
+l5-exemple-2	0.00-1.75	Passons au deuxième exemple.
+l5-exemple-2	2.15-6.84	Les fichiers mensuels sont rangés dans un dossier, Contrats 2026.
+l5-exemple-2	7.25-12.21	On clique sur Obtenir des données, À partir d'un dossier, et on choisit ce dossier.
+l5-exemple-2	12.61-15.36	Power Query liste les trois fichiers.
+l5-exemple-2	15.76-18.57	On clique sur Combiner et transformer les données.
+l5-exemple-2	18.98-23.40	Le premier fichier sert d'exemple, et ses étapes s'appliquent à tous les autres.
+l5-exemple-2	23.80-27.70	La colonne Source.Name indique de quel fichier vient chaque ligne.
+l5-exemple-2	28.10-31.88	On obtient dix lignes, et treize mille quatre cents euros de primes.
+l5-exemple-3	0.00-4.17	Voici le troisième exemple, celui qui fait gagner le plus de temps.
+l5-exemple-3	4.57-7.40	Début mai, le fichier d'avril arrive.
+l5-exemple-3	7.80-11.26	On le dépose simplement dans le dossier Contrats 2026.
+l5-exemple-3	11.66-16.25	Dans Excel, on clique sur Actualiser tout, dans l'onglet Données.
+l5-exemple-3	16.66-19.40	Power Query rejoue toutes les étapes.
+l5-exemple-3	19.80-23.70	La table passe à douze lignes, avec les deux contrats d'avril.
+l5-exemple-3	24.10-31.73	Le total vaut treize mille quatre cents, plus mille cent, plus mille neuf cents, soit seize mille quatre cents euros.
+l5-erreur	0.00-2.20	Voici maintenant l'erreur fréquente.
+l5-erreur	2.60-7.39	Dans le fichier d'avril, quelqu'un a appelé la colonne Montant au lieu de Prime.
+l5-erreur	7.79-13.18	Comme Power Query associe les colonnes par leur nom, il crée une colonne Montant à part.
+l5-erreur	13.58-19.44	Les contrats d'avril ont null dans la colonne Prime, et le total reste à treize mille quatre cents euros.
+l5-erreur	19.84-21.51	La correction est simple.
+l5-erreur	21.91-27.13	On corrige l'en-tête du fichier, ou bien on renomme Montant en Prime dans la requête d'exemple.
+l5-erreur	27.53-30.62	Le total remonte à seize mille quatre cents euros.
+l5-retenir	0.00-2.47	Retenons l'essentiel de cette leçon.
+l5-retenir	2.87-5.97	On utilise Ajouter des requêtes pour empiler deux tables.
+l5-retenir	6.37-12.23	Pour un dossier entier, on choisit À partir d'un dossier, puis Combiner et transformer.
+l5-retenir	12.63-18.05	Chaque mois, il suffit de déposer le nouveau fichier, puis de cliquer sur Actualiser tout.
+l5-retenir	18.45-21.54	Et tous les fichiers doivent garder les mêmes noms de colonnes.
+
+### lecon-6
+l6-definition	0.00-2.02	Voici d'abord la définition.
+l6-definition	2.42-6.33	Une colonne conditionnelle se crée dans l'onglet Ajouter une colonne.
+l6-definition	6.72-10.19	On écrit des règles de la forme si, alors, sinon.
+l6-definition	10.59-16.07	Power Query teste les règles de haut en bas, et la première règle vraie l'emporte.
+l6-definition	16.47-22.66	Un paramètre est une valeur nommée, créée avec Gérer les paramètres, que les étapes peuvent utiliser.
+l6-definition	23.06-29.98	Enfin, une colonne personnalisée fait un calcul sur chaque ligne, par exemple la prime multipliée par le taux.
+l6-intuition	0.00-3.63	En clair, on écrit les règles de gestion une seule fois.
+l6-intuition	4.03-9.27	Si le taux de commission change, on le modifie à un seul endroit, et tout le calcul suit.
+l6-intuition	9.67-12.49	Et la même règle s'applique aux contrats des mois suivants.
+l6-exemple-1	0.00-1.84	Voici un premier exemple.
+l6-exemple-1	2.24-5.15	La direction classe les contrats en trois tranches.
+l6-exemple-1	5.55-9.90	On clique sur Colonne conditionnelle, dans l'onglet Ajouter une colonne.
+l6-exemple-1	10.30-15.00	Première règle, si la prime est supérieure ou égale à deux mille, alors Gros.
+l6-exemple-1	15.40-20.10	Deuxième règle, si elle est supérieure ou égale à mille, alors Moyen.
+l6-exemple-1	20.50-22.60	Sinon, le contrat est Petit.
+l6-exemple-1	23.00-28.05	Le contrat P-302, à deux mille quatre cents, est un gros contrat.
+l6-exemple-1	28.45-33.77	On compte deux gros, cinq moyens et trois petits, soit les dix contrats.
+l6-exemple-2	0.00-2.11	Passons au deuxième exemple.
+l6-exemple-2	2.51-5.87	La commission des conseillers vaut dix pour cent de la prime.
+l6-exemple-2	6.27-9.82	On crée d'abord un paramètre, avec Gérer les paramètres.
+l6-exemple-2	10.22-13.66	On l'appelle Taux, et on lui donne la valeur zéro virgule dix.
+l6-exemple-2	14.06-19.02	Puis on ajoute une colonne personnalisée, la prime multipliée par Taux.
+l6-exemple-2	19.42-24.38	Pour P-301, mille deux cents fois zéro virgule dix donnent cent vingt euros.
+l6-exemple-2	24.78-28.49	Au total, les commissions font mille trois cent quarante euros.
+l6-exemple-2	28.89-35.37	Si le taux passe à douze pour cent, on change seulement le paramètre, et le total devient mille six cent huit euros.
+l6-exemple-3	0.00-1.94	Voici le troisième exemple.
+l6-exemple-3	2.34-7.66	La requête Résumé regroupe les contrats par tranche, avec leur nombre et leur commission.
+l6-exemple-3	8.06-12.84	On dépose le fichier d'avril dans le dossier, puis on clique sur Actualiser tout.
+l6-exemple-3	13.24-21.50	P-311, à mille cent euros, et P-312, à mille neuf cents euros, entrent dans la tranche Moyen.
+l6-exemple-3	21.91-31.23	La tranche Moyen passe à sept contrats, et sa commission à six cent soixante, plus cent dix, plus cent quatre-vingt-dix, soit neuf cent soixante euros.
+l6-erreur	0.00-2.30	Voici maintenant l'erreur fréquente.
+l6-erreur	2.70-5.53	On a écrit la règle Moyen avant la règle Gros.
+l6-erreur	5.93-13.21	Le contrat P-302, à deux mille quatre cents euros, est d'abord testé avec la règle Moyen, qui est vraie.
+l6-erreur	13.61-15.82	Power Query s'arrête là.
+l6-erreur	16.22-21.64	La règle Gros n'est donc jamais atteinte, et on obtient zéro gros contrat et sept moyens.
+l6-erreur	22.04-27.89	La correction consiste à cliquer sur la flèche Monter, pour placer la règle la plus stricte en premier.
+l6-retenir	0.00-2.30	Retenons l'essentiel de cette leçon.
+l6-retenir	2.70-7.75	Dans une colonne conditionnelle, on écrit les règles de la plus stricte à la plus large.
+l6-retenir	8.15-12.31	On crée un paramètre pour chaque valeur qui peut changer, comme un taux.
+l6-retenir	12.71-15.96	Une colonne personnalisée fait un calcul sur chaque ligne.
+l6-retenir	16.36-20.27	Et Actualiser tout recalcule l'ensemble, nouveaux contrats compris.
+
+### ouverture
+n6-01-accueil	0.00-2.74	Bonjour et bienvenue sur Actu Bèyssixe !
+n6-01-accueil	3.14-7.49	Dans cette vidéo, tu suis tout le Niveau 6 d'Excel, Power Query.
+n6-01-accueil	7.89-16.05	Il y a six leçons, puis six exercices entièrement corrigés, et enfin un projet, le reporting mensuel automatique d'un assureur.
+n6-02-accroche	0.00-2.21	Commençons par une question d'examen.
+n6-02-accroche	2.61-9.18	Chaque mois, le service commercial envoie un fichier de contrats, avec le code du conseiller mais sans sa région.
+n6-02-accroche	9.58-12.32	La région se trouve dans un autre classeur.
+n6-02-accroche	12.72-15.56	Quel est le total des primes de chaque région ?
+n6-02-accroche	16.16-21.48	Et quand le fichier d'avril arrivera, comment refaire tout le calcul sans rien recopier ?
+n6-02-accroche	22.08-23.84	Garde ta méthode en tête.
+n6-02-accroche	24.24-27.78	À la fin de la vidéo, tu sauras le faire en un seul clic.
+n6-03-programme	0.00-1.93	Voici le programme de la vidéo.
+n6-03-programme	2.33-7.56	Tu apprendras d'abord à importer un fichier avec Power Query, puis à nettoyer les données.
+n6-03-programme	7.96-17.99	Viendront ensuite le dépivotage, la fusion de deux requêtes, la combinaison de tout un dossier, et enfin les colonnes conditionnelles et les paramètres.
+n6-03-programme	18.39-23.63	Les exemples suivent les contrats d'Actu Bèyssixe Assurance, une entreprise fictive.
+n6-03-programme	24.03-28.64	Les chapitres sont dans la description, alors avance à ton rythme.
+n6-04-prerequis	0.00-3.18	Avant de commencer, un mot sur ce qu'il te faut.
+n6-04-prerequis	3.58-8.90	Ce niveau s'appuie sur les tableaux structurés du Niveau 3 et sur les tableaux croisés du Niveau 5.
+n6-04-prerequis	9.30-16.31	Power Query est intégré à Excel depuis la version 2016, et à Microsoft 365.
+n6-04-prerequis	16.71-22.99	Sur Mac, il faut une version récente de Microsoft 365, avec le même éditeur.
+

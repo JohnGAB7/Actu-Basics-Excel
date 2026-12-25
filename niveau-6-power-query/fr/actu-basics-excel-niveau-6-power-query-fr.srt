@@ -1,0 +1,2252 @@
+1
+00:00:10,667 --> 00:00:13,364
+Bonjour et bienvenue sur Actu-Basics !
+
+2
+00:00:14,004 --> 00:00:18,313
+Dans cette vidéo, tu suis tout
+le Niveau 6 d'Excel, Power Query.
+
+3
+00:00:19,103 --> 00:00:24,182
+Il y a six leçons, puis six exercices
+entièrement corrigés, et enfin un projet,
+
+4
+00:00:24,222 --> 00:00:27,228
+le reporting mensuel
+automatique d'un assureur.
+
+5
+00:00:28,568 --> 00:00:30,738
+Commençons par une question d'examen.
+
+6
+00:00:31,528 --> 00:00:36,238
+Chaque mois, le service commercial envoie
+un fichier de contrats, avec le code du
+
+7
+00:00:36,278 --> 00:00:38,056
+conseiller mais sans sa région.
+
+8
+00:00:38,846 --> 00:00:41,550
+La région se trouve
+dans un autre classeur.
+
+9
+00:00:42,340 --> 00:00:45,140
+Quel est le total des
+primes de chaque région ?
+
+10
+00:00:46,080 --> 00:00:50,752
+Et quand le fichier d'avril arrivera,
+comment refaire tout le calcul sans rien
+
+11
+00:00:50,792 --> 00:00:51,356
+recopier ?
+
+12
+00:00:52,296 --> 00:00:54,015
+Garde ta méthode en tête.
+
+13
+00:00:54,805 --> 00:00:58,304
+À la fin de la vidéo, tu sauras
+le faire en un seul clic.
+
+14
+00:01:00,044 --> 00:01:01,937
+Voici le programme de la vidéo.
+
+15
+00:01:02,727 --> 00:01:07,210
+Tu apprendras d'abord à importer un
+fichier avec Power Query, puis à nettoyer
+
+16
+00:01:07,250 --> 00:01:07,915
+les données.
+
+17
+00:01:08,705 --> 00:01:14,180
+Viendront ensuite le dépivotage, la fusion
+de deux requêtes, la combinaison de tout
+
+18
+00:01:14,220 --> 00:01:18,698
+un dossier, et enfin les colonnes
+conditionnelles et les paramètres.
+
+19
+00:01:19,488 --> 00:01:24,166
+Les exemples suivent les contrats
+d'Actu-Basics Assurance, une entreprise
+
+20
+00:01:24,206 --> 00:01:24,683
+fictive.
+
+21
+00:01:25,473 --> 00:01:30,048
+Les chapitres sont dans la
+description, alors avance à ton rythme.
+
+22
+00:01:31,588 --> 00:01:34,725
+Avant de commencer, un
+mot sur ce qu'il te faut.
+
+23
+00:01:35,515 --> 00:01:39,712
+Ce niveau s'appuie sur les tableaux
+structurés du Niveau 3 et sur les tableaux
+
+24
+00:01:39,752 --> 00:01:40,798
+croisés du Niveau 5.
+
+25
+00:01:41,588 --> 00:01:48,558
+Power Query est intégré à Excel depuis
+la version 2016, et à Microsoft 365.
+
+26
+00:01:49,348 --> 00:01:55,590
+Sur Mac, il faut une version récente
+de Microsoft 365, avec le même éditeur.
+
+27
+00:01:57,793 --> 00:02:01,184
+Commençons par le premier
+chapitre, Power Query.
+
+28
+00:02:01,974 --> 00:02:06,724
+Il importe un fichier et enregistre chaque
+étape, pour tout refaire en un clic.
+
+29
+00:02:08,263 --> 00:02:10,244
+Voici d'abord la définition.
+
+30
+00:02:11,034 --> 00:02:15,523
+Power Query est l'outil d'Excel qui
+importe des données et les prépare avant
+
+31
+00:02:15,563 --> 00:02:17,371
+de les mettre dans une feuille.
+
+32
+00:02:18,161 --> 00:02:22,942
+On l'ouvre dans l'onglet Données, avec
+Obtenir des données, depuis un fichier
+
+33
+00:02:22,982 --> 00:02:25,759
+texte, un classeur, un
+dossier ou un tableau.
+
+34
+00:02:26,549 --> 00:02:31,834
+L'éditeur Power Query montre un aperçu des
+données et la liste des étapes appliquées.
+
+35
+00:02:32,624 --> 00:02:35,404
+Chaque transformation devient
+une étape enregistrée.
+
+36
+00:02:36,194 --> 00:02:40,574
+Fermer et charger renvoie le résultat dans
+une feuille, et Actualiser rejoue toutes
+
+37
+00:02:40,614 --> 00:02:42,544
+les étapes sur les nouvelles données.
+
+38
+00:02:43,884 --> 00:02:47,092
+En clair, Power Query écrit une recette.
+
+39
+00:02:47,882 --> 00:02:50,934
+Chaque étape de nettoyage
+est une ligne de la recette.
+
+40
+00:02:51,724 --> 00:02:56,461
+Le mois suivant, les ingrédients
+changent, mais la recette reste la même.
+
+41
+00:02:57,251 --> 00:03:00,227
+On actualise, et Excel
+refait tout le travail.
+
+42
+00:03:01,567 --> 00:03:03,369
+Voici un premier exemple.
+
+43
+00:03:04,159 --> 00:03:08,315
+Le service commercial envoie chaque
+mois un fichier texte avec les nouveaux
+
+44
+00:03:08,355 --> 00:03:08,819
+contrats.
+
+45
+00:03:09,609 --> 00:03:14,284
+Dans l'onglet Données, on clique sur
+Obtenir des données, puis À partir d'un
+
+46
+00:03:14,324 --> 00:03:15,153
+fichier texte.
+
+47
+00:03:15,943 --> 00:03:20,874
+Excel affiche un aperçu, et il a reconnu
+le point-virgule qui sépare les colonnes.
+
+48
+00:03:21,664 --> 00:03:25,970
+On clique sur Transformer les données,
+et l'éditeur Power Query s'ouvre.
+
+49
+00:03:26,760 --> 00:03:31,618
+À droite, trois étapes sont déjà
+enregistrées, la source, les en-têtes
+
+50
+00:03:31,658 --> 00:03:33,437
+promus et le type modifié.
+
+51
+00:03:34,227 --> 00:03:38,872
+On clique sur Fermer et charger, et les
+quatre contrats arrivent dans un tableau.
+
+52
+00:03:39,662 --> 00:03:43,525
+Le contrôle donne six mille euros
+de primes, comme dans le fichier.
+
+53
+00:03:45,565 --> 00:03:47,637
+Passons au deuxième exemple.
+
+54
+00:03:48,427 --> 00:03:53,534
+La table des conseillers est déjà dans le
+classeur, sous forme de tableau structuré.
+
+55
+00:03:54,324 --> 00:03:59,012
+On clique dedans, puis dans l'onglet
+Données, sur À partir d'un tableau ou
+
+56
+00:03:59,052 --> 00:03:59,779
+d'une plage.
+
+57
+00:04:00,569 --> 00:04:03,776
+L'éditeur s'ouvre avec une
+requête nommée Conseillers.
+
+58
+00:04:04,566 --> 00:04:06,913
+Ici, on n'a rien à transformer.
+
+59
+00:04:07,703 --> 00:04:11,475
+On choisit Fermer et charger
+dans, puis Connexion uniquement.
+
+60
+00:04:12,265 --> 00:04:15,857
+La requête est prête, sans
+créer de copie dans une feuille.
+
+61
+00:04:16,647 --> 00:04:18,549
+Elle servira à la leçon quatre.
+
+62
+00:04:20,589 --> 00:04:24,808
+Voici le troisième exemple, pour
+comprendre les étapes appliquées.
+
+63
+00:04:25,598 --> 00:04:28,114
+On clique sur la première étape, Source.
+
+64
+00:04:28,904 --> 00:04:31,684
+Power Query montre le fichier brut.
+
+65
+00:04:32,474 --> 00:04:36,852
+Les colonnes s'appellent Column1 à
+Column5, et les vrais titres sont sur la
+
+66
+00:04:36,892 --> 00:04:38,384
+première ligne de données.
+
+67
+00:04:39,174 --> 00:04:42,311
+On clique sur l'étape
+suivante, En-têtes promus.
+
+68
+00:04:43,101 --> 00:04:45,353
+La première ligne devient l'en-tête.
+
+69
+00:04:46,143 --> 00:04:49,457
+Puis l'étape suivante
+change le type des colonnes.
+
+70
+00:04:50,247 --> 00:04:53,745
+La date devient une vraie
+date, et la prime un nombre.
+
+71
+00:04:54,535 --> 00:04:59,188
+À chaque actualisation, Power Query
+rejoue ces étapes dans le même ordre.
+
+72
+00:05:01,228 --> 00:05:03,484
+Voici maintenant l'erreur fréquente.
+
+73
+00:05:04,274 --> 00:05:08,905
+Cette fois, le fichier commence par une
+ligne de titre, Export du trente et un
+
+74
+00:05:08,945 --> 00:05:09,384
+janvier.
+
+75
+00:05:10,174 --> 00:05:14,094
+Power Query prend cette ligne pour
+l'en-tête, et les vrais titres se
+
+76
+00:05:14,134 --> 00:05:15,724
+retrouvent dans les données.
+
+77
+00:05:16,514 --> 00:05:19,843
+Si on charge tel quel, la
+colonne Prime n'existe pas.
+
+78
+00:05:20,633 --> 00:05:22,721
+La correction se fait dans l'éditeur.
+
+79
+00:05:23,511 --> 00:05:27,078
+On choisit Supprimer les lignes
+du haut, avec une seule ligne.
+
+80
+00:05:27,868 --> 00:05:31,450
+Puis on clique sur Utiliser la
+première ligne pour les en-têtes.
+
+81
+00:05:32,240 --> 00:05:34,115
+Les colonnes retrouvent leurs noms.
+
+82
+00:05:36,155 --> 00:05:38,415
+Retenons l'essentiel de cette leçon.
+
+83
+00:05:39,205 --> 00:05:43,475
+On importe un fichier avec Obtenir des
+données, puis on clique sur Transformer
+
+84
+00:05:43,515 --> 00:05:44,138
+les données.
+
+85
+00:05:44,928 --> 00:05:49,151
+Chaque action devient une étape appliquée,
+qu'on peut revoir en cliquant dessus.
+
+86
+00:05:49,941 --> 00:05:54,439
+On termine par Fermer et charger, ou
+par Connexion uniquement pour une table
+
+87
+00:05:54,479 --> 00:05:55,036
+d'appoint.
+
+88
+00:05:55,826 --> 00:05:59,235
+Et avant de charger, on
+vérifie toujours les en-têtes.
+
+89
+00:06:01,888 --> 00:06:03,355
+Tu sais importer un fichier.
+
+90
+00:06:04,145 --> 00:06:09,437
+Deuxième chapitre, nettoyer les données
+pour que chaque colonne soit utilisable
+
+91
+00:06:09,477 --> 00:06:10,584
+dans les calculs.
+
+92
+00:06:12,127 --> 00:06:14,108
+Voici d'abord la définition.
+
+93
+00:06:14,898 --> 00:06:19,380
+Nettoyer des données, c'est rendre chaque
+colonne utilisable pour les calculs.
+
+94
+00:06:20,170 --> 00:06:24,733
+Une colonne ne doit contenir qu'une seule
+information, sinon on la découpe avec
+
+95
+00:06:24,773 --> 00:06:26,073
+Fractionner la colonne.
+
+96
+00:06:26,863 --> 00:06:30,278
+La table ne doit contenir
+ni ligne vide ni doublons.
+
+97
+00:06:31,068 --> 00:06:35,713
+Les textes doivent être écrits de la même
+façon, grâce à Remplacer les valeurs et
+
+98
+00:06:35,753 --> 00:06:37,332
+aux outils de mise en forme.
+
+99
+00:06:38,122 --> 00:06:43,594
+Enfin, chaque colonne reçoit un seul type
+de données, par exemple texte, nombre
+
+100
+00:06:43,634 --> 00:06:44,641
+entier ou date.
+
+101
+00:06:45,981 --> 00:06:49,312
+En clair, c'est comme trier
+le linge avant la machine.
+
+102
+00:06:50,102 --> 00:06:53,791
+On sépare ce qui est mélangé, et
+on retire ce qui est en double.
+
+103
+00:06:54,581 --> 00:06:59,697
+La différence, c'est que Power Query
+retient le tri, et le refait seul le mois
+
+104
+00:06:59,737 --> 00:07:00,226
+suivant.
+
+105
+00:07:01,566 --> 00:07:05,698
+Voici un premier exemple,
+avec l'export brut de février.
+
+106
+00:07:06,488 --> 00:07:11,773
+La colonne Code-Produit mélange deux
+informations, le code du conseiller et le
+
+107
+00:07:11,813 --> 00:07:13,821
+produit, séparés par un tiret.
+
+108
+00:07:14,611 --> 00:07:19,285
+On sélectionne la colonne, puis on
+clique sur Fractionner la colonne, par
+
+109
+00:07:19,325 --> 00:07:20,964
+délimiteur, avec le tiret.
+
+110
+00:07:21,754 --> 00:07:24,180
+Power Query crée deux colonnes.
+
+111
+00:07:24,970 --> 00:07:29,000
+On les renomme Code et Produit,
+en double cliquant sur leur titre.
+
+112
+00:07:29,790 --> 00:07:32,586
+Chaque colonne ne contient
+plus qu'une seule information.
+
+113
+00:07:34,626 --> 00:07:36,698
+Passons au deuxième exemple.
+
+114
+00:07:37,488 --> 00:07:42,225
+La table a une ligne vide, et le
+contrat P-306 apparaît deux fois.
+
+115
+00:07:43,015 --> 00:07:46,611
+On clique sur Supprimer les lignes,
+puis Supprimer les lignes vides.
+
+116
+00:07:47,401 --> 00:07:51,925
+Ensuite, on sélectionne la colonne
+Contrat, et on choisit Supprimer les
+
+117
+00:07:51,965 --> 00:07:52,503
+doublons.
+
+118
+00:07:53,293 --> 00:07:56,974
+Power Query garde la première
+ligne de chaque contrat.
+
+119
+00:07:57,764 --> 00:08:05,260
+Il reste trois contrats, P-305, P-306
+et P-307, comme dans le vrai fichier de
+
+120
+00:08:05,300 --> 00:08:06,043
+février.
+
+121
+00:08:08,083 --> 00:08:09,980
+Voici le troisième exemple.
+
+122
+00:08:10,770 --> 00:08:15,255
+Les produits sont écrits en majuscules,
+et Santé a perdu son accent.
+
+123
+00:08:16,045 --> 00:08:20,602
+Le tableau croisé compterait donc deux
+produits différents pour la même santé.
+
+124
+00:08:21,392 --> 00:08:25,863
+On sélectionne la colonne Produit,
+puis Format, et Majuscule à chaque mot.
+
+125
+00:08:26,653 --> 00:08:31,580
+Ensuite, on clique sur Remplacer les
+valeurs, et on remplace Sante par Santé.
+
+126
+00:08:32,370 --> 00:08:36,117
+Les produits portent maintenant les
+mêmes noms que dans les autres tables.
+
+127
+00:08:38,157 --> 00:08:40,413
+Voici maintenant l'erreur fréquente.
+
+128
+00:08:41,203 --> 00:08:45,056
+La prime est du texte, avec
+un espace et le symbole euro.
+
+129
+00:08:45,846 --> 00:08:50,304
+Si on applique tout de suite le type
+nombre entier, chaque case affiche Error.
+
+130
+00:08:51,094 --> 00:08:55,041
+Power Query ne sait pas lire
+le symbole euro dans un nombre.
+
+131
+00:08:55,831 --> 00:08:59,154
+La correction consiste à
+nettoyer le texte d'abord.
+
+132
+00:08:59,944 --> 00:09:03,892
+On remplace le symbole euro par
+rien, puis l'espace par rien.
+
+133
+00:09:04,682 --> 00:09:09,170
+Ensuite seulement, on applique le type
+nombre entier, et la somme donne quatre
+
+134
+00:09:09,210 --> 00:09:10,505
+mille cinq cents euros.
+
+135
+00:09:12,545 --> 00:09:14,805
+Retenons l'essentiel de cette leçon.
+
+136
+00:09:15,595 --> 00:09:18,925
+On découpe une colonne mélangée
+avec Fractionner la colonne.
+
+137
+00:09:19,715 --> 00:09:22,064
+On supprime les lignes
+vides, puis les doublons.
+
+138
+00:09:22,854 --> 00:09:27,155
+On uniformise les textes avec la mise
+en forme et Remplacer les valeurs.
+
+139
+00:09:27,945 --> 00:09:31,543
+Et on nettoie toujours le texte avant
+de changer le type d'une colonne.
+
+140
+00:09:34,236 --> 00:09:35,780
+Les colonnes sont propres.
+
+141
+00:09:36,570 --> 00:09:41,606
+Troisième chapitre, dépivoter un tableau
+large pour obtenir une table longue, et
+
+142
+00:09:41,646 --> 00:09:42,811
+revenir en arrière.
+
+143
+00:09:44,349 --> 00:09:46,330
+Voici d'abord la définition.
+
+144
+00:09:47,120 --> 00:09:51,651
+Une table est au format long quand chaque
+ligne contient une seule observation, et
+
+145
+00:09:51,691 --> 00:09:53,547
+chaque colonne une seule variable.
+
+146
+00:09:54,337 --> 00:09:56,958
+Dépivoter transforme
+des colonnes en lignes.
+
+147
+00:09:57,748 --> 00:10:02,718
+Les en-têtes Janv, Févr et Mars deviennent
+des valeurs d'une nouvelle colonne, le
+
+148
+00:10:02,758 --> 00:10:03,027
+mois.
+
+149
+00:10:03,817 --> 00:10:05,964
+Pivoter fait exactement l'inverse.
+
+150
+00:10:06,754 --> 00:10:11,761
+Les valeurs d'une colonne deviennent des
+en-têtes, et Power Query les agrège, par
+
+151
+00:10:11,801 --> 00:10:13,194
+exemple avec une somme.
+
+152
+00:10:13,984 --> 00:10:18,823
+Attention, lors d'un dépivotage, les
+cases vides ne produisent aucune ligne.
+
+153
+00:10:20,163 --> 00:10:24,108
+En clair, un mois est une
+valeur, comme Nord ou Auto.
+
+154
+00:10:24,898 --> 00:10:29,274
+Si chaque mois a sa colonne, chaque
+nouveau mois ajouterait une colonne, et il
+
+155
+00:10:29,314 --> 00:10:31,426
+faudrait modifier toutes les formules.
+
+156
+00:10:32,216 --> 00:10:37,088
+Au format long, un nouveau mois ajoute
+seulement des lignes, et le tableau croisé
+
+157
+00:10:37,128 --> 00:10:38,301
+les prend tout seul.
+
+158
+00:10:39,641 --> 00:10:41,443
+Voici un premier exemple.
+
+159
+00:10:42,233 --> 00:10:46,439
+La finance envoie les primes par
+région, avec un mois par colonne.
+
+160
+00:10:47,229 --> 00:10:52,303
+On sélectionne la colonne Région, puis,
+avec un clic droit, on choisit Dépivoter
+
+161
+00:10:52,343 --> 00:10:53,581
+les autres colonnes.
+
+162
+00:10:54,371 --> 00:10:58,587
+Power Query crée deux
+colonnes, Attribut et Valeur.
+
+163
+00:10:59,377 --> 00:11:01,168
+On les renomme Mois et Prime.
+
+164
+00:11:01,958 --> 00:11:03,323
+On obtient huit lignes.
+
+165
+00:11:04,113 --> 00:11:08,004
+Trois régions fois trois mois donnent
+neuf, moins la case vide de l'Est en
+
+166
+00:11:08,044 --> 00:11:08,429
+janvier.
+
+167
+00:11:10,469 --> 00:11:14,055
+Passons au deuxième
+exemple, dans l'autre sens.
+
+168
+00:11:14,845 --> 00:11:19,766
+La table contient les dix contrats,
+avec le produit, le mois et la prime.
+
+169
+00:11:20,556 --> 00:11:24,598
+On sélectionne la colonne Mois, puis
+on clique sur Pivoter la colonne.
+
+170
+00:11:25,388 --> 00:11:29,249
+On choisit Prime pour les valeurs,
+et la somme pour l'agrégation.
+
+171
+00:11:30,039 --> 00:11:32,568
+Il reste trois lignes, une par produit.
+
+172
+00:11:33,358 --> 00:11:38,381
+En février, l'auto donne mille plus mille
+cinq cents, soit deux mille cinq cents.
+
+173
+00:11:39,171 --> 00:11:44,365
+Une case reste vide quand il n'y a aucun
+contrat, par exemple la santé en mars.
+
+174
+00:11:46,405 --> 00:11:48,302
+Voici le troisième exemple.
+
+175
+00:11:49,092 --> 00:11:54,021
+Une fois la table au format long, on peut
+la résumer directement dans Power Query.
+
+176
+00:11:54,811 --> 00:11:57,674
+On clique sur Regrouper
+par, dans l'onglet Accueil.
+
+177
+00:11:58,464 --> 00:12:01,792
+On regroupe par région,
+avec la somme de la prime.
+
+178
+00:12:02,582 --> 00:12:06,687
+Pour le Nord, on additionne trois mille
+six cents, deux mille et mille trois
+
+179
+00:12:06,727 --> 00:12:08,487
+cents, soit six mille neuf cents.
+
+180
+00:12:09,277 --> 00:12:13,291
+Le Sud fait quatre mille trois cents,
+et l'Est deux mille deux cents.
+
+181
+00:12:14,081 --> 00:12:18,105
+Le total vaut treize mille quatre
+cents euros, comme les dix contrats.
+
+182
+00:12:20,145 --> 00:12:22,401
+Voici maintenant l'erreur fréquente.
+
+183
+00:12:23,191 --> 00:12:27,645
+On a sélectionné les trois mois, puis
+cliqué sur Dépivoter les colonnes.
+
+184
+00:12:28,435 --> 00:12:31,837
+L'étape a retenu les
+noms Janv, Févr et Mars.
+
+185
+00:12:32,627 --> 00:12:35,946
+En avril, la finance
+ajoute une colonne Avr.
+
+186
+00:12:36,736 --> 00:12:43,083
+Après l'actualisation, Avr reste une
+colonne à part, répétée sur chaque ligne.
+
+187
+00:12:43,873 --> 00:12:46,565
+Les primes d'avril manquent
+dans la colonne Prime.
+
+188
+00:12:47,355 --> 00:12:52,517
+La correction consiste à sélectionner la
+colonne Région, puis Dépivoter les autres
+
+189
+00:12:52,557 --> 00:12:53,088
+colonnes.
+
+190
+00:12:53,878 --> 00:12:56,223
+Chaque nouveau mois
+devient alors des lignes.
+
+191
+00:12:58,263 --> 00:13:00,523
+Retenons l'essentiel de cette leçon.
+
+192
+00:13:01,313 --> 00:13:05,978
+On sélectionne les colonnes fixes, puis
+on choisit Dépivoter les autres colonnes.
+
+193
+00:13:06,768 --> 00:13:09,567
+On pense à renommer
+ensuite Attribut et Valeur.
+
+194
+00:13:10,357 --> 00:13:16,173
+Pour revenir à une table large, on utilise
+Pivoter la colonne, avec une agrégation.
+
+195
+00:13:16,963 --> 00:13:20,645
+Et pour résumer une table
+longue, on utilise Regrouper par.
+
+196
+00:13:23,323 --> 00:13:25,409
+Tu sais changer la forme d'une table.
+
+197
+00:13:26,199 --> 00:13:30,734
+Quatrième chapitre, fusionner deux
+requêtes pour ajouter le conseiller et la
+
+198
+00:13:30,774 --> 00:13:32,179
+région à chaque contrat.
+
+199
+00:13:33,721 --> 00:13:35,633
+Voici d'abord la définition.
+
+200
+00:13:36,423 --> 00:13:41,037
+Fusionner des requêtes ajoute à une table
+des colonnes venues d'une autre table,
+
+201
+00:13:41,077 --> 00:13:43,131
+grâce à une colonne commune, la clé.
+
+202
+00:13:43,921 --> 00:13:48,283
+Dans l'onglet Accueil, on clique sur
+Fusionner des requêtes, et on choisit la
+
+203
+00:13:48,323 --> 00:13:50,169
+colonne clé dans les deux tables.
+
+204
+00:13:50,959 --> 00:13:53,669
+Le type de jointure dit
+quelles lignes on garde.
+
+205
+00:13:54,459 --> 00:13:58,587
+La jointure externe gauche garde
+toutes les lignes de la première table.
+
+206
+00:13:59,377 --> 00:14:03,315
+La jointure interne garde seulement
+les lignes trouvées des deux côtés.
+
+207
+00:14:04,105 --> 00:14:08,091
+Et la jointure anti gauche garde les
+lignes de la première table qui n'ont
+
+208
+00:14:08,131 --> 00:14:09,288
+aucune correspondance.
+
+209
+00:14:10,628 --> 00:14:15,365
+En clair, fusionner ressemble à la
+fonction RECHERCHEX du niveau quatre.
+
+210
+00:14:16,155 --> 00:14:20,546
+Le code du conseiller va chercher son
+nom et sa région dans une autre table.
+
+211
+00:14:21,336 --> 00:14:24,374
+Mais ici, il n'y a aucune
+formule à recopier.
+
+212
+00:14:25,164 --> 00:14:27,784
+L'étape se rejoue à chaque actualisation.
+
+213
+00:14:29,124 --> 00:14:30,839
+Voici un premier exemple.
+
+214
+00:14:31,629 --> 00:14:35,757
+La requête Contrats contient dix
+lignes, avec le code du conseiller.
+
+215
+00:14:36,547 --> 00:14:38,538
+On clique sur Fusionner des requêtes.
+
+216
+00:14:39,328 --> 00:14:42,479
+En haut, on choisit
+Contrats et la colonne Code.
+
+217
+00:14:43,269 --> 00:14:46,061
+En bas, Conseillers et sa colonne Code.
+
+218
+00:14:46,851 --> 00:14:48,927
+On garde la jointure externe gauche.
+
+219
+00:14:49,717 --> 00:14:54,380
+Power Query ajoute une colonne où
+chaque ligne contient une petite table.
+
+220
+00:14:55,170 --> 00:14:59,744
+On clique sur le bouton à double flèche,
+et on développe seulement Nom et Région.
+
+221
+00:15:00,534 --> 00:15:03,870
+Chaque contrat connaît maintenant
+son conseiller et sa région.
+
+222
+00:15:05,910 --> 00:15:07,624
+Passons au deuxième exemple.
+
+223
+00:15:08,414 --> 00:15:12,183
+On part de la table fusionnée,
+et on clique sur Regrouper par.
+
+224
+00:15:12,973 --> 00:15:16,215
+On regroupe par région,
+avec la somme de la prime.
+
+225
+00:15:17,005 --> 00:15:19,075
+Le Nord réunit deux conseillers.
+
+226
+00:15:19,865 --> 00:15:23,276
+Awa a trois contrats, pour
+quatre mille cent euros.
+
+227
+00:15:24,066 --> 00:15:27,040
+Chloé en a deux, pour deux
+mille huit cents euros.
+
+228
+00:15:27,830 --> 00:15:30,357
+Le Nord fait donc six
+mille neuf cents euros.
+
+229
+00:15:31,147 --> 00:15:34,823
+Le total des trois régions redonne
+treize mille quatre cents euros.
+
+230
+00:15:36,863 --> 00:15:38,665
+Voici le troisième exemple.
+
+231
+00:15:39,455 --> 00:15:43,579
+Le directeur veut savoir quels
+conseillers n'ont signé aucun contrat.
+
+232
+00:15:44,369 --> 00:15:49,194
+Cette fois, on fusionne en partant des
+conseillers, avec les contrats en second.
+
+233
+00:15:49,984 --> 00:15:51,973
+On choisit la jointure anti gauche.
+
+234
+00:15:52,763 --> 00:15:56,354
+Elle garde les conseillers dont le
+code ne se trouve dans aucun contrat.
+
+235
+00:15:57,144 --> 00:16:02,427
+Il reste une seule ligne, Emma, arrivée
+en mars, qui n'a pas encore de contrat.
+
+236
+00:16:04,467 --> 00:16:06,625
+Voici maintenant l'erreur fréquente.
+
+237
+00:16:07,415 --> 00:16:12,611
+Dans un fichier, le code a été saisi en
+minuscules, avec une espace à la fin.
+
+238
+00:16:13,401 --> 00:16:16,284
+Pour Power Query, ce
+n'est pas le même code.
+
+239
+00:16:17,074 --> 00:16:21,384
+La fusion ne trouve rien, et affiche
+null pour le nom et la région.
+
+240
+00:16:22,174 --> 00:16:24,520
+La correction se fait avant la fusion.
+
+241
+00:16:25,310 --> 00:16:29,698
+On sélectionne la colonne Code, puis
+Format, et Supprimer les espaces.
+
+242
+00:16:30,488 --> 00:16:32,476
+Puis on met le code en majuscules.
+
+243
+00:16:33,266 --> 00:16:35,692
+Le contrat retrouve Chloé et le Nord.
+
+244
+00:16:37,732 --> 00:16:40,163
+Retenons l'essentiel de cette leçon.
+
+245
+00:16:40,953 --> 00:16:45,187
+On fusionne des requêtes par une clé,
+puis on pense à développer seulement les
+
+246
+00:16:45,227 --> 00:16:46,064
+colonnes utiles.
+
+247
+00:16:46,854 --> 00:16:51,440
+La jointure externe gauche complète une
+table, et la jointure anti gauche trouve
+
+248
+00:16:51,480 --> 00:16:52,134
+les absents.
+
+249
+00:16:52,924 --> 00:16:58,381
+Et avant de fusionner, on nettoie la clé,
+en retirant les espaces et en uniformisant
+
+250
+00:16:58,421 --> 00:16:59,363
+les majuscules.
+
+251
+00:17:02,083 --> 00:17:03,813
+Les tables se complètent.
+
+252
+00:17:04,603 --> 00:17:08,803
+Cinquième chapitre, empiler les fichiers
+de chaque mois, et combiner tout un
+
+253
+00:17:08,843 --> 00:17:10,421
+dossier en une seule requête.
+
+254
+00:17:11,965 --> 00:17:13,877
+Voici d'abord la définition.
+
+255
+00:17:14,667 --> 00:17:18,348
+Ajouter des requêtes empile des
+tables qui ont les mêmes colonnes.
+
+256
+00:17:19,138 --> 00:17:22,631
+Les lignes de la deuxième table
+viennent sous celles de la première.
+
+257
+00:17:23,421 --> 00:17:28,324
+Power Query associe les colonnes par
+leur nom, et non par leur position.
+
+258
+00:17:29,114 --> 00:17:33,739
+Pour empiler tous les fichiers d'un
+dossier, on utilise Obtenir des données, À
+
+259
+00:17:33,779 --> 00:17:34,935
+partir d'un dossier.
+
+260
+00:17:35,725 --> 00:17:40,395
+Un nouveau fichier déposé dans ce dossier
+entre alors à la prochaine actualisation.
+
+261
+00:17:41,735 --> 00:17:45,484
+En clair, fusionner et ajouter
+ne font pas la même chose.
+
+262
+00:17:46,274 --> 00:17:50,046
+Fusionner ajoute des colonnes à
+droite, comme à la leçon quatre.
+
+263
+00:17:50,836 --> 00:17:55,409
+Ajouter ajoute des lignes en dessous,
+pour réunir les mois dans une seule table.
+
+264
+00:17:56,749 --> 00:17:58,464
+Voici un premier exemple.
+
+265
+00:17:59,254 --> 00:18:04,621
+On a deux requêtes, Janvier avec quatre
+contrats, et Février avec trois contrats.
+
+266
+00:18:05,411 --> 00:18:09,890
+On clique sur Ajouter des requêtes,
+et on choisit Janvier, puis Février.
+
+267
+00:18:10,680 --> 00:18:12,858
+Les lignes de février viennent dessous.
+
+268
+00:18:13,648 --> 00:18:18,109
+La nouvelle table a sept lignes, et ses
+primes font six mille plus quatre mille
+
+269
+00:18:18,149 --> 00:18:20,616
+cinq cents, soit dix
+mille cinq cents euros.
+
+270
+00:18:22,656 --> 00:18:24,370
+Passons au deuxième exemple.
+
+271
+00:18:25,160 --> 00:18:29,811
+Les fichiers mensuels sont rangés
+dans un dossier, Contrats 2026.
+
+272
+00:18:30,601 --> 00:18:35,043
+On clique sur Obtenir des données, À
+partir d'un dossier, et on choisit ce
+
+273
+00:18:35,083 --> 00:18:35,528
+dossier.
+
+274
+00:18:36,318 --> 00:18:39,020
+Power Query liste les trois fichiers.
+
+275
+00:18:39,810 --> 00:18:42,590
+On clique sur Combiner et
+transformer les données.
+
+276
+00:18:43,380 --> 00:18:47,763
+Le premier fichier sert d'exemple, et ses
+étapes s'appliquent à tous les autres.
+
+277
+00:18:48,553 --> 00:18:52,415
+La colonne Source.Name indique de
+quel fichier vient chaque ligne.
+
+278
+00:18:53,205 --> 00:18:56,946
+On obtient dix lignes, et treize
+mille quatre cents euros de primes.
+
+279
+00:18:58,986 --> 00:19:03,114
+Voici le troisième exemple, celui
+qui fait gagner le plus de temps.
+
+280
+00:19:03,904 --> 00:19:06,697
+Début mai, le fichier d'avril arrive.
+
+281
+00:19:07,487 --> 00:19:10,904
+On le dépose simplement dans
+le dossier Contrats 2026.
+
+282
+00:19:11,694 --> 00:19:16,251
+Dans Excel, on clique sur Actualiser
+tout, dans l'onglet Données.
+
+283
+00:19:17,041 --> 00:19:19,745
+Power Query rejoue toutes les étapes.
+
+284
+00:19:20,535 --> 00:19:24,395
+La table passe à douze lignes,
+avec les deux contrats d'avril.
+
+285
+00:19:25,185 --> 00:19:30,406
+Le total vaut treize mille quatre cents,
+plus mille cent, plus mille neuf cents,
+
+286
+00:19:30,446 --> 00:19:32,774
+soit seize mille quatre cents euros.
+
+287
+00:19:34,814 --> 00:19:36,972
+Voici maintenant l'erreur fréquente.
+
+288
+00:19:37,762 --> 00:19:42,153
+Dans le fichier d'avril, quelqu'un a
+appelé la colonne Montant au lieu de
+
+289
+00:19:42,193 --> 00:19:42,517
+Prime.
+
+290
+00:19:43,307 --> 00:19:48,346
+Comme Power Query associe les colonnes par
+leur nom, il crée une colonne Montant à
+
+291
+00:19:48,386 --> 00:19:48,656
+part.
+
+292
+00:19:49,446 --> 00:19:53,854
+Les contrats d'avril ont null dans la
+colonne Prime, et le total reste à treize
+
+293
+00:19:53,894 --> 00:19:55,262
+mille quatre cents euros.
+
+294
+00:19:56,052 --> 00:19:57,687
+La correction est simple.
+
+295
+00:19:58,477 --> 00:20:02,658
+On corrige l'en-tête du fichier, ou
+bien on renomme Montant en Prime dans la
+
+296
+00:20:02,698 --> 00:20:03,658
+requête d'exemple.
+
+297
+00:20:04,448 --> 00:20:07,499
+Le total remonte à seize
+mille quatre cents euros.
+
+298
+00:20:09,539 --> 00:20:11,970
+Retenons l'essentiel de cette leçon.
+
+299
+00:20:12,760 --> 00:20:15,822
+On utilise Ajouter des requêtes
+pour empiler deux tables.
+
+300
+00:20:16,612 --> 00:20:21,615
+Pour un dossier entier, on choisit À
+partir d'un dossier, puis Combiner et
+
+301
+00:20:21,655 --> 00:20:22,433
+transformer.
+
+302
+00:20:23,223 --> 00:20:27,621
+Chaque mois, il suffit de déposer le
+nouveau fichier, puis de cliquer sur
+
+303
+00:20:27,661 --> 00:20:28,594
+Actualiser tout.
+
+304
+00:20:29,384 --> 00:20:32,442
+Et tous les fichiers doivent
+garder les mêmes noms de colonnes.
+
+305
+00:20:35,095 --> 00:20:39,257
+Dernier chapitre avant les exercices,
+les colonnes conditionnelles et les
+
+306
+00:20:39,297 --> 00:20:42,768
+paramètres, pour écrire des
+règles qui se recalculent seules.
+
+307
+00:20:44,309 --> 00:20:46,290
+Voici d'abord la définition.
+
+308
+00:20:47,080 --> 00:20:50,944
+Une colonne conditionnelle se crée
+dans l'onglet Ajouter une colonne.
+
+309
+00:20:51,734 --> 00:20:55,156
+On écrit des règles de la
+forme si, alors, sinon.
+
+310
+00:20:55,946 --> 00:21:01,393
+Power Query teste les règles de haut en
+bas, et la première règle vraie l'emporte.
+
+311
+00:21:02,183 --> 00:21:07,278
+Un paramètre est une valeur nommée, créée
+avec Gérer les paramètres, que les étapes
+
+312
+00:21:07,318 --> 00:21:08,330
+peuvent utiliser.
+
+313
+00:21:09,120 --> 00:21:14,161
+Enfin, une colonne personnalisée fait un
+calcul sur chaque ligne, par exemple la
+
+314
+00:21:14,201 --> 00:21:16,003
+prime multipliée par le taux.
+
+315
+00:21:17,343 --> 00:21:20,935
+En clair, on écrit les règles
+de gestion une seule fois.
+
+316
+00:21:21,725 --> 00:21:26,209
+Si le taux de commission change, on le
+modifie à un seul endroit, et tout le
+
+317
+00:21:26,249 --> 00:21:26,923
+calcul suit.
+
+318
+00:21:27,713 --> 00:21:30,493
+Et la même règle s'applique
+aux contrats des mois suivants.
+
+319
+00:21:31,833 --> 00:21:33,635
+Voici un premier exemple.
+
+320
+00:21:34,425 --> 00:21:37,294
+La direction classe les
+contrats en trois tranches.
+
+321
+00:21:38,084 --> 00:21:42,391
+On clique sur Colonne conditionnelle,
+dans l'onglet Ajouter une colonne.
+
+322
+00:21:43,181 --> 00:21:47,844
+Première règle, si la prime est supérieure
+ou égale à deux mille, alors Gros.
+
+323
+00:21:48,634 --> 00:21:53,297
+Deuxième règle, si elle est supérieure
+ou égale à mille, alors Moyen.
+
+324
+00:21:54,087 --> 00:21:56,142
+Sinon, le contrat est Petit.
+
+325
+00:21:56,932 --> 00:22:01,947
+Le contrat P-302, à deux mille
+quatre cents, est un gros contrat.
+
+326
+00:22:02,737 --> 00:22:08,018
+On compte deux gros, cinq moyens et
+trois petits, soit les dix contrats.
+
+327
+00:22:10,058 --> 00:22:12,130
+Passons au deuxième exemple.
+
+328
+00:22:12,920 --> 00:22:16,239
+La commission des conseillers
+vaut dix pour cent de la prime.
+
+329
+00:22:17,029 --> 00:22:20,535
+On crée d'abord un paramètre,
+avec Gérer les paramètres.
+
+330
+00:22:21,325 --> 00:22:24,727
+On l'appelle Taux, et on lui
+donne la valeur zéro virgule dix.
+
+331
+00:22:25,517 --> 00:22:30,438
+Puis on ajoute une colonne personnalisée,
+la prime multipliée par Taux.
+
+332
+00:22:31,228 --> 00:22:36,147
+Pour P-301, mille deux cents fois zéro
+virgule dix donnent cent vingt euros.
+
+333
+00:22:36,937 --> 00:22:40,607
+Au total, les commissions font
+mille trois cent quarante euros.
+
+334
+00:22:41,397 --> 00:22:45,920
+Si le taux passe à douze pour cent, on
+change seulement le paramètre, et le total
+
+335
+00:22:45,960 --> 00:22:47,835
+devient mille six cent huit euros.
+
+336
+00:22:49,875 --> 00:22:51,772
+Voici le troisième exemple.
+
+337
+00:22:52,562 --> 00:22:57,180
+La requête Résumé regroupe les contrats
+par tranche, avec leur nombre et leur
+
+338
+00:22:57,220 --> 00:22:57,845
+commission.
+
+339
+00:22:58,635 --> 00:23:03,080
+On dépose le fichier d'avril dans le
+dossier, puis on clique sur Actualiser
+
+340
+00:23:03,120 --> 00:23:03,379
+tout.
+
+341
+00:23:04,169 --> 00:23:11,133
+P-311, à mille cent euros, et P-312, à
+mille neuf cents euros, entrent dans la
+
+342
+00:23:11,173 --> 00:23:12,390
+tranche Moyen.
+
+343
+00:23:13,180 --> 00:23:18,238
+La tranche Moyen passe à sept contrats,
+et sa commission à six cent soixante, plus
+
+344
+00:23:18,278 --> 00:23:22,466
+cent dix, plus cent quatre-vingt-dix,
+soit neuf cent soixante euros.
+
+345
+00:23:24,506 --> 00:23:26,762
+Voici maintenant l'erreur fréquente.
+
+346
+00:23:27,552 --> 00:23:30,350
+On a écrit la règle Moyen
+avant la règle Gros.
+
+347
+00:23:31,140 --> 00:23:36,471
+Le contrat P-302, à deux mille quatre
+cents euros, est d'abord testé avec la
+
+348
+00:23:36,511 --> 00:23:38,379
+règle Moyen, qui est vraie.
+
+349
+00:23:39,169 --> 00:23:41,340
+Power Query s'arrête là.
+
+350
+00:23:42,130 --> 00:23:47,077
+La règle Gros n'est donc jamais atteinte,
+et on obtient zéro gros contrat et sept
+
+351
+00:23:47,117 --> 00:23:47,508
+moyens.
+
+352
+00:23:48,298 --> 00:23:52,726
+La correction consiste à cliquer sur la
+flèche Monter, pour placer la règle la
+
+353
+00:23:52,766 --> 00:23:54,101
+plus stricte en premier.
+
+354
+00:23:56,141 --> 00:23:58,401
+Retenons l'essentiel de cette leçon.
+
+355
+00:23:59,191 --> 00:24:03,849
+Dans une colonne conditionnelle, on écrit
+les règles de la plus stricte à la plus
+
+356
+00:24:03,889 --> 00:24:04,197
+large.
+
+357
+00:24:04,987 --> 00:24:09,113
+On crée un paramètre pour chaque
+valeur qui peut changer, comme un taux.
+
+358
+00:24:09,903 --> 00:24:13,112
+Une colonne personnalisée fait
+un calcul sur chaque ligne.
+
+359
+00:24:13,902 --> 00:24:17,767
+Et Actualiser tout recalcule
+l'ensemble, nouveaux contrats compris.
+
+360
+00:24:23,805 --> 00:24:25,791
+Place maintenant aux exercices.
+
+361
+00:24:26,581 --> 00:24:31,423
+Il y en a six, du plus simple au type
+examen, puis un projet qui répond à la
+
+362
+00:24:31,463 --> 00:24:32,579
+question du début.
+
+363
+00:24:33,369 --> 00:24:35,365
+Ils utilisent les contrats des leçons.
+
+364
+00:24:36,155 --> 00:24:41,274
+Pour chacun, lis l'énoncé, mets la vidéo
+en pause et cherche avant de regarder la
+
+365
+00:24:41,314 --> 00:24:41,975
+correction.
+
+366
+00:24:43,315 --> 00:24:45,565
+Commençons par le premier exercice.
+
+367
+00:24:46,355 --> 00:24:50,926
+On importe le fichier de février,
+et Power Query affiche cet aperçu.
+
+368
+00:24:51,716 --> 00:24:56,436
+Quelles trois étapes faut-il appliquer, et
+dans quel ordre, pour obtenir un tableau
+
+369
+00:24:56,476 --> 00:24:56,895
+propre ?
+
+370
+00:24:57,835 --> 00:24:59,649
+Et quel est le total des primes ?
+
+371
+00:25:00,589 --> 00:25:02,838
+Mets la vidéo en pause et cherche.
+
+372
+00:25:09,378 --> 00:25:11,375
+Voici maintenant la correction.
+
+373
+00:25:12,165 --> 00:25:16,464
+D'abord, on supprime une ligne du
+haut, celle du titre de l'export.
+
+374
+00:25:17,254 --> 00:25:20,574
+Ensuite, on utilise la première
+ligne pour les en-têtes.
+
+375
+00:25:21,364 --> 00:25:24,401
+Enfin, on change le type
+de la prime en nombre.
+
+376
+00:25:25,191 --> 00:25:29,863
+Le total vaut mille plus mille cinq cents
+plus deux mille, soit quatre mille cinq
+
+377
+00:25:29,903 --> 00:25:32,073
+cents euros, comme le mois de février.
+
+378
+00:25:34,613 --> 00:25:38,905
+Passons au deuxième exercice,
+avec l'export brut de mars.
+
+379
+00:25:39,695 --> 00:25:43,826
+Quelles transformations faut-il pour
+obtenir une table propre et utilisable ?
+
+380
+00:25:44,766 --> 00:25:48,897
+Combien de lignes restera-t-il,
+et quel sera le total des primes ?
+
+381
+00:25:49,837 --> 00:25:52,086
+Mets la vidéo en pause et cherche.
+
+382
+00:25:58,626 --> 00:26:00,623
+Voici maintenant la correction.
+
+383
+00:26:01,413 --> 00:26:05,516
+On fractionne la colonne Code-Produit
+au tiret, puis on met les produits en
+
+384
+00:26:05,556 --> 00:26:06,786
+majuscule à chaque mot.
+
+385
+00:26:07,576 --> 00:26:11,157
+On supprime la ligne vide,
+puis le doublon de P-309.
+
+386
+00:26:11,947 --> 00:26:16,638
+On remplace le symbole euro et l'espace
+par rien, et on applique le type nombre
+
+387
+00:26:16,678 --> 00:26:17,057
+entier.
+
+388
+00:26:17,847 --> 00:26:22,047
+Il reste trois lignes, pour sept cents
+plus mille trois cents plus neuf cents,
+
+389
+00:26:22,087 --> 00:26:23,841
+soit deux mille neuf cents euros.
+
+390
+00:26:26,381 --> 00:26:28,279
+Voici le troisième exercice.
+
+391
+00:26:29,069 --> 00:26:33,536
+On dépivote ce tableau, en sélectionnant
+Produit puis Dépivoter les autres
+
+392
+00:26:33,576 --> 00:26:34,084
+colonnes.
+
+393
+00:26:34,874 --> 00:26:36,676
+Combien de lignes obtient-on ?
+
+394
+00:26:37,616 --> 00:26:40,854
+Puis on regroupe par mois,
+avec la somme des primes.
+
+395
+00:26:41,644 --> 00:26:43,090
+Quelles sont les trois sommes ?
+
+396
+00:26:44,030 --> 00:26:46,279
+Mets la vidéo en pause et cherche.
+
+397
+00:26:52,819 --> 00:26:54,816
+Voici maintenant la correction.
+
+398
+00:26:55,606 --> 00:26:59,581
+Trois produits fois trois mois donnent
+neuf cases, mais les deux cases vides ne
+
+399
+00:26:59,621 --> 00:27:00,801
+produisent aucune ligne.
+
+400
+00:27:01,591 --> 00:27:03,240
+On obtient donc sept lignes.
+
+401
+00:27:04,030 --> 00:27:08,598
+En regroupant par mois, janvier fait mille
+deux cents plus quatre mille plus huit
+
+402
+00:27:08,638 --> 00:27:09,850
+cents, soit six mille.
+
+403
+00:27:10,640 --> 00:27:14,505
+Février fait quatre mille cinq
+cents, et mars deux mille neuf cents.
+
+404
+00:27:15,295 --> 00:27:18,089
+Au total, treize mille quatre cents euros.
+
+405
+00:27:20,629 --> 00:27:23,943
+Voici le quatrième
+exercice, de type examen.
+
+406
+00:27:24,733 --> 00:27:29,613
+On fusionne ces contrats avec la table
+des conseillers, par le code, en jointure
+
+407
+00:27:29,653 --> 00:27:30,536
+externe gauche.
+
+408
+00:27:31,326 --> 00:27:32,878
+Complète le nom et la région.
+
+409
+00:27:33,668 --> 00:27:39,481
+Attention, le code de P-308 a été
+saisi en minuscules, avec une espace.
+
+410
+00:27:40,271 --> 00:27:42,341
+Que donne la fusion pour ce contrat ?
+
+411
+00:27:43,281 --> 00:27:46,524
+Et quel est le total de l'Est,
+une fois la clé nettoyée ?
+
+412
+00:27:47,464 --> 00:27:49,713
+Mets la vidéo en pause et cherche.
+
+413
+00:27:56,253 --> 00:27:58,250
+Voici maintenant la correction.
+
+414
+00:27:59,040 --> 00:28:02,625
+P-305 revient à Bruno, au Sud.
+
+415
+00:28:03,415 --> 00:28:06,388
+P-306 à Daniel, à l'Est.
+
+416
+00:28:07,178 --> 00:28:09,965
+P-307 à Chloé, au Nord.
+
+417
+00:28:10,755 --> 00:28:15,685
+Pour P-308, la fusion ne trouve
+pas le code, et affiche null.
+
+418
+00:28:16,475 --> 00:28:20,694
+On supprime donc les espaces et on met
+le code en majuscules avant la fusion.
+
+419
+00:28:21,484 --> 00:28:24,264
+P-308 revient alors à Daniel.
+
+420
+00:28:25,054 --> 00:28:29,304
+Le total de l'Est vaut mille cinq cents
+plus sept cents, soit deux mille deux
+
+421
+00:28:29,344 --> 00:28:29,973
+cents euros.
+
+422
+00:28:32,513 --> 00:28:34,391
+Passons au cinquième exercice.
+
+423
+00:28:35,181 --> 00:28:40,563
+Le dossier Contrats 2026 contient
+maintenant quatre fichiers, de janvier à
+
+424
+00:28:40,603 --> 00:28:41,003
+avril.
+
+425
+00:28:41,793 --> 00:28:45,122
+Dans celui d'avril, la
+colonne s'appelle Montant.
+
+426
+00:28:45,912 --> 00:28:49,330
+Combien de lignes vient de
+chaque fichier, et quelle prime ?
+
+427
+00:28:50,270 --> 00:28:54,570
+Quel total obtient-on avant, puis
+après la correction de l'en-tête ?
+
+428
+00:28:55,510 --> 00:28:57,759
+Mets la vidéo en pause et cherche.
+
+429
+00:29:04,299 --> 00:29:06,296
+Voici maintenant la correction.
+
+430
+00:29:07,086 --> 00:29:11,664
+Les fichiers donnent quatre, trois,
+trois et deux lignes, soit douze lignes.
+
+431
+00:29:12,454 --> 00:29:17,465
+Avant la correction, les contrats d'avril
+ont null dans la colonne Prime, et le
+
+432
+00:29:17,505 --> 00:29:20,406
+total reste à treize
+mille quatre cents euros.
+
+433
+00:29:21,196 --> 00:29:26,722
+Après avoir renommé Montant en Prime,
+avril apporte mille cent plus mille neuf
+
+434
+00:29:26,762 --> 00:29:28,434
+cents, soit trois mille.
+
+435
+00:29:29,224 --> 00:29:32,027
+Le total devient seize
+mille quatre cents euros.
+
+436
+00:29:34,567 --> 00:29:37,714
+Voici le sixième exercice, de type examen.
+
+437
+00:29:38,504 --> 00:29:41,895
+On travaille sur les douze
+contrats, de janvier à avril.
+
+438
+00:29:42,685 --> 00:29:47,530
+La tranche vaut Gros dès deux mille euros,
+Moyen dès mille euros, et Petit sinon.
+
+439
+00:29:48,320 --> 00:29:51,813
+Le paramètre Taux vaut maintenant
+zéro virgule zéro huit.
+
+440
+00:29:52,603 --> 00:29:57,076
+Complète le nombre de contrats, les
+primes et la commission de chaque tranche.
+
+441
+00:29:57,866 --> 00:30:00,115
+Mets la vidéo en pause et cherche.
+
+442
+00:30:06,655 --> 00:30:08,652
+Voici maintenant la correction.
+
+443
+00:30:09,442 --> 00:30:14,883
+Les gros contrats sont P-302 et P-307,
+pour quatre mille quatre cents euros, et
+
+444
+00:30:14,923 --> 00:30:18,352
+une commission de trois
+cent cinquante-deux euros.
+
+445
+00:30:19,142 --> 00:30:23,780
+La tranche Moyen compte sept contrats,
+pour neuf mille six cents euros, soit sept
+
+446
+00:30:23,820 --> 00:30:26,032
+cent soixante-huit euros de commission.
+
+447
+00:30:26,822 --> 00:30:30,958
+Les trois petits font deux mille quatre
+cents euros, et cent quatre-vingt-douze
+
+448
+00:30:30,998 --> 00:30:32,015
+euros de commission.
+
+449
+00:30:32,805 --> 00:30:37,621
+Le contrôle donne seize mille quatre cents
+fois zéro virgule zéro huit, soit mille
+
+450
+00:30:37,661 --> 00:30:38,983
+trois cent douze euros.
+
+451
+00:30:41,523 --> 00:30:45,296
+Voici enfin le projet du
+Niveau 6, la question du début.
+
+452
+00:30:46,086 --> 00:30:47,363
+Il y a quatre étapes.
+
+453
+00:30:48,153 --> 00:30:53,069
+Un, combiner le dossier des trois
+fichiers mensuels, et nettoyer la table.
+
+454
+00:30:53,859 --> 00:30:57,634
+Deux, fusionner avec les
+conseillers pour obtenir la région.
+
+455
+00:30:58,424 --> 00:31:03,217
+Trois, charger la requête et construire le
+tableau croisé des primes, avec la région
+
+456
+00:31:03,257 --> 00:31:05,115
+en lignes et le mois en colonnes.
+
+457
+00:31:05,905 --> 00:31:09,414
+Quatre, ajouter le fichier
+d'avril et actualiser tout.
+
+458
+00:31:10,204 --> 00:31:13,235
+Mets la vidéo en pause,
+et fais tout le projet.
+
+459
+00:31:23,775 --> 00:31:25,772
+Voici maintenant la correction.
+
+460
+00:31:26,562 --> 00:31:29,436
+La fusion donne la
+région de chaque contrat.
+
+461
+00:31:30,226 --> 00:31:35,158
+Pour le Nord en janvier, Awa apporte mille
+deux cents plus mille six cents, et Chloé
+
+462
+00:31:35,198 --> 00:31:37,821
+huit cents, soit trois
+mille six cents euros.
+
+463
+00:31:38,611 --> 00:31:42,635
+L'Est n'a aucun contrat en
+janvier, et sa case reste vide.
+
+464
+00:31:43,425 --> 00:31:47,783
+Les totaux des mois donnent six mille,
+quatre mille cinq cents et deux mille neuf
+
+465
+00:31:47,823 --> 00:31:48,434
+cents euros.
+
+466
+00:31:49,224 --> 00:31:53,704
+Puis on dépose le fichier d'avril
+et on clique sur Actualiser tout.
+
+467
+00:31:54,494 --> 00:31:58,168
+Une colonne Avr apparaît, avec
+trois mille euros de plus.
+
+468
+00:31:58,958 --> 00:32:03,091
+Le total passe à seize mille quatre
+cents euros, sans rien recopier.
+
+469
+00:32:06,131 --> 00:32:10,602
+Le graphique croisé en colonnes suit
+le tableau à chaque actualisation.
+
+470
+00:32:11,392 --> 00:32:16,050
+Avec avril, le Nord atteint huit mille
+euros, le Sud reste à quatre mille trois
+
+471
+00:32:16,090 --> 00:32:18,547
+cents, et l'Est passe à quatre mille cent.
+
+472
+00:32:19,337 --> 00:32:22,846
+Le total des trois colonnes fait
+seize mille quatre cents euros.
+
+473
+00:32:23,636 --> 00:32:25,513
+Le Nord mène donc nettement.
+
+474
+00:32:28,553 --> 00:32:30,355
+Résumons le Niveau 6.
+
+475
+00:32:31,145 --> 00:32:36,429
+Power Query importe des données, et chaque
+action devient une étape qui se rejoue.
+
+476
+00:32:37,219 --> 00:32:41,601
+On nettoie pour avoir une information
+et un type par colonne, et une ligne par
+
+477
+00:32:41,641 --> 00:32:42,055
+contrat.
+
+478
+00:32:42,845 --> 00:32:46,174
+On dépivote les autres colonnes
+pour obtenir le format long.
+
+479
+00:32:46,964 --> 00:32:50,559
+On fusionne par une clé propre,
+et on combine tout un dossier.
+
+480
+00:32:51,349 --> 00:32:55,956
+Enfin, on écrit les règles de la plus
+stricte à la plus large, avec des
+
+481
+00:32:55,996 --> 00:32:58,836
+paramètres, et on
+actualise tout en un clic.
+
+482
+00:33:00,876 --> 00:33:05,449
+Si cette vidéo t'a aidé, clique sur
+j'aime, partage-la et abonne-toi.
+
+483
+00:33:06,239 --> 00:33:10,772
+Et dis-moi en commentaire combien
+d'exercices tu as réussis sur six, et quel
+
+484
+00:33:10,812 --> 00:33:13,479
+rapport tu vas automatiser
+avec Power Query !
+
+485
+00:33:14,819 --> 00:33:18,489
+La suite, ce sera le
+Niveau 7, avec les macros.
+
+486
+00:33:19,279 --> 00:33:23,927
+Tu y apprendras à enregistrer une suite
+d'actions, puis à la relancer en un clic.
+
+487
+00:33:25,267 --> 00:33:27,698
+Merci d'avoir suivi tout le Niveau 6.
+
+488
+00:33:28,488 --> 00:33:32,619
+Bravo pour ton travail, et à
+très bientôt sur Actu-Basics !
+

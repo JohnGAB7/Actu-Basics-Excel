@@ -1,0 +1,411 @@
+### chapitres
+ch-01	0.00-2.72	Let's begin with the first chapter, Power Query.
+ch-01	3.12-7.65	It imports a file and records every step, so you can redo everything in one click.
+ch-02	0.00-1.12	You can import a file.
+ch-02	1.52-6.05	The second chapter is about cleaning the data, so that every column is usable in calculations.
+ch-03	0.00-1.01	The columns are clean.
+ch-03	1.41-5.78	The third chapter is about unpivoting a wide table into a long one, and going back again.
+ch-04	0.00-1.72	You can change the shape of a table.
+ch-04	2.12-7.32	The fourth chapter is about merging two queries, to add the advisor and the region to every policy.
+ch-05	0.00-1.36	The tables now complete each other.
+ch-05	1.76-6.56	The fifth chapter is about stacking the files of each month, and combining a whole folder into one query.
+ch-06	0.00-2.34	Here is the last chapter before the exercises.
+ch-06	2.74-7.07	Conditional columns and parameters let you write rules that recalculate on their own.
+
+### exercices
+ex-00-methode	0.00-1.75	Now it is time for the exercises.
+ex-00-methode	2.15-7.47	There are six of them, from simple to exam style, then a project that answers the question from the start.
+ex-00-methode	7.87-9.70	They use the policies from the lessons.
+ex-00-methode	10.10-14.33	For each one, read the question, pause the video and work it out before you look at the solution.
+ex-01-enonce	0.00-1.58	Let's start with the first exercise.
+ex-01-enonce	1.98-5.53	You import the February file, and Power Query shows this preview.
+ex-01-enonce	5.93-9.76	Which three steps must you apply, and in which order, to get a clean table?
+ex-01-enonce	10.36-11.88	And what is the total premium?
+ex-01-enonce	12.48-14.07	Pause the video and work it out.
+ex-01-correction	0.00-1.05	Here is the solution.
+ex-01-correction	1.45-4.58	First, you remove one top row, the title of the export.
+ex-01-correction	4.97-7.72	Next, you use the first row as headers.
+ex-01-correction	8.12-11.05	Finally, you change the type of the premium to a number.
+ex-01-correction	11.45-18.53	The total is one thousand plus one thousand five hundred plus two thousand, so four thousand five hundred euros, as for the month of February.
+ex-02-enonce	0.00-3.34	Let's move on to the second exercise, with the raw March export.
+ex-02-enonce	3.74-7.31	Which transformations do you need to get a clean and usable table?
+ex-02-enonce	7.91-10.55	How many rows will remain, and what will the total premium be?
+ex-02-enonce	11.15-12.74	Pause the video and work it out.
+ex-02-correction	0.00-1.05	Here is the solution.
+ex-02-correction	1.45-5.79	You split the Code-Product column at the hyphen, then capitalize each word of the products.
+ex-02-correction	6.19-9.48	You remove the blank row, then the duplicate of P-309.
+ex-02-correction	9.88-14.04	You replace the euro sign and the comma with nothing, and apply the whole number type.
+ex-02-correction	14.44-21.54	Three rows remain, for seven hundred plus one thousand three hundred plus nine hundred, so two thousand nine hundred euros.
+ex-03-enonce	0.00-1.50	Here is the third exercise.
+ex-03-enonce	1.90-5.71	You unpivot this table, by selecting Product then Unpivot Other Columns.
+ex-03-enonce	6.11-7.38	How many rows do you get?
+ex-03-enonce	7.97-10.43	Then you group by month, with the sum of the premiums.
+ex-03-enonce	10.82-11.90	What are the three sums?
+ex-03-enonce	12.50-14.09	Pause the video and work it out.
+ex-03-correction	0.00-1.05	Here is the solution.
+ex-03-correction	1.45-6.31	Three products times three months give nine cells, but the two blank cells produce no row.
+ex-03-correction	6.71-8.22	So you get seven rows.
+ex-03-correction	8.62-14.71	Grouping by month, January makes one thousand two hundred plus four thousand plus eight hundred, so six thousand.
+ex-03-correction	15.11-18.94	February makes four thousand five hundred, and March two thousand nine hundred.
+ex-03-correction	19.34-22.17	In total, thirteen thousand four hundred euros.
+ex-04-enonce	0.00-2.40	Here is the fourth exercise, exam style.
+ex-04-enonce	2.80-7.54	You merge these policies with the advisors table, through the code, with a left outer join.
+ex-04-enonce	7.94-9.31	Fill in the name and the region.
+ex-04-enonce	9.71-13.16	Be careful, the code of P-308 was typed in lowercase, with a space.
+ex-04-enonce	13.56-15.35	What does the merge give for this policy?
+ex-04-enonce	15.95-18.30	And what is the East total, once the key is clean?
+ex-04-enonce	18.90-20.49	Pause the video and work it out.
+ex-04-correction	0.00-1.05	Here is the solution.
+ex-04-correction	1.45-3.82	P-305 goes to Bruno, in the South.
+ex-04-correction	4.22-6.25	P-306 to Daniel, in the East.
+ex-04-correction	6.65-8.99	P-307 to Chloé, in the North.
+ex-04-correction	9.39-12.73	For P-308, the merge does not find the code, and shows null.
+ex-04-correction	13.13-16.59	So you trim the spaces and put the code in uppercase before the merge.
+ex-04-correction	16.99-18.40	P-308 then goes to Daniel.
+ex-04-correction	18.80-24.49	The East total is one thousand five hundred plus seven hundred, so two thousand two hundred euros.
+ex-05-enonce	0.00-1.80	Let's move on to the fifth exercise.
+ex-05-enonce	2.20-6.86	The Policies 2026 folder now holds four files, from January to April.
+ex-05-enonce	7.26-9.85	In the April one, the column is called Amount.
+ex-05-enonce	10.25-12.82	How many rows come from each file, and what premium?
+ex-05-enonce	13.42-16.59	What total do you get before, then after fixing the header?
+ex-05-enonce	17.19-18.78	Pause the video and work it out.
+ex-05-correction	0.00-1.05	Here is the solution.
+ex-05-correction	1.45-5.49	The files give four, three, three and two rows, so twelve rows.
+ex-05-correction	5.89-12.13	Before the fix, the April policies have null in the Premium column, and the total stays at thirteen thousand four hundred euros.
+ex-05-correction	12.53-19.73	After renaming Amount to Premium, April brings one thousand one hundred plus one thousand nine hundred, so three thousand.
+ex-05-correction	20.13-22.64	The total becomes sixteen thousand four hundred euros.
+ex-06-enonce	0.00-2.52	Here is the sixth exercise, exam style.
+ex-06-enonce	2.92-5.37	You work on the twelve policies, from January to April.
+ex-06-enonce	5.77-10.91	The band is Large from two thousand euros, Medium from one thousand euros, and Small otherwise.
+ex-06-enonce	11.31-13.92	The Rate parameter is now zero point zero eight.
+ex-06-enonce	14.32-17.88	Fill in the number of policies, the premiums and the commission of each band.
+ex-06-enonce	18.28-19.86	Pause the video and work it out.
+ex-06-correction	0.00-1.05	Here is the solution.
+ex-06-correction	1.45-8.84	The large policies are P-302 and P-307, for four thousand four hundred euros, and a commission of three hundred fifty two euros.
+ex-06-correction	9.24-15.11	The Medium band has seven policies, for nine thousand six hundred euros, so seven hundred sixty eight euros of commission.
+ex-06-correction	15.51-20.67	The three small ones make two thousand four hundred euros, and one hundred ninety two euros of commission.
+ex-06-correction	21.07-27.43	The check gives sixteen thousand four hundred times zero point zero eight, so one thousand three hundred twelve euros.
+ex-07-projet-enonce	0.00-3.54	Finally, here is the Level 6 project, the question from the start.
+ex-07-projet-enonce	3.94-5.06	There are four steps.
+ex-07-projet-enonce	5.46-9.36	One, combine the folder of the three monthly files, and clean the table.
+ex-07-projet-enonce	9.76-12.33	Two, merge with the advisors to get the region.
+ex-07-projet-enonce	12.73-18.55	Three, load the query and build the PivotTable of premiums, with the region in rows and the month in columns.
+ex-07-projet-enonce	18.95-21.37	Four, add the April file and refresh all.
+ex-07-projet-enonce	21.77-24.33	Pause the video, and do the whole project.
+ex-07-projet-correction	0.00-1.05	Here is the solution.
+ex-07-projet-correction	1.45-3.73	The merge gives the region of every policy.
+ex-07-projet-correction	4.13-12.40	For the North in January, Awa brings one thousand two hundred plus one thousand six hundred, and Chloé eight hundred, so three thousand six hundred euros.
+ex-07-projet-correction	12.80-16.32	The East has no policy in January, and its cell stays blank.
+ex-07-projet-correction	16.72-22.43	The totals of each month give six thousand, four thousand five hundred and two thousand nine hundred euros.
+ex-07-projet-correction	22.83-25.07	Then you drop the April file and click Refresh All.
+ex-07-projet-correction	25.47-28.30	An Apr column appears, with three thousand euros more.
+ex-07-projet-correction	28.70-33.07	The total grows to sixteen thousand four hundred euros, without copying anything.
+ex-08-projet-graphique	0.00-3.01	The column PivotChart follows the table at every refresh.
+ex-08-projet-graphique	3.41-10.96	With April, the North reaches eight thousand euros, the South stays at four thousand three hundred, and the East rises to four thousand one hundred.
+ex-08-projet-graphique	11.36-15.51	The total of the three columns makes sixteen thousand four hundred euros.
+ex-08-projet-graphique	15.91-17.38	So the North clearly leads.
+ex-90-resume	0.00-1.35	Let's sum up Level 6.
+ex-90-resume	1.75-5.75	Power Query imports data, and every action becomes a step that replays.
+ex-90-resume	6.15-12.04	You clean the data to get one piece of information and one type per column, and one row per policy.
+ex-90-resume	12.44-15.03	You unpivot the other columns to get the long format.
+ex-90-resume	15.43-18.31	You merge through a clean key, and you combine a whole folder.
+ex-90-resume	18.71-25.25	Finally, you write the rules from the strictest to the broadest, with parameters, and you refresh everything in one click.
+ex-91-action	0.00-3.19	If this video helped you, like it, share it and subscribe.
+ex-91-action	3.59-9.92	And tell me in the comments how many exercises out of six you got right, and which report you will automate with Power Query!
+ex-92-suite	0.00-2.45	Coming next is Level 7, with macros.
+ex-92-suite	2.85-6.55	You will learn to record a sequence of actions, then run it again in one click.
+ex-93-merci	0.00-1.88	Thank you for following all of Level 6.
+ex-93-merci	2.28-5.70	Well done for your work, and see you very soon on Actu Basics!
+
+### lecon-1
+l1-definition	0.00-1.35	Let's start with the definition.
+l1-definition	1.75-6.50	Power Query is the Excel tool that imports data and prepares it before putting it on a worksheet.
+l1-definition	6.90-11.74	You open it from the Data tab, with Get Data, from a text file, a workbook, a folder or a table.
+l1-definition	12.14-15.89	The Power Query Editor shows a preview of the data and the list of applied steps.
+l1-definition	16.29-18.55	Every transformation becomes a recorded step.
+l1-definition	18.95-24.14	Close and Load sends the result to a worksheet, and Refresh replays every step on the new data.
+l1-intuition	0.00-2.66	In plain words, Power Query writes a recipe.
+l1-intuition	3.06-5.39	Each cleaning step is one line of the recipe.
+l1-intuition	5.79-9.15	The next month, the ingredients change, but the recipe stays the same.
+l1-intuition	9.55-12.03	You refresh, and Excel does all the work again.
+l1-exemple-1	0.00-1.24	Here is a first example.
+l1-exemple-1	1.64-4.70	Every month, the sales team sends a text file with the new policies.
+l1-exemple-1	5.10-8.22	On the Data tab, you click Get Data, then From Text.
+l1-exemple-1	8.62-13.29	Excel shows a preview, and it has recognized the semicolon that separates the columns.
+l1-exemple-1	13.69-16.80	You click Transform Data, and the Power Query Editor opens.
+l1-exemple-1	17.20-22.51	On the right, three steps are already recorded, the source, the promoted headers and the changed type.
+l1-exemple-1	22.91-26.07	You click Close and Load, and the four policies arrive in a table.
+l1-exemple-1	26.47-29.83	The check gives six thousand euros of premium, as in the file.
+l1-exemple-2	0.00-1.51	Let's move on to the second example.
+l1-exemple-2	1.92-5.52	The advisors table is already in the workbook, as a structured table.
+l1-exemple-2	5.92-9.88	You click inside it, then on the Data tab, From Table or Range.
+l1-exemple-2	10.28-12.79	The editor opens with a query named Advisors.
+l1-exemple-2	13.19-15.35	Here, there is nothing to transform.
+l1-exemple-2	15.75-19.09	You choose Close and Load To, then Only Create Connection.
+l1-exemple-2	19.49-22.33	The query is ready, without making a copy on a worksheet.
+l1-exemple-2	22.73-24.32	It will be used in lesson four.
+l1-exemple-3	0.00-3.05	Here is the third example, to understand the applied steps.
+l1-exemple-3	3.45-5.15	You click the first step, Source.
+l1-exemple-3	5.55-7.22	Power Query shows the raw file.
+l1-exemple-3	7.62-12.37	The columns are called Column1 to Column5, and the real titles sit on the first row of data.
+l1-exemple-3	12.77-14.95	You click the next step, Promoted Headers.
+l1-exemple-3	15.35-16.66	The first row becomes the header.
+l1-exemple-3	17.06-19.46	Then the next step changes the type of the columns.
+l1-exemple-3	19.86-23.11	The date becomes a real date, and the premium a number.
+l1-exemple-3	23.51-27.21	At every refresh, Power Query replays these steps in the same order.
+l1-erreur	0.00-1.78	Now here is the common mistake.
+l1-erreur	2.19-6.78	This time, the file starts with a title row, Export of January thirty first.
+l1-erreur	7.18-11.09	Power Query takes this row as the header, and the real titles end up in the data.
+l1-erreur	11.49-14.82	If you load it as it is, the Premium column does not exist.
+l1-erreur	15.22-16.52	The fix is made in the editor.
+l1-erreur	16.92-19.84	You choose Remove Top Rows, with a single row.
+l1-erreur	20.24-22.47	Then you click Use First Row as Headers.
+l1-erreur	22.87-24.39	The columns get their names back.
+l1-retenir	0.00-1.16	Let's sum up this lesson.
+l1-retenir	1.56-5.37	You import a file with Get Data, then you click Transform Data.
+l1-retenir	5.77-9.38	Every action becomes an applied step, which you can review by clicking it.
+l1-retenir	9.78-13.86	You finish with Close and Load, or with Only Create Connection for a lookup table.
+l1-retenir	14.26-16.74	And before loading, you always check the headers.
+
+### lecon-2
+l2-definition	0.00-1.40	Let's start with the definition.
+l2-definition	1.80-5.09	Cleaning data means making every column usable for calculations.
+l2-definition	5.49-10.05	A column must hold a single piece of information, otherwise you cut it with Split Column.
+l2-definition	10.45-13.59	The table must contain no blank rows and no duplicates.
+l2-definition	13.99-18.44	Text must be written the same way, thanks to Replace Values and the format tools.
+l2-definition	18.84-23.64	Finally, each column gets a single data type, for example text, whole number or date.
+l2-intuition	0.00-3.16	In plain words, it is like sorting the laundry before the machine.
+l2-intuition	3.56-6.01	You separate what is mixed, and you remove what is doubled.
+l2-intuition	6.41-10.87	The difference is that Power Query remembers the sorting, and does it again on its own next month.
+l2-exemple-1	0.00-2.80	Here is a first example, with the raw February export.
+l2-exemple-1	3.20-9.47	The Code-Product column mixes two pieces of information, the advisor's code and the product, separated by a hyphen.
+l2-exemple-1	9.87-13.74	You select the column, then click Split Column, by delimiter, with the hyphen.
+l2-exemple-1	14.14-15.93	Power Query creates two columns.
+l2-exemple-1	16.33-19.15	You rename them Code and Product, by double clicking their title.
+l2-exemple-1	19.55-21.99	Each column now holds a single piece of information.
+l2-exemple-2	0.00-1.51	Let's move on to the second example.
+l2-exemple-2	1.91-5.64	The table has a blank row, and policy P-306 appears twice.
+l2-exemple-2	6.04-8.74	You click Remove Rows, then Remove Blank Rows.
+l2-exemple-2	9.15-12.85	Next, you select the Policy column, and choose Remove Duplicates.
+l2-exemple-2	13.24-15.80	Power Query keeps the first row of each policy.
+l2-exemple-2	16.20-22.21	Three policies remain, P-305, P-306 and P-307, as in the real February file.
+l2-exemple-3	0.00-1.41	Here is the third example.
+l2-exemple-3	1.81-5.88	The products are written in capitals, and Health has been typed with a missing letter.
+l2-exemple-3	6.28-9.43	The PivotTable would therefore count two different products for the same health cover.
+l2-exemple-3	9.83-13.04	You select the Product column, then Format, and Capitalize Each Word.
+l2-exemple-3	13.44-17.42	Next, you click Replace Values, and you replace Helth with Health.
+l2-exemple-3	17.82-20.73	The products now carry the same names as in the other tables.
+l2-erreur	0.00-1.78	Now here is the common mistake.
+l2-erreur	2.19-5.57	The premium is text, with the euro sign and a thousands comma.
+l2-erreur	5.97-10.05	If you apply the whole number type right away, every cell shows Error.
+l2-erreur	10.45-13.22	Power Query cannot read the euro sign inside a number.
+l2-erreur	13.62-15.55	The fix is to clean the text first.
+l2-erreur	15.95-19.66	You replace the euro sign with nothing, then the comma with nothing.
+l2-erreur	20.06-24.92	Only then do you apply the whole number type, and the sum gives four thousand five hundred euros.
+l2-retenir	0.00-1.16	Let's sum up this lesson.
+l2-retenir	1.56-3.68	You cut a mixed column with Split Column.
+l2-retenir	4.08-6.44	You remove blank rows, then duplicates.
+l2-retenir	6.84-10.21	You make the text consistent with the format tools and Replace Values.
+l2-retenir	10.61-13.80	And you always clean the text before changing the type of a column.
+
+### lecon-3
+l3-definition	0.00-1.40	Let's start with the definition.
+l3-definition	1.80-7.32	A table is in long format when each row holds a single observation, and each column a single variable.
+l3-definition	7.72-9.86	Unpivoting turns columns into rows.
+l3-definition	10.26-14.19	The headers Jan, Feb and Mar become the values of a new column, the month.
+l3-definition	14.59-15.76	Pivoting does the opposite.
+l3-definition	16.16-21.61	The values of a column become headers, and Power Query aggregates them, for example with a sum.
+l3-definition	22.01-25.07	Be careful, when you unpivot, blank cells produce no row.
+l3-intuition	0.00-3.63	In plain words, a month is a value, like North or Auto.
+l3-intuition	4.03-9.57	If each month has its own column, each new month would add a column, and you would have to change every formula.
+l3-intuition	9.97-14.81	In long format, a new month only adds rows, and the PivotTable picks them up on its own.
+l3-exemple-1	0.00-1.24	Here is a first example.
+l3-exemple-1	1.64-5.42	The finance team sends the premiums by region, with one month per column.
+l3-exemple-1	5.82-10.59	You select the Region column, then, with a right click, you choose Unpivot Other Columns.
+l3-exemple-1	10.99-14.52	Power Query creates two columns, Attribute and Value.
+l3-exemple-1	14.92-16.91	You rename them Month and Premium.
+l3-exemple-1	17.31-18.46	You get eight rows.
+l3-exemple-1	18.86-23.14	Three regions times three months make nine, minus the blank cell of the East in January.
+l3-exemple-2	0.00-2.64	Let's move on to the second example, the other way round.
+l3-exemple-2	3.04-7.39	The table holds the ten policies, with the product, the month and the premium.
+l3-exemple-2	7.79-10.54	You select the Month column, then click Pivot Column.
+l3-exemple-2	10.94-14.72	You choose Premium for the values, and the sum for the aggregation.
+l3-exemple-2	15.12-17.11	Three rows remain, one per product.
+l3-exemple-2	17.51-22.21	In February, Auto gives one thousand plus one thousand five hundred, so two thousand five hundred.
+l3-exemple-2	22.61-26.17	A cell stays blank when there is no policy, for example Health in March.
+l3-exemple-3	0.00-1.41	Here is the third example.
+l3-exemple-3	1.81-5.90	Once the table is in long format, you can summarize it directly in Power Query.
+l3-exemple-3	6.30-8.13	You click Group By, on the Home tab.
+l3-exemple-3	8.53-11.08	You group by region, with the sum of the premium.
+l3-exemple-3	11.48-16.66	For the North, you add three thousand six hundred, two thousand and one thousand three hundred, so six thousand nine hundred.
+l3-exemple-3	17.06-20.97	The South makes four thousand three hundred, and the East two thousand two hundred.
+l3-exemple-3	21.37-25.48	The total is thirteen thousand four hundred euros, like the ten policies.
+l3-erreur	0.00-1.78	Now here is the common mistake.
+l3-erreur	2.19-4.92	You selected the three months, then clicked Unpivot Columns.
+l3-erreur	5.32-8.61	The step has kept the names Jan, Feb and Mar.
+l3-erreur	9.01-11.82	In April, the finance team adds an Apr column.
+l3-erreur	12.22-16.09	After the refresh, Apr stays a separate column, repeated on every row.
+l3-erreur	16.49-18.93	The April premiums are missing from the Premium column.
+l3-erreur	19.33-23.48	The fix is to select the Region column, then Unpivot Other Columns.
+l3-erreur	23.88-25.90	Every new month then becomes rows.
+l3-retenir	0.00-1.16	Let's sum up this lesson.
+l3-retenir	1.56-4.98	You select the fixed columns, then choose Unpivot Other Columns.
+l3-retenir	5.38-7.83	Remember to rename Attribute and Value afterwards.
+l3-retenir	8.22-12.34	To go back to a wide table, you use Pivot Column, with an aggregation.
+l3-retenir	12.74-15.46	And to summarize a long table, you use Group By.
+
+### lecon-4
+l4-definition	0.00-1.40	Let's start with the definition.
+l4-definition	1.80-7.12	Merge Queries adds to a table some columns coming from another table, through a common column, the key.
+l4-definition	7.52-11.63	On the Home tab, you click Merge Queries, and you pick the key column in both tables.
+l4-definition	12.03-14.12	The join kind decides which rows you keep.
+l4-definition	14.52-17.67	The left outer join keeps every row of the first table.
+l4-definition	18.07-21.24	The inner join keeps only the rows found on both sides.
+l4-definition	21.64-25.43	And the left anti join keeps the rows of the first table that have no match.
+l4-intuition	0.00-4.09	In plain words, merging is like the X lookup function from level four.
+l4-intuition	4.49-7.38	The advisor's code looks up their name and region in another table.
+l4-intuition	7.78-10.24	But here, there is no formula to copy down.
+l4-intuition	10.64-12.29	The step replays at every refresh.
+l4-exemple-1	0.00-1.24	Here is a first example.
+l4-exemple-1	1.64-4.82	The Policies query holds ten rows, with the advisor's code.
+l4-exemple-1	5.22-6.34	You click Merge Queries.
+l4-exemple-1	6.75-9.28	At the top, you choose Policies and the Code column.
+l4-exemple-1	9.68-12.35	At the bottom, Advisors and its Code column.
+l4-exemple-1	12.75-14.27	You keep the left outer join.
+l4-exemple-1	14.67-17.64	Power Query adds a column where each row holds a small table.
+l4-exemple-1	18.04-21.67	You click the double arrow button, and you expand only Name and Region.
+l4-exemple-1	22.07-24.74	Each policy now knows its advisor and its region.
+l4-exemple-2	0.00-1.51	Let's move on to the second example.
+l4-exemple-2	1.91-4.30	You start from the merged table, and click Group By.
+l4-exemple-2	4.70-7.24	You group by region, with the sum of the premium.
+l4-exemple-2	7.64-9.42	The North brings two advisors together.
+l4-exemple-2	9.82-13.37	Awa has three policies, for four thousand one hundred euros.
+l4-exemple-2	13.77-16.58	Chloé has two, for two thousand eight hundred euros.
+l4-exemple-2	16.98-19.73	So the North makes six thousand nine hundred euros.
+l4-exemple-2	20.13-24.07	The total of the three regions gives thirteen thousand four hundred euros again.
+l4-exemple-3	0.00-1.41	Here is the third example.
+l4-exemple-3	1.81-5.28	The manager wants to know which advisors have not signed any policy.
+l4-exemple-3	5.68-9.02	This time, you merge starting from the advisors, with the policies second.
+l4-exemple-3	9.42-10.96	You choose the left anti join.
+l4-exemple-3	11.36-14.48	It keeps the advisors whose code appears in no policy.
+l4-exemple-3	14.88-18.66	A single row remains, Emma, who arrived in March and has no policy yet.
+l4-erreur	0.00-1.78	Now here is the common mistake.
+l4-erreur	2.19-5.87	In one file, the code was typed in lowercase, with a space at the end.
+l4-erreur	6.27-8.54	For Power Query, it is not the same code.
+l4-erreur	8.94-12.55	The merge finds nothing, and shows null for the name and the region.
+l4-erreur	12.95-14.62	The fix is made before the merge.
+l4-erreur	15.03-17.36	You select the Code column, then Format, and Trim.
+l4-erreur	17.76-19.41	Then you put the code in uppercase.
+l4-erreur	19.81-21.87	The policy finds Chloé and the North again.
+l4-retenir	0.00-1.16	Let's sum up this lesson.
+l4-retenir	1.56-5.71	You merge queries through a key, then remember to expand only the useful columns.
+l4-retenir	6.12-10.40	The left outer join completes a table, and the left anti join finds what is missing.
+l4-retenir	10.80-15.19	And before merging, you clean the key, removing the spaces and making the case consistent.
+
+### lecon-5
+l5-definition	0.00-1.35	Let's start with the definition.
+l5-definition	1.75-4.69	Append Queries stacks tables that have the same columns.
+l5-definition	5.09-7.68	The rows of the second table go below those of the first.
+l5-definition	8.08-11.91	Power Query matches the columns by their name, not by their position.
+l5-definition	12.31-17.20	To stack every file of a folder, you use Get Data, From Folder.
+l5-definition	17.60-21.07	A new file dropped into that folder then comes in at the next refresh.
+l5-intuition	0.00-3.80	In plain words, merging and appending do not do the same thing.
+l5-intuition	4.20-6.78	Merging adds columns on the right, as in lesson four.
+l5-intuition	7.18-11.13	Appending adds rows below, to bring the months together in a single table.
+l5-exemple-1	0.00-1.24	Here is a first example.
+l5-exemple-1	1.64-5.65	You have two queries, January with four policies, and February with three policies.
+l5-exemple-1	6.05-9.40	You click Append Queries, and choose January, then February.
+l5-exemple-1	9.80-11.37	The February rows go below.
+l5-exemple-1	11.77-19.07	The new table has seven rows, and its premiums make six thousand plus four thousand five hundred, so ten thousand five hundred euros.
+l5-exemple-2	0.00-1.51	Let's move on to the second example.
+l5-exemple-2	1.92-5.32	The monthly files are stored in a folder, Policies 2026.
+l5-exemple-2	5.72-8.94	You click Get Data, From Folder, and choose this folder.
+l5-exemple-2	9.34-11.23	Power Query lists the three files.
+l5-exemple-2	11.63-13.59	You click Combine and Transform Data.
+l5-exemple-2	13.99-17.69	The first file is used as the sample, and its steps apply to all the others.
+l5-exemple-2	18.09-21.29	The Source.Name column tells which file each row comes from.
+l5-exemple-2	21.69-25.91	You get ten rows, and thirteen thousand four hundred euros of premium.
+l5-exemple-3	0.00-3.11	Here is the third example, the one that saves the most time.
+l5-exemple-3	3.51-5.71	In early May, the April file arrives.
+l5-exemple-3	6.11-9.19	You simply drop it into the Policies 2026 folder.
+l5-exemple-3	9.59-12.28	In Excel, you click Refresh All, on the Data tab.
+l5-exemple-3	12.68-14.59	Power Query replays every step.
+l5-exemple-3	14.99-18.34	The table grows to twelve rows, with the two April policies.
+l5-exemple-3	18.74-26.49	The total is thirteen thousand four hundred, plus one thousand one hundred, plus one thousand nine hundred, so sixteen thousand four hundred euros.
+l5-erreur	0.00-1.78	Now here is the common mistake.
+l5-erreur	2.19-6.07	In the April file, someone named the column Amount instead of Premium.
+l5-erreur	6.47-10.89	Since Power Query matches columns by their name, it creates a separate Amount column.
+l5-erreur	11.29-16.78	The April policies have null in the Premium column, and the total stays at thirteen thousand four hundred euros.
+l5-erreur	17.18-18.05	The fix is simple.
+l5-erreur	18.45-22.68	You correct the header of the file, or you rename Amount to Premium in the sample query.
+l5-erreur	23.08-26.21	The total goes back up to sixteen thousand four hundred euros.
+l5-retenir	0.00-1.16	Let's sum up this lesson.
+l5-retenir	1.56-4.24	You use Append Queries to stack two tables.
+l5-retenir	4.64-8.18	For a whole folder, you choose From Folder, then Combine and Transform.
+l5-retenir	8.58-11.66	Every month, you just drop the new file, then click Refresh All.
+l5-retenir	12.06-14.36	And every file must keep the same column names.
+
+### lecon-6
+l6-definition	0.00-1.40	Let's start with the definition.
+l6-definition	1.80-4.85	A conditional column is created on the Add Column tab.
+l6-definition	5.25-7.58	You write rules of the form if, then, else.
+l6-definition	7.98-12.09	Power Query tests the rules from top to bottom, and the first true rule wins.
+l6-definition	12.49-17.32	A parameter is a named value, created with Manage Parameters, that the steps can use.
+l6-definition	17.72-23.31	Finally, a custom column computes one result per row, for example the premium multiplied by the rate.
+l6-intuition	0.00-2.75	In plain words, you write the business rules only once.
+l6-intuition	3.15-8.35	If the commission rate changes, you change it in a single place, and the whole calculation follows.
+l6-intuition	8.75-11.69	And the same rule applies to the policies of the following months.
+l6-exemple-1	0.00-1.24	Here is a first example.
+l6-exemple-1	1.64-4.05	Management sorts the policies into three bands.
+l6-exemple-1	4.45-7.03	You click Conditional Column, on the Add Column tab.
+l6-exemple-1	7.43-11.53	First rule, if the premium is greater than or equal to two thousand, then Large.
+l6-exemple-1	11.93-16.08	Second rule, if it is greater than or equal to one thousand, then Medium.
+l6-exemple-1	16.48-18.07	Otherwise, the policy is Small.
+l6-exemple-1	18.47-22.46	Policy P-302, at two thousand four hundred, is a large policy.
+l6-exemple-1	22.86-26.91	You count two large, five medium and three small, which makes the ten policies.
+l6-exemple-2	0.00-1.51	Let's move on to the second example.
+l6-exemple-2	1.91-4.52	The advisors' commission is ten percent of the premium.
+l6-exemple-2	4.92-8.08	First, you create a parameter, with Manage Parameters.
+l6-exemple-2	8.48-11.90	You call it Rate, and give it the value zero point one zero.
+l6-exemple-2	12.30-15.46	Then you add a custom column, the premium multiplied by Rate.
+l6-exemple-2	15.86-21.93	For P-301, one thousand two hundred times zero point one zero gives one hundred twenty euros.
+l6-exemple-2	22.33-25.92	In total, the commissions make one thousand three hundred forty euros.
+l6-exemple-2	26.32-32.28	If the rate goes up to twelve percent, you only change the parameter, and the total becomes one thousand six hundred eight euros.
+l6-exemple-3	0.00-1.41	Here is the third example.
+l6-exemple-3	1.81-5.93	The Summary query groups the policies by band, with their count and their commission.
+l6-exemple-3	6.33-10.00	You drop the April file into the folder, then click Refresh All.
+l6-exemple-3	10.40-17.17	P-311, at one thousand one hundred euros, and P-312, at one thousand nine hundred euros, fall into the Medium band.
+l6-exemple-3	17.57-26.30	The Medium band grows to seven policies, and its commission to six hundred sixty, plus one hundred ten, plus one hundred ninety, so nine hundred sixty euros.
+l6-erreur	0.00-1.78	Now here is the common mistake.
+l6-erreur	2.19-4.39	The Medium rule was written before the Large rule.
+l6-erreur	4.79-10.23	Policy P-302, at two thousand four hundred euros, is first tested with the Medium rule, which is true.
+l6-erreur	10.63-12.03	Power Query stops there.
+l6-erreur	12.43-17.45	The Large rule is therefore never reached, and you get zero large policies and seven medium ones.
+l6-erreur	17.85-21.49	The fix is to click the Move Up arrow, to put the strictest rule first.
+l6-retenir	0.00-1.16	Let's sum up this lesson.
+l6-retenir	1.56-5.55	In a conditional column, you write the rules from the strictest to the broadest.
+l6-retenir	5.95-9.68	You create a parameter for every value that may change, such as a rate.
+l6-retenir	10.08-12.61	A custom column computes one result per row.
+l6-retenir	13.01-16.70	And Refresh All recalculates everything, new policies included.
+
+### ouverture
+n6-01-accueil	0.00-2.35	Hello and welcome to Actu Basics!
+n6-01-accueil	2.75-6.93	In this video, you will follow all of Excel Level 6, Power Query.
+n6-01-accueil	7.33-14.20	There are six lessons, then six fully solved exercises, and finally a project, the automatic monthly report of an insurer.
+n6-02-accroche	0.00-1.43	Let's start with an exam question.
+n6-02-accroche	1.83-6.73	Every month, the sales team sends a file of policies, with the advisor's code but without their region.
+n6-02-accroche	7.13-8.77	The region sits in another workbook.
+n6-02-accroche	9.17-11.21	What is the total premium of each region?
+n6-02-accroche	11.80-16.14	And when the April file arrives, how do you redo the whole calculation without copying anything?
+n6-02-accroche	16.74-17.68	Keep your method in mind.
+n6-02-accroche	18.08-20.38	By the end of the video, you will do it in a single click.
+n6-03-programme	0.00-1.13	Here is the plan of the video.
+n6-03-programme	1.53-5.38	First, you will learn to import a file with Power Query, then to clean the data.
+n6-03-programme	5.78-12.11	Next come unpivoting, merging two queries, combining a whole folder, and finally conditional columns and parameters.
+n6-03-programme	12.51-16.62	The examples follow the policies of Actu Basics Insurance, a fictional company.
+n6-03-programme	17.02-20.14	The chapters are in the description, so go at your own pace.
+n6-04-prerequis	0.00-2.10	Before we start, a word about what you need.
+n6-04-prerequis	2.50-7.08	This level builds on the structured tables of Level 3 and on the PivotTables of Level 5.
+n6-04-prerequis	7.48-13.69	Power Query has been built into Excel since version 2016, and into Microsoft 365.
+n6-04-prerequis	14.09-18.43	On Mac, you need a recent version of Microsoft 365, with the same editor.
+

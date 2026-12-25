@@ -1,0 +1,288 @@
+1
+00:00:01,202 --> 00:00:03,288
+Tu sais changer la forme d'une table.
+
+2
+00:00:04,078 --> 00:00:08,613
+Quatrième chapitre, fusionner deux requêtes pour ajouter le conseiller et la
+
+3
+00:00:08,653 --> 00:00:10,058
+région à chaque contrat.
+
+4
+00:00:11,600 --> 00:00:13,512
+Voici d'abord la définition.
+
+5
+00:00:14,302 --> 00:00:18,916
+Fusionner des requêtes ajoute à une table des colonnes venues d'une autre table,
+
+6
+00:00:18,956 --> 00:00:21,010
+grâce à une colonne commune, la clé.
+
+7
+00:00:21,800 --> 00:00:26,162
+Dans l'onglet Accueil, on clique sur Fusionner des requêtes, et on choisit la
+
+8
+00:00:26,202 --> 00:00:28,048
+colonne clé dans les deux tables.
+
+9
+00:00:28,838 --> 00:00:31,548
+Le type de jointure dit quelles lignes on garde.
+
+10
+00:00:32,338 --> 00:00:36,466
+La jointure externe gauche garde toutes les lignes de la première table.
+
+11
+00:00:37,256 --> 00:00:41,194
+La jointure interne garde seulement les lignes trouvées des deux côtés.
+
+12
+00:00:41,984 --> 00:00:45,970
+Et la jointure anti gauche garde les lignes de la première table qui n'ont
+
+13
+00:00:46,010 --> 00:00:47,167
+aucune correspondance.
+
+14
+00:00:48,507 --> 00:00:53,244
+En clair, fusionner ressemble à la fonction RECHERCHEX du niveau quatre.
+
+15
+00:00:54,034 --> 00:00:58,425
+Le code du conseiller va chercher son nom et sa région dans une autre table.
+
+16
+00:00:59,215 --> 00:01:02,253
+Mais ici, il n'y a aucune formule à recopier.
+
+17
+00:01:03,043 --> 00:01:05,663
+L'étape se rejoue à chaque actualisation.
+
+18
+00:01:07,003 --> 00:01:08,718
+Voici un premier exemple.
+
+19
+00:01:09,508 --> 00:01:13,636
+La requête Contrats contient dix lignes, avec le code du conseiller.
+
+20
+00:01:14,426 --> 00:01:16,417
+On clique sur Fusionner des requêtes.
+
+21
+00:01:17,207 --> 00:01:20,358
+En haut, on choisit Contrats et la colonne Code.
+
+22
+00:01:21,148 --> 00:01:23,940
+En bas, Conseillers et sa colonne Code.
+
+23
+00:01:24,730 --> 00:01:26,806
+On garde la jointure externe gauche.
+
+24
+00:01:27,596 --> 00:01:32,259
+Power Query ajoute une colonne où chaque ligne contient une petite table.
+
+25
+00:01:33,049 --> 00:01:37,623
+On clique sur le bouton à double flèche, et on développe seulement Nom et Région.
+
+26
+00:01:38,413 --> 00:01:41,749
+Chaque contrat connaît maintenant son conseiller et sa région.
+
+27
+00:01:43,789 --> 00:01:45,503
+Passons au deuxième exemple.
+
+28
+00:01:46,293 --> 00:01:50,062
+On part de la table fusionnée, et on clique sur Regrouper par.
+
+29
+00:01:50,852 --> 00:01:54,094
+On regroupe par région, avec la somme de la prime.
+
+30
+00:01:54,884 --> 00:01:56,954
+Le Nord réunit deux conseillers.
+
+31
+00:01:57,744 --> 00:02:01,155
+Awa a trois contrats, pour quatre mille cent euros.
+
+32
+00:02:01,945 --> 00:02:04,919
+Chloé en a deux, pour deux mille huit cents euros.
+
+33
+00:02:05,709 --> 00:02:08,236
+Le Nord fait donc six mille neuf cents euros.
+
+34
+00:02:09,026 --> 00:02:12,702
+Le total des trois régions redonne treize mille quatre cents euros.
+
+35
+00:02:14,742 --> 00:02:16,544
+Voici le troisième exemple.
+
+36
+00:02:17,334 --> 00:02:21,458
+Le directeur veut savoir quels conseillers n'ont signé aucun contrat.
+
+37
+00:02:22,248 --> 00:02:27,073
+Cette fois, on fusionne en partant des conseillers, avec les contrats en second.
+
+38
+00:02:27,863 --> 00:02:29,852
+On choisit la jointure anti gauche.
+
+39
+00:02:30,642 --> 00:02:34,233
+Elle garde les conseillers dont le code ne se trouve dans aucun contrat.
+
+40
+00:02:35,023 --> 00:02:40,306
+Il reste une seule ligne, Emma, arrivée en mars, qui n'a pas encore de contrat.
+
+41
+00:02:42,346 --> 00:02:44,504
+Voici maintenant l'erreur fréquente.
+
+42
+00:02:45,294 --> 00:02:50,490
+Dans un fichier, le code a été saisi en minuscules, avec une espace à la fin.
+
+43
+00:02:51,280 --> 00:02:54,163
+Pour Power Query, ce n'est pas le même code.
+
+44
+00:02:54,953 --> 00:02:59,263
+La fusion ne trouve rien, et affiche null pour le nom et la région.
+
+45
+00:03:00,053 --> 00:03:02,399
+La correction se fait avant la fusion.
+
+46
+00:03:03,189 --> 00:03:07,577
+On sélectionne la colonne Code, puis Format, et Supprimer les espaces.
+
+47
+00:03:08,367 --> 00:03:10,355
+Puis on met le code en majuscules.
+
+48
+00:03:11,145 --> 00:03:13,571
+Le contrat retrouve Chloé et le Nord.
+
+49
+00:03:15,614 --> 00:03:18,928
+Voici le quatrième exercice, de type examen.
+
+50
+00:03:19,718 --> 00:03:24,598
+On fusionne ces contrats avec la table des conseillers, par le code, en jointure
+
+51
+00:03:24,638 --> 00:03:25,521
+externe gauche.
+
+52
+00:03:26,311 --> 00:03:27,863
+Complète le nom et la région.
+
+53
+00:03:28,653 --> 00:03:34,466
+Attention, le code de P-308 a été saisi en minuscules, avec une espace.
+
+54
+00:03:35,256 --> 00:03:37,326
+Que donne la fusion pour ce contrat ?
+
+55
+00:03:38,266 --> 00:03:41,509
+Et quel est le total de l'Est, une fois la clé nettoyée ?
+
+56
+00:03:42,449 --> 00:03:44,698
+Mets la vidéo en pause et cherche.
+
+57
+00:03:51,238 --> 00:03:53,235
+Voici maintenant la correction.
+
+58
+00:03:54,025 --> 00:03:57,610
+P-305 revient à Bruno, au Sud.
+
+59
+00:03:58,400 --> 00:04:01,373
+P-306 à Daniel, à l'Est.
+
+60
+00:04:02,163 --> 00:04:04,950
+P-307 à Chloé, au Nord.
+
+61
+00:04:05,740 --> 00:04:10,670
+Pour P-308, la fusion ne trouve pas le code, et affiche null.
+
+62
+00:04:11,460 --> 00:04:15,679
+On supprime donc les espaces et on met le code en majuscules avant la fusion.
+
+63
+00:04:16,469 --> 00:04:19,249
+P-308 revient alors à Daniel.
+
+64
+00:04:20,039 --> 00:04:24,289
+Le total de l'Est vaut mille cinq cents plus sept cents, soit deux mille deux
+
+65
+00:04:24,329 --> 00:04:24,958
+cents euros.
+
+66
+00:04:27,501 --> 00:04:29,932
+Retenons l'essentiel de cette leçon.
+
+67
+00:04:30,722 --> 00:04:34,956
+On fusionne des requêtes par une clé, puis on pense à développer seulement les
+
+68
+00:04:34,996 --> 00:04:35,833
+colonnes utiles.
+
+69
+00:04:36,623 --> 00:04:41,209
+La jointure externe gauche complète une table, et la jointure anti gauche trouve
+
+70
+00:04:41,249 --> 00:04:41,903
+les absents.
+
+71
+00:04:42,693 --> 00:04:48,150
+Et avant de fusionner, on nettoie la clé, en retirant les espaces et en uniformisant
+
+72
+00:04:48,190 --> 00:04:49,132
+les majuscules.
+

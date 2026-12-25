@@ -1,0 +1,296 @@
+1
+00:00:01,200 --> 00:00:04,591
+Commençons par le premier chapitre, Power Query.
+
+2
+00:00:05,381 --> 00:00:10,131
+Il importe un fichier et enregistre chaque étape, pour tout refaire en un clic.
+
+3
+00:00:11,670 --> 00:00:13,651
+Voici d'abord la définition.
+
+4
+00:00:14,441 --> 00:00:18,930
+Power Query est l'outil d'Excel qui importe des données et les prépare avant
+
+5
+00:00:18,970 --> 00:00:20,778
+de les mettre dans une feuille.
+
+6
+00:00:21,568 --> 00:00:26,349
+On l'ouvre dans l'onglet Données, avec Obtenir des données, depuis un fichier
+
+7
+00:00:26,389 --> 00:00:29,166
+texte, un classeur, un dossier ou un tableau.
+
+8
+00:00:29,956 --> 00:00:35,241
+L'éditeur Power Query montre un aperçu des données et la liste des étapes appliquées.
+
+9
+00:00:36,031 --> 00:00:38,811
+Chaque transformation devient une étape enregistrée.
+
+10
+00:00:39,601 --> 00:00:43,981
+Fermer et charger renvoie le résultat dans une feuille, et Actualiser rejoue toutes
+
+11
+00:00:44,021 --> 00:00:45,951
+les étapes sur les nouvelles données.
+
+12
+00:00:47,291 --> 00:00:50,499
+En clair, Power Query écrit une recette.
+
+13
+00:00:51,289 --> 00:00:54,341
+Chaque étape de nettoyage est une ligne de la recette.
+
+14
+00:00:55,131 --> 00:00:59,868
+Le mois suivant, les ingrédients changent, mais la recette reste la même.
+
+15
+00:01:00,658 --> 00:01:03,634
+On actualise, et Excel refait tout le travail.
+
+16
+00:01:04,974 --> 00:01:06,776
+Voici un premier exemple.
+
+17
+00:01:07,566 --> 00:01:11,722
+Le service commercial envoie chaque mois un fichier texte avec les nouveaux
+
+18
+00:01:11,762 --> 00:01:12,226
+contrats.
+
+19
+00:01:13,016 --> 00:01:17,691
+Dans l'onglet Données, on clique sur Obtenir des données, puis À partir d'un
+
+20
+00:01:17,731 --> 00:01:18,560
+fichier texte.
+
+21
+00:01:19,350 --> 00:01:24,281
+Excel affiche un aperçu, et il a reconnu le point-virgule qui sépare les colonnes.
+
+22
+00:01:25,071 --> 00:01:29,377
+On clique sur Transformer les données, et l'éditeur Power Query s'ouvre.
+
+23
+00:01:30,167 --> 00:01:35,025
+À droite, trois étapes sont déjà enregistrées, la source, les en-têtes
+
+24
+00:01:35,065 --> 00:01:36,844
+promus et le type modifié.
+
+25
+00:01:37,634 --> 00:01:42,279
+On clique sur Fermer et charger, et les quatre contrats arrivent dans un tableau.
+
+26
+00:01:43,069 --> 00:01:46,932
+Le contrôle donne six mille euros de primes, comme dans le fichier.
+
+27
+00:01:48,972 --> 00:01:51,044
+Passons au deuxième exemple.
+
+28
+00:01:51,834 --> 00:01:56,941
+La table des conseillers est déjà dans le classeur, sous forme de tableau structuré.
+
+29
+00:01:57,731 --> 00:02:02,419
+On clique dedans, puis dans l'onglet Données, sur À partir d'un tableau ou
+
+30
+00:02:02,459 --> 00:02:03,186
+d'une plage.
+
+31
+00:02:03,976 --> 00:02:07,183
+L'éditeur s'ouvre avec une requête nommée Conseillers.
+
+32
+00:02:07,973 --> 00:02:10,320
+Ici, on n'a rien à transformer.
+
+33
+00:02:11,110 --> 00:02:14,882
+On choisit Fermer et charger dans, puis Connexion uniquement.
+
+34
+00:02:15,672 --> 00:02:19,264
+La requête est prête, sans créer de copie dans une feuille.
+
+35
+00:02:20,054 --> 00:02:21,956
+Elle servira à la leçon quatre.
+
+36
+00:02:23,996 --> 00:02:28,215
+Voici le troisième exemple, pour comprendre les étapes appliquées.
+
+37
+00:02:29,005 --> 00:02:31,521
+On clique sur la première étape, Source.
+
+38
+00:02:32,311 --> 00:02:35,091
+Power Query montre le fichier brut.
+
+39
+00:02:35,881 --> 00:02:40,259
+Les colonnes s'appellent Column1 à Column5, et les vrais titres sont sur la
+
+40
+00:02:40,299 --> 00:02:41,791
+première ligne de données.
+
+41
+00:02:42,581 --> 00:02:45,718
+On clique sur l'étape suivante, En-têtes promus.
+
+42
+00:02:46,508 --> 00:02:48,760
+La première ligne devient l'en-tête.
+
+43
+00:02:49,550 --> 00:02:52,864
+Puis l'étape suivante change le type des colonnes.
+
+44
+00:02:53,654 --> 00:02:57,152
+La date devient une vraie date, et la prime un nombre.
+
+45
+00:02:57,942 --> 00:03:02,595
+À chaque actualisation, Power Query rejoue ces étapes dans le même ordre.
+
+46
+00:03:04,635 --> 00:03:06,891
+Voici maintenant l'erreur fréquente.
+
+47
+00:03:07,681 --> 00:03:12,312
+Cette fois, le fichier commence par une ligne de titre, Export du trente et un
+
+48
+00:03:12,352 --> 00:03:12,791
+janvier.
+
+49
+00:03:13,581 --> 00:03:17,501
+Power Query prend cette ligne pour l'en-tête, et les vrais titres se
+
+50
+00:03:17,541 --> 00:03:19,131
+retrouvent dans les données.
+
+51
+00:03:19,921 --> 00:03:23,250
+Si on charge tel quel, la colonne Prime n'existe pas.
+
+52
+00:03:24,040 --> 00:03:26,128
+La correction se fait dans l'éditeur.
+
+53
+00:03:26,918 --> 00:03:30,485
+On choisit Supprimer les lignes du haut, avec une seule ligne.
+
+54
+00:03:31,275 --> 00:03:34,857
+Puis on clique sur Utiliser la première ligne pour les en-têtes.
+
+55
+00:03:35,647 --> 00:03:37,522
+Les colonnes retrouvent leurs noms.
+
+56
+00:03:39,560 --> 00:03:41,810
+Commençons par le premier exercice.
+
+57
+00:03:42,600 --> 00:03:47,171
+On importe le fichier de février, et Power Query affiche cet aperçu.
+
+58
+00:03:47,961 --> 00:03:52,681
+Quelles trois étapes faut-il appliquer, et dans quel ordre, pour obtenir un tableau
+
+59
+00:03:52,721 --> 00:03:53,140
+propre ?
+
+60
+00:03:54,080 --> 00:03:55,894
+Et quel est le total des primes ?
+
+61
+00:03:56,834 --> 00:03:59,083
+Mets la vidéo en pause et cherche.
+
+62
+00:04:05,623 --> 00:04:07,620
+Voici maintenant la correction.
+
+63
+00:04:08,410 --> 00:04:12,709
+D'abord, on supprime une ligne du haut, celle du titre de l'export.
+
+64
+00:04:13,499 --> 00:04:16,819
+Ensuite, on utilise la première ligne pour les en-têtes.
+
+65
+00:04:17,609 --> 00:04:20,646
+Enfin, on change le type de la prime en nombre.
+
+66
+00:04:21,436 --> 00:04:26,108
+Le total vaut mille plus mille cinq cents plus deux mille, soit quatre mille cinq
+
+67
+00:04:26,148 --> 00:04:28,318
+cents euros, comme le mois de février.
+
+68
+00:04:30,862 --> 00:04:33,122
+Retenons l'essentiel de cette leçon.
+
+69
+00:04:33,912 --> 00:04:38,182
+On importe un fichier avec Obtenir des données, puis on clique sur Transformer
+
+70
+00:04:38,222 --> 00:04:38,845
+les données.
+
+71
+00:04:39,635 --> 00:04:43,858
+Chaque action devient une étape appliquée, qu'on peut revoir en cliquant dessus.
+
+72
+00:04:44,648 --> 00:04:49,146
+On termine par Fermer et charger, ou par Connexion uniquement pour une table
+
+73
+00:04:49,186 --> 00:04:49,743
+d'appoint.
+
+74
+00:04:50,533 --> 00:04:53,942
+Et avant de charger, on vérifie toujours les en-têtes.
+

@@ -1,0 +1,268 @@
+1
+00:00:01,200 --> 00:00:03,876
+Let's begin with the first chapter, Power Query.
+
+2
+00:00:04,666 --> 00:00:09,156
+It imports a file and records every step, so you can redo everything in one click.
+
+3
+00:00:10,700 --> 00:00:12,013
+Let's start with the definition.
+
+4
+00:00:12,803 --> 00:00:16,914
+Power Query is the Excel tool that imports data and prepares it before putting it on
+
+5
+00:00:16,954 --> 00:00:17,507
+a worksheet.
+
+6
+00:00:18,297 --> 00:00:22,186
+You open it from the Data tab, with Get Data, from a text file, a workbook, a
+
+7
+00:00:22,226 --> 00:00:23,104
+folder or a table.
+
+8
+00:00:23,894 --> 00:00:27,596
+The Power Query Editor shows a preview of the data and the list of applied steps.
+
+9
+00:00:28,386 --> 00:00:30,609
+Every transformation becomes a recorded step.
+
+10
+00:00:31,399 --> 00:00:35,671
+Close and Load sends the result to a worksheet, and Refresh replays every step
+
+11
+00:00:35,711 --> 00:00:36,555
+on the new data.
+
+12
+00:00:37,895 --> 00:00:40,515
+In plain words, Power Query writes a recipe.
+
+13
+00:00:41,305 --> 00:00:43,591
+Each cleaning step is one line of the recipe.
+
+14
+00:00:44,381 --> 00:00:47,706
+The next month, the ingredients change, but the recipe stays the same.
+
+15
+00:00:48,496 --> 00:00:50,930
+You refresh, and Excel does all the work again.
+
+16
+00:00:52,270 --> 00:00:53,474
+Here is a first example.
+
+17
+00:00:54,264 --> 00:00:57,283
+Every month, the sales team sends a text file with the new policies.
+
+18
+00:00:58,073 --> 00:01:01,147
+On the Data tab, you click Get Data, then From Text.
+
+19
+00:01:01,937 --> 00:01:05,911
+Excel shows a preview, and it has recognized the semicolon that separates
+
+20
+00:01:05,951 --> 00:01:06,571
+the columns.
+
+21
+00:01:07,361 --> 00:01:10,430
+You click Transform Data, and the Power Query Editor opens.
+
+22
+00:01:11,220 --> 00:01:15,385
+On the right, three steps are already recorded, the source, the promoted headers
+
+23
+00:01:15,425 --> 00:01:16,489
+and the changed type.
+
+24
+00:01:17,279 --> 00:01:20,400
+You click Close and Load, and the four policies arrive in a table.
+
+25
+00:01:21,190 --> 00:01:24,505
+The check gives six thousand euros of premium, as in the file.
+
+26
+00:01:26,545 --> 00:01:28,020
+Let's move on to the second example.
+
+27
+00:01:28,810 --> 00:01:32,372
+The advisors table is already in the workbook, as a structured table.
+
+28
+00:01:33,162 --> 00:01:37,088
+You click inside it, then on the Data tab, From Table or Range.
+
+29
+00:01:37,878 --> 00:01:40,345
+The editor opens with a query named Advisors.
+
+30
+00:01:41,135 --> 00:01:43,255
+Here, there is nothing to transform.
+
+31
+00:01:44,045 --> 00:01:47,346
+You choose Close and Load To, then Only Create Connection.
+
+32
+00:01:48,136 --> 00:01:50,934
+The query is ready, without making a copy on a worksheet.
+
+33
+00:01:51,724 --> 00:01:53,271
+It will be used in lesson four.
+
+34
+00:01:55,311 --> 00:01:58,325
+Here is the third example, to understand the applied steps.
+
+35
+00:01:59,115 --> 00:02:00,767
+You click the first step, Source.
+
+36
+00:02:01,557 --> 00:02:03,195
+Power Query shows the raw file.
+
+37
+00:02:03,985 --> 00:02:08,277
+The columns are called Column1 to Column5, and the real titles sit on the first row
+
+38
+00:02:08,317 --> 00:02:08,694
+of data.
+
+39
+00:02:09,484 --> 00:02:11,622
+You click the next step, Promoted Headers.
+
+40
+00:02:12,412 --> 00:02:13,682
+The first row becomes the header.
+
+41
+00:02:14,472 --> 00:02:16,836
+Then the next step changes the type of the columns.
+
+42
+00:02:17,626 --> 00:02:20,834
+The date becomes a real date, and the premium a number.
+
+43
+00:02:21,624 --> 00:02:25,286
+At every refresh, Power Query replays these steps in the same order.
+
+44
+00:02:27,326 --> 00:02:29,071
+Now here is the common mistake.
+
+45
+00:02:29,861 --> 00:02:34,420
+This time, the file starts with a title row, Export of January thirty first.
+
+46
+00:02:35,210 --> 00:02:39,072
+Power Query takes this row as the header, and the real titles end up in the data.
+
+47
+00:02:39,862 --> 00:02:43,159
+If you load it as it is, the Premium column does not exist.
+
+48
+00:02:43,949 --> 00:02:45,210
+The fix is made in the editor.
+
+49
+00:02:46,000 --> 00:02:48,874
+You choose Remove Top Rows, with a single row.
+
+50
+00:02:49,664 --> 00:02:51,856
+Then you click Use First Row as Headers.
+
+51
+00:02:52,646 --> 00:02:54,127
+The columns get their names back.
+
+52
+00:02:56,168 --> 00:02:57,706
+Let's start with the first exercise.
+
+53
+00:02:58,496 --> 00:03:02,009
+You import the February file, and Power Query shows this preview.
+
+54
+00:03:02,799 --> 00:03:06,582
+Which three steps must you apply, and in which order, to get a clean table?
+
+55
+00:03:07,522 --> 00:03:09,009
+And what is the total premium?
+
+56
+00:03:09,949 --> 00:03:11,498
+Pause the video and work it out.
+
+57
+00:03:18,038 --> 00:03:19,044
+Here is the solution.
+
+58
+00:03:19,834 --> 00:03:22,923
+First, you remove one top row, the title of the export.
+
+59
+00:03:23,713 --> 00:03:26,421
+Next, you use the first row as headers.
+
+60
+00:03:27,211 --> 00:03:30,097
+Finally, you change the type of the premium to a number.
+
+61
+00:03:30,887 --> 00:03:34,615
+The total is one thousand plus one thousand five hundred plus two thousand,
+
+62
+00:03:34,655 --> 00:03:37,931
+so four thousand five hundred euros, as for the month of February.
+
+63
+00:03:40,467 --> 00:03:41,586
+Let's sum up this lesson.
+
+64
+00:03:42,376 --> 00:03:46,145
+You import a file with Get Data, then you click Transform Data.
+
+65
+00:03:46,935 --> 00:03:50,504
+Every action becomes an applied step, which you can review by clicking it.
+
+66
+00:03:51,294 --> 00:03:55,339
+You finish with Close and Load, or with Only Create Connection for a lookup table.
+
+67
+00:03:56,129 --> 00:03:58,565
+And before loading, you always check the headers.
+

@@ -1,0 +1,284 @@
+1
+00:00:01,199 --> 00:00:02,877
+You can change the shape of a table.
+
+2
+00:00:03,667 --> 00:00:07,978
+The fourth chapter is about merging two queries, to add the advisor and the region
+
+3
+00:00:08,018 --> 00:00:08,827
+to every policy.
+
+4
+00:00:10,370 --> 00:00:11,728
+Let's start with the definition.
+
+5
+00:00:12,518 --> 00:00:16,601
+Merge Queries adds to a table some columns coming from another table, through a
+
+6
+00:00:16,641 --> 00:00:17,802
+common column, the key.
+
+7
+00:00:18,592 --> 00:00:22,321
+On the Home tab, you click Merge Queries, and you pick the key column in both
+
+8
+00:00:22,361 --> 00:00:22,664
+tables.
+
+9
+00:00:23,454 --> 00:00:25,498
+The join kind decides which rows you keep.
+
+10
+00:00:26,288 --> 00:00:29,404
+The left outer join keeps every row of the first table.
+
+11
+00:00:30,194 --> 00:00:33,317
+The inner join keeps only the rows found on both sides.
+
+12
+00:00:34,107 --> 00:00:37,861
+And the left anti join keeps the rows of the first table that have no match.
+
+13
+00:00:39,201 --> 00:00:43,249
+In plain words, merging is like the XLOOKUP function from level four.
+
+14
+00:00:44,039 --> 00:00:46,895
+The advisor's code looks up their name and region in another table.
+
+15
+00:00:47,685 --> 00:00:50,106
+But here, there is no formula to copy down.
+
+16
+00:00:50,896 --> 00:00:52,506
+The step replays at every refresh.
+
+17
+00:00:53,846 --> 00:00:55,050
+Here is a first example.
+
+18
+00:00:55,840 --> 00:00:58,977
+The Policies query holds ten rows, with the advisor's code.
+
+19
+00:00:59,767 --> 00:01:00,851
+You click Merge Queries.
+
+20
+00:01:01,641 --> 00:01:04,137
+At the top, you choose Policies and the Code column.
+
+21
+00:01:04,927 --> 00:01:07,553
+At the bottom, Advisors and its Code column.
+
+22
+00:01:08,343 --> 00:01:09,823
+You keep the left outer join.
+
+23
+00:01:10,613 --> 00:01:13,547
+Power Query adds a column where each row holds a small table.
+
+24
+00:01:14,337 --> 00:01:17,929
+You click the double arrow button, and you expand only Name and Region.
+
+25
+00:01:18,719 --> 00:01:21,349
+Each policy now knows its advisor and its region.
+
+26
+00:01:23,389 --> 00:01:24,862
+Let's move on to the second example.
+
+27
+00:01:25,652 --> 00:01:27,996
+You start from the merged table, and click Group By.
+
+28
+00:01:28,786 --> 00:01:31,292
+You group by region, with the sum of the premium.
+
+29
+00:01:32,082 --> 00:01:33,816
+The North brings two advisors together.
+
+30
+00:01:34,606 --> 00:01:38,114
+Awa has three policies, for four thousand one hundred euros.
+
+31
+00:01:38,904 --> 00:01:41,680
+Chloé has two, for two thousand eight hundred euros.
+
+32
+00:01:42,470 --> 00:01:45,182
+So the North makes six thousand nine hundred euros.
+
+33
+00:01:45,972 --> 00:01:49,568
+The total of the three regions gives thirteen thousand four hundred euros
+
+34
+00:01:49,608 --> 00:01:49,867
+again.
+
+35
+00:01:51,907 --> 00:01:53,275
+Here is the third example.
+
+36
+00:01:54,065 --> 00:01:57,496
+The manager wants to know which advisors have not signed any policy.
+
+37
+00:01:58,286 --> 00:02:01,588
+This time, you merge starting from the advisors, with the policies second.
+
+38
+00:02:02,378 --> 00:02:03,880
+You choose the left anti join.
+
+39
+00:02:04,670 --> 00:02:07,746
+It keeps the advisors whose code appears in no policy.
+
+40
+00:02:08,536 --> 00:02:12,279
+A single row remains, Emma, who arrived in March and has no policy yet.
+
+41
+00:02:14,319 --> 00:02:16,064
+Now here is the common mistake.
+
+42
+00:02:16,854 --> 00:02:20,498
+In one file, the code was typed in lowercase, with a space at the end.
+
+43
+00:02:21,288 --> 00:02:23,521
+For Power Query, it is not the same code.
+
+44
+00:02:24,311 --> 00:02:27,877
+The merge finds nothing, and shows null for the name and the region.
+
+45
+00:02:28,667 --> 00:02:30,302
+The fix is made before the merge.
+
+46
+00:02:31,092 --> 00:02:33,389
+You select the Code column, then Format, and Trim.
+
+47
+00:02:34,179 --> 00:02:35,789
+Then you put the code in uppercase.
+
+48
+00:02:36,579 --> 00:02:38,595
+The policy finds Chloé and the North again.
+
+49
+00:02:40,642 --> 00:02:43,003
+Here is the fourth exercise, exam style.
+
+50
+00:02:43,793 --> 00:02:48,231
+You merge these policies with the advisors table, through the code, with a left outer
+
+51
+00:02:48,271 --> 00:02:48,494
+join.
+
+52
+00:02:49,284 --> 00:02:50,612
+Fill in the name and the region.
+
+53
+00:02:51,402 --> 00:02:54,813
+Be careful, the code of P-308 was typed in lowercase, with a space.
+
+54
+00:02:55,603 --> 00:02:57,349
+What does the merge give for this policy?
+
+55
+00:02:58,289 --> 00:03:00,600
+And what is the East total, once the key is clean?
+
+56
+00:03:01,540 --> 00:03:03,089
+Pause the video and work it out.
+
+57
+00:03:09,629 --> 00:03:10,635
+Here is the solution.
+
+58
+00:03:11,425 --> 00:03:13,755
+P-305 goes to Bruno, in the South.
+
+59
+00:03:14,545 --> 00:03:16,539
+P-306 to Daniel, in the East.
+
+60
+00:03:17,329 --> 00:03:19,631
+P-307 to Chloé, in the North.
+
+61
+00:03:20,421 --> 00:03:23,722
+For P-308, the merge does not find the code, and shows null.
+
+62
+00:03:24,512 --> 00:03:27,931
+So you trim the spaces and put the code in uppercase before the merge.
+
+63
+00:03:28,721 --> 00:03:30,092
+P-308 then goes to Daniel.
+
+64
+00:03:30,882 --> 00:03:34,947
+The East total is one thousand five hundred plus seven hundred, so two
+
+65
+00:03:34,987 --> 00:03:36,531
+thousand two hundred euros.
+
+66
+00:03:39,065 --> 00:03:40,184
+Let's sum up this lesson.
+
+67
+00:03:40,974 --> 00:03:44,674
+You merge queries through a key, then remember to expand only the useful
+
+68
+00:03:44,714 --> 00:03:45,090
+columns.
+
+69
+00:03:45,880 --> 00:03:50,129
+The left outer join completes a table, and the left anti join finds what is missing.
+
+70
+00:03:50,919 --> 00:03:54,719
+And before merging, you clean the key, removing the spaces and making the case
+
+71
+00:03:54,759 --> 00:03:55,261
+consistent.
+

@@ -1,0 +1,280 @@
+1
+00:00:01,203 --> 00:00:02,171
+The columns are clean.
+
+2
+00:00:02,961 --> 00:00:06,991
+The third chapter is about unpivoting a wide table into a long one, and going back
+
+3
+00:00:07,031 --> 00:00:07,289
+again.
+
+4
+00:00:08,830 --> 00:00:10,188
+Let's start with the definition.
+
+5
+00:00:10,978 --> 00:00:15,095
+A table is in long format when each row holds a single observation, and each
+
+6
+00:00:15,135 --> 00:00:16,463
+column a single variable.
+
+7
+00:00:17,253 --> 00:00:19,354
+Unpivoting turns columns into rows.
+
+8
+00:00:20,144 --> 00:00:24,030
+The headers Jan, Feb and Mar become the values of a new column, the month.
+
+9
+00:00:24,820 --> 00:00:25,955
+Pivoting does the opposite.
+
+10
+00:00:26,745 --> 00:00:31,517
+The values of a column become headers, and Power Query aggregates them, for example
+
+11
+00:00:31,557 --> 00:00:32,155
+with a sum.
+
+12
+00:00:32,945 --> 00:00:35,961
+Be careful, when you unpivot, blank cells produce no row.
+
+13
+00:00:37,301 --> 00:00:40,889
+In plain words, a month is a value, like North or Auto.
+
+14
+00:00:41,679 --> 00:00:45,731
+If each month has its own column, each new month would add a column, and you would
+
+15
+00:00:45,771 --> 00:00:47,178
+have to change every formula.
+
+16
+00:00:47,968 --> 00:00:52,324
+In long format, a new month only adds rows, and the PivotTable picks them up on
+
+17
+00:00:52,364 --> 00:00:52,769
+its own.
+
+18
+00:00:54,109 --> 00:00:55,313
+Here is a first example.
+
+19
+00:00:56,103 --> 00:00:59,834
+The finance team sends the premiums by region, with one month per column.
+
+20
+00:01:00,624 --> 00:01:04,924
+You select the Region column, then, with a right click, you choose Unpivot Other
+
+21
+00:01:04,964 --> 00:01:05,358
+Columns.
+
+22
+00:01:06,148 --> 00:01:09,636
+Power Query creates two columns, Attribute and Value.
+
+23
+00:01:10,426 --> 00:01:12,374
+You rename them Month and Premium.
+
+24
+00:01:13,164 --> 00:01:14,278
+You get eight rows.
+
+25
+00:01:15,068 --> 00:01:18,913
+Three regions times three months make nine, minus the blank cell of the East in
+
+26
+00:01:18,953 --> 00:01:19,306
+January.
+
+27
+00:01:21,346 --> 00:01:23,948
+Let's move on to the second example, the other way round.
+
+28
+00:01:24,738 --> 00:01:29,042
+The table holds the ten policies, with the product, the month and the premium.
+
+29
+00:01:29,832 --> 00:01:32,545
+You select the Month column, then click Pivot Column.
+
+30
+00:01:33,335 --> 00:01:37,072
+You choose Premium for the values, and the sum for the aggregation.
+
+31
+00:01:37,862 --> 00:01:39,818
+Three rows remain, one per product.
+
+32
+00:01:40,608 --> 00:01:44,632
+In February, Auto gives one thousand plus one thousand five hundred, so two thousand
+
+33
+00:01:44,672 --> 00:01:45,261
+five hundred.
+
+34
+00:01:46,051 --> 00:01:49,575
+A cell stays blank when there is no policy, for example Health in March.
+
+35
+00:01:51,615 --> 00:01:52,983
+Here is the third example.
+
+36
+00:01:53,773 --> 00:01:57,828
+Once the table is in long format, you can summarize it directly in Power Query.
+
+37
+00:01:58,618 --> 00:02:00,405
+You click Group By, on the Home tab.
+
+38
+00:02:01,195 --> 00:02:03,701
+You group by region, with the sum of the premium.
+
+39
+00:02:04,491 --> 00:02:07,797
+For the North, you add three thousand six hundred, two thousand and one thousand
+
+40
+00:02:07,837 --> 00:02:09,638
+three hundred, so six thousand nine hundred.
+
+41
+00:02:10,428 --> 00:02:13,912
+The South makes four thousand three hundred, and the East two thousand two
+
+42
+00:02:13,952 --> 00:02:14,293
+hundred.
+
+43
+00:02:15,083 --> 00:02:19,153
+The total is thirteen thousand four hundred euros, like the ten policies.
+
+44
+00:02:21,193 --> 00:02:22,938
+Now here is the common mistake.
+
+45
+00:02:23,728 --> 00:02:26,426
+You selected the three months, then clicked Unpivot Columns.
+
+46
+00:02:27,216 --> 00:02:30,461
+The step has kept the names Jan, Feb and Mar.
+
+47
+00:02:31,251 --> 00:02:34,020
+In April, the finance team adds an Apr column.
+
+48
+00:02:34,810 --> 00:02:38,646
+After the refresh, Apr stays a separate column, repeated on every row.
+
+49
+00:02:39,436 --> 00:02:41,830
+The April premiums are missing from the Premium column.
+
+50
+00:02:42,620 --> 00:02:46,727
+The fix is to select the Region column, then Unpivot Other Columns.
+
+51
+00:02:47,517 --> 00:02:49,506
+Every new month then becomes rows.
+
+52
+00:02:51,546 --> 00:02:53,006
+Here is the third exercise.
+
+53
+00:02:53,796 --> 00:02:57,565
+You unpivot this table, by selecting Product then Unpivot Other Columns.
+
+54
+00:02:58,355 --> 00:02:59,581
+How many rows do you get?
+
+55
+00:03:00,521 --> 00:03:02,931
+Then you group by month, with the sum of the premiums.
+
+56
+00:03:03,721 --> 00:03:04,759
+What are the three sums?
+
+57
+00:03:05,699 --> 00:03:07,248
+Pause the video and work it out.
+
+58
+00:03:13,788 --> 00:03:14,794
+Here is the solution.
+
+59
+00:03:15,584 --> 00:03:19,587
+Three products times three months give nine cells, but the two blank cells
+
+60
+00:03:19,627 --> 00:03:20,406
+produce no row.
+
+61
+00:03:21,196 --> 00:03:22,670
+So you get seven rows.
+
+62
+00:03:23,460 --> 00:03:27,554
+Grouping by month, January makes one thousand two hundred plus four thousand
+
+63
+00:03:27,594 --> 00:03:29,512
+plus eight hundred, so six thousand.
+
+64
+00:03:30,302 --> 00:03:34,084
+February makes four thousand five hundred, and March two thousand nine hundred.
+
+65
+00:03:34,874 --> 00:03:37,672
+In total, thirteen thousand four hundred euros.
+
+66
+00:03:40,206 --> 00:03:41,325
+Let's sum up this lesson.
+
+67
+00:03:42,115 --> 00:03:45,492
+You select the fixed columns, then choose Unpivot Other Columns.
+
+68
+00:03:46,282 --> 00:03:48,691
+Remember to rename Attribute and Value afterwards.
+
+69
+00:03:49,481 --> 00:03:53,559
+To go back to a wide table, you use Pivot Column, with an aggregation.
+
+70
+00:03:54,349 --> 00:03:57,024
+And to summarize a long table, you use Group By.
+

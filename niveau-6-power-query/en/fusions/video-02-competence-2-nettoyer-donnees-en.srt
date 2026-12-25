@@ -1,0 +1,244 @@
+1
+00:00:01,196 --> 00:00:02,279
+You can import a file.
+
+2
+00:00:03,069 --> 00:00:06,921
+The second chapter is about cleaning the data, so that every column is usable in
+
+3
+00:00:06,961 --> 00:00:07,553
+calculations.
+
+4
+00:00:09,090 --> 00:00:10,448
+Let's start with the definition.
+
+5
+00:00:11,238 --> 00:00:14,493
+Cleaning data means making every column usable for calculations.
+
+6
+00:00:15,283 --> 00:00:19,127
+A column must hold a single piece of information, otherwise you cut it with
+
+7
+00:00:19,167 --> 00:00:19,800
+Split Column.
+
+8
+00:00:20,590 --> 00:00:23,686
+The table must contain no blank rows and no duplicates.
+
+9
+00:00:24,476 --> 00:00:28,886
+Text must be written the same way, thanks to Replace Values and the format tools.
+
+10
+00:00:29,676 --> 00:00:34,150
+Finally, each column gets a single data type, for example text, whole number or
+
+11
+00:00:34,190 --> 00:00:34,436
+date.
+
+12
+00:00:35,776 --> 00:00:38,899
+In plain words, it is like sorting the laundry before the machine.
+
+13
+00:00:39,689 --> 00:00:42,094
+You separate what is mixed, and you remove what is doubled.
+
+14
+00:00:42,884 --> 00:00:46,291
+The difference is that Power Query remembers the sorting, and does it again
+
+15
+00:00:46,331 --> 00:00:47,302
+on its own next month.
+
+16
+00:00:48,642 --> 00:00:51,400
+Here is a first example, with the raw February export.
+
+17
+00:00:52,190 --> 00:00:56,717
+The Code-Product column mixes two pieces of information, the advisor's code and the
+
+18
+00:00:56,757 --> 00:00:58,423
+product, separated by a hyphen.
+
+19
+00:00:59,213 --> 00:01:03,041
+You select the column, then click Split Column, by delimiter, with the hyphen.
+
+20
+00:01:03,831 --> 00:01:05,578
+Power Query creates two columns.
+
+21
+00:01:06,368 --> 00:01:09,156
+You rename them Code and Product, by double clicking their title.
+
+22
+00:01:09,946 --> 00:01:12,346
+Each column now holds a single piece of information.
+
+23
+00:01:14,386 --> 00:01:15,859
+Let's move on to the second example.
+
+24
+00:01:16,649 --> 00:01:20,334
+The table has a blank row, and policy P-306 appears twice.
+
+25
+00:01:21,124 --> 00:01:23,792
+You click Remove Rows, then Remove Blank Rows.
+
+26
+00:01:24,582 --> 00:01:28,242
+Next, you select the Policy column, and choose Remove Duplicates.
+
+27
+00:01:29,032 --> 00:01:31,546
+Power Query keeps the first row of each policy.
+
+28
+00:01:32,336 --> 00:01:38,304
+Three policies remain, P-305, P-306 and P-307, as in the real February file.
+
+29
+00:01:40,344 --> 00:01:41,712
+Here is the third example.
+
+30
+00:01:42,502 --> 00:01:46,198
+The products are written in capitals, and Health has been typed with a missing
+
+31
+00:01:46,238 --> 00:01:46,533
+letter.
+
+32
+00:01:47,323 --> 00:01:50,212
+The PivotTable would therefore count two different products for the same health
+
+33
+00:01:50,252 --> 00:01:50,434
+cover.
+
+34
+00:01:51,224 --> 00:01:54,392
+You select the Product column, then Format, and Capitalize Each Word.
+
+35
+00:01:55,182 --> 00:01:59,126
+Next, you click Replace Values, and you replace Helth with Health.
+
+36
+00:01:59,916 --> 00:02:02,782
+The products now carry the same names as in the other tables.
+
+37
+00:02:04,822 --> 00:02:06,567
+Now here is the common mistake.
+
+38
+00:02:07,357 --> 00:02:10,703
+The premium is text, with the euro sign and a thousands comma.
+
+39
+00:02:11,493 --> 00:02:15,532
+If you apply the whole number type right away, every cell shows Error.
+
+40
+00:02:16,322 --> 00:02:19,057
+Power Query cannot read the euro sign inside a number.
+
+41
+00:02:19,847 --> 00:02:21,731
+The fix is to clean the text first.
+
+42
+00:02:22,521 --> 00:02:26,195
+You replace the euro sign with nothing, then the comma with nothing.
+
+43
+00:02:26,985 --> 00:02:31,090
+Only then do you apply the whole number type, and the sum gives four thousand five
+
+44
+00:02:31,130 --> 00:02:31,798
+hundred euros.
+
+45
+00:02:33,841 --> 00:02:37,144
+Let's move on to the second exercise, with the raw March export.
+
+46
+00:02:37,934 --> 00:02:41,461
+Which transformations do you need to get a clean and usable table?
+
+47
+00:02:42,401 --> 00:02:45,001
+How many rows will remain, and what will the total premium be?
+
+48
+00:02:45,941 --> 00:02:47,490
+Pause the video and work it out.
+
+49
+00:02:54,030 --> 00:02:55,036
+Here is the solution.
+
+50
+00:02:55,826 --> 00:02:59,693
+You split the Code-Product column at the hyphen, then capitalize each word of the
+
+51
+00:02:59,733 --> 00:03:00,127
+products.
+
+52
+00:03:00,917 --> 00:03:04,166
+You remove the blank row, then the duplicate of P-309.
+
+53
+00:03:04,956 --> 00:03:08,832
+You replace the euro sign and the comma with nothing, and apply the whole number
+
+54
+00:03:08,872 --> 00:03:09,077
+type.
+
+55
+00:03:09,867 --> 00:03:14,366
+Three rows remain, for seven hundred plus one thousand three hundred plus nine
+
+56
+00:03:14,406 --> 00:03:16,926
+hundred, so two thousand nine hundred euros.
+
+57
+00:03:19,468 --> 00:03:20,587
+Let's sum up this lesson.
+
+58
+00:03:21,377 --> 00:03:23,462
+You cut a mixed column with Split Column.
+
+59
+00:03:24,252 --> 00:03:26,568
+You remove blank rows, then duplicates.
+
+60
+00:03:27,358 --> 00:03:30,684
+You make the text consistent with the format tools and Replace Values.
+
+61
+00:03:31,474 --> 00:03:34,624
+And you always clean the text before changing the type of a column.
+

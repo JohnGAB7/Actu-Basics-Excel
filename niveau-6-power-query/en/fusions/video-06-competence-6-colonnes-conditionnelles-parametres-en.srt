@@ -1,0 +1,272 @@
+1
+00:00:01,198 --> 00:00:03,498
+Here is the last chapter before the exercises.
+
+2
+00:00:04,288 --> 00:00:08,582
+Conditional columns and parameters let you write rules that recalculate on their own.
+
+3
+00:00:10,120 --> 00:00:11,478
+Let's start with the definition.
+
+4
+00:00:12,268 --> 00:00:15,281
+A conditional column is created on the Add Column tab.
+
+5
+00:00:16,071 --> 00:00:18,363
+You write rules of the form if, then, else.
+
+6
+00:00:19,153 --> 00:00:23,218
+Power Query tests the rules from top to bottom, and the first true rule wins.
+
+7
+00:00:24,008 --> 00:00:28,806
+A parameter is a named value, created with Manage Parameters, that the steps can use.
+
+8
+00:00:29,596 --> 00:00:33,854
+Finally, a custom column computes one result per row, for example the premium
+
+9
+00:00:33,894 --> 00:00:35,138
+multiplied by the rate.
+
+10
+00:00:36,478 --> 00:00:39,188
+In plain words, you write the business rules only once.
+
+11
+00:00:39,978 --> 00:00:44,074
+If the commission rate changes, you change it in a single place, and the whole
+
+12
+00:00:44,114 --> 00:00:45,135
+calculation follows.
+
+13
+00:00:45,925 --> 00:00:48,831
+And the same rule applies to the policies of the following months.
+
+14
+00:00:50,171 --> 00:00:51,375
+Here is a first example.
+
+15
+00:00:52,165 --> 00:00:54,533
+Management sorts the policies into three bands.
+
+16
+00:00:55,323 --> 00:00:57,857
+You click Conditional Column, on the Add Column tab.
+
+17
+00:00:58,647 --> 00:01:02,710
+First rule, if the premium is greater than or equal to two thousand, then Large.
+
+18
+00:01:03,500 --> 00:01:07,611
+Second rule, if it is greater than or equal to one thousand, then Medium.
+
+19
+00:01:08,401 --> 00:01:09,948
+Otherwise, the policy is Small.
+
+20
+00:01:10,738 --> 00:01:14,691
+Policy P-302, at two thousand four hundred, is a large policy.
+
+21
+00:01:15,481 --> 00:01:19,495
+You count two large, five medium and three small, which makes the ten policies.
+
+22
+00:01:21,535 --> 00:01:23,008
+Let's move on to the second example.
+
+23
+00:01:23,798 --> 00:01:26,361
+The advisors' commission is ten percent of the premium.
+
+24
+00:01:27,151 --> 00:01:30,276
+First, you create a parameter, with Manage Parameters.
+
+25
+00:01:31,066 --> 00:01:34,449
+You call it Rate, and give it the value zero point one zero.
+
+26
+00:01:35,239 --> 00:01:38,356
+Then you add a custom column, the premium multiplied by Rate.
+
+27
+00:01:39,146 --> 00:01:44,319
+For P-301, one thousand two hundred times zero point one zero gives one hundred
+
+28
+00:01:44,359 --> 00:01:45,177
+twenty euros.
+
+29
+00:01:45,967 --> 00:01:49,511
+In total, the commissions make one thousand three hundred forty euros.
+
+30
+00:01:50,301 --> 00:01:54,131
+If the rate goes up to twelve percent, you only change the parameter, and the total
+
+31
+00:01:54,171 --> 00:01:56,229
+becomes one thousand six hundred eight euros.
+
+32
+00:01:58,269 --> 00:01:59,637
+Here is the third example.
+
+33
+00:02:00,427 --> 00:02:03,972
+The Summary query groups the policies by band, with their count and their
+
+34
+00:02:04,012 --> 00:02:04,512
+commission.
+
+35
+00:02:05,302 --> 00:02:08,930
+You drop the April file into the folder, then click Refresh All.
+
+36
+00:02:09,720 --> 00:02:14,487
+P-311, at one thousand one hundred euros, and P-312, at one thousand nine hundred
+
+37
+00:02:14,527 --> 00:02:16,446
+euros, fall into the Medium band.
+
+38
+00:02:17,236 --> 00:02:21,731
+The Medium band grows to seven policies, and its commission to six hundred sixty,
+
+39
+00:02:21,771 --> 00:02:25,930
+plus one hundred ten, plus one hundred ninety, so nine hundred sixty euros.
+
+40
+00:02:27,970 --> 00:02:29,715
+Now here is the common mistake.
+
+41
+00:02:30,505 --> 00:02:32,667
+The Medium rule was written before the Large rule.
+
+42
+00:02:33,457 --> 00:02:37,782
+Policy P-302, at two thousand four hundred euros, is first tested with the Medium
+
+43
+00:02:37,822 --> 00:02:38,860
+rule, which is true.
+
+44
+00:02:39,650 --> 00:02:41,011
+Power Query stops there.
+
+45
+00:02:41,801 --> 00:02:46,150
+The Large rule is therefore never reached, and you get zero large policies and seven
+
+46
+00:02:46,190 --> 00:02:46,777
+medium ones.
+
+47
+00:02:47,567 --> 00:02:51,165
+The fix is to click the Move Up arrow, to put the strictest rule first.
+
+48
+00:02:53,203 --> 00:02:55,687
+Here is the sixth exercise, exam style.
+
+49
+00:02:56,477 --> 00:02:58,880
+You work on the twelve policies, from January to April.
+
+50
+00:02:59,670 --> 00:03:04,227
+The band is Large from two thousand euros, Medium from one thousand euros, and Small
+
+51
+00:03:04,267 --> 00:03:04,774
+otherwise.
+
+52
+00:03:05,564 --> 00:03:08,132
+The Rate parameter is now zero point zero eight.
+
+53
+00:03:08,922 --> 00:03:12,438
+Fill in the number of policies, the premiums and the commission of each band.
+
+54
+00:03:13,228 --> 00:03:14,777
+Pause the video and work it out.
+
+55
+00:03:21,317 --> 00:03:22,323
+Here is the solution.
+
+56
+00:03:23,113 --> 00:03:27,791
+The large policies are P-302 and P-307, for four thousand four hundred euros, and
+
+57
+00:03:27,831 --> 00:03:30,470
+a commission of three hundred fifty two euros.
+
+58
+00:03:31,260 --> 00:03:35,148
+The Medium band has seven policies, for nine thousand six hundred euros, so seven
+
+59
+00:03:35,188 --> 00:03:37,088
+hundred sixty eight euros of commission.
+
+60
+00:03:37,878 --> 00:03:41,821
+The three small ones make two thousand four hundred euros, and one hundred ninety
+
+61
+00:03:41,861 --> 00:03:43,001
+two euros of commission.
+
+62
+00:03:43,791 --> 00:03:47,932
+The check gives sixteen thousand four hundred times zero point zero eight, so
+
+63
+00:03:47,972 --> 00:03:50,104
+one thousand three hundred twelve euros.
+
+64
+00:03:52,645 --> 00:03:53,764
+Let's sum up this lesson.
+
+65
+00:03:54,554 --> 00:03:58,503
+In a conditional column, you write the rules from the strictest to the broadest.
+
+66
+00:03:59,293 --> 00:04:02,986
+You create a parameter for every value that may change, such as a rate.
+
+67
+00:04:03,776 --> 00:04:06,266
+A custom column computes one result per row.
+
+68
+00:04:07,056 --> 00:04:10,703
+And Refresh All recalculates everything, new policies included.
+

@@ -1,0 +1,15 @@
+0:00 Introduction et question d'examen
+1:56 1. Importer avec Power Query
+6:00 2. Nettoyer les données
+9:33 3. Dépivoter et pivoter
+13:22 4. Fusionner des requêtes
+17:00 5. Ajouter et combiner un dossier
+20:33 6. Colonnes conditionnelles et paramètres
+24:19 Exercices résolus
+25:34 Exercice 2
+26:25 Exercice 3
+27:20 Exercice 4
+28:32 Exercice 5
+29:34 Exercice 6
+30:41 Projet du Niveau 6
+32:28 Résumé, défi et suite

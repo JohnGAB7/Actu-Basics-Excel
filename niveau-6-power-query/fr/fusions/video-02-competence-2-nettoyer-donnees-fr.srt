@@ -1,0 +1,252 @@
+1
+00:00:01,201 --> 00:00:02,668
+Tu sais importer un fichier.
+
+2
+00:00:03,458 --> 00:00:08,750
+Deuxième chapitre, nettoyer les données pour que chaque colonne soit utilisable
+
+3
+00:00:08,790 --> 00:00:09,897
+dans les calculs.
+
+4
+00:00:11,440 --> 00:00:13,421
+Voici d'abord la définition.
+
+5
+00:00:14,211 --> 00:00:18,693
+Nettoyer des données, c'est rendre chaque colonne utilisable pour les calculs.
+
+6
+00:00:19,483 --> 00:00:24,046
+Une colonne ne doit contenir qu'une seule information, sinon on la découpe avec
+
+7
+00:00:24,086 --> 00:00:25,386
+Fractionner la colonne.
+
+8
+00:00:26,176 --> 00:00:29,591
+La table ne doit contenir ni ligne vide ni doublons.
+
+9
+00:00:30,381 --> 00:00:35,026
+Les textes doivent être écrits de la même façon, grâce à Remplacer les valeurs et
+
+10
+00:00:35,066 --> 00:00:36,645
+aux outils de mise en forme.
+
+11
+00:00:37,435 --> 00:00:42,907
+Enfin, chaque colonne reçoit un seul type de données, par exemple texte, nombre
+
+12
+00:00:42,947 --> 00:00:43,954
+entier ou date.
+
+13
+00:00:45,294 --> 00:00:48,625
+En clair, c'est comme trier le linge avant la machine.
+
+14
+00:00:49,415 --> 00:00:53,104
+On sépare ce qui est mélangé, et on retire ce qui est en double.
+
+15
+00:00:53,894 --> 00:00:59,010
+La différence, c'est que Power Query retient le tri, et le refait seul le mois
+
+16
+00:00:59,050 --> 00:00:59,539
+suivant.
+
+17
+00:01:00,879 --> 00:01:05,011
+Voici un premier exemple, avec l'export brut de février.
+
+18
+00:01:05,801 --> 00:01:11,086
+La colonne Code-Produit mélange deux informations, le code du conseiller et le
+
+19
+00:01:11,126 --> 00:01:13,134
+produit, séparés par un tiret.
+
+20
+00:01:13,924 --> 00:01:18,598
+On sélectionne la colonne, puis on clique sur Fractionner la colonne, par
+
+21
+00:01:18,638 --> 00:01:20,277
+délimiteur, avec le tiret.
+
+22
+00:01:21,067 --> 00:01:23,493
+Power Query crée deux colonnes.
+
+23
+00:01:24,283 --> 00:01:28,313
+On les renomme Code et Produit, en double cliquant sur leur titre.
+
+24
+00:01:29,103 --> 00:01:31,899
+Chaque colonne ne contient plus qu'une seule information.
+
+25
+00:01:33,939 --> 00:01:36,011
+Passons au deuxième exemple.
+
+26
+00:01:36,801 --> 00:01:41,538
+La table a une ligne vide, et le contrat P-306 apparaît deux fois.
+
+27
+00:01:42,328 --> 00:01:45,924
+On clique sur Supprimer les lignes, puis Supprimer les lignes vides.
+
+28
+00:01:46,714 --> 00:01:51,238
+Ensuite, on sélectionne la colonne Contrat, et on choisit Supprimer les
+
+29
+00:01:51,278 --> 00:01:51,816
+doublons.
+
+30
+00:01:52,606 --> 00:01:56,287
+Power Query garde la première ligne de chaque contrat.
+
+31
+00:01:57,077 --> 00:02:04,573
+Il reste trois contrats, P-305, P-306 et P-307, comme dans le vrai fichier de
+
+32
+00:02:04,613 --> 00:02:05,356
+février.
+
+33
+00:02:07,396 --> 00:02:09,293
+Voici le troisième exemple.
+
+34
+00:02:10,083 --> 00:02:14,568
+Les produits sont écrits en majuscules, et Santé a perdu son accent.
+
+35
+00:02:15,358 --> 00:02:19,915
+Le tableau croisé compterait donc deux produits différents pour la même santé.
+
+36
+00:02:20,705 --> 00:02:25,176
+On sélectionne la colonne Produit, puis Format, et Majuscule à chaque mot.
+
+37
+00:02:25,966 --> 00:02:30,893
+Ensuite, on clique sur Remplacer les valeurs, et on remplace Sante par Santé.
+
+38
+00:02:31,683 --> 00:02:35,430
+Les produits portent maintenant les mêmes noms que dans les autres tables.
+
+39
+00:02:37,470 --> 00:02:39,726
+Voici maintenant l'erreur fréquente.
+
+40
+00:02:40,516 --> 00:02:44,369
+La prime est du texte, avec un espace et le symbole euro.
+
+41
+00:02:45,159 --> 00:02:49,617
+Si on applique tout de suite le type nombre entier, chaque case affiche Error.
+
+42
+00:02:50,407 --> 00:02:54,354
+Power Query ne sait pas lire le symbole euro dans un nombre.
+
+43
+00:02:55,144 --> 00:02:58,467
+La correction consiste à nettoyer le texte d'abord.
+
+44
+00:02:59,257 --> 00:03:03,205
+On remplace le symbole euro par rien, puis l'espace par rien.
+
+45
+00:03:03,995 --> 00:03:08,483
+Ensuite seulement, on applique le type nombre entier, et la somme donne quatre
+
+46
+00:03:08,523 --> 00:03:09,818
+mille cinq cents euros.
+
+47
+00:03:11,858 --> 00:03:16,150
+Passons au deuxième exercice, avec l'export brut de mars.
+
+48
+00:03:16,940 --> 00:03:21,071
+Quelles transformations faut-il pour obtenir une table propre et utilisable ?
+
+49
+00:03:22,011 --> 00:03:26,142
+Combien de lignes restera-t-il, et quel sera le total des primes ?
+
+50
+00:03:27,082 --> 00:03:29,331
+Mets la vidéo en pause et cherche.
+
+51
+00:03:35,871 --> 00:03:37,868
+Voici maintenant la correction.
+
+52
+00:03:38,658 --> 00:03:42,761
+On fractionne la colonne Code-Produit au tiret, puis on met les produits en
+
+53
+00:03:42,801 --> 00:03:44,031
+majuscule à chaque mot.
+
+54
+00:03:44,821 --> 00:03:48,402
+On supprime la ligne vide, puis le doublon de P-309.
+
+55
+00:03:49,192 --> 00:03:53,883
+On remplace le symbole euro et l'espace par rien, et on applique le type nombre
+
+56
+00:03:53,923 --> 00:03:54,302
+entier.
+
+57
+00:03:55,092 --> 00:03:59,292
+Il reste trois lignes, pour sept cents plus mille trois cents plus neuf cents,
+
+58
+00:03:59,332 --> 00:04:01,086
+soit deux mille neuf cents euros.
+
+59
+00:04:03,628 --> 00:04:05,888
+Retenons l'essentiel de cette leçon.
+
+60
+00:04:06,678 --> 00:04:10,008
+On découpe une colonne mélangée avec Fractionner la colonne.
+
+61
+00:04:10,798 --> 00:04:13,147
+On supprime les lignes vides, puis les doublons.
+
+62
+00:04:13,937 --> 00:04:18,238
+On uniformise les textes avec la mise en forme et Remplacer les valeurs.
+
+63
+00:04:19,028 --> 00:04:22,626
+Et on nettoie toujours le texte avant de changer le type d'une colonne.
+

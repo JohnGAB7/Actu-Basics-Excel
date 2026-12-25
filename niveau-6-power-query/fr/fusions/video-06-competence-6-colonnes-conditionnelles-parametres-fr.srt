@@ -1,0 +1,280 @@
+1
+00:00:01,196 --> 00:00:05,358
+Dernier chapitre avant les exercices, les colonnes conditionnelles et les
+
+2
+00:00:05,398 --> 00:00:08,869
+paramètres, pour écrire des règles qui se recalculent seules.
+
+3
+00:00:10,410 --> 00:00:12,391
+Voici d'abord la définition.
+
+4
+00:00:13,181 --> 00:00:17,045
+Une colonne conditionnelle se crée dans l'onglet Ajouter une colonne.
+
+5
+00:00:17,835 --> 00:00:21,257
+On écrit des règles de la forme si, alors, sinon.
+
+6
+00:00:22,047 --> 00:00:27,494
+Power Query teste les règles de haut en bas, et la première règle vraie l'emporte.
+
+7
+00:00:28,284 --> 00:00:33,379
+Un paramètre est une valeur nommée, créée avec Gérer les paramètres, que les étapes
+
+8
+00:00:33,419 --> 00:00:34,431
+peuvent utiliser.
+
+9
+00:00:35,221 --> 00:00:40,262
+Enfin, une colonne personnalisée fait un calcul sur chaque ligne, par exemple la
+
+10
+00:00:40,302 --> 00:00:42,104
+prime multipliée par le taux.
+
+11
+00:00:43,444 --> 00:00:47,036
+En clair, on écrit les règles de gestion une seule fois.
+
+12
+00:00:47,826 --> 00:00:52,310
+Si le taux de commission change, on le modifie à un seul endroit, et tout le
+
+13
+00:00:52,350 --> 00:00:53,024
+calcul suit.
+
+14
+00:00:53,814 --> 00:00:56,594
+Et la même règle s'applique aux contrats des mois suivants.
+
+15
+00:00:57,934 --> 00:00:59,736
+Voici un premier exemple.
+
+16
+00:01:00,526 --> 00:01:03,395
+La direction classe les contrats en trois tranches.
+
+17
+00:01:04,185 --> 00:01:08,492
+On clique sur Colonne conditionnelle, dans l'onglet Ajouter une colonne.
+
+18
+00:01:09,282 --> 00:01:13,945
+Première règle, si la prime est supérieure ou égale à deux mille, alors Gros.
+
+19
+00:01:14,735 --> 00:01:19,398
+Deuxième règle, si elle est supérieure ou égale à mille, alors Moyen.
+
+20
+00:01:20,188 --> 00:01:22,243
+Sinon, le contrat est Petit.
+
+21
+00:01:23,033 --> 00:01:28,048
+Le contrat P-302, à deux mille quatre cents, est un gros contrat.
+
+22
+00:01:28,838 --> 00:01:34,119
+On compte deux gros, cinq moyens et trois petits, soit les dix contrats.
+
+23
+00:01:36,159 --> 00:01:38,231
+Passons au deuxième exemple.
+
+24
+00:01:39,021 --> 00:01:42,340
+La commission des conseillers vaut dix pour cent de la prime.
+
+25
+00:01:43,130 --> 00:01:46,636
+On crée d'abord un paramètre, avec Gérer les paramètres.
+
+26
+00:01:47,426 --> 00:01:50,828
+On l'appelle Taux, et on lui donne la valeur zéro virgule dix.
+
+27
+00:01:51,618 --> 00:01:56,539
+Puis on ajoute une colonne personnalisée, la prime multipliée par Taux.
+
+28
+00:01:57,329 --> 00:02:02,248
+Pour P-301, mille deux cents fois zéro virgule dix donnent cent vingt euros.
+
+29
+00:02:03,038 --> 00:02:06,708
+Au total, les commissions font mille trois cent quarante euros.
+
+30
+00:02:07,498 --> 00:02:12,021
+Si le taux passe à douze pour cent, on change seulement le paramètre, et le total
+
+31
+00:02:12,061 --> 00:02:13,936
+devient mille six cent huit euros.
+
+32
+00:02:15,976 --> 00:02:17,873
+Voici le troisième exemple.
+
+33
+00:02:18,663 --> 00:02:23,281
+La requête Résumé regroupe les contrats par tranche, avec leur nombre et leur
+
+34
+00:02:23,321 --> 00:02:23,946
+commission.
+
+35
+00:02:24,736 --> 00:02:29,181
+On dépose le fichier d'avril dans le dossier, puis on clique sur Actualiser
+
+36
+00:02:29,221 --> 00:02:29,480
+tout.
+
+37
+00:02:30,270 --> 00:02:37,234
+P-311, à mille cent euros, et P-312, à mille neuf cents euros, entrent dans la
+
+38
+00:02:37,274 --> 00:02:38,491
+tranche Moyen.
+
+39
+00:02:39,281 --> 00:02:44,339
+La tranche Moyen passe à sept contrats, et sa commission à six cent soixante, plus
+
+40
+00:02:44,379 --> 00:02:48,567
+cent dix, plus cent quatre-vingt-dix, soit neuf cent soixante euros.
+
+41
+00:02:50,607 --> 00:02:52,863
+Voici maintenant l'erreur fréquente.
+
+42
+00:02:53,653 --> 00:02:56,451
+On a écrit la règle Moyen avant la règle Gros.
+
+43
+00:02:57,241 --> 00:03:02,572
+Le contrat P-302, à deux mille quatre cents euros, est d'abord testé avec la
+
+44
+00:03:02,612 --> 00:03:04,480
+règle Moyen, qui est vraie.
+
+45
+00:03:05,270 --> 00:03:07,441
+Power Query s'arrête là.
+
+46
+00:03:08,231 --> 00:03:13,178
+La règle Gros n'est donc jamais atteinte, et on obtient zéro gros contrat et sept
+
+47
+00:03:13,218 --> 00:03:13,609
+moyens.
+
+48
+00:03:14,399 --> 00:03:18,827
+La correction consiste à cliquer sur la flèche Monter, pour placer la règle la
+
+49
+00:03:18,867 --> 00:03:20,202
+plus stricte en premier.
+
+50
+00:03:22,242 --> 00:03:25,389
+Voici le sixième exercice, de type examen.
+
+51
+00:03:26,179 --> 00:03:29,570
+On travaille sur les douze contrats, de janvier à avril.
+
+52
+00:03:30,360 --> 00:03:35,205
+La tranche vaut Gros dès deux mille euros, Moyen dès mille euros, et Petit sinon.
+
+53
+00:03:35,995 --> 00:03:39,488
+Le paramètre Taux vaut maintenant zéro virgule zéro huit.
+
+54
+00:03:40,278 --> 00:03:44,751
+Complète le nombre de contrats, les primes et la commission de chaque tranche.
+
+55
+00:03:45,541 --> 00:03:47,790
+Mets la vidéo en pause et cherche.
+
+56
+00:03:54,330 --> 00:03:56,327
+Voici maintenant la correction.
+
+57
+00:03:57,117 --> 00:04:02,558
+Les gros contrats sont P-302 et P-307, pour quatre mille quatre cents euros, et
+
+58
+00:04:02,598 --> 00:04:06,027
+une commission de trois cent cinquante-deux euros.
+
+59
+00:04:06,817 --> 00:04:11,455
+La tranche Moyen compte sept contrats, pour neuf mille six cents euros, soit sept
+
+60
+00:04:11,495 --> 00:04:13,707
+cent soixante-huit euros de commission.
+
+61
+00:04:14,497 --> 00:04:18,633
+Les trois petits font deux mille quatre cents euros, et cent quatre-vingt-douze
+
+62
+00:04:18,673 --> 00:04:19,690
+euros de commission.
+
+63
+00:04:20,480 --> 00:04:25,296
+Le contrôle donne seize mille quatre cents fois zéro virgule zéro huit, soit mille
+
+64
+00:04:25,336 --> 00:04:26,658
+trois cent douze euros.
+
+65
+00:04:29,202 --> 00:04:31,462
+Retenons l'essentiel de cette leçon.
+
+66
+00:04:32,252 --> 00:04:36,910
+Dans une colonne conditionnelle, on écrit les règles de la plus stricte à la plus
+
+67
+00:04:36,950 --> 00:04:37,258
+large.
+
+68
+00:04:38,048 --> 00:04:42,174
+On crée un paramètre pour chaque valeur qui peut changer, comme un taux.
+
+69
+00:04:42,964 --> 00:04:46,173
+Une colonne personnalisée fait un calcul sur chaque ligne.
+
+70
+00:04:46,963 --> 00:04:50,828
+Et Actualiser tout recalcule l'ensemble, nouveaux contrats compris.
+

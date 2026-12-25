@@ -1,0 +1,272 @@
+1
+00:00:01,198 --> 00:00:02,928
+Les tables se complètent.
+
+2
+00:00:03,718 --> 00:00:07,918
+Cinquième chapitre, empiler les fichiers de chaque mois, et combiner tout un
+
+3
+00:00:07,958 --> 00:00:09,536
+dossier en une seule requête.
+
+4
+00:00:11,080 --> 00:00:12,992
+Voici d'abord la définition.
+
+5
+00:00:13,782 --> 00:00:17,463
+Ajouter des requêtes empile des tables qui ont les mêmes colonnes.
+
+6
+00:00:18,253 --> 00:00:21,746
+Les lignes de la deuxième table viennent sous celles de la première.
+
+7
+00:00:22,536 --> 00:00:27,439
+Power Query associe les colonnes par leur nom, et non par leur position.
+
+8
+00:00:28,229 --> 00:00:32,854
+Pour empiler tous les fichiers d'un dossier, on utilise Obtenir des données, À
+
+9
+00:00:32,894 --> 00:00:34,050
+partir d'un dossier.
+
+10
+00:00:34,840 --> 00:00:39,510
+Un nouveau fichier déposé dans ce dossier entre alors à la prochaine actualisation.
+
+11
+00:00:40,850 --> 00:00:44,599
+En clair, fusionner et ajouter ne font pas la même chose.
+
+12
+00:00:45,389 --> 00:00:49,161
+Fusionner ajoute des colonnes à droite, comme à la leçon quatre.
+
+13
+00:00:49,951 --> 00:00:54,524
+Ajouter ajoute des lignes en dessous, pour réunir les mois dans une seule table.
+
+14
+00:00:55,864 --> 00:00:57,579
+Voici un premier exemple.
+
+15
+00:00:58,369 --> 00:01:03,736
+On a deux requêtes, Janvier avec quatre contrats, et Février avec trois contrats.
+
+16
+00:01:04,526 --> 00:01:09,005
+On clique sur Ajouter des requêtes, et on choisit Janvier, puis Février.
+
+17
+00:01:09,795 --> 00:01:11,973
+Les lignes de février viennent dessous.
+
+18
+00:01:12,763 --> 00:01:17,224
+La nouvelle table a sept lignes, et ses primes font six mille plus quatre mille
+
+19
+00:01:17,264 --> 00:01:19,731
+cinq cents, soit dix mille cinq cents euros.
+
+20
+00:01:21,771 --> 00:01:23,485
+Passons au deuxième exemple.
+
+21
+00:01:24,275 --> 00:01:28,926
+Les fichiers mensuels sont rangés dans un dossier, Contrats 2026.
+
+22
+00:01:29,716 --> 00:01:34,158
+On clique sur Obtenir des données, À partir d'un dossier, et on choisit ce
+
+23
+00:01:34,198 --> 00:01:34,643
+dossier.
+
+24
+00:01:35,433 --> 00:01:38,135
+Power Query liste les trois fichiers.
+
+25
+00:01:38,925 --> 00:01:41,705
+On clique sur Combiner et transformer les données.
+
+26
+00:01:42,495 --> 00:01:46,878
+Le premier fichier sert d'exemple, et ses étapes s'appliquent à tous les autres.
+
+27
+00:01:47,668 --> 00:01:51,530
+La colonne Source.Name indique de quel fichier vient chaque ligne.
+
+28
+00:01:52,320 --> 00:01:56,061
+On obtient dix lignes, et treize mille quatre cents euros de primes.
+
+29
+00:01:58,101 --> 00:02:02,229
+Voici le troisième exemple, celui qui fait gagner le plus de temps.
+
+30
+00:02:03,019 --> 00:02:05,812
+Début mai, le fichier d'avril arrive.
+
+31
+00:02:06,602 --> 00:02:10,019
+On le dépose simplement dans le dossier Contrats 2026.
+
+32
+00:02:10,809 --> 00:02:15,366
+Dans Excel, on clique sur Actualiser tout, dans l'onglet Données.
+
+33
+00:02:16,156 --> 00:02:18,860
+Power Query rejoue toutes les étapes.
+
+34
+00:02:19,650 --> 00:02:23,510
+La table passe à douze lignes, avec les deux contrats d'avril.
+
+35
+00:02:24,300 --> 00:02:29,521
+Le total vaut treize mille quatre cents, plus mille cent, plus mille neuf cents,
+
+36
+00:02:29,561 --> 00:02:31,889
+soit seize mille quatre cents euros.
+
+37
+00:02:33,929 --> 00:02:36,087
+Voici maintenant l'erreur fréquente.
+
+38
+00:02:36,877 --> 00:02:41,268
+Dans le fichier d'avril, quelqu'un a appelé la colonne Montant au lieu de
+
+39
+00:02:41,308 --> 00:02:41,632
+Prime.
+
+40
+00:02:42,422 --> 00:02:47,461
+Comme Power Query associe les colonnes par leur nom, il crée une colonne Montant à
+
+41
+00:02:47,501 --> 00:02:47,771
+part.
+
+42
+00:02:48,561 --> 00:02:52,969
+Les contrats d'avril ont null dans la colonne Prime, et le total reste à treize
+
+43
+00:02:53,009 --> 00:02:54,377
+mille quatre cents euros.
+
+44
+00:02:55,167 --> 00:02:56,802
+La correction est simple.
+
+45
+00:02:57,592 --> 00:03:01,773
+On corrige l'en-tête du fichier, ou bien on renomme Montant en Prime dans la
+
+46
+00:03:01,813 --> 00:03:02,773
+requête d'exemple.
+
+47
+00:03:03,563 --> 00:03:06,614
+Le total remonte à seize mille quatre cents euros.
+
+48
+00:03:08,648 --> 00:03:10,526
+Passons au cinquième exercice.
+
+49
+00:03:11,316 --> 00:03:16,698
+Le dossier Contrats 2026 contient maintenant quatre fichiers, de janvier à
+
+50
+00:03:16,738 --> 00:03:17,138
+avril.
+
+51
+00:03:17,928 --> 00:03:21,257
+Dans celui d'avril, la colonne s'appelle Montant.
+
+52
+00:03:22,047 --> 00:03:25,465
+Combien de lignes vient de chaque fichier, et quelle prime ?
+
+53
+00:03:26,405 --> 00:03:30,705
+Quel total obtient-on avant, puis après la correction de l'en-tête ?
+
+54
+00:03:31,645 --> 00:03:33,894
+Mets la vidéo en pause et cherche.
+
+55
+00:03:40,434 --> 00:03:42,431
+Voici maintenant la correction.
+
+56
+00:03:43,221 --> 00:03:47,799
+Les fichiers donnent quatre, trois, trois et deux lignes, soit douze lignes.
+
+57
+00:03:48,589 --> 00:03:53,600
+Avant la correction, les contrats d'avril ont null dans la colonne Prime, et le
+
+58
+00:03:53,640 --> 00:03:56,541
+total reste à treize mille quatre cents euros.
+
+59
+00:03:57,331 --> 00:04:02,857
+Après avoir renommé Montant en Prime, avril apporte mille cent plus mille neuf
+
+60
+00:04:02,897 --> 00:04:04,569
+cents, soit trois mille.
+
+61
+00:04:05,359 --> 00:04:08,162
+Le total devient seize mille quatre cents euros.
+
+62
+00:04:10,704 --> 00:04:13,135
+Retenons l'essentiel de cette leçon.
+
+63
+00:04:13,925 --> 00:04:16,987
+On utilise Ajouter des requêtes pour empiler deux tables.
+
+64
+00:04:17,777 --> 00:04:22,780
+Pour un dossier entier, on choisit À partir d'un dossier, puis Combiner et
+
+65
+00:04:22,820 --> 00:04:23,598
+transformer.
+
+66
+00:04:24,388 --> 00:04:28,786
+Chaque mois, il suffit de déposer le nouveau fichier, puis de cliquer sur
+
+67
+00:04:28,826 --> 00:04:29,759
+Actualiser tout.
+
+68
+00:04:30,549 --> 00:04:33,607
+Et tous les fichiers doivent garder les mêmes noms de colonnes.
+
