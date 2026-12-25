@@ -1,0 +1,213 @@
+# Vidéos fusionnées pour TikTok et Instagram, Niveau 5 (JG, 24/12/2026 : fusion dès le Niveau 2 ; format fusionné dès le départ).
+# Une compétence = une vidéo : la carte de chapitre (une seule introduction), la leçon complète, l'exercice corrigé de la
+# même compétence, puis « À retenir » comme conclusion unique. Le projet reste dans la vidéo longue.
+# Jamais de logo ; « Actu-Basics » en petit ; carte de fin « lien dans la bio », aucune mention de YouTube (DEC-071).
+# Un Short ne sort jamais avant sa vidéo longue (DEC-111).
+# Rendu : python3 ../../level-1/tools/fusion.py fr --config fusions.yaml --cours <dossier de la vidéo longue> --sortie <dossier>
+marque:
+  fr: Actu-Basics · Excel Niveau 5
+  en: Actu-Basics · Excel Level 5
+fin:
+  fr:
+    titre: Le cours complet du Niveau 5
+    lien: lien dans la bio
+  en:
+    titre: The full Level 5 course
+    lien: link in bio
+videos:
+- nom: competence-1-creer-tableau-croise
+  morceaux:
+  - chapitre-1
+  - l1-definition
+  - l1-intuition
+  - l1-exemple-1
+  - l1-exemple-2
+  - l1-exemple-3
+  - l1-erreur
+  - ex-01-enonce
+  - ex-01-correction
+  - l1-retenir
+  titre:
+    fr: Créer un tableau croisé dynamique
+    en: Create a PivotTable
+  legende:
+    fr: 'Le tableau croisé dynamique de A à Z : la définition, trois exemples, l''erreur de la zone Lignes, puis un exercice
+      corrigé. Niveau 5, compétence 1.'
+    en: 'PivotTables from A to Z: the definition, three examples, the Rows area mistake, then a worked exercise. Level 5,
+      skill 1.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#TableauCroiséDynamique'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#PivotTable'
+    - '#ExcelTips'
+    - '#LearnExcel'
+    - '#Spreadsheet'
+- nom: competence-2-regrouper-afficher
+  morceaux:
+  - chapitre-2
+  - l2-definition
+  - l2-intuition
+  - l2-exemple-1
+  - l2-exemple-2
+  - l2-exemple-3
+  - l2-erreur
+  - ex-02-enonce
+  - ex-02-correction
+  - l2-retenir
+  titre:
+    fr: Grouper par mois et afficher en %
+    en: Group by month and show as %
+  legende:
+    fr: Grouper des dates par mois ou des primes par tranches, et afficher la part de chaque groupe, puis un exercice corrigé.
+      Niveau 5, compétence 2.
+    en: Group dates by month or premiums into bands, show the share of each group, then a worked exercise. Level 5, skill
+      2.
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#TableauCroiséDynamique'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#PivotTable'
+    - '#ExcelTips'
+    - '#LearnExcel'
+    - '#Spreadsheet'
+- nom: competence-3-champs-calcules
+  morceaux:
+  - chapitre-3
+  - l3-definition
+  - l3-intuition
+  - l3-exemple-1
+  - l3-exemple-2
+  - l3-exemple-3
+  - l3-erreur
+  - ex-03-enonce
+  - ex-03-correction
+  - l3-retenir
+  titre:
+    fr: Les champs calculés
+    en: Calculated fields
+  legende:
+    fr: Le champ calculé pour un ratio juste, pourquoi la moyenne des ratios est fausse, puis un exercice corrigé. Niveau
+      5, compétence 3.
+    en: A calculated field for a correct ratio, why the average of ratios is wrong, then a worked exercise. Level 5, skill
+      3.
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#ChampCalculé'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#CalculatedField'
+    - '#ExcelTips'
+    - '#LearnExcel'
+    - '#Spreadsheet'
+- nom: competence-4-segments-chronologies
+  morceaux:
+  - chapitre-4
+  - l4-definition
+  - l4-intuition
+  - l4-exemple-1
+  - l4-exemple-2
+  - l4-exemple-3
+  - l4-erreur
+  - ex-04-enonce
+  - ex-04-correction
+  - l4-retenir
+  titre:
+    fr: Segments et chronologies
+    en: Slicers and timelines
+  legende:
+    fr: Filtrer un tableau croisé en un clic avec les segments et les chronologies, puis un exercice corrigé. Niveau 5, compétence
+      4.
+    en: Filter a PivotTable in one click with slicers and timelines, then a worked exercise. Level 5, skill 4.
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#Segments'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#Slicers'
+    - '#ExcelTips'
+    - '#LearnExcel'
+    - '#Spreadsheet'
+- nom: competence-5-graphique-croise
+  morceaux:
+  - chapitre-5
+  - l5-definition
+  - l5-intuition
+  - l5-exemple-1
+  - l5-exemple-2
+  - l5-exemple-3
+  - l5-erreur
+  - ex-05-enonce
+  - ex-05-correction
+  - l5-retenir
+  titre:
+    fr: Le graphique croisé dynamique
+    en: The PivotChart
+  legende:
+    fr: Le graphique croisé dynamique, qui suit son tableau, et le piège du Total général, puis un exercice type examen. Niveau
+      5, compétence 5.
+    en: The PivotChart that follows its table, the Grand Total trap, then an exam-style exercise. Level 5, skill 5.
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#GraphiqueCroisé'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#PivotChart'
+    - '#ExcelTips'
+    - '#LearnExcel'
+    - '#Spreadsheet'
+- nom: competence-6-actualiser-lire
+  morceaux:
+  - chapitre-6
+  - l6-definition
+  - l6-intuition
+  - l6-exemple-1
+  - l6-exemple-2
+  - l6-exemple-3
+  - l6-erreur
+  - ex-06-enonce
+  - ex-06-correction
+  - l6-retenir
+  titre:
+    fr: Actualiser un tableau croisé
+    en: Refresh a PivotTable
+  legende:
+    fr: Actualiser après un ajout, LIREDONNEESTABCROISDYNAMIQUE, la source qui ne grandit pas, puis un exercice type examen.
+      Niveau 5, compétence 6.
+    en: Refresh after adding data, GETPIVOTDATA, the source that does not grow, then an exam-style exercise. Level 5, skill
+      6.
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#LIREDONNEESTABCROISDYNAMIQUE'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#GETPIVOTDATA'
+    - '#ExcelTips'
+    - '#LearnExcel'
+    - '#Spreadsheet'

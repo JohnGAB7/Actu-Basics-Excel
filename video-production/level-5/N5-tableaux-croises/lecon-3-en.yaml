@@ -1,0 +1,385 @@
+# Excel Level 5 "PivotTables" — lecon-3 (EN), generated from the FR timeline then translated.
+# Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n5-lesson-3-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+sequences:
+- id: l3-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: A new field, computed from the sums of the other fields
+  points:
+  - texte: PivotTable Analyze > Fields, Items, & Sets > Calculated Field
+    a: mot:analyze
+  - texte: 'A formula on the field names: = Claims / Premium'
+    a: mot:names
+  - texte: Excel applies it to the sums of each group, then to the total
+    a: mot:sums
+  voix: Here is the definition first. A calculated field is a new field of the PivotTable, defined by a formula. You create
+    it in the PivotTable Analyze tab, with the Fields, Items, and Sets button, then Calculated Field. The formula uses the
+    names of the fields, not cells. Excel applies it to the sums of each group, then to the grand total.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l3-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: First add up each pile, then divide
+  points:
+  - texte: Claims of the pile, divided by the premium of the pile
+    a: mot:divided
+  - texte: That is the claims-to-premium ratio, followed by every insurer
+    a: mot:insurer
+  voix: In plain words, Excel first adds up each pile, then it does the calculation. For a ratio, that means the claims of
+    the pile, divided by the premium of the pile. It is the claims-to-premium ratio, which every insurer follows.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l3-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A3: Region
+      B3: Premium
+      C3: Claims
+      A4: East
+      B4: €1,700
+      C4: €800
+      A5: North
+      B5: €5,300
+      C5: €1,700
+      A6: South
+      B6: €3,900
+      C6: €1,000
+      A7: Grand Total
+      B7: €10,900
+      C7: €3,500
+    actif: A3
+    zone_nom: A3
+    formule: ''
+    note: 'Values: Sum of Premium and Sum of Claims'
+  - a: mot:name
+    note: 'Calculated Field · Name: Ratio · Formula: = Claims / Premium'
+  - a: mot:north
+    valeurs:
+      A3: Region
+      B3: Premium
+      C3: Claims
+      A4: East
+      B4: €1,700
+      C4: €800
+      A5: North
+      B5: €5,300
+      C5: €1,700
+      A6: South
+      B6: €3,900
+      C6: €1,000
+      A7: Grand Total
+      B7: €10,900
+      C7: €3,500
+      D3: Ratio
+      D4: 47.1%
+      D5: 32.1%
+      D6: 25.6%
+      D7: 32.1%
+    remplissages:
+      B5: jaune
+      C5: jaune
+      D5: vert
+    calcul: 'North: 1,700 ÷ 5,300 = 0.321 = 32.1%'
+  - a: mot:east
+    remplissages:
+      B4: jaune
+      C4: jaune
+      D4: rouge
+    calcul: 'East: 800 ÷ 1,700 = 0.471 = 47.1%'
+  - a: mot:total
+    remplissages:
+      B7: jaune
+      C7: jaune
+      D7: vert
+    calcul: 'Total: 3,500 ÷ 10,900 = 0.321 = 32.1%'
+    resultat: The East pays 47 cents of claims per euro of premium
+  voix: Here is a first example. The PivotTable already shows the sum of premium and the sum of claims by region. We create
+    a calculated field, we name it Ratio, and we write the formula equals Claims divided by Premium. For the North, Excel
+    divides one thousand seven hundred by five thousand three hundred, which is thirty-two point one percent. For the East,
+    eight hundred divided by one thousand seven hundred gives forty-seven point one percent, the highest ratio. The grand
+    total is three thousand five hundred divided by ten thousand nine hundred, which is again thirty-two point one percent.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: The claims-to-premium ratio
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:total
+- id: l3-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A3: Region
+      B3: Premium
+      C3: Claims
+      A4: East
+      B4: €1,700
+      C4: €800
+      A5: North
+      B5: €5,300
+      C5: €1,700
+      A6: South
+      B6: €3,900
+      C6: €1,000
+      A7: Grand Total
+      B7: €10,900
+      C7: €3,500
+      D3: Ratio
+      D4: 47.1%
+      D5: 32.1%
+      D6: 25.6%
+      D7: 32.1%
+    actif: D4
+    zone_nom: D4
+    formule: ''
+    note: Where does the East's 47.1% come from?
+  - a: mot:policies
+    valeurs:
+      A3: Policy
+      B3: Premium
+      C3: Claims
+      A4: P-204
+      B4: €1,000
+      C4: €600
+      A5: P-207
+      B5: €700
+      C5: €200
+      A6: East
+      B6: €1,700
+      C6: €800
+    remplissages:
+      A6: jaune
+      B6: jaune
+      C6: jaune
+    note: The two East policies, then their sums
+  - a: mot:adds
+    calcul: €1,000 + €700 = €1,700 · €600 + €200 = €800
+  - a: mot:then
+    valeurs:
+      A3: Policy
+      B3: Premium
+      C3: Claims
+      D3: Ratio
+      A4: P-204
+      B4: €1,000
+      C4: €600
+      A5: P-207
+      B5: €700
+      C5: €200
+      A6: East
+      B6: €1,700
+      C6: €800
+      D6: 47.1%
+    remplissages:
+      D6: vert
+    calcul: 800 ÷ 1,700 = 47.1%
+    resultat: First the sums, then the division
+  voix: Let's move to the second example, to see the calculation in detail. Take the two policies of the East. The first one
+    has one thousand euros of premium and six hundred euros of claims, the second one seven hundred and two hundred. The PivotTable
+    first adds, one thousand plus seven hundred equals one thousand seven hundred, and six hundred plus two hundred equals
+    eight hundred. It then divides eight hundred by one thousand seven hundred, which gives forty-seven point one percent.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: The calculation step by step
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:then
+- id: l3-exemple-3
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A3: Region
+      B3: Premium
+      A4: East
+      B4: €1,700
+      A5: North
+      B5: €5,300
+      A6: South
+      B6: €3,900
+      A7: Grand Total
+      B7: €10,900
+    actif: C3
+    zone_nom: C3
+    formule: ''
+    note: The commission is 10% of the premium
+  - a: mot:write
+    note: 'Calculated Field · Name: Commission · Formula: = Premium * 0.1'
+  - a: mot:north
+    valeurs:
+      A3: Region
+      B3: Premium
+      C3: Commission
+      A4: East
+      B4: €1,700
+      C4: €170
+      A5: North
+      B5: €5,300
+      C5: €530
+      A6: South
+      B6: €3,900
+      C6: €390
+      A7: Grand Total
+      B7: €10,900
+      C7: €1,090
+    remplissages:
+      C5: vert
+    calcul: 'North: €5,300 × 0.1 = €530'
+  - a: mot:total
+    remplissages:
+      C4: vert
+      C5: vert
+      C6: vert
+      C7: vert
+    calcul: €170 + €530 + €390 = €1,090 = €10,900 × 0.1
+    resultat: The calculated field follows each group
+  voix: Here is the third example. The advisor earns a commission of ten percent of the premium. We write a calculated field
+    named Commission, equal to Premium times zero point one. For the North, five thousand three hundred times zero point one
+    gives five hundred thirty euros. The grand total is one thousand ninety euros, which is ten percent of total premium.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: A 10% commission
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:total
+- id: l3-erreur
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A3: Policy
+      B3: Premium
+      C3: Claims
+      D3: Row ratio
+      A4: P-204
+      B4: €1,000
+      C4: €600
+      D4: 60.0%
+      A5: P-207
+      B5: €700
+      C5: €200
+      D5: 28.6%
+      A6: East
+      D6: 44.3%
+    actif: D6
+    zone_nom: D6
+    formule: ''
+    remplissages:
+      D6: rouge
+    note: One ratio per row, then their Average
+  - a: mot:average
+    faux: true
+    calcul: (60.0 + 28.6) ÷ 2 = 44.3%
+  - a: mot:weighs
+    faux: false
+    valeurs:
+      A3: Policy
+      B3: Premium
+      C3: Claims
+      D3: Ratio
+      A4: P-204
+      B4: €1,000
+      C4: €600
+      A5: P-207
+      B5: €700
+      C5: €200
+      A6: East
+      B6: €1,700
+      C6: €800
+      D6: 47.1%
+    remplissages:
+      D6: vert
+    calcul: 800 ÷ 1,700 = 47.1%
+    resultat: The calculated field gives the right ratio, 47.1%
+  voix: Now for the common mistake. We compute a ratio on each row of the source table, then ask the PivotTable for its average.
+    For the East, the average of sixty and twenty-eight point six gives forty-four point three percent. That is wrong, because
+    a small policy then weighs as much as a big one. The calculated field divides the sums, and gives the right ratio, forty-seven
+    point one percent.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: The average of the ratios
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: mot:weighs
+    bulle: Not the average!
+    a_bulle: mot:average
+- id: l3-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: A calculated field divides sums, never rows one by one
+  points:
+  - texte: Analyze > Fields, Items, & Sets > Calculated Field
+    a: mot:field
+  - texte: The formula uses the field names
+    a: mot:names
+  - texte: A ratio is computed on the sums, never as an average of ratios
+    a: mot:never
+  voix: Let's sum up this lesson. A calculated field is created in the Analyze tab, with Fields, Items, and Sets. Its formula
+    uses the names of the fields. Excel first adds up each group, then it applies the formula. That is why a ratio is computed
+    on the sums, and never as the average of the ratios of each row.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

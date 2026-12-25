@@ -1,0 +1,303 @@
+# Excel Niveau 5 — leçon 2 : regrouper et afficher autrement (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+langue: fr
+nom_fichier: actu-basics-n5-lecon-2-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+sequences:
+- id: l2-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Grouper des valeurs, et changer la façon d'afficher le résultat
+  points:
+  - {texte: "Grouper réunit des dates par mois, ou des nombres par tranches", a: "mot:réunit"}
+  - {texte: "Clic droit > Grouper, puis le pas : mois, ou tranches de 1 000", a: "mot:droit"}
+  - {texte: "Afficher les valeurs > % du total général : la part de chaque groupe", a: "mot:part"}
+  - {texte: "Le calcul ne change pas, seule la présentation change", a: "mot:présentation"}
+  voix: Voici d'abord la définition. Grouper, dans un tableau croisé dynamique, c'est réunir plusieurs valeurs d'un
+    champ en un seul groupe. On réunit des dates par mois, ou des nombres par tranches. On fait un clic droit sur le
+    champ, puis on choisit Grouper et le pas du groupement. Afficher les valeurs autrement, c'est montrer par exemple la
+    part de chaque groupe dans le total général, en pourcentage. Dans les deux cas, les données ne changent pas, seule
+    la présentation change.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l2-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Des piles plus grosses, et des parts de gâteau
+  points:
+  - {texte: "Huit dates deviennent trois mois, comme trois grosses piles", a: "mot:huit"}
+  - {texte: "Le pourcentage dit quelle part du gâteau revient à chacun", a: "mot:gâteau"}
+  voix: En clair, grouper fait des piles plus grosses. Les huit dates deviennent trois mois. Et le pourcentage du total
+    dit quelle part du gâteau revient à chaque groupe.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l2-exemple-1
+  type: schema
+  colonnes: 3
+  lignes: 12
+  largeur_cellule: 270
+  hauteur_cellule: 44
+  etats:
+  - valeurs: &dates
+      A3: Date
+      B3: Somme de Prime
+      A4: 15/01/2026
+      B4: 1 200 €
+      A5: 20/01/2026
+      B5: 2 400 €
+      A6: 28/01/2026
+      B6: 800 €
+      A7: 05/02/2026
+      B7: 1 000 €
+      A8: 12/02/2026
+      B8: 1 500 €
+      A9: 18/02/2026
+      B9: 2 000 €
+      A10: 03/03/2026
+      B10: 700 €
+      A11: 10/03/2026
+      B11: 1 300 €
+      A12: Total général
+      B12: 10 900 €
+    actif: A4
+    zone_nom: A4
+    formule: 15/01/2026
+    note: "Lignes : Date · une ligne par jour, trop détaillé"
+  - a: "mot:grouper"
+    remplissages: {A4: jaune, A5: jaune, A6: jaune}
+    note: Clic droit sur une date > Grouper > Mois
+  - a: "mot:janvier"
+    valeurs: &mois
+      A3: Date
+      B3: Somme de Prime
+      A4: janv
+      B4: 4 400 €
+      A5: févr
+      B5: 4 500 €
+      A6: mars
+      B6: 2 000 €
+      A7: Total général
+      B7: 10 900 €
+    formule: janv
+    remplissages: {A4: vert, B4: vert}
+    calcul: "Janvier : 1 200 + 2 400 + 800 = 4 400 €"
+  - a: "mot:février"
+    remplissages: {A5: vert, B5: vert}
+    calcul: "Février : 1 000 + 1 500 + 2 000 = 4 500 €"
+    resultat: Trois mois au lieu de huit dates
+  voix: Voici un premier exemple. On place le champ Date dans la zone des lignes. On obtient une ligne par jour, ce qui
+    est trop détaillé pour un rapport. On fait un clic droit sur une date, on choisit Grouper, puis Mois. Il reste trois
+    lignes. Pour janvier, Excel additionne mille deux cents, deux mille quatre cents et huit cents, soit quatre mille
+    quatre cents euros. Février fait quatre mille cinq cents euros, et c'est le meilleur mois. Les versions récentes
+    d'Excel groupent même les dates toutes seules.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Grouper les dates par mois
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:meilleur"
+- id: l2-exemple-2
+  type: schema
+  colonnes: 3
+  lignes: 8
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &reg
+      A3: Région
+      B3: Somme de Prime
+      A4: Est
+      B4: 1 700 €
+      A5: Nord
+      B5: 5 300 €
+      A6: Sud
+      B6: 3 900 €
+      A7: Total général
+      B7: 10 900 €
+    actif: B5
+    zone_nom: B5
+    formule: '5300'
+    note: Les primes par région de la leçon 1
+  - a: "mot:afficher"
+    note: Clic droit > Afficher les valeurs > % du total général
+  - a: "mot:divise"
+    valeurs: &pct
+      A3: Région
+      B3: Somme de Prime
+      A4: Est
+      B4: 15,6 %
+      A5: Nord
+      B5: 48,6 %
+      A6: Sud
+      B6: 35,8 %
+      A7: Total général
+      B7: 100,0 %
+    remplissages: {B5: vert}
+    calcul: "Nord : 5 300 ÷ 10 900 = 0,486 = 48,6 %"
+  - a: "mot:cent#3"
+    remplissages: {B4: vert, B5: vert, B6: vert, B7: vert}
+    calcul: "15,6 + 48,6 + 35,8 = 100,0 %"
+    resultat: Le Nord apporte presque la moitié des primes
+  voix: Passons au deuxième exemple. On part des primes par région. On fait un clic droit sur un montant, puis Afficher
+    les valeurs, et pourcentage du total général. Pour chaque région, Excel divise sa prime par le total. Pour le Nord,
+    cinq mille trois cents divisé par dix mille neuf cents donne zéro virgule quatre cent quatre-vingt-six, soit
+    quarante-huit virgule six pour cent. Les trois parts font bien cent pour cent. Le Nord apporte donc presque la
+    moitié des primes.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: La part de chaque région
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:moitié"
+- id: l2-exemple-3
+  type: schema
+  colonnes: 3
+  lignes: 8
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A3: Prime
+      B3: Nombre de Contrat
+      A4: 700 €
+      B4: '1'
+      A5: 800 €
+      B5: '1'
+      A6: 1 000 €
+      B6: '1'
+      A7: '…'
+    actif: A4
+    zone_nom: A4
+    formule: '700'
+    note: "Lignes : Prime · Valeurs : Nombre de Contrat"
+  - a: "mot:début"
+    note: "Grouper · début 0 · fin 2 999 · par 1 000"
+  - a: "mot:tranches"
+    valeurs:
+      A3: Prime
+      B3: Nombre de Contrat
+      A4: 0-999
+      B4: '2'
+      A5: 1000-1999
+      B5: '4'
+      A6: 2000-2999
+      B6: '2'
+      A7: Total général
+      B7: '8'
+    formule: 0-999
+    remplissages: {A4: vert, B4: vert, A5: vert, B5: vert, A6: vert, B6: vert}
+    calcul: "800 et 700 · 1 200, 1 000, 1 500 et 1 300 · 2 400 et 2 000"
+  - a: "mot:huit"
+    remplissages: {B7: vert}
+    calcul: "2 + 4 + 2 = 8 contrats"
+    resultat: La moitié des contrats entre 1 000 et 1 999 €
+  voix: Voici le troisième exemple, avec des nombres. On place la prime en lignes et le nombre de contrats en valeurs.
+    Chaque montant a sa propre ligne. On groupe la prime, avec un début à zéro, une fin à deux mille neuf cent
+    quatre-vingt-dix-neuf, et un pas de mille. On obtient trois tranches. Deux contrats sous mille euros, quatre entre
+    mille et mille neuf cent quatre-vingt-dix-neuf, et deux au-dessus de deux mille. Le total fait bien huit contrats.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Des tranches de primes
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:huit"
+- id: l2-erreur
+  type: schema
+  colonnes: 3
+  lignes: 8
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A3: Date
+      B3: Somme de Prime
+      A4: 15/01/2026
+      B4: 1 200 €
+      A5: 20/01/2026
+      B5: 2 400 €
+      A6: '…'
+    actif: A4
+    zone_nom: A4
+    formule: '15/01/2026'
+    remplissages: {A5: rouge}
+    note: La date du 20/01 a été saisie comme du texte
+  - a: "mot:refuse"
+    faux: true
+    alerte: {titre: Grouper, texte: "Impossible de grouper cette sélection."}
+  - a: "mot:convertit"
+    faux: false
+    alerte: null
+    remplissages: {A5: vert}
+    valeurs: *mois
+    formule: janv
+    resultat: De vraies dates, et le groupement marche
+  voix: Voici maintenant l'erreur fréquente. Une seule date du tableau source a été saisie comme du texte. Au moment de
+    grouper, Excel refuse, avec le message Impossible de grouper cette sélection. La correction vient du Niveau 3. On
+    convertit la colonne en vraies dates dans le tableau source, puis on actualise le tableau croisé, et le groupement
+    par mois marche.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Une date stockée en texte
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:convertit"
+    bulle: Du texte !
+    a_bulle: "mot:refuse"
+- id: l2-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Grouper réunit, afficher autrement change la présentation
+  points:
+  - {texte: "Clic droit > Grouper : dates par mois, nombres par tranches", a: "mot:grouper"}
+  - {texte: "Afficher les valeurs > % du total général : les parts font 100 %", a: "mot:parts"}
+  - {texte: "Grouper exige de vraies dates et de vrais nombres", a: "mot:vraies"}
+  voix: Retenons l'essentiel de cette leçon. Un clic droit, puis Grouper, réunit les dates par mois et les nombres par
+    tranches. Afficher les valeurs en pourcentage du total général donne la part de chaque groupe, et les parts font cent
+    pour cent. Enfin, pour grouper, il faut de vraies dates et de vrais nombres dans le tableau source.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

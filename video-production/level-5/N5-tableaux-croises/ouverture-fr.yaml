@@ -1,0 +1,140 @@
+# Excel Niveau 5 « Tableaux croisés dynamiques » — ouverture (FR) : seule salutation de la vidéo (DEC-057, DEC-080).
+# Le clip du bureau (DEC-078) est placé avant par assembler.py. Données fictives (Actu-Basics Assurance, entreprise fictive).
+langue: fr
+nom_fichier: actu-basics-n5-ouverture-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  tableau: Tableau
+sequences:
+- id: n5-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · NIVEAU 5 · COURS COMPLET
+  titre: Excel, les tableaux croisés dynamiques
+  soustitre: 6 leçons, 6 exercices résolus et un projet
+  duree_min: 5
+  fondu: 0
+- id: n5-01-accueil
+  type: carton
+  surtitre: BONJOUR ET BIENVENUE
+  texte: Tout le Niveau 5 d'Excel en une seule vidéo
+  points:
+  - {texte: "Six leçons, avec définitions et exemples résolus", a: "mot:leçons"}
+  - {texte: "Six exercices, du plus simple au type examen", a: "mot:exercices"}
+  - {texte: "Un projet, le reporting mensuel d'un assureur", a: "mot:projet"}
+  voix: Bonjour et bienvenue sur Actu-Basics ! Dans cette vidéo, tu suis tout le Niveau 5 d'Excel, les tableaux croisés
+    dynamiques. Il y a six leçons, puis six exercices entièrement corrigés, et enfin un projet, le reporting mensuel
+    d'un assureur.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+    bulle: Bienvenue !
+    a_bulle: 0.6
+- id: n5-02-accroche
+  type: schema
+  colonnes: 4
+  lignes: 9
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  barre_formule: false
+  etats:
+  - valeurs:
+      A1: Date
+      B1: Région
+      C1: Prime
+      D1: Sinistres
+      A2: 15/01/2026
+      B2: Nord
+      C2: 1 200 €
+      D2: 300 €
+      A3: 20/01/2026
+      B3: Sud
+      C3: 2 400 €
+      D3: 1 000 €
+      A4: 28/01/2026
+      B4: Nord
+      C4: 800 €
+      D4: 0 €
+      A5: 05/02/2026
+      B5: Est
+      C5: 1 000 €
+      D5: 600 €
+      A6: 12/02/2026
+      B6: Sud
+      C6: 1 500 €
+      D6: 0 €
+      A7: 18/02/2026
+      B7: Nord
+      C7: 2 000 €
+      D7: 900 €
+      A8: 03/03/2026
+      B8: Est
+      C8: 700 €
+      D8: 200 €
+      A9: 10/03/2026
+      B9: Nord
+      C9: 1 300 €
+      D9: 500 €
+    tableau: {plage: "A1:D9", nom: Contrats}
+    actif: A1
+    zone_nom: A1
+  - a: "mot:mois"
+    selection: A2:A9
+    note: "Quel mois a rapporté le plus de primes ?"
+  - a: "mot:région#2"
+    selection: B2:B9
+    note: "Quelle région a le ratio sinistres sur primes le plus élevé ?"
+  voix: Commençons par une question d'examen. Voici les contrats d'un assureur, avec leur date, leur région, leur prime
+    et leurs sinistres. Quel mois a rapporté le plus de primes ? Et quelle région a le ratio sinistres sur primes le plus
+    élevé ? Garde tes réponses en tête. À la fin de la vidéo, tu sauras y répondre en un seul tableau, sans écrire une
+    seule formule.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: LA QUESTION D'EXAMEN
+    titre: Un mois et une région
+    couleur: or
+  perso:
+    image: john-prof-determine
+    bulle: Tes réponses ?
+    a_bulle: 1.0
+- id: n5-03-programme
+  type: carton
+  surtitre: AU PROGRAMME
+  texte: Six leçons, puis les exercices et le projet
+  detail: 1. Créer un tableau croisé · 2. Regrouper et afficher autrement · 3. Les champs calculés · 4. Segments et
+    chronologies · 5. Le graphique croisé dynamique · 6. Actualiser et lire le tableau
+  voix: Voici le programme de la vidéo. Tu apprendras d'abord à créer un tableau croisé dynamique, puis à regrouper les
+    dates et les montants. Viendront ensuite les champs calculés, les segments et les chronologies, le graphique croisé
+    dynamique, et enfin l'actualisation. Les exemples suivent les contrats d'Actu-Basics Assurance, une entreprise
+    fictive. Les chapitres sont dans la description, alors avance à ton rythme.
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+    bulle: À ton rythme !
+    a_bulle: 1.0
+- id: n5-04-prerequis
+  type: carton
+  surtitre: AVANT DE COMMENCER
+  texte: Ce niveau s'appuie sur les tableaux structurés du Niveau 3
+  points:
+  - {texte: "Une source propre, en tableau structuré, sans ligne vide", a: "mot:source"}
+  - {texte: "Les tableaux croisés existent dans toutes les versions d'Excel", a: "mot:versions"}
+  - {texte: "Segments et chronologies : Excel 2013 et plus, Microsoft 365", a: "mot:chronologies"}
+  voix: Avant de commencer, un mot sur ce qu'il te faut. Ce niveau s'appuie sur une source propre, un tableau structuré
+    sans ligne vide, comme au Niveau 3. Les tableaux croisés existent dans toutes les versions d'Excel. Les segments et
+    les chronologies demandent Excel 2013 ou une version plus récente.
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-montre

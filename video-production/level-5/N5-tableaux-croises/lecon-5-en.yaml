@@ -1,0 +1,249 @@
+# Excel Level 5 "PivotTables" — lecon-5 (EN), generated from the FR timeline then translated.
+# Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n5-lesson-5-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  graphique: CHART — drawn by Actu-Basics, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+sequences:
+- id: l5-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: A chart connected to a PivotTable
+  points:
+  - texte: PivotTable Analyze > PivotChart
+    a: mot:tab
+  - texte: It shows the groups of the table, without the Grand Total
+    a: mot:groups
+  - texte: A filter, a slicer or a sort changes the table and the chart together
+    a: mot:together
+  voix: Here is the definition first. A PivotChart is a chart linked to a PivotTable. You create it in the PivotTable Analyze
+    tab, with the PivotChart button. It shows the groups of the table, without the grand total. And any filter, slicer or
+    sort applied to the table changes the chart at the same time, because the two stay together.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l5-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: The table and its picture move together
+  points:
+  - texte: The table gives the numbers, the chart lets you see them
+    a: mot:see
+  - texte: One click on a slicer, and both change
+    a: mot:change
+  voix: In plain words, the table gives the numbers, and the chart lets you see them. One click on a slicer, and both change
+    at the same time.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l5-exemple-1
+  type: graphique
+  genre: colonnes
+  categories:
+  - East
+  - North
+  - South
+  valeurs:
+  - 1700
+  - 5300
+  - 3900
+  unite: €
+  axe_max: 6000
+  pas: 1000
+  titre_graphique: Sum of Premium by region (€)
+  trace_a: mot:columns
+  duree_trace: 1.5
+  surligne:
+  - index: 1
+    a: mot:north
+  notes:
+  - texte: 'Same order as the table: East, North, South'
+    a: mot:order
+  - texte: €1,700 + €5,300 + €3,900 = €10,900
+    a: mot:total
+  resultat:
+    texte: The North leads with €5,300
+    a: mot:leads
+  voix: Here is a first example. We click in the table of premium by region, then on PivotChart, and we choose columns, as
+    in Level 3 to compare categories. The bars follow the same order as the table, East, North and South. The North clearly
+    leads. Together, the three columns make ten thousand nine hundred euros, but the grand total has no column.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: Create the PivotChart
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:leads
+- id: l5-exemple-2
+  type: graphique
+  genre: colonnes
+  categories:
+  - East
+  - North
+  - South
+  valeurs:
+  - 1000
+  - 2500
+  - 1500
+  unite: €
+  axe_max: 6000
+  pas: 1000
+  titre_graphique: Sum of Premium by region, Auto slicer (€)
+  trace_a: mot:redrawn
+  duree_trace: 1.5
+  surligne:
+  - index: 1
+    a: mot:north
+  notes:
+  - texte: 'Product slicer: Auto only'
+    a: mot:auto#2
+  - texte: €1,000 + €2,500 + €1,500 = €5,000
+    a: mot:five#2
+  resultat:
+    texte: The slicer filters the table and the chart
+    a: mot:filters
+  voix: Let's move to the second example. We add the Product slicer from the previous lesson, and we click on Auto. The table
+    keeps only the Auto policies, and the chart is redrawn at once. The North stays in the lead, with two thousand five hundred
+    euros. The three columns make five thousand euros. So a single click filters the table and the chart.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: The slicer drives the chart
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:filters
+- id: l5-exemple-3
+  type: graphique
+  genre: colonnes
+  categories:
+  - North
+  - South
+  - East
+  valeurs:
+  - 5300
+  - 3900
+  - 1700
+  unite: €
+  axe_max: 6000
+  pas: 1000
+  titre_graphique: Sum of Premium by region, sorted (€)
+  trace_a: mot:sort
+  duree_trace: 1.5
+  surligne:
+  - index: 0
+    a: mot:first
+  notes:
+  - texte: Right-click a premium > Sort Largest to Smallest
+    a: mot:right-click
+  - texte: 5,300 > 3,900 > 1,700
+    a: mot:staircase
+  resultat:
+    texte: Sorted, the chart reads at a glance
+    a: mot:glance
+  voix: Here is the third example. By default, the regions are in alphabetical order. We right-click a premium in the table,
+    then choose Sort Largest to Smallest. The table and the chart are sorted together. The North comes first, then the South,
+    then the East. The columns go down like a staircase, and the ranking reads at a glance.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: Sort to rank
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:glance
+- id: l5-erreur
+  type: graphique
+  genre: colonnes
+  categories:
+  - East
+  - North
+  - South
+  - Grand Total
+  valeurs:
+  - 1700
+  - 5300
+  - 3900
+  - 10900
+  unite: €
+  axe_max: 12000
+  pas: 2000
+  titre_graphique: Regular chart on range A3:B7 (€)
+  trace_a: 0.4
+  duree_trace: 1.5
+  faux_a: mot:crushes
+  surligne:
+  - index: 3
+    a: mot:crushes
+  notes:
+  - texte: The Grand Total row became a column
+    a: mot:row
+  - texte: 'PivotChart: never a Grand Total'
+    a: mot:pivotchart#2
+  resultat:
+    texte: Draw the PivotChart, not a regular chart
+    a: mot:draw
+  voix: Now for the common mistake. We select the PivotTable with the mouse, total included, and insert a regular chart. The
+    grand total row becomes a column, which crushes the three regions. The fix is to use the PivotChart button. The PivotChart
+    never shows the grand total. So always draw the PivotChart, not a regular chart.
+  apres: 1.8
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: The Grand Total in the chart
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: mot:fix
+    bulle: Not the total!
+    a_bulle: mot:crushes
+- id: l5-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: The PivotChart follows its table, filters and sorts included
+  points:
+  - texte: Analyze > PivotChart, without the Grand Total
+    a: mot:pivotchart
+  - texte: A slicer filters the table and the chart together
+    a: mot:slicer
+  - texte: Sort Largest to Smallest to rank
+    a: mot:sort
+  voix: Let's sum up this lesson. You create the PivotChart in the Analyze tab, and it never shows the grand total. A slicer
+    filters the table and the chart together. And to rank the groups, you sort them from largest to smallest.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

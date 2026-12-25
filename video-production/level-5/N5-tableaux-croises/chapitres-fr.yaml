@@ -1,0 +1,109 @@
+# Excel Niveau 5 — cartes de chapitre (FR), placées avant chaque leçon (DEC-080 : pas de salutation ; aucun « : » ni « ; » dans la voix).
+langue: fr
+nom_fichier: actu-basics-n5-chapitres-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes: {}
+sequences:
+- id: ch-01
+  type: chapitre
+  numero: 1
+  etapes: &etapes ['1', '2', '3', '4', '5', '6', EX]
+  surtitre: CHAPITRE 1 SUR 6
+  titre: Créer un tableau croisé dynamique
+  detail: "Résumer une table en quelques clics"
+  voix: Commençons par le premier chapitre, le tableau croisé dynamique. Il résume toute une table en quelques clics, sans une seule formule.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+- id: ch-02
+  type: chapitre
+  numero: 2
+  etapes: *etapes
+  surtitre: CHAPITRE 2 SUR 6
+  titre: Regrouper et afficher autrement
+  detail: "Des mois, des tranches et des pourcentages"
+  voix: Tu sais créer un tableau croisé. Deuxième chapitre, regrouper des dates par mois et montrer la part de chaque groupe.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: ch-03
+  type: chapitre
+  numero: 3
+  etapes: *etapes
+  surtitre: CHAPITRE 3 SUR 6
+  titre: Les champs calculés
+  detail: "Un ratio calculé sur les bonnes sommes"
+  voix: Tu sais maintenant regrouper. Troisième chapitre, les champs calculés, pour obtenir un ratio juste comme les sinistres sur primes.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+- id: ch-04
+  type: chapitre
+  numero: 4
+  etapes: *etapes
+  surtitre: CHAPITRE 4 SUR 6
+  titre: Segments et chronologies
+  detail: "Filtrer en un clic"
+  voix: Les calculs sont en place. Quatrième chapitre, les segments et les chronologies, qui filtrent le tableau en un seul clic.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-determine
+- id: ch-05
+  type: chapitre
+  numero: 5
+  etapes: *etapes
+  surtitre: CHAPITRE 5 SUR 6
+  titre: Le graphique croisé dynamique
+  detail: "Le tableau et son graphique ensemble"
+  voix: Tu sais maintenant filtrer. Cinquième chapitre, le graphique croisé dynamique, qui suit son tableau à chaque filtre et à chaque tri.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-neutre
+- id: ch-06
+  type: chapitre
+  numero: 6
+  etapes: *etapes
+  surtitre: CHAPITRE 6 SUR 6
+  titre: Actualiser et lire le tableau
+  detail: "Des chiffres toujours à jour"
+  voix: Dernier chapitre avant les exercices, actualiser le tableau croisé et lire ses valeurs avec une formule qui ne se trompe pas de case.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-livre

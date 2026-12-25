@@ -1,0 +1,330 @@
+# Excel Niveau 5 — leçon 1 : créer un tableau croisé dynamique (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Le tableau croisé est dessiné sur une nouvelle feuille : colonnes A à C pour le résultat, E et F pour les zones du volet
+# des champs (schéma, pas une capture d'Excel). Les prises réelles d'Excel (prises/PRISES_ESSAI.md) viendront s'ajouter.
+langue: fr
+nom_fichier: actu-basics-n5-lecon-1-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+sequences:
+- id: l1-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Un tableau qui résume une table en regroupant ses lignes
+  points:
+  - {texte: "Il regroupe les lignes qui ont la même valeur dans un champ, par exemple la région", a: "mot:regroupe"}
+  - {texte: "Il calcule un résumé pour chaque groupe, une somme ou un nombre", a: "mot:calcule"}
+  - {texte: "Quatre zones à remplir, Lignes, Colonnes, Valeurs et Filtres", a: "mot:quatre"}
+  - {texte: "Insertion > Tableau croisé dynamique, à partir d'un tableau structuré", a: "mot:insertion"}
+  voix: Voici d'abord la définition. Un tableau croisé dynamique est un tableau qui résume une table de données. Il
+    regroupe les lignes qui ont la même valeur dans un champ, par exemple la même région. Puis il calcule un résumé
+    pour chaque groupe, le plus souvent une somme ou un nombre de lignes. On le construit en plaçant des champs dans
+    quatre zones, les lignes, les colonnes, les valeurs et les filtres. On le crée dans l'onglet Insertion, à partir
+    d'un tableau structuré.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l1-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Ranger des fiches en piles, puis additionner chaque pile
+  points:
+  - {texte: "Une pile par région, c'est la zone Lignes", a: "mot:pile"}
+  - {texte: "Le total de chaque pile, c'est la zone Valeurs", a: "mot:total"}
+  - {texte: "Aucune formule à écrire, Excel fait les piles", a: "mot:formule"}
+  voix: En clair, imagine que chaque contrat est une fiche. Tu ranges les fiches en une pile par région, c'est la zone
+    des lignes. Puis tu fais le total de chaque pile, c'est la zone des valeurs. Et tu n'écris aucune formule, Excel
+    fait les piles pour toi.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l1-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 9
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &src
+      A1: Contrat
+      B1: Région
+      C1: Produit
+      D1: Prime
+      A2: P-201
+      B2: Nord
+      C2: Auto
+      D2: 1 200 €
+      A3: P-202
+      B3: Sud
+      C3: Santé
+      D3: 2 400 €
+      A4: P-203
+      B4: Nord
+      C4: Habitation
+      D4: 800 €
+      A5: P-204
+      B5: Est
+      C5: Auto
+      D5: 1 000 €
+      A6: P-205
+      B6: Sud
+      C6: Auto
+      D6: 1 500 €
+      A7: P-206
+      B7: Nord
+      C7: Santé
+      D7: 2 000 €
+      A8: P-207
+      B8: Est
+      C8: Habitation
+      D8: 700 €
+      A9: P-208
+      B9: Nord
+      C9: Auto
+      D9: 1 300 €
+    tableau: {plage: "A1:D9", nom: Contrats}
+    actif: B3
+    zone_nom: B3
+    formule: Sud
+    note: Huit contrats fictifs dans le tableau Contrats
+  - a: "mot:insertion"
+    selection: A1:D9
+    note: Insertion > Tableau croisé dynamique > Nouvelle feuille
+  - a: "mot:feuille"
+    tableau: null
+    selection: null
+    valeurs: &vide {}
+    actif: A3
+    zone_nom: A3
+    formule: ''
+    note: "Cadre vide · volet des champs : Filtres, Colonnes, Lignes, Valeurs"
+  - a: "mot:lignes"
+    valeurs: &lignes
+      <<: *vide
+      A3: Région
+      A4: Est
+      A5: Nord
+      A6: Sud
+      A7: Total général
+    remplissages: {A4: jaune, A5: jaune, A6: jaune}
+    note: "Lignes : Région · une ligne par région, par ordre alphabétique"
+  - a: "mot:valeurs"
+    valeurs: &lv
+      <<: *lignes
+      B3: Somme de Prime
+      B4: 1 700 €
+      B5: 5 300 €
+      B6: 3 900 €
+      B7: 10 900 €
+    remplissages: {B4: vert, B5: vert, B6: vert}
+    note: "Lignes : Région · Valeurs : Somme de Prime"
+    calcul: "Nord : 1 200 + 800 + 2 000 + 1 300 = 5 300 €"
+  - a: "mot:contrôle"
+    remplissages: {B7: vert}
+    actif: B7
+    zone_nom: B7
+    calcul: "1 700 + 5 300 + 3 900 = 10 900 € = total des primes"
+    resultat: Les primes par région, sans une seule formule
+  voix: Voici un premier exemple. Le tableau Contrats liste huit contrats, avec leur région, leur produit et leur prime.
+    On clique dans le tableau, puis dans l'onglet Insertion, sur Tableau croisé dynamique, et on choisit une nouvelle
+    feuille. Le cadre est vide, et le volet des champs s'ouvre à droite. On fait glisser le champ Région dans la zone
+    des lignes. Excel écrit une ligne par région, Est, Nord et Sud. On fait glisser le champ Prime dans la zone des
+    valeurs. Pour le Nord, Excel additionne mille deux cents, huit cents, deux mille et mille trois cents, soit cinq
+    mille trois cents euros. Le total général fait dix mille neuf cents euros, et le contrôle tombe juste, c'est bien la
+    somme des huit primes.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Les primes par région
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:contrôle"
+- id: l1-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 9
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs: *lv
+    actif: A3
+    zone_nom: A3
+    formule: ''
+    note: On part du tableau des primes par région
+  - a: "mot:colonnes"
+    valeurs: &croise
+      <<: *vide
+      A3: Région
+      B3: Auto
+      C3: Habitation
+      D3: Santé
+      A4: Est
+      B4: 1 000 €
+      C4: 700 €
+      A5: Nord
+      B5: 2 500 €
+      C5: 800 €
+      D5: 2 000 €
+      A6: Sud
+      B6: 1 500 €
+      D6: 2 400 €
+      A7: Total général
+      B7: 5 000 €
+      C7: 1 500 €
+      D7: 4 400 €
+    remplissages: {B3: jaune, C3: jaune, D3: jaune}
+    note: "Colonnes : Produit · une colonne par produit"
+  - a: "mot:croisement"
+    remplissages: {A5: vert, B3: vert, B5: vert}
+    calcul: "Nord et Auto : 1 200 + 1 300 = 2 500 €"
+  - a: "mot:vide"
+    remplissages: {C6: rouge, D4: rouge}
+    note: Aucun contrat Habitation au Sud, aucune somme à afficher
+  - a: "mot:colonne#2"
+    remplissages: {B7: vert, C7: vert, D7: vert}
+    calcul: "5 000 + 1 500 + 4 400 = 10 900 €"
+    resultat: Le même total, vu sous deux angles
+  voix: Passons au deuxième exemple. On garde la région en lignes, et on fait glisser le champ Produit dans la zone des
+    colonnes. Le tableau se croise, avec une colonne par produit. Chaque case est le croisement d'une région et d'un
+    produit. Le Nord et l'Auto, par exemple, font mille deux cents plus mille trois cents, soit deux mille cinq cents
+    euros. Une case reste vide quand aucun contrat ne correspond, comme l'Habitation au Sud. Enfin, le total de chaque
+    colonne donne cinq mille, mille cinq cents et quatre mille quatre cents euros, et leur somme fait encore dix mille
+    neuf cents euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Croiser la région et le produit
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:colonne#2"
+- id: l1-exemple-3
+  type: schema
+  colonnes: 3
+  lignes: 9
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs: *lv
+    actif: B4
+    zone_nom: B4
+    formule: ''
+    note: "Combien de contrats par région ?"
+  - a: "mot:paramètres"
+    note: Clic sur Somme de Prime > Paramètres des champs de valeurs
+  - a: "mot:nombre#2"
+    valeurs: &nb
+      <<: *lignes
+      B3: Nombre de Prime
+      B4: '2'
+      B5: '4'
+      B6: '2'
+      B7: '8'
+    remplissages: {B4: vert, B5: vert, B6: vert}
+    note: "Valeurs : Nombre de Prime · synthèse par Nombre"
+  - a: "mot:huit"
+    remplissages: {B7: vert}
+    calcul: "2 + 4 + 2 = 8 contrats"
+    resultat: Nombre compte les lignes, Somme additionne
+  voix: Voici le troisième exemple. On veut maintenant le nombre de contrats par région. On clique sur Somme de Prime,
+    dans la zone des valeurs, puis sur Paramètres des champs de valeurs. On choisit la synthèse par nombre, au lieu de
+    la somme. Le tableau compte alors les lignes de chaque groupe, deux à l'Est, quatre au Nord et deux au Sud. Le total
+    fait huit, comme les huit contrats du tableau.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Compter au lieu d'additionner
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:huit"
+- id: l1-erreur
+  type: schema
+  colonnes: 3
+  lignes: 9
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      <<: *vide
+      A3: Prime
+      A4: 700 €
+      A5: 800 €
+      A6: 1 000 €
+      A7: 1 200 €
+      A8: 1 300 €
+      A9: '…'
+    actif: A3
+    zone_nom: A3
+    formule: ''
+    note: "Lignes : Prime · la mauvaise zone"
+  - a: "mot:liste"
+    faux: true
+  - a: "mot:replace"
+    faux: false
+    valeurs: *lv
+    resultat: "Région en Lignes, Prime en Valeurs"
+  voix: Voici maintenant l'erreur fréquente. On fait glisser le champ Prime dans la zone des lignes, au lieu de la zone
+    des valeurs. Excel ne calcule rien. Il fait une liste de tous les montants différents, un par ligne. La correction
+    est simple. On replace Prime dans la zone des valeurs, et Région dans la zone des lignes. Retiens que ce qu'on
+    regroupe va en lignes, et ce qu'on calcule va en valeurs.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Un nombre dans la zone Lignes
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:replace"
+    bulle: Pas en lignes !
+    a_bulle: "mot:liste"
+- id: l1-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Ce qu'on regroupe en Lignes, ce qu'on calcule en Valeurs
+  points:
+  - {texte: "Insertion > Tableau croisé dynamique, depuis un tableau structuré", a: "mot:insertion"}
+  - {texte: "Un champ en Colonnes croise deux critères", a: "mot:croise"}
+  - {texte: "Paramètres des champs de valeurs : Somme ou Nombre", a: "mot:nombre"}
+  - {texte: "Contrôle : le total général égale le total de la table", a: "mot:contrôle"}
+  voix: Retenons l'essentiel de cette leçon. On crée un tableau croisé dynamique depuis l'onglet Insertion, à partir
+    d'un tableau structuré. Ce qu'on regroupe va en lignes, et ce qu'on calcule va en valeurs. Un champ en colonnes
+    croise deux critères. Dans les paramètres des champs de valeurs, on choisit la somme ou le nombre. Et pour le
+    contrôle, le total général doit égaler le total de la table.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

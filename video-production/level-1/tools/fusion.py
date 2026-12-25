@@ -48,6 +48,14 @@ def intervalles(parties: list[dict], morceaux: list[str]) -> list[tuple[float, f
     return out
 
 
+def ligne_fiche(k: int, v: dict, nom: str, d: float) -> list[str]:
+    lg = nom.rsplit("-", 1)[1]
+    etiquette = {"fr": ("Fichier", "Légende"), "en": ("File", "Caption")}[lg]
+    return [f"## {k}. {v['titre'][lg]}", "",
+            f"- {etiquette[0]} : `{nom}.mp4` ({(d + s1.FIN_S) // 60:.0f} min {(d + s1.FIN_S) % 60:02.0f}), `{nom}.srt`",
+            f"- {etiquette[1]} : {v['legende'][lg]} {' '.join(v['hashtags'][lg])}", ""]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("langue", choices=["fr", "en"])
@@ -79,13 +87,19 @@ def main():
             d = sum(t1 - t0 for t0, t1 in bouts)
             if d + s1.FIN_S > MAX_S:
                 raise SystemExit(f"{nom} : {d + s1.FIN_S:.0f} s, plus de {MAX_S / 60:.0f} min")
+            deja = (a.sortie / f"{nom}.mp4").exists() and (a.sortie / f"{nom}.srt").exists()
             mes, decal = [], 0.0
-            for t0, t1 in bouts:
+            for t0, t1 in ([] if deja else bouts):
                 mes += [(max(x, t0) - t0 + decal, min(y, t1) - t0 + decal, c) for x, y, c in cues if y > t0 and x < t1]
                 decal += t1 - t0
-            with (a.sortie / f"{nom}.srt").open("w", encoding="utf-8") as fo:
-                for i, (x, y, c) in enumerate(mes, 1):
-                    fo.write(f"{i}\n{s1.ts(x)} --> {s1.ts(y)}\n{c}\n\n")
+            if not deja:
+                with (a.sortie / f"{nom}.srt").open("w", encoding="utf-8") as fo:
+                    for i, (x, y, c) in enumerate(mes, 1):
+                        fo.write(f"{i}\n{s1.ts(x)} --> {s1.ts(y)}\n{c}\n\n")
+            if deja:                                     # déjà monté : seulement la ligne de la liste
+                fiche += ligne_fiche(k, v, nom, d)
+                print(f"{nom} : déjà monté", flush=True)
+                continue
             ass = tmp / f"st{k}.ass"
             ass.write_text(
                 "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 0\n\n"
@@ -127,10 +141,7 @@ def main():
             subprocess.run(["ffmpeg", "-nostdin", "-y", "-hide_banner", "-loglevel", "error", "-i", str(brut), "-af", ln,
                             "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
                             str(a.sortie / f"{nom}.mp4")], check=True, timeout=1800)
-            etiquette = {"fr": ("Fichier", "Légende"), "en": ("File", "Caption")}[lg]
-            fiche += [f"## {k}. {v['titre'][lg]}", "",
-                      f"- {etiquette[0]} : `{nom}.mp4` ({(d + s1.FIN_S) // 60:.0f} min {(d + s1.FIN_S) % 60:02.0f}), `{nom}.srt`",
-                      f"- {etiquette[1]} : {v['legende'][lg]} {' '.join(v['hashtags'][lg])}", ""]
+            fiche += ligne_fiche(k, v, nom, d)
             print(f"{nom} : {d + s1.FIN_S:.1f} s", flush=True)
     (a.sortie / f"fusions-{lg}.md").write_text("\n".join(fiche), encoding="utf-8")
 

@@ -1,0 +1,389 @@
+# Excel Level 5 "PivotTables" — lecon-4 (EN), generated from the FR timeline then translated.
+# Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n5-lesson-4-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+sequences:
+- id: l4-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: Buttons that filter the PivotTable in one click
+  points:
+  - texte: A slicer shows one button per value of a field, for example the product
+    a: mot:button
+  - texte: A timeline filters a date field, by month or by quarter
+    a: mot:timeline
+  - texte: PivotTable Analyze > Insert Slicer, Insert Timeline
+    a: mot:insert
+  - texte: The current filter stays visible, unlike a hidden filter
+    a: mot:visible
+  voix: Here is the definition first. A slicer is a panel of buttons, one button per value of a field, for example one button
+    per product. A click on a button filters the PivotTable. A timeline does the same for a date field, with a bar of months
+    or quarters. You add them in the PivotTable Analyze tab, with Insert Slicer and Insert Timeline. Their big advantage is
+    that the current filter stays visible.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l4-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: A remote control for your table
+  points:
+  - texte: Each button picks the cards to keep
+    a: mot:keep
+  - texte: The totals are recalculated at once
+    a: mot:once
+  voix: In plain words, a slicer is a remote control for your table. Each button picks the cards to keep, and the totals are
+    recalculated at once.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l4-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A3: Region
+      B3: Sum of Premium
+      A4: East
+      B4: €1,700
+      A5: North
+      B5: €5,300
+      A6: South
+      B6: €3,900
+      A7: Grand Total
+      B7: €10,900
+      D2: Product
+      D3: Auto
+      D4: Home
+      D5: Health
+    remplissages:
+      D3: bleu
+      D4: bleu
+      D5: bleu
+    actif: A3
+    zone_nom: A3
+    formule: ''
+    note: Product slicer · all three buttons are lit
+  - a: mot:auto#2
+    remplissages:
+      D3: bleu
+      D4: gris
+      D5: gris
+    note: A click on the Auto button
+  - a: mot:north
+    valeurs:
+      A3: Region
+      B3: Sum of Premium
+      A4: East
+      B4: €1,000
+      A5: North
+      B5: €2,500
+      A6: South
+      B6: €1,500
+      A7: Grand Total
+      B7: €5,000
+      D2: Product
+      D3: Auto
+      D4: Home
+      D5: Health
+    remplissages:
+      D3: bleu
+      B5: vert
+      D4: gris
+      D5: gris
+    calcul: 'North, Auto: €1,200 + €1,300 = €2,500'
+  - a: mot:total
+    remplissages:
+      D3: bleu
+      B7: vert
+      D4: gris
+      D5: gris
+    calcul: €1,000 + €2,500 + €1,500 = €5,000
+    resultat: Auto premium by region, in one click
+  voix: Here is a first example. We insert a slicer on the Product field. It shows three buttons, Auto, Home and Health, all
+    lit. We click on Auto. The table keeps only the Auto policies. For the North, one thousand two hundred plus one thousand
+    three hundred remain, which is two thousand five hundred euros. The total drops to five thousand euros, the total of the
+    Auto premiums.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: Filter by product
+    couleur: bleu
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:total
+- id: l4-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A3: Region
+      B3: Sum of Premium
+      A4: East
+      B4: €1,000
+      A5: North
+      B5: €2,500
+      A6: South
+      B6: €1,500
+      A7: Grand Total
+      B7: €5,000
+      D2: Product
+      D3: Auto
+      D4: Home
+      D5: Health
+    remplissages:
+      D3: bleu
+      D4: gris
+      D5: gris
+    actif: A3
+    zone_nom: A3
+    formule: ''
+    note: The slicer keeps Auto
+  - a: mot:ctrl
+    remplissages:
+      D3: bleu
+      D5: bleu
+      D4: gris
+    note: Ctrl + click on Health, or the Multi-Select button
+  - a: mot:south
+    valeurs:
+      A3: Region
+      B3: Sum of Premium
+      A4: East
+      B4: €1,000
+      A5: North
+      B5: €4,500
+      A6: South
+      B6: €3,900
+      A7: Grand Total
+      B7: €9,400
+      D2: Product
+      D3: Auto
+      D4: Home
+      D5: Health
+    remplissages:
+      D3: bleu
+      D5: bleu
+      B6: vert
+      D4: gris
+    calcul: 'South: €1,500 + €2,400 = €3,900'
+  - a: mot:nine#2
+    remplissages:
+      D3: bleu
+      D5: bleu
+      B7: vert
+      D4: gris
+    calcul: €10,900 − €800 − €700 = €9,400
+    resultat: Two products kept, Home left out
+  voix: Let's move to the second example. We want Auto and Health together. We hold down the Ctrl key, and click on Health.
+    Two buttons are lit. For the South, we add one thousand five hundred of Auto and two thousand four hundred of Health,
+    which is three thousand nine hundred euros. The total is nine thousand four hundred euros. To check, we take the two Home
+    policies, eight hundred and seven hundred, away from ten thousand nine hundred.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: Several buttons at once
+    couleur: bleu
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:check
+- id: l4-exemple-3
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A3: Region
+      B3: Sum of Premium
+      A4: East
+      B4: €1,700
+      A5: North
+      B5: €5,300
+      A6: South
+      B6: €3,900
+      A7: Grand Total
+      B7: €10,900
+      A1: Jan
+      B1: Feb
+      C1: Mar
+    remplissages:
+      A1: bleu
+      B1: bleu
+      C1: bleu
+    actif: A3
+    zone_nom: A3
+    formule: ''
+    note: Timeline on Date, in row 1
+  - a: mot:february#2
+    remplissages:
+      A1: gris
+      B1: bleu
+      C1: gris
+    note: Timeline · only Feb is selected
+  - a: mot:policies
+    valeurs:
+      A3: Region
+      B3: Sum of Premium
+      A4: East
+      B4: €1,000
+      A5: North
+      B5: €2,000
+      A6: South
+      B6: €1,500
+      A7: Grand Total
+      B7: €4,500
+      A1: Jan
+      B1: Feb
+      C1: Mar
+    remplissages:
+      A1: gris
+      B1: bleu
+      C1: gris
+      B4: vert
+      B5: vert
+      B6: vert
+    calcul: 'February: €1,000 + €1,500 + €2,000 = €4,500'
+    resultat: February's total, already seen in lesson 2
+  voix: Here is the third example, with a timeline on the Date field. It shows a bar with January, February and March. We
+    click on February. Three policies remain, one per region, one thousand euros in the East, two thousand in the North and
+    one thousand five hundred in the South. The total is four thousand five hundred euros, the same as February in the previous
+    lesson.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: Filter by month with a timeline
+    couleur: bleu
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:previous
+- id: l4-erreur
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A3: Region
+      B3: Sum of Premium
+      A4: East
+      B4: €1,000
+      A5: North
+      B5: €2,500
+      A6: South
+      B6: €1,500
+      A7: Grand Total
+      B7: €5,000
+      D2: Product
+      D3: Auto
+      D4: Home
+      D5: Health
+    remplissages:
+      D3: bleu
+      B7: rouge
+      D4: gris
+      D5: gris
+    actif: B7
+    zone_nom: B7
+    formule: '5000'
+    note: 'Report sent: "Total premium €5,000"'
+  - a: mot:forgot
+    faux: true
+    note: The slicer was still filtering on Auto
+  - a: mot:clear
+    faux: false
+    valeurs:
+      A3: Region
+      B3: Sum of Premium
+      A4: East
+      B4: €1,700
+      A5: North
+      B5: €5,300
+      A6: South
+      B6: €3,900
+      A7: Grand Total
+      B7: €10,900
+      D2: Product
+      D3: Auto
+      D4: Home
+      D5: Health
+    remplissages:
+      D3: bleu
+      D4: bleu
+      D5: bleu
+      B7: vert
+    formule: '10900'
+    resultat: 'Filter cleared: €10,900'
+  voix: Now for the common mistake. We send a report that announces five thousand euros of premium in total. But we forgot
+    that the slicer was still filtering on Auto. Before copying a total, look at the slicers. The Clear Filter button, at
+    the top right of the slicer, lights all the buttons again, and the total goes back to ten thousand nine hundred euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: A forgotten filter
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: mot:clear
+    bulle: Forgotten filter!
+    a_bulle: mot:forgot
+- id: l4-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: A slicer filters in one click, and shows what it filters
+  points:
+  - texte: Insert a slicer for a field, a timeline for dates
+    a: mot:timeline
+  - texte: Ctrl + click to keep several buttons
+    a: mot:ctrl
+  - texte: Clear the filter before copying a total
+    a: mot:clear
+  voix: Let's sum up this lesson. You insert a slicer to filter a field, and a timeline to filter dates. With the Ctrl key,
+    you keep several buttons. And before copying a total, you check the slicers, then click on Clear Filter if needed.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre
