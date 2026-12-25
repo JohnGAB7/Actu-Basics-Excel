@@ -15,8 +15,8 @@ N1 = ICI.parent.parent / "level-1"
 NUIT, TURQUOISE, OR, BLANC = "#0B1F33", "#13B8B0", "#D6A94A", "#FFFFFF"
 INTER = "/usr/share/fonts/opentype/inter/"
 TEXTES = {
-    "fr": {"tag": "EXCEL · NIVEAU 6", "mots": ["Importer.", "Nettoyer.", "Actualiser."], "chiffre": "6"},
-    "en": {"tag": "EXCEL · LEVEL 6", "mots": ["Import.", "Clean.", "Refresh."], "chiffre": "6"},
+    "fr": {"tag": "EXCEL · NIVEAU 6", "mots": ["Importer.", "Nettoyer.", "Combiner."], "chiffre": "6"},
+    "en": {"tag": "EXCEL · LEVEL 6", "mots": ["Import.", "Clean.", "Combine."], "chiffre": "6"},
 }
 ZONE_GRAPHIQUE = (737, 164, 1753, 814)   # le cadre blanc du graphique dans l'image 1920 x 1080
 
@@ -39,7 +39,10 @@ def miniature(langue, image):
     # gros chiffre derrière les mots
     d.text((40, 40), t["chiffre"], font=police("Inter-Black.otf", 560), fill="#1A4168")
     d.text((60, 60), t["tag"], font=police("Inter-Bold.otf", 34), fill=TURQUOISE)
-    f = police("Inter-ExtraBold.otf", 96)
+    taille = 96            # réduite si le mot le plus long toucherait la tête du personnage
+    while max(d.textlength(m, font=police("Inter-ExtraBold.otf", taille)) for m in t["mots"]) > 470:
+        taille -= 2
+    f = police("Inter-ExtraBold.otf", taille)
     y = 130
     for i, mot in enumerate(t["mots"]):
         d.text((60, y), mot, font=f, fill=OR if i == len(t["mots"]) - 1 else BLANC)
