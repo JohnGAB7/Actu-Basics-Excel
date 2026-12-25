@@ -24,6 +24,7 @@ conf = yaml.safe_load((ICI / "prises" / "prises.yaml").read_text(encoding="utf-8
 for partie, c in conf.items():
     if c["langue"] != args.langue:
         continue
+    partie = c.get("partie", partie)
     d = args.rendu / partie
     mp4 = next(p for p in d.glob("*.mp4"))
     with next(d.glob("*-script-minute.csv")).open(encoding="utf-8") as f:
