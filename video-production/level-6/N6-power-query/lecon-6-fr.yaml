@@ -1,0 +1,432 @@
+# Excel Niveau 6 — leçon 6 : colonnes conditionnelles et paramètres (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; l'éditeur Power Query est dessiné en schéma (pas une capture d'Excel).
+langue: fr
+nom_fichier: actu-basics-n6-lecon-6-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+sequences:
+- id: l6-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Une colonne conditionnelle teste des règles dans l'ordre, un paramètre stocke une valeur réutilisable
+  points:
+  - texte: 'Ajouter une colonne > Colonne conditionnelle : si… alors… sinon'
+    a: mot:conditionnelle
+  - texte: Les règles sont testées de haut en bas, la première vraie l'emporte
+    a: mot:l'emporte
+  - texte: 'Accueil > Gérer les paramètres : une valeur nommée, utilisée par les étapes'
+    a: mot:paramètre
+  - texte: 'Colonne personnalisée : un calcul sur chaque ligne, comme [Prime] × Taux'
+    a: mot:personnalisée
+  voix: Voici d'abord la définition. Une colonne conditionnelle se crée dans l'onglet Ajouter une colonne. On écrit des règles
+    de la forme si, alors, sinon. Power Query teste les règles de haut en bas, et la première règle vraie l'emporte. Un paramètre
+    est une valeur nommée, créée avec Gérer les paramètres, que les étapes peuvent utiliser. Enfin, une colonne personnalisée
+    fait un calcul sur chaque ligne, par exemple la prime multipliée par le taux.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l6-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Les règles de gestion écrites une seule fois
+  points:
+  - texte: Changer le taux à un seul endroit change tout le calcul
+    a: mot:endroit
+  - texte: La règle s'applique aussi aux contrats des mois suivants
+    a: mot:suivants
+  voix: En clair, on écrit les règles de gestion une seule fois. Si le taux de commission change, on le modifie à un seul
+    endroit, et tout le calcul suit. Et la même règle s'applique aux contrats des mois suivants.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l6-exemple-1
+  type: schema
+  colonnes: 3
+  lignes: 11
+  largeur_cellule: 270
+  hauteur_cellule: 36
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Prime
+      A2: P-301
+      B2: 1 200
+      A3: P-302
+      B3: 2 400
+      A4: P-303
+      B4: '800'
+      A5: P-304
+      B5: 1 600
+      A6: P-305
+      B6: 1 000
+      A7: P-306
+      B7: 1 500
+      A8: P-307
+      B8: 2 000
+      A9: P-308
+      B9: '700'
+      A10: P-309
+      B10: 1 300
+      A11: P-310
+      B11: '900'
+    actif: B1
+    zone_nom: B1
+    formule: Prime
+    note: Éditeur Power Query · les dix contrats
+  - a: mot:conditionnelle
+    note: Si Prime ≥ 2 000 alors Gros · sinon si Prime ≥ 1 000 alors Moyen · sinon Petit
+  - a: mot:gros#2
+    valeurs:
+      A1: Contrat
+      B1: Prime
+      C1: Tranche
+      A2: P-301
+      B2: 1 200
+      C2: Moyen
+      A3: P-302
+      B3: 2 400
+      C3: Gros
+      A4: P-303
+      B4: '800'
+      C4: Petit
+      A5: P-304
+      B5: 1 600
+      C5: Moyen
+      A6: P-305
+      B6: 1 000
+      C6: Moyen
+      A7: P-306
+      B7: 1 500
+      C7: Moyen
+      A8: P-307
+      B8: 2 000
+      C8: Gros
+      A9: P-308
+      B9: '700'
+      C9: Petit
+      A10: P-309
+      B10: 1 300
+      C10: Moyen
+      A11: P-310
+      B11: '900'
+      C11: Petit
+    remplissages:
+      C2: bleu
+      C3: vert
+      C4: gris
+      C5: bleu
+      C6: bleu
+      C7: bleu
+      C8: vert
+      C9: gris
+      C10: bleu
+      C11: gris
+    note: La colonne Tranche est calculée pour chaque ligne
+  - a: mot:compte
+    calcul: 'Gros : 2 · Moyen : 5 · Petit : 3 · 2 + 5 + 3 = 10'
+    resultat: Chaque contrat a sa tranche
+  voix: Voici un premier exemple. La direction classe les contrats en trois tranches. On clique sur Colonne conditionnelle,
+    dans l'onglet Ajouter une colonne. Première règle, si la prime est supérieure ou égale à deux mille, alors Gros. Deuxième
+    règle, si elle est supérieure ou égale à mille, alors Moyen. Sinon, le contrat est Petit. Le contrat P-302, à deux mille
+    quatre cents, est un gros contrat. On compte deux gros, cinq moyens et trois petits, soit les dix contrats.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Classer avec une colonne conditionnelle
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:compte
+- id: l6-exemple-2
+  type: schema
+  colonnes: 3
+  lignes: 11
+  largeur_cellule: 270
+  hauteur_cellule: 36
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Prime
+      A2: P-301
+      B2: 1 200
+      A3: P-302
+      B3: 2 400
+      A4: P-303
+      B4: '800'
+      A5: P-304
+      B5: 1 600
+      A6: P-305
+      B6: 1 000
+      A7: P-306
+      B7: 1 500
+      A8: P-307
+      B8: 2 000
+      A9: P-308
+      B9: '700'
+      A10: P-309
+      B10: 1 300
+      A11: P-310
+      B11: '900'
+    actif: A1
+    zone_nom: A1
+    formule: ''
+    note: 'Gérer les paramètres > Nouveau : Taux, nombre décimal, 0,10'
+  - a: mot:personnalisée
+    note: 'Colonne personnalisée : Commission = [Prime] × Taux'
+  - a: mot:vingt
+    valeurs:
+      A1: Contrat
+      B1: Prime
+      C1: Commission
+      A2: P-301
+      B2: 1 200
+      C2: '120'
+      A3: P-302
+      B3: 2 400
+      C3: '240'
+      A4: P-303
+      B4: '800'
+      C4: '80'
+      A5: P-304
+      B5: 1 600
+      C5: '160'
+      A6: P-305
+      B6: 1 000
+      C6: '100'
+      A7: P-306
+      B7: 1 500
+      C7: '150'
+      A8: P-307
+      B8: 2 000
+      C8: '200'
+      A9: P-308
+      B9: '700'
+      C9: '70'
+      A10: P-309
+      B10: 1 300
+      C10: '130'
+      A11: P-310
+      B11: '900'
+      C11: '90'
+    remplissages:
+      C2: vert
+      C3: vert
+      C4: vert
+      C5: vert
+      C6: vert
+      C7: vert
+      C8: vert
+      C9: vert
+      C10: vert
+      C11: vert
+    actif: C2
+    zone_nom: C2
+    formule: = [Prime] × Taux
+    calcul: 1 200 × 0,10 = 120
+    note: Un calcul par ligne
+  - a: mot:douze
+    calcul: '13 400 × 0,10 = 1 340 € · avec 0,12 : 13 400 × 0,12 = 1 608 €'
+    resultat: Le taux change à un seul endroit
+  voix: Passons au deuxième exemple. La commission des conseillers vaut dix pour cent de la prime. On crée d'abord un paramètre,
+    avec Gérer les paramètres. On l'appelle Taux, et on lui donne la valeur zéro virgule dix. Puis on ajoute une colonne personnalisée,
+    la prime multipliée par Taux. Pour P-301, mille deux cents fois zéro virgule dix donnent cent vingt euros. Au total, les
+    commissions font mille trois cent quarante euros. Si le taux passe à douze pour cent, on change seulement le paramètre,
+    et le total devient mille six cent huit euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Un paramètre pour le taux
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:douze
+- id: l6-exemple-3
+  type: schema
+  colonnes: 3
+  lignes: 4
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Tranche
+      B1: Contrats
+      C1: Commission
+      A2: Gros
+      B2: '2'
+      C2: '440'
+      A3: Moyen
+      B3: '5'
+      C3: '660'
+      A4: Petit
+      B4: '3'
+      C4: '240'
+    actif: A1
+    zone_nom: A1
+    formule: Tranche
+    note: Requête Résumé, chargée dans une feuille
+  - a: mot:actualiser
+    note: Fichier d'avril déposé · Données > Actualiser tout
+  - a: mot:moyen#2
+    valeurs:
+      A1: Tranche
+      B1: Contrats
+      C1: Commission
+      A2: Gros
+      B2: '2'
+      C2: '440'
+      A3: Moyen
+      B3: '7'
+      C3: '960'
+      A4: Petit
+      B4: '3'
+      C4: '240'
+    remplissages:
+      B3: vert
+      C3: vert
+    actif: C3
+    zone_nom: C3
+    formule: '960'
+    calcul: 660 + 110 + 190 = 960
+    resultat: Tranche et commission calculées pour avril aussi
+  voix: Voici le troisième exemple. La requête Résumé regroupe les contrats par tranche, avec leur nombre et leur commission.
+    On dépose le fichier d'avril dans le dossier, puis on clique sur Actualiser tout. P-311, à mille cent euros, et P-312,
+    à mille neuf cents euros, entrent dans la tranche Moyen. La tranche Moyen passe à sept contrats, et sa commission à six
+    cent soixante, plus cent dix, plus cent quatre-vingt-dix, soit neuf cent soixante euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Tout se recalcule
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:sept
+- id: l6-erreur
+  type: schema
+  colonnes: 4
+  lignes: 5
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Ordre
+      B1: Si Prime ≥
+      C1: Alors
+      D1: Contrats
+      A2: '1'
+      B2: 1 000
+      C2: Moyen
+      D2: '7'
+      A3: '2'
+      B3: 2 000
+      C3: Gros
+      D3: '0'
+      A4: Sinon
+      C4: Petit
+      D4: '3'
+    actif: B2
+    zone_nom: B2
+    formule: '1000'
+    remplissages:
+      B2: jaune
+      C2: jaune
+    note: La règle la plus large est en premier
+  - a: mot:jamais
+    faux: true
+    remplissages:
+      C3: rouge
+      D3: rouge
+  - a: mot:monter
+    faux: false
+    valeurs:
+      A1: Ordre
+      B1: Si Prime ≥
+      C1: Alors
+      D1: Contrats
+      A2: '1'
+      B2: 2 000
+      C2: Gros
+      D2: '2'
+      A3: '2'
+      B3: 1 000
+      C3: Moyen
+      D3: '5'
+      A4: Sinon
+      C4: Petit
+      D4: '3'
+    remplissages:
+      B2: vert
+      C2: vert
+      D2: vert
+      D3: vert
+    formule: '2000'
+    note: 'Flèche Monter : la règle la plus stricte d''abord'
+    resultat: De la règle la plus stricte à la plus large
+  voix: Voici maintenant l'erreur fréquente. On a écrit la règle Moyen avant la règle Gros. Le contrat P-302, à deux mille
+    quatre cents euros, est d'abord testé avec la règle Moyen, qui est vraie. Power Query s'arrête là. La règle Gros n'est
+    donc jamais atteinte, et on obtient zéro gros contrat et sept moyens. La correction consiste à cliquer sur la flèche Monter,
+    pour placer la règle la plus stricte en premier.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Les règles dans le mauvais ordre
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: mot:monter
+    bulle: Zéro gros ?
+    a_bulle: mot:jamais
+- id: l6-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Des règles écrites une fois, recalculées à chaque actualisation
+  points:
+  - texte: 'Colonne conditionnelle : de la règle la plus stricte à la plus large'
+    a: mot:stricte
+  - texte: Un paramètre pour chaque valeur qui peut changer
+    a: mot:changer
+  - texte: Colonne personnalisée pour un calcul par ligne
+    a: mot:ligne
+  - texte: Actualiser tout recalcule l'ensemble
+    a: mot:recalcule
+  voix: Retenons l'essentiel de cette leçon. Dans une colonne conditionnelle, on écrit les règles de la plus stricte à la
+    plus large. On crée un paramètre pour chaque valeur qui peut changer, comme un taux. Une colonne personnalisée fait un
+    calcul sur chaque ligne. Et Actualiser tout recalcule l'ensemble, nouveaux contrats compris.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

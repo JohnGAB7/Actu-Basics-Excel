@@ -1,0 +1,1320 @@
+# Excel Level 6 "Power Query" — exercices (EN), generated from the FR timeline then translated.
+# Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n6-exercises-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+  graphique: CHART — drawn by Actu-Basics, not an Excel screenshot
+sequences:
+- id: ex-00-titre
+  type: chapitre
+  numero: 7
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: LAST STAGE
+  titre: Exercises and level project
+  detail: Six exercises from simple to exam style, then a full project
+  duree_min: 4
+  fondu: 0
+  son: jingle
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+- id: ex-00-methode
+  type: carton
+  surtitre: METHOD
+  texte: Read the question, pause, work it out, then compare
+  voix: Now it is time for the exercises. There are six of them, from simple to exam style, then a project that answers the
+    question from the start. They use the policies from the lessons. For each one, read the question, pause the video and
+    work it out before you look at the solution.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Six graded exercises, then the Level 6 project. All the data is fictional.
+  perso:
+    image: john-prof-neutre
+- id: ex-01-enonce
+  type: schema
+  colonnes: 3
+  lignes: 10
+  largeur_cellule: 270
+  hauteur_cellule: 38
+  etats:
+  - valeurs:
+      A1: Export 2/28
+      B1: Column2
+      C1: Column3
+      A2: Policy
+      B2: Code
+      C2: Premium
+      A3: P-305
+      B3: C02
+      C3: '1000'
+      A4: P-306
+      B4: C04
+      C4: '1500'
+      A5: P-307
+      B5: C03
+      C5: '2000'
+      A6: Step
+      B6: Action
+      A7: '1'
+      A8: '2'
+      A9: '3'
+      A10: Total
+    actif: B7
+    zone_nom: B7
+    formule: ''
+    note: Which three steps, in which order? What total?
+  voix: Let's start with the first exercise. You import the February file, and Power Query shows this preview. Which three
+    steps must you apply, and in which order, to get a clean table? And what is the total premium? Pause the video and work
+    it out.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 1
+    titre: A file that starts badly
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+  compte_a_rebours: true
+- id: ex-01-correction
+  type: schema
+  colonnes: 3
+  lignes: 10
+  largeur_cellule: 270
+  hauteur_cellule: 38
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Export 2/28
+      B1: Column2
+      C1: Column3
+      A2: Policy
+      B2: Code
+      C2: Premium
+      A3: P-305
+      B3: C02
+      C3: '1000'
+      A4: P-306
+      B4: C04
+      C4: '1500'
+      A5: P-307
+      B5: C03
+      C5: '2000'
+      A6: Step
+      B6: Action
+      A7: '1'
+      A8: '2'
+      A9: '3'
+      A10: Total
+    actif: B7
+    zone_nom: B7
+    formule: ''
+  - a: mot:remove
+    valeurs:
+      A1: Export 2/28
+      B1: Column2
+      C1: Column3
+      A2: Policy
+      B2: Code
+      C2: Premium
+      A3: P-305
+      B3: C02
+      C3: '1000'
+      A4: P-306
+      B4: C04
+      C4: '1500'
+      A5: P-307
+      B5: C03
+      C5: '2000'
+      A6: Step
+      B6: Action
+      A7: '1'
+      A8: '2'
+      A9: '3'
+      A10: Total
+      B7: Remove top row
+    remplissages:
+      A1: rouge
+      B7: vert
+  - a: mot:headers
+    valeurs:
+      A1: Export 2/28
+      B1: Column2
+      C1: Column3
+      A2: Policy
+      B2: Code
+      C2: Premium
+      A3: P-305
+      B3: C02
+      C3: '1000'
+      A4: P-306
+      B4: C04
+      C4: '1500'
+      A5: P-307
+      B5: C03
+      C5: '2000'
+      A6: Step
+      B6: Action
+      A7: '1'
+      A8: '2'
+      A9: '3'
+      A10: Total
+      B7: Remove top row
+      B8: Promoted headers
+    remplissages:
+      B8: vert
+      A2: bleu
+      B2: bleu
+      C2: bleu
+  - a: mot:type
+    valeurs:
+      A1: Export 2/28
+      B1: Column2
+      C1: Column3
+      A2: Policy
+      B2: Code
+      C2: Premium
+      A3: P-305
+      B3: C02
+      C3: '1000'
+      A4: P-306
+      B4: C04
+      C4: '1500'
+      A5: P-307
+      B5: C03
+      C5: '2000'
+      A6: Step
+      B6: Action
+      A7: '1'
+      A8: '2'
+      A9: '3'
+      A10: Total
+      B7: Remove top row
+      B8: Promoted headers
+      B9: Premium as number
+      B10: €4,500
+    remplissages:
+      B9: vert
+      B10: vert
+    calcul: 1,000 + 1,500 + 2,000 = €4,500
+    resultat: Remove, promote, then set the type
+  voix: Here is the solution. First, you remove one top row, the title of the export. Next, you use the first row as headers.
+    Finally, you change the type of the premium to a number. The total is one thousand plus one thousand five hundred plus
+    two thousand, so four thousand five hundred euros, as for the month of February.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 1
+    titre: Solution · remove, promote, set the type
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:type
+- id: ex-02-enonce
+  type: schema
+  colonnes: 3
+  lignes: 9
+  largeur_cellule: 270
+  hauteur_cellule: 40
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Code-Product
+      C1: Premium
+      A2: P-308
+      B2: C04-HOME
+      C2: €700
+      A4: P-309
+      B4: C01-AUTO
+      C4: €1,300
+      A5: P-309
+      B5: C01-AUTO
+      C5: €1,300
+      A6: P-310
+      B6: C02-HOME
+      C6: €900
+      A8: Rows left
+      A9: Total premium
+    actif: B8
+    zone_nom: B8
+    formule: ''
+    note: Which transformations? How many rows? What total?
+  voix: Let's move on to the second exercise, with the raw March export. Which transformations do you need to get a clean
+    and usable table? How many rows will remain, and what will the total premium be? Pause the video and work it out.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 2
+    titre: The raw March export
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+  compte_a_rebours: true
+- id: ex-02-correction
+  type: schema
+  colonnes: 3
+  lignes: 9
+  largeur_cellule: 270
+  hauteur_cellule: 40
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Code-Product
+      C1: Premium
+      A2: P-308
+      B2: C04-HOME
+      C2: €700
+      A4: P-309
+      B4: C01-AUTO
+      C4: €1,300
+      A5: P-309
+      B5: C01-AUTO
+      C5: €1,300
+      A6: P-310
+      B6: C02-HOME
+      C6: €900
+      A8: Rows left
+      A9: Total premium
+    actif: B8
+    zone_nom: B8
+    formule: ''
+  - a: mot:split
+    remplissages:
+      B2: bleu
+      B4: bleu
+      B5: bleu
+      B6: bleu
+    note: Split Code-Product by "-"
+  - a: mot:duplicate
+    remplissages:
+      A3: rouge
+      B3: rouge
+      C3: rouge
+      A5: rouge
+      B5: rouge
+      C5: rouge
+    valeurs:
+      A1: Policy
+      B1: Code-Product
+      C1: Premium
+      A2: P-308
+      B2: C04-HOME
+      C2: €700
+      A4: P-309
+      B4: C01-AUTO
+      C4: €1,300
+      A5: P-309
+      B5: C01-AUTO
+      C5: €1,300
+      A6: P-310
+      B6: C02-HOME
+      C6: €900
+      A8: Rows left
+      A9: Total premium
+      B8: '3'
+    note: Remove blank rows, then duplicates
+  - a: mot:euro
+    valeurs:
+      A1: Policy
+      B1: Code-Product
+      C1: Premium
+      A2: P-308
+      B2: C04-HOME
+      C2: €700
+      A4: P-309
+      B4: C01-AUTO
+      C4: €1,300
+      A5: P-309
+      B5: C01-AUTO
+      C5: €1,300
+      A6: P-310
+      B6: C02-HOME
+      C6: €900
+      A8: Rows left
+      A9: Total premium
+      B8: '3'
+      B9: €2,900
+    remplissages:
+      B8: vert
+      B9: vert
+    calcul: 700 + 1,300 + 900 = €2,900
+    resultat: Three policies, €2,900
+  voix: Here is the solution. You split the Code-Product column at the hyphen, then capitalize each word of the products.
+    You remove the blank row, then the duplicate of P-309. You replace the euro sign and the comma with nothing, and apply
+    the whole number type. Three rows remain, for seven hundred plus one thousand three hundred plus nine hundred, so two
+    thousand nine hundred euros.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 2
+    titre: Solution · clean, then set the type
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:euro
+- id: ex-03-enonce
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Product
+      B1: Jan
+      C1: Feb
+      D1: Mar
+      A2: Auto
+      B2: 1,200
+      C2: 2,500
+      D2: 1,300
+      A3: Health
+      B3: 4,000
+      C3: 2,000
+      A4: Home
+      B4: '800'
+      D4: 1,600
+      A6: Rows after
+      A7: Month
+      B7: Jan
+      C7: Feb
+      D7: Mar
+      A8: Sum
+    actif: B6
+    zone_nom: B6
+    formule: ''
+    note: Unpivot Other Columns, then group by Month
+  voix: Here is the third exercise. You unpivot this table, by selecting Product then Unpivot Other Columns. How many rows
+    do you get? Then you group by month, with the sum of the premiums. What are the three sums? Pause the video and work it
+    out.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 3
+    titre: From wide to long
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+  compte_a_rebours: true
+- id: ex-03-correction
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Product
+      B1: Jan
+      C1: Feb
+      D1: Mar
+      A2: Auto
+      B2: 1,200
+      C2: 2,500
+      D2: 1,300
+      A3: Health
+      B3: 4,000
+      C3: 2,000
+      A4: Home
+      B4: '800'
+      D4: 1,600
+      A6: Rows after
+      A7: Month
+      B7: Jan
+      C7: Feb
+      D7: Mar
+      A8: Sum
+    actif: B6
+    zone_nom: B6
+    formule: ''
+  - a: mot:seven
+    valeurs:
+      A1: Product
+      B1: Jan
+      C1: Feb
+      D1: Mar
+      A2: Auto
+      B2: 1,200
+      C2: 2,500
+      D2: 1,300
+      A3: Health
+      B3: 4,000
+      C3: 2,000
+      A4: Home
+      B4: '800'
+      D4: 1,600
+      A6: Rows after
+      A7: Month
+      B7: Jan
+      C7: Feb
+      D7: Mar
+      A8: Sum
+      B6: '7'
+    remplissages:
+      B6: vert
+      D3: jaune
+      C4: jaune
+    calcul: 3 products × 3 months − 2 blank cells = 7 rows
+  - a: mot:january
+    valeurs:
+      A1: Product
+      B1: Jan
+      C1: Feb
+      D1: Mar
+      A2: Auto
+      B2: 1,200
+      C2: 2,500
+      D2: 1,300
+      A3: Health
+      B3: 4,000
+      C3: 2,000
+      A4: Home
+      B4: '800'
+      D4: 1,600
+      A6: Rows after
+      A7: Month
+      B7: Jan
+      C7: Feb
+      D7: Mar
+      A8: Sum
+      B6: '7'
+      B8: 6,000
+    remplissages:
+      B8: vert
+    calcul: 'Jan: 1,200 + 4,000 + 800 = 6,000'
+  - a: mot:march
+    valeurs:
+      A1: Product
+      B1: Jan
+      C1: Feb
+      D1: Mar
+      A2: Auto
+      B2: 1,200
+      C2: 2,500
+      D2: 1,300
+      A3: Health
+      B3: 4,000
+      C3: 2,000
+      A4: Home
+      B4: '800'
+      D4: 1,600
+      A6: Rows after
+      A7: Month
+      B7: Jan
+      C7: Feb
+      D7: Mar
+      A8: Sum
+      B6: '7'
+      B8: 6,000
+      C8: 4,500
+      D8: 2,900
+    remplissages:
+      C8: vert
+      D8: vert
+    calcul: 'Feb: 2,500 + 2,000 = 4,500 · Mar: 1,300 + 1,600 = 2,900'
+    resultat: 6,000 + 4,500 + 2,900 = 13,400
+  voix: Here is the solution. Three products times three months give nine cells, but the two blank cells produce no row. So
+    you get seven rows. Grouping by month, January makes one thousand two hundred plus four thousand plus eight hundred, so
+    six thousand. February makes four thousand five hundred, and March two thousand nine hundred. In total, thirteen thousand
+    four hundred euros.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 3
+    titre: Solution · unpivot, then group
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:total
+- id: ex-04-enonce
+  type: schema
+  colonnes: 5
+  lignes: 7
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Code
+      C1: Premium
+      D1: Name
+      E1: Region
+      A2: P-305
+      B2: C02
+      C2: 1,000
+      A3: P-306
+      B3: C04
+      C3: 1,500
+      A4: P-307
+      B4: C03
+      C4: 2,000
+      A5: P-308
+      B5: 'c04 '
+      C5: '700'
+      A7: East total
+    actif: D2
+    zone_nom: D2
+    formule: ''
+    note: Left outer merge with Advisors · the code of P-308 is "c04 "
+  voix: Here is the fourth exercise, exam style. You merge these policies with the advisors table, through the code, with
+    a left outer join. Fill in the name and the region. Be careful, the code of P-308 was typed in lowercase, with a space.
+    What does the merge give for this policy? And what is the East total, once the key is clean? Pause the video and work
+    it out.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 4
+    titre: Complete through the code
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+  compte_a_rebours: true
+- id: ex-04-correction
+  type: schema
+  colonnes: 5
+  lignes: 7
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Code
+      C1: Premium
+      D1: Name
+      E1: Region
+      A2: P-305
+      B2: C02
+      C2: 1,000
+      A3: P-306
+      B3: C04
+      C3: 1,500
+      A4: P-307
+      B4: C03
+      C4: 2,000
+      A5: P-308
+      B5: 'c04 '
+      C5: '700'
+      A7: East total
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: mot:bruno
+    valeurs:
+      A1: Policy
+      B1: Code
+      C1: Premium
+      D1: Name
+      E1: Region
+      A2: P-305
+      B2: C02
+      C2: 1,000
+      A3: P-306
+      B3: C04
+      C3: 1,500
+      A4: P-307
+      B4: C03
+      C4: 2,000
+      A5: P-308
+      B5: 'c04 '
+      C5: '700'
+      A7: East total
+      D2: Bruno
+      E2: South
+      D3: Daniel
+      E3: East
+      D4: Chloé
+      E4: North
+      D5: 'null'
+      E5: 'null'
+    remplissages:
+      D5: rouge
+      E5: rouge
+  - a: mot:uppercase
+    valeurs:
+      A1: Policy
+      B1: Code
+      C1: Premium
+      D1: Name
+      E1: Region
+      A2: P-305
+      B2: C02
+      C2: 1,000
+      A3: P-306
+      B3: C04
+      C3: 1,500
+      A4: P-307
+      B4: C03
+      C4: 2,000
+      A5: P-308
+      B5: C04
+      C5: '700'
+      A7: East total
+      D2: Bruno
+      E2: South
+      D3: Daniel
+      E3: East
+      D4: Chloé
+      E4: North
+      D5: Daniel
+      E5: East
+    remplissages:
+      B5: vert
+      D5: vert
+      E5: vert
+  - a: mot:east#2
+    valeurs:
+      A1: Policy
+      B1: Code
+      C1: Premium
+      D1: Name
+      E1: Region
+      A2: P-305
+      B2: C02
+      C2: 1,000
+      A3: P-306
+      B3: C04
+      C3: 1,500
+      A4: P-307
+      B4: C03
+      C4: 2,000
+      A5: P-308
+      B5: C04
+      C5: '700'
+      A7: East total
+      D2: Bruno
+      E2: South
+      D3: Daniel
+      E3: East
+      D4: Chloé
+      E4: North
+      D5: Daniel
+      E5: East
+      B7: €2,200
+    remplissages:
+      B7: vert
+      E3: vert
+      E5: vert
+    calcul: 1,500 + 700 = €2,200
+    resultat: A clean key, otherwise null
+  voix: Here is the solution. P-305 goes to Bruno, in the South. P-306 to Daniel, in the East. P-307 to Chloé, in the North.
+    For P-308, the merge does not find the code, and shows null. So you trim the spaces and put the code in uppercase before
+    the merge. P-308 then goes to Daniel. The East total is one thousand five hundred plus seven hundred, so two thousand
+    two hundred euros.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 4
+    titre: Solution · clean the key before merging
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:so
+- id: ex-05-enonce
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: File
+      B1: Rows
+      C1: Premium
+      A2: 2026-01.csv
+      A3: 2026-02.csv
+      A4: 2026-03.csv
+      A5: 2026-04.csv
+      A6: Total
+    actif: B2
+    zone_nom: B2
+    formule: ''
+    note: In 2026-04.csv, the column is called Amount
+  voix: Let's move on to the fifth exercise. The Policies 2026 folder now holds four files, from January to April. In the
+    April one, the column is called Amount. How many rows come from each file, and what premium? What total do you get before,
+    then after fixing the header? Pause the video and work it out.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 5
+    titre: Four files, one folder
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+  compte_a_rebours: true
+- id: ex-05-correction
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: File
+      B1: Rows
+      C1: Premium
+      A2: 2026-01.csv
+      A3: 2026-02.csv
+      A4: 2026-03.csv
+      A5: 2026-04.csv
+      A6: Total
+    actif: B2
+    zone_nom: B2
+    formule: ''
+  - a: mot:rows
+    valeurs:
+      A1: File
+      B1: Rows
+      C1: Premium
+      A2: 2026-01.csv
+      A3: 2026-02.csv
+      A4: 2026-03.csv
+      A5: 2026-04.csv
+      A6: Total
+      B2: '4'
+      B3: '3'
+      B4: '3'
+      B5: '2'
+      B6: '12'
+    remplissages:
+      B2: vert
+      B3: vert
+      B4: vert
+      B5: vert
+      B6: vert
+    calcul: 4 + 3 + 3 + 2 = 12 rows
+  - a: mot:before
+    valeurs:
+      A1: File
+      B1: Rows
+      C1: Premium
+      A2: 2026-01.csv
+      A3: 2026-02.csv
+      A4: 2026-03.csv
+      A5: 2026-04.csv
+      A6: Total
+      B2: '4'
+      B3: '3'
+      B4: '3'
+      B5: '2'
+      B6: '12'
+      C2: 6,000
+      C3: 4,500
+      C4: 2,900
+      C5: 'null'
+      C6: 13,400
+    remplissages:
+      C5: rouge
+      C6: rouge
+    calcul: 'Before: 6,000 + 4,500 + 2,900 = €13,400'
+  - a: mot:after
+    valeurs:
+      A1: File
+      B1: Rows
+      C1: Premium
+      A2: 2026-01.csv
+      A3: 2026-02.csv
+      A4: 2026-03.csv
+      A5: 2026-04.csv
+      A6: Total
+      B2: '4'
+      B3: '3'
+      B4: '3'
+      B5: '2'
+      B6: '12'
+      C2: 6,000
+      C3: 4,500
+      C4: 2,900
+      C5: 3,000
+      C6: 16,400
+    remplissages:
+      C5: vert
+      C6: vert
+    calcul: 'April: 1,100 + 1,900 = 3,000 · 13,400 + 3,000 = €16,400'
+    resultat: The same headers everywhere
+  voix: Here is the solution. The files give four, three, three and two rows, so twelve rows. Before the fix, the April policies
+    have null in the Premium column, and the total stays at thirteen thousand four hundred euros. After renaming Amount to
+    Premium, April brings one thousand one hundred plus one thousand nine hundred, so three thousand. The total becomes sixteen
+    thousand four hundred euros.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 5
+    titre: Solution · combine, then check the headers
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:becomes
+- id: ex-06-enonce
+  type: schema
+  colonnes: 4
+  lignes: 5
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Band
+      B1: Policies
+      C1: Premiums
+      D1: Commission
+      A2: Large
+      A3: Medium
+      A4: Small
+      A5: Total
+    actif: B2
+    zone_nom: B2
+    formule: ''
+    note: Twelve policies · Large ≥ 2,000 · Medium ≥ 1,000 · Small · Rate = 0.08
+  voix: Here is the sixth exercise, exam style. You work on the twelve policies, from January to April. The band is Large
+    from two thousand euros, Medium from one thousand euros, and Small otherwise. The Rate parameter is now zero point zero
+    eight. Fill in the number of policies, the premiums and the commission of each band. Pause the video and work it out.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 6
+    titre: Bands and commission
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+  compte_a_rebours: true
+- id: ex-06-correction
+  type: schema
+  colonnes: 4
+  lignes: 5
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Band
+      B1: Policies
+      C1: Premiums
+      D1: Commission
+      A2: Large
+      A3: Medium
+      A4: Small
+      A5: Total
+    actif: B2
+    zone_nom: B2
+    formule: ''
+  - a: mot:large
+    valeurs:
+      A1: Band
+      B1: Policies
+      C1: Premiums
+      D1: Commission
+      A2: Large
+      A3: Medium
+      A4: Small
+      A5: Total
+      B2: '2'
+      C2: 4,400
+      D2: '352'
+    remplissages:
+      B2: vert
+      C2: vert
+      D2: vert
+    calcul: 'Large: 2,400 + 2,000 = 4,400 · 4,400 × 0.08 = 352'
+  - a: mot:medium
+    valeurs:
+      A1: Band
+      B1: Policies
+      C1: Premiums
+      D1: Commission
+      A2: Large
+      A3: Medium
+      A4: Small
+      A5: Total
+      B2: '2'
+      C2: 4,400
+      D2: '352'
+      B3: '7'
+      C3: 9,600
+      D3: '768'
+    remplissages:
+      B3: vert
+      C3: vert
+      D3: vert
+    calcul: 'Medium: 7 policies, 9,600 × 0.08 = 768'
+  - a: mot:check
+    valeurs:
+      A1: Band
+      B1: Policies
+      C1: Premiums
+      D1: Commission
+      A2: Large
+      A3: Medium
+      A4: Small
+      A5: Total
+      B2: '2'
+      C2: 4,400
+      D2: '352'
+      B3: '7'
+      C3: 9,600
+      D3: '768'
+      B4: '3'
+      C4: 2,400
+      D4: '192'
+      B5: '12'
+      C5: 16,400
+      D5: 1,312
+    remplissages:
+      B4: vert
+      C4: vert
+      D4: vert
+      B5: vert
+      C5: vert
+      D5: vert
+    calcul: 16,400 × 0.08 = 1,312 = 352 + 768 + 192
+    resultat: Changing the rate means changing one value
+  voix: Here is the solution. The large policies are P-302 and P-307, for four thousand four hundred euros, and a commission
+    of three hundred fifty two euros. The Medium band has seven policies, for nine thousand six hundred euros, so seven hundred
+    sixty eight euros of commission. The three small ones make two thousand four hundred euros, and one hundred ninety two
+    euros of commission. The check gives sixteen thousand four hundred times zero point zero eight, so one thousand three
+    hundred twelve euros.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 6
+    titre: Solution · classify, then compute
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:check
+- id: ex-07-projet-enonce
+  type: schema
+  colonnes: 5
+  lignes: 5
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  compte_a_rebours: true
+  etats:
+  - valeurs:
+      A1: Region
+      B1: Jan
+      C1: Feb
+      D1: Mar
+      E1: Apr
+      A2: East
+      A3: North
+      A4: South
+      A5: Total
+    actif: B2
+    zone_nom: B2
+    barre_formule: false
+    note: Folder · clean · merge · band · PivotTable · refresh
+  voix: Finally, here is the Level 6 project, the question from the start. There are four steps. One, combine the folder of
+    the three monthly files, and clean the table. Two, merge with the advisors to get the region. Three, load the query and
+    build the PivotTable of premiums, with the region in rows and the month in columns. Four, add the April file and refresh
+    all. Pause the video, and do the whole project.
+  apres: 10
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: LEVEL 6 PROJECT
+    titre: The automatic monthly report
+    couleur: orange
+  perso:
+    image: john-prof-invite
+    bulle: Your turn!
+    a_bulle: mot:pause
+- id: ex-07-projet-correction
+  type: schema
+  colonnes: 5
+  lignes: 5
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Region
+      B1: Jan
+      C1: Feb
+      D1: Mar
+      E1: Apr
+      A2: East
+      A3: North
+      A4: South
+      A5: Total
+    actif: B2
+    zone_nom: B2
+    formule: ''
+  - a: mot:north
+    valeurs:
+      A1: Region
+      B1: Jan
+      C1: Feb
+      D1: Mar
+      E1: Apr
+      A2: East
+      A3: North
+      A4: South
+      A5: Total
+      C2: 1,500
+      D2: '700'
+      B3: 3,600
+      C3: 2,000
+      D3: 1,300
+      B4: 2,400
+      C4: 1,000
+      D4: '900'
+    remplissages:
+      B3: vert
+      C3: vert
+      D3: vert
+    calcul: 'North, January: Awa 1,200 + 1,600, Chloé 800 = 3,600'
+  - a: mot:month
+    valeurs:
+      A1: Region
+      B1: Jan
+      C1: Feb
+      D1: Mar
+      E1: Apr
+      A2: East
+      A3: North
+      A4: South
+      A5: Total
+      C2: 1,500
+      D2: '700'
+      B3: 3,600
+      C3: 2,000
+      D3: 1,300
+      B4: 2,400
+      C4: 1,000
+      D4: '900'
+      B5: 6,000
+      C5: 4,500
+      D5: 2,900
+    remplissages:
+      B5: vert
+      C5: vert
+      D5: vert
+    calcul: North 6,900 · South 4,300 · East 2,200 · total €13,400
+  - a: mot:april
+    valeurs:
+      A1: Region
+      B1: Jan
+      C1: Feb
+      D1: Mar
+      E1: Apr
+      A2: East
+      A3: North
+      A4: South
+      A5: Total
+      C2: 1,500
+      D2: '700'
+      B3: 3,600
+      C3: 2,000
+      D3: 1,300
+      B4: 2,400
+      C4: 1,000
+      D4: '900'
+      B5: 6,000
+      C5: 4,500
+      D5: 2,900
+      E2: 1,900
+      E3: 1,100
+      E5: 3,000
+    remplissages:
+      E2: vert
+      E3: vert
+      E5: vert
+    calcul: 'April: Chloé 1,100 North, Daniel 1,900 East · 13,400 + 3,000 = €16,400'
+    resultat: 'One click every month: Refresh All'
+  voix: Here is the solution. The merge gives the region of every policy. For the North in January, Awa brings one thousand
+    two hundred plus one thousand six hundred, and Chloé eight hundred, so three thousand six hundred euros. The East has
+    no policy in January, and its cell stays blank. The totals of each month give six thousand, four thousand five hundred
+    and two thousand nine hundred euros. Then you drop the April file and click Refresh All. An Apr column appears, with three
+    thousand euros more. The total grows to sixteen thousand four hundred euros, without copying anything.
+  apres: 2.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: LEVEL 6 PROJECT
+    titre: Solution · combine, merge, pivot
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:copying
+- id: ex-08-projet-graphique
+  type: graphique
+  genre: colonnes
+  categories:
+  - North
+  - South
+  - East
+  valeurs:
+  - 8000
+  - 4300
+  - 4100
+  unite: €
+  axe_max: 9000
+  pas: 1000
+  titre_graphique: Sum of Premium by region, January to April (€)
+  trace_a: mot:column
+  duree_trace: 2.0
+  surligne:
+  - index: 0
+    a: mot:north
+  notes:
+  - texte: 8,000 + 4,300 + 4,100 = €16,400
+    a: mot:total
+  resultat:
+    texte: The North leads, with €8,000
+    a: mot:leads
+  voix: The column PivotChart follows the table at every refresh. With April, the North reaches eight thousand euros, the
+    South stays at four thousand three hundred, and the East rises to four thousand one hundred. The total of the three columns
+    makes sixteen thousand four hundred euros. So the North clearly leads.
+  apres: 2.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: LEVEL 6 PROJECT
+    titre: Solution · the chart
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:leads
+    bulle: Project done!
+    a_bulle: mot:leads
+- id: ex-90-resume
+  type: carton
+  surtitre: LEVEL 6 SUMMARY
+  texte: What to remember
+  points:
+  - texte: Get Data, transform, then load · every action is a step
+    a: mot:step
+  - texte: Clean · one piece of information, one type, one row per policy
+    a: mot:clean
+  - texte: Unpivot Other Columns for the long format
+    a: mot:unpivot
+  - texte: Merge through a clean key · append or combine a folder
+    a: mot:merge
+  - texte: Rules from strictest to broadest · parameters · Refresh All
+    a: mot:refresh
+  voix: Let's sum up Level 6. Power Query imports data, and every action becomes a step that replays. You clean the data to
+    get one piece of information and one type per column, and one row per policy. You unpivot the other columns to get the
+    long format. You merge through a clean key, and you combine a whole folder. Finally, you write the rules from the strictest
+    to the broadest, with parameters, and you refresh everything in one click.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre
+- id: ex-91-action
+  type: carton
+  surtitre: YOUR TURN
+  texte: Which report will you automate with Power Query?
+  voix: If this video helped you, like it, share it and subscribe. And tell me in the comments how many exercises out of six
+    you got right, and which report you will automate with Power Query!
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Answer in the comments · like · share the video · subscribe
+  perso:
+    image: john-prof-joie
+    bulle: Your score?
+    a_bulle: 1.0
+- id: ex-92-suite
+  type: carton
+  surtitre: COMING NEXT
+  texte: 'Level 7: macros'
+  voix: Coming next is Level 7, with macros. You will learn to record a sequence of actions, then run it again in one click.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Automate repetitive tasks. Coming soon on the channel.
+  perso:
+    image: john-prof-cahier
+- id: ex-93-merci
+  type: carton
+  surtitre: THANK YOU
+  texte: Well done, you have finished Level 6!
+  voix: Thank you for following all of Level 6. Well done for your work, and see you very soon on Actu-Basics!
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Excel path · Actu-Basics
+  perso:
+    image: john-prof-pouce
+    bulle: See you soon!
+    a_bulle: 1.0
+- id: ex-99-fin
+  type: fin
+  texte: Thank you and see you soon!
+  lien: Actu-Basics Excel · Level 6 · Power Query
+  mentions:
+  - Fictional data · Actu-Basics Insurance is a fictional company
+  duree_min: 6

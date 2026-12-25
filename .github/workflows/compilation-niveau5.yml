@@ -180,6 +180,8 @@ jobs:
         run: |
           for d in telecharges/n5-${{ matrix.langue }}-*; do mkdir -p rendu; mv "$d" "rendu/${d#telecharges/n5-${{ matrix.langue }}-}"; done
           ls -R rendu | head -80
+      - name: Prises réelles d'Excel incrustées (prises/prises.yaml, image seulement ; voix et durée inchangées)
+        run: python3 $DOSSIER/incruster_prises.py ${{ matrix.langue }} --rendu rendu
       - name: Assemblage de la vidéo longue
         run: python3 $DOSSIER/assembler.py ${{ matrix.langue }} --rendu rendu --sortie livrables/${{ matrix.langue }}
       - name: Vidéos fusionnées TikTok et Instagram (une par compétence, DEC-071)

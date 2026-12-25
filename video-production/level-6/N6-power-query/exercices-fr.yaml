@@ -1,0 +1,1221 @@
+# Excel Niveau 6 — exercices gradués, projet de niveau, résumé et clôture (FR). Généré par ecrire_ex.py.
+# DEC-058 : énoncé complet d'abord, la correction ne complète que les cases vides. Chiffres recalculés par verifier.py.
+# Un exercice par leçon, dans l'ordre 1 à 6 (vidéos fusionnées : leçon k + exercice k). Données fictives.
+langue: fr
+nom_fichier: actu-basics-n6-exercices-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+  graphique: GRAPHIQUE — tracé par Actu-Basics, pas une capture d'Excel
+sequences:
+- id: ex-00-titre
+  type: chapitre
+  numero: 7
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: DERNIÈRE ÉTAPE
+  titre: Exercices et projet de niveau
+  detail: Six exercices du plus simple au type examen, puis un projet complet
+  duree_min: 4
+  fondu: 0
+  son: jingle
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+- id: ex-00-methode
+  type: carton
+  surtitre: MÉTHODE
+  texte: Lis l'énoncé, mets pause, cherche, puis compare
+  voix: Place maintenant aux exercices. Il y en a six, du plus simple au type examen, puis un projet qui répond à la question
+    du début. Ils utilisent les contrats des leçons. Pour chacun, lis l'énoncé, mets la vidéo en pause et cherche avant de
+    regarder la correction.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Six exercices gradués, puis le projet du Niveau 6. Toutes les données sont fictives.
+  perso:
+    image: john-prof-neutre
+- id: ex-01-enonce
+  type: schema
+  colonnes: 3
+  lignes: 10
+  largeur_cellule: 270
+  hauteur_cellule: 38
+  etats:
+  - valeurs: &id001
+      A1: Export 28/02
+      B1: Column2
+      C1: Column3
+      A2: Contrat
+      B2: Code
+      C2: Prime
+      A3: P-305
+      B3: C02
+      C3: '1000'
+      A4: P-306
+      B4: C04
+      C4: '1500'
+      A5: P-307
+      B5: C03
+      C5: '2000'
+      A6: Étape
+      B6: Action
+      A7: '1'
+      A8: '2'
+      A9: '3'
+      A10: Total
+    actif: B7
+    zone_nom: B7
+    formule: ''
+    note: Quelles trois étapes, dans quel ordre ? Quel total ?
+  voix: Commençons par le premier exercice. On importe le fichier de février, et Power Query affiche cet aperçu. Quelles trois
+    étapes faut-il appliquer, et dans quel ordre, pour obtenir un tableau propre ? Et quel est le total des primes ? Mets
+    la vidéo en pause et cherche.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 1
+    titre: Un fichier qui commence mal
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: mot:pause
+  compte_a_rebours: true
+- id: ex-01-correction
+  type: schema
+  colonnes: 3
+  lignes: 10
+  largeur_cellule: 270
+  hauteur_cellule: 38
+  fondu: 0
+  etats:
+  - valeurs: *id001
+    actif: B7
+    zone_nom: B7
+    formule: ''
+  - a: mot:supprime
+    valeurs:
+      A1: Export 28/02
+      B1: Column2
+      C1: Column3
+      A2: Contrat
+      B2: Code
+      C2: Prime
+      A3: P-305
+      B3: C02
+      C3: '1000'
+      A4: P-306
+      B4: C04
+      C4: '1500'
+      A5: P-307
+      B5: C03
+      C5: '2000'
+      A6: Étape
+      B6: Action
+      A7: '1'
+      A8: '2'
+      A9: '3'
+      A10: Total
+      B7: Supprimer 1re ligne
+    remplissages:
+      A1: rouge
+      B7: vert
+  - a: mot:en-têtes
+    valeurs:
+      A1: Export 28/02
+      B1: Column2
+      C1: Column3
+      A2: Contrat
+      B2: Code
+      C2: Prime
+      A3: P-305
+      B3: C02
+      C3: '1000'
+      A4: P-306
+      B4: C04
+      C4: '1500'
+      A5: P-307
+      B5: C03
+      C5: '2000'
+      A6: Étape
+      B6: Action
+      A7: '1'
+      A8: '2'
+      A9: '3'
+      A10: Total
+      B7: Supprimer 1re ligne
+      B8: En-têtes promus
+    remplissages:
+      B8: vert
+      A2: bleu
+      B2: bleu
+      C2: bleu
+  - a: mot:type
+    valeurs:
+      A1: Export 28/02
+      B1: Column2
+      C1: Column3
+      A2: Contrat
+      B2: Code
+      C2: Prime
+      A3: P-305
+      B3: C02
+      C3: '1000'
+      A4: P-306
+      B4: C04
+      C4: '1500'
+      A5: P-307
+      B5: C03
+      C5: '2000'
+      A6: Étape
+      B6: Action
+      A7: '1'
+      A8: '2'
+      A9: '3'
+      A10: Total
+      B7: Supprimer 1re ligne
+      B8: En-têtes promus
+      B9: Prime en nombre
+      B10: 4 500 €
+    remplissages:
+      B9: vert
+      B10: vert
+    calcul: 1 000 + 1 500 + 2 000 = 4 500 €
+    resultat: Supprimer, promouvoir, puis typer
+  voix: Voici maintenant la correction. D'abord, on supprime une ligne du haut, celle du titre de l'export. Ensuite, on utilise
+    la première ligne pour les en-têtes. Enfin, on change le type de la prime en nombre. Le total vaut mille plus mille cinq
+    cents plus deux mille, soit quatre mille cinq cents euros, comme le mois de février.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 1
+    titre: Correction · supprimer, promouvoir, typer
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:type
+- id: ex-02-enonce
+  type: schema
+  colonnes: 3
+  lignes: 9
+  largeur_cellule: 270
+  hauteur_cellule: 40
+  etats:
+  - valeurs: &id002
+      A1: Contrat
+      B1: Code-Produit
+      C1: Prime
+      A2: P-308
+      B2: C04-HABITATION
+      C2: 700 €
+      A4: P-309
+      B4: C01-AUTO
+      C4: 1 300 €
+      A5: P-309
+      B5: C01-AUTO
+      C5: 1 300 €
+      A6: P-310
+      B6: C02-HABITATION
+      C6: 900 €
+      A8: Lignes restantes
+      A9: Total des primes
+    actif: B8
+    zone_nom: B8
+    formule: ''
+    note: Quelles transformations ? Combien de lignes ? Quel total ?
+  voix: Passons au deuxième exercice, avec l'export brut de mars. Quelles transformations faut-il pour obtenir une table propre
+    et utilisable ? Combien de lignes restera-t-il, et quel sera le total des primes ? Mets la vidéo en pause et cherche.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 2
+    titre: L'export brut de mars
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: mot:pause
+  compte_a_rebours: true
+- id: ex-02-correction
+  type: schema
+  colonnes: 3
+  lignes: 9
+  largeur_cellule: 270
+  hauteur_cellule: 40
+  fondu: 0
+  etats:
+  - valeurs: *id002
+    actif: B8
+    zone_nom: B8
+    formule: ''
+  - a: mot:fractionne
+    remplissages:
+      B2: bleu
+      B4: bleu
+      B5: bleu
+      B6: bleu
+    note: Fractionner Code-Produit par « - »
+  - a: mot:doublon
+    remplissages:
+      A3: rouge
+      B3: rouge
+      C3: rouge
+      A5: rouge
+      B5: rouge
+      C5: rouge
+    valeurs:
+      A1: Contrat
+      B1: Code-Produit
+      C1: Prime
+      A2: P-308
+      B2: C04-HABITATION
+      C2: 700 €
+      A4: P-309
+      B4: C01-AUTO
+      C4: 1 300 €
+      A5: P-309
+      B5: C01-AUTO
+      C5: 1 300 €
+      A6: P-310
+      B6: C02-HABITATION
+      C6: 900 €
+      A8: Lignes restantes
+      A9: Total des primes
+      B8: '3'
+    note: Supprimer les lignes vides, puis les doublons
+  - a: mot:euro
+    valeurs:
+      A1: Contrat
+      B1: Code-Produit
+      C1: Prime
+      A2: P-308
+      B2: C04-HABITATION
+      C2: 700 €
+      A4: P-309
+      B4: C01-AUTO
+      C4: 1 300 €
+      A5: P-309
+      B5: C01-AUTO
+      C5: 1 300 €
+      A6: P-310
+      B6: C02-HABITATION
+      C6: 900 €
+      A8: Lignes restantes
+      A9: Total des primes
+      B8: '3'
+      B9: 2 900 €
+    remplissages:
+      B8: vert
+      B9: vert
+    calcul: 700 + 1 300 + 900 = 2 900 €
+    resultat: Trois contrats, 2 900 €
+  voix: Voici maintenant la correction. On fractionne la colonne Code-Produit au tiret, puis on met les produits en majuscule
+    à chaque mot. On supprime la ligne vide, puis le doublon de P-309. On remplace le symbole euro et l'espace par rien, et
+    on applique le type nombre entier. Il reste trois lignes, pour sept cents plus mille trois cents plus neuf cents, soit
+    deux mille neuf cents euros.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 2
+    titre: Correction · nettoyer, puis typer
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:euro
+- id: ex-03-enonce
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &id003
+      A1: Produit
+      B1: Janv
+      C1: Févr
+      D1: Mars
+      A2: Auto
+      B2: 1 200
+      C2: 2 500
+      D2: 1 300
+      A3: Santé
+      B3: 4 000
+      C3: 2 000
+      A4: Habitation
+      B4: '800'
+      D4: 1 600
+      A6: Lignes après
+      A7: Mois
+      B7: Janv
+      C7: Févr
+      D7: Mars
+      A8: Somme
+    actif: B6
+    zone_nom: B6
+    formule: ''
+    note: Dépivoter les autres colonnes, puis regrouper par Mois
+  voix: Voici le troisième exercice. On dépivote ce tableau, en sélectionnant Produit puis Dépivoter les autres colonnes.
+    Combien de lignes obtient-on ? Puis on regroupe par mois, avec la somme des primes. Quelles sont les trois sommes ? Mets
+    la vidéo en pause et cherche.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 3
+    titre: Du large au long
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: mot:pause
+  compte_a_rebours: true
+- id: ex-03-correction
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs: *id003
+    actif: B6
+    zone_nom: B6
+    formule: ''
+  - a: mot:sept
+    valeurs:
+      A1: Produit
+      B1: Janv
+      C1: Févr
+      D1: Mars
+      A2: Auto
+      B2: 1 200
+      C2: 2 500
+      D2: 1 300
+      A3: Santé
+      B3: 4 000
+      C3: 2 000
+      A4: Habitation
+      B4: '800'
+      D4: 1 600
+      A6: Lignes après
+      A7: Mois
+      B7: Janv
+      C7: Févr
+      D7: Mars
+      A8: Somme
+      B6: '7'
+    remplissages:
+      B6: vert
+      D3: jaune
+      C4: jaune
+    calcul: 3 produits × 3 mois − 2 cases vides = 7 lignes
+  - a: mot:janvier
+    valeurs:
+      A1: Produit
+      B1: Janv
+      C1: Févr
+      D1: Mars
+      A2: Auto
+      B2: 1 200
+      C2: 2 500
+      D2: 1 300
+      A3: Santé
+      B3: 4 000
+      C3: 2 000
+      A4: Habitation
+      B4: '800'
+      D4: 1 600
+      A6: Lignes après
+      A7: Mois
+      B7: Janv
+      C7: Févr
+      D7: Mars
+      A8: Somme
+      B6: '7'
+      B8: 6 000
+    remplissages:
+      B8: vert
+    calcul: 'Janv : 1 200 + 4 000 + 800 = 6 000'
+  - a: mot:mars
+    valeurs:
+      A1: Produit
+      B1: Janv
+      C1: Févr
+      D1: Mars
+      A2: Auto
+      B2: 1 200
+      C2: 2 500
+      D2: 1 300
+      A3: Santé
+      B3: 4 000
+      C3: 2 000
+      A4: Habitation
+      B4: '800'
+      D4: 1 600
+      A6: Lignes après
+      A7: Mois
+      B7: Janv
+      C7: Févr
+      D7: Mars
+      A8: Somme
+      B6: '7'
+      B8: 6 000
+      C8: 4 500
+      D8: 2 900
+    remplissages:
+      C8: vert
+      D8: vert
+    calcul: 'Févr : 2 500 + 2 000 = 4 500 · Mars : 1 300 + 1 600 = 2 900'
+    resultat: 6 000 + 4 500 + 2 900 = 13 400
+  voix: Voici maintenant la correction. Trois produits fois trois mois donnent neuf cases, mais les deux cases vides ne produisent
+    aucune ligne. On obtient donc sept lignes. En regroupant par mois, janvier fait mille deux cents plus quatre mille plus
+    huit cents, soit six mille. Février fait quatre mille cinq cents, et mars deux mille neuf cents. Au total, treize mille
+    quatre cents euros.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 3
+    titre: Correction · dépivoter, puis regrouper
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:total
+- id: ex-04-enonce
+  type: schema
+  colonnes: 5
+  lignes: 7
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &id004
+      A1: Contrat
+      B1: Code
+      C1: Prime
+      D1: Nom
+      E1: Région
+      A2: P-305
+      B2: C02
+      C2: 1 000
+      A3: P-306
+      B3: C04
+      C3: 1 500
+      A4: P-307
+      B4: C03
+      C4: 2 000
+      A5: P-308
+      B5: 'c04 '
+      C5: '700'
+      A7: Total Est
+    actif: D2
+    zone_nom: D2
+    formule: ''
+    note: Fusion externe gauche avec Conseillers · le code de P-308 est « c04 »
+  voix: Voici le quatrième exercice, de type examen. On fusionne ces contrats avec la table des conseillers, par le code,
+    en jointure externe gauche. Complète le nom et la région. Attention, le code de P-308 a été saisi en minuscules, avec
+    une espace. Que donne la fusion pour ce contrat ? Et quel est le total de l'Est, une fois la clé nettoyée ? Mets la vidéo
+    en pause et cherche.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 4
+    titre: Compléter par le code
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: mot:pause
+  compte_a_rebours: true
+- id: ex-04-correction
+  type: schema
+  colonnes: 5
+  lignes: 7
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs: *id004
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: mot:bruno
+    valeurs:
+      A1: Contrat
+      B1: Code
+      C1: Prime
+      D1: Nom
+      E1: Région
+      A2: P-305
+      B2: C02
+      C2: 1 000
+      A3: P-306
+      B3: C04
+      C3: 1 500
+      A4: P-307
+      B4: C03
+      C4: 2 000
+      A5: P-308
+      B5: 'c04 '
+      C5: '700'
+      A7: Total Est
+      D2: Bruno
+      E2: Sud
+      D3: Daniel
+      E3: Est
+      D4: Chloé
+      E4: Nord
+      D5: 'null'
+      E5: 'null'
+    remplissages:
+      D5: rouge
+      E5: rouge
+  - a: mot:majuscules
+    valeurs:
+      A1: Contrat
+      B1: Code
+      C1: Prime
+      D1: Nom
+      E1: Région
+      A2: P-305
+      B2: C02
+      C2: 1 000
+      A3: P-306
+      B3: C04
+      C3: 1 500
+      A4: P-307
+      B4: C03
+      C4: 2 000
+      A5: P-308
+      B5: C04
+      C5: '700'
+      A7: Total Est
+      D2: Bruno
+      E2: Sud
+      D3: Daniel
+      E3: Est
+      D4: Chloé
+      E4: Nord
+      D5: Daniel
+      E5: Est
+    remplissages:
+      B5: vert
+      D5: vert
+      E5: vert
+  - a: mot:l'est#2
+    valeurs:
+      A1: Contrat
+      B1: Code
+      C1: Prime
+      D1: Nom
+      E1: Région
+      A2: P-305
+      B2: C02
+      C2: 1 000
+      A3: P-306
+      B3: C04
+      C3: 1 500
+      A4: P-307
+      B4: C03
+      C4: 2 000
+      A5: P-308
+      B5: C04
+      C5: '700'
+      A7: Total Est
+      D2: Bruno
+      E2: Sud
+      D3: Daniel
+      E3: Est
+      D4: Chloé
+      E4: Nord
+      D5: Daniel
+      E5: Est
+      B7: 2 200 €
+    remplissages:
+      B7: vert
+      E3: vert
+      E5: vert
+    calcul: 1 500 + 700 = 2 200 €
+    resultat: Une clé propre, sinon null
+  voix: Voici maintenant la correction. P-305 revient à Bruno, au Sud. P-306 à Daniel, à l'Est. P-307 à Chloé, au Nord. Pour
+    P-308, la fusion ne trouve pas le code, et affiche null. On supprime donc les espaces et on met le code en majuscules
+    avant la fusion. P-308 revient alors à Daniel. Le total de l'Est vaut mille cinq cents plus sept cents, soit deux mille
+    deux cents euros.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 4
+    titre: Correction · nettoyer la clé avant de fusionner
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:soit
+- id: ex-05-enonce
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &id005
+      A1: Fichier
+      B1: Lignes
+      C1: Prime
+      A2: 2026-01.csv
+      A3: 2026-02.csv
+      A4: 2026-03.csv
+      A5: 2026-04.csv
+      A6: Total
+    actif: B2
+    zone_nom: B2
+    formule: ''
+    note: Dans 2026-04.csv, la colonne s'appelle Montant
+  voix: Passons au cinquième exercice. Le dossier Contrats 2026 contient maintenant quatre fichiers, de janvier à avril. Dans
+    celui d'avril, la colonne s'appelle Montant. Combien de lignes vient de chaque fichier, et quelle prime ? Quel total obtient-on
+    avant, puis après la correction de l'en-tête ? Mets la vidéo en pause et cherche.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 5
+    titre: Quatre fichiers, un dossier
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: mot:pause
+  compte_a_rebours: true
+- id: ex-05-correction
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs: *id005
+    actif: B2
+    zone_nom: B2
+    formule: ''
+  - a: mot:lignes
+    valeurs:
+      A1: Fichier
+      B1: Lignes
+      C1: Prime
+      A2: 2026-01.csv
+      A3: 2026-02.csv
+      A4: 2026-03.csv
+      A5: 2026-04.csv
+      A6: Total
+      B2: '4'
+      B3: '3'
+      B4: '3'
+      B5: '2'
+      B6: '12'
+    remplissages:
+      B2: vert
+      B3: vert
+      B4: vert
+      B5: vert
+      B6: vert
+    calcul: 4 + 3 + 3 + 2 = 12 lignes
+  - a: mot:avant
+    valeurs:
+      A1: Fichier
+      B1: Lignes
+      C1: Prime
+      A2: 2026-01.csv
+      A3: 2026-02.csv
+      A4: 2026-03.csv
+      A5: 2026-04.csv
+      A6: Total
+      B2: '4'
+      B3: '3'
+      B4: '3'
+      B5: '2'
+      B6: '12'
+      C2: 6 000
+      C3: 4 500
+      C4: 2 900
+      C5: 'null'
+      C6: 13 400
+    remplissages:
+      C5: rouge
+      C6: rouge
+    calcul: 'Avant : 6 000 + 4 500 + 2 900 = 13 400 €'
+  - a: mot:après
+    valeurs:
+      A1: Fichier
+      B1: Lignes
+      C1: Prime
+      A2: 2026-01.csv
+      A3: 2026-02.csv
+      A4: 2026-03.csv
+      A5: 2026-04.csv
+      A6: Total
+      B2: '4'
+      B3: '3'
+      B4: '3'
+      B5: '2'
+      B6: '12'
+      C2: 6 000
+      C3: 4 500
+      C4: 2 900
+      C5: 3 000
+      C6: 16 400
+    remplissages:
+      C5: vert
+      C6: vert
+    calcul: 'Avril : 1 100 + 1 900 = 3 000 · 13 400 + 3 000 = 16 400 €'
+    resultat: Les mêmes en-têtes partout
+  voix: Voici maintenant la correction. Les fichiers donnent quatre, trois, trois et deux lignes, soit douze lignes. Avant
+    la correction, les contrats d'avril ont null dans la colonne Prime, et le total reste à treize mille quatre cents euros.
+    Après avoir renommé Montant en Prime, avril apporte mille cent plus mille neuf cents, soit trois mille. Le total devient
+    seize mille quatre cents euros.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 5
+    titre: Correction · combiner, puis vérifier les en-têtes
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:devient
+- id: ex-06-enonce
+  type: schema
+  colonnes: 4
+  lignes: 5
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &id006
+      A1: Tranche
+      B1: Contrats
+      C1: Primes
+      D1: Commission
+      A2: Gros
+      A3: Moyen
+      A4: Petit
+      A5: Total
+    actif: B2
+    zone_nom: B2
+    formule: ''
+    note: Douze contrats · Gros ≥ 2 000 · Moyen ≥ 1 000 · Petit · Taux = 0,08
+  voix: Voici le sixième exercice, de type examen. On travaille sur les douze contrats, de janvier à avril. La tranche vaut
+    Gros dès deux mille euros, Moyen dès mille euros, et Petit sinon. Le paramètre Taux vaut maintenant zéro virgule zéro
+    huit. Complète le nombre de contrats, les primes et la commission de chaque tranche. Mets la vidéo en pause et cherche.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 6
+    titre: Tranches et commission
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: mot:pause
+  compte_a_rebours: true
+- id: ex-06-correction
+  type: schema
+  colonnes: 4
+  lignes: 5
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs: *id006
+    actif: B2
+    zone_nom: B2
+    formule: ''
+  - a: mot:gros
+    valeurs:
+      A1: Tranche
+      B1: Contrats
+      C1: Primes
+      D1: Commission
+      A2: Gros
+      A3: Moyen
+      A4: Petit
+      A5: Total
+      B2: '2'
+      C2: 4 400
+      D2: '352'
+    remplissages:
+      B2: vert
+      C2: vert
+      D2: vert
+    calcul: 'Gros : 2 400 + 2 000 = 4 400 · 4 400 × 0,08 = 352'
+  - a: mot:moyen
+    valeurs:
+      A1: Tranche
+      B1: Contrats
+      C1: Primes
+      D1: Commission
+      A2: Gros
+      A3: Moyen
+      A4: Petit
+      A5: Total
+      B2: '2'
+      C2: 4 400
+      D2: '352'
+      B3: '7'
+      C3: 9 600
+      D3: '768'
+    remplissages:
+      B3: vert
+      C3: vert
+      D3: vert
+    calcul: 'Moyen : 7 contrats, 9 600 × 0,08 = 768'
+  - a: mot:contrôle
+    valeurs:
+      A1: Tranche
+      B1: Contrats
+      C1: Primes
+      D1: Commission
+      A2: Gros
+      A3: Moyen
+      A4: Petit
+      A5: Total
+      B2: '2'
+      C2: 4 400
+      D2: '352'
+      B3: '7'
+      C3: 9 600
+      D3: '768'
+      B4: '3'
+      C4: 2 400
+      D4: '192'
+      B5: '12'
+      C5: 16 400
+      D5: 1 312
+    remplissages:
+      B4: vert
+      C4: vert
+      D4: vert
+      B5: vert
+      C5: vert
+      D5: vert
+    calcul: 16 400 × 0,08 = 1 312 = 352 + 768 + 192
+    resultat: Changer le taux, c'est changer une seule valeur
+  voix: Voici maintenant la correction. Les gros contrats sont P-302 et P-307, pour quatre mille quatre cents euros, et une
+    commission de trois cent cinquante-deux euros. La tranche Moyen compte sept contrats, pour neuf mille six cents euros,
+    soit sept cent soixante-huit euros de commission. Les trois petits font deux mille quatre cents euros, et cent quatre-vingt-douze
+    euros de commission. Le contrôle donne seize mille quatre cents fois zéro virgule zéro huit, soit mille trois cent douze
+    euros.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 6
+    titre: Correction · classer, puis calculer
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:contrôle
+- id: ex-07-projet-enonce
+  type: schema
+  colonnes: 5
+  lignes: 5
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  compte_a_rebours: true
+  etats:
+  - valeurs: &id007
+      A1: Région
+      B1: Janv
+      C1: Févr
+      D1: Mars
+      E1: Avr
+      A2: Est
+      A3: Nord
+      A4: Sud
+      A5: Total
+    actif: B2
+    zone_nom: B2
+    barre_formule: false
+    note: Dossier · nettoyer · fusionner · tranche · tableau croisé · actualiser
+  voix: Voici enfin le projet du Niveau 6, la question du début. Il y a quatre étapes. Un, combiner le dossier des trois fichiers
+    mensuels, et nettoyer la table. Deux, fusionner avec les conseillers pour obtenir la région. Trois, charger la requête
+    et construire le tableau croisé des primes, avec la région en lignes et le mois en colonnes. Quatre, ajouter le fichier
+    d'avril et actualiser tout. Mets la vidéo en pause, et fais tout le projet.
+  apres: 10
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: PROJET DU NIVEAU 6
+    titre: Le reporting mensuel automatique
+    couleur: orange
+  perso:
+    image: john-prof-invite
+    bulle: À toi !
+    a_bulle: mot:pause
+- id: ex-07-projet-correction
+  type: schema
+  colonnes: 5
+  lignes: 5
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs: *id007
+    actif: B2
+    zone_nom: B2
+    formule: ''
+  - a: mot:nord
+    valeurs:
+      A1: Région
+      B1: Janv
+      C1: Févr
+      D1: Mars
+      E1: Avr
+      A2: Est
+      A3: Nord
+      A4: Sud
+      A5: Total
+      C2: 1 500
+      D2: '700'
+      B3: 3 600
+      C3: 2 000
+      D3: 1 300
+      B4: 2 400
+      C4: 1 000
+      D4: '900'
+    remplissages:
+      B3: vert
+      C3: vert
+      D3: vert
+    calcul: 'Nord, janvier : Awa 1 200 + 1 600, Chloé 800 = 3 600'
+  - a: mot:mois
+    valeurs:
+      A1: Région
+      B1: Janv
+      C1: Févr
+      D1: Mars
+      E1: Avr
+      A2: Est
+      A3: Nord
+      A4: Sud
+      A5: Total
+      C2: 1 500
+      D2: '700'
+      B3: 3 600
+      C3: 2 000
+      D3: 1 300
+      B4: 2 400
+      C4: 1 000
+      D4: '900'
+      B5: 6 000
+      C5: 4 500
+      D5: 2 900
+    remplissages:
+      B5: vert
+      C5: vert
+      D5: vert
+    calcul: Nord 6 900 · Sud 4 300 · Est 2 200 · total 13 400 €
+  - a: mot:d'avril
+    valeurs:
+      A1: Région
+      B1: Janv
+      C1: Févr
+      D1: Mars
+      E1: Avr
+      A2: Est
+      A3: Nord
+      A4: Sud
+      A5: Total
+      C2: 1 500
+      D2: '700'
+      B3: 3 600
+      C3: 2 000
+      D3: 1 300
+      B4: 2 400
+      C4: 1 000
+      D4: '900'
+      B5: 6 000
+      C5: 4 500
+      D5: 2 900
+      E2: 1 900
+      E3: 1 100
+      E5: 3 000
+    remplissages:
+      E2: vert
+      E3: vert
+      E5: vert
+    calcul: 'Avril : Chloé 1 100 au Nord, Daniel 1 900 à l''Est · 13 400 + 3 000 = 16 400 €'
+    resultat: 'Un clic chaque mois : Actualiser tout'
+  voix: Voici maintenant la correction. La fusion donne la région de chaque contrat. Pour le Nord en janvier, Awa apporte
+    mille deux cents plus mille six cents, et Chloé huit cents, soit trois mille six cents euros. L'Est n'a aucun contrat
+    en janvier, et sa case reste vide. Les totaux des mois donnent six mille, quatre mille cinq cents et deux mille neuf cents
+    euros. Puis on dépose le fichier d'avril et on clique sur Actualiser tout. Une colonne Avr apparaît, avec trois mille
+    euros de plus. Le total passe à seize mille quatre cents euros, sans rien recopier.
+  apres: 2.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: PROJET DU NIVEAU 6
+    titre: Correction · combiner, fusionner, croiser
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:recopier
+- id: ex-08-projet-graphique
+  type: graphique
+  genre: colonnes
+  categories:
+  - Nord
+  - Sud
+  - Est
+  valeurs:
+  - 8000
+  - 4300
+  - 4100
+  unite: €
+  axe_max: 9000
+  pas: 1000
+  titre_graphique: Somme de Prime par région, janvier à avril (€)
+  trace_a: mot:colonnes
+  duree_trace: 2.0
+  surligne:
+  - index: 0
+    a: mot:nord
+  notes:
+  - texte: 8 000 + 4 300 + 4 100 = 16 400 €
+    a: mot:total
+  resultat:
+    texte: Le Nord mène, avec 8 000 €
+    a: mot:mène
+  voix: Le graphique croisé en colonnes suit le tableau à chaque actualisation. Avec avril, le Nord atteint huit mille euros,
+    le Sud reste à quatre mille trois cents, et l'Est passe à quatre mille cent. Le total des trois colonnes fait seize mille
+    quatre cents euros. Le Nord mène donc nettement.
+  apres: 2.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: PROJET DU NIVEAU 6
+    titre: Correction · le graphique
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:mène
+    bulle: Projet réussi !
+    a_bulle: mot:mène
+- id: ex-90-resume
+  type: carton
+  surtitre: RÉSUMÉ DU NIVEAU 6
+  texte: Ce qu'il faut retenir
+  points:
+  - texte: Obtenir des données, transformer, puis charger · chaque action est une étape
+    a: mot:étape
+  - texte: Nettoyer · une information, un type, une ligne par contrat
+    a: mot:nettoie
+  - texte: Dépivoter les autres colonnes pour le format long
+    a: mot:dépivote
+  - texte: Fusionner par une clé propre · ajouter ou combiner un dossier
+    a: mot:fusionne
+  - texte: Règles de la plus stricte à la plus large · paramètres · Actualiser tout
+    a: mot:actualise
+  voix: Résumons le Niveau 6. Power Query importe des données, et chaque action devient une étape qui se rejoue. On nettoie
+    pour avoir une information et un type par colonne, et une ligne par contrat. On dépivote les autres colonnes pour obtenir
+    le format long. On fusionne par une clé propre, et on combine tout un dossier. Enfin, on écrit les règles de la plus stricte
+    à la plus large, avec des paramètres, et on actualise tout en un clic.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre
+- id: ex-91-action
+  type: carton
+  surtitre: À TOI DE JOUER
+  texte: Quel rapport vas-tu automatiser avec Power Query ?
+  voix: Si cette vidéo t'a aidé, clique sur j'aime, partage-la et abonne-toi. Et dis-moi en commentaire combien d'exercices
+    tu as réussis sur six, et quel rapport tu vas automatiser avec Power Query !
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Réponds en commentaire · clique sur j'aime · partage la vidéo · abonne-toi
+  perso:
+    image: john-prof-joie
+    bulle: Ton score ?
+    a_bulle: 1.0
+- id: ex-92-suite
+  type: carton
+  surtitre: LA SUITE
+  texte: 'Niveau 7 : les macros'
+  voix: La suite, ce sera le Niveau 7, avec les macros. Tu y apprendras à enregistrer une suite d'actions, puis à la relancer
+    en un clic.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Automatiser les tâches répétitives. Bientôt sur la chaîne.
+  perso:
+    image: john-prof-cahier
+- id: ex-93-merci
+  type: carton
+  surtitre: MERCI
+  texte: Bravo, tu as terminé le Niveau 6 !
+  voix: Merci d'avoir suivi tout le Niveau 6. Bravo pour ton travail, et à très bientôt sur Actu-Basics !
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Parcours Excel · Actu-Basics
+  perso:
+    image: john-prof-pouce
+    bulle: À bientôt !
+    a_bulle: 1.0
+- id: ex-99-fin
+  type: fin
+  texte: Merci et à bientôt !
+  lien: Actu-Basics Excel · Niveau 6 · Power Query
+  mentions:
+  - Données fictives · Actu-Basics Assurance est une entreprise fictive
+  duree_min: 6

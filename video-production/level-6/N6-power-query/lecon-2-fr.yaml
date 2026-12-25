@@ -1,0 +1,465 @@
+# Excel Niveau 6 — leçon 2 : nettoyer avec Power Query (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; l'éditeur Power Query est dessiné en schéma (pas une capture d'Excel).
+langue: fr
+nom_fichier: actu-basics-n6-lecon-2-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+sequences:
+- id: l2-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Nettoyer, c'est rendre chaque colonne utilisable
+  points:
+  - texte: 'Une seule information par colonne : fractionner la colonne'
+    a: mot:fractionner
+  - texte: 'Aucune ligne vide ni en double : supprimer les lignes'
+    a: mot:doublons
+  - texte: 'Des textes cohérents : remplacer les valeurs, mettre en forme'
+    a: mot:remplacer
+  - texte: 'Un seul type par colonne : texte, nombre entier, date'
+    a: mot:type
+  voix: Voici d'abord la définition. Nettoyer des données, c'est rendre chaque colonne utilisable pour les calculs. Une colonne
+    ne doit contenir qu'une seule information, sinon on la découpe avec Fractionner la colonne. La table ne doit contenir
+    ni ligne vide ni doublons. Les textes doivent être écrits de la même façon, grâce à Remplacer les valeurs et aux outils
+    de mise en forme. Enfin, chaque colonne reçoit un seul type de données, par exemple texte, nombre entier ou date.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l2-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Trier le linge avant la machine
+  points:
+  - texte: Séparer ce qui est mélangé, jeter ce qui est en double
+    a: mot:sépare
+  - texte: Power Query retient le tri pour le mois suivant
+    a: mot:retient
+  voix: En clair, c'est comme trier le linge avant la machine. On sépare ce qui est mélangé, et on retire ce qui est en double.
+    La différence, c'est que Power Query retient le tri, et le refait seul le mois suivant.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l2-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Code-Produit
+      C1: Prime
+      A2: P-305
+      B2: C02-AUTO
+      C2: 1 000 €
+      A4: P-306
+      B4: C04-AUTO
+      C4: 1 500 €
+      A5: P-307
+      B5: C03-SANTE
+      C5: 2 000 €
+      A6: P-306
+      B6: C04-AUTO
+      C6: 1 500 €
+    remplissages:
+      B2: jaune
+      B4: jaune
+      B5: jaune
+      B6: jaune
+    actif: B2
+    zone_nom: B2
+    formule: C02-AUTO
+    note: Éditeur Power Query · deux informations dans la colonne Code-Produit
+  - a: mot:fractionner
+    note: 'Accueil > Fractionner la colonne > Par délimiteur : « - »'
+  - a: mot:renomme
+    valeurs:
+      A1: Contrat
+      B1: Code
+      C1: Produit
+      D1: Prime
+      A2: P-305
+      B2: C02
+      C2: AUTO
+      D2: 1 000 €
+      A4: P-306
+      B4: C04
+      C4: AUTO
+      D4: 1 500 €
+      A5: P-307
+      B5: C03
+      C5: SANTE
+      D5: 2 000 €
+      A6: P-306
+      B6: C04
+      C6: AUTO
+      D6: 1 500 €
+    remplissages:
+      B2: vert
+      B4: vert
+      B5: vert
+      B6: vert
+      C2: vert
+      C4: vert
+      C5: vert
+      C6: vert
+    formule: C02
+    note: Deux colonnes, renommées Code et Produit
+    resultat: Une information par colonne
+  voix: Voici un premier exemple, avec l'export brut de février. La colonne Code-Produit mélange deux informations, le code
+    du conseiller et le produit, séparés par un tiret. On sélectionne la colonne, puis on clique sur Fractionner la colonne,
+    par délimiteur, avec le tiret. Power Query crée deux colonnes. On les renomme Code et Produit, en double cliquant sur
+    leur titre. Chaque colonne ne contient plus qu'une seule information.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Fractionner une colonne
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:renomme
+- id: l2-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Code
+      C1: Produit
+      D1: Prime
+      A2: P-305
+      B2: C02
+      C2: AUTO
+      D2: 1 000 €
+      A4: P-306
+      B4: C04
+      C4: AUTO
+      D4: 1 500 €
+      A5: P-307
+      B5: C03
+      C5: SANTE
+      D5: 2 000 €
+      A6: P-306
+      B6: C04
+      C6: AUTO
+      D6: 1 500 €
+    remplissages:
+      A3: rouge
+      B3: rouge
+      C3: rouge
+      D3: rouge
+      A6: jaune
+      B6: jaune
+      C6: jaune
+      D6: jaune
+    actif: A3
+    zone_nom: A3
+    formule: ''
+    note: Une ligne vide et le contrat P-306 en double
+  - a: mot:vides
+    valeurs:
+      A1: Contrat
+      B1: Code
+      C1: Produit
+      D1: Prime
+      A2: P-305
+      B2: C02
+      C2: AUTO
+      D2: 1 000 €
+      A3: P-306
+      B3: C04
+      C3: AUTO
+      D3: 1 500 €
+      A4: P-307
+      B4: C03
+      C4: SANTE
+      D4: 2 000 €
+      A5: P-306
+      B5: C04
+      C5: AUTO
+      D5: 1 500 €
+    remplissages:
+      A5: jaune
+      B5: jaune
+      C5: jaune
+      D5: jaune
+    note: Supprimer les lignes > Supprimer les lignes vides
+  - a: mot:doublons
+    valeurs:
+      A1: Contrat
+      B1: Code
+      C1: Produit
+      D1: Prime
+      A2: P-305
+      B2: C02
+      C2: AUTO
+      D2: 1 000 €
+      A3: P-306
+      B3: C04
+      C3: AUTO
+      D3: 1 500 €
+      A4: P-307
+      B4: C03
+      C4: SANTE
+      D4: 2 000 €
+    remplissages: {}
+    note: Clic sur Contrat > Supprimer les doublons
+  - a: mot:trois
+    calcul: 5 lignes − 1 vide − 1 doublon = 3 contrats
+    resultat: Un contrat, une ligne
+  voix: Passons au deuxième exemple. La table a une ligne vide, et le contrat P-306 apparaît deux fois. On clique sur Supprimer
+    les lignes, puis Supprimer les lignes vides. Ensuite, on sélectionne la colonne Contrat, et on choisit Supprimer les doublons.
+    Power Query garde la première ligne de chaque contrat. Il reste trois contrats, P-305, P-306 et P-307, comme dans le vrai
+    fichier de février.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Lignes vides et doublons
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:trois
+- id: l2-exemple-3
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Code
+      C1: Produit
+      D1: Prime
+      A2: P-305
+      B2: C02
+      C2: AUTO
+      D2: 1 000 €
+      A3: P-306
+      B3: C04
+      C3: AUTO
+      D3: 1 500 €
+      A4: P-307
+      B4: C03
+      C4: SANTE
+      D4: 2 000 €
+    remplissages:
+      C2: jaune
+      C3: jaune
+      C4: jaune
+    actif: C4
+    zone_nom: C4
+    formule: SANTE
+    note: Produits en majuscules, Santé sans accent
+  - a: mot:majuscule
+    valeurs:
+      A1: Contrat
+      B1: Code
+      C1: Produit
+      D1: Prime
+      A2: P-305
+      B2: C02
+      C2: Auto
+      D2: 1 000 €
+      A3: P-306
+      B3: C04
+      C3: Auto
+      D3: 1 500 €
+      A4: P-307
+      B4: C03
+      C4: Sante
+      D4: 2 000 €
+    formule: Sante
+    note: Transformer > Format > Majuscule à chaque mot
+  - a: mot:remplacer
+    valeurs:
+      A1: Contrat
+      B1: Code
+      C1: Produit
+      D1: Prime
+      A2: P-305
+      B2: C02
+      C2: Auto
+      D2: 1 000 €
+      A3: P-306
+      B3: C04
+      C3: Auto
+      D3: 1 500 €
+      A4: P-307
+      B4: C03
+      C4: Santé
+      D4: 2 000 €
+    remplissages:
+      C2: vert
+      C3: vert
+      C4: vert
+    formule: Santé
+    note: 'Remplacer les valeurs : Sante par Santé'
+    resultat: Les mêmes noms de produits que dans les autres tables
+  voix: Voici le troisième exemple. Les produits sont écrits en majuscules, et Santé a perdu son accent. Le tableau croisé
+    compterait donc deux produits différents pour la même santé. On sélectionne la colonne Produit, puis Format, et Majuscule
+    à chaque mot. Ensuite, on clique sur Remplacer les valeurs, et on remplace Sante par Santé. Les produits portent maintenant
+    les mêmes noms que dans les autres tables.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Des textes cohérents
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:portent
+- id: l2-erreur
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Code
+      C1: Produit
+      D1: Prime
+      A2: P-305
+      B2: C02
+      C2: Auto
+      D2: 1 000 €
+      A3: P-306
+      B3: C04
+      C3: Auto
+      D3: 1 500 €
+      A4: P-307
+      B4: C03
+      C4: Santé
+      D4: 2 000 €
+    actif: D2
+    zone_nom: D2
+    formule: 1 000 €
+    note: La colonne Prime est du texte, avec le symbole €
+  - a: mot:error
+    faux: true
+    valeurs:
+      A1: Contrat
+      B1: Code
+      C1: Produit
+      D1: Prime
+      A2: P-305
+      B2: C02
+      C2: Auto
+      D2: Error
+      A3: P-306
+      B3: C04
+      C3: Auto
+      D3: Error
+      A4: P-307
+      B4: C03
+      C4: Santé
+      D4: Error
+    remplissages:
+      D2: rouge
+      D3: rouge
+      D4: rouge
+    formule: Error
+    note: Type Nombre entier appliqué directement
+  - a: mot:remplace
+    faux: false
+    valeurs:
+      A1: Contrat
+      B1: Code
+      C1: Produit
+      D1: Prime
+      A2: P-305
+      B2: C02
+      C2: Auto
+      D2: '1000'
+      A3: P-306
+      B3: C04
+      C3: Auto
+      D3: '1500'
+      A4: P-307
+      B4: C03
+      C4: Santé
+      D4: '2000'
+    remplissages: {}
+    formule: '1000'
+    note: Remplacer « € » par rien, puis l'espace par rien
+  - a: mot:somme
+    remplissages:
+      D2: vert
+      D3: vert
+      D4: vert
+    calcul: 1 000 + 1 500 + 2 000 = 4 500 €
+    resultat: Le type en dernier, une fois le texte nettoyé
+  voix: Voici maintenant l'erreur fréquente. La prime est du texte, avec un espace et le symbole euro. Si on applique tout
+    de suite le type nombre entier, chaque case affiche Error. Power Query ne sait pas lire le symbole euro dans un nombre.
+    La correction consiste à nettoyer le texte d'abord. On remplace le symbole euro par rien, puis l'espace par rien. Ensuite
+    seulement, on applique le type nombre entier, et la somme donne quatre mille cinq cents euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Changer le type trop tôt
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: mot:remplace
+    bulle: Error !
+    a_bulle: mot:error
+- id: l2-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Une information, un type, une ligne par enregistrement
+  points:
+  - texte: Fractionner la colonne par délimiteur
+    a: mot:fractionner
+  - texte: Supprimer les lignes vides, puis les doublons
+    a: mot:doublons
+  - texte: Remplacer les valeurs et uniformiser la casse
+    a: mot:remplacer
+  - texte: Nettoyer le texte avant de changer le type
+    a: mot:avant
+  voix: Retenons l'essentiel de cette leçon. On découpe une colonne mélangée avec Fractionner la colonne. On supprime les
+    lignes vides, puis les doublons. On uniformise les textes avec la mise en forme et Remplacer les valeurs. Et on nettoie
+    toujours le texte avant de changer le type d'une colonne.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

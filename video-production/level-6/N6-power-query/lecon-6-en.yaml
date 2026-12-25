@@ -1,0 +1,432 @@
+# Excel Level 6 "Power Query" — lecon-6 (EN), generated from the FR timeline then translated.
+# Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n6-lesson-6-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+sequences:
+- id: l6-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: A conditional column tests rules in order, a parameter stores a reusable value
+  points:
+  - texte: 'Add Column > Conditional Column: if… then… else'
+    a: mot:conditional
+  - texte: Rules are tested from top to bottom, the first true one wins
+    a: mot:wins
+  - texte: 'Home > Manage Parameters: a named value used by the steps'
+    a: mot:parameter
+  - texte: 'Custom Column: one calculation per row, such as [Premium] × Rate'
+    a: mot:custom
+  voix: Let's start with the definition. A conditional column is created on the Add Column tab. You write rules of the form
+    if, then, else. Power Query tests the rules from top to bottom, and the first true rule wins. A parameter is a named value,
+    created with Manage Parameters, that the steps can use. Finally, a custom column computes one result per row, for example
+    the premium multiplied by the rate.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l6-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: Business rules written only once
+  points:
+  - texte: Changing the rate in one place changes the whole calculation
+    a: mot:place
+  - texte: The rule also applies to the following months' policies
+    a: mot:following
+  voix: In plain words, you write the business rules only once. If the commission rate changes, you change it in a single
+    place, and the whole calculation follows. And the same rule applies to the policies of the following months.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l6-exemple-1
+  type: schema
+  colonnes: 3
+  lignes: 11
+  largeur_cellule: 270
+  hauteur_cellule: 36
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Premium
+      A2: P-301
+      B2: 1,200
+      A3: P-302
+      B3: 2,400
+      A4: P-303
+      B4: '800'
+      A5: P-304
+      B5: 1,600
+      A6: P-305
+      B6: 1,000
+      A7: P-306
+      B7: 1,500
+      A8: P-307
+      B8: 2,000
+      A9: P-308
+      B9: '700'
+      A10: P-309
+      B10: 1,300
+      A11: P-310
+      B11: '900'
+    actif: B1
+    zone_nom: B1
+    formule: Premium
+    note: Power Query Editor · the ten policies
+  - a: mot:conditional
+    note: If Premium ≥ 2,000 then Large · else if Premium ≥ 1,000 then Medium · else Small
+  - a: mot:large#2
+    valeurs:
+      A1: Policy
+      B1: Premium
+      C1: Band
+      A2: P-301
+      B2: 1,200
+      C2: Medium
+      A3: P-302
+      B3: 2,400
+      C3: Large
+      A4: P-303
+      B4: '800'
+      C4: Small
+      A5: P-304
+      B5: 1,600
+      C5: Medium
+      A6: P-305
+      B6: 1,000
+      C6: Medium
+      A7: P-306
+      B7: 1,500
+      C7: Medium
+      A8: P-307
+      B8: 2,000
+      C8: Large
+      A9: P-308
+      B9: '700'
+      C9: Small
+      A10: P-309
+      B10: 1,300
+      C10: Medium
+      A11: P-310
+      B11: '900'
+      C11: Small
+    remplissages:
+      C2: bleu
+      C3: vert
+      C4: gris
+      C5: bleu
+      C6: bleu
+      C7: bleu
+      C8: vert
+      C9: gris
+      C10: bleu
+      C11: gris
+    note: The Band column is computed for every row
+  - a: mot:count
+    calcul: 'Large: 2 · Medium: 5 · Small: 3 · 2 + 5 + 3 = 10'
+    resultat: Every policy has its band
+  voix: Here is a first example. Management sorts the policies into three bands. You click Conditional Column, on the Add
+    Column tab. First rule, if the premium is greater than or equal to two thousand, then Large. Second rule, if it is greater
+    than or equal to one thousand, then Medium. Otherwise, the policy is Small. Policy P-302, at two thousand four hundred,
+    is a large policy. You count two large, five medium and three small, which makes the ten policies.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: Classify with a conditional column
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:count
+- id: l6-exemple-2
+  type: schema
+  colonnes: 3
+  lignes: 11
+  largeur_cellule: 270
+  hauteur_cellule: 36
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Premium
+      A2: P-301
+      B2: 1,200
+      A3: P-302
+      B3: 2,400
+      A4: P-303
+      B4: '800'
+      A5: P-304
+      B5: 1,600
+      A6: P-305
+      B6: 1,000
+      A7: P-306
+      B7: 1,500
+      A8: P-307
+      B8: 2,000
+      A9: P-308
+      B9: '700'
+      A10: P-309
+      B10: 1,300
+      A11: P-310
+      B11: '900'
+    actif: A1
+    zone_nom: A1
+    formule: ''
+    note: 'Manage Parameters > New: Rate, decimal number, 0.10'
+  - a: mot:custom
+    note: 'Custom Column: Commission = [Premium] × Rate'
+  - a: mot:twenty
+    valeurs:
+      A1: Policy
+      B1: Premium
+      C1: Commission
+      A2: P-301
+      B2: 1,200
+      C2: '120'
+      A3: P-302
+      B3: 2,400
+      C3: '240'
+      A4: P-303
+      B4: '800'
+      C4: '80'
+      A5: P-304
+      B5: 1,600
+      C5: '160'
+      A6: P-305
+      B6: 1,000
+      C6: '100'
+      A7: P-306
+      B7: 1,500
+      C7: '150'
+      A8: P-307
+      B8: 2,000
+      C8: '200'
+      A9: P-308
+      B9: '700'
+      C9: '70'
+      A10: P-309
+      B10: 1,300
+      C10: '130'
+      A11: P-310
+      B11: '900'
+      C11: '90'
+    remplissages:
+      C2: vert
+      C3: vert
+      C4: vert
+      C5: vert
+      C6: vert
+      C7: vert
+      C8: vert
+      C9: vert
+      C10: vert
+      C11: vert
+    actif: C2
+    zone_nom: C2
+    formule: = [Premium] × Rate
+    calcul: 1,200 × 0.10 = 120
+    note: One calculation per row
+  - a: mot:twelve
+    calcul: '13,400 × 0.10 = €1,340 · with 0.12: 13,400 × 0.12 = €1,608'
+    resultat: The rate changes in one place only
+  voix: Let's move on to the second example. The advisors' commission is ten percent of the premium. First, you create a parameter,
+    with Manage Parameters. You call it Rate, and give it the value zero point one zero. Then you add a custom column, the
+    premium multiplied by Rate. For P-301, one thousand two hundred times zero point one zero gives one hundred twenty euros.
+    In total, the commissions make one thousand three hundred forty euros. If the rate goes up to twelve percent, you only
+    change the parameter, and the total becomes one thousand six hundred eight euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: A parameter for the rate
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:twelve
+- id: l6-exemple-3
+  type: schema
+  colonnes: 3
+  lignes: 4
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Band
+      B1: Policies
+      C1: Commission
+      A2: Large
+      B2: '2'
+      C2: '440'
+      A3: Medium
+      B3: '5'
+      C3: '660'
+      A4: Small
+      B4: '3'
+      C4: '240'
+    actif: A1
+    zone_nom: A1
+    formule: Band
+    note: Summary query, loaded on a worksheet
+  - a: mot:refresh
+    note: April file dropped · Data > Refresh All
+  - a: mot:medium#2
+    valeurs:
+      A1: Band
+      B1: Policies
+      C1: Commission
+      A2: Large
+      B2: '2'
+      C2: '440'
+      A3: Medium
+      B3: '7'
+      C3: '960'
+      A4: Small
+      B4: '3'
+      C4: '240'
+    remplissages:
+      B3: vert
+      C3: vert
+    actif: C3
+    zone_nom: C3
+    formule: '960'
+    calcul: 660 + 110 + 190 = 960
+    resultat: Band and commission computed for April too
+  voix: Here is the third example. The Summary query groups the policies by band, with their count and their commission. You
+    drop the April file into the folder, then click Refresh All. P-311, at one thousand one hundred euros, and P-312, at one
+    thousand nine hundred euros, fall into the Medium band. The Medium band grows to seven policies, and its commission to
+    six hundred sixty, plus one hundred ten, plus one hundred ninety, so nine hundred sixty euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: Everything recalculates
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:seven
+- id: l6-erreur
+  type: schema
+  colonnes: 4
+  lignes: 5
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Order
+      B1: Premium ≥
+      C1: Then
+      D1: Policies
+      A2: '1'
+      B2: 1,000
+      C2: Medium
+      D2: '7'
+      A3: '2'
+      B3: 2,000
+      C3: Large
+      D3: '0'
+      A4: Else
+      C4: Small
+      D4: '3'
+    actif: B2
+    zone_nom: B2
+    formule: '1000'
+    remplissages:
+      B2: jaune
+      C2: jaune
+    note: The broadest rule comes first
+  - a: mot:never
+    faux: true
+    remplissages:
+      C3: rouge
+      D3: rouge
+  - a: mot:up
+    faux: false
+    valeurs:
+      A1: Order
+      B1: Premium ≥
+      C1: Then
+      D1: Policies
+      A2: '1'
+      B2: 2,000
+      C2: Large
+      D2: '2'
+      A3: '2'
+      B3: 1,000
+      C3: Medium
+      D3: '5'
+      A4: Else
+      C4: Small
+      D4: '3'
+    remplissages:
+      B2: vert
+      C2: vert
+      D2: vert
+      D3: vert
+    formule: '2000'
+    note: 'Move Up arrow: the strictest rule first'
+    resultat: From the strictest rule to the broadest
+  voix: Now here is the common mistake. The Medium rule was written before the Large rule. Policy P-302, at two thousand four
+    hundred euros, is first tested with the Medium rule, which is true. Power Query stops there. The Large rule is therefore
+    never reached, and you get zero large policies and seven medium ones. The fix is to click the Move Up arrow, to put the
+    strictest rule first.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: Rules in the wrong order
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: mot:up
+    bulle: Zero large?
+    a_bulle: mot:never
+- id: l6-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: Rules written once, recalculated at every refresh
+  points:
+  - texte: 'Conditional column: from the strictest rule to the broadest'
+    a: mot:strictest
+  - texte: A parameter for every value that may change
+    a: mot:change
+  - texte: Custom column for a calculation per row
+    a: mot:row
+  - texte: Refresh All recalculates everything
+    a: mot:recalculates
+  voix: Let's sum up this lesson. In a conditional column, you write the rules from the strictest to the broadest. You create
+    a parameter for every value that may change, such as a rate. A custom column computes one result per row. And Refresh
+    All recalculates everything, new policies included.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre
