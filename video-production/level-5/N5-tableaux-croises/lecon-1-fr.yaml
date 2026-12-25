@@ -156,6 +156,62 @@ sequences:
     poses:
     - image: john-prof-pouce
       a: "mot:contrôle"
+# Prise réelle dans Excel (PC de JG, validée par JG le 25/12/2026, version brute sans zoom) : ces six séquences portent la voix ;
+# leur image est remplacée par prises/prise-tcd-fr.mp4 (incruster_prises.py, d'après prises/prises.yaml). Français seulement.
+- id: l1-excel-1
+  type: carton
+  surtitre: DANS LE VRAI EXCEL
+  texte: Prise réelle
+  voix: Voyons maintenant la même manipulation dans le vrai Excel. On clique dans une cellule du tableau Contrats.
+  apres: 0.3
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l1-excel-2
+  type: carton
+  surtitre: DANS LE VRAI EXCEL
+  texte: Prise réelle
+  voix: Dans l'onglet Insertion, on clique sur le bouton Tableau croisé dynamique.
+  apres: 0.3
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l1-excel-3
+  type: carton
+  surtitre: DANS LE VRAI EXCEL
+  texte: Prise réelle
+  voix: Excel propose déjà le tableau Contrats comme source. On garde Nouvelle feuille de calcul, puis on clique sur OK.
+  apres: 0.3
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l1-excel-4
+  type: carton
+  surtitre: DANS LE VRAI EXCEL
+  texte: Prise réelle
+  voix: Une nouvelle feuille s'ouvre, avec le volet des champs à droite.
+  apres: 0.3
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l1-excel-5
+  type: carton
+  surtitre: DANS LE VRAI EXCEL
+  texte: Prise réelle
+  voix: On fait glisser Région dans la zone Lignes, puis Prime dans la zone Valeurs.
+  apres: 0.3
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l1-excel-6
+  type: carton
+  surtitre: DANS LE VRAI EXCEL
+  texte: Prise réelle
+  voix: Excel affiche la somme des primes de chaque région. Le total général vaut dix mille neuf cents euros, exactement comme dans le schéma.
+  apres: 2.0
+  fondu: 0
+  perso:
+    image: john-prof-montre
 - id: l1-exemple-2
   type: schema
   colonnes: 4
