@@ -1,0 +1,486 @@
+# Excel Niveau 6 — leçon 5 : ajouter des requêtes et combiner un dossier (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; l'éditeur Power Query est dessiné en schéma (pas une capture d'Excel).
+langue: fr
+nom_fichier: actu-basics-n6-lecon-5-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+sequences:
+- id: l5-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Ajouter empile des tables qui ont les mêmes colonnes
+  points:
+  - texte: 'Accueil > Ajouter des requêtes : les lignes de la deuxième table viennent sous la première'
+    a: mot:ajouter
+  - texte: Les colonnes sont associées par leur nom, pas par leur position
+    a: mot:nom
+  - texte: 'Obtenir des données > À partir d''un dossier : tous les fichiers du dossier, empilés'
+    a: mot:dossier
+  - texte: Un nouveau fichier dans le dossier entre à la prochaine actualisation
+    a: mot:actualisation
+  voix: Voici d'abord la définition. Ajouter des requêtes empile des tables qui ont les mêmes colonnes. Les lignes de la deuxième
+    table viennent sous celles de la première. Power Query associe les colonnes par leur nom, et non par leur position. Pour
+    empiler tous les fichiers d'un dossier, on utilise Obtenir des données, À partir d'un dossier. Un nouveau fichier déposé
+    dans ce dossier entre alors à la prochaine actualisation.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l5-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Fusionner élargit, ajouter allonge
+  points:
+  - texte: Fusionner ajoute des colonnes à droite
+    a: mot:droite
+  - texte: Ajouter ajoute des lignes en dessous
+    a: mot:dessous
+  voix: En clair, fusionner et ajouter ne font pas la même chose. Fusionner ajoute des colonnes à droite, comme à la leçon
+    quatre. Ajouter ajoute des lignes en dessous, pour réunir les mois dans une seule table.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l5-exemple-1
+  type: schema
+  colonnes: 3
+  lignes: 9
+  largeur_cellule: 270
+  hauteur_cellule: 40
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Code
+      C1: Prime
+      A2: P-301
+      B2: C01
+      C2: 1 200
+      A3: P-302
+      B3: C02
+      C3: 2 400
+      A4: P-303
+      B4: C03
+      C4: '800'
+      A5: P-304
+      B5: C01
+      C5: 1 600
+    actif: A1
+    zone_nom: A1
+    formule: Contrat
+    remplissages:
+      A2: bleu
+      A3: bleu
+      A4: bleu
+      A5: bleu
+      B2: bleu
+      B3: bleu
+      B4: bleu
+      B5: bleu
+      C2: bleu
+      C3: bleu
+      C4: bleu
+      C5: bleu
+    note: Éditeur Power Query · requête Janvier, quatre lignes
+  - a: mot:ajouter
+    note: 'Accueil > Ajouter des requêtes : Janvier, puis Février'
+  - a: mot:dessous
+    valeurs:
+      A1: Contrat
+      B1: Code
+      C1: Prime
+      A2: P-301
+      B2: C01
+      C2: 1 200
+      A3: P-302
+      B3: C02
+      C3: 2 400
+      A4: P-303
+      B4: C03
+      C4: '800'
+      A5: P-304
+      B5: C01
+      C5: 1 600
+      A6: P-305
+      B6: C02
+      C6: 1 000
+      A7: P-306
+      B7: C04
+      C7: 1 500
+      A8: P-307
+      B8: C03
+      C8: 2 000
+    remplissages:
+      A2: bleu
+      A3: bleu
+      A4: bleu
+      A5: bleu
+      B2: bleu
+      B3: bleu
+      B4: bleu
+      B5: bleu
+      C2: bleu
+      C3: bleu
+      C4: bleu
+      C5: bleu
+      A6: vert
+      A7: vert
+      A8: vert
+      B6: vert
+      B7: vert
+      B8: vert
+      C6: vert
+      C7: vert
+      C8: vert
+    note: Les trois contrats de février viennent dessous
+  - a: mot:sept
+    calcul: 6 000 + 4 500 = 10 500 €
+    resultat: Quatre lignes plus trois lignes, sept lignes
+  voix: Voici un premier exemple. On a deux requêtes, Janvier avec quatre contrats, et Février avec trois contrats. On clique
+    sur Ajouter des requêtes, et on choisit Janvier, puis Février. Les lignes de février viennent dessous. La nouvelle table
+    a sept lignes, et ses primes font six mille plus quatre mille cinq cents, soit dix mille cinq cents euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Ajouter deux requêtes
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:sept
+- id: l5-exemple-2
+  type: schema
+  colonnes: 3
+  lignes: 11
+  largeur_cellule: 270
+  hauteur_cellule: 36
+  etats:
+  - valeurs:
+      A1: Nom du fichier
+      B1: Taille
+      C1: Date
+      A2: 2026-01.csv
+      B2: 1 ko
+      C2: 31/01/2026
+      A3: 2026-02.csv
+      B3: 1 ko
+      C3: 28/02/2026
+      A4: 2026-03.csv
+      B4: 1 ko
+      C4: 31/03/2026
+    actif: A2
+    zone_nom: A2
+    formule: 2026-01.csv
+    note: 'Obtenir des données > À partir d''un dossier : Contrats 2026'
+  - a: mot:combiner
+    note: 'Combiner et transformer les données : le premier fichier sert d''exemple'
+  - a: mot:source.name
+    valeurs:
+      A1: Source.Name
+      B1: Contrat
+      C1: Prime
+      A2: 2026-01.csv
+      B2: P-301
+      C2: 1 200
+      A3: 2026-01.csv
+      B3: P-302
+      C3: 2 400
+      A4: 2026-01.csv
+      B4: P-303
+      C4: '800'
+      A5: 2026-01.csv
+      B5: P-304
+      C5: 1 600
+      A6: 2026-02.csv
+      B6: P-305
+      C6: 1 000
+      A7: 2026-02.csv
+      B7: P-306
+      C7: 1 500
+      A8: 2026-02.csv
+      B8: P-307
+      C8: 2 000
+      A9: 2026-03.csv
+      B9: P-308
+      C9: '700'
+      A10: 2026-03.csv
+      B10: P-309
+      C10: 1 300
+      A11: 2026-03.csv
+      B11: P-310
+      C11: '900'
+    remplissages:
+      A2: bleu
+      A3: bleu
+      A4: bleu
+      A5: bleu
+      A6: bleu
+      A7: bleu
+      A8: bleu
+      A9: bleu
+      A10: bleu
+      A11: bleu
+    actif: A2
+    formule: 2026-01.csv
+    note: Une colonne Source.Name dit de quel fichier vient chaque ligne
+  - a: mot:treize
+    calcul: 6 000 + 4 500 + 2 900 = 13 400 €
+    resultat: Trois fichiers, une seule table de dix lignes
+  voix: Passons au deuxième exemple. Les fichiers mensuels sont rangés dans un dossier, Contrats 2026. On clique sur Obtenir
+    des données, À partir d'un dossier, et on choisit ce dossier. Power Query liste les trois fichiers. On clique sur Combiner
+    et transformer les données. Le premier fichier sert d'exemple, et ses étapes s'appliquent à tous les autres. La colonne
+    Source.Name indique de quel fichier vient chaque ligne. On obtient dix lignes, et treize mille quatre cents euros de primes.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Combiner un dossier
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:treize
+- id: l5-exemple-3
+  type: schema
+  colonnes: 3
+  lignes: 13
+  largeur_cellule: 270
+  hauteur_cellule: 32
+  etats:
+  - valeurs:
+      A1: Source.Name
+      B1: Contrat
+      C1: Prime
+      A2: 2026-01.csv
+      B2: P-301
+      C2: 1 200
+      A3: 2026-01.csv
+      B3: P-302
+      C3: 2 400
+      A4: 2026-01.csv
+      B4: P-303
+      C4: '800'
+      A5: 2026-01.csv
+      B5: P-304
+      C5: 1 600
+      A6: 2026-02.csv
+      B6: P-305
+      C6: 1 000
+      A7: 2026-02.csv
+      B7: P-306
+      C7: 1 500
+      A8: 2026-02.csv
+      B8: P-307
+      C8: 2 000
+      A9: 2026-03.csv
+      B9: P-308
+      C9: '700'
+      A10: 2026-03.csv
+      B10: P-309
+      C10: 1 300
+      A11: 2026-03.csv
+      B11: P-310
+      C11: '900'
+    actif: A1
+    zone_nom: A1
+    formule: Source.Name
+    note: Le fichier 2026-04.csv est déposé dans le dossier
+  - a: mot:actualiser
+    note: Données > Actualiser tout
+  - a: mot:douze
+    valeurs:
+      A1: Source.Name
+      B1: Contrat
+      C1: Prime
+      A2: 2026-01.csv
+      B2: P-301
+      C2: 1 200
+      A3: 2026-01.csv
+      B3: P-302
+      C3: 2 400
+      A4: 2026-01.csv
+      B4: P-303
+      C4: '800'
+      A5: 2026-01.csv
+      B5: P-304
+      C5: 1 600
+      A6: 2026-02.csv
+      B6: P-305
+      C6: 1 000
+      A7: 2026-02.csv
+      B7: P-306
+      C7: 1 500
+      A8: 2026-02.csv
+      B8: P-307
+      C8: 2 000
+      A9: 2026-03.csv
+      B9: P-308
+      C9: '700'
+      A10: 2026-03.csv
+      B10: P-309
+      C10: 1 300
+      A11: 2026-03.csv
+      B11: P-310
+      C11: '900'
+      A12: 2026-04.csv
+      B12: P-311
+      C12: 1 100
+      A13: 2026-04.csv
+      B13: P-312
+      C13: 1 900
+    remplissages:
+      A12: vert
+      A13: vert
+      B12: vert
+      B13: vert
+      C12: vert
+      C13: vert
+    actif: C13
+    zone_nom: C13
+    formule: '1900'
+    calcul: 13 400 + 1 100 + 1 900 = 16 400 €
+    resultat: Avril est entré sans rien refaire
+  voix: Voici le troisième exemple, celui qui fait gagner le plus de temps. Début mai, le fichier d'avril arrive. On le dépose
+    simplement dans le dossier Contrats 2026. Dans Excel, on clique sur Actualiser tout, dans l'onglet Données. Power Query
+    rejoue toutes les étapes. La table passe à douze lignes, avec les deux contrats d'avril. Le total vaut treize mille quatre
+    cents, plus mille cent, plus mille neuf cents, soit seize mille quatre cents euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Un nouveau fichier chaque mois
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:douze
+- id: l5-erreur
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Source.Name
+      B1: Contrat
+      C1: Prime
+      D1: Montant
+      A2: 2026-03.csv
+      B2: P-309
+      C2: 1 300
+      D2: 'null'
+      A3: 2026-03.csv
+      B3: P-310
+      C3: '900'
+      D3: 'null'
+      A4: 2026-04.csv
+      B4: P-311
+      C4: 'null'
+      D4: 1 100
+      A5: 2026-04.csv
+      B5: P-312
+      C5: 'null'
+      D5: 1 900
+    actif: D1
+    zone_nom: D1
+    formule: Montant
+    remplissages:
+      D1: jaune
+    note: Dans le fichier d'avril, la colonne s'appelle Montant
+  - a: mot:null
+    faux: true
+    remplissages:
+      C4: rouge
+      C5: rouge
+      D1: jaune
+  - a: mot:renomme
+    faux: false
+    valeurs:
+      A1: Source.Name
+      B1: Contrat
+      C1: Prime
+      A2: 2026-03.csv
+      B2: P-309
+      C2: 1 300
+      A3: 2026-03.csv
+      B3: P-310
+      C3: '900'
+      A4: 2026-04.csv
+      B4: P-311
+      C4: 1 100
+      A5: 2026-04.csv
+      B5: P-312
+      C5: 1 900
+    remplissages:
+      C4: vert
+      C5: vert
+    actif: C1
+    zone_nom: C1
+    formule: Prime
+    note: Corriger l'en-tête du fichier, ou renommer Montant en Prime
+  - a: mot:seize
+    calcul: 13 400 + 1 100 + 1 900 = 16 400 €
+    resultat: Les mêmes noms de colonnes dans tous les fichiers
+  voix: Voici maintenant l'erreur fréquente. Dans le fichier d'avril, quelqu'un a appelé la colonne Montant au lieu de Prime.
+    Comme Power Query associe les colonnes par leur nom, il crée une colonne Montant à part. Les contrats d'avril ont null
+    dans la colonne Prime, et le total reste à treize mille quatre cents euros. La correction est simple. On corrige l'en-tête
+    du fichier, ou bien on renomme Montant en Prime dans la requête d'exemple. Le total remonte à seize mille quatre cents
+    euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Un en-tête différent
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: mot:renomme
+    bulle: Prime vide !
+    a_bulle: mot:null
+- id: l5-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Un dossier, des fichiers identiques, un clic
+  points:
+  - texte: Ajouter des requêtes pour empiler deux tables
+    a: mot:empiler
+  - texte: À partir d'un dossier, puis Combiner et transformer
+    a: mot:combiner
+  - texte: Déposer le nouveau fichier, puis Actualiser tout
+    a: mot:déposer
+  - texte: Mêmes noms de colonnes dans tous les fichiers
+    a: mot:noms
+  voix: Retenons l'essentiel de cette leçon. On utilise Ajouter des requêtes pour empiler deux tables. Pour un dossier entier,
+    on choisit À partir d'un dossier, puis Combiner et transformer. Chaque mois, il suffit de déposer le nouveau fichier,
+    puis de cliquer sur Actualiser tout. Et tous les fichiers doivent garder les mêmes noms de colonnes.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

@@ -1,0 +1,435 @@
+# Excel Niveau 6 — leçon 1 : importer avec Power Query (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; l'éditeur Power Query est dessiné en schéma (pas une capture d'Excel).
+langue: fr
+nom_fichier: actu-basics-n6-lecon-1-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+sequences:
+- id: l1-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Power Query importe des données et les prépare, en enregistrant chaque étape
+  points:
+  - texte: 'Données > Obtenir des données : fichier texte, classeur, dossier, tableau'
+    a: mot:obtenir
+  - texte: L'éditeur Power Query montre un aperçu et les étapes appliquées
+    a: mot:l'éditeur
+  - texte: Fermer et charger renvoie le résultat dans une feuille
+    a: mot:fermer
+  - texte: Actualiser rejoue toutes les étapes sur les nouvelles données
+    a: mot:rejoue
+  voix: Voici d'abord la définition. Power Query est l'outil d'Excel qui importe des données et les prépare avant de les mettre
+    dans une feuille. On l'ouvre dans l'onglet Données, avec Obtenir des données, depuis un fichier texte, un classeur, un
+    dossier ou un tableau. L'éditeur Power Query montre un aperçu des données et la liste des étapes appliquées. Chaque transformation
+    devient une étape enregistrée. Fermer et charger renvoie le résultat dans une feuille, et Actualiser rejoue toutes les
+    étapes sur les nouvelles données.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l1-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Une recette écrite une fois, refaite chaque mois
+  points:
+  - texte: Chaque étape de nettoyage est une ligne de la recette
+    a: mot:ligne
+  - texte: 'Nouveaux ingrédients, même recette : on actualise'
+    a: mot:actualise
+  voix: En clair, Power Query écrit une recette. Chaque étape de nettoyage est une ligne de la recette. Le mois suivant, les
+    ingrédients changent, mais la recette reste la même. On actualise, et Excel refait tout le travail.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l1-exemple-1
+  type: schema
+  colonnes: 5
+  lignes: 6
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs: {}
+    actif: A1
+    zone_nom: A1
+    formule: ''
+    note: Données > Obtenir des données > À partir d'un fichier texte/CSV
+  - a: mot:aperçu
+    valeurs:
+      A1: Contrat
+      B1: Date
+      C1: Code
+      D1: Produit
+      E1: Prime
+      A2: P-301
+      B2: 05/01/2026
+      C2: C01
+      D2: Auto
+      E2: 1 200
+      A3: P-302
+      B3: 12/01/2026
+      C3: C02
+      D3: Santé
+      E3: 2 400
+      A4: P-303
+      B4: 19/01/2026
+      C4: C03
+      D4: Habitation
+      E4: '800'
+      A5: P-304
+      B5: 26/01/2026
+      C5: C01
+      D5: Santé
+      E5: 1 600
+    remplissages:
+      A1: gris
+      B1: gris
+      C1: gris
+      D1: gris
+      E1: gris
+    note: 'Aperçu de contrats-2026-01.csv · délimiteur : point-virgule'
+  - a: mot:transformer
+    note: 'Éditeur Power Query · étapes : Source, En-têtes promus, Type modifié'
+  - a: mot:charger
+    remplissages: {}
+    tableau:
+      plage: A1:E5
+      nom: contrats_2026_01
+    note: 'Fermer et charger : un tableau dans une nouvelle feuille'
+  - a: mot:contrôle
+    remplissages:
+      E2: vert
+      E3: vert
+      E4: vert
+      E5: vert
+    actif: E5
+    zone_nom: E5
+    calcul: 1 200 + 2 400 + 800 + 1 600 = 6 000 €
+    resultat: Quatre contrats importés, sans rien recopier
+  voix: Voici un premier exemple. Le service commercial envoie chaque mois un fichier texte avec les nouveaux contrats. Dans
+    l'onglet Données, on clique sur Obtenir des données, puis À partir d'un fichier texte. Excel affiche un aperçu, et il
+    a reconnu le point-virgule qui sépare les colonnes. On clique sur Transformer les données, et l'éditeur Power Query s'ouvre.
+    À droite, trois étapes sont déjà enregistrées, la source, les en-têtes promus et le type modifié. On clique sur Fermer
+    et charger, et les quatre contrats arrivent dans un tableau. Le contrôle donne six mille euros de primes, comme dans le
+    fichier.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Importer un fichier texte
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:contrôle
+- id: l1-exemple-2
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Code
+      B1: Nom
+      C1: Région
+      A2: C01
+      B2: Awa
+      C2: Nord
+      A3: C02
+      B3: Bruno
+      C3: Sud
+      A4: C03
+      B4: Chloé
+      C4: Nord
+      A5: C04
+      B5: Daniel
+      C5: Est
+      A6: C05
+      B6: Emma
+      C6: Sud
+    tableau:
+      plage: A1:C6
+      nom: Conseillers
+    actif: B2
+    zone_nom: B2
+    formule: Awa
+    note: Le tableau structuré Conseillers, déjà dans le classeur
+  - a: mot:plage
+    note: Données > À partir d'un tableau ou d'une plage
+  - a: mot:requête
+    tableau: null
+    note: Éditeur Power Query · requête Conseillers · une seule étape, Source
+  - a: mot:connexion
+    note: Fermer et charger dans… > Connexion uniquement
+    resultat: Une requête prête, sans copie dans une feuille
+  voix: Passons au deuxième exemple. La table des conseillers est déjà dans le classeur, sous forme de tableau structuré.
+    On clique dedans, puis dans l'onglet Données, sur À partir d'un tableau ou d'une plage. L'éditeur s'ouvre avec une requête
+    nommée Conseillers. Ici, on n'a rien à transformer. On choisit Fermer et charger dans, puis Connexion uniquement. La requête
+    est prête, sans créer de copie dans une feuille. Elle servira à la leçon quatre.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Une requête à partir d'un tableau
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:connexion
+- id: l1-exemple-3
+  type: schema
+  colonnes: 5
+  lignes: 6
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Column1
+      B1: Column2
+      C1: Column3
+      D1: Column4
+      E1: Column5
+      A2: Contrat
+      B2: Date
+      C2: Code
+      D2: Produit
+      E2: Prime
+      A3: P-301
+      B3: 05/01/2026
+      C3: C01
+      D3: Auto
+      E3: 1 200
+      A4: P-302
+      B4: 12/01/2026
+      C4: C02
+      D4: Santé
+      E4: 2 400
+      A5: P-303
+      B5: 19/01/2026
+      C5: C03
+      D5: Habitation
+      E5: '800'
+      A6: P-304
+      B6: 26/01/2026
+      C6: C01
+      D6: Santé
+      E6: 1 600
+    remplissages:
+      A2: jaune
+      B2: jaune
+      C2: jaune
+      D2: jaune
+      E2: jaune
+    actif: A1
+    zone_nom: A1
+    formule: ''
+    note: 'Éditeur Power Query · étape Source : les titres sont sur une ligne de données'
+  - a: mot:promus
+    valeurs:
+      A1: Contrat
+      B1: Date
+      C1: Code
+      D1: Produit
+      E1: Prime
+      A2: P-301
+      B2: 05/01/2026
+      C2: C01
+      D2: Auto
+      E2: 1 200
+      A3: P-302
+      B3: 12/01/2026
+      C3: C02
+      D3: Santé
+      E3: 2 400
+      A4: P-303
+      B4: 19/01/2026
+      C4: C03
+      D4: Habitation
+      E4: '800'
+      A5: P-304
+      B5: 26/01/2026
+      C5: C01
+      D5: Santé
+      E5: 1 600
+    remplissages:
+      A1: bleu
+      B1: bleu
+      C1: bleu
+      D1: bleu
+      E1: bleu
+    note: 'Étape En-têtes promus : la première ligne devient l''en-tête'
+  - a: mot:type
+    remplissages:
+      E2: vert
+      E3: vert
+      E4: vert
+      E5: vert
+    note: 'Étape Type modifié : Date en date, Prime en nombre entier'
+  - a: mot:rejoue
+    resultat: Les étapes se rejouent dans l'ordre à chaque actualisation
+  voix: Voici le troisième exemple, pour comprendre les étapes appliquées. On clique sur la première étape, Source. Power
+    Query montre le fichier brut. Les colonnes s'appellent Column1 à Column5, et les vrais titres sont sur la première ligne
+    de données. On clique sur l'étape suivante, En-têtes promus. La première ligne devient l'en-tête. Puis l'étape suivante
+    change le type des colonnes. La date devient une vraie date, et la prime un nombre. À chaque actualisation, Power Query
+    rejoue ces étapes dans le même ordre.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Relire les étapes appliquées
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:rejoue
+- id: l1-erreur
+  type: schema
+  colonnes: 5
+  lignes: 6
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Export du 31/01/2026
+      B1: Column2
+      C1: Column3
+      D1: Column4
+      E1: Column5
+      A2: Contrat
+      B2: Date
+      C2: Code
+      D2: Produit
+      E2: Prime
+      A3: P-301
+      B3: 05/01/2026
+      C3: C01
+      D3: Auto
+      E3: 1 200
+      A4: P-302
+      B4: 12/01/2026
+      C4: C02
+      D4: Santé
+      E4: 2 400
+      A5: P-303
+      B5: 19/01/2026
+      C5: C03
+      D5: Habitation
+      E5: '800'
+      A6: P-304
+      B6: 26/01/2026
+      C6: C01
+      D6: Santé
+      E6: 1 600
+    remplissages:
+      A2: jaune
+      B2: jaune
+      C2: jaune
+      D2: jaune
+      E2: jaune
+    actif: A1
+    zone_nom: A1
+    formule: ''
+    note: Le fichier commence par une ligne de titre
+  - a: mot:n'existe
+    faux: true
+  - a: mot:supprimer
+    faux: false
+    valeurs:
+      A1: Contrat
+      B1: Date
+      C1: Code
+      D1: Produit
+      E1: Prime
+      A2: P-301
+      B2: 05/01/2026
+      C2: C01
+      D2: Auto
+      E2: 1 200
+      A3: P-302
+      B3: 12/01/2026
+      C3: C02
+      D3: Santé
+      E3: 2 400
+      A4: P-303
+      B4: 19/01/2026
+      C4: C03
+      D4: Habitation
+      E4: '800'
+      A5: P-304
+      B5: 26/01/2026
+      C5: C01
+      D5: Santé
+      E5: 1 600
+    remplissages: {}
+    note: 'Supprimer les lignes > Supprimer les lignes du haut : 1'
+  - a: mot:en-têtes
+    remplissages:
+      A1: bleu
+      B1: bleu
+      C1: bleu
+      D1: bleu
+      E1: bleu
+    note: Utiliser la première ligne pour les en-têtes
+    resultat: Les colonnes retrouvent leurs noms
+  voix: Voici maintenant l'erreur fréquente. Cette fois, le fichier commence par une ligne de titre, Export du trente et un
+    janvier. Power Query prend cette ligne pour l'en-tête, et les vrais titres se retrouvent dans les données. Si on charge
+    tel quel, la colonne Prime n'existe pas. La correction se fait dans l'éditeur. On choisit Supprimer les lignes du haut,
+    avec une seule ligne. Puis on clique sur Utiliser la première ligne pour les en-têtes. Les colonnes retrouvent leurs noms.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Une ligne de titre avant les en-têtes
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: mot:supprimer
+    bulle: Pas d'en-tête !
+    a_bulle: mot:n'existe
+- id: l1-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Importer, transformer, puis charger
+  points:
+  - texte: Données > Obtenir des données, puis Transformer les données
+    a: mot:transformer
+  - texte: Chaque action devient une étape appliquée, qu'on peut revoir
+    a: mot:étape
+  - texte: Fermer et charger, ou Connexion uniquement
+    a: mot:connexion
+  - texte: Vérifier les en-têtes avant de charger
+    a: mot:vérifie
+  voix: Retenons l'essentiel de cette leçon. On importe un fichier avec Obtenir des données, puis on clique sur Transformer
+    les données. Chaque action devient une étape appliquée, qu'on peut revoir en cliquant dessus. On termine par Fermer et
+    charger, ou par Connexion uniquement pour une table d'appoint. Et avant de charger, on vérifie toujours les en-têtes.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

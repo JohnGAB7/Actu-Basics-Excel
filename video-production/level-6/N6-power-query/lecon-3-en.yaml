@@ -1,0 +1,521 @@
+# Excel Level 6 "Power Query" — lecon-3 (EN), generated from the FR timeline then translated.
+# Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n6-lesson-3-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+sequences:
+- id: l3-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: Unpivoting turns columns into rows, pivoting does the opposite
+  points:
+  - texte: 'Long format: one row per observation, one column per variable'
+    a: mot:long
+  - texte: 'Unpivot: the headers Jan, Feb, Mar become values of a Month column'
+    a: mot:unpivoting
+  - texte: 'Pivot: the values of a column become headers, with an aggregation'
+    a: mot:pivoting
+  - texte: Blank cells produce no row
+    a: mot:blank
+  voix: Let's start with the definition. A table is in long format when each row holds a single observation, and each column
+    a single variable. Unpivoting turns columns into rows. The headers Jan, Feb and Mar become the values of a new column,
+    the month. Pivoting does the opposite. The values of a column become headers, and Power Query aggregates them, for example
+    with a sum. Be careful, when you unpivot, blank cells produce no row.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l3-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: A month is a value, not a column
+  points:
+  - texte: Each new month would add a column to every formula
+    a: mot:add
+  - texte: In long format, a new month only adds rows
+    a: mot:rows
+  voix: In plain words, a month is a value, like North or Auto. If each month has its own column, each new month would add
+    a column, and you would have to change every formula. In long format, a new month only adds rows, and the PivotTable picks
+    them up on its own.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l3-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 10
+  largeur_cellule: 200
+  hauteur_cellule: 40
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Region
+      B1: Jan
+      C1: Feb
+      D1: Mar
+      A2: North
+      B2: 3,600
+      C2: 2,000
+      D2: 1,300
+      A3: South
+      B3: 2,400
+      C3: 1,000
+      D3: '900'
+      A4: East
+      C4: 1,500
+      D4: '700'
+    remplissages:
+      B1: jaune
+      C1: jaune
+      D1: jaune
+    actif: A1
+    zone_nom: A1
+    formule: Region
+    note: Power Query Editor · the finance team's table, one month per column
+  - a: mot:select
+    remplissages:
+      A1: bleu
+      A2: bleu
+      A3: bleu
+      A4: bleu
+    note: Right-click Region > Unpivot Other Columns
+  - a: mot:attribute
+    valeurs:
+      A1: Region
+      B1: Month
+      C1: Premium
+      A2: North
+      B2: Jan
+      C2: 3,600
+      A3: North
+      B3: Feb
+      C3: 2,000
+      A4: North
+      B4: Mar
+      C4: 1,300
+      A5: South
+      B5: Jan
+      C5: 2,400
+      A6: South
+      B6: Feb
+      C6: 1,000
+      A7: South
+      B7: Mar
+      C7: '900'
+      A8: East
+      B8: Feb
+      C8: 1,500
+      A9: East
+      B9: Mar
+      C9: '700'
+    remplissages:
+      B2: vert
+      B3: vert
+      B4: vert
+      B5: vert
+      B6: vert
+      B7: vert
+      B8: vert
+      B9: vert
+    note: Attribute renamed Month, Value renamed Premium
+  - a: mot:eight
+    calcul: 3 regions × 3 months − 1 blank cell = 8 rows
+    resultat: One row per region and per month
+  voix: Here is a first example. The finance team sends the premiums by region, with one month per column. You select the
+    Region column, then, with a right click, you choose Unpivot Other Columns. Power Query creates two columns, Attribute
+    and Value. You rename them Month and Premium. You get eight rows. Three regions times three months make nine, minus the
+    blank cell of the East in January.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: Unpivot Other Columns
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:eight
+- id: l3-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 11
+  largeur_cellule: 200
+  hauteur_cellule: 36
+  etats:
+  - valeurs:
+      A1: Product
+      B1: Month
+      C1: Premium
+      A2: Auto
+      B2: Jan
+      C2: 1,200
+      A3: Health
+      B3: Jan
+      C3: 2,400
+      A4: Home
+      B4: Jan
+      C4: '800'
+      A5: Health
+      B5: Jan
+      C5: 1,600
+      A6: Auto
+      B6: Feb
+      C6: 1,000
+      A7: Auto
+      B7: Feb
+      C7: 1,500
+      A8: Health
+      B8: Feb
+      C8: 2,000
+      A9: Home
+      B9: Mar
+      C9: '700'
+      A10: Auto
+      B10: Mar
+      C10: 1,300
+      A11: Home
+      B11: Mar
+      C11: '900'
+    actif: B1
+    zone_nom: B1
+    formule: Month
+    remplissages:
+      B1: jaune
+    note: Power Query Editor · the ten policies, one row per policy
+  - a: mot:pivot
+    remplissages:
+      B1: bleu
+      B2: bleu
+      B3: bleu
+      B4: bleu
+      B5: bleu
+      B6: bleu
+      B7: bleu
+      B8: bleu
+      B9: bleu
+      B10: bleu
+      B11: bleu
+    note: 'Transform > Pivot Column: values Premium, sum'
+  - a: mot:three
+    valeurs:
+      A1: Product
+      B1: Jan
+      C1: Feb
+      D1: Mar
+      A2: Auto
+      B2: 1,200
+      C2: 2,500
+      D2: 1,300
+      A3: Health
+      B3: 4,000
+      C3: 2,000
+      A4: Home
+      B4: '800'
+      D4: 1,600
+    remplissages:
+      C3: vert
+      C2: vert
+    formule: Product
+    actif: A1
+    zone_nom: A1
+    note: One row per product, one column per month
+  - a: mot:blank
+    remplissages:
+      D3: jaune
+      C4: jaune
+    calcul: 'Feb, Auto: 1,000 + 1,500 = 2,500'
+    resultat: No policy, no value
+  voix: Let's move on to the second example, the other way round. The table holds the ten policies, with the product, the
+    month and the premium. You select the Month column, then click Pivot Column. You choose Premium for the values, and the
+    sum for the aggregation. Three rows remain, one per product. In February, Auto gives one thousand plus one thousand five
+    hundred, so two thousand five hundred. A cell stays blank when there is no policy, for example Health in March.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: Pivot a column
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:blank
+- id: l3-exemple-3
+  type: schema
+  colonnes: 3
+  lignes: 10
+  largeur_cellule: 270
+  hauteur_cellule: 40
+  etats:
+  - valeurs:
+      A1: Region
+      B1: Month
+      C1: Premium
+      A2: North
+      B2: Jan
+      C2: 3,600
+      A3: North
+      B3: Feb
+      C3: 2,000
+      A4: North
+      B4: Mar
+      C4: 1,300
+      A5: South
+      B5: Jan
+      C5: 2,400
+      A6: South
+      B6: Feb
+      C6: 1,000
+      A7: South
+      B7: Mar
+      C7: '900'
+      A8: East
+      B8: Feb
+      C8: 1,500
+      A9: East
+      B9: Mar
+      C9: '700'
+    actif: A1
+    zone_nom: A1
+    formule: Region
+    note: Power Query Editor · the long table from example 1
+  - a: mot:group
+    remplissages:
+      A1: bleu
+      A2: bleu
+      A3: bleu
+      A4: bleu
+      A5: bleu
+      A6: bleu
+      A7: bleu
+      A8: bleu
+      A9: bleu
+    note: 'Home > Group By: Region, sum of Premium'
+  - a: mot:north
+    valeurs:
+      A1: Region
+      B1: Premium
+      A2: North
+      B2: 6,900
+      A3: South
+      B3: 4,300
+      A4: East
+      B4: 2,200
+    remplissages:
+      B2: vert
+    actif: B2
+    zone_nom: B2
+    formule: '6900'
+    calcul: 3,600 + 2,000 + 1,300 = 6,900
+    note: One row per region
+  - a: mot:total
+    remplissages:
+      B2: vert
+      B3: vert
+      B4: vert
+    calcul: 6,900 + 4,300 + 2,200 = 13,400
+    resultat: The long format sums up in one click
+  voix: Here is the third example. Once the table is in long format, you can summarize it directly in Power Query. You click
+    Group By, on the Home tab. You group by region, with the sum of the premium. For the North, you add three thousand six
+    hundred, two thousand and one thousand three hundred, so six thousand nine hundred. The South makes four thousand three
+    hundred, and the East two thousand two hundred. The total is thirteen thousand four hundred euros, like the ten policies.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: Group by region
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:total
+- id: l3-erreur
+  type: schema
+  colonnes: 5
+  lignes: 11
+  largeur_cellule: 160
+  hauteur_cellule: 36
+  etats:
+  - valeurs:
+      A1: Region
+      B1: Jan
+      C1: Feb
+      D1: Mar
+      E1: Apr
+      A2: North
+      B2: 3,600
+      C2: 2,000
+      D2: 1,300
+      E2: 1,100
+      A3: South
+      B3: 2,400
+      C3: 1,000
+      D3: '900'
+      A4: East
+      C4: 1,500
+      D4: '700'
+      E4: 1,900
+    actif: E1
+    zone_nom: E1
+    formule: Apr
+    remplissages:
+      E1: jaune
+    note: In April, an Apr column arrives
+  - a: mot:unpivot
+    note: 'Recorded step: Unpivot Columns Jan, Feb, Mar'
+  - a: mot:stays
+    faux: true
+    valeurs:
+      A1: Region
+      B1: Month
+      C1: Premium
+      D1: Apr
+      A2: North
+      B2: Jan
+      C2: 3,600
+      D2: 1,100
+      A3: North
+      B3: Feb
+      C3: 2,000
+      D3: 1,100
+      A4: North
+      B4: Mar
+      C4: 1,300
+      D4: 1,100
+      A5: South
+      B5: Jan
+      C5: 2,400
+      A6: South
+      B6: Feb
+      C6: 1,000
+      A7: South
+      B7: Mar
+      C7: '900'
+      A8: East
+      B8: Feb
+      C8: 1,500
+      D8: 1,900
+      A9: East
+      B9: Mar
+      C9: '700'
+      D9: 1,900
+    remplissages:
+      D1: rouge
+      D2: rouge
+      D3: rouge
+      D4: rouge
+      D5: rouge
+      D6: rouge
+      D7: rouge
+      D8: rouge
+      D9: rouge
+    note: Apr stays a column, repeated on every row
+  - a: mot:other
+    faux: false
+    valeurs:
+      A1: Region
+      B1: Month
+      C1: Premium
+      A2: North
+      B2: Jan
+      C2: 3,600
+      A3: North
+      B3: Feb
+      C3: 2,000
+      A4: North
+      B4: Mar
+      C4: 1,300
+      A5: North
+      B5: Apr
+      C5: 1,100
+      A6: South
+      B6: Jan
+      C6: 2,400
+      A7: South
+      B7: Feb
+      C7: 1,000
+      A8: South
+      B8: Mar
+      C8: '900'
+      A9: East
+      B9: Feb
+      C9: 1,500
+      A10: East
+      B10: Mar
+      C10: '700'
+      A11: East
+      B11: Apr
+      C11: 1,900
+    remplissages:
+      A5: vert
+      B5: vert
+      C5: vert
+      A11: vert
+      B11: vert
+      C11: vert
+    actif: B5
+    zone_nom: B5
+    formule: Apr
+    note: Select Region > Unpivot Other Columns
+    resultat: Every new month becomes rows
+  voix: Now here is the common mistake. You selected the three months, then clicked Unpivot Columns. The step has kept the
+    names Jan, Feb and Mar. In April, the finance team adds an Apr column. After the refresh, Apr stays a separate column,
+    repeated on every row. The April premiums are missing from the Premium column. The fix is to select the Region column,
+    then Unpivot Other Columns. Every new month then becomes rows.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: Unpivoting the wrong columns
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: mot:other
+    bulle: Apr left out!
+    a_bulle: mot:stays
+- id: l3-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: Long format first
+  points:
+  - texte: Select the fixed columns, then Unpivot Other Columns
+    a: mot:fixed
+  - texte: Rename Attribute and Value
+    a: mot:rename
+  - texte: Pivot Column, with an aggregation
+    a: mot:pivot
+  - texte: Group By to summarize
+    a: mot:group
+  voix: Let's sum up this lesson. You select the fixed columns, then choose Unpivot Other Columns. Remember to rename Attribute
+    and Value afterwards. To go back to a wide table, you use Pivot Column, with an aggregation. And to summarize a long table,
+    you use Group By.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

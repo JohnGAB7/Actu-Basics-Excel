@@ -1,0 +1,432 @@
+# Excel Level 6 "Power Query" — lecon-1 (EN), generated from the FR timeline then translated.
+# Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n6-lesson-1-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+sequences:
+- id: l1-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: Power Query imports data and prepares it, recording every step
+  points:
+  - texte: 'Data > Get Data: text file, workbook, folder, table'
+    a: mot:get
+  - texte: The Power Query Editor shows a preview and the applied steps
+    a: mot:editor
+  - texte: Close & Load sends the result to a worksheet
+    a: mot:close
+  - texte: Refresh replays every step on the new data
+    a: mot:replays
+  voix: Let's start with the definition. Power Query is the Excel tool that imports data and prepares it before putting it
+    on a worksheet. You open it from the Data tab, with Get Data, from a text file, a workbook, a folder or a table. The Power
+    Query Editor shows a preview of the data and the list of applied steps. Every transformation becomes a recorded step.
+    Close and Load sends the result to a worksheet, and Refresh replays every step on the new data.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l1-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: A recipe written once, cooked again every month
+  points:
+  - texte: Each cleaning step is one line of the recipe
+    a: mot:line
+  - texte: 'New ingredients, same recipe: you refresh'
+    a: mot:refresh
+  voix: In plain words, Power Query writes a recipe. Each cleaning step is one line of the recipe. The next month, the ingredients
+    change, but the recipe stays the same. You refresh, and Excel does all the work again.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l1-exemple-1
+  type: schema
+  colonnes: 5
+  lignes: 6
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs: {}
+    actif: A1
+    zone_nom: A1
+    formule: ''
+    note: Data > Get Data > From Text/CSV
+  - a: mot:preview
+    valeurs:
+      A1: Policy
+      B1: Date
+      C1: Code
+      D1: Product
+      E1: Premium
+      A2: P-301
+      B2: 1/5/2026
+      C2: C01
+      D2: Auto
+      E2: 1,200
+      A3: P-302
+      B3: 1/12/2026
+      C3: C02
+      D3: Health
+      E3: 2,400
+      A4: P-303
+      B4: 1/19/2026
+      C4: C03
+      D4: Home
+      E4: '800'
+      A5: P-304
+      B5: 1/26/2026
+      C5: C01
+      D5: Health
+      E5: 1,600
+    remplissages:
+      A1: gris
+      B1: gris
+      C1: gris
+      D1: gris
+      E1: gris
+    note: 'Preview of policies-2026-01.csv · delimiter: semicolon'
+  - a: mot:transform
+    note: 'Power Query Editor · steps: Source, Promoted Headers, Changed Type'
+  - a: mot:load
+    remplissages: {}
+    tableau:
+      plage: A1:E5
+      nom: contrats_2026_01
+    note: 'Close & Load: a table on a new worksheet'
+  - a: mot:check
+    remplissages:
+      E2: vert
+      E3: vert
+      E4: vert
+      E5: vert
+    actif: E5
+    zone_nom: E5
+    calcul: 1,200 + 2,400 + 800 + 1,600 = €6,000
+    resultat: Four policies imported, nothing copied by hand
+  voix: Here is a first example. Every month, the sales team sends a text file with the new policies. On the Data tab, you
+    click Get Data, then From Text. Excel shows a preview, and it has recognized the semicolon that separates the columns.
+    You click Transform Data, and the Power Query Editor opens. On the right, three steps are already recorded, the source,
+    the promoted headers and the changed type. You click Close and Load, and the four policies arrive in a table. The check
+    gives six thousand euros of premium, as in the file.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: Import a text file
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:check
+- id: l1-exemple-2
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Code
+      B1: Name
+      C1: Region
+      A2: C01
+      B2: Awa
+      C2: North
+      A3: C02
+      B3: Bruno
+      C3: South
+      A4: C03
+      B4: Chloé
+      C4: North
+      A5: C04
+      B5: Daniel
+      C5: East
+      A6: C05
+      B6: Emma
+      C6: South
+    tableau:
+      plage: A1:C6
+      nom: Advisors
+    actif: B2
+    zone_nom: B2
+    formule: Awa
+    note: The Advisors structured table, already in the workbook
+  - a: mot:range
+    note: Data > From Table/Range
+  - a: mot:query
+    tableau: null
+    note: Power Query Editor · Advisors query · a single step, Source
+  - a: mot:connection
+    note: Close & Load To… > Only Create Connection
+    resultat: A query ready, with no copy on a worksheet
+  voix: Let's move on to the second example. The advisors table is already in the workbook, as a structured table. You click
+    inside it, then on the Data tab, From Table or Range. The editor opens with a query named Advisors. Here, there is nothing
+    to transform. You choose Close and Load To, then Only Create Connection. The query is ready, without making a copy on
+    a worksheet. It will be used in lesson four.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: A query from a table
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:connection
+- id: l1-exemple-3
+  type: schema
+  colonnes: 5
+  lignes: 6
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Column1
+      B1: Column2
+      C1: Column3
+      D1: Column4
+      E1: Column5
+      A2: Policy
+      B2: Date
+      C2: Code
+      D2: Product
+      E2: Premium
+      A3: P-301
+      B3: 1/5/2026
+      C3: C01
+      D3: Auto
+      E3: 1,200
+      A4: P-302
+      B4: 1/12/2026
+      C4: C02
+      D4: Health
+      E4: 2,400
+      A5: P-303
+      B5: 1/19/2026
+      C5: C03
+      D5: Home
+      E5: '800'
+      A6: P-304
+      B6: 1/26/2026
+      C6: C01
+      D6: Health
+      E6: 1,600
+    remplissages:
+      A2: jaune
+      B2: jaune
+      C2: jaune
+      D2: jaune
+      E2: jaune
+    actif: A1
+    zone_nom: A1
+    formule: ''
+    note: 'Power Query Editor · Source step: the titles sit on a data row'
+  - a: mot:promoted
+    valeurs:
+      A1: Policy
+      B1: Date
+      C1: Code
+      D1: Product
+      E1: Premium
+      A2: P-301
+      B2: 1/5/2026
+      C2: C01
+      D2: Auto
+      E2: 1,200
+      A3: P-302
+      B3: 1/12/2026
+      C3: C02
+      D3: Health
+      E3: 2,400
+      A4: P-303
+      B4: 1/19/2026
+      C4: C03
+      D4: Home
+      E4: '800'
+      A5: P-304
+      B5: 1/26/2026
+      C5: C01
+      D5: Health
+      E5: 1,600
+    remplissages:
+      A1: bleu
+      B1: bleu
+      C1: bleu
+      D1: bleu
+      E1: bleu
+    note: 'Promoted Headers step: the first row becomes the header'
+  - a: mot:type
+    remplissages:
+      E2: vert
+      E3: vert
+      E4: vert
+      E5: vert
+    note: 'Changed Type step: Date as date, Premium as whole number'
+  - a: mot:replays
+    resultat: The steps replay in order at every refresh
+  voix: Here is the third example, to understand the applied steps. You click the first step, Source. Power Query shows the
+    raw file. The columns are called Column1 to Column5, and the real titles sit on the first row of data. You click the next
+    step, Promoted Headers. The first row becomes the header. Then the next step changes the type of the columns. The date
+    becomes a real date, and the premium a number. At every refresh, Power Query replays these steps in the same order.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: Read the applied steps again
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:replays
+- id: l1-erreur
+  type: schema
+  colonnes: 5
+  lignes: 6
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Export of 1/31/2026
+      B1: Column2
+      C1: Column3
+      D1: Column4
+      E1: Column5
+      A2: Policy
+      B2: Date
+      C2: Code
+      D2: Product
+      E2: Premium
+      A3: P-301
+      B3: 1/5/2026
+      C3: C01
+      D3: Auto
+      E3: 1,200
+      A4: P-302
+      B4: 1/12/2026
+      C4: C02
+      D4: Health
+      E4: 2,400
+      A5: P-303
+      B5: 1/19/2026
+      C5: C03
+      D5: Home
+      E5: '800'
+      A6: P-304
+      B6: 1/26/2026
+      C6: C01
+      D6: Health
+      E6: 1,600
+    remplissages:
+      A2: jaune
+      B2: jaune
+      C2: jaune
+      D2: jaune
+      E2: jaune
+    actif: A1
+    zone_nom: A1
+    formule: ''
+    note: The file starts with a title row
+  - a: mot:exist
+    faux: true
+  - a: mot:remove
+    faux: false
+    valeurs:
+      A1: Policy
+      B1: Date
+      C1: Code
+      D1: Product
+      E1: Premium
+      A2: P-301
+      B2: 1/5/2026
+      C2: C01
+      D2: Auto
+      E2: 1,200
+      A3: P-302
+      B3: 1/12/2026
+      C3: C02
+      D3: Health
+      E3: 2,400
+      A4: P-303
+      B4: 1/19/2026
+      C4: C03
+      D4: Home
+      E4: '800'
+      A5: P-304
+      B5: 1/26/2026
+      C5: C01
+      D5: Health
+      E5: 1,600
+    remplissages: {}
+    note: 'Remove Rows > Remove Top Rows: 1'
+  - a: mot:headers
+    remplissages:
+      A1: bleu
+      B1: bleu
+      C1: bleu
+      D1: bleu
+      E1: bleu
+    note: Use First Row as Headers
+    resultat: The columns get their names back
+  voix: Now here is the common mistake. This time, the file starts with a title row, Export of January thirty first. Power
+    Query takes this row as the header, and the real titles end up in the data. If you load it as it is, the Premium column
+    does not exist. The fix is made in the editor. You choose Remove Top Rows, with a single row. Then you click Use First
+    Row as Headers. The columns get their names back.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: A title row above the headers
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: mot:remove
+    bulle: No header!
+    a_bulle: mot:exist
+- id: l1-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: Import, transform, then load
+  points:
+  - texte: Data > Get Data, then Transform Data
+    a: mot:transform
+  - texte: Every action becomes an applied step that you can review
+    a: mot:step
+  - texte: Close & Load, or Only Create Connection
+    a: mot:connection
+  - texte: Check the headers before loading
+    a: mot:check
+  voix: Let's sum up this lesson. You import a file with Get Data, then you click Transform Data. Every action becomes an
+    applied step, which you can review by clicking it. You finish with Close and Load, or with Only Create Connection for
+    a lookup table. And before loading, you always check the headers.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

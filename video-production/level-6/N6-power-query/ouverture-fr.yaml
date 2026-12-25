@@ -1,0 +1,118 @@
+# Excel Niveau 6 « Power Query » — ouverture (FR) : seule salutation de la vidéo (DEC-057, DEC-080).
+# Le clip du bureau (DEC-078) est placé avant par assembler.py. Données fictives (Actu-Basics Assurance, entreprise fictive).
+langue: fr
+nom_fichier: actu-basics-n6-ouverture-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  tableau: Tableau
+sequences:
+- id: n6-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · NIVEAU 6 · COURS COMPLET
+  titre: Excel, Power Query
+  soustitre: 6 leçons, 6 exercices résolus et un projet
+  duree_min: 5
+  fondu: 0
+- id: n6-01-accueil
+  type: carton
+  surtitre: BONJOUR ET BIENVENUE
+  texte: Tout le Niveau 6 d'Excel en une seule vidéo
+  points:
+  - {texte: "Six leçons, avec définitions et exemples résolus", a: "mot:leçons"}
+  - {texte: "Six exercices, du plus simple au type examen", a: "mot:exercices"}
+  - {texte: "Un projet, le reporting mensuel automatique d'un assureur", a: "mot:projet"}
+  voix: Bonjour et bienvenue sur Actu-Basics ! Dans cette vidéo, tu suis tout le Niveau 6 d'Excel, Power Query. Il y a
+    six leçons, puis six exercices entièrement corrigés, et enfin un projet, le reporting mensuel automatique d'un
+    assureur.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+    bulle: Bienvenue !
+    a_bulle: 0.6
+- id: n6-02-accroche
+  type: schema
+  colonnes: 3
+  lignes: 5
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  barre_formule: false
+  etats:
+  - valeurs:
+      A1: Nom du fichier
+      B1: Contrats
+      C1: Région incluse ?
+      A2: 2026-01.csv
+      B2: '4'
+      C2: Non
+      A3: 2026-02.csv
+      B3: '3'
+      C3: Non
+      A4: 2026-03.csv
+      B4: '3'
+      C4: Non
+      A5: conseillers.xlsx
+      B5: '5'
+      C5: Oui
+    actif: A1
+    zone_nom: A1
+  - a: "mot:région"
+    selection: A2:A5
+    note: "Quel est le total des primes de chaque région ?"
+  - a: "mot:d'avril"
+    selection: A2:A4
+    note: "Et comment l'obtenir chaque mois, sans rien recopier ?"
+  voix: Commençons par une question d'examen. Chaque mois, le service commercial envoie un fichier de contrats, avec le
+    code du conseiller mais sans sa région. La région se trouve dans un autre classeur. Quel est le total des primes de
+    chaque région ? Et quand le fichier d'avril arrivera, comment refaire tout le calcul sans rien recopier ? Garde ta
+    méthode en tête. À la fin de la vidéo, tu sauras le faire en un seul clic.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: LA QUESTION D'EXAMEN
+    titre: Trois fichiers, un total par région
+    couleur: or
+  perso:
+    image: john-prof-determine
+    bulle: Ta méthode ?
+    a_bulle: 1.0
+- id: n6-03-programme
+  type: carton
+  surtitre: AU PROGRAMME
+  texte: Six leçons, puis les exercices et le projet
+  detail: 1. Importer avec Power Query · 2. Nettoyer les données · 3. Dépivoter et pivoter · 4. Fusionner des requêtes ·
+    5. Ajouter et combiner un dossier · 6. Colonnes conditionnelles et paramètres
+  voix: Voici le programme de la vidéo. Tu apprendras d'abord à importer un fichier avec Power Query, puis à nettoyer
+    les données. Viendront ensuite le dépivotage, la fusion de deux requêtes, la combinaison de tout un dossier, et enfin
+    les colonnes conditionnelles et les paramètres. Les exemples suivent les contrats d'Actu-Basics Assurance, une
+    entreprise fictive. Les chapitres sont dans la description, alors avance à ton rythme.
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+    bulle: À ton rythme !
+    a_bulle: 1.0
+- id: n6-04-prerequis
+  type: carton
+  surtitre: AVANT DE COMMENCER
+  texte: Ce niveau s'appuie sur les tableaux structurés et les tableaux croisés
+  points:
+  - {texte: "Tableaux structurés du Niveau 3, tableaux croisés du Niveau 5", a: "mot:structurés"}
+  - {texte: "Power Query est intégré à Excel 2016 et plus, et à Microsoft 365", a: "mot:intégré"}
+  - {texte: "Sur Mac, Microsoft 365 récent, avec le même éditeur", a: "mot:mac"}
+  voix: Avant de commencer, un mot sur ce qu'il te faut. Ce niveau s'appuie sur les tableaux structurés du Niveau 3 et
+    sur les tableaux croisés du Niveau 5. Power Query est intégré à Excel depuis la version 2016, et à Microsoft 365.
+    Sur Mac, il faut une version récente de Microsoft 365, avec le même éditeur.
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-montre

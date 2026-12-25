@@ -1,0 +1,214 @@
+# Vidéos fusionnées pour TikTok et Instagram, Niveau 6 (JG, 24/12/2026 : fusion dès le Niveau 2 ; format fusionné dès le départ).
+# Une compétence = une vidéo : la carte de chapitre (une seule introduction), la leçon complète, l'exercice corrigé de la
+# même compétence, puis « À retenir » comme conclusion unique. Le projet reste dans la vidéo longue.
+# Jamais de logo ; « Actu-Basics » en petit ; carte de fin « lien dans la bio », aucune mention de YouTube (DEC-071).
+# Un Short ne sort jamais avant sa vidéo longue (DEC-111).
+# Rendu : python3 ../../level-1/tools/fusion.py fr --config fusions.yaml --cours <dossier de la vidéo longue> --sortie <dossier>
+marque:
+  fr: Actu-Basics · Excel Niveau 6
+  en: Actu-Basics · Excel Level 6
+fin:
+  fr:
+    titre: Le cours complet du Niveau 6
+    lien: lien dans la bio
+  en:
+    titre: The full Level 6 course
+    lien: link in bio
+videos:
+- nom: competence-1-importer-power-query
+  morceaux:
+  - chapitre-1
+  - l1-definition
+  - l1-intuition
+  - l1-exemple-1
+  - l1-exemple-2
+  - l1-exemple-3
+  - l1-erreur
+  - ex-01-enonce
+  - ex-01-correction
+  - l1-retenir
+  titre:
+    fr: Importer avec Power Query
+    en: Import with Power Query
+  legende:
+    fr: 'Power Query de A à Z : importer un fichier texte, relire les étapes appliquées, l''erreur de la ligne de titre, puis
+      un exercice corrigé. Niveau 6, compétence 1.'
+    en: 'Power Query from A to Z: import a text file, read the applied steps, the title row mistake, then a worked exercise.
+      Level 6, skill 1.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#PowerQuery'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#PowerQuery'
+    - '#ExcelTips'
+    - '#Learn'
+    - '#DataCleaning'
+- nom: competence-2-nettoyer-donnees
+  morceaux:
+  - chapitre-2
+  - l2-definition
+  - l2-intuition
+  - l2-exemple-1
+  - l2-exemple-2
+  - l2-exemple-3
+  - l2-erreur
+  - ex-02-enonce
+  - ex-02-correction
+  - l2-retenir
+  titre:
+    fr: Nettoyer les données
+    en: Clean the data
+  legende:
+    fr: 'Nettoyer avec Power Query : fractionner une colonne, lignes vides et doublons, textes cohérents, l''erreur du type
+      trop tôt, puis un exercice corrigé. Niveau 6, compétence 2.'
+    en: 'Clean with Power Query: split a column, blank rows and duplicates, consistent text, the type-too-early mistake, then
+      a worked exercise. Level 6, skill 2.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#PowerQuery'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#PowerQuery'
+    - '#ExcelTips'
+    - '#Learn'
+    - '#DataCleaning'
+- nom: competence-3-depivoter-pivoter
+  morceaux:
+  - chapitre-3
+  - l3-definition
+  - l3-intuition
+  - l3-exemple-1
+  - l3-exemple-2
+  - l3-exemple-3
+  - l3-erreur
+  - ex-03-enonce
+  - ex-03-correction
+  - l3-retenir
+  titre:
+    fr: Dépivoter et pivoter
+    en: Unpivot and pivot
+  legende:
+    fr: 'Dépivoter les autres colonnes, pivoter, regrouper par : le format long, l''erreur des colonnes figées, puis un exercice
+      corrigé. Niveau 6, compétence 3.'
+    en: 'Unpivot Other Columns, Pivot Column, Group By: the long format, the fixed-columns mistake, then a worked exercise.
+      Level 6, skill 3.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#PowerQuery'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#PowerQuery'
+    - '#ExcelTips'
+    - '#Learn'
+    - '#DataCleaning'
+- nom: competence-4-fusionner-requetes
+  morceaux:
+  - chapitre-4
+  - l4-definition
+  - l4-intuition
+  - l4-exemple-1
+  - l4-exemple-2
+  - l4-exemple-3
+  - l4-erreur
+  - ex-04-enonce
+  - ex-04-correction
+  - l4-retenir
+  titre:
+    fr: Fusionner des requêtes
+    en: Merge queries
+  legende:
+    fr: 'Fusionner des requêtes : jointure externe gauche, jointure anti, l''erreur des clés sales, puis un exercice corrigé.
+      Niveau 6, compétence 4.'
+    en: 'Merge Queries: left outer join, anti join, the dirty key mistake, then a worked exercise. Level 6, skill 4.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#PowerQuery'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#PowerQuery'
+    - '#ExcelTips'
+    - '#Learn'
+    - '#DataCleaning'
+- nom: competence-5-ajouter-combiner-dossier
+  morceaux:
+  - chapitre-5
+  - l5-definition
+  - l5-intuition
+  - l5-exemple-1
+  - l5-exemple-2
+  - l5-exemple-3
+  - l5-erreur
+  - ex-05-enonce
+  - ex-05-correction
+  - l5-retenir
+  titre:
+    fr: Ajouter et combiner un dossier
+    en: Append and combine a folder
+  legende:
+    fr: 'Ajouter des requêtes et combiner tout un dossier : un nouveau fichier chaque mois, l''erreur de l''en-tête différent,
+      puis un exercice corrigé. Niveau 6, compétence 5.'
+    en: 'Append Queries and combine a whole folder: a new file every month, the different header mistake, then a worked exercise.
+      Level 6, skill 5.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#PowerQuery'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#PowerQuery'
+    - '#ExcelTips'
+    - '#Learn'
+    - '#DataCleaning'
+- nom: competence-6-colonnes-conditionnelles-parametres
+  morceaux:
+  - chapitre-6
+  - l6-definition
+  - l6-intuition
+  - l6-exemple-1
+  - l6-exemple-2
+  - l6-exemple-3
+  - l6-erreur
+  - ex-06-enonce
+  - ex-06-correction
+  - l6-retenir
+  titre:
+    fr: Colonnes conditionnelles et paramètres
+    en: Conditional columns and parameters
+  legende:
+    fr: 'Colonne conditionnelle, paramètre et colonne personnalisée : des règles écrites une fois, l''erreur de l''ordre des
+      règles, puis un exercice corrigé. Niveau 6, compétence 6.'
+    en: 'Conditional column, parameter and custom column: rules written once, the rule order mistake, then a worked exercise.
+      Level 6, skill 6.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#PowerQuery'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    - '#Bureautique'
+    en:
+    - '#Excel'
+    - '#PowerQuery'
+    - '#ExcelTips'
+    - '#Learn'
+    - '#DataCleaning'

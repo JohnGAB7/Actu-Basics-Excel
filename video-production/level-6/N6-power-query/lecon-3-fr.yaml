@@ -1,0 +1,522 @@
+# Excel Niveau 6 — leçon 3 : dépivoter et pivoter (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; l'éditeur Power Query est dessiné en schéma (pas une capture d'Excel).
+langue: fr
+nom_fichier: actu-basics-n6-lecon-3-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+sequences:
+- id: l3-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Dépivoter transforme des colonnes en lignes, pivoter fait l'inverse
+  points:
+  - texte: 'Table au format long : une ligne par observation, une colonne par variable'
+    a: mot:long
+  - texte: 'Dépivoter : les en-têtes Janv, Févr, Mars deviennent des valeurs d''une colonne Mois'
+    a: mot:dépivoter
+  - texte: 'Pivoter : les valeurs d''une colonne deviennent des en-têtes, avec une agrégation'
+    a: mot:pivoter
+  - texte: Les cases vides ne produisent aucune ligne
+    a: mot:vides
+  voix: Voici d'abord la définition. Une table est au format long quand chaque ligne contient une seule observation, et chaque
+    colonne une seule variable. Dépivoter transforme des colonnes en lignes. Les en-têtes Janv, Févr et Mars deviennent des
+    valeurs d'une nouvelle colonne, le mois. Pivoter fait exactement l'inverse. Les valeurs d'une colonne deviennent des en-têtes,
+    et Power Query les agrège, par exemple avec une somme. Attention, lors d'un dépivotage, les cases vides ne produisent
+    aucune ligne.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l3-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Un mois, c'est une valeur, pas une colonne
+  points:
+  - texte: Chaque nouveau mois ajouterait une colonne à toutes les formules
+    a: mot:ajouterait
+  - texte: Au format long, un nouveau mois ajoute seulement des lignes
+    a: mot:lignes
+  voix: En clair, un mois est une valeur, comme Nord ou Auto. Si chaque mois a sa colonne, chaque nouveau mois ajouterait
+    une colonne, et il faudrait modifier toutes les formules. Au format long, un nouveau mois ajoute seulement des lignes,
+    et le tableau croisé les prend tout seul.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l3-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 10
+  largeur_cellule: 200
+  hauteur_cellule: 40
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Région
+      B1: Janv
+      C1: Févr
+      D1: Mars
+      A2: Nord
+      B2: 3 600
+      C2: 2 000
+      D2: 1 300
+      A3: Sud
+      B3: 2 400
+      C3: 1 000
+      D3: '900'
+      A4: Est
+      C4: 1 500
+      D4: '700'
+    remplissages:
+      B1: jaune
+      C1: jaune
+      D1: jaune
+    actif: A1
+    zone_nom: A1
+    formule: Région
+    note: Éditeur Power Query · le tableau de la finance, un mois par colonne
+  - a: mot:sélectionne
+    remplissages:
+      A1: bleu
+      A2: bleu
+      A3: bleu
+      A4: bleu
+    note: Clic droit sur Région > Dépivoter les autres colonnes
+  - a: mot:attribut
+    valeurs:
+      A1: Région
+      B1: Mois
+      C1: Prime
+      A2: Nord
+      B2: Janv
+      C2: 3 600
+      A3: Nord
+      B3: Févr
+      C3: 2 000
+      A4: Nord
+      B4: Mars
+      C4: 1 300
+      A5: Sud
+      B5: Janv
+      C5: 2 400
+      A6: Sud
+      B6: Févr
+      C6: 1 000
+      A7: Sud
+      B7: Mars
+      C7: '900'
+      A8: Est
+      B8: Févr
+      C8: 1 500
+      A9: Est
+      B9: Mars
+      C9: '700'
+    remplissages:
+      B2: vert
+      B3: vert
+      B4: vert
+      B5: vert
+      B6: vert
+      B7: vert
+      B8: vert
+      B9: vert
+    note: Attribut renommé Mois, Valeur renommé Prime
+  - a: mot:huit
+    calcul: 3 régions × 3 mois − 1 case vide = 8 lignes
+    resultat: Une ligne par région et par mois
+  voix: Voici un premier exemple. La finance envoie les primes par région, avec un mois par colonne. On sélectionne la colonne
+    Région, puis, avec un clic droit, on choisit Dépivoter les autres colonnes. Power Query crée deux colonnes, Attribut et
+    Valeur. On les renomme Mois et Prime. On obtient huit lignes. Trois régions fois trois mois donnent neuf, moins la case
+    vide de l'Est en janvier.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Dépivoter les autres colonnes
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:huit
+- id: l3-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 11
+  largeur_cellule: 200
+  hauteur_cellule: 36
+  etats:
+  - valeurs:
+      A1: Produit
+      B1: Mois
+      C1: Prime
+      A2: Auto
+      B2: Janv
+      C2: 1 200
+      A3: Santé
+      B3: Janv
+      C3: 2 400
+      A4: Habitation
+      B4: Janv
+      C4: '800'
+      A5: Santé
+      B5: Janv
+      C5: 1 600
+      A6: Auto
+      B6: Févr
+      C6: 1 000
+      A7: Auto
+      B7: Févr
+      C7: 1 500
+      A8: Santé
+      B8: Févr
+      C8: 2 000
+      A9: Habitation
+      B9: Mars
+      C9: '700'
+      A10: Auto
+      B10: Mars
+      C10: 1 300
+      A11: Habitation
+      B11: Mars
+      C11: '900'
+    actif: B1
+    zone_nom: B1
+    formule: Mois
+    remplissages:
+      B1: jaune
+    note: Éditeur Power Query · les dix contrats, une ligne par contrat
+  - a: mot:pivoter
+    remplissages:
+      B1: bleu
+      B2: bleu
+      B3: bleu
+      B4: bleu
+      B5: bleu
+      B6: bleu
+      B7: bleu
+      B8: bleu
+      B9: bleu
+      B10: bleu
+      B11: bleu
+    note: 'Transformer > Pivoter la colonne : valeurs Prime, somme'
+  - a: mot:trois
+    valeurs:
+      A1: Produit
+      B1: Janv
+      C1: Févr
+      D1: Mars
+      A2: Auto
+      B2: 1 200
+      C2: 2 500
+      D2: 1 300
+      A3: Santé
+      B3: 4 000
+      C3: 2 000
+      A4: Habitation
+      B4: '800'
+      D4: 1 600
+    remplissages:
+      C3: vert
+      C2: vert
+    formule: Produit
+    actif: A1
+    zone_nom: A1
+    note: Une ligne par produit, une colonne par mois
+  - a: mot:vide
+    remplissages:
+      D3: jaune
+      C4: jaune
+    calcul: 'Févr, Auto : 1 000 + 1 500 = 2 500'
+    resultat: Pas de contrat, pas de valeur
+  voix: Passons au deuxième exemple, dans l'autre sens. La table contient les dix contrats, avec le produit, le mois et la
+    prime. On sélectionne la colonne Mois, puis on clique sur Pivoter la colonne. On choisit Prime pour les valeurs, et la
+    somme pour l'agrégation. Il reste trois lignes, une par produit. En février, l'auto donne mille plus mille cinq cents,
+    soit deux mille cinq cents. Une case reste vide quand il n'y a aucun contrat, par exemple la santé en mars.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Pivoter une colonne
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:vide
+- id: l3-exemple-3
+  type: schema
+  colonnes: 3
+  lignes: 10
+  largeur_cellule: 270
+  hauteur_cellule: 40
+  etats:
+  - valeurs:
+      A1: Région
+      B1: Mois
+      C1: Prime
+      A2: Nord
+      B2: Janv
+      C2: 3 600
+      A3: Nord
+      B3: Févr
+      C3: 2 000
+      A4: Nord
+      B4: Mars
+      C4: 1 300
+      A5: Sud
+      B5: Janv
+      C5: 2 400
+      A6: Sud
+      B6: Févr
+      C6: 1 000
+      A7: Sud
+      B7: Mars
+      C7: '900'
+      A8: Est
+      B8: Févr
+      C8: 1 500
+      A9: Est
+      B9: Mars
+      C9: '700'
+    actif: A1
+    zone_nom: A1
+    formule: Région
+    note: Éditeur Power Query · la table longue de l'exemple 1
+  - a: mot:regrouper
+    remplissages:
+      A1: bleu
+      A2: bleu
+      A3: bleu
+      A4: bleu
+      A5: bleu
+      A6: bleu
+      A7: bleu
+      A8: bleu
+      A9: bleu
+    note: 'Accueil > Regrouper par : Région, somme de Prime'
+  - a: mot:nord
+    valeurs:
+      A1: Région
+      B1: Prime
+      A2: Nord
+      B2: 6 900
+      A3: Sud
+      B3: 4 300
+      A4: Est
+      B4: 2 200
+    remplissages:
+      B2: vert
+    actif: B2
+    zone_nom: B2
+    formule: '6900'
+    calcul: 3 600 + 2 000 + 1 300 = 6 900
+    note: Une ligne par région
+  - a: mot:total
+    remplissages:
+      B2: vert
+      B3: vert
+      B4: vert
+    calcul: 6 900 + 4 300 + 2 200 = 13 400
+    resultat: Le format long se résume en un clic
+  voix: Voici le troisième exemple. Une fois la table au format long, on peut la résumer directement dans Power Query. On
+    clique sur Regrouper par, dans l'onglet Accueil. On regroupe par région, avec la somme de la prime. Pour le Nord, on additionne
+    trois mille six cents, deux mille et mille trois cents, soit six mille neuf cents. Le Sud fait quatre mille trois cents,
+    et l'Est deux mille deux cents. Le total vaut treize mille quatre cents euros, comme les dix contrats.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Regrouper par région
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:total
+- id: l3-erreur
+  type: schema
+  colonnes: 5
+  lignes: 11
+  largeur_cellule: 160
+  hauteur_cellule: 36
+  etats:
+  - valeurs:
+      A1: Région
+      B1: Janv
+      C1: Févr
+      D1: Mars
+      E1: Avr
+      A2: Nord
+      B2: 3 600
+      C2: 2 000
+      D2: 1 300
+      E2: 1 100
+      A3: Sud
+      B3: 2 400
+      C3: 1 000
+      D3: '900'
+      A4: Est
+      C4: 1 500
+      D4: '700'
+      E4: 1 900
+    actif: E1
+    zone_nom: E1
+    formule: Avr
+    remplissages:
+      E1: jaune
+    note: En avril, une colonne Avr arrive
+  - a: mot:dépivoter
+    note: 'Étape écrite : Dépivoter les colonnes Janv, Févr, Mars'
+  - a: mot:reste
+    faux: true
+    valeurs:
+      A1: Région
+      B1: Mois
+      C1: Prime
+      D1: Avr
+      A2: Nord
+      B2: Janv
+      C2: 3 600
+      D2: 1 100
+      A3: Nord
+      B3: Févr
+      C3: 2 000
+      D3: 1 100
+      A4: Nord
+      B4: Mars
+      C4: 1 300
+      D4: 1 100
+      A5: Sud
+      B5: Janv
+      C5: 2 400
+      A6: Sud
+      B6: Févr
+      C6: 1 000
+      A7: Sud
+      B7: Mars
+      C7: '900'
+      A8: Est
+      B8: Févr
+      C8: 1 500
+      D8: 1 900
+      A9: Est
+      B9: Mars
+      C9: '700'
+      D9: 1 900
+    remplissages:
+      D1: rouge
+      D2: rouge
+      D3: rouge
+      D4: rouge
+      D5: rouge
+      D6: rouge
+      D7: rouge
+      D8: rouge
+      D9: rouge
+    note: Avr reste une colonne, répétée sur chaque ligne
+  - a: mot:autres
+    faux: false
+    valeurs:
+      A1: Région
+      B1: Mois
+      C1: Prime
+      A2: Nord
+      B2: Janv
+      C2: 3 600
+      A3: Nord
+      B3: Févr
+      C3: 2 000
+      A4: Nord
+      B4: Mars
+      C4: 1 300
+      A5: Nord
+      B5: Avr
+      C5: 1 100
+      A6: Sud
+      B6: Janv
+      C6: 2 400
+      A7: Sud
+      B7: Févr
+      C7: 1 000
+      A8: Sud
+      B8: Mars
+      C8: '900'
+      A9: Est
+      B9: Févr
+      C9: 1 500
+      A10: Est
+      B10: Mars
+      C10: '700'
+      A11: Est
+      B11: Avr
+      C11: 1 900
+    remplissages:
+      A5: vert
+      B5: vert
+      C5: vert
+      A11: vert
+      B11: vert
+      C11: vert
+    actif: B5
+    zone_nom: B5
+    formule: Avr
+    note: Sélectionner Région > Dépivoter les autres colonnes
+    resultat: Chaque nouveau mois devient des lignes
+  voix: Voici maintenant l'erreur fréquente. On a sélectionné les trois mois, puis cliqué sur Dépivoter les colonnes. L'étape
+    a retenu les noms Janv, Févr et Mars. En avril, la finance ajoute une colonne Avr. Après l'actualisation, Avr reste une
+    colonne à part, répétée sur chaque ligne. Les primes d'avril manquent dans la colonne Prime. La correction consiste à
+    sélectionner la colonne Région, puis Dépivoter les autres colonnes. Chaque nouveau mois devient alors des lignes.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Dépivoter les mauvaises colonnes
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: mot:autres
+    bulle: Avr oublié !
+    a_bulle: mot:reste
+- id: l3-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Le format long d'abord
+  points:
+  - texte: Sélectionner les colonnes fixes, puis Dépivoter les autres colonnes
+    a: mot:fixes
+  - texte: Renommer Attribut et Valeur
+    a: mot:renommer
+  - texte: Pivoter la colonne, avec une agrégation
+    a: mot:pivoter
+  - texte: Regrouper par pour résumer
+    a: mot:regrouper
+  voix: Retenons l'essentiel de cette leçon. On sélectionne les colonnes fixes, puis on choisit Dépivoter les autres colonnes.
+    On pense à renommer ensuite Attribut et Valeur. Pour revenir à une table large, on utilise Pivoter la colonne, avec une
+    agrégation. Et pour résumer une table longue, on utilise Regrouper par.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

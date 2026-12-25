@@ -1,0 +1,109 @@
+# Excel Niveau 6 — cartes de chapitre (FR), placées avant chaque leçon (DEC-080 : pas de salutation ; aucun « : » ni « ; » dans la voix).
+langue: fr
+nom_fichier: actu-basics-n6-chapitres-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes: {}
+sequences:
+- id: ch-01
+  type: chapitre
+  numero: 1
+  etapes: &etapes ['1', '2', '3', '4', '5', '6', EX]
+  surtitre: CHAPITRE 1 SUR 6
+  titre: Importer avec Power Query
+  detail: "Des données prêtes sans recopier"
+  voix: Commençons par le premier chapitre, Power Query. Il importe un fichier et enregistre chaque étape, pour tout refaire en un clic.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+- id: ch-02
+  type: chapitre
+  numero: 2
+  etapes: *etapes
+  surtitre: CHAPITRE 2 SUR 6
+  titre: Nettoyer les données
+  detail: "Une information par colonne"
+  voix: Tu sais importer un fichier. Deuxième chapitre, nettoyer les données pour que chaque colonne soit utilisable dans les calculs.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: ch-03
+  type: chapitre
+  numero: 3
+  etapes: *etapes
+  surtitre: CHAPITRE 3 SUR 6
+  titre: Dépivoter et pivoter
+  detail: "Le format long d'abord"
+  voix: Les colonnes sont propres. Troisième chapitre, dépivoter un tableau large pour obtenir une table longue, et revenir en arrière.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+- id: ch-04
+  type: chapitre
+  numero: 4
+  etapes: *etapes
+  surtitre: CHAPITRE 4 SUR 6
+  titre: Fusionner des requêtes
+  detail: "Compléter une table par une clé"
+  voix: Tu sais changer la forme d'une table. Quatrième chapitre, fusionner deux requêtes pour ajouter le conseiller et la région à chaque contrat.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-determine
+- id: ch-05
+  type: chapitre
+  numero: 5
+  etapes: *etapes
+  surtitre: CHAPITRE 5 SUR 6
+  titre: Ajouter et combiner un dossier
+  detail: "Tous les mois dans une seule table"
+  voix: Les tables se complètent. Cinquième chapitre, empiler les fichiers de chaque mois, et combiner tout un dossier en une seule requête.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-neutre
+- id: ch-06
+  type: chapitre
+  numero: 6
+  etapes: *etapes
+  surtitre: CHAPITRE 6 SUR 6
+  titre: Colonnes conditionnelles et paramètres
+  detail: "Des règles écrites une seule fois"
+  voix: Dernier chapitre avant les exercices, les colonnes conditionnelles et les paramètres, pour écrire des règles qui se recalculent seules.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-livre

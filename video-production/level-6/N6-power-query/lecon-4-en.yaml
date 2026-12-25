@@ -1,0 +1,561 @@
+# Excel Level 6 "Power Query" — lecon-4 (EN), generated from the FR timeline then translated.
+# Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n6-lesson-4-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+sequences:
+- id: l4-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: Merging adds columns from another table, through a common key
+  points:
+  - texte: Home > Merge Queries, then pick the key column in both tables
+    a: mot:key
+  - texte: 'Left Outer join: every row of the first table'
+    a: mot:left
+  - texte: 'Inner join: only the rows found on both sides'
+    a: mot:inner
+  - texte: 'Left Anti join: the rows of the first table with no match'
+    a: mot:anti
+  voix: Let's start with the definition. Merge Queries adds to a table some columns coming from another table, through a common
+    column, the key. On the Home tab, you click Merge Queries, and you pick the key column in both tables. The join kind decides
+    which rows you keep. The left outer join keeps every row of the first table. The inner join keeps only the rows found
+    on both sides. And the left anti join keeps the rows of the first table that have no match.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l4-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: An XLOOKUP done once for the whole column
+  points:
+  - texte: The advisor's code looks up their name and region
+    a: mot:looks
+  - texte: No formula to copy, the step replays
+    a: mot:copy
+  voix: In plain words, merging is like the XLOOKUP function from level four. The advisor's code looks up their name and region
+    in another table. But here, there is no formula to copy down. The step replays at every refresh.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l4-exemple-1
+  type: schema
+  colonnes: 5
+  lignes: 11
+  largeur_cellule: 160
+  hauteur_cellule: 36
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Code
+      C1: Premium
+      A2: P-301
+      B2: C01
+      C2: 1,200
+      A3: P-302
+      B3: C02
+      C3: 2,400
+      A4: P-303
+      B4: C03
+      C4: '800'
+      A5: P-304
+      B5: C01
+      C5: 1,600
+      A6: P-305
+      B6: C02
+      C6: 1,000
+      A7: P-306
+      B7: C04
+      C7: 1,500
+      A8: P-307
+      B8: C03
+      C8: 2,000
+      A9: P-308
+      B9: C04
+      C9: '700'
+      A10: P-309
+      B10: C01
+      C10: 1,300
+      A11: P-310
+      B11: C02
+      C11: '900'
+    actif: B1
+    zone_nom: B1
+    formule: Code
+    remplissages:
+      B1: jaune
+      B2: jaune
+      B3: jaune
+      B4: jaune
+      B5: jaune
+      B6: jaune
+      B7: jaune
+      B8: jaune
+      B9: jaune
+      B10: jaune
+      B11: jaune
+    note: Power Query Editor · the Policies query, ten rows
+  - a: mot:merge
+    note: 'Merge Queries: Code in Policies, Code in Advisors, Left Outer'
+  - a: mot:table
+    valeurs:
+      A1: Policy
+      B1: Code
+      C1: Premium
+      D1: Advisors
+      A2: P-301
+      B2: C01
+      C2: 1,200
+      D2: Table
+      A3: P-302
+      B3: C02
+      C3: 2,400
+      D3: Table
+      A4: P-303
+      B4: C03
+      C4: '800'
+      D4: Table
+      A5: P-304
+      B5: C01
+      C5: 1,600
+      D5: Table
+      A6: P-305
+      B6: C02
+      C6: 1,000
+      D6: Table
+      A7: P-306
+      B7: C04
+      C7: 1,500
+      D7: Table
+      A8: P-307
+      B8: C03
+      C8: 2,000
+      D8: Table
+      A9: P-308
+      B9: C04
+      C9: '700'
+      D9: Table
+      A10: P-309
+      B10: C01
+      C10: 1,300
+      D10: Table
+      A11: P-310
+      B11: C02
+      C11: '900'
+      D11: Table
+    remplissages:
+      D2: bleu
+      D3: bleu
+      D4: bleu
+      D5: bleu
+      D6: bleu
+      D7: bleu
+      D8: bleu
+      D9: bleu
+      D10: bleu
+      D11: bleu
+    note: A new column holds one table per row
+  - a: mot:expand
+    valeurs:
+      A1: Policy
+      B1: Code
+      C1: Premium
+      D1: Name
+      E1: Region
+      A2: P-301
+      B2: C01
+      C2: 1,200
+      D2: Awa
+      E2: North
+      A3: P-302
+      B3: C02
+      C3: 2,400
+      D3: Bruno
+      E3: South
+      A4: P-303
+      B4: C03
+      C4: '800'
+      D4: Chloé
+      E4: North
+      A5: P-304
+      B5: C01
+      C5: 1,600
+      D5: Awa
+      E5: North
+      A6: P-305
+      B6: C02
+      C6: 1,000
+      D6: Bruno
+      E6: South
+      A7: P-306
+      B7: C04
+      C7: 1,500
+      D7: Daniel
+      E7: East
+      A8: P-307
+      B8: C03
+      C8: 2,000
+      D8: Chloé
+      E8: North
+      A9: P-308
+      B9: C04
+      C9: '700'
+      D9: Daniel
+      E9: East
+      A10: P-309
+      B10: C01
+      C10: 1,300
+      D10: Awa
+      E10: North
+      A11: P-310
+      B11: C02
+      C11: '900'
+      D11: Bruno
+      E11: South
+    remplissages:
+      D2: vert
+      D3: vert
+      D4: vert
+      D5: vert
+      D6: vert
+      D7: vert
+      D8: vert
+      D9: vert
+      D10: vert
+      D11: vert
+      E2: vert
+      E3: vert
+      E4: vert
+      E5: vert
+      E6: vert
+      E7: vert
+      E8: vert
+      E9: vert
+      E10: vert
+      E11: vert
+    actif: E2
+    zone_nom: E2
+    formule: North
+    note: 'Expand button: tick Name and Region'
+    resultat: Each policy knows its advisor and its region
+  voix: Here is a first example. The Policies query holds ten rows, with the advisor's code. You click Merge Queries. At the
+    top, you choose Policies and the Code column. At the bottom, Advisors and its Code column. You keep the left outer join.
+    Power Query adds a column where each row holds a small table. You click the double arrow button, and you expand only Name
+    and Region. Each policy now knows its advisor and its region.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: Merge two queries
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:expand
+- id: l4-exemple-2
+  type: schema
+  colonnes: 5
+  lignes: 11
+  largeur_cellule: 160
+  hauteur_cellule: 36
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Code
+      C1: Premium
+      D1: Name
+      E1: Region
+      A2: P-301
+      B2: C01
+      C2: 1,200
+      D2: Awa
+      E2: North
+      A3: P-302
+      B3: C02
+      C3: 2,400
+      D3: Bruno
+      E3: South
+      A4: P-303
+      B4: C03
+      C4: '800'
+      D4: Chloé
+      E4: North
+      A5: P-304
+      B5: C01
+      C5: 1,600
+      D5: Awa
+      E5: North
+      A6: P-305
+      B6: C02
+      C6: 1,000
+      D6: Bruno
+      E6: South
+      A7: P-306
+      B7: C04
+      C7: 1,500
+      D7: Daniel
+      E7: East
+      A8: P-307
+      B8: C03
+      C8: 2,000
+      D8: Chloé
+      E8: North
+      A9: P-308
+      B9: C04
+      C9: '700'
+      D9: Daniel
+      E9: East
+      A10: P-309
+      B10: C01
+      C10: 1,300
+      D10: Awa
+      E10: North
+      A11: P-310
+      B11: C02
+      C11: '900'
+      D11: Bruno
+      E11: South
+    actif: E1
+    zone_nom: E1
+    formule: Region
+    remplissages:
+      E1: jaune
+      E2: jaune
+      E3: jaune
+      E4: jaune
+      E5: jaune
+      E6: jaune
+      E7: jaune
+      E8: jaune
+      E9: jaune
+      E10: jaune
+      E11: jaune
+    note: Power Query Editor · the merged table from example 1
+  - a: mot:group
+    note: 'Home > Group By: Region, sum of Premium'
+  - a: mot:north
+    valeurs:
+      A1: Region
+      B1: Premium
+      A2: North
+      B2: 6,900
+      A3: South
+      B3: 4,300
+      A4: East
+      B4: 2,200
+    remplissages:
+      B2: vert
+    actif: B2
+    zone_nom: B2
+    formule: '6900'
+    calcul: 'C01: 1,200 + 1,600 + 1,300 = 4,100 · C03: 800 + 2,000 = 2,800'
+    note: Awa and Chloé are in the North
+  - a: mot:total
+    remplissages:
+      B2: vert
+      B3: vert
+      B4: vert
+    calcul: 4,100 + 2,800 = 6,900 · 6,900 + 4,300 + 2,200 = 13,400
+    resultat: Premiums by region, with no formula
+  voix: Let's move on to the second example. You start from the merged table, and click Group By. You group by region, with
+    the sum of the premium. The North brings two advisors together. Awa has three policies, for four thousand one hundred
+    euros. Chloé has two, for two thousand eight hundred euros. So the North makes six thousand nine hundred euros. The total
+    of the three regions gives thirteen thousand four hundred euros again.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: Summarize by region
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:total
+- id: l4-exemple-3
+  type: schema
+  colonnes: 3
+  lignes: 7
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Code
+      B1: Name
+      C1: Region
+      A2: C01
+      B2: Awa
+      C2: North
+      A3: C02
+      B3: Bruno
+      C3: South
+      A4: C03
+      B4: Chloé
+      C4: North
+      A5: C04
+      B5: Daniel
+      C5: East
+      A6: C05
+      B6: Emma
+      C6: South
+    actif: A6
+    zone_nom: A6
+    formule: C05
+    remplissages:
+      A6: jaune
+      B6: jaune
+      C6: jaune
+    note: Power Query Editor · Emma, C05, has just arrived
+  - a: mot:anti
+    note: 'Merge: Advisors first, Policies second, Left Anti'
+  - a: mot:emma
+    valeurs:
+      A1: Code
+      B1: Name
+      C1: Region
+      A2: C05
+      B2: Emma
+      C2: South
+    actif: B2
+    zone_nom: B2
+    formule: Emma
+    remplissages:
+      A2: vert
+      B2: vert
+      C2: vert
+    resultat: The advisors with no policy at all
+  voix: Here is the third example. The manager wants to know which advisors have not signed any policy. This time, you merge
+    starting from the advisors, with the policies second. You choose the left anti join. It keeps the advisors whose code
+    appears in no policy. A single row remains, Emma, who arrived in March and has no policy yet.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: Find what is missing
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:emma
+- id: l4-erreur
+  type: schema
+  colonnes: 5
+  lignes: 6
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Code
+      C1: Premium
+      D1: Name
+      E1: Region
+      A2: P-303
+      B2: 'c03 '
+      C2: '800'
+      D2: 'null'
+      E2: 'null'
+      A3: P-307
+      B3: C03
+      C3: 2,000
+      D3: Chloé
+      E3: North
+    actif: B2
+    zone_nom: B2
+    formule: 'c03 '
+    remplissages:
+      D2: rouge
+      E2: rouge
+      B2: jaune
+    note: The code was typed in lowercase, with a space
+  - a: mot:null
+    faux: true
+  - a: mot:trim
+    faux: false
+    valeurs:
+      A1: Policy
+      B1: Code
+      C1: Premium
+      D1: Name
+      E1: Region
+      A2: P-303
+      B2: C03
+      C2: '800'
+      D2: Chloé
+      E2: North
+      A3: P-307
+      B3: C03
+      C3: 2,000
+      D3: Chloé
+      E3: North
+    formule: C03
+    remplissages:
+      B2: vert
+    note: 'Before the merge: Format > Trim, then UPPERCASE'
+  - a: mot:again
+    remplissages:
+      B2: vert
+      D2: vert
+      E2: vert
+    resultat: Identical keys, character by character
+  voix: Now here is the common mistake. In one file, the code was typed in lowercase, with a space at the end. For Power Query,
+    it is not the same code. The merge finds nothing, and shows null for the name and the region. The fix is made before the
+    merge. You select the Code column, then Format, and Trim. Then you put the code in uppercase. The policy finds Chloé and
+    the North again.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: Keys that do not match
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: mot:trim
+    bulle: null?
+    a_bulle: mot:null
+- id: l4-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: A clean key, then the right join kind
+  points:
+  - texte: Merge Queries, then expand the useful columns
+    a: mot:expand
+  - texte: Left outer to complete, left anti to find what is missing
+    a: mot:missing
+  - texte: 'Clean the key: spaces and case'
+    a: mot:spaces
+  voix: Let's sum up this lesson. You merge queries through a key, then remember to expand only the useful columns. The left
+    outer join completes a table, and the left anti join finds what is missing. And before merging, you clean the key, removing
+    the spaces and making the case consistent.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

@@ -1,0 +1,123 @@
+# Excel Level 6 "Power Query" — ouverture (EN), generated from the FR timeline then translated.
+# Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n6-opening-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  tableau: Table
+sequences:
+- id: n6-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · LEVEL 6 · FULL COURSE
+  titre: Excel Power Query
+  soustitre: 6 lessons, 6 solved exercises and a project
+  duree_min: 5
+  fondu: 0
+- id: n6-01-accueil
+  type: carton
+  surtitre: HELLO AND WELCOME
+  texte: All of Excel Level 6 in a single video
+  points:
+  - texte: Six lessons, with definitions and solved examples
+    a: mot:lessons
+  - texte: Six exercises, from simple to exam style
+    a: mot:exercises
+  - texte: A project, an insurer's automatic monthly report
+    a: mot:project
+  voix: Hello and welcome to Actu-Basics! In this video, you will follow all of Excel Level 6, Power Query. There are six
+    lessons, then six fully solved exercises, and finally a project, the automatic monthly report of an insurer.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+    bulle: Welcome!
+    a_bulle: 0.6
+- id: n6-02-accroche
+  type: schema
+  colonnes: 3
+  lignes: 5
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  barre_formule: false
+  etats:
+  - valeurs:
+      A1: File name
+      B1: Policies
+      C1: Region included?
+      A2: 2026-01.csv
+      B2: '4'
+      C2: 'No'
+      A3: 2026-02.csv
+      B3: '3'
+      C3: 'No'
+      A4: 2026-03.csv
+      B4: '3'
+      C4: 'No'
+      A5: advisors.xlsx
+      B5: '5'
+      C5: 'Yes'
+    actif: A1
+    zone_nom: A1
+  - a: mot:region
+    selection: A2:A5
+    note: What is the total premium of each region?
+  - a: mot:april
+    selection: A2:A4
+    note: And how do you get it every month, without copying?
+  voix: Let's start with an exam question. Every month, the sales team sends a file of policies, with the advisor's code but
+    without their region. The region sits in another workbook. What is the total premium of each region? And when the April
+    file arrives, how do you redo the whole calculation without copying anything? Keep your method in mind. By the end of
+    the video, you will do it in a single click.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: THE EXAM QUESTION
+    titre: Three files, one total per region
+    couleur: or
+  perso:
+    image: john-prof-determine
+    bulle: Your method?
+    a_bulle: 1.0
+- id: n6-03-programme
+  type: carton
+  surtitre: WHAT YOU WILL LEARN
+  texte: Six lessons, then the exercises and the project
+  detail: 1. Import with Power Query · 2. Clean the data · 3. Unpivot and pivot · 4. Merge queries · 5. Append and combine
+    a folder · 6. Conditional columns and parameters
+  voix: Here is the plan of the video. First, you will learn to import a file with Power Query, then to clean the data. Next
+    come unpivoting, merging two queries, combining a whole folder, and finally conditional columns and parameters. The examples
+    follow the policies of Actu-Basics Insurance, a fictional company. The chapters are in the description, so go at your
+    own pace.
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+    bulle: At your own pace!
+    a_bulle: 1.0
+- id: n6-04-prerequis
+  type: carton
+  surtitre: BEFORE WE START
+  texte: This level builds on structured tables and PivotTables
+  points:
+  - texte: Structured tables from Level 3, PivotTables from Level 5
+    a: mot:structured
+  - texte: Power Query is built into Excel 2016 and later, and Microsoft 365
+    a: mot:built
+  - texte: On Mac, a recent Microsoft 365, with the same editor
+    a: mot:mac
+  voix: Before we start, a word about what you need. This level builds on the structured tables of Level 3 and on the PivotTables
+    of Level 5. Power Query has been built into Excel since version 2016, and into Microsoft 365. On Mac, you need a recent
+    version of Microsoft 365, with the same editor.
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-montre

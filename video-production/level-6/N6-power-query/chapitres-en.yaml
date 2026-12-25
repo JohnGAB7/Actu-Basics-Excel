@@ -1,0 +1,121 @@
+# Excel Level 6 "Power Query" — chapitres (EN), generated from the FR timeline then translated.
+# Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n6-chapters-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes: {}
+sequences:
+- id: ch-01
+  type: chapitre
+  numero: 1
+  etapes: &id001
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPTER 1 OF 6
+  titre: Import with Power Query
+  detail: Data ready without copying
+  voix: Let's begin with the first chapter, Power Query. It imports a file and records every step, so you can redo everything
+    in one click.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+- id: ch-02
+  type: chapitre
+  numero: 2
+  etapes: *id001
+  surtitre: CHAPTER 2 OF 6
+  titre: Clean the data
+  detail: One piece of information per column
+  voix: You can import a file. The second chapter is about cleaning the data, so that every column is usable in calculations.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: ch-03
+  type: chapitre
+  numero: 3
+  etapes: *id001
+  surtitre: CHAPTER 3 OF 6
+  titre: Unpivot and pivot
+  detail: Long format first
+  voix: The columns are clean. The third chapter is about unpivoting a wide table into a long one, and going back again.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+- id: ch-04
+  type: chapitre
+  numero: 4
+  etapes: *id001
+  surtitre: CHAPTER 4 OF 6
+  titre: Merge queries
+  detail: Complete a table through a key
+  voix: You can change the shape of a table. The fourth chapter is about merging two queries, to add the advisor and the region
+    to every policy.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-determine
+- id: ch-05
+  type: chapitre
+  numero: 5
+  etapes: *id001
+  surtitre: CHAPTER 5 OF 6
+  titre: Append and combine a folder
+  detail: Every month in a single table
+  voix: The tables now complete each other. The fifth chapter is about stacking the files of each month, and combining a whole
+    folder into one query.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-neutre
+- id: ch-06
+  type: chapitre
+  numero: 6
+  etapes: *id001
+  surtitre: CHAPTER 6 OF 6
+  titre: Conditional columns and parameters
+  detail: Rules written only once
+  voix: Here is the last chapter before the exercises. Conditional columns and parameters let you write rules that recalculate
+    on their own.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-livre

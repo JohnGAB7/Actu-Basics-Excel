@@ -1,0 +1,464 @@
+# Excel Level 6 "Power Query" — lecon-2 (EN), generated from the FR timeline then translated.
+# Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n6-lesson-2-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+sequences:
+- id: l2-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: Cleaning means making every column usable
+  points:
+  - texte: 'One piece of information per column: Split Column'
+    a: mot:split
+  - texte: 'No blank or duplicate rows: Remove Rows'
+    a: mot:duplicates
+  - texte: 'Consistent text: Replace Values, Format'
+    a: mot:replace
+  - texte: 'One type per column: text, whole number, date'
+    a: mot:type
+  voix: Let's start with the definition. Cleaning data means making every column usable for calculations. A column must hold
+    a single piece of information, otherwise you cut it with Split Column. The table must contain no blank rows and no duplicates.
+    Text must be written the same way, thanks to Replace Values and the format tools. Finally, each column gets a single data
+    type, for example text, whole number or date.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l2-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: Sorting the laundry before the machine
+  points:
+  - texte: Separate what is mixed, throw away what is doubled
+    a: mot:separate
+  - texte: Power Query remembers the sorting for next month
+    a: mot:remembers
+  voix: In plain words, it is like sorting the laundry before the machine. You separate what is mixed, and you remove what
+    is doubled. The difference is that Power Query remembers the sorting, and does it again on its own next month.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l2-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Code-Product
+      C1: Premium
+      A2: P-305
+      B2: C02-AUTO
+      C2: €1,000
+      A4: P-306
+      B4: C04-AUTO
+      C4: €1,500
+      A5: P-307
+      B5: C03-HELTH
+      C5: €2,000
+      A6: P-306
+      B6: C04-AUTO
+      C6: €1,500
+    remplissages:
+      B2: jaune
+      B4: jaune
+      B5: jaune
+      B6: jaune
+    actif: B2
+    zone_nom: B2
+    formule: C02-AUTO
+    note: Power Query Editor · two pieces of information in Code-Product
+  - a: mot:split
+    note: 'Home > Split Column > By Delimiter: "-"'
+  - a: mot:rename
+    valeurs:
+      A1: Policy
+      B1: Code
+      C1: Product
+      D1: Premium
+      A2: P-305
+      B2: C02
+      C2: AUTO
+      D2: €1,000
+      A4: P-306
+      B4: C04
+      C4: AUTO
+      D4: €1,500
+      A5: P-307
+      B5: C03
+      C5: HELTH
+      D5: €2,000
+      A6: P-306
+      B6: C04
+      C6: AUTO
+      D6: €1,500
+    remplissages:
+      B2: vert
+      B4: vert
+      B5: vert
+      B6: vert
+      C2: vert
+      C4: vert
+      C5: vert
+      C6: vert
+    formule: C02
+    note: Two columns, renamed Code and Product
+    resultat: One piece of information per column
+  voix: Here is a first example, with the raw February export. The Code-Product column mixes two pieces of information, the
+    advisor's code and the product, separated by a hyphen. You select the column, then click Split Column, by delimiter, with
+    the hyphen. Power Query creates two columns. You rename them Code and Product, by double clicking their title. Each column
+    now holds a single piece of information.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: Split a column
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:rename
+- id: l2-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Code
+      C1: Product
+      D1: Premium
+      A2: P-305
+      B2: C02
+      C2: AUTO
+      D2: €1,000
+      A4: P-306
+      B4: C04
+      C4: AUTO
+      D4: €1,500
+      A5: P-307
+      B5: C03
+      C5: HELTH
+      D5: €2,000
+      A6: P-306
+      B6: C04
+      C6: AUTO
+      D6: €1,500
+    remplissages:
+      A3: rouge
+      B3: rouge
+      C3: rouge
+      D3: rouge
+      A6: jaune
+      B6: jaune
+      C6: jaune
+      D6: jaune
+    actif: A3
+    zone_nom: A3
+    formule: ''
+    note: A blank row and policy P-306 twice
+  - a: mot:blank#2
+    valeurs:
+      A1: Policy
+      B1: Code
+      C1: Product
+      D1: Premium
+      A2: P-305
+      B2: C02
+      C2: AUTO
+      D2: €1,000
+      A3: P-306
+      B3: C04
+      C3: AUTO
+      D3: €1,500
+      A4: P-307
+      B4: C03
+      C4: HELTH
+      D4: €2,000
+      A5: P-306
+      B5: C04
+      C5: AUTO
+      D5: €1,500
+    remplissages:
+      A5: jaune
+      B5: jaune
+      C5: jaune
+      D5: jaune
+    note: Remove Rows > Remove Blank Rows
+  - a: mot:duplicates
+    valeurs:
+      A1: Policy
+      B1: Code
+      C1: Product
+      D1: Premium
+      A2: P-305
+      B2: C02
+      C2: AUTO
+      D2: €1,000
+      A3: P-306
+      B3: C04
+      C3: AUTO
+      D3: €1,500
+      A4: P-307
+      B4: C03
+      C4: HELTH
+      D4: €2,000
+    remplissages: {}
+    note: Click Policy > Remove Duplicates
+  - a: mot:three
+    calcul: 5 rows − 1 blank − 1 duplicate = 3 policies
+    resultat: One policy, one row
+  voix: Let's move on to the second example. The table has a blank row, and policy P-306 appears twice. You click Remove Rows,
+    then Remove Blank Rows. Next, you select the Policy column, and choose Remove Duplicates. Power Query keeps the first
+    row of each policy. Three policies remain, P-305, P-306 and P-307, as in the real February file.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: Blank rows and duplicates
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:three
+- id: l2-exemple-3
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Code
+      C1: Product
+      D1: Premium
+      A2: P-305
+      B2: C02
+      C2: AUTO
+      D2: €1,000
+      A3: P-306
+      B3: C04
+      C3: AUTO
+      D3: €1,500
+      A4: P-307
+      B4: C03
+      C4: HELTH
+      D4: €2,000
+    remplissages:
+      C2: jaune
+      C3: jaune
+      C4: jaune
+    actif: C4
+    zone_nom: C4
+    formule: HELTH
+    note: Products in capitals, Health misspelled
+  - a: mot:capitalize
+    valeurs:
+      A1: Policy
+      B1: Code
+      C1: Product
+      D1: Premium
+      A2: P-305
+      B2: C02
+      C2: Auto
+      D2: €1,000
+      A3: P-306
+      B3: C04
+      C3: Auto
+      D3: €1,500
+      A4: P-307
+      B4: C03
+      C4: Helth
+      D4: €2,000
+    formule: Helth
+    note: Transform > Format > Capitalize Each Word
+  - a: mot:replace
+    valeurs:
+      A1: Policy
+      B1: Code
+      C1: Product
+      D1: Premium
+      A2: P-305
+      B2: C02
+      C2: Auto
+      D2: €1,000
+      A3: P-306
+      B3: C04
+      C3: Auto
+      D3: €1,500
+      A4: P-307
+      B4: C03
+      C4: Health
+      D4: €2,000
+    remplissages:
+      C2: vert
+      C3: vert
+      C4: vert
+    formule: Health
+    note: 'Replace Values: Helth with Health'
+    resultat: The same product names as in the other tables
+  voix: Here is the third example. The products are written in capitals, and Health has been typed with a missing letter.
+    The PivotTable would therefore count two different products for the same health cover. You select the Product column,
+    then Format, and Capitalize Each Word. Next, you click Replace Values, and you replace Helth with Health. The products
+    now carry the same names as in the other tables.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: Consistent text
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:carry
+- id: l2-erreur
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Code
+      C1: Product
+      D1: Premium
+      A2: P-305
+      B2: C02
+      C2: Auto
+      D2: €1,000
+      A3: P-306
+      B3: C04
+      C3: Auto
+      D3: €1,500
+      A4: P-307
+      B4: C03
+      C4: Health
+      D4: €2,000
+    actif: D2
+    zone_nom: D2
+    formule: €1,000
+    note: The Premium column is text, with the € sign
+  - a: mot:error
+    faux: true
+    valeurs:
+      A1: Policy
+      B1: Code
+      C1: Product
+      D1: Premium
+      A2: P-305
+      B2: C02
+      C2: Auto
+      D2: Error
+      A3: P-306
+      B3: C04
+      C3: Auto
+      D3: Error
+      A4: P-307
+      B4: C03
+      C4: Health
+      D4: Error
+    remplissages:
+      D2: rouge
+      D3: rouge
+      D4: rouge
+    formule: Error
+    note: Whole Number type applied right away
+  - a: mot:replace
+    faux: false
+    valeurs:
+      A1: Policy
+      B1: Code
+      C1: Product
+      D1: Premium
+      A2: P-305
+      B2: C02
+      C2: Auto
+      D2: '1000'
+      A3: P-306
+      B3: C04
+      C3: Auto
+      D3: '1500'
+      A4: P-307
+      B4: C03
+      C4: Health
+      D4: '2000'
+    remplissages: {}
+    formule: '1000'
+    note: Replace "€" with nothing, then "," with nothing
+  - a: mot:sum
+    remplissages:
+      D2: vert
+      D3: vert
+      D4: vert
+    calcul: 1,000 + 1,500 + 2,000 = €4,500
+    resultat: The type last, once the text is clean
+  voix: Now here is the common mistake. The premium is text, with the euro sign and a thousands comma. If you apply the whole
+    number type right away, every cell shows Error. Power Query cannot read the euro sign inside a number. The fix is to clean
+    the text first. You replace the euro sign with nothing, then the comma with nothing. Only then do you apply the whole
+    number type, and the sum gives four thousand five hundred euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: Changing the type too early
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: mot:replace
+    bulle: Error!
+    a_bulle: mot:error
+- id: l2-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: One piece of information, one type, one row per record
+  points:
+  - texte: Split Column by delimiter
+    a: mot:split
+  - texte: Remove blank rows, then duplicates
+    a: mot:duplicates
+  - texte: Replace values and make the case consistent
+    a: mot:replace
+  - texte: Clean the text before changing the type
+    a: mot:before
+  voix: Let's sum up this lesson. You cut a mixed column with Split Column. You remove blank rows, then duplicates. You make
+    the text consistent with the format tools and Replace Values. And you always clean the text before changing the type of
+    a column.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre
