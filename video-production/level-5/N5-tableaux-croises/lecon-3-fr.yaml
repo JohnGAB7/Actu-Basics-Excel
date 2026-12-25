@@ -1,0 +1,325 @@
+# Excel Niveau 5 — leçon 3 : les champs calculés (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+langue: fr
+nom_fichier: actu-basics-n5-lecon-3-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+sequences:
+- id: l3-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Un nouveau champ, calculé à partir des sommes des autres champs
+  points:
+  - {texte: "Analyse du tableau croisé > Champs, éléments et jeux > Champ calculé", a: "mot:analyse"}
+  - {texte: "Une formule sur les noms des champs : = Sinistres / Prime", a: "mot:noms"}
+  - {texte: "Excel l'applique aux sommes de chaque groupe, puis au total", a: "mot:sommes"}
+  voix: Voici d'abord la définition. Un champ calculé est un nouveau champ du tableau croisé dynamique, défini par une
+    formule. On le crée dans l'onglet Analyse du tableau croisé dynamique, avec le bouton Champs, éléments et jeux, puis
+    Champ calculé. La formule utilise les noms des champs, et non des cellules. Excel l'applique aux sommes de chaque
+    groupe, puis au total général.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l3-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: On additionne d'abord chaque pile, on divise ensuite
+  points:
+  - {texte: "Sinistres de la pile, divisés par les primes de la pile", a: "mot:divisés"}
+  - {texte: "C'est le ratio sinistres sur primes, suivi par tout assureur", a: "mot:assureur"}
+  voix: En clair, Excel additionne d'abord chaque pile, puis il fait le calcul. Pour un ratio, ce sont les sinistres de
+    la pile, divisés par les primes de la pile. C'est le ratio sinistres sur primes, que suit tout assureur.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l3-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &ps
+      A3: Région
+      B3: Prime
+      C3: Sinistres
+      A4: Est
+      B4: 1 700 €
+      C4: 800 €
+      A5: Nord
+      B5: 5 300 €
+      C5: 1 700 €
+      A6: Sud
+      B6: 3 900 €
+      C6: 1 000 €
+      A7: Total général
+      B7: 10 900 €
+      C7: 3 500 €
+    actif: A3
+    zone_nom: A3
+    formule: ''
+    note: "Valeurs : Somme de Prime et Somme de Sinistres"
+  - a: "mot:nomme"
+    note: "Champ calculé · Nom : Ratio · Formule : = Sinistres / Prime"
+  - a: "mot:nord"
+    valeurs: &ratio
+      <<: *ps
+      D3: Ratio
+      D4: 47,1 %
+      D5: 32,1 %
+      D6: 25,6 %
+      D7: 32,1 %
+    remplissages: {B5: jaune, C5: jaune, D5: vert}
+    calcul: "Nord : 1 700 ÷ 5 300 = 0,321 = 32,1 %"
+  - a: "mot:l'est"
+    remplissages: {B4: jaune, C4: jaune, D4: rouge}
+    calcul: "Est : 800 ÷ 1 700 = 0,471 = 47,1 %"
+  - a: "mot:total"
+    remplissages: {B7: jaune, C7: jaune, D7: vert}
+    calcul: "Total : 3 500 ÷ 10 900 = 0,321 = 32,1 %"
+    resultat: L'Est perd 47 centimes de sinistres par euro de prime
+  voix: Voici un premier exemple. Le tableau croisé montre déjà la somme des primes et la somme des sinistres par
+    région. On crée un champ calculé, on le nomme Ratio, et on écrit la formule égale Sinistres divisé par Prime. Pour
+    le Nord, Excel divise mille sept cents par cinq mille trois cents, soit trente-deux virgule un pour cent. Pour
+    l'Est, huit cents divisé par mille sept cents donne quarante-sept virgule un pour cent, le ratio le plus élevé. Le
+    total général fait trois mille cinq cents divisé par dix mille neuf cents, soit encore trente-deux virgule un pour
+    cent.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Le ratio sinistres sur primes
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:total"
+- id: l3-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs: *ratio
+    actif: D4
+    zone_nom: D4
+    formule: ''
+    note: "D'où vient le 47,1 % de l'Est ?"
+  - a: "mot:contrats"
+    valeurs:
+      A3: Contrat
+      B3: Prime
+      C3: Sinistres
+      A4: P-204
+      B4: 1 000 €
+      C4: 600 €
+      A5: P-207
+      B5: 700 €
+      C5: 200 €
+      A6: Est
+      B6: 1 700 €
+      C6: 800 €
+    remplissages: {A6: jaune, B6: jaune, C6: jaune}
+    note: Les deux contrats de l'Est, puis leurs sommes
+  - a: "mot:additionne"
+    calcul: "1 000 + 700 = 1 700 € · 600 + 200 = 800 €"
+  - a: "mot:ensuite"
+    valeurs:
+      A3: Contrat
+      B3: Prime
+      C3: Sinistres
+      D3: Ratio
+      A4: P-204
+      B4: 1 000 €
+      C4: 600 €
+      A5: P-207
+      B5: 700 €
+      C5: 200 €
+      A6: Est
+      B6: 1 700 €
+      C6: 800 €
+      D6: 47,1 %
+    remplissages: {D6: vert}
+    calcul: "800 ÷ 1 700 = 47,1 %"
+    resultat: D'abord les sommes, ensuite la division
+  voix: Passons au deuxième exemple, pour voir le calcul en détail. Prenons les deux contrats de l'Est. Le premier a
+    mille euros de prime et six cents euros de sinistres, le second sept cents et deux cents. Le tableau croisé
+    additionne d'abord, mille plus sept cents égale mille sept cents, et six cents plus deux cents égale huit cents.
+    Il divise ensuite huit cents par mille sept cents, ce qui donne quarante-sept virgule un pour cent.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Le calcul pas à pas
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:ensuite"
+- id: l3-exemple-3
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A3: Région
+      B3: Prime
+      A4: Est
+      B4: 1 700 €
+      A5: Nord
+      B5: 5 300 €
+      A6: Sud
+      B6: 3 900 €
+      A7: Total général
+      B7: 10 900 €
+    actif: C3
+    zone_nom: C3
+    formule: ''
+    note: "La commission vaut 10 % de la prime"
+  - a: "mot:écrit"
+    note: "Champ calculé · Nom : Commission · Formule : = Prime * 0,1"
+  - a: "mot:nord"
+    valeurs: &com
+      A3: Région
+      B3: Prime
+      C3: Commission
+      A4: Est
+      B4: 1 700 €
+      C4: 170 €
+      A5: Nord
+      B5: 5 300 €
+      C5: 530 €
+      A6: Sud
+      B6: 3 900 €
+      C6: 390 €
+      A7: Total général
+      B7: 10 900 €
+      C7: 1 090 €
+    remplissages: {C5: vert}
+    calcul: "Nord : 5 300 × 0,1 = 530 €"
+  - a: "mot:total"
+    remplissages: {C4: vert, C5: vert, C6: vert, C7: vert}
+    calcul: "170 + 530 + 390 = 1 090 € = 10 900 × 0,1"
+    resultat: Le champ calculé suit chaque groupe
+  voix: Voici le troisième exemple. Le conseiller touche une commission de dix pour cent de la prime. On écrit un champ
+    calculé nommé Commission, égal à Prime fois zéro virgule un. Pour le Nord, cinq mille trois cents fois zéro virgule
+    un donne cinq cent trente euros. Le total général fait mille quatre-vingt-dix euros, c'est-à-dire dix pour cent du
+    total des primes.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Une commission de 10 %
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:total"
+- id: l3-erreur
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A3: Contrat
+      B3: Prime
+      C3: Sinistres
+      D3: Ratio ligne
+      A4: P-204
+      B4: 1 000 €
+      C4: 600 €
+      D4: 60,0 %
+      A5: P-207
+      B5: 700 €
+      C5: 200 €
+      D5: 28,6 %
+      A6: Est
+      D6: 44,3 %
+    actif: D6
+    zone_nom: D6
+    formule: ''
+    remplissages: {D6: rouge}
+    note: "Un ratio par ligne, puis leur Moyenne"
+  - a: "mot:moyenne"
+    faux: true
+    calcul: "(60,0 + 28,6) ÷ 2 = 44,3 %"
+  - a: "mot:pèse"
+    faux: false
+    valeurs:
+      A3: Contrat
+      B3: Prime
+      C3: Sinistres
+      D3: Ratio
+      A4: P-204
+      B4: 1 000 €
+      C4: 600 €
+      A5: P-207
+      B5: 700 €
+      C5: 200 €
+      A6: Est
+      B6: 1 700 €
+      C6: 800 €
+      D6: 47,1 %
+    remplissages: {D6: vert}
+    calcul: "800 ÷ 1 700 = 47,1 %"
+    resultat: Le champ calculé donne le bon ratio, 47,1 %
+  voix: Voici maintenant l'erreur fréquente. On calcule un ratio sur chaque ligne du tableau source, puis on demande sa
+    moyenne au tableau croisé. Pour l'Est, la moyenne de soixante et de vingt-huit virgule six donne quarante-quatre
+    virgule trois pour cent. C'est faux, car un petit contrat pèse alors autant qu'un gros. Le champ calculé divise les
+    sommes, et donne le bon ratio, quarante-sept virgule un pour cent.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: La moyenne des ratios
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:pèse"
+    bulle: Pas la moyenne !
+    a_bulle: "mot:moyenne"
+- id: l3-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Un champ calculé divise des sommes, jamais des lignes une à une
+  points:
+  - {texte: "Analyse > Champs, éléments et jeux > Champ calculé", a: "mot:champ"}
+  - {texte: "La formule utilise les noms des champs", a: "mot:noms"}
+  - {texte: "Un ratio se calcule sur les sommes, jamais par moyenne de ratios", a: "mot:jamais"}
+  voix: Retenons l'essentiel de cette leçon. Un champ calculé se crée dans l'onglet Analyse, avec Champs, éléments et
+    jeux. Sa formule utilise les noms des champs. Excel additionne d'abord chaque groupe, puis il applique la formule.
+    C'est pourquoi un ratio se calcule sur les sommes, et jamais par la moyenne des ratios de chaque ligne.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

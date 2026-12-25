@@ -1,0 +1,120 @@
+# Excel Level 5 "PivotTables" — chapitres (EN), generated from the FR timeline then translated.
+# Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n5-chapters-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes: {}
+sequences:
+- id: ch-01
+  type: chapitre
+  numero: 1
+  etapes: &id001
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPTER 1 OF 6
+  titre: Create a PivotTable
+  detail: Summarize a table in a few clicks
+  voix: Let's begin with the first chapter, the PivotTable. It summarizes a whole table in a few clicks, without a single
+    formula.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+- id: ch-02
+  type: chapitre
+  numero: 2
+  etapes: *id001
+  surtitre: CHAPTER 2 OF 6
+  titre: Group and show values differently
+  detail: Months, bands and percentages
+  voix: You can create a PivotTable. The second chapter is about grouping dates by month and showing the share of each group.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: ch-03
+  type: chapitre
+  numero: 3
+  etapes: *id001
+  surtitre: CHAPTER 3 OF 6
+  titre: Calculated fields
+  detail: A ratio computed on the right sums
+  voix: You can now group values. The third chapter covers calculated fields, to get a correct ratio such as claims over premium.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+- id: ch-04
+  type: chapitre
+  numero: 4
+  etapes: *id001
+  surtitre: CHAPTER 4 OF 6
+  titre: Slicers and timelines
+  detail: Filter in one click
+  voix: The calculations are in place. The fourth chapter covers slicers and timelines, which filter the table in a single
+    click.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-determine
+- id: ch-05
+  type: chapitre
+  numero: 5
+  etapes: *id001
+  surtitre: CHAPTER 5 OF 6
+  titre: The PivotChart
+  detail: The table and its chart together
+  voix: You can now filter. The fifth chapter is the PivotChart, which follows its table with every filter and every sort.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-neutre
+- id: ch-06
+  type: chapitre
+  numero: 6
+  etapes: *id001
+  surtitre: CHAPTER 6 OF 6
+  titre: Refresh and read the table
+  detail: Figures that are always up to date
+  voix: Here is the last chapter before the exercises. You will refresh the PivotTable and read its values with a formula
+    that never picks the wrong cell.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-livre

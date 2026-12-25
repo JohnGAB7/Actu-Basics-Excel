@@ -1,0 +1,195 @@
+# Excel Niveau 5 — leçon 5 : le graphique croisé dynamique (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+langue: fr
+nom_fichier: actu-basics-n5-lecon-5-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  graphique: GRAPHIQUE — tracé par Actu-Basics, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+sequences:
+- id: l5-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Un graphique branché sur un tableau croisé dynamique
+  points:
+  - {texte: "Analyse du tableau croisé > Graphique croisé dynamique", a: "mot:l'onglet"}
+  - {texte: "Il montre les groupes du tableau, sans le Total général", a: "mot:groupes"}
+  - {texte: "Un filtre, un segment ou un tri change le tableau et le graphique ensemble", a: "mot:ensemble"}
+  voix: Voici d'abord la définition. Un graphique croisé dynamique est un graphique relié à un tableau croisé
+    dynamique. On le crée dans l'onglet Analyse du tableau croisé dynamique, avec le bouton Graphique croisé dynamique.
+    Il montre les groupes du tableau, sans le total général. Et tout filtre, tout segment ou tout tri appliqué au tableau
+    change le graphique en même temps, car les deux restent ensemble.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l5-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Le tableau et son image bougent ensemble
+  points:
+  - {texte: "Le tableau donne les nombres, le graphique les fait voir", a: "mot:voir"}
+  - {texte: "Un clic sur un segment, et les deux changent", a: "mot:changent"}
+  voix: En clair, le tableau donne les nombres, et le graphique les fait voir. Un clic sur un segment, et les deux
+    changent en même temps.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l5-exemple-1
+  type: graphique
+  genre: colonnes
+  categories: [Est, Nord, Sud]
+  valeurs: [1700, 5300, 3900]
+  unite: €
+  axe_max: 6000
+  pas: 1000
+  titre_graphique: Somme de Prime par région (€)
+  trace_a: "mot:colonnes"
+  duree_trace: 1.5
+  surligne: [{index: 1, a: "mot:nord"}]
+  notes:
+  - {texte: "Même ordre que le tableau : Est, Nord, Sud", a: "mot:ordre"}
+  - {texte: "1 700 + 5 300 + 3 900 = 10 900 €", a: "mot:total"}
+  resultat: {texte: "Le Nord domine avec 5 300 €", a: "mot:domine"}
+  voix: Voici un premier exemple. On clique dans le tableau des primes par région, puis sur Graphique croisé
+    dynamique, et on choisit des colonnes, comme au Niveau 3 pour comparer des catégories. Les barres suivent le même
+    ordre que le tableau, Est, Nord et Sud. Le Nord domine nettement. Les trois colonnes font ensemble dix mille neuf
+    cents euros, mais le total général n'a pas de colonne.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Créer le graphique croisé
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:domine"
+- id: l5-exemple-2
+  type: graphique
+  genre: colonnes
+  categories: [Est, Nord, Sud]
+  valeurs: [1000, 2500, 1500]
+  unite: €
+  axe_max: 6000
+  pas: 1000
+  titre_graphique: Somme de Prime par région, segment Auto (€)
+  trace_a: "mot:redessine"
+  duree_trace: 1.5
+  surligne: [{index: 1, a: "mot:nord"}]
+  notes:
+  - {texte: "Segment Produit : Auto seulement", a: "mot:auto#2"}
+  - {texte: "1 000 + 2 500 + 1 500 = 5 000 €", a: "mot:cinq#2"}
+  resultat: {texte: "Le segment filtre le tableau et le graphique", a: "mot:filtre"}
+  voix: Passons au deuxième exemple. On ajoute le segment Produit de la leçon précédente, et on clique sur Auto. Le
+    tableau ne garde que les contrats Auto, et le graphique se redessine aussitôt. Le Nord reste en tête, avec deux mille
+    cinq cents euros. Les trois colonnes font cinq mille euros. Un seul clic filtre donc le tableau et le graphique.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Le segment pilote le graphique
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:filtre"
+- id: l5-exemple-3
+  type: graphique
+  genre: colonnes
+  categories: [Nord, Sud, Est]
+  valeurs: [5300, 3900, 1700]
+  unite: €
+  axe_max: 6000
+  pas: 1000
+  titre_graphique: Somme de Prime par région, triée (€)
+  trace_a: "mot:trier"
+  duree_trace: 1.5
+  surligne: [{index: 0, a: "mot:premier"}]
+  notes:
+  - {texte: "Clic droit sur une prime > Trier du plus grand au plus petit", a: "mot:droit"}
+  - {texte: "5 300 > 3 900 > 1 700", a: "mot:escalier"}
+  resultat: {texte: "Trié, le graphique se lit d'un coup d'œil", a: "mot:d'œil"}
+  voix: Voici le troisième exemple. Par défaut, les régions sont rangées par ordre alphabétique. On fait un clic droit
+    sur une prime du tableau, puis Trier du plus grand au plus petit. Le tableau et le graphique se trient ensemble. Le
+    Nord passe en premier, puis le Sud, puis l'Est. Les colonnes descendent comme un escalier, et le classement se lit
+    d'un coup d'œil.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Trier pour classer
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:d'œil"
+- id: l5-erreur
+  type: graphique
+  genre: colonnes
+  categories: [Est, Nord, Sud, Total général]
+  valeurs: [1700, 5300, 3900, 10900]
+  unite: €
+  axe_max: 12000
+  pas: 2000
+  titre_graphique: Graphique ordinaire sur la plage A3:B7 (€)
+  trace_a: 0.4
+  duree_trace: 1.5
+  faux_a: "mot:écrase"
+  surligne: [{index: 3, a: "mot:écrase"}]
+  notes:
+  - {texte: "La ligne Total général est devenue une colonne", a: "mot:ligne"}
+  - {texte: "Graphique croisé dynamique : jamais de Total général", a: "mot:croisé#3"}
+  resultat: {texte: "On trace le graphique croisé, pas un graphique ordinaire", a: "mot:trace"}
+  voix: Voici maintenant l'erreur fréquente. On sélectionne le tableau croisé à la souris, total compris, et on insère
+    un graphique ordinaire. La ligne du total général devient une colonne, qui écrase les trois régions. La correction
+    consiste à utiliser le bouton Graphique croisé dynamique. Le graphique croisé ne montre jamais le total général. On
+    trace donc toujours le graphique croisé, et pas un graphique ordinaire.
+  apres: 1.8
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Le Total général dans le graphique
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:correction"
+    bulle: Pas le total !
+    a_bulle: "mot:écrase"
+- id: l5-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Le graphique croisé suit son tableau, filtres et tris compris
+  points:
+  - {texte: "Analyse > Graphique croisé dynamique, sans le Total général", a: "mot:graphique"}
+  - {texte: "Un segment filtre le tableau et le graphique ensemble", a: "mot:segment"}
+  - {texte: "Trier du plus grand au plus petit pour classer", a: "mot:trie"}
+  voix: Retenons l'essentiel de cette leçon. On crée le graphique croisé dynamique dans l'onglet Analyse, et il ne
+    montre jamais le total général. Un segment filtre le tableau et le graphique ensemble. Et pour classer les groupes,
+    on trie du plus grand au plus petit.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

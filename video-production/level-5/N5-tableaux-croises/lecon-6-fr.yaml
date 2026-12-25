@@ -1,0 +1,313 @@
+# Excel Niveau 5 — leçon 6 : actualiser et lire un tableau croisé (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+langue: fr
+nom_fichier: actu-basics-n5-lecon-6-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+sequences:
+- id: l6-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Un tableau croisé ne se recalcule pas tout seul, on l'actualise
+  points:
+  - {texte: "Analyse du tableau croisé > Actualiser, ou Alt + F5", a: "mot:actualiser"}
+  - {texte: "Actualiser tout, ou Ctrl + Alt + F5, pour tous les tableaux du classeur", a: "mot:tout#2"}
+  - {texte: "LIREDONNEESTABCROISDYNAMIQUE lit une valeur du tableau par son nom", a: "mot:lit"}
+  voix: Voici d'abord la définition. Contrairement à une formule, un tableau croisé dynamique ne se recalcule pas tout
+    seul quand la source change. Il faut l'actualiser, avec le bouton Actualiser de l'onglet Analyse, ou avec Alt et F5.
+    Le bouton Actualiser tout met à jour tous les tableaux du classeur. Enfin, la fonction LIREDONNEESTABCROISDYNAMIQUE
+    lit une valeur du tableau croisé, en la désignant par les noms des champs, et non par une cellule.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l6-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Une photo des données, qu'on reprend quand elles changent
+  points:
+  - {texte: "Le tableau croisé est une photo de la source", a: "mot:photo"}
+  - {texte: "Actualiser, c'est reprendre la photo", a: "mot:reprendre"}
+  voix: En clair, le tableau croisé est une photo de la source, prise au moment de sa création. Actualiser, c'est
+    reprendre la photo après un changement.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l6-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 11
+  largeur_cellule: 200
+  hauteur_cellule: 46
+  etats:
+  - valeurs: &src
+      A1: Contrat
+      B1: Région
+      C1: Produit
+      D1: Prime
+      A2: P-201
+      B2: Nord
+      C2: Auto
+      D2: 1 200 €
+      A3: P-202
+      B3: Sud
+      C3: Santé
+      D3: 2 400 €
+      A4: P-203
+      B4: Nord
+      C4: Habitation
+      D4: 800 €
+      A5: P-204
+      B5: Est
+      C5: Auto
+      D5: 1 000 €
+      A6: P-205
+      B6: Sud
+      C6: Auto
+      D6: 1 500 €
+      A7: P-206
+      B7: Nord
+      C7: Santé
+      D7: 2 000 €
+      A8: P-207
+      B8: Est
+      C8: Habitation
+      D8: 700 €
+      A9: P-208
+      B9: Nord
+      C9: Auto
+      D9: 1 300 €
+    tableau: {plage: "A1:D9", nom: Contrats}
+    actif: A10
+    zone_nom: A10
+    formule: ''
+    note: "Un nouveau contrat arrive · P-209, Sud, Santé, 1 000 €"
+  - a: "mot:ligne"
+    valeurs: &src9
+      <<: *src
+      A10: P-209
+      B10: Sud
+      C10: Santé
+      D10: 1 000 €
+    tableau: {plage: "A1:D10", nom: Contrats}
+    remplissages: {A10: vert, B10: vert, C10: vert, D10: vert}
+    note: Le tableau structuré s'agrandit tout seul
+  - a: "mot:inchangé"
+    tableau: null
+    remplissages: null
+    actif: B6
+    zone_nom: B6
+    valeurs: &avant
+      A3: Région
+      B3: Somme de Prime
+      A4: Est
+      B4: 1 700 €
+      A5: Nord
+      B5: 5 300 €
+      A6: Sud
+      B6: 3 900 €
+      A7: Total général
+      B7: 10 900 €
+    remplissages: {B6: rouge, B7: rouge}
+    note: Le tableau croisé n'a pas encore vu le nouveau contrat
+  - a: "mot:alt"
+    valeurs: &apres
+      A3: Région
+      B3: Somme de Prime
+      A4: Est
+      B4: 1 700 €
+      A5: Nord
+      B5: 5 300 €
+      A6: Sud
+      B6: 4 900 €
+      A7: Total général
+      B7: 11 900 €
+    remplissages: {B6: vert, B7: vert}
+    calcul: "Sud : 3 900 + 1 000 = 4 900 € · total : 11 900 €"
+    resultat: Actualisé, le tableau voit le nouveau contrat
+  voix: Voici un premier exemple. Un nouveau contrat arrive au Sud, une Santé à mille euros. On le saisit sur la ligne
+    sous le tableau Contrats, qui s'agrandit tout seul. Pourtant, le tableau croisé reste inchangé, le Sud affiche
+    toujours trois mille neuf cents euros. On clique dans le tableau croisé, et on appuie sur Alt et F5. Le Sud passe à
+    quatre mille neuf cents euros, et le total à onze mille neuf cents.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Actualiser après un ajout
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:alt"
+- id: l6-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs: *apres
+    actif: D4
+    zone_nom: D4
+    formule: ''
+    note: "En D4, la prime du Nord, liée au tableau croisé"
+  - a: "mot:égal"
+    remplissages: {B5: jaune}
+    note: On tape = puis on clique sur B5
+  - a: "mot:écrit"
+    formule: =LIREDONNEESTABCROISDYNAMIQUE("Prime";$A$3;"Région";"Nord")
+    taper: true
+    hl: formule
+  - a: "mot:affiche"
+    taper: false
+    hl: null
+    valeurs: {<<: *apres, D3: Prime du Nord, D4: 5 300 €}
+    remplissages: {B5: vert, D4: vert}
+    resultat: La formule vise le Nord, pas la cellule B5
+  voix: Passons au deuxième exemple. En D4, on veut la prime du Nord, reliée au tableau croisé. On tape le signe égal,
+    puis on clique sur la cellule du Nord. Excel n'écrit pas B5. Il écrit à la place
+    =LIREDONNEESTABCROISDYNAMIQUE("Prime";$A$3;"Région";"Nord"). La cellule affiche cinq mille trois cents euros. Si le
+    tableau change de forme, la formule retrouve toujours le Nord.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Lire une valeur par son nom
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:retrouve"
+- id: l6-exemple-3
+  type: schema
+  colonnes: 4
+  lignes: 9
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs: {<<: *apres, D3: Prime du Nord, D4: 5 300 €}
+    actif: D4
+    zone_nom: D4
+    formule: =LIREDONNEESTABCROISDYNAMIQUE("Prime";$A$3;"Région";"Nord")
+    note: On ajoute le Produit en colonnes, le Nord change de place
+  - a: "mot:déplace"
+    valeurs:
+      A3: Région
+      B3: Auto
+      C3: Habitation
+      D3: Santé
+      A4: Est
+      B4: 1 000 €
+      C4: 700 €
+      A5: Nord
+      B5: 2 500 €
+      C5: 800 €
+      D5: 2 000 €
+      A6: Sud
+      B6: 1 500 €
+      D6: 3 400 €
+      A7: Total général
+      B7: 5 000 €
+      C7: 1 500 €
+      D7: 5 400 €
+      A9: Prime du Nord
+      B9: 5 300 €
+    actif: B9
+    zone_nom: B9
+    remplissages: {A5: jaune, B5: jaune, C5: jaune, D5: jaune}
+    note: La formule a été déplacée en B9, hors du tableau
+  - a: "mot:somme"
+    remplissages: {B5: jaune, C5: jaune, D5: jaune, B9: vert}
+    calcul: "2 500 + 800 + 2 000 = 5 300 €"
+    resultat: Toujours 5 300 €, quelle que soit la forme du tableau
+  voix: Voici le troisième exemple. On ajoute le produit dans la zone des colonnes. Le tableau s'élargit, et on déplace
+    la formule en B9, hors du tableau. Une référence B5 viserait maintenant la case Nord et Auto. La formule, elle,
+    renvoie toujours la prime du Nord, la somme de deux mille cinq cents, huit cents et deux mille, soit cinq mille
+    trois cents euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Une formule qui survit au changement
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:toujours"
+- id: l6-erreur
+  type: schema
+  colonnes: 4
+  lignes: 11
+  largeur_cellule: 200
+  hauteur_cellule: 46
+  etats:
+  - valeurs: *src9
+    actif: A10
+    zone_nom: A10
+    formule: ''
+    remplissages: {A10: rouge, B10: rouge, C10: rouge, D10: rouge}
+    note: "Source du tableau croisé : la plage fixe $A$1:$D$9"
+  - a: "mot:actualise"
+    faux: true
+    calcul: "Le total reste à 10 900 € : la ligne 10 est hors de la plage"
+  - a: "mot:convertit"
+    faux: false
+    tableau: {plage: "A1:D10", nom: Contrats}
+    remplissages: {A10: vert, B10: vert, C10: vert, D10: vert}
+    calcul: "Source : Contrats · Actualiser · total 11 900 €"
+    resultat: Un tableau structuré comme source, et rien n'est oublié
+  voix: Voici maintenant l'erreur fréquente. Le tableau croisé a été créé sur une plage fixe, de A1 à D9, et non sur un
+    tableau structuré. On ajoute le contrat en ligne dix, puis on actualise. Le total reste à dix mille neuf cents
+    euros, car la ligne dix est hors de la plage. La correction vient du Niveau 3. On convertit la plage en tableau
+    structuré avec Ctrl et T, puis on choisit ce tableau comme source, avec Changer la source de données. Après
+    actualisation, le total passe à onze mille neuf cents euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Une source qui ne grandit pas
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:convertit"
+    bulle: Ligne oubliée !
+    a_bulle: "mot:actualise"
+- id: l6-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Une source en tableau structuré, et on actualise après chaque changement
+  points:
+  - {texte: "Alt + F5 actualise, Ctrl + Alt + F5 actualise tout", a: "mot:alt"}
+  - {texte: "La source est un tableau structuré, qui grandit tout seul", a: "mot:grandit"}
+  - {texte: "LIREDONNEESTABCROISDYNAMIQUE vise un groupe par son nom", a: "mot:nom"}
+  voix: Retenons l'essentiel de cette leçon. Un tableau croisé ne se recalcule pas tout seul. On l'actualise avec Alt
+    et F5, ou on actualise tout avec Ctrl, Alt et F5. Sa source doit être un tableau structuré, qui grandit tout seul. Et
+    LIREDONNEESTABCROISDYNAMIQUE vise une valeur par le nom de son groupe, et non par sa cellule.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

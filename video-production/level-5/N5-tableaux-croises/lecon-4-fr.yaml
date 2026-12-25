@@ -1,0 +1,293 @@
+# Excel Niveau 5 — leçon 4 : segments et chronologies (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Le segment est dessiné en colonne D (boutons), la chronologie en note (schéma, pas une capture d'Excel).
+langue: fr
+nom_fichier: actu-basics-n5-lecon-4-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+sequences:
+- id: l4-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Des boutons qui filtrent le tableau croisé en un clic
+  points:
+  - {texte: "Un segment affiche un bouton par valeur d'un champ, par exemple le produit", a: "mot:bouton"}
+  - {texte: "Une chronologie filtre un champ de dates, par mois ou par trimestre", a: "mot:chronologie"}
+  - {texte: "Analyse du tableau croisé > Insérer un segment, Insérer une chronologie", a: "mot:insérer"}
+  - {texte: "Le filtre en cours reste visible, contrairement à un filtre caché", a: "mot:visible"}
+  voix: Voici d'abord la définition. Un segment est un panneau de boutons, un bouton par valeur d'un champ, par exemple
+    un bouton par produit. Un clic sur un bouton filtre le tableau croisé. Une chronologie fait la même chose pour un
+    champ de dates, avec une barre de mois ou de trimestres. On les ajoute dans l'onglet Analyse du tableau croisé
+    dynamique, avec Insérer un segment et Insérer une chronologie. Leur grand avantage, c'est que le filtre en cours
+    reste visible.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l4-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Une télécommande pour ton tableau
+  points:
+  - {texte: "Chaque bouton choisit les fiches à garder", a: "mot:garder"}
+  - {texte: "Les totaux se recalculent aussitôt", a: "mot:aussitôt"}
+  voix: En clair, un segment est une télécommande pour ton tableau. Chaque bouton choisit les fiches à garder, et les
+    totaux se recalculent aussitôt.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l4-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &tous
+      A3: Région
+      B3: Somme de Prime
+      A4: Est
+      B4: 1 700 €
+      A5: Nord
+      B5: 5 300 €
+      A6: Sud
+      B6: 3 900 €
+      A7: Total général
+      B7: 10 900 €
+      D2: Produit
+      D3: Auto
+      D4: Habitation
+      D5: Santé
+    remplissages: {D3: bleu, D4: bleu, D5: bleu}
+    actif: A3
+    zone_nom: A3
+    formule: ''
+    note: "Segment Produit · les trois boutons sont allumés"
+  - a: "mot:auto#2"
+    remplissages: {D3: bleu, D4: gris, D5: gris}
+    note: Un clic sur le bouton Auto
+  - a: "mot:nord"
+    valeurs: &auto
+      A3: Région
+      B3: Somme de Prime
+      A4: Est
+      B4: 1 000 €
+      A5: Nord
+      B5: 2 500 €
+      A6: Sud
+      B6: 1 500 €
+      A7: Total général
+      B7: 5 000 €
+      D2: Produit
+      D3: Auto
+      D4: Habitation
+      D5: Santé
+    remplissages: {D3: bleu, B5: vert, D4: gris, D5: gris}
+    calcul: "Nord, Auto : 1 200 + 1 300 = 2 500 €"
+  - a: "mot:total"
+    remplissages: {D3: bleu, B7: vert, D4: gris, D5: gris}
+    calcul: "1 000 + 2 500 + 1 500 = 5 000 €"
+    resultat: Les primes Auto par région, en un clic
+  voix: Voici un premier exemple. On insère un segment sur le champ Produit. Il affiche trois boutons, Auto, Habitation
+    et Santé, tous allumés. On clique sur Auto. Le tableau ne garde que les contrats Auto. Pour le Nord, il reste mille
+    deux cents plus mille trois cents, soit deux mille cinq cents euros. Le total passe à cinq mille euros, le total des
+    primes Auto.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Filtrer par produit
+    couleur: bleu
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:total"
+- id: l4-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs: *auto
+    remplissages: {D3: bleu, D4: gris, D5: gris}
+    actif: A3
+    zone_nom: A3
+    formule: ''
+    note: Le segment garde Auto
+  - a: "mot:ctrl"
+    remplissages: {D3: bleu, D5: bleu, D4: gris}
+    note: Ctrl + clic sur Santé, ou le bouton de sélection multiple
+  - a: "mot:sud"
+    valeurs:
+      A3: Région
+      B3: Somme de Prime
+      A4: Est
+      B4: 1 000 €
+      A5: Nord
+      B5: 4 500 €
+      A6: Sud
+      B6: 3 900 €
+      A7: Total général
+      B7: 9 400 €
+      D2: Produit
+      D3: Auto
+      D4: Habitation
+      D5: Santé
+    remplissages: {D3: bleu, D5: bleu, B6: vert, D4: gris}
+    calcul: "Sud : 1 500 + 2 400 = 3 900 €"
+  - a: "mot:neuf#2"
+    remplissages: {D3: bleu, D5: bleu, B7: vert, D4: gris}
+    calcul: "10 900 − 800 − 700 = 9 400 €"
+    resultat: Deux produits gardés, l'Habitation écartée
+  voix: Passons au deuxième exemple. On veut l'Auto et la Santé ensemble. On maintient la touche Ctrl, et on clique sur
+    Santé. Deux boutons sont allumés. Pour le Sud, on additionne mille cinq cents d'Auto et deux mille quatre cents de
+    Santé, soit trois mille neuf cents euros. Le total fait neuf mille quatre cents euros. Pour contrôler, on retire de
+    dix mille neuf cents les deux contrats Habitation, huit cents et sept cents.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Plusieurs boutons à la fois
+    couleur: bleu
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:contrôler"
+- id: l4-exemple-3
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &tous2
+      A3: Région
+      B3: Somme de Prime
+      A4: Est
+      B4: 1 700 €
+      A5: Nord
+      B5: 5 300 €
+      A6: Sud
+      B6: 3 900 €
+      A7: Total général
+      B7: 10 900 €
+      A1: janv
+      B1: févr
+      C1: mars
+    remplissages: {A1: bleu, B1: bleu, C1: bleu}
+    actif: A3
+    zone_nom: A3
+    formule: ''
+    note: "Chronologie sur la Date, en ligne 1"
+  - a: "mot:février#2"
+    remplissages: {A1: gris, B1: bleu, C1: gris}
+    note: "Chronologie · seul févr est sélectionné"
+  - a: "mot:contrats"
+    valeurs:
+      A3: Région
+      B3: Somme de Prime
+      A4: Est
+      B4: 1 000 €
+      A5: Nord
+      B5: 2 000 €
+      A6: Sud
+      B6: 1 500 €
+      A7: Total général
+      B7: 4 500 €
+      A1: janv
+      B1: févr
+      C1: mars
+    remplissages: {A1: gris, B1: bleu, C1: gris, B4: vert, B5: vert, B6: vert}
+    calcul: "Février : 1 000 + 1 500 + 2 000 = 4 500 €"
+    resultat: Le total de février, déjà vu à la leçon 2
+  voix: Voici le troisième exemple, avec une chronologie sur le champ Date. Elle affiche une barre avec janvier,
+    février et mars. On clique sur février. Il reste trois contrats, un par région, mille euros à l'Est, deux mille
+    au Nord et mille cinq cents au Sud. Le total fait quatre mille cinq cents euros, le même que le mois de février de la
+    leçon précédente.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Filtrer par mois avec une chronologie
+    couleur: bleu
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:précédente"
+- id: l4-erreur
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs: *auto
+    remplissages: {D3: bleu, B7: rouge, D4: gris, D5: gris}
+    actif: B7
+    zone_nom: B7
+    formule: '5000'
+    note: "Rapport envoyé : « Total des primes 5 000 € »"
+  - a: "mot:oublié"
+    faux: true
+    note: Le segment filtrait encore sur Auto
+  - a: "mot:effacer"
+    faux: false
+    valeurs: *tous
+    remplissages: {D3: bleu, D4: bleu, D5: bleu, B7: vert}
+    formule: '10900'
+    resultat: "Filtre effacé : 10 900 €"
+  voix: Voici maintenant l'erreur fréquente. On envoie un rapport qui annonce cinq mille euros de primes au total. Mais
+    on a oublié que le segment filtrait encore sur Auto. Avant de copier un total, on regarde les segments. Le bouton
+    Effacer le filtre, en haut à droite du segment, rallume tous les boutons, et le total revient à dix mille neuf
+    cents euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Un filtre oublié
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: "mot:effacer"
+    bulle: Filtre oublié !
+    a_bulle: "mot:oublié"
+- id: l4-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Un segment filtre en un clic, et montre ce qu'il filtre
+  points:
+  - {texte: "Insérer un segment pour un champ, une chronologie pour des dates", a: "mot:chronologie"}
+  - {texte: "Ctrl + clic pour garder plusieurs boutons", a: "mot:ctrl"}
+  - {texte: "Effacer le filtre avant de copier un total", a: "mot:effacer"}
+  voix: Retenons l'essentiel de cette leçon. On insère un segment pour filtrer un champ, et une chronologie pour filtrer
+    des dates. Avec la touche Ctrl, on garde plusieurs boutons. Et avant de copier un total, on vérifie les segments, puis
+    on clique sur Effacer le filtre si besoin.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

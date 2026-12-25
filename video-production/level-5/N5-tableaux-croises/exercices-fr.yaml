@@ -1,0 +1,766 @@
+# Excel Niveau 5 — exercices gradués, projet de niveau, résumé et clôture (FR).
+# DEC-058 : énoncé complet à l'écran d'abord (colonnes de réponse vides), puis la correction ne complète que la partie
+# manquante. Tous les nombres sont recalculés dans verifier.py. Données fictives (entreprise fictive Actu-Basics Assurance).
+# Un exercice par leçon, dans l'ordre 1 à 6 (vidéos fusionnées : leçon k + exercice k).
+langue: fr
+nom_fichier: actu-basics-n5-exercices-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  graphique: GRAPHIQUE — tracé par Actu-Basics, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+sequences:
+- id: ex-00-titre
+  type: chapitre
+  numero: 7
+  etapes: ['1', '2', '3', '4', '5', '6', EX]
+  surtitre: DERNIÈRE ÉTAPE
+  titre: Exercices et projet de niveau
+  detail: Six exercices du plus simple au type examen, puis un projet complet
+  duree_min: 4
+  fondu: 0
+  son: jingle
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+- id: ex-00-methode
+  type: carton
+  surtitre: MÉTHODE
+  texte: Lis l'énoncé, mets pause, cherche, puis compare
+  detail: Six exercices gradués, puis le projet du Niveau 5. Toutes les données sont fictives.
+  voix: Place maintenant aux exercices. Il y en a six, du plus simple au type examen, puis un projet qui répond à la
+    question du début. Ils utilisent les huit contrats des leçons. Pour chacun, lis l'énoncé, mets la vidéo en pause et
+    cherche avant de regarder la correction.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-neutre
+# ---------------------------------------------------------------- exercice 1 : créer un tableau croisé
+- id: ex-01-enonce
+  type: schema
+  colonnes: 3
+  lignes: 8
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &e1
+      A3: Produit
+      B3: Somme de Sinistres
+      A4: Auto
+      A5: Habitation
+      A6: Santé
+      A7: Total général
+    zone_nom: B4
+    formule: ''
+    note: "Quels champs dans quelles zones ? Quelles sommes ?"
+  voix: Commençons par le premier exercice. On veut la somme des sinistres par produit. Quel champ places-tu dans la zone
+    des lignes, et lequel dans la zone des valeurs ? Puis calcule les quatre montants de la colonne B. Mets la vidéo en
+    pause et cherche.
+  apres: 6
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 1
+    titre: Les sinistres par produit
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: "mot:pause"
+- id: ex-01-correction
+  type: schema
+  colonnes: 3
+  lignes: 8
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs: *e1
+    zone_nom: B4
+    formule: ''
+    note: "Lignes : Produit · Valeurs : Somme de Sinistres"
+  - a: "mot:l'auto"
+    valeurs: {<<: *e1, B4: 1 400 €}
+    remplissages: {B4: vert}
+    calcul: "Auto : 300 + 600 + 0 + 500 = 1 400 €"
+  - a: "mot:l'habitation"
+    valeurs: {<<: *e1, B4: 1 400 €, B5: 200 €, B6: 1 900 €}
+    remplissages: {B5: vert, B6: vert}
+    calcul: "Habitation : 0 + 200 = 200 € · Santé : 1 000 + 900 = 1 900 €"
+  - a: "mot:contrôle"
+    valeurs: {<<: *e1, B4: 1 400 €, B5: 200 €, B6: 1 900 €, B7: 3 500 €}
+    remplissages: {B7: vert}
+    calcul: "1 400 + 200 + 1 900 = 3 500 € = total des sinistres"
+    resultat: "La Santé coûte le plus, 1 900 €"
+  voix: Voici maintenant la correction. Le produit va dans la zone des lignes, et les sinistres dans la zone des valeurs.
+    Pour l'Auto, on additionne trois cents, six cents, zéro et cinq cents, soit mille quatre cents euros. L'Habitation
+    fait deux cents euros, et la Santé mille neuf cents. Le contrôle donne trois mille cinq cents euros, exactement le
+    total des sinistres.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCICE 1
+    titre: Correction · ce qu'on regroupe, ce qu'on additionne
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:contrôle"
+# ---------------------------------------------------------------- exercice 2 : regrouper par mois, % du total
+- id: ex-02-enonce
+  type: schema
+  colonnes: 3
+  lignes: 8
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &e2
+      A3: Date
+      B3: Nombre de Contrat
+      C3: Prime, % du total
+      A4: janv
+      A5: févr
+      A6: mars
+      A7: Total général
+    zone_nom: B4
+    formule: ''
+    note: "Dates groupées par mois · complète les colonnes B et C"
+  voix: Passons au deuxième exercice. Les dates sont groupées par mois. Combien de contrats compte chaque mois ? Et
+    quelle part du total des primes représente chaque mois, en pourcentage avec une décimale ? Mets la vidéo en pause et
+    cherche.
+  apres: 6
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 2
+    titre: Grouper par mois et afficher en %
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: "mot:pause"
+- id: ex-02-correction
+  type: schema
+  colonnes: 3
+  lignes: 8
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs: *e2
+    zone_nom: B4
+    formule: ''
+  - a: "mot:compte"
+    valeurs: &e2b {<<: *e2, B4: '3', B5: '3', B6: '2', B7: '8'}
+    remplissages: {B4: vert, B5: vert, B6: vert, B7: vert}
+    calcul: "3 + 3 + 2 = 8 contrats"
+  - a: "mot:janvier#2"
+    valeurs: {<<: *e2b, C4: '40,4 %'}
+    remplissages: {C4: vert}
+    calcul: "Janvier : 4 400 ÷ 10 900 = 0,404 = 40,4 %"
+  - a: "mot:février#2"
+    valeurs: {<<: *e2b, C4: '40,4 %', C5: '41,3 %', C6: '18,3 %', C7: '100,0 %'}
+    remplissages: {C5: vert, C6: vert, C7: vert}
+    calcul: "4 500 ÷ 10 900 = 41,3 % · 2 000 ÷ 10 900 = 18,3 % · total 100,0 %"
+    resultat: Février pèse le plus, 41,3 %
+  voix: Voici maintenant la correction. On compte trois contrats en janvier, trois en février et deux en mars, soit huit
+    au total. Pour les pourcentages, janvier fait quatre mille quatre cents divisé par dix mille neuf cents, soit
+    quarante virgule quatre pour cent. Février fait quarante et un virgule trois pour cent, et mars dix-huit virgule
+    trois. Les trois parts font bien cent pour cent.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCICE 2
+    titre: Correction · grouper puis afficher
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:parts"
+# ---------------------------------------------------------------- exercice 3 : champ calculé
+- id: ex-03-enonce
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &e3
+      A3: Produit
+      B3: Prime
+      C3: Sinistres
+      D3: Ratio
+      A4: Auto
+      B4: 5 000 €
+      C4: 1 400 €
+      A5: Habitation
+      B5: 1 500 €
+      C5: 200 €
+      A6: Santé
+      B6: 4 400 €
+      C6: 1 900 €
+      A7: Total général
+      B7: 10 900 €
+      C7: 3 500 €
+    zone_nom: D4
+    formule: ''
+    note: "Champ calculé Ratio = Sinistres / Prime · complète la colonne D"
+  voix: Voici le troisième exercice. Le tableau croisé donne les primes et les sinistres par produit. On ajoute le champ
+    calculé Ratio, égal à Sinistres divisé par Prime. Calcule les quatre ratios, avec une décimale. Quel produit a le
+    ratio le plus élevé ? Mets la vidéo en pause et cherche.
+  apres: 6
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 3
+    titre: Le ratio par produit
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: "mot:pause"
+- id: ex-03-correction
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs: *e3
+    zone_nom: D4
+    formule: ''
+  - a: "mot:l'auto"
+    valeurs: {<<: *e3, D4: '28,0 %'}
+    remplissages: {D4: vert}
+    calcul: "Auto : 1 400 ÷ 5 000 = 0,280 = 28,0 %"
+  - a: "mot:l'habitation"
+    valeurs: {<<: *e3, D4: '28,0 %', D5: '13,3 %', D6: '43,2 %'}
+    remplissages: {D5: vert, D6: rouge}
+    calcul: "200 ÷ 1 500 = 13,3 % · 1 900 ÷ 4 400 = 43,2 %"
+  - a: "mot:total"
+    valeurs: {<<: *e3, D4: '28,0 %', D5: '13,3 %', D6: '43,2 %', D7: '32,1 %'}
+    remplissages: {D6: rouge, D7: vert}
+    calcul: "Total : 3 500 ÷ 10 900 = 32,1 %"
+    resultat: "La Santé a le ratio le plus élevé, 43,2 %"
+  voix: Voici maintenant la correction. Pour l'Auto, mille quatre cents divisé par cinq mille donne vingt-huit pour
+    cent. Pour l'Habitation, deux cents divisé par mille cinq cents donne treize virgule trois pour cent. Pour la Santé,
+    mille neuf cents divisé par quatre mille quatre cents donne quarante-trois virgule deux pour cent, le ratio le plus
+    élevé. Le total fait trente-deux virgule un pour cent, comme à la leçon 3.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCICE 3
+    titre: Correction · diviser les sommes
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:total"
+# ---------------------------------------------------------------- exercice 4 : segment et chronologie
+- id: ex-04-enonce
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &e4
+      A1: janv
+      B1: févr
+      C1: mars
+      A3: Produit
+      B3: Somme de Prime
+      A4: Auto
+      A5: Habitation
+      A6: Santé
+      A7: Total général
+      D2: Région
+      D3: Est
+      D4: Nord
+      D5: Sud
+    remplissages: {A1: bleu, B1: bleu, C1: gris, D3: gris, D4: bleu, D5: gris}
+    zone_nom: B4
+    formule: ''
+    note: "Segment Région : Nord · chronologie : janvier et février"
+  voix: Voici le quatrième exercice. Le tableau croisé montre les primes par produit. Le segment Région garde seulement
+    le Nord, et la chronologie garde janvier et février. Quelles primes affiche le tableau pour chaque produit, et quel
+    est le total ? Mets la vidéo en pause et cherche.
+  apres: 6
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 4
+    titre: Deux filtres à la fois
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: "mot:pause"
+- id: ex-04-correction
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs: *e4
+    remplissages: {A1: bleu, B1: bleu, C1: gris, D3: gris, D4: bleu, D5: gris}
+    zone_nom: B4
+    formule: ''
+  - a: "mot:trois"
+    note: "Nord en janvier et février : P-201, P-203 et P-206"
+  - a: "mot:l'auto"
+    valeurs: {<<: *e4, B4: 1 200 €, B5: 800 €, B6: 2 000 €}
+    remplissages: {A1: bleu, B1: bleu, C1: gris, D3: gris, D4: bleu, D5: gris, B4: vert, B5: vert, B6: vert}
+    calcul: "Auto 1 200 € · Habitation 800 € · Santé 2 000 €"
+  - a: "mot:total"
+    valeurs: {<<: *e4, B4: 1 200 €, B5: 800 €, B6: 2 000 €, B7: 4 000 €}
+    remplissages: {A1: bleu, B1: bleu, C1: gris, D3: gris, D4: bleu, D5: gris, B7: vert}
+    calcul: "1 200 + 800 + 2 000 = 4 000 €"
+    resultat: "Le Nord, en janvier et février : 4 000 €"
+  voix: Voici maintenant la correction. Les deux filtres gardent les contrats du Nord datés de janvier ou février. Il y
+    en a trois, P-201, P-203 et P-206. Le tableau affiche mille deux cents euros pour l'Auto, huit cents pour
+    l'Habitation et deux mille pour la Santé. Le total fait quatre mille euros. Le contrat P-208 du Nord est exclu, car
+    il date de mars.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCICE 4
+    titre: Correction · les filtres se cumulent
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:exclu"
+# ---------------------------------------------------------------- exercice 5 : graphique croisé, type examen
+- id: ex-05-enonce
+  type: schema
+  colonnes: 3
+  lignes: 8
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs: &e5
+      A3: Produit
+      B3: Somme de Prime
+      A4: Auto
+      B4: 5 000 €
+      A5: Habitation
+      B5: 1 500 €
+      A6: Santé
+      B6: 4 400 €
+      A7: Total général
+      B7: 10 900 €
+    zone_nom: B4
+    formule: ''
+    note: "1. Ordre après le tri décroissant ? · 2. Colonnes avec le segment Est ?"
+  voix: Voici le cinquième exercice, de type examen. Un graphique croisé est relié à ce tableau des primes par produit.
+    Première question, dans quel ordre sont les colonnes après un tri du plus grand au plus petit ? Deuxième question,
+    on clique ensuite sur Est dans le segment Région. Quelles colonnes restent, et quelles hauteurs ont-elles ? Mets la
+    vidéo en pause et cherche.
+  apres: 8
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 5 · TYPE EXAMEN
+    titre: Trier puis filtrer le graphique
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: "mot:pause"
+- id: ex-05-correction
+  type: graphique
+  genre: colonnes
+  categories: [Auto, Habitation]
+  valeurs: [1000, 700]
+  unite: €
+  axe_max: 6000
+  pas: 1000
+  titre_graphique: Somme de Prime par produit, segment Est (€)
+  trace_a: "mot:restent"
+  duree_trace: 1.5
+  fondu: 0
+  surligne: [{index: 0, a: "mot:l'auto"}]
+  notes:
+  - {texte: "Tri : Auto 5 000 €, Santé 4 400 €, Habitation 1 500 €", a: "mot:l'ordre"}
+  - {texte: "Est : P-204 Auto 1 000 € · P-207 Habitation 700 €", a: "mot:contrats"}
+  - {texte: "Aucune Santé à l'Est : la colonne disparaît", a: "mot:disparaît"}
+  resultat: {texte: "Est : Auto 1 000 €, Habitation 700 €", a: "mot:totale"}
+  voix: Voici maintenant la correction. Après le tri, l'ordre est Auto, Santé, puis Habitation, de cinq mille à mille
+    cinq cents euros. Avec le segment Est, il ne reste que deux contrats. Deux colonnes restent, l'Auto à mille euros et
+    l'Habitation à sept cents. La colonne Santé disparaît, car l'Est n'a aucun contrat Santé. Le total affiché fait donc
+    mille sept cents euros, la prime totale de l'Est.
+  apres: 2.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCICE 5 · TYPE EXAMEN
+    titre: Correction · une colonne disparaît
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:disparaît"
+# ---------------------------------------------------------------- exercice 6 : actualiser, type examen
+- id: ex-06-enonce
+  type: schema
+  colonnes: 4
+  lignes: 11
+  largeur_cellule: 200
+  hauteur_cellule: 46
+  etats:
+  - valeurs: &e6
+      A1: Contrat
+      B1: Région
+      C1: Produit
+      D1: Prime
+      A2: P-201
+      B2: Nord
+      C2: Auto
+      D2: 1 200 €
+      A3: P-202
+      B3: Sud
+      C3: Santé
+      D3: 2 400 €
+      A4: P-203
+      B4: Nord
+      C4: Habitation
+      D4: 800 €
+      A5: P-204
+      B5: Est
+      C5: Auto
+      D5: 1 000 €
+      A6: P-205
+      B6: Sud
+      C6: Auto
+      D6: 1 500 €
+      A7: P-206
+      B7: Nord
+      C7: Santé
+      D7: 2 000 €
+      A8: P-207
+      B8: Est
+      C8: Habitation
+      D8: 700 €
+      A9: P-208
+      B9: Nord
+      C9: Auto
+      D9: 1 300 €
+      A10: P-209
+      B10: Sud
+      C10: Santé
+      D10: 1 000 €
+      A11: P-210
+      B11: Est
+      C11: Auto
+      D11: 900 €
+    remplissages: {A10: jaune, B10: jaune, C10: jaune, D10: jaune, A11: jaune, B11: jaune, C11: jaune, D11: jaune}
+    zone_nom: A10
+    formule: ''
+    note: "Source : la plage fixe $A$1:$D$9 · deux contrats ajoutés"
+  voix: Voici le sixième et dernier exercice, de type examen. Le tableau croisé des primes par région a pour source la
+    plage fixe de A1 à D9. On ajoute deux contrats, en lignes dix et onze. Première question, quel total général
+    affiche le tableau croisé après Actualiser ? Deuxième question, après avoir converti la source en tableau structuré
+    et actualisé, que valent le total, le Sud et l'Est ? Mets la vidéo en pause et cherche.
+  apres: 8
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 6 · TYPE EXAMEN
+    titre: La source et l'actualisation
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: "mot:pause"
+- id: ex-06-correction
+  type: schema
+  colonnes: 3
+  lignes: 8
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs: &e6a
+      A3: Région
+      B3: Somme de Prime
+      A4: Est
+      B4: 1 700 €
+      A5: Nord
+      B5: 5 300 €
+      A6: Sud
+      B6: 3 900 €
+      A7: Total général
+      B7: 10 900 €
+    remplissages: {B7: rouge}
+    zone_nom: B7
+    formule: ''
+    note: "Plage fixe : les lignes 10 et 11 sont ignorées"
+  - a: "mot:sud"
+    valeurs:
+      A3: Région
+      B3: Somme de Prime
+      A4: Est
+      B4: 2 600 €
+      A5: Nord
+      B5: 5 300 €
+      A6: Sud
+      B6: 4 900 €
+      A7: Total général
+      B7: 12 800 €
+    remplissages: {B4: vert, B6: vert}
+    note: "Tableau structuré : les deux lignes sont prises"
+    calcul: "Sud : 3 900 + 1 000 = 4 900 € · Est : 1 700 + 900 = 2 600 €"
+  - a: "mot:contrôle"
+    remplissages: {B7: vert}
+    calcul: "10 900 + 1 000 + 900 = 12 800 €"
+    resultat: "10 900 € avant, 12 800 € après"
+  voix: Voici maintenant la correction. Avec la plage fixe, les lignes dix et onze sont ignorées, et le total reste à dix
+    mille neuf cents euros. Après la conversion en tableau structuré et l'actualisation, le Sud passe à quatre mille neuf
+    cents euros, et l'Est à deux mille six cents. Le contrôle donne dix mille neuf cents, plus mille, plus neuf cents,
+    soit douze mille huit cents euros.
+  apres: 2.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXERCICE 6 · TYPE EXAMEN
+    titre: Correction · une source qui grandit
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:contrôle"
+# ---------------------------------------------------------------- projet du niveau : la question du début
+- id: ex-07-projet-enonce
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  barre_formule: false
+  etats:
+  - valeurs: &p0
+      A3: Région
+      B3: janv
+      C3: févr
+      D3: mars
+      A4: Est
+      A5: Nord
+      A6: Sud
+      A7: Total général
+    zone_nom: B4
+    note: "Région × mois · meilleur mois · ratio · graphique"
+  voix: Voici enfin le projet du Niveau 5, la question du début. Il y a quatre étapes. Un, construire le tableau croisé
+    des primes, avec la région en lignes et les dates groupées par mois en colonnes. Deux, trouver le mois qui rapporte
+    le plus. Trois, ajouter le champ calculé du ratio sinistres sur primes, et trouver la région la plus touchée. Quatre,
+    tracer le graphique croisé des primes par mois. Mets la vidéo en pause, et fais tout le projet.
+  apres: 10
+  compte_a_rebours: true
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: PROJET DU NIVEAU 5
+    titre: Le reporting mensuel
+    couleur: orange
+  perso:
+    image: john-prof-invite
+    bulle: À toi !
+    a_bulle: "mot:pause"
+- id: ex-07-projet-correction
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs: *p0
+    zone_nom: B4
+    formule: ''
+  - a: "mot:nord"
+    valeurs: &p1
+      <<: *p0
+      C4: 1 000 €
+      D4: 700 €
+      B5: 2 000 €
+      C5: 2 000 €
+      D5: 1 300 €
+      B6: 2 400 €
+      C6: 1 500 €
+    remplissages: {B5: vert, C5: vert, D5: vert}
+    calcul: "Nord : 1 200 + 800 = 2 000 € en janvier"
+  - a: "mot:février#2"
+    valeurs: {<<: *p1, B7: 4 400 €, C7: 4 500 €, D7: 2 000 €}
+    remplissages: {C7: vert}
+    calcul: "Février : 1 000 + 2 000 + 1 500 = 4 500 €"
+  - a: "mot:ratio"
+    valeurs:
+      A3: Région
+      B3: Prime
+      C3: Sinistres
+      D3: Ratio
+      A4: Est
+      B4: 1 700 €
+      C4: 800 €
+      D4: 47,1 %
+      A5: Nord
+      B5: 5 300 €
+      C5: 1 700 €
+      D5: 32,1 %
+      A6: Sud
+      B6: 3 900 €
+      C6: 1 000 €
+      D6: 25,6 %
+      A7: Total général
+      B7: 10 900 €
+      C7: 3 500 €
+      D7: 32,1 %
+    remplissages: {D4: rouge}
+    calcul: "Est : 800 ÷ 1 700 = 47,1 %"
+    resultat: "Février, 4 500 € · l'Est, 47,1 %"
+  voix: Voici maintenant la correction. Le tableau croise les régions et les mois. Pour le Nord, janvier fait mille deux
+    cents plus huit cents, soit deux mille euros, février deux mille, et mars mille trois cents. Les totaux des mois
+    donnent quatre mille quatre cents, quatre mille cinq cents et deux mille euros. C'est donc février qui rapporte le
+    plus. Avec le champ calculé du ratio, l'Est est la région la plus touchée, avec quarante-sept virgule un pour cent.
+  apres: 2.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: PROJET DU NIVEAU 5
+    titre: Correction · croiser, puis calculer
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:l'est"
+- id: ex-08-projet-graphique
+  type: graphique
+  genre: colonnes
+  categories: [janv, févr, mars]
+  valeurs: [4400, 4500, 2000]
+  unite: €
+  axe_max: 5000
+  pas: 1000
+  titre_graphique: Somme de Prime par mois (€)
+  trace_a: "mot:colonnes"
+  duree_trace: 2.0
+  surligne: [{index: 1, a: "mot:février"}]
+  notes:
+  - {texte: "4 400 + 4 500 + 2 000 = 10 900 €", a: "mot:total"}
+  resultat: {texte: "Février mène, de peu, avec 4 500 €", a: "mot:peu#2"}
+  voix: Pour comparer trois mois, le graphique croisé en colonnes suffit, car il y a peu de points. Février dépasse
+    janvier de cent euros seulement. Le total des trois colonnes fait dix mille neuf cents euros, comme la somme des
+    primes. La réponse est donc février, de peu.
+  apres: 2.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: PROJET DU NIVEAU 5
+    titre: Correction · le graphique
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: "mot:peu#2"
+    bulle: Projet réussi !
+    a_bulle: "mot:peu#2"
+# ---------------------------------------------------------------- clôture (DEC-057, DEC-029, résumé)
+- id: ex-90-resume
+  type: carton
+  surtitre: RÉSUMÉ DU NIVEAU 5
+  texte: Ce qu'il faut retenir
+  points:
+  - {texte: "Ce qu'on regroupe en Lignes, ce qu'on calcule en Valeurs", a: "mot:regroupe"}
+  - {texte: "Grouper par mois ou par tranches · % du total général", a: "mot:grouper"}
+  - {texte: "Un champ calculé divise des sommes, jamais des lignes", a: "mot:sommes"}
+  - {texte: "Segments, chronologies et graphique croisé filtrent ensemble", a: "mot:segments"}
+  - {texte: "Source en tableau structuré · Alt + F5 pour actualiser", a: "mot:actualise"}
+  voix: Résumons le Niveau 5. Dans un tableau croisé dynamique, ce qu'on regroupe va en lignes, et ce qu'on calcule va
+    en valeurs. On peut grouper les dates par mois ou les montants par tranches, et afficher la part de chaque groupe.
+    Un champ calculé divise des sommes, jamais des lignes une à une. Les segments, les chronologies et le graphique
+    croisé filtrent tout ensemble. Enfin, la source est un tableau structuré, et on actualise après chaque changement.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre
+- id: ex-91-action
+  type: carton
+  surtitre: À TOI DE JOUER
+  texte: Quel rapport vas-tu transformer en tableau croisé ?
+  detail: Réponds en commentaire · clique sur j'aime · partage la vidéo · abonne-toi
+  voix: Si cette vidéo t'a aidé, clique sur j'aime, partage-la et abonne-toi. Et dis-moi en commentaire combien d'exercices
+    tu as réussis sur six, et quel rapport tu vas transformer en tableau croisé !
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-joie
+    bulle: Ton score ?
+    a_bulle: 1.0
+- id: ex-92-suite
+  type: carton
+  surtitre: LA SUITE
+  texte: 'Niveau 6 : Power Query'
+  detail: Importer, nettoyer, combiner et actualiser des données. Bientôt sur la chaîne.
+  voix: La suite, ce sera le Niveau 6, Power Query. Tu y apprendras à importer et nettoyer des fichiers, puis à réunir
+    douze mois de données en un seul tableau, qui nourrit un tableau croisé.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+- id: ex-93-merci
+  type: carton
+  surtitre: MERCI
+  texte: Bravo, tu as terminé le Niveau 5 !
+  detail: Parcours Excel · Actu-Basics
+  voix: Merci d'avoir suivi tout le Niveau 5. Bravo pour ton travail, et à très bientôt sur Actu-Basics !
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+    bulle: À bientôt !
+    a_bulle: 1.0
+- id: ex-99-fin
+  type: fin
+  texte: Merci et à bientôt !
+  lien: Actu-Basics Excel · Niveau 5 · Tableaux croisés dynamiques
+  mentions:
+  - 'Données fictives · Actu-Basics Assurance est une entreprise fictive'
+  duree_min: 6

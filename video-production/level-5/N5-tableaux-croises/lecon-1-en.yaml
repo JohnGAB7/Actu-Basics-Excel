@@ -1,0 +1,396 @@
+# Excel Level 5 "PivotTables" — lecon-1 (EN), generated from the FR timeline then translated.
+# Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n5-lesson-1-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+sequences:
+- id: l1-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: A table that summarizes a data table by grouping its rows
+  points:
+  - texte: It groups the rows that share the same value in a field, for example the region
+    a: mot:groups
+  - texte: It computes a summary for each group, a sum or a count
+    a: mot:computes
+  - texte: Four areas to fill, Rows, Columns, Values and Filters
+    a: mot:four
+  - texte: Insert > PivotTable, from a structured table
+    a: mot:insert
+  voix: Here is the definition first. A PivotTable is a table that summarizes a data table. It groups the rows that have the
+    same value in a field, for example the same region. Then it computes a summary for each group, most often a sum or a count
+    of rows. You build it by placing fields in four areas, rows, columns, values and filters. You create it from the Insert
+    tab, starting from a structured table.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l1-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: Sort cards into piles, then add up each pile
+  points:
+  - texte: One pile per region, that is the Rows area
+    a: mot:pile
+  - texte: The total of each pile, that is the Values area
+    a: mot:total
+  - texte: No formula to write, Excel makes the piles
+    a: mot:formula
+  voix: In plain words, imagine that each policy is a card. You sort the cards into one pile per region, that is the rows
+    area. Then you take the total of each pile, that is the values area. And you write no formula, Excel makes the piles for
+    you.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l1-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 9
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Region
+      C1: Product
+      D1: Premium
+      A2: P-201
+      B2: North
+      C2: Auto
+      D2: €1,200
+      A3: P-202
+      B3: South
+      C3: Health
+      D3: €2,400
+      A4: P-203
+      B4: North
+      C4: Home
+      D4: €800
+      A5: P-204
+      B5: East
+      C5: Auto
+      D5: €1,000
+      A6: P-205
+      B6: South
+      C6: Auto
+      D6: €1,500
+      A7: P-206
+      B7: North
+      C7: Health
+      D7: €2,000
+      A8: P-207
+      B8: East
+      C8: Home
+      D8: €700
+      A9: P-208
+      B9: North
+      C9: Auto
+      D9: €1,300
+    tableau:
+      plage: A1:D9
+      nom: Policies
+    actif: B3
+    zone_nom: B3
+    formule: South
+    note: Eight fictional policies in the Policies table
+  - a: mot:insert
+    selection: A1:D9
+    note: Insert > PivotTable > New Worksheet
+  - a: mot:worksheet
+    tableau: null
+    selection: null
+    valeurs: {}
+    actif: A3
+    zone_nom: A3
+    formule: ''
+    note: 'Empty frame · field list: Filters, Columns, Rows, Values'
+  - a: mot:rows
+    valeurs:
+      A3: Region
+      A4: East
+      A5: North
+      A6: South
+      A7: Grand Total
+    remplissages:
+      A4: jaune
+      A5: jaune
+      A6: jaune
+    note: 'Rows: Region · one row per region, in alphabetical order'
+  - a: mot:values
+    valeurs:
+      A3: Region
+      A4: East
+      A5: North
+      A6: South
+      A7: Grand Total
+      B3: Sum of Premium
+      B4: €1,700
+      B5: €5,300
+      B6: €3,900
+      B7: €10,900
+    remplissages:
+      B4: vert
+      B5: vert
+      B6: vert
+    note: 'Rows: Region · Values: Sum of Premium'
+    calcul: 'North: €1,200 + €800 + €2,000 + €1,300 = €5,300'
+  - a: mot:check
+    remplissages:
+      B7: vert
+    actif: B7
+    zone_nom: B7
+    calcul: €1,700 + €5,300 + €3,900 = €10,900 = total premium
+    resultat: Premium by region, without a single formula
+  voix: Here is a first example. The Policies table lists eight policies, with their region, their product and their premium.
+    We click in the table, then on the Insert tab, on PivotTable, and we choose a new worksheet. The frame is empty, and the
+    field list opens on the right. We drag the Region field to the rows area. Excel writes one row per region, East, North
+    and South. We drag the Premium field to the values area. For the North, Excel adds one thousand two hundred, eight hundred,
+    two thousand and one thousand three hundred, which gives five thousand three hundred euros. The grand total is ten thousand
+    nine hundred euros, and the check works out, it is indeed the sum of the eight premiums.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: Premium by region
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:check
+- id: l1-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 9
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A3: Region
+      A4: East
+      A5: North
+      A6: South
+      A7: Grand Total
+      B3: Sum of Premium
+      B4: €1,700
+      B5: €5,300
+      B6: €3,900
+      B7: €10,900
+    actif: A3
+    zone_nom: A3
+    formule: ''
+    note: We start from premium by region
+  - a: mot:columns
+    valeurs:
+      A3: Region
+      B3: Auto
+      C3: Home
+      D3: Health
+      A4: East
+      B4: €1,000
+      C4: €700
+      A5: North
+      B5: €2,500
+      C5: €800
+      D5: €2,000
+      A6: South
+      B6: €1,500
+      D6: €2,400
+      A7: Grand Total
+      B7: €5,000
+      C7: €1,500
+      D7: €4,400
+    remplissages:
+      B3: jaune
+      C3: jaune
+      D3: jaune
+    note: 'Columns: Product · one column per product'
+  - a: mot:crossing
+    remplissages:
+      A5: vert
+      B3: vert
+      B5: vert
+    calcul: 'North and Auto: €1,200 + €1,300 = €2,500'
+  - a: mot:empty
+    remplissages:
+      C6: rouge
+      D4: rouge
+    note: No Home policy in the South, no sum to show
+  - a: mot:column#2
+    remplissages:
+      B7: vert
+      C7: vert
+      D7: vert
+    calcul: €5,000 + €1,500 + €4,400 = €10,900
+    resultat: The same total, seen from two angles
+  voix: Let's move to the second example. We keep the region in rows, and we drag the Product field to the columns area. The
+    table becomes a cross table, with one column per product. Each cell is the crossing of a region and a product. The North
+    and Auto, for example, give one thousand two hundred plus one thousand three hundred, which is two thousand five hundred
+    euros. A cell stays empty when no policy matches, like Home in the South. Finally, the total of each column gives five
+    thousand, one thousand five hundred and four thousand four hundred euros, and their sum is still ten thousand nine hundred
+    euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: Cross the region and the product
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:column#2
+- id: l1-exemple-3
+  type: schema
+  colonnes: 3
+  lignes: 9
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A3: Region
+      A4: East
+      A5: North
+      A6: South
+      A7: Grand Total
+      B3: Sum of Premium
+      B4: €1,700
+      B5: €5,300
+      B6: €3,900
+      B7: €10,900
+    actif: B4
+    zone_nom: B4
+    formule: ''
+    note: How many policies per region?
+  - a: mot:settings
+    note: Click Sum of Premium > Value Field Settings
+  - a: mot:count
+    valeurs:
+      A3: Region
+      A4: East
+      A5: North
+      A6: South
+      A7: Grand Total
+      B3: Count of Premium
+      B4: '2'
+      B5: '4'
+      B6: '2'
+      B7: '8'
+    remplissages:
+      B4: vert
+      B5: vert
+      B6: vert
+    note: 'Values: Count of Premium · summarize by Count'
+  - a: mot:eight
+    remplissages:
+      B7: vert
+    calcul: 2 + 4 + 2 = 8 policies
+    resultat: Count counts rows, Sum adds them up
+  voix: Here is the third example. We now want the number of policies per region. We click on Sum of Premium, in the values
+    area, then on Value Field Settings. We choose to summarize by count, instead of sum. The table then counts the rows of
+    each group, two in the East, four in the North and two in the South. The total is eight, like the eight policies of the
+    table.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: Count instead of adding up
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:eight
+- id: l1-erreur
+  type: schema
+  colonnes: 3
+  lignes: 9
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A3: Premium
+      A4: €700
+      A5: €800
+      A6: €1,000
+      A7: €1,200
+      A8: €1,300
+      A9: …
+    actif: A3
+    zone_nom: A3
+    formule: ''
+    note: 'Rows: Premium · the wrong area'
+  - a: mot:list
+    faux: true
+  - a: mot:move
+    faux: false
+    valeurs:
+      A3: Region
+      A4: East
+      A5: North
+      A6: South
+      A7: Grand Total
+      B3: Sum of Premium
+      B4: €1,700
+      B5: €5,300
+      B6: €3,900
+      B7: €10,900
+    resultat: Region in Rows, Premium in Values
+  voix: Now for the common mistake. We drag the Premium field to the rows area, instead of the values area. Excel does not
+    compute anything. It makes a list of all the different amounts, one per row. The fix is simple. We move Premium back to
+    the values area, and Region to the rows area. Remember that what you group goes in rows, and what you compute goes in
+    values.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: A number in the Rows area
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: mot:move
+    bulle: Not in rows!
+    a_bulle: mot:list
+- id: l1-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: What you group in Rows, what you compute in Values
+  points:
+  - texte: Insert > PivotTable, from a structured table
+    a: mot:insert
+  - texte: A field in Columns crosses two criteria
+    a: mot:crosses
+  - texte: 'Value Field Settings: Sum or Count'
+    a: mot:count
+  - texte: 'Check: the grand total equals the table total'
+    a: mot:check
+  voix: Let's sum up this lesson. You create a PivotTable from the Insert tab, starting from a structured table. What you
+    group goes in rows, and what you compute goes in values. A field in columns crosses two criteria. In the value field settings,
+    you choose sum or count. And as a check, the grand total must equal the total of the table.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

@@ -1,0 +1,342 @@
+# Excel Level 5 "PivotTables" — lecon-2 (EN), generated from the FR timeline then translated.
+# Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n5-lesson-2-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+sequences:
+- id: l2-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: Group values, and change how the result is shown
+  points:
+  - texte: Grouping gathers dates by month, or numbers into bands
+    a: mot:gathering
+  - texte: 'Right-click > Group, then the step: months, or bands of 1,000'
+    a: mot:right-click
+  - texte: 'Show Values As > % of Grand Total: the share of each group'
+    a: mot:share
+  - texte: The calculation does not change, only the display does
+    a: mot:display
+  voix: Here is the definition first. Grouping, in a PivotTable, means gathering several values of a field into a single group.
+    You gather dates by month, or numbers into bands. You right-click the field, then choose Group and the step of the grouping.
+    Showing values differently means showing, for example, the share of each group in the grand total, as a percentage. In
+    both cases, the data does not change, only the display changes.
+  apres: 0.8
+  fondu: 0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l2-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: Bigger piles, and slices of cake
+  points:
+  - texte: Eight dates become three months, like three big piles
+    a: mot:eight
+  - texte: The percentage says which slice of the cake goes to each one
+    a: mot:cake
+  voix: In plain words, grouping makes bigger piles. The eight dates become three months. And the percentage of the total
+    says which slice of the cake goes to each group.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l2-exemple-1
+  type: schema
+  colonnes: 3
+  lignes: 12
+  largeur_cellule: 270
+  hauteur_cellule: 44
+  etats:
+  - valeurs:
+      A3: Date
+      B3: Sum of Premium
+      A4: 1/15/2026
+      B4: €1,200
+      A5: 1/20/2026
+      B5: €2,400
+      A6: 1/28/2026
+      B6: €800
+      A7: 2/5/2026
+      B7: €1,000
+      A8: 2/12/2026
+      B8: €1,500
+      A9: 2/18/2026
+      B9: €2,000
+      A10: 3/3/2026
+      B10: €700
+      A11: 3/10/2026
+      B11: €1,300
+      A12: Grand Total
+      B12: €10,900
+    actif: A4
+    zone_nom: A4
+    formule: 1/15/2026
+    note: 'Rows: Date · one row per day, too detailed'
+  - a: mot:group
+    remplissages:
+      A4: jaune
+      A5: jaune
+      A6: jaune
+    note: Right-click a date > Group > Months
+  - a: mot:january
+    valeurs:
+      A3: Date
+      B3: Sum of Premium
+      A4: Jan
+      B4: €4,400
+      A5: Feb
+      B5: €4,500
+      A6: Mar
+      B6: €2,000
+      A7: Grand Total
+      B7: €10,900
+    formule: Jan
+    remplissages:
+      A4: vert
+      B4: vert
+    calcul: 'January: €1,200 + €2,400 + €800 = €4,400'
+  - a: mot:february
+    remplissages:
+      A5: vert
+      B5: vert
+    calcul: 'February: €1,000 + €1,500 + €2,000 = €4,500'
+    resultat: Three months instead of eight dates
+  voix: Here is a first example. We place the Date field in the rows area. We get one row per day, which is too detailed for
+    a report. We right-click a date, choose Group, then Months. Only three rows remain. For January, Excel adds one thousand
+    two hundred, two thousand four hundred and eight hundred, which gives four thousand four hundred euros. February gives
+    four thousand five hundred euros, and it is the best month. Recent versions of Excel even group dates by themselves.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: Group dates by month
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:best
+- id: l2-exemple-2
+  type: schema
+  colonnes: 3
+  lignes: 8
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A3: Region
+      B3: Sum of Premium
+      A4: East
+      B4: €1,700
+      A5: North
+      B5: €5,300
+      A6: South
+      B6: €3,900
+      A7: Grand Total
+      B7: €10,900
+    actif: B5
+    zone_nom: B5
+    formule: '5300'
+    note: Premium by region from lesson 1
+  - a: mot:show
+    note: Right-click > Show Values As > % of Grand Total
+  - a: mot:divides
+    valeurs:
+      A3: Region
+      B3: Sum of Premium
+      A4: East
+      B4: 15.6%
+      A5: North
+      B5: 48.6%
+      A6: South
+      B6: 35.8%
+      A7: Grand Total
+      B7: 100.0%
+    remplissages:
+      B5: vert
+    calcul: 'North: 5,300 ÷ 10,900 = 0.486 = 48.6%'
+  - a: mot:percent#3
+    remplissages:
+      B4: vert
+      B5: vert
+      B6: vert
+      B7: vert
+    calcul: 15.6 + 48.6 + 35.8 = 100.0%
+    resultat: The North brings in almost half of the premium
+  voix: Let's move to the second example. We start from premium by region. We right-click an amount, then choose Show Values
+    As, and percent of grand total. For each region, Excel divides its premium by the total. For the North, five thousand
+    three hundred divided by ten thousand nine hundred gives zero point four eight six, that is forty-eight point six percent.
+    The three shares add up to one hundred percent. So the North brings in almost half of the premium.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: The share of each region
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:half
+- id: l2-exemple-3
+  type: schema
+  colonnes: 3
+  lignes: 8
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A3: Premium
+      B3: Count of Policy
+      A4: €700
+      B4: '1'
+      A5: €800
+      B5: '1'
+      A6: €1,000
+      B6: '1'
+      A7: …
+    actif: A4
+    zone_nom: A4
+    formule: '700'
+    note: 'Rows: Premium · Values: Count of Policy'
+  - a: mot:starting
+    note: Grouping · Starting at 0 · Ending at 2,999 · By 1,000
+  - a: mot:bands
+    valeurs:
+      A3: Premium
+      B3: Count of Policy
+      A4: 0-999
+      B4: '2'
+      A5: 1000-1999
+      B5: '4'
+      A6: 2000-2999
+      B6: '2'
+      A7: Grand Total
+      B7: '8'
+    formule: 0-999
+    remplissages:
+      A4: vert
+      B4: vert
+      A5: vert
+      B5: vert
+      A6: vert
+      B6: vert
+    calcul: 800 and 700 · 1,200, 1,000, 1,500 and 1,300 · 2,400 and 2,000
+  - a: mot:eight
+    remplissages:
+      B7: vert
+    calcul: 2 + 4 + 2 = 8 policies
+    resultat: Half of the policies between €1,000 and €1,999
+  voix: Here is the third example, with numbers. We place the premium in rows and the count of policies in values. Each amount
+    has its own row. We group the premium, starting at zero, ending at two thousand nine hundred ninety-nine, by steps of
+    one thousand. We get three bands. Two policies under one thousand euros, four between one thousand and one thousand nine
+    hundred ninety-nine, and two from two thousand up. The total is indeed eight policies.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: Premium bands
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:eight
+- id: l2-erreur
+  type: schema
+  colonnes: 3
+  lignes: 8
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A3: Date
+      B3: Sum of Premium
+      A4: 1/15/2026
+      B4: €1,200
+      A5: 1/20/2026
+      B5: €2,400
+      A6: …
+    actif: A4
+    zone_nom: A4
+    formule: 1/15/2026
+    remplissages:
+      A5: rouge
+    note: The date 1/20 was entered as text
+  - a: mot:refuses
+    faux: true
+    alerte:
+      titre: Grouping
+      texte: Cannot group that selection.
+  - a: mot:convert
+    faux: false
+    alerte: null
+    remplissages:
+      A5: vert
+    valeurs:
+      A3: Date
+      B3: Sum of Premium
+      A4: Jan
+      B4: €4,400
+      A5: Feb
+      B5: €4,500
+      A6: Mar
+      B6: €2,000
+      A7: Grand Total
+      B7: €10,900
+    formule: Jan
+    resultat: Real dates, and grouping works
+  voix: Now for the common mistake. A single date in the source table was entered as text. When you try to group, Excel refuses,
+    with the message Cannot group that selection. The fix comes from Level 3. We convert the column into real dates in the
+    source table, then refresh the PivotTable, and grouping by month works.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: A date stored as text
+    couleur: or
+  perso:
+    image: john-prof-determine
+    poses:
+    - image: john-prof-montre
+      a: mot:convert
+    bulle: Text!
+    a_bulle: mot:refuses
+- id: l2-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: Grouping gathers, showing differently changes the display
+  points:
+  - texte: 'Right-click > Group: dates by month, numbers into bands'
+    a: mot:right-click
+  - texte: 'Show Values As > % of Grand Total: the shares add up to 100%'
+    a: mot:shares
+  - texte: Grouping needs real dates and real numbers
+    a: mot:real
+  voix: Let's sum up this lesson. A right-click, then Group, gathers dates by month and numbers into bands. Showing values
+    as a percentage of the grand total gives the share of each group, and the shares add up to one hundred percent. Finally,
+    to group, you need real dates and real numbers in the source table.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre

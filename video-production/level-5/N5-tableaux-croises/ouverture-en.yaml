@@ -1,0 +1,145 @@
+# Excel Level 5 "PivotTables" — ouverture (EN), generated from the FR timeline then translated.
+# Fictional data (Actu-Basics Insurance, a fictional company).
+langue: en
+nom_fichier: actu-basics-n5-opening-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  tableau: Table
+sequences:
+- id: n5-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · LEVEL 5 · FULL COURSE
+  titre: Excel PivotTables
+  soustitre: 6 lessons, 6 solved exercises and a project
+  duree_min: 5
+  fondu: 0
+- id: n5-01-accueil
+  type: carton
+  surtitre: HELLO AND WELCOME
+  texte: All of Excel Level 5 in a single video
+  points:
+  - texte: Six lessons, with definitions and solved examples
+    a: mot:lessons
+  - texte: Six exercises, from simple to exam style
+    a: mot:exercises
+  - texte: A project, an insurer's monthly report
+    a: mot:project
+  voix: Hello and welcome to Actu-Basics! In this video, you will follow all of Excel Level 5, PivotTables. There are six
+    lessons, then six fully solved exercises, and finally a project, the monthly report of an insurer.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+    bulle: Welcome!
+    a_bulle: 0.6
+- id: n5-02-accroche
+  type: schema
+  colonnes: 4
+  lignes: 9
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  barre_formule: false
+  etats:
+  - valeurs:
+      A1: Date
+      B1: Region
+      C1: Premium
+      D1: Claims
+      A2: 1/15/2026
+      B2: North
+      C2: €1,200
+      D2: €300
+      A3: 1/20/2026
+      B3: South
+      C3: €2,400
+      D3: €1,000
+      A4: 1/28/2026
+      B4: North
+      C4: €800
+      D4: €0
+      A5: 2/5/2026
+      B5: East
+      C5: €1,000
+      D5: €600
+      A6: 2/12/2026
+      B6: South
+      C6: €1,500
+      D6: €0
+      A7: 2/18/2026
+      B7: North
+      C7: €2,000
+      D7: €900
+      A8: 3/3/2026
+      B8: East
+      C8: €700
+      D8: €200
+      A9: 3/10/2026
+      B9: North
+      C9: €1,300
+      D9: €500
+    tableau:
+      plage: A1:D9
+      nom: Policies
+    actif: A1
+    zone_nom: A1
+  - a: mot:month
+    selection: A2:A9
+    note: Which month brought in the most premium?
+  - a: mot:region#2
+    selection: B2:B9
+    note: Which region has the highest claims-to-premium ratio?
+  voix: Let's start with an exam question. Here are the policies of an insurer, with their date, their region, their premium
+    and their claims. Which month brought in the most premium? And which region has the highest claims-to-premium ratio? Keep
+    your answers in mind. By the end of the video, you will answer both with a single table, without writing a single formula.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: THE EXAM QUESTION
+    titre: One month and one region
+    couleur: or
+  perso:
+    image: john-prof-determine
+    bulle: Your answers?
+    a_bulle: 1.0
+- id: n5-03-programme
+  type: carton
+  surtitre: WHAT YOU WILL LEARN
+  texte: Six lessons, then the exercises and the project
+  detail: 1. Create a PivotTable · 2. Group and show values differently · 3. Calculated fields · 4. Slicers and timelines
+    · 5. The PivotChart · 6. Refresh and read the table
+  voix: Here is the plan of the video. First, you will learn to create a PivotTable, then to group dates and amounts. Next
+    come calculated fields, slicers and timelines, the PivotChart, and finally refreshing. The examples follow the policies
+    of Actu-Basics Insurance, a fictional company. The chapters are in the description, so go at your own pace.
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-cahier
+    bulle: At your own pace!
+    a_bulle: 1.0
+- id: n5-04-prerequis
+  type: carton
+  surtitre: BEFORE WE START
+  texte: This level builds on the structured tables of Level 3
+  points:
+  - texte: A clean source, as a structured table, with no blank row
+    a: mot:source
+  - texte: PivotTables exist in every version of Excel
+    a: mot:version
+  - texte: 'Slicers and timelines: Excel 2013 and later, Microsoft 365'
+    a: mot:timelines
+  voix: Before we start, a word about what you need. This level builds on a clean source, a structured table with no blank
+    row, as in Level 3. PivotTables exist in every version of Excel. Slicers and timelines need Excel 2013 or a more recent
+    version.
+  apres: 1.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-montre
