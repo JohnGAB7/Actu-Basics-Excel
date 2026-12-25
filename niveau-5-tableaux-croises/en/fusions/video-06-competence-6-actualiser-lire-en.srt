@@ -1,0 +1,264 @@
+1
+00:00:01,204 --> 00:00:03,504
+Here is the last chapter before the exercises.
+
+2
+00:00:04,294 --> 00:00:08,293
+You will refresh the PivotTable and read its values with a formula that never picks
+
+3
+00:00:08,333 --> 00:00:09,023
+the wrong cell.
+
+4
+00:00:10,560 --> 00:00:11,970
+Here is the definition first.
+
+5
+00:00:12,760 --> 00:00:17,266
+Unlike a formula, a PivotTable does not recalculate by itself when the source
+
+6
+00:00:17,306 --> 00:00:17,738
+changes.
+
+7
+00:00:18,528 --> 00:00:22,698
+You have to refresh it, with the Refresh button of the Analyze tab, or with Alt and
+
+8
+00:00:22,738 --> 00:00:22,850
+F5.
+
+9
+00:00:23,640 --> 00:00:26,372
+The Refresh All button updates every table of the workbook.
+
+10
+00:00:27,162 --> 00:00:30,952
+Finally, the GETPIVOTDATA function reads a value of the PivotTable, by naming it with
+
+11
+00:00:30,992 --> 00:00:32,619
+the field names, and not with a cell.
+
+12
+00:00:33,959 --> 00:00:38,345
+In plain words, the PivotTable is a photo of the source, taken when it was created.
+
+13
+00:00:39,135 --> 00:00:41,666
+Refreshing means retaking the photo after a change.
+
+14
+00:00:43,006 --> 00:00:44,210
+Here is a first example.
+
+15
+00:00:45,000 --> 00:00:48,728
+A new policy arrives in the South, a Health policy at one thousand euros.
+
+16
+00:00:49,518 --> 00:00:52,890
+We type it on the row below the Policies table, which grows by itself.
+
+17
+00:00:53,680 --> 00:00:57,586
+Yet the PivotTable stays unchanged, the South still shows three thousand nine
+
+18
+00:00:57,626 --> 00:00:58,303
+hundred euros.
+
+19
+00:00:59,093 --> 00:01:01,762
+We click in the PivotTable, and press Alt and F5.
+
+20
+00:01:02,552 --> 00:01:06,716
+The South goes up to four thousand nine hundred euros, and the total to eleven
+
+21
+00:01:06,756 --> 00:01:07,902
+thousand nine hundred.
+
+22
+00:01:09,942 --> 00:01:11,245
+Let's move to the second example.
+
+23
+00:01:12,035 --> 00:01:15,111
+In D4, we want the North premium, linked to the PivotTable.
+
+24
+00:01:15,901 --> 00:01:18,631
+We type the equals sign, then click on the North cell.
+
+25
+00:01:19,421 --> 00:01:21,047
+Excel does not write B5.
+
+26
+00:01:21,837 --> 00:01:24,612
+Instead, it writes
+
+27
+00:01:24,652 --> 00:01:31,962
+=GETPIVOTDATA("Premium",$A$3,"Region","North").
+
+28
+00:01:32,752 --> 00:01:35,068
+The cell shows five thousand three hundred euros.
+
+29
+00:01:35,858 --> 00:01:38,975
+If the table changes shape, the formula always finds the North.
+
+30
+00:01:41,015 --> 00:01:42,383
+Here is the third example.
+
+31
+00:01:43,173 --> 00:01:44,907
+We add the product to the columns area.
+
+32
+00:01:45,697 --> 00:01:49,869
+The table gets wider, and we move the formula to B9, outside the table.
+
+33
+00:01:50,659 --> 00:01:53,689
+A reference to B5 would now point to the North and Auto cell.
+
+34
+00:01:54,479 --> 00:01:58,626
+The formula, however, always returns the North premium, the sum of two thousand
+
+35
+00:01:58,666 --> 00:02:02,547
+five hundred, eight hundred and two thousand, which is five thousand three
+
+36
+00:02:02,587 --> 00:02:03,289
+hundred euros.
+
+37
+00:02:05,329 --> 00:02:06,429
+Now for the common mistake.
+
+38
+00:02:07,219 --> 00:02:11,865
+The PivotTable was created on a fixed range, from A1 to D9, and not on a
+
+39
+00:02:11,905 --> 00:02:12,971
+structured table.
+
+40
+00:02:13,761 --> 00:02:16,343
+We add the policy in row ten, then refresh.
+
+41
+00:02:17,133 --> 00:02:21,379
+The total stays at ten thousand nine hundred euros, because row ten is outside
+
+42
+00:02:21,419 --> 00:02:21,929
+the range.
+
+43
+00:02:22,719 --> 00:02:24,318
+The fix comes from Level 3.
+
+44
+00:02:25,108 --> 00:02:29,617
+We convert the range into a structured table with Ctrl and T, then choose this
+
+45
+00:02:29,657 --> 00:02:32,242
+table as the source, with Change Data Source.
+
+46
+00:02:33,032 --> 00:02:37,060
+After refreshing, the total goes up to eleven thousand nine hundred euros.
+
+47
+00:02:39,104 --> 00:02:42,150
+Here is the sixth and last exercise, exam style.
+
+48
+00:02:42,940 --> 00:02:47,901
+The PivotTable of premium by region uses the fixed range from A1 to D9 as its
+
+49
+00:02:47,941 --> 00:02:48,356
+source.
+
+50
+00:02:49,146 --> 00:02:51,906
+We add two policies, in rows ten and eleven.
+
+51
+00:02:52,696 --> 00:02:56,689
+First question, what grand total does the PivotTable show after Refresh?
+
+52
+00:02:57,629 --> 00:03:01,374
+Second question, after converting the source into a structured table and
+
+53
+00:03:01,414 --> 00:03:04,266
+refreshing, what are the total, the South and the East?
+
+54
+00:03:05,206 --> 00:03:06,755
+Pause the video and work it out.
+
+55
+00:03:15,295 --> 00:03:16,301
+Here is the solution.
+
+56
+00:03:17,091 --> 00:03:20,977
+With the fixed range, rows ten and eleven are ignored, and the total stays at ten
+
+57
+00:03:21,017 --> 00:03:22,334
+thousand nine hundred euros.
+
+58
+00:03:23,124 --> 00:03:27,056
+After converting to a structured table and refreshing, the South goes up to four
+
+59
+00:03:27,096 --> 00:03:30,531
+thousand nine hundred euros, and the East to two thousand six hundred.
+
+60
+00:03:31,321 --> 00:03:35,377
+The check gives ten thousand nine hundred, plus one thousand, plus nine hundred,
+
+61
+00:03:35,417 --> 00:03:37,681
+which is twelve thousand eight hundred euros.
+
+62
+00:03:40,720 --> 00:03:41,839
+Let's sum up this lesson.
+
+63
+00:03:42,629 --> 00:03:44,804
+A PivotTable does not recalculate by itself.
+
+64
+00:03:45,594 --> 00:03:50,812
+You refresh it with Alt and F5, or refresh everything with Ctrl, Alt and F5.
+
+65
+00:03:51,602 --> 00:03:54,838
+Its source must be a structured table, which grows by itself.
+
+66
+00:03:55,628 --> 00:03:59,251
+And GETPIVOTDATA targets a value by the name of its group, not by its cell.
+

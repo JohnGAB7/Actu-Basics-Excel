@@ -1,0 +1,224 @@
+1
+00:00:01,203 --> 00:00:02,167
+You can now filter.
+
+2
+00:00:02,957 --> 00:00:07,244
+The fifth chapter is the PivotChart, which follows its table with every filter and
+
+3
+00:00:07,284 --> 00:00:07,824
+every sort.
+
+4
+00:00:09,360 --> 00:00:10,770
+Here is the definition first.
+
+5
+00:00:11,560 --> 00:00:13,407
+A PivotChart is a chart linked to a PivotTable.
+
+6
+00:00:14,197 --> 00:00:17,659
+You create it in the PivotTable Analyze tab, with the PivotChart button.
+
+7
+00:00:18,449 --> 00:00:21,212
+It shows the groups of the table, without the grand total.
+
+8
+00:00:22,002 --> 00:00:26,157
+And any filter, slicer or sort applied to the table changes the chart at the same
+
+9
+00:00:26,197 --> 00:00:28,021
+time, because the two stay together.
+
+10
+00:00:29,361 --> 00:00:33,070
+In plain words, the table gives the numbers, and the chart lets you see them.
+
+11
+00:00:33,860 --> 00:00:36,909
+One click on a slicer, and both change at the same time.
+
+12
+00:00:38,249 --> 00:00:39,453
+Here is a first example.
+
+13
+00:00:40,243 --> 00:00:43,959
+We click in the table of premium by region, then on PivotChart, and we choose
+
+14
+00:00:43,999 --> 00:00:46,154
+columns, as in Level 3 to compare categories.
+
+15
+00:00:46,944 --> 00:00:50,480
+The bars follow the same order as the table, East, North and South.
+
+16
+00:00:51,270 --> 00:00:52,588
+The North clearly leads.
+
+17
+00:00:53,378 --> 00:00:57,530
+Together, the three columns make ten thousand nine hundred euros, but the grand
+
+18
+00:00:57,570 --> 00:00:58,591
+total has no column.
+
+19
+00:01:00,631 --> 00:01:01,934
+Let's move to the second example.
+
+20
+00:01:02,724 --> 00:01:06,060
+We add the Product slicer from the previous lesson, and we click on Auto.
+
+21
+00:01:06,850 --> 00:01:10,635
+The table keeps only the Auto policies, and the chart is redrawn at once.
+
+22
+00:01:11,425 --> 00:01:14,563
+The North stays in the lead, with two thousand five hundred euros.
+
+23
+00:01:15,353 --> 00:01:17,563
+The three columns make five thousand euros.
+
+24
+00:01:18,353 --> 00:01:20,747
+So a single click filters the table and the chart.
+
+25
+00:01:22,787 --> 00:01:24,155
+Here is the third example.
+
+26
+00:01:24,945 --> 00:01:27,271
+By default, the regions are in alphabetical order.
+
+27
+00:01:28,061 --> 00:01:31,936
+We right-click a premium in the table, then choose Sort Largest to Smallest.
+
+28
+00:01:32,726 --> 00:01:34,615
+The table and the chart are sorted together.
+
+29
+00:01:35,405 --> 00:01:38,285
+The North comes first, then the South, then the East.
+
+30
+00:01:39,075 --> 00:01:42,570
+The columns go down like a staircase, and the ranking reads at a glance.
+
+31
+00:01:44,610 --> 00:01:45,710
+Now for the common mistake.
+
+32
+00:01:46,500 --> 00:01:50,245
+We select the PivotTable with the mouse, total included, and insert a regular
+
+33
+00:01:50,285 --> 00:01:50,540
+chart.
+
+34
+00:01:51,330 --> 00:01:55,232
+The grand total row becomes a column, which crushes the three regions.
+
+35
+00:01:56,022 --> 00:01:57,984
+The fix is to use the PivotChart button.
+
+36
+00:01:58,774 --> 00:02:00,725
+The PivotChart never shows the grand total.
+
+37
+00:02:01,515 --> 00:02:04,604
+So always draw the PivotChart, not a regular chart.
+
+38
+00:02:06,935 --> 00:02:09,417
+Here is the fifth exercise, exam style.
+
+39
+00:02:10,207 --> 00:02:12,854
+A PivotChart is linked to this table of premium by product.
+
+40
+00:02:13,644 --> 00:02:17,478
+First question, in what order are the columns after sorting from largest to
+
+41
+00:02:17,518 --> 00:02:17,943
+smallest?
+
+42
+00:02:18,883 --> 00:02:22,080
+Second question, we then click on East in the Region slicer.
+
+43
+00:02:22,870 --> 00:02:25,204
+Which columns remain, and how tall are they?
+
+44
+00:02:26,144 --> 00:02:27,693
+Pause the video and work it out.
+
+45
+00:02:36,233 --> 00:02:37,239
+Here is the solution.
+
+46
+00:02:38,029 --> 00:02:42,563
+After sorting, the order is Auto, Health, then Home, from five thousand down to one
+
+47
+00:02:42,603 --> 00:02:44,106
+thousand five hundred euros.
+
+48
+00:02:44,896 --> 00:02:47,689
+With the East slicer, only two policies are left.
+
+49
+00:02:48,479 --> 00:02:52,176
+Two columns remain, Auto at one thousand euros and Home at seven hundred.
+
+50
+00:02:52,966 --> 00:02:55,990
+The Health column disappears, because the East has no Health policy.
+
+51
+00:02:56,780 --> 00:03:00,892
+The displayed total is therefore one thousand seven hundred euros, the total
+
+52
+00:03:00,932 --> 00:03:01,984
+premium of the East.
+
+53
+00:03:05,024 --> 00:03:06,143
+Let's sum up this lesson.
+
+54
+00:03:06,933 --> 00:03:11,369
+You create the PivotChart in the Analyze tab, and it never shows the grand total.
+
+55
+00:03:12,159 --> 00:03:14,482
+A slicer filters the table and the chart together.
+
+56
+00:03:15,272 --> 00:03:18,826
+And to rank the groups, you sort them from largest to smallest.
+

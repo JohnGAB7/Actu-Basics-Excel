@@ -1,0 +1,268 @@
+1
+00:00:01,201 --> 00:00:05,930
+Dernier chapitre avant les exercices, actualiser le tableau croisé et lire ses
+
+2
+00:00:05,970 --> 00:00:09,232
+valeurs avec une formule qui ne se trompe pas de case.
+
+3
+00:00:10,770 --> 00:00:12,751
+Voici d'abord la définition.
+
+4
+00:00:13,541 --> 00:00:18,636
+Contrairement à une formule, un tableau croisé dynamique ne se recalcule pas tout
+
+5
+00:00:18,676 --> 00:00:20,411
+seul quand la source change.
+
+6
+00:00:21,201 --> 00:00:26,646
+Il faut l'actualiser, avec le bouton Actualiser de l'onglet Analyse, ou avec
+
+7
+00:00:26,686 --> 00:00:27,368
+Alt et F5.
+
+8
+00:00:28,158 --> 00:00:31,932
+Le bouton Actualiser tout met à jour tous les tableaux du classeur.
+
+9
+00:00:32,722 --> 00:00:36,247
+Enfin, la fonction LIREDONNEESTABCROISDYNAMIQUE lit une
+
+10
+00:00:36,287 --> 00:00:41,497
+valeur du tableau croisé, en la désignant par les noms des champs, et non par une
+
+11
+00:00:41,537 --> 00:00:42,015
+cellule.
+
+12
+00:00:43,355 --> 00:00:48,241
+En clair, le tableau croisé est une photo de la source, prise au moment de sa
+
+13
+00:00:48,281 --> 00:00:48,817
+création.
+
+14
+00:00:49,607 --> 00:00:53,029
+Actualiser, c'est reprendre la photo après un changement.
+
+15
+00:00:54,369 --> 00:00:56,171
+Voici un premier exemple.
+
+16
+00:00:56,961 --> 00:01:00,820
+Un nouveau contrat arrive au Sud, une Santé à mille euros.
+
+17
+00:01:01,610 --> 00:01:05,902
+On le saisit sur la ligne sous le tableau Contrats, qui s'agrandit tout seul.
+
+18
+00:01:06,692 --> 00:01:11,172
+Pourtant, le tableau croisé reste inchangé, le Sud affiche toujours trois
+
+19
+00:01:11,212 --> 00:01:12,596
+mille neuf cents euros.
+
+20
+00:01:13,386 --> 00:01:17,421
+On clique dans le tableau croisé, et on appuie sur Alt et F5.
+
+21
+00:01:18,211 --> 00:01:22,854
+Le Sud passe à quatre mille neuf cents euros, et le total à onze mille neuf
+
+22
+00:01:22,894 --> 00:01:23,229
+cents.
+
+23
+00:01:25,269 --> 00:01:27,341
+Passons au deuxième exemple.
+
+24
+00:01:28,131 --> 00:01:32,259
+En D4, on veut la prime du Nord, reliée au tableau croisé.
+
+25
+00:01:33,049 --> 00:01:36,640
+On tape le signe égal, puis on clique sur la cellule du Nord.
+
+26
+00:01:37,430 --> 00:01:39,160
+Excel n'écrit pas B5.
+
+27
+00:01:39,950 --> 00:01:44,074
+Il écrit à la place
+
+28
+00:01:44,114 --> 00:01:57,224
+=LIREDONNEESTABCROISDYNAMIQUE("Prime";$A$3;"Région";"Nord").
+
+29
+00:01:58,014 --> 00:02:00,794
+La cellule affiche cinq mille trois cents euros.
+
+30
+00:02:01,584 --> 00:02:05,964
+Si le tableau change de forme, la formule retrouve toujours le Nord.
+
+31
+00:02:08,004 --> 00:02:09,901
+Voici le troisième exemple.
+
+32
+00:02:10,691 --> 00:02:13,206
+On ajoute le produit dans la zone des colonnes.
+
+33
+00:02:13,996 --> 00:02:19,009
+Le tableau s'élargit, et on déplace la formule en B9, hors du tableau.
+
+34
+00:02:19,799 --> 00:02:23,478
+Une référence B5 viserait maintenant la case Nord et Auto.
+
+35
+00:02:24,268 --> 00:02:29,013
+La formule, elle, renvoie toujours la prime du Nord, la somme de deux mille cinq
+
+36
+00:02:29,053 --> 00:02:33,020
+cents, huit cents et deux mille, soit cinq mille trois cents euros.
+
+37
+00:02:35,060 --> 00:02:37,316
+Voici maintenant l'erreur fréquente.
+
+38
+00:02:38,106 --> 00:02:44,157
+Le tableau croisé a été créé sur une plage fixe, de A1 à D9, et non sur un tableau
+
+39
+00:02:44,197 --> 00:02:44,900
+structuré.
+
+40
+00:02:45,690 --> 00:02:49,015
+On ajoute le contrat en ligne dix, puis on actualise.
+
+41
+00:02:49,805 --> 00:02:54,449
+Le total reste à dix mille neuf cents euros, car la ligne dix est hors de la
+
+42
+00:02:54,489 --> 00:02:54,819
+plage.
+
+43
+00:02:55,609 --> 00:02:57,579
+La correction vient du Niveau 3.
+
+44
+00:02:58,369 --> 00:03:03,777
+On convertit la plage en tableau structuré avec Ctrl et T, puis on choisit ce tableau
+
+45
+00:03:03,817 --> 00:03:06,854
+comme source, avec Changer la source de données.
+
+46
+00:03:07,644 --> 00:03:11,746
+Après actualisation, le total passe à onze mille neuf cents euros.
+
+47
+00:03:13,792 --> 00:03:17,655
+Voici le sixième et dernier exercice, de type examen.
+
+48
+00:03:18,445 --> 00:03:23,630
+Le tableau croisé des primes par région a pour source la plage fixe de A1 à D9.
+
+49
+00:03:24,420 --> 00:03:27,650
+On ajoute deux contrats, en lignes dix et onze.
+
+50
+00:03:28,440 --> 00:03:33,488
+Première question, quel total général affiche le tableau croisé après Actualiser
+
+51
+00:03:33,528 --> 00:03:33,552
+?
+
+52
+00:03:34,492 --> 00:03:40,436
+Deuxième question, après avoir converti la source en tableau structuré et actualisé,
+
+53
+00:03:40,476 --> 00:03:43,143
+que valent le total, le Sud et l'Est ?
+
+54
+00:03:44,083 --> 00:03:46,332
+Mets la vidéo en pause et cherche.
+
+55
+00:03:54,872 --> 00:03:56,869
+Voici maintenant la correction.
+
+56
+00:03:57,659 --> 00:04:03,013
+Avec la plage fixe, les lignes dix et onze sont ignorées, et le total reste à dix
+
+57
+00:04:03,053 --> 00:04:04,545
+mille neuf cents euros.
+
+58
+00:04:05,335 --> 00:04:10,352
+Après la conversion en tableau structuré et l'actualisation, le Sud passe à quatre
+
+59
+00:04:10,392 --> 00:04:13,805
+mille neuf cents euros, et l'Est à deux mille six cents.
+
+60
+00:04:14,595 --> 00:04:19,507
+Le contrôle donne dix mille neuf cents, plus mille, plus neuf cents, soit douze
+
+61
+00:04:19,547 --> 00:04:20,949
+mille huit cents euros.
+
+62
+00:04:23,986 --> 00:04:26,246
+Retenons l'essentiel de cette leçon.
+
+63
+00:04:27,036 --> 00:04:29,922
+Un tableau croisé ne se recalcule pas tout seul.
+
+64
+00:04:30,712 --> 00:04:36,533
+On l'actualise avec Alt et F5, ou on actualise tout avec Ctrl, Alt et F5.
+
+65
+00:04:37,323 --> 00:04:41,094
+Sa source doit être un tableau structuré, qui grandit tout seul.
+
+66
+00:04:41,884 --> 00:04:46,777
+Et LIREDONNEESTABCROISDYNAMIQUE vise une valeur par le nom de son groupe, et non
+
+67
+00:04:46,817 --> 00:04:47,702
+par sa cellule.
+

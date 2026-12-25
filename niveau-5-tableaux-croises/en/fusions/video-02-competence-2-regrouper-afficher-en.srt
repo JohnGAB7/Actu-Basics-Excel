@@ -1,0 +1,256 @@
+1
+00:00:01,198 --> 00:00:02,766
+You can create a PivotTable.
+
+2
+00:00:03,556 --> 00:00:06,817
+The second chapter is about grouping dates by month and showing the share of each
+
+3
+00:00:06,857 --> 00:00:07,062
+group.
+
+4
+00:00:08,600 --> 00:00:10,010
+Here is the definition first.
+
+5
+00:00:10,800 --> 00:00:14,847
+Grouping, in a PivotTable, means gathering several values of a field into a single
+
+6
+00:00:14,887 --> 00:00:15,146
+group.
+
+7
+00:00:15,936 --> 00:00:18,524
+You gather dates by month, or numbers into bands.
+
+8
+00:00:19,314 --> 00:00:22,232
+You right-click the field, then choose Group and the step of the grouping.
+
+9
+00:00:23,022 --> 00:00:26,979
+Showing values differently means showing, for example, the share of each group in
+
+10
+00:00:27,019 --> 00:00:28,607
+the grand total, as a percentage.
+
+11
+00:00:29,397 --> 00:00:33,744
+In both cases, the data does not change, only the display changes.
+
+12
+00:00:35,084 --> 00:00:37,384
+In plain words, grouping makes bigger piles.
+
+13
+00:00:38,174 --> 00:00:39,926
+The eight dates become three months.
+
+14
+00:00:40,716 --> 00:00:44,050
+And the percentage of the total says which slice of the cake goes to each group.
+
+15
+00:00:45,390 --> 00:00:46,594
+Here is a first example.
+
+16
+00:00:47,384 --> 00:00:49,235
+We place the Date field in the rows area.
+
+17
+00:00:50,025 --> 00:00:52,995
+We get one row per day, which is too detailed for a report.
+
+18
+00:00:53,785 --> 00:00:56,173
+We right-click a date, choose Group, then Months.
+
+19
+00:00:56,963 --> 00:00:58,261
+Only three rows remain.
+
+20
+00:00:59,051 --> 00:01:03,019
+For January, Excel adds one thousand two hundred, two thousand four hundred and
+
+21
+00:01:03,059 --> 00:01:06,063
+eight hundred, which gives four thousand four hundred euros.
+
+22
+00:01:06,853 --> 00:01:10,556
+February gives four thousand five hundred euros, and it is the best month.
+
+23
+00:01:11,346 --> 00:01:14,366
+Recent versions of Excel even group dates by themselves.
+
+24
+00:01:16,406 --> 00:01:17,709
+Let's move to the second example.
+
+25
+00:01:18,499 --> 00:01:20,055
+We start from premium by region.
+
+26
+00:01:20,845 --> 00:01:24,906
+We right-click an amount, then choose Show Values As, and percent of grand total.
+
+27
+00:01:25,696 --> 00:01:28,654
+For each region, Excel divides its premium by the total.
+
+28
+00:01:29,444 --> 00:01:33,576
+For the North, five thousand three hundred divided by ten thousand nine hundred gives
+
+29
+00:01:33,616 --> 00:01:36,766
+zero point four eight six, that is forty-eight point six percent.
+
+30
+00:01:37,556 --> 00:01:39,738
+The three shares add up to one hundred percent.
+
+31
+00:01:40,528 --> 00:01:42,977
+So the North brings in almost half of the premium.
+
+32
+00:01:45,017 --> 00:01:47,258
+Here is the third example, with numbers.
+
+33
+00:01:48,048 --> 00:01:51,024
+We place the premium in rows and the count of policies in values.
+
+34
+00:01:51,814 --> 00:01:53,207
+Each amount has its own row.
+
+35
+00:01:53,997 --> 00:01:57,785
+We group the premium, starting at zero, ending at two thousand nine hundred
+
+36
+00:01:57,825 --> 00:01:59,724
+ninety-nine, by steps of one thousand.
+
+37
+00:02:00,514 --> 00:02:01,698
+We get three bands.
+
+38
+00:02:02,488 --> 00:02:06,855
+Two policies under one thousand euros, four between one thousand and one thousand
+
+39
+00:02:06,895 --> 00:02:09,848
+nine hundred ninety-nine, and two from two thousand up.
+
+40
+00:02:10,638 --> 00:02:12,773
+The total is indeed eight policies.
+
+41
+00:02:14,813 --> 00:02:15,913
+Now for the common mistake.
+
+42
+00:02:16,703 --> 00:02:19,324
+A single date in the source table was entered as text.
+
+43
+00:02:20,114 --> 00:02:24,553
+When you try to group, Excel refuses, with the message Cannot group that selection.
+
+44
+00:02:25,343 --> 00:02:26,942
+The fix comes from Level 3.
+
+45
+00:02:27,732 --> 00:02:31,197
+We convert the column into real dates in the source table, then refresh the
+
+46
+00:02:31,237 --> 00:02:33,066
+PivotTable, and grouping by month works.
+
+47
+00:02:35,108 --> 00:02:36,543
+Let's move to the second exercise.
+
+48
+00:02:37,333 --> 00:02:38,487
+The dates are grouped by month.
+
+49
+00:02:39,277 --> 00:02:41,028
+How many policies does each month have?
+
+50
+00:02:41,968 --> 00:02:46,721
+And what share of total premium does each month represent, as a percentage with one
+
+51
+00:02:46,761 --> 00:02:47,183
+decimal?
+
+52
+00:02:48,123 --> 00:02:49,672
+Pause the video and work it out.
+
+53
+00:02:56,212 --> 00:02:57,218
+Here is the solution.
+
+54
+00:02:58,008 --> 00:03:02,468
+We count three policies in January, three in February and two in March, which is
+
+55
+00:03:02,508 --> 00:03:03,312
+eight in total.
+
+56
+00:03:04,102 --> 00:03:07,857
+For the percentages, January is four thousand four hundred divided by ten
+
+57
+00:03:07,897 --> 00:03:10,820
+thousand nine hundred, which is forty point four percent.
+
+58
+00:03:11,610 --> 00:03:15,714
+February is forty-one point three percent, and March eighteen point three.
+
+59
+00:03:16,504 --> 00:03:18,686
+The three shares add up to one hundred percent.
+
+60
+00:03:21,226 --> 00:03:22,345
+Let's sum up this lesson.
+
+61
+00:03:23,135 --> 00:03:27,307
+A right-click, then Group, gathers dates by month and numbers into bands.
+
+62
+00:03:28,097 --> 00:03:32,303
+Showing values as a percentage of the grand total gives the share of each group,
+
+63
+00:03:32,343 --> 00:03:34,691
+and the shares add up to one hundred percent.
+
+64
+00:03:35,481 --> 00:03:39,728
+Finally, to group, you need real dates and real numbers in the source table.
+

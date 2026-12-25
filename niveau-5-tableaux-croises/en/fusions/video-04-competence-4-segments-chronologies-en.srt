@@ -1,0 +1,244 @@
+1
+00:00:01,203 --> 00:00:02,591
+The calculations are in place.
+
+2
+00:00:03,381 --> 00:00:07,143
+The fourth chapter covers slicers and timelines, which filter the table in a
+
+3
+00:00:07,183 --> 00:00:07,793
+single click.
+
+4
+00:00:09,330 --> 00:00:10,740
+Here is the definition first.
+
+5
+00:00:11,530 --> 00:00:15,838
+A slicer is a panel of buttons, one button per value of a field, for example one
+
+6
+00:00:15,878 --> 00:00:16,871
+button per product.
+
+7
+00:00:17,661 --> 00:00:19,480
+A click on a button filters the PivotTable.
+
+8
+00:00:20,270 --> 00:00:24,012
+A timeline does the same for a date field, with a bar of months or quarters.
+
+9
+00:00:24,802 --> 00:00:28,944
+You add them in the PivotTable Analyze tab, with Insert Slicer and Insert
+
+10
+00:00:28,984 --> 00:00:29,460
+Timeline.
+
+11
+00:00:30,250 --> 00:00:32,962
+Their big advantage is that the current filter stays visible.
+
+12
+00:00:34,302 --> 00:00:37,461
+In plain words, a slicer is a remote control for your table.
+
+13
+00:00:38,251 --> 00:00:42,112
+Each button picks the cards to keep, and the totals are recalculated at once.
+
+14
+00:00:43,452 --> 00:00:44,656
+Here is a first example.
+
+15
+00:00:45,446 --> 00:00:47,128
+We insert a slicer on the Product field.
+
+16
+00:00:47,918 --> 00:00:52,457
+It shows three buttons, Auto, Home and Health, all lit.
+
+17
+00:00:53,247 --> 00:00:54,007
+We click on Auto.
+
+18
+00:00:54,797 --> 00:00:56,923
+The table keeps only the Auto policies.
+
+19
+00:00:57,713 --> 00:01:01,503
+For the North, one thousand two hundred plus one thousand three hundred remain,
+
+20
+00:01:01,543 --> 00:01:03,490
+which is two thousand five hundred euros.
+
+21
+00:01:04,280 --> 00:01:08,240
+The total drops to five thousand euros, the total of the Auto premiums.
+
+22
+00:01:10,280 --> 00:01:11,583
+Let's move to the second example.
+
+23
+00:01:12,373 --> 00:01:13,953
+We want Auto and Health together.
+
+24
+00:01:14,743 --> 00:01:17,202
+We hold down the Ctrl key, and click on Health.
+
+25
+00:01:17,992 --> 00:01:18,946
+Two buttons are lit.
+
+26
+00:01:19,736 --> 00:01:23,641
+For the South, we add one thousand five hundred of Auto and two thousand four
+
+27
+00:01:23,681 --> 00:01:26,818
+hundred of Health, which is three thousand nine hundred euros.
+
+28
+00:01:27,608 --> 00:01:30,174
+The total is nine thousand four hundred euros.
+
+29
+00:01:30,964 --> 00:01:34,676
+To check, we take the two Home policies, eight hundred and seven hundred, away from
+
+30
+00:01:34,716 --> 00:01:35,851
+ten thousand nine hundred.
+
+31
+00:01:37,891 --> 00:01:40,376
+Here is the third example, with a timeline on the Date field.
+
+32
+00:01:41,166 --> 00:01:43,737
+It shows a bar with January, February and March.
+
+33
+00:01:44,527 --> 00:01:45,575
+We click on February.
+
+34
+00:01:46,365 --> 00:01:50,266
+Three policies remain, one per region, one thousand euros in the East, two thousand
+
+35
+00:01:50,306 --> 00:01:52,925
+in the North and one thousand five hundred in the South.
+
+36
+00:01:53,715 --> 00:01:57,636
+The total is four thousand five hundred euros, the same as February in the
+
+37
+00:01:57,676 --> 00:01:58,493
+previous lesson.
+
+38
+00:02:00,533 --> 00:02:01,633
+Now for the common mistake.
+
+39
+00:02:02,423 --> 00:02:06,206
+We send a report that announces five thousand euros of premium in total.
+
+40
+00:02:06,996 --> 00:02:09,468
+But we forgot that the slicer was still filtering on Auto.
+
+41
+00:02:10,258 --> 00:02:12,660
+Before copying a total, look at the slicers.
+
+42
+00:02:13,450 --> 00:02:17,380
+The Clear Filter button, at the top right of the slicer, lights all the buttons
+
+43
+00:02:17,420 --> 00:02:20,697
+again, and the total goes back to ten thousand nine hundred euros.
+
+44
+00:02:22,745 --> 00:02:24,320
+Here is the fourth exercise.
+
+45
+00:02:25,110 --> 00:02:27,116
+The PivotTable shows premium by product.
+
+46
+00:02:27,906 --> 00:02:31,919
+The Region slicer keeps only the North, and the timeline keeps January and
+
+47
+00:02:31,959 --> 00:02:32,412
+February.
+
+48
+00:02:33,202 --> 00:02:36,705
+What premium does the table show for each product, and what is the total?
+
+49
+00:02:37,645 --> 00:02:39,194
+Pause the video and work it out.
+
+50
+00:02:45,734 --> 00:02:46,740
+Here is the solution.
+
+51
+00:02:47,530 --> 00:02:51,009
+The two filters keep the North policies dated January or February.
+
+52
+00:02:51,799 --> 00:02:55,957
+There are three of them, P-201, P-203 and P-206.
+
+53
+00:02:56,747 --> 00:03:00,754
+The table shows one thousand two hundred euros for Auto, eight hundred for Home and
+
+54
+00:03:00,794 --> 00:03:01,924
+two thousand for Health.
+
+55
+00:03:02,714 --> 00:03:04,489
+The total is four thousand euros.
+
+56
+00:03:05,279 --> 00:03:09,415
+Policy P-208 from the North is excluded, because it is dated March.
+
+57
+00:03:11,957 --> 00:03:13,076
+Let's sum up this lesson.
+
+58
+00:03:13,866 --> 00:03:17,835
+You insert a slicer to filter a field, and a timeline to filter dates.
+
+59
+00:03:18,625 --> 00:03:21,136
+With the Ctrl key, you keep several buttons.
+
+60
+00:03:21,926 --> 00:03:25,487
+And before copying a total, you check the slicers, then click on Clear Filter if
+
+61
+00:03:25,527 --> 00:03:25,802
+needed.
+

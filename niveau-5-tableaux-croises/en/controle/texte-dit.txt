@@ -1,0 +1,380 @@
+### chapitres
+ch-01	0.00-2.50	Let's begin with the first chapter, the PivotTable.
+ch-01	2.90-6.41	It summarizes a whole table in a few clicks, without a single formula.
+ch-02	0.00-1.61	You can create a PivotTable.
+ch-02	2.01-5.55	The second chapter is about grouping dates by month and showing the share of each group.
+ch-03	0.00-1.34	You can now group values.
+ch-03	1.74-6.18	The third chapter covers calculated fields, to get a correct ratio such as claims over premium.
+ch-04	0.00-1.43	The calculations are in place.
+ch-04	1.83-6.28	The fourth chapter covers slicers and timelines, which filter the table in a single click.
+ch-05	0.00-1.00	You can now filter.
+ch-05	1.40-6.31	The fifth chapter is the PivotChart, which follows its table with every filter and every sort.
+ch-06	0.00-2.34	Here is the last chapter before the exercises.
+ch-06	2.74-7.51	You will refresh the PivotTable and read its values with a formula that never picks the wrong cell.
+
+### exercices
+ex-00-methode	0.00-1.67	Now it's time for the exercises.
+ex-00-methode	2.07-7.40	There are six of them, from simple to exam style, then a project that answers the question from the start.
+ex-00-methode	7.80-9.78	They use the eight policies of the lessons.
+ex-00-methode	10.18-14.44	For each one, read the question, pause the video and work it out before you watch the solution.
+ex-01-enonce	0.00-1.58	Let's start with the first exercise.
+ex-01-enonce	1.98-3.74	We want the sum of claims by product.
+ex-01-enonce	4.14-7.87	Which field do you place in the rows area, and which one in the values area?
+ex-01-enonce	8.47-10.54	Then compute the four amounts of column B.
+ex-01-enonce	10.94-12.53	Pause the video and work it out.
+ex-01-correction	0.00-1.05	Here is the solution.
+ex-01-correction	1.45-5.20	The product goes in the rows area, and the claims go in the values area.
+ex-01-correction	5.60-11.72	For Auto, we add three hundred, six hundred, zero and five hundred, which is one thousand four hundred euros.
+ex-01-correction	12.12-16.02	Home comes to two hundred euros, and Health to one thousand nine hundred.
+ex-01-correction	16.42-20.54	The check gives three thousand five hundred euros, exactly the total claims.
+ex-02-enonce	0.00-1.48	Let's move to the second exercise.
+ex-02-enonce	1.88-3.07	The dates are grouped by month.
+ex-02-enonce	3.47-5.26	How many policies does each month have?
+ex-02-enonce	5.86-11.12	And what share of total premium does each month represent, as a percentage with one decimal?
+ex-02-enonce	11.71-13.30	Pause the video and work it out.
+ex-02-correction	0.00-1.05	Here is the solution.
+ex-02-correction	1.45-6.79	We count three policies in January, three in February and two in March, which is eight in total.
+ex-02-correction	7.19-13.95	For the percentages, January is four thousand four hundred divided by ten thousand nine hundred, which is forty point four percent.
+ex-02-correction	14.35-18.49	February is forty-one point three percent, and March eighteen point three.
+ex-02-correction	18.89-21.11	The three shares add up to one hundred percent.
+ex-03-enonce	0.00-1.50	Here is the third exercise.
+ex-03-enonce	1.90-4.76	The PivotTable gives premium and claims by product.
+ex-03-enonce	5.16-9.06	We add the calculated field Ratio, equal to Claims divided by Premium.
+ex-03-enonce	9.46-11.69	Compute the four ratios, with one decimal.
+ex-03-enonce	12.09-13.81	Which product has the highest ratio?
+ex-03-enonce	14.41-16.00	Pause the video and work it out.
+ex-03-correction	0.00-1.05	Here is the solution.
+ex-03-correction	1.45-5.79	For Auto, one thousand four hundred divided by five thousand gives twenty-eight percent.
+ex-03-correction	6.19-10.95	For Home, two hundred divided by one thousand five hundred gives thirteen point three percent.
+ex-03-correction	11.35-18.66	For Health, one thousand nine hundred divided by four thousand four hundred gives forty-three point two percent, the highest ratio.
+ex-03-correction	19.06-22.30	The total is thirty-two point one percent, as in lesson three.
+ex-04-enonce	0.00-1.61	Here is the fourth exercise.
+ex-04-enonce	2.02-4.06	The PivotTable shows premium by product.
+ex-04-enonce	4.46-9.01	The Region slicer keeps only the North, and the timeline keeps January and February.
+ex-04-enonce	9.41-12.95	What premium does the table show for each product, and what is the total?
+ex-04-enonce	13.55-15.14	Pause the video and work it out.
+ex-04-correction	0.00-1.05	Here is the solution.
+ex-04-correction	1.45-4.96	The two filters keep the North policies dated January or February.
+ex-04-correction	5.37-9.56	There are three of them, P-201, P-203 and P-206.
+ex-04-correction	9.96-15.18	The table shows one thousand two hundred euros for Auto, eight hundred for Home and two thousand for Health.
+ex-04-correction	15.58-17.40	The total is four thousand euros.
+ex-04-correction	17.80-21.97	Policy P-208 from the North is excluded, because it is dated March.
+ex-05-enonce	0.00-2.52	Here is the fifth exercise, exam style.
+ex-05-enonce	2.92-5.61	A PivotChart is linked to this table of premium by product.
+ex-05-enonce	6.01-10.35	First question, in what order are the columns after sorting from largest to smallest?
+ex-05-enonce	10.95-14.18	Second question, we then click on East in the Region slicer.
+ex-05-enonce	14.58-16.96	Which columns remain, and how tall are they?
+ex-05-enonce	17.56-19.15	Pause the video and work it out.
+ex-05-correction	0.00-1.05	Here is the solution.
+ex-05-correction	1.45-7.56	After sorting, the order is Auto, Health, then Home, from five thousand down to one thousand five hundred euros.
+ex-05-correction	7.96-10.80	With the East slicer, only two policies are left.
+ex-05-correction	11.20-14.93	Two columns remain, Auto at one thousand euros and Home at seven hundred.
+ex-05-correction	15.33-18.40	The Health column disappears, because the East has no Health policy.
+ex-05-correction	18.80-24.04	The displayed total is therefore one thousand seven hundred euros, the total premium of the East.
+ex-06-enonce	0.00-3.09	Here is the sixth and last exercise, exam style.
+ex-06-enonce	3.49-8.94	The PivotTable of premium by region uses the fixed range from ay one to D nine as its source.
+ex-06-enonce	9.34-12.14	We add two policies, in rows ten and eleven.
+ex-06-enonce	12.54-16.58	First question, what grand total does the PivotTable show after Refresh?
+ex-06-enonce	17.18-23.85	Second question, after converting the source into a structured table and refreshing, what are the total, the South and the East?
+ex-06-enonce	24.45-26.04	Pause the video and work it out.
+ex-06-correction	0.00-1.05	Here is the solution.
+ex-06-correction	1.45-6.73	With the fixed range, rows ten and eleven are ignored, and the total stays at ten thousand nine hundred euros.
+ex-06-correction	7.13-14.58	After converting to a structured table and refreshing, the South goes up to four thousand nine hundred euros, and the East to two thousand six hundred.
+ex-06-correction	14.98-21.38	The check gives ten thousand nine hundred, plus one thousand, plus nine hundred, which is twelve thousand eight hundred euros.
+ex-07-projet-enonce	0.00-3.62	Finally, here is the Level 5 project, the question from the start.
+ex-07-projet-enonce	4.03-5.14	There are four steps.
+ex-07-projet-enonce	5.54-10.87	One, build the PivotTable of premium, with the region in rows and the dates grouped by month in columns.
+ex-07-projet-enonce	11.27-13.60	Two, find the month that brings in the most.
+ex-07-projet-enonce	14.00-19.21	Three, add the calculated field for the claims-to-premium ratio, and find the region hit hardest.
+ex-07-projet-enonce	19.61-22.09	Four, draw the PivotChart of premium by month.
+ex-07-projet-enonce	22.49-25.06	Pause the video, and do the whole project.
+ex-07-projet-correction	0.00-1.05	Here is the solution.
+ex-07-projet-correction	1.45-3.67	The table crosses the regions and the months.
+ex-07-projet-correction	4.08-11.95	For the North, January is one thousand two hundred plus eight hundred, which is two thousand euros, February two thousand, and March one thousand three hundred.
+ex-07-projet-correction	12.35-17.50	The month totals are four thousand four hundred, four thousand five hundred and two thousand euros.
+ex-07-projet-correction	17.90-19.75	So February brings in the most.
+ex-07-projet-correction	20.15-26.50	With the calculated field for the ratio, the East is the region hit hardest, at forty-seven point one percent.
+ex-08-projet-graphique	0.00-4.31	To compare three months, the column PivotChart is enough, since there are only a few points.
+ex-08-projet-graphique	4.71-8.17	February beats January by only one hundred euros.
+ex-08-projet-graphique	8.57-12.94	The three columns add up to ten thousand nine hundred euros, the total premium.
+ex-08-projet-graphique	13.34-15.95	So the answer is February, narrowly.
+ex-90-resume	0.00-1.24	Let's sum up Level 5.
+ex-90-resume	1.64-5.90	In a PivotTable, what you group goes in rows, and what you compute goes in values.
+ex-90-resume	6.30-10.03	You can group dates by month or amounts into bands, and show the share of each group.
+ex-90-resume	10.43-13.69	A calculated field divides sums, never rows one by one.
+ex-90-resume	14.09-17.26	Slicers, timelines and the PivotChart all filter together.
+ex-90-resume	17.66-21.71	Finally, the source is a structured table, and you refresh after every change.
+ex-91-action	0.00-3.19	If this video helped you, like it, share it and subscribe.
+ex-91-action	3.59-9.72	And tell me in the comments how many exercises you got right out of six, and which report you will turn into a PivotTable!
+ex-92-suite	0.00-2.85	Next comes Level 6, Power Query.
+ex-92-suite	3.25-10.09	You will learn to import and clean files, then to bring twelve months of data together in a single table, which feeds a PivotTable.
+ex-93-merci	0.00-3.23	Thank you for following all of Level 5.
+ex-93-merci	3.63-7.05	Well done for your work, and see you very soon on Actu Basics!
+
+### lecon-1
+l1-definition	0.00-1.45	Here is the definition first.
+l1-definition	1.85-4.41	A PivotTable is a table that summarizes a data table.
+l1-definition	4.81-8.77	It groups the rows that have the same value in a field, for example the same region.
+l1-definition	9.17-13.79	Then it computes a summary for each group, most often a sum or a count of rows.
+l1-definition	14.19-18.70	You build it by placing fields in four areas, rows, columns, values and filters.
+l1-definition	19.10-22.29	You create it from the Insert tab, starting from a structured table.
+l1-intuition	0.00-3.11	In plain words, imagine that each policy is a card.
+l1-intuition	3.51-7.46	You sort the cards into one pile per region, that is the rows area.
+l1-intuition	7.86-10.84	Then you take the total of each pile, that is the values area.
+l1-intuition	11.23-14.45	And you write no formula, Excel makes the piles for you.
+l1-exemple-1	0.00-1.24	Here is a first example.
+l1-exemple-1	1.64-6.14	The Policies table lists eight policies, with their region, their product and their premium.
+l1-exemple-1	6.54-11.00	We click in the table, then on the Insert tab, on PivotTable, and we choose a new worksheet.
+l1-exemple-1	11.40-14.14	The frame is empty, and the field list opens on the right.
+l1-exemple-1	14.54-16.41	We drag the Region field to the rows area.
+l1-exemple-1	16.81-20.41	Excel writes one row per region, East, North and South.
+l1-exemple-1	20.81-23.21	We drag the Premium field to the values area.
+l1-exemple-1	23.61-31.75	For the North, Excel adds one thousand two hundred, eight hundred, two thousand and one thousand three hundred, which gives five thousand three hundred euros.
+l1-exemple-1	32.15-38.38	The grand total is ten thousand nine hundred euros, and the check works out, it is indeed the sum of the eight premiums.
+l1-excel-1	0.00-2.52	Now let's see the same steps in the real Excel.
+l1-excel-1	2.92-4.58	You click a cell of the Policies table.
+l1-excel-2	0.00-2.56	On the Insert tab, you click the PivotTable button.
+l1-excel-3	0.00-2.96	Excel already suggests the Policies table as the source.
+l1-excel-3	3.36-5.36	You keep New Worksheet, then you click OK.
+l1-excel-4	0.00-2.62	A new sheet opens, with the field list on the right.
+l1-excel-5	0.00-4.28	You drag Region into the Rows area, then Premium into the Values area.
+l1-excel-6	0.00-2.75	Excel shows the sum of the premiums for each region.
+l1-excel-6	3.15-7.91	The Grand Total is ten thousand nine hundred euros, exactly as in the diagram.
+l1-exemple-2	0.00-1.34	Let's move to the second example.
+l1-exemple-2	1.74-5.57	We keep the region in rows, and we drag the Product field to the columns area.
+l1-exemple-2	5.97-9.26	The table becomes a cross table, with one column per product.
+l1-exemple-2	9.66-12.21	Each cell is the crossing of a region and a product.
+l1-exemple-2	12.62-19.70	The North and Auto, for example, give one thousand two hundred plus one thousand three hundred, which is two thousand five hundred euros.
+l1-exemple-2	20.10-23.76	A cell stays empty when no policy matches, like Home in the South.
+l1-exemple-2	24.16-33.88	Finally, the total of each column gives five thousand, one thousand five hundred and four thousand four hundred euros, and their sum is still ten thousand nine hundred euros.
+l1-exemple-3	0.00-1.41	Here is the third example.
+l1-exemple-3	1.81-4.20	We now want the number of policies per region.
+l1-exemple-3	4.60-8.71	We click on Sum of Premium, in the values area, then on Value Field Settings.
+l1-exemple-3	9.11-12.07	We choose to summarize by count, instead of sum.
+l1-exemple-3	12.47-17.05	The table then counts the rows of each group, two in the East, four in the North and two in the South.
+l1-exemple-3	17.45-20.42	The total is eight, like the eight policies of the table.
+l1-erreur	0.00-1.14	Now for the common mistake.
+l1-erreur	1.54-5.24	We drag the Premium field to the rows area, instead of the values area.
+l1-erreur	5.64-7.29	Excel does not compute anything.
+l1-erreur	7.69-10.63	It makes a list of all the different amounts, one per row.
+l1-erreur	11.03-12.00	The fix is simple.
+l1-erreur	12.40-15.85	We move Premium back to the values area, and Region to the rows area.
+l1-erreur	16.25-20.28	Remember that what you group goes in rows, and what you compute goes in values.
+l1-retenir	0.00-1.16	Let's sum up this lesson.
+l1-retenir	1.56-5.42	You create a PivotTable from the Insert tab, starting from a structured table.
+l1-retenir	5.82-9.26	What you group goes in rows, and what you compute goes in values.
+l1-retenir	9.66-11.94	A field in columns crosses two criteria.
+l1-retenir	12.34-15.29	In the value field settings, you choose sum or count.
+l1-retenir	15.69-18.85	And as a check, the grand total must equal the total of the table.
+
+### lecon-2
+l2-definition	0.00-1.45	Here is the definition first.
+l2-definition	1.85-6.24	Grouping, in a PivotTable, means gathering several values of a field into a single group.
+l2-definition	6.63-9.26	You gather dates by month, or numbers into bands.
+l2-definition	9.66-12.62	You right-click the field, then choose Group and the step of the grouping.
+l2-definition	13.02-18.65	Showing values differently means showing, for example, the share of each group in the grand total, as a percentage.
+l2-definition	19.05-23.43	In both cases, the data does not change, only the display changes.
+l2-intuition	0.00-2.34	In plain words, grouping makes bigger piles.
+l2-intuition	2.74-4.53	The eight dates become three months.
+l2-intuition	4.93-8.31	And the percentage of the total says which slice of the cake goes to each group.
+l2-exemple-1	0.00-1.24	Here is a first example.
+l2-exemple-1	1.64-3.54	We place the Date field in the rows area.
+l2-exemple-1	3.94-6.95	We get one row per day, which is too detailed for a report.
+l2-exemple-1	7.34-9.77	We right-click a date, choose Group, then Months.
+l2-exemple-1	10.17-11.51	Only three rows remain.
+l2-exemple-1	11.91-18.96	For January, Excel adds one thousand two hundred, two thousand four hundred and eight hundred, which gives four thousand four hundred euros.
+l2-exemple-1	19.36-23.11	February gives four thousand five hundred euros, and it is the best month.
+l2-exemple-1	23.51-26.57	Recent versions of Excel even group dates by themselves.
+l2-exemple-2	0.00-1.34	Let's move to the second example.
+l2-exemple-2	1.74-3.34	We start from premium by region.
+l2-exemple-2	3.74-7.84	We right-click an amount, then choose Show Values As, and percent of grand total.
+l2-exemple-2	8.24-11.24	For each region, Excel divides its premium by the total.
+l2-exemple-2	11.64-19.00	For the North, five thousand three hundred divided by ten thousand nine hundred gives zero point four eight six, that is forty-eight point six percent.
+l2-exemple-2	19.40-21.62	The three shares add up to one hundred percent.
+l2-exemple-2	22.02-24.51	So the North brings in almost half of the premium.
+l2-exemple-3	0.00-2.28	Here is the third example, with numbers.
+l2-exemple-3	2.68-5.70	We place the premium in rows and the count of policies in values.
+l2-exemple-3	6.10-7.53	Each amount has its own row.
+l2-exemple-3	7.93-13.70	We group the premium, starting at zero, ending at two thousand nine hundred ninety-nine, by steps of one thousand.
+l2-exemple-3	14.10-15.32	We get three bands.
+l2-exemple-3	15.72-23.12	Two policies under one thousand euros, four between one thousand and one thousand nine hundred ninety-nine, and two from two thousand up.
+l2-exemple-3	23.52-25.70	The total is indeed eight policies.
+l2-erreur	0.00-1.14	Now for the common mistake.
+l2-erreur	1.54-4.20	A single date in the source table was entered as text.
+l2-erreur	4.60-9.08	When you try to group, Excel refuses, with the message Cannot group that selection.
+l2-erreur	9.48-11.12	The fix comes from Level 3.
+l2-erreur	11.52-16.89	We convert the column into real dates in the source table, then refresh the PivotTable, and grouping by month works.
+l2-retenir	0.00-1.16	Let's sum up this lesson.
+l2-retenir	1.56-5.77	A right-click, then Group, gathers dates by month and numbers into bands.
+l2-retenir	6.17-12.80	Showing values as a percentage of the grand total gives the share of each group, and the shares add up to one hundred percent.
+l2-retenir	13.21-17.49	Finally, to group, you need real dates and real numbers in the source table.
+
+### lecon-3
+l3-definition	0.00-1.45	Here is the definition first.
+l3-definition	1.85-5.65	A calculated field is a new field of the PivotTable, defined by a formula.
+l3-definition	6.05-12.86	You create it in the PivotTable Analyze tab, with the Fields, Items, and Sets button, then Calculated Field.
+l3-definition	13.26-16.27	The formula uses the names of the fields, not cells.
+l3-definition	16.67-20.14	Excel applies it to the sums of each group, then to the grand total.
+l3-intuition	0.00-5.00	In plain words, Excel first adds up each pile, then it does the calculation.
+l3-intuition	5.40-9.92	For a ratio, that means the claims of the pile, divided by the premium of the pile.
+l3-intuition	10.32-14.04	It is the claims-to-premium ratio, which every insurer follows.
+l3-exemple-1	0.00-1.24	Here is a first example.
+l3-exemple-1	1.64-5.76	The PivotTable already shows the sum of premium and the sum of claims by region.
+l3-exemple-1	6.16-12.22	We create a calculated field, we name it Ratio, and we write the formula equals Claims divided by Premium.
+l3-exemple-1	12.62-19.11	For the North, Excel divides one thousand seven hundred by five thousand three hundred, which is thirty-two point one percent.
+l3-exemple-1	19.51-25.99	For the East, eight hundred divided by one thousand seven hundred gives forty-seven point one percent, the highest ratio.
+l3-exemple-1	26.39-32.43	The grand total is three thousand five hundred divided by ten thousand nine hundred, which is again thirty-two point one percent.
+l3-exemple-2	0.00-3.14	Let's move to the second example, to see the calculation in detail.
+l3-exemple-2	3.54-5.18	Take the two policies of the East.
+l3-exemple-2	5.58-12.50	The first one has one thousand euros of premium and six hundred euros of claims, the second one seven hundred and two hundred.
+l3-exemple-2	12.90-21.09	The PivotTable first adds, one thousand plus seven hundred equals one thousand seven hundred, and six hundred plus two hundred equals eight hundred.
+l3-exemple-2	21.50-26.30	It then divides eight hundred by one thousand seven hundred, which gives forty-seven point one percent.
+l3-exemple-3	0.00-1.41	Here is the third example.
+l3-exemple-3	1.81-4.75	The advisor earns a commission of ten percent of the premium.
+l3-exemple-3	5.15-10.17	We write a calculated field named Commission, equal to Premium times zero point one.
+l3-exemple-3	10.57-15.49	For the North, five thousand three hundred times zero point one gives five hundred thirty euros.
+l3-exemple-3	15.89-20.33	The grand total is one thousand ninety euros, which is ten percent of total premium.
+l3-erreur	0.00-1.14	Now for the common mistake.
+l3-erreur	1.54-6.09	We compute a ratio on each row of the source table, then ask the PivotTable for its average.
+l3-erreur	6.49-11.53	For the East, the average of sixty and twenty-eight point six gives forty-four point three percent.
+l3-erreur	11.93-15.01	That is wrong, because a small policy then weighs as much as a big one.
+l3-erreur	15.41-20.55	The calculated field divides the sums, and gives the right ratio, forty-seven point one percent.
+l3-retenir	0.00-1.16	Let's sum up this lesson.
+l3-retenir	1.56-6.13	A calculated field is created in the Analyze tab, with Fields, Items, and Sets.
+l3-retenir	6.53-8.61	Its formula uses the names of the fields.
+l3-retenir	9.01-12.31	Excel first adds up each group, then it applies the formula.
+l3-retenir	12.71-17.74	That is why a ratio is computed on the sums, and never as the average of the ratios of each row.
+
+### lecon-4
+l4-definition	0.00-1.45	Here is the definition first.
+l4-definition	1.85-7.23	A slicer is a panel of buttons, one button per value of a field, for example one button per product.
+l4-definition	7.63-9.49	A click on a button filters the PivotTable.
+l4-definition	9.89-13.67	A timeline does the same for a date field, with a bar of months or quarters.
+l4-definition	14.07-18.77	You add them in the PivotTable Analyze tab, with Insert Slicer and Insert Timeline.
+l4-definition	19.17-21.92	Their big advantage is that the current filter stays visible.
+l4-intuition	0.00-3.20	In plain words, a slicer is a remote control for your table.
+l4-intuition	3.60-7.50	Each button picks the cards to keep, and the totals are recalculated at once.
+l4-exemple-1	0.00-1.24	Here is a first example.
+l4-exemple-1	1.64-3.37	We insert a slicer on the Product field.
+l4-exemple-1	3.77-8.35	It shows three buttons, Auto, Home and Health, all lit.
+l4-exemple-1	8.75-9.55	We click on Auto.
+l4-exemple-1	9.95-12.11	The table keeps only the Auto policies.
+l4-exemple-1	12.51-18.33	For the North, one thousand two hundred plus one thousand three hundred remain, which is two thousand five hundred euros.
+l4-exemple-1	18.73-22.73	The total drops to five thousand euros, the total of the Auto premiums.
+l4-exemple-2	0.00-1.34	Let's move to the second example.
+l4-exemple-2	1.74-3.36	We want Auto and Health together.
+l4-exemple-2	3.76-6.26	We hold down the Ctrl key, and click on Health.
+l4-exemple-2	6.66-7.66	Two buttons are lit.
+l4-exemple-2	8.06-15.18	For the South, we add one thousand five hundred of Auto and two thousand four hundred of Health, which is three thousand nine hundred euros.
+l4-exemple-2	15.58-18.18	The total is nine thousand four hundred euros.
+l4-exemple-2	18.58-23.51	To check, we take the two Home policies, eight hundred and seven hundred, away from ten thousand nine hundred.
+l4-exemple-3	0.00-2.52	Here is the third example, with a timeline on the Date field.
+l4-exemple-3	2.92-5.54	It shows a bar with January, February and March.
+l4-exemple-3	5.93-7.02	We click on February.
+l4-exemple-3	7.42-14.02	Three policies remain, one per region, one thousand euros in the East, two thousand in the North and one thousand five hundred in the South.
+l4-exemple-3	14.42-19.24	The total is four thousand five hundred euros, the same as February in the previous lesson.
+l4-erreur	0.00-1.14	Now for the common mistake.
+l4-erreur	1.54-5.36	We send a report that announces five thousand euros of premium in total.
+l4-erreur	5.76-8.28	But we forgot that the slicer was still filtering on Auto.
+l4-erreur	8.68-11.12	Before copying a total, look at the slicers.
+l4-erreur	11.52-18.80	The Clear Filter button, at the top right of the slicer, lights all the buttons again, and the total goes back to ten thousand nine hundred euros.
+l4-retenir	0.00-1.16	Let's sum up this lesson.
+l4-retenir	1.56-5.57	You insert a slicer to filter a field, and a timeline to filter dates.
+l4-retenir	5.97-8.52	With the Ctrl key, you keep several buttons.
+l4-retenir	8.92-12.84	And before copying a total, you check the slicers, then click on Clear Filter if needed.
+
+### lecon-5
+l5-definition	0.00-1.45	Here is the definition first.
+l5-definition	1.85-3.74	A PivotChart is a chart linked to a PivotTable.
+l5-definition	4.14-7.64	You create it in the PivotTable Analyze tab, with the PivotChart button.
+l5-definition	8.04-10.84	It shows the groups of the table, without the grand total.
+l5-definition	11.24-17.30	And any filter, slicer or sort applied to the table changes the chart at the same time, because the two stay together.
+l5-intuition	0.00-3.75	In plain words, the table gives the numbers, and the chart lets you see them.
+l5-intuition	4.15-7.24	One click on a slicer, and both change at the same time.
+l5-exemple-1	0.00-1.24	Here is a first example.
+l5-exemple-1	1.64-7.59	We click in the table of premium by region, then on PivotChart, and we choose columns, as in Level 3 to compare categories.
+l5-exemple-1	8.00-11.57	The bars follow the same order as the table, East, North and South.
+l5-exemple-1	11.97-13.33	The North clearly leads.
+l5-exemple-1	13.73-18.98	Together, the three columns make ten thousand nine hundred euros, but the grand total has no column.
+l5-exemple-2	0.00-1.34	Let's move to the second example.
+l5-exemple-2	1.74-5.12	We add the Product slicer from the previous lesson, and we click on Auto.
+l5-exemple-2	5.52-9.35	The table keeps only the Auto policies, and the chart is redrawn at once.
+l5-exemple-2	9.74-12.92	The North stays in the lead, with two thousand five hundred euros.
+l5-exemple-2	13.32-15.57	The three columns make five thousand euros.
+l5-exemple-2	15.97-18.41	So a single click filters the table and the chart.
+l5-exemple-3	0.00-1.41	Here is the third example.
+l5-exemple-3	1.81-4.17	By default, the regions are in alphabetical order.
+l5-exemple-3	4.57-8.49	We right-click a premium in the table, then choose Sort Largest to Smallest.
+l5-exemple-3	8.89-10.82	The table and the chart are sorted together.
+l5-exemple-3	11.22-14.14	The North comes first, then the South, then the East.
+l5-exemple-3	14.54-18.07	The columns go down like a staircase, and the ranking reads at a glance.
+l5-erreur	0.00-1.14	Now for the common mistake.
+l5-erreur	1.54-5.62	We select the PivotTable with the mouse, total included, and insert a regular chart.
+l5-erreur	6.02-9.96	The grand total row becomes a column, which crushes the three regions.
+l5-erreur	10.36-12.36	The fix is to use the PivotChart button.
+l5-erreur	12.76-14.76	The PivotChart never shows the grand total.
+l5-erreur	15.16-18.29	So always draw the PivotChart, not a regular chart.
+l5-retenir	0.00-1.16	Let's sum up this lesson.
+l5-retenir	1.56-6.04	You create the PivotChart in the Analyze tab, and it never shows the grand total.
+l5-retenir	6.43-8.80	A slicer filters the table and the chart together.
+l5-retenir	9.20-12.79	And to rank the groups, you sort them from largest to smallest.
+
+### lecon-6
+l6-definition	0.00-1.45	Here is the definition first.
+l6-definition	1.85-6.87	Unlike a formula, a PivotTable does not recalculate by itself when the source changes.
+l6-definition	7.27-11.63	You have to refresh it, with the Refresh button of the Analyze tab, or with Alt and F five.
+l6-definition	12.03-14.80	The Refresh All button updates every table of the workbook.
+l6-definition	15.20-20.70	Finally, the GETPIVOTDATA function reads a value of the PivotTable, by naming it with the field names, and not with a cell.
+l6-intuition	0.00-4.43	In plain words, the PivotTable is a photo of the source, taken when it was created.
+l6-intuition	4.83-7.40	Refreshing means retaking the photo after a change.
+l6-exemple-1	0.00-1.24	Here is a first example.
+l6-exemple-1	1.64-5.41	A new policy arrives in the South, a Health policy at one thousand euros.
+l6-exemple-1	5.81-9.22	We type it on the row below the Policies table, which grows by itself.
+l6-exemple-1	9.62-14.29	Yet the PivotTable stays unchanged, the South still shows three thousand nine hundred euros.
+l6-exemple-1	14.69-17.40	We click in the PivotTable, and press Alt and F five.
+l6-exemple-1	17.80-23.19	The South goes up to four thousand nine hundred euros, and the total to eleven thousand nine hundred.
+l6-exemple-2	0.00-1.34	Let's move to the second example.
+l6-exemple-2	1.74-4.86	In D four, we want the North premium, linked to the PivotTable.
+l6-exemple-2	5.26-8.03	We type the equals sign, then click on the North cell.
+l6-exemple-2	8.43-10.10	Excel does not write B five.
+l6-exemple-2	10.49-20.66	Instead, it writes equals GETPIVOTDATA open bracket, quote, Premium, quote, comma, dollar ay dollar three, comma, quote, Region, quote, comma, quote, North, quote, close bracket.
+l6-exemple-2	21.06-23.41	The cell shows five thousand three hundred euros.
+l6-exemple-2	23.82-26.97	If the table changes shape, the formula always finds the North.
+l6-exemple-3	0.00-1.41	Here is the third example.
+l6-exemple-3	1.81-3.58	We add the product to the columns area.
+l6-exemple-3	3.98-8.19	The table gets wider, and we move the formula to B nine, outside the table.
+l6-exemple-3	8.59-11.66	A reference to B five would now point to the North and Auto cell.
+l6-exemple-3	12.06-20.91	The formula, however, always returns the North premium, the sum of two thousand five hundred, eight hundred and two thousand, which is five thousand three hundred euros.
+l6-erreur	0.00-1.14	Now for the common mistake.
+l6-erreur	1.54-7.33	The PivotTable was created on a fixed range, from ay one to D nine, and not on a structured table.
+l6-erreur	7.73-10.36	We add the policy in row ten, then refresh.
+l6-erreur	10.76-15.59	The total stays at ten thousand nine hundred euros, because row ten is outside the range.
+l6-erreur	15.99-17.63	The fix comes from Level 3.
+l6-erreur	18.03-25.20	We convert the range into a structured table with Ctrl and T, then choose this table as the source, with Change Data Source.
+l6-erreur	25.60-29.67	After refreshing, the total goes up to eleven thousand nine hundred euros.
+l6-retenir	0.00-1.16	Let's sum up this lesson.
+l6-retenir	1.56-3.77	A PivotTable does not recalculate by itself.
+l6-retenir	4.17-9.43	You refresh it with Alt and F five, or refresh everything with Ctrl, Alt and F five.
+l6-retenir	9.83-13.11	Its source must be a structured table, which grows by itself.
+l6-retenir	13.51-17.17	And GETPIVOTDATA targets a value by the name of its group, not by its cell.
+
+### ouverture
+n5-01-accueil	0.00-2.35	Hello and welcome to Actu Basics!
+n5-01-accueil	2.75-6.41	In this video, you will follow all of Excel Level 5, PivotTables.
+n5-01-accueil	6.81-13.17	There are six lessons, then six fully solved exercises, and finally a project, the monthly report of an insurer.
+n5-02-accroche	0.00-1.43	Let's start with an exam question.
+n5-02-accroche	1.83-6.85	Here are the policies of an insurer, with their date, their region, their premium and their claims.
+n5-02-accroche	7.25-8.97	Which month brought in the most premium?
+n5-02-accroche	9.57-12.75	And which region has the highest claims-to-premium ratio?
+n5-02-accroche	13.35-14.59	Keep your answers in mind.
+n5-02-accroche	14.99-19.47	By the end of the video, you will answer both with a single table, without writing a single formula.
+n5-03-programme	0.00-1.13	Here is the plan of the video.
+n5-03-programme	1.53-5.26	First, you will learn to create a PivotTable, then to group dates and amounts.
+n5-03-programme	5.67-10.86	Next come calculated fields, slicers and timelines, the PivotChart, and finally refreshing.
+n5-03-programme	11.26-15.37	The examples follow the policies of Actu Basics Insurance, a fictional company.
+n5-03-programme	15.77-18.89	The chapters are in the description, so go at your own pace.
+n5-04-prerequis	0.00-2.10	Before we start, a word about what you need.
+n5-04-prerequis	2.50-7.45	This level builds on a clean source, a structured table with no blank row, as in Level 3.
+n5-04-prerequis	7.85-10.33	PivotTables exist in every version of Excel.
+n5-04-prerequis	10.73-15.04	Slicers and timelines need Excel 2013 or a more recent version.
+

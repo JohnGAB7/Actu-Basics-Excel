@@ -1,0 +1,15 @@
+0:00 Introduction et question d'examen
+1:47 1. Créer un tableau croisé dynamique
+6:28 2. Regrouper et afficher autrement
+9:59 3. Les champs calculés
+13:20 4. Segments et chronologies
+16:26 5. Le graphique croisé dynamique
+19:24 6. Actualiser et lire le tableau
+23:02 Exercices résolus
+24:17 Exercice 2
+25:09 Exercice 3
+26:08 Exercice 4
+27:05 Exercice 5
+28:11 Exercice 6
+29:21 Projet du Niveau 5
+30:58 Résumé, défi et suite

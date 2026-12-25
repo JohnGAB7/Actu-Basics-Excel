@@ -1,0 +1,2201 @@
+1
+00:00:10,667 --> 00:00:13,632
+Bonjour et bienvenue sur Actu-Basics !
+
+2
+00:00:14,272 --> 00:00:19,642
+Dans cette vidéo, tu suis tout le Niveau 5
+d'Excel, les tableaux croisés dynamiques.
+
+3
+00:00:20,432 --> 00:00:25,601
+Il y a six leçons, puis six exercices
+entièrement corrigés, et enfin un projet,
+
+4
+00:00:25,641 --> 00:00:27,909
+le reporting mensuel d'un assureur.
+
+5
+00:00:29,249 --> 00:00:31,423
+Commençons par une question d'examen.
+
+6
+00:00:32,213 --> 00:00:37,520
+Voici les contrats d'un assureur, avec
+leur date, leur région, leur prime et
+
+7
+00:00:37,560 --> 00:00:38,646
+leurs sinistres.
+
+8
+00:00:39,436 --> 00:00:41,613
+Quel mois a rapporté le plus de primes ?
+
+9
+00:00:42,553 --> 00:00:45,971
+Et quelle région a le ratio
+sinistres sur primes le plus élevé ?
+
+10
+00:00:46,911 --> 00:00:48,802
+Garde tes réponses en tête.
+
+11
+00:00:49,592 --> 00:00:54,887
+À la fin de la vidéo, tu sauras y répondre
+en un seul tableau, sans écrire une seule
+
+12
+00:00:54,927 --> 00:00:55,395
+formule.
+
+13
+00:00:57,135 --> 00:00:59,205
+Voici le programme de la vidéo.
+
+14
+00:00:59,995 --> 00:01:04,259
+Tu apprendras d'abord à créer un tableau
+croisé dynamique, puis à regrouper les
+
+15
+00:01:04,299 --> 00:01:05,457
+dates et les montants.
+
+16
+00:01:06,247 --> 00:01:11,395
+Viendront ensuite les champs calculés, les
+segments et les chronologies, le graphique
+
+17
+00:01:11,435 --> 00:01:14,020
+croisé dynamique, et
+enfin l'actualisation.
+
+18
+00:01:14,810 --> 00:01:19,243
+Les exemples suivent les contrats
+d'Actu-Basics Assurance, une entreprise
+
+19
+00:01:19,283 --> 00:01:19,733
+fictive.
+
+20
+00:01:20,523 --> 00:01:24,649
+Les chapitres sont dans la
+description, alors avance à ton rythme.
+
+21
+00:01:26,189 --> 00:01:29,955
+Avant de commencer, un
+mot sur ce qu'il te faut.
+
+22
+00:01:30,745 --> 00:01:35,474
+Ce niveau s'appuie sur une source propre,
+un tableau structuré sans ligne vide,
+
+23
+00:01:35,514 --> 00:01:36,561
+comme au Niveau 3.
+
+24
+00:01:37,351 --> 00:01:40,738
+Les tableaux croisés existent
+dans toutes les versions d'Excel.
+
+25
+00:01:41,528 --> 00:01:46,886
+Les segments et les chronologies demandent
+Excel 2013 ou une version plus récente.
+
+26
+00:01:49,085 --> 00:01:53,029
+Commençons par le premier chapitre,
+le tableau croisé dynamique.
+
+27
+00:01:53,819 --> 00:01:57,859
+Il résume toute une table en quelques
+clics, sans une seule formule.
+
+28
+00:01:59,395 --> 00:02:01,376
+Voici d'abord la définition.
+
+29
+00:02:02,166 --> 00:02:06,469
+Un tableau croisé dynamique est un
+tableau qui résume une table de données.
+
+30
+00:02:07,259 --> 00:02:11,628
+Il regroupe les lignes qui ont la même
+valeur dans un champ, par exemple la même
+
+31
+00:02:11,668 --> 00:02:12,014
+région.
+
+32
+00:02:12,804 --> 00:02:17,173
+Puis il calcule un résumé pour chaque
+groupe, le plus souvent une somme ou un
+
+33
+00:02:17,213 --> 00:02:18,147
+nombre de lignes.
+
+34
+00:02:18,937 --> 00:02:23,766
+On le construit en plaçant des champs dans
+quatre zones, les lignes, les colonnes,
+
+35
+00:02:23,806 --> 00:02:25,369
+les valeurs et les filtres.
+
+36
+00:02:26,159 --> 00:02:30,376
+On le crée dans l'onglet Insertion,
+à partir d'un tableau structuré.
+
+37
+00:02:31,716 --> 00:02:35,038
+En clair, imagine que chaque
+contrat est une fiche.
+
+38
+00:02:35,828 --> 00:02:39,517
+Tu ranges les fiches en une pile par
+région, c'est la zone des lignes.
+
+39
+00:02:40,307 --> 00:02:44,068
+Puis tu fais le total de chaque
+pile, c'est la zone des valeurs.
+
+40
+00:02:44,858 --> 00:02:48,544
+Et tu n'écris aucune formule,
+Excel fait les piles pour toi.
+
+41
+00:02:49,884 --> 00:02:51,686
+Voici un premier exemple.
+
+42
+00:02:52,476 --> 00:02:57,630
+Le tableau Contrats liste huit contrats,
+avec leur région, leur produit et leur
+
+43
+00:02:57,670 --> 00:02:58,024
+prime.
+
+44
+00:02:58,814 --> 00:03:03,175
+On clique dans le tableau, puis dans
+l'onglet Insertion, sur Tableau croisé
+
+45
+00:03:03,215 --> 00:03:05,875
+dynamique, et on choisit
+une nouvelle feuille.
+
+46
+00:03:06,665 --> 00:03:10,340
+Le cadre est vide, et le volet
+des champs s'ouvre à droite.
+
+47
+00:03:11,130 --> 00:03:14,020
+On fait glisser le champ
+Région dans la zone des lignes.
+
+48
+00:03:14,810 --> 00:03:18,674
+Excel écrit une ligne par
+région, Est, Nord et Sud.
+
+49
+00:03:19,464 --> 00:03:22,254
+On fait glisser le champ Prime
+dans la zone des valeurs.
+
+50
+00:03:23,044 --> 00:03:27,815
+Pour le Nord, Excel additionne mille deux
+cents, huit cents, deux mille et mille
+
+51
+00:03:27,855 --> 00:03:30,641
+trois cents, soit cinq
+mille trois cents euros.
+
+52
+00:03:31,431 --> 00:03:36,339
+Le total général fait dix mille neuf cents
+euros, et le contrôle tombe juste, c'est
+
+53
+00:03:36,379 --> 00:03:38,128
+bien la somme des huit primes.
+
+54
+00:03:40,168 --> 00:03:43,736
+Voyons maintenant la même
+manipulation dans le vrai Excel.
+
+55
+00:03:44,526 --> 00:03:46,875
+On clique dans une cellule
+du tableau Contrats.
+
+56
+00:03:47,715 --> 00:03:52,274
+Dans l'onglet Insertion, on clique sur
+le bouton Tableau croisé dynamique.
+
+57
+00:03:53,114 --> 00:03:56,436
+Excel propose déjà le tableau
+Contrats comme source.
+
+58
+00:03:57,226 --> 00:04:00,815
+On garde Nouvelle feuille de
+calcul, puis on clique sur OK.
+
+59
+00:04:01,655 --> 00:04:05,155
+Une nouvelle feuille s'ouvre,
+avec le volet des champs à droite.
+
+60
+00:04:05,995 --> 00:04:10,377
+On fait glisser Région dans la zone
+Lignes, puis Prime dans la zone Valeurs.
+
+61
+00:04:11,217 --> 00:04:14,016
+Excel affiche la somme des
+primes de chaque région.
+
+62
+00:04:14,806 --> 00:04:19,734
+Le total général vaut dix mille neuf cents
+euros, exactement comme dans le schéma.
+
+63
+00:04:22,274 --> 00:04:24,346
+Passons au deuxième exemple.
+
+64
+00:04:25,136 --> 00:04:29,333
+On garde la région en lignes, et on fait
+glisser le champ Produit dans la zone des
+
+65
+00:04:29,373 --> 00:04:29,798
+colonnes.
+
+66
+00:04:30,588 --> 00:04:34,006
+Le tableau se croise, avec
+une colonne par produit.
+
+67
+00:04:34,796 --> 00:04:37,773
+Chaque case est le croisement
+d'une région et d'un produit.
+
+68
+00:04:38,563 --> 00:04:43,354
+Le Nord et l'Auto, par exemple, font mille
+deux cents plus mille trois cents, soit
+
+69
+00:04:43,394 --> 00:04:45,003
+deux mille cinq cents euros.
+
+70
+00:04:45,793 --> 00:04:50,715
+Une case reste vide quand aucun contrat
+ne correspond, comme l'Habitation au Sud.
+
+71
+00:04:51,505 --> 00:04:55,966
+Enfin, le total de chaque colonne donne
+cinq mille, mille cinq cents et quatre
+
+72
+00:04:56,006 --> 00:05:00,525
+mille quatre cents euros, et leur somme
+fait encore dix mille neuf cents euros.
+
+73
+00:05:02,565 --> 00:05:04,462
+Voici le troisième exemple.
+
+74
+00:05:05,252 --> 00:05:07,958
+On veut maintenant le nombre
+de contrats par région.
+
+75
+00:05:08,748 --> 00:05:13,395
+On clique sur Somme de Prime, dans la
+zone des valeurs, puis sur Paramètres des
+
+76
+00:05:13,435 --> 00:05:14,463
+champs de valeurs.
+
+77
+00:05:15,253 --> 00:05:18,496
+On choisit la synthèse par
+nombre, au lieu de la somme.
+
+78
+00:05:19,286 --> 00:05:23,746
+Le tableau compte alors les lignes de
+chaque groupe, deux à l'Est, quatre au
+
+79
+00:05:23,786 --> 00:05:24,930
+Nord et deux au Sud.
+
+80
+00:05:25,720 --> 00:05:29,227
+Le total fait huit, comme
+les huit contrats du tableau.
+
+81
+00:05:31,267 --> 00:05:33,523
+Voici maintenant l'erreur fréquente.
+
+82
+00:05:34,313 --> 00:05:38,449
+On fait glisser le champ Prime dans la
+zone des lignes, au lieu de la zone des
+
+83
+00:05:38,489 --> 00:05:38,877
+valeurs.
+
+84
+00:05:39,667 --> 00:05:41,130
+Excel ne calcule rien.
+
+85
+00:05:41,920 --> 00:05:45,518
+Il fait une liste de tous les
+montants différents, un par ligne.
+
+86
+00:05:46,308 --> 00:05:47,933
+La correction est simple.
+
+87
+00:05:48,723 --> 00:05:53,296
+On replace Prime dans la zone des valeurs,
+et Région dans la zone des lignes.
+
+88
+00:05:54,086 --> 00:05:58,657
+Retiens que ce qu'on regroupe va en
+lignes, et ce qu'on calcule va en valeurs.
+
+89
+00:06:00,697 --> 00:06:02,957
+Retenons l'essentiel de cette leçon.
+
+90
+00:06:03,747 --> 00:06:08,697
+On crée un tableau croisé dynamique depuis
+l'onglet Insertion, à partir d'un tableau
+
+91
+00:06:08,737 --> 00:06:09,291
+structuré.
+
+92
+00:06:10,081 --> 00:06:13,502
+Ce qu'on regroupe va en lignes,
+et ce qu'on calcule va en valeurs.
+
+93
+00:06:14,292 --> 00:06:16,796
+Un champ en colonnes croise deux critères.
+
+94
+00:06:17,586 --> 00:06:22,163
+Dans les paramètres des champs de
+valeurs, on choisit la somme ou le nombre.
+
+95
+00:06:22,953 --> 00:06:27,595
+Et pour le contrôle, le total général
+doit égaler le total de la table.
+
+96
+00:06:29,999 --> 00:06:31,819
+Tu sais créer un tableau croisé.
+
+97
+00:06:32,609 --> 00:06:37,617
+Deuxième chapitre, regrouper des dates par
+mois et montrer la part de chaque groupe.
+
+98
+00:06:39,155 --> 00:06:41,067
+Voici d'abord la définition.
+
+99
+00:06:41,857 --> 00:06:47,147
+Grouper, dans un tableau croisé dynamique,
+c'est réunir plusieurs valeurs d'un champ
+
+100
+00:06:47,187 --> 00:06:48,289
+en un seul groupe.
+
+101
+00:06:49,079 --> 00:06:52,671
+On réunit des dates par mois,
+ou des nombres par tranches.
+
+102
+00:06:53,461 --> 00:06:57,583
+On fait un clic droit sur le champ,
+puis on choisit Grouper et le pas du
+
+103
+00:06:57,623 --> 00:06:58,219
+groupement.
+
+104
+00:06:59,009 --> 00:07:03,899
+Afficher les valeurs autrement, c'est
+montrer par exemple la part de chaque
+
+105
+00:07:03,939 --> 00:07:06,857
+groupe dans le total
+général, en pourcentage.
+
+106
+00:07:07,647 --> 00:07:12,390
+Dans les deux cas, les données ne changent
+pas, seule la présentation change.
+
+107
+00:07:13,730 --> 00:07:16,781
+En clair, grouper fait
+des piles plus grosses.
+
+108
+00:07:17,571 --> 00:07:19,571
+Les huit dates deviennent trois mois.
+
+109
+00:07:20,361 --> 00:07:24,476
+Et le pourcentage du total dit quelle
+part du gâteau revient à chaque groupe.
+
+110
+00:07:25,816 --> 00:07:27,531
+Voici un premier exemple.
+
+111
+00:07:28,321 --> 00:07:30,673
+On place le champ Date
+dans la zone des lignes.
+
+112
+00:07:31,463 --> 00:07:35,509
+On obtient une ligne par jour, ce qui
+est trop détaillé pour un rapport.
+
+113
+00:07:36,299 --> 00:07:40,606
+On fait un clic droit sur une date,
+on choisit Grouper, puis Mois.
+
+114
+00:07:41,396 --> 00:07:42,768
+Il reste trois lignes.
+
+115
+00:07:43,558 --> 00:07:48,154
+Pour janvier, Excel additionne mille deux
+cents, deux mille quatre cents et huit
+
+116
+00:07:48,194 --> 00:07:50,704
+cents, soit quatre mille
+quatre cents euros.
+
+117
+00:07:51,494 --> 00:07:55,271
+Février fait quatre mille cinq cents
+euros, et c'est le meilleur mois.
+
+118
+00:07:56,061 --> 00:07:59,629
+Les versions récentes d'Excel
+groupent même les dates toutes seules.
+
+119
+00:08:01,669 --> 00:08:03,383
+Passons au deuxième exemple.
+
+120
+00:08:04,173 --> 00:08:05,815
+On part des primes par région.
+
+121
+00:08:06,605 --> 00:08:11,570
+On fait un clic droit sur un montant, puis
+Afficher les valeurs, et pourcentage du
+
+122
+00:08:11,610 --> 00:08:12,425
+total général.
+
+123
+00:08:13,215 --> 00:08:16,991
+Pour chaque région, Excel
+divise sa prime par le total.
+
+124
+00:08:17,781 --> 00:08:22,317
+Pour le Nord, cinq mille trois cents
+divisé par dix mille neuf cents donne zéro
+
+125
+00:08:22,357 --> 00:08:26,893
+virgule quatre cent quatre-vingt-six,
+soit quarante-huit virgule six pour cent.
+
+126
+00:08:27,683 --> 00:08:29,947
+Les trois parts font bien cent pour cent.
+
+127
+00:08:30,737 --> 00:08:33,962
+Le Nord apporte donc presque
+la moitié des primes.
+
+128
+00:08:36,002 --> 00:08:38,884
+Voici le troisième
+exemple, avec des nombres.
+
+129
+00:08:39,674 --> 00:08:43,092
+On place la prime en lignes et
+le nombre de contrats en valeurs.
+
+130
+00:08:43,882 --> 00:08:45,793
+Chaque montant a sa propre ligne.
+
+131
+00:08:46,583 --> 00:08:51,030
+On groupe la prime, avec un début à
+zéro, une fin à deux mille neuf cent
+
+132
+00:08:51,070 --> 00:08:53,647
+quatre-vingt-dix-neuf, et un pas de mille.
+
+133
+00:08:54,437 --> 00:08:55,796
+On obtient trois tranches.
+
+134
+00:08:56,586 --> 00:09:00,448
+Deux contrats sous mille euros,
+quatre entre mille et mille neuf cent
+
+135
+00:09:00,488 --> 00:09:03,559
+quatre-vingt-dix-neuf, et
+deux au-dessus de deux mille.
+
+136
+00:09:04,349 --> 00:09:06,431
+Le total fait bien huit contrats.
+
+137
+00:09:08,471 --> 00:09:10,629
+Voici maintenant l'erreur fréquente.
+
+138
+00:09:11,419 --> 00:09:14,919
+Une seule date du tableau source
+a été saisie comme du texte.
+
+139
+00:09:15,709 --> 00:09:21,426
+Au moment de grouper, Excel refuse, avec
+le message Impossible de grouper cette
+
+140
+00:09:21,466 --> 00:09:22,155
+sélection.
+
+141
+00:09:22,945 --> 00:09:25,026
+La correction vient du Niveau 3.
+
+142
+00:09:25,816 --> 00:09:30,527
+On convertit la colonne en vraies dates
+dans le tableau source, puis on actualise
+
+143
+00:09:30,567 --> 00:09:33,577
+le tableau croisé, et le
+groupement par mois marche.
+
+144
+00:09:35,617 --> 00:09:38,048
+Retenons l'essentiel de cette leçon.
+
+145
+00:09:38,838 --> 00:09:43,840
+Un clic droit, puis Grouper, réunit
+les dates par mois et les nombres par
+
+146
+00:09:43,880 --> 00:09:44,462
+tranches.
+
+147
+00:09:45,252 --> 00:09:49,882
+Afficher les valeurs en pourcentage du
+total général donne la part de chaque
+
+148
+00:09:49,922 --> 00:09:52,401
+groupe, et les parts font cent pour cent.
+
+149
+00:09:53,191 --> 00:09:58,025
+Enfin, pour grouper, il faut de vraies
+dates et de vrais nombres dans le tableau
+
+150
+00:09:58,065 --> 00:09:58,452
+source.
+
+151
+00:10:00,831 --> 00:10:02,368
+Tu sais maintenant regrouper.
+
+152
+00:10:03,158 --> 00:10:07,722
+Troisième chapitre, les champs calculés,
+pour obtenir un ratio juste comme les
+
+153
+00:10:07,762 --> 00:10:08,961
+sinistres sur primes.
+
+154
+00:10:10,499 --> 00:10:12,411
+Voici d'abord la définition.
+
+155
+00:10:13,201 --> 00:10:18,326
+Un champ calculé est un nouveau champ du
+tableau croisé dynamique, défini par une
+
+156
+00:10:18,366 --> 00:10:18,836
+formule.
+
+157
+00:10:19,626 --> 00:10:24,216
+On le crée dans l'onglet Analyse du
+tableau croisé dynamique, avec le bouton
+
+158
+00:10:24,256 --> 00:10:26,958
+Champs, éléments et
+jeux, puis Champ calculé.
+
+159
+00:10:27,748 --> 00:10:31,433
+La formule utilise les noms des
+champs, et non des cellules.
+
+160
+00:10:32,223 --> 00:10:36,160
+Excel l'applique aux sommes de
+chaque groupe, puis au total général.
+
+161
+00:10:37,500 --> 00:10:42,426
+En clair, Excel additionne d'abord
+chaque pile, puis il fait le calcul.
+
+162
+00:10:43,216 --> 00:10:48,498
+Pour un ratio, ce sont les sinistres de la
+pile, divisés par les primes de la pile.
+
+163
+00:10:49,288 --> 00:10:52,702
+C'est le ratio sinistres sur
+primes, que suit tout assureur.
+
+164
+00:10:54,042 --> 00:10:55,757
+Voici un premier exemple.
+
+165
+00:10:56,547 --> 00:11:01,156
+Le tableau croisé montre déjà la somme
+des primes et la somme des sinistres par
+
+166
+00:11:01,196 --> 00:11:01,568
+région.
+
+167
+00:11:02,358 --> 00:11:07,246
+On crée un champ calculé, on le nomme
+Ratio, et on écrit la formule égale
+
+168
+00:11:07,286 --> 00:11:09,069
+Sinistres divisé par Prime.
+
+169
+00:11:09,859 --> 00:11:14,274
+Pour le Nord, Excel divise mille sept
+cents par cinq mille trois cents, soit
+
+170
+00:11:14,314 --> 00:11:16,209
+trente-deux virgule un pour cent.
+
+171
+00:11:16,999 --> 00:11:21,691
+Pour l'Est, huit cents divisé par mille
+sept cents donne quarante-sept virgule un
+
+172
+00:11:21,731 --> 00:11:23,677
+pour cent, le ratio le plus élevé.
+
+173
+00:11:24,467 --> 00:11:28,912
+Le total général fait trois mille cinq
+cents divisé par dix mille neuf cents,
+
+174
+00:11:28,952 --> 00:11:31,533
+soit encore trente-deux
+virgule un pour cent.
+
+175
+00:11:33,573 --> 00:11:37,776
+Passons au deuxième exemple,
+pour voir le calcul en détail.
+
+176
+00:11:38,566 --> 00:11:40,562
+Prenons les deux contrats de l'Est.
+
+177
+00:11:41,352 --> 00:11:45,727
+Le premier a mille euros de prime et six
+cents euros de sinistres, le second sept
+
+178
+00:11:45,767 --> 00:11:46,817
+cents et deux cents.
+
+179
+00:11:47,607 --> 00:11:51,839
+Le tableau croisé additionne d'abord,
+mille plus sept cents égale mille sept
+
+180
+00:11:51,879 --> 00:11:54,819
+cents, et six cents plus
+deux cents égale huit cents.
+
+181
+00:11:55,609 --> 00:11:59,895
+Il divise ensuite huit cents par mille
+sept cents, ce qui donne quarante-sept
+
+182
+00:11:59,935 --> 00:12:01,075
+virgule un pour cent.
+
+183
+00:12:03,115 --> 00:12:04,917
+Voici le troisième exemple.
+
+184
+00:12:05,707 --> 00:12:09,114
+Le conseiller touche une commission
+de dix pour cent de la prime.
+
+185
+00:12:09,904 --> 00:12:14,297
+On écrit un champ calculé nommé
+Commission, égal à Prime fois zéro virgule
+
+186
+00:12:14,337 --> 00:12:14,477
+un.
+
+187
+00:12:15,267 --> 00:12:20,593
+Pour le Nord, cinq mille trois cents fois
+zéro virgule un donne cinq cent trente
+
+188
+00:12:20,633 --> 00:12:20,995
+euros.
+
+189
+00:12:21,785 --> 00:12:25,738
+Le total général fait mille
+quatre-vingt-dix euros, c'est-à-dire dix
+
+190
+00:12:25,778 --> 00:12:27,500
+pour cent du total des primes.
+
+191
+00:12:29,540 --> 00:12:31,698
+Voici maintenant l'erreur fréquente.
+
+192
+00:12:32,488 --> 00:12:37,106
+On calcule un ratio sur chaque ligne du
+tableau source, puis on demande sa moyenne
+
+193
+00:12:37,146 --> 00:12:38,129
+au tableau croisé.
+
+194
+00:12:38,919 --> 00:12:42,591
+Pour l'Est, la moyenne de soixante
+et de vingt-huit virgule six donne
+
+195
+00:12:42,631 --> 00:12:44,743
+quarante-quatre virgule trois pour cent.
+
+196
+00:12:45,533 --> 00:12:49,217
+C'est faux, car un petit contrat
+pèse alors autant qu'un gros.
+
+197
+00:12:50,007 --> 00:12:55,008
+Le champ calculé divise les sommes, et
+donne le bon ratio, quarante-sept virgule
+
+198
+00:12:55,048 --> 00:12:55,827
+un pour cent.
+
+199
+00:12:57,867 --> 00:13:00,298
+Retenons l'essentiel de cette leçon.
+
+200
+00:13:01,088 --> 00:13:05,736
+Un champ calculé se crée dans l'onglet
+Analyse, avec Champs, éléments et jeux.
+
+201
+00:13:06,526 --> 00:13:08,517
+Sa formule utilise les noms des champs.
+
+202
+00:13:09,307 --> 00:13:13,341
+Excel additionne d'abord chaque
+groupe, puis il applique la formule.
+
+203
+00:13:14,131 --> 00:13:18,424
+C'est pourquoi un ratio se calcule sur
+les sommes, et jamais par la moyenne des
+
+204
+00:13:18,464 --> 00:13:19,686
+ratios de chaque ligne.
+
+205
+00:13:22,055 --> 00:13:23,933
+Les calculs sont en place.
+
+206
+00:13:24,723 --> 00:13:29,557
+Quatrième chapitre, les segments et les
+chronologies, qui filtrent le tableau en
+
+207
+00:13:29,597 --> 00:13:30,349
+un seul clic.
+
+208
+00:13:31,893 --> 00:13:33,805
+Voici d'abord la définition.
+
+209
+00:13:34,595 --> 00:13:39,386
+Un segment est un panneau de boutons, un
+bouton par valeur d'un champ, par exemple
+
+210
+00:13:39,426 --> 00:13:40,682
+un bouton par produit.
+
+211
+00:13:41,472 --> 00:13:44,352
+Un clic sur un bouton
+filtre le tableau croisé.
+
+212
+00:13:45,142 --> 00:13:49,729
+Une chronologie fait la même chose pour un
+champ de dates, avec une barre de mois ou
+
+213
+00:13:49,769 --> 00:13:50,500
+de trimestres.
+
+214
+00:13:51,290 --> 00:13:56,008
+On les ajoute dans l'onglet Analyse du
+tableau croisé dynamique, avec Insérer un
+
+215
+00:13:56,048 --> 00:13:58,089
+segment et Insérer une chronologie.
+
+216
+00:13:58,879 --> 00:14:03,099
+Leur grand avantage, c'est que
+le filtre en cours reste visible.
+
+217
+00:14:04,439 --> 00:14:08,123
+En clair, un segment est une
+télécommande pour ton tableau.
+
+218
+00:14:08,913 --> 00:14:13,477
+Chaque bouton choisit les fiches à garder,
+et les totaux se recalculent aussitôt.
+
+219
+00:14:14,817 --> 00:14:16,532
+Voici un premier exemple.
+
+220
+00:14:17,322 --> 00:14:19,581
+On insère un segment sur le champ Produit.
+
+221
+00:14:20,371 --> 00:14:25,389
+Il affiche trois boutons, Auto,
+Habitation et Santé, tous allumés.
+
+222
+00:14:26,179 --> 00:14:27,271
+On clique sur Auto.
+
+223
+00:14:28,061 --> 00:14:30,594
+Le tableau ne garde que les contrats Auto.
+
+224
+00:14:31,384 --> 00:14:35,141
+Pour le Nord, il reste mille deux cents
+plus mille trois cents, soit deux mille
+
+225
+00:14:35,181 --> 00:14:35,958
+cinq cents euros.
+
+226
+00:14:36,748 --> 00:14:40,686
+Le total passe à cinq mille
+euros, le total des primes Auto.
+
+227
+00:14:42,726 --> 00:14:44,440
+Passons au deuxième exemple.
+
+228
+00:14:45,230 --> 00:14:47,402
+On veut l'Auto et la Santé ensemble.
+
+229
+00:14:48,192 --> 00:14:51,431
+On maintient la touche Ctrl,
+et on clique sur Santé.
+
+230
+00:14:52,221 --> 00:14:53,830
+Deux boutons sont allumés.
+
+231
+00:14:54,620 --> 00:14:58,860
+Pour le Sud, on additionne mille cinq
+cents d'Auto et deux mille quatre cents de
+
+232
+00:14:58,900 --> 00:15:01,054
+Santé, soit trois mille neuf cents euros.
+
+233
+00:15:01,844 --> 00:15:04,638
+Le total fait neuf mille
+quatre cents euros.
+
+234
+00:15:05,428 --> 00:15:09,973
+Pour contrôler, on retire de dix mille
+neuf cents les deux contrats Habitation,
+
+235
+00:15:10,013 --> 00:15:11,424
+huit cents et sept cents.
+
+236
+00:15:13,464 --> 00:15:17,681
+Voici le troisième exemple, avec
+une chronologie sur le champ Date.
+
+237
+00:15:18,471 --> 00:15:21,793
+Elle affiche une barre avec
+janvier, février et mars.
+
+238
+00:15:22,583 --> 00:15:23,940
+On clique sur février.
+
+239
+00:15:24,730 --> 00:15:29,906
+Il reste trois contrats, un par région,
+mille euros à l'Est, deux mille au Nord et
+
+240
+00:15:29,946 --> 00:15:31,433
+mille cinq cents au Sud.
+
+241
+00:15:32,223 --> 00:15:37,125
+Le total fait quatre mille cinq cents
+euros, le même que le mois de février de
+
+242
+00:15:37,165 --> 00:15:38,392
+la leçon précédente.
+
+243
+00:15:40,432 --> 00:15:42,590
+Voici maintenant l'erreur fréquente.
+
+244
+00:15:43,380 --> 00:15:47,064
+On envoie un rapport qui annonce
+cinq mille euros de primes au total.
+
+245
+00:15:47,854 --> 00:15:51,182
+Mais on a oublié que le segment
+filtrait encore sur Auto.
+
+246
+00:15:51,972 --> 00:15:55,208
+Avant de copier un total,
+on regarde les segments.
+
+247
+00:15:55,998 --> 00:16:00,426
+Le bouton Effacer le filtre, en haut
+à droite du segment, rallume tous les
+
+248
+00:16:00,466 --> 00:16:03,928
+boutons, et le total revient
+à dix mille neuf cents euros.
+
+249
+00:16:05,968 --> 00:16:08,399
+Retenons l'essentiel de cette leçon.
+
+250
+00:16:09,189 --> 00:16:13,679
+On insère un segment pour filtrer un
+champ, et une chronologie pour filtrer des
+
+251
+00:16:13,719 --> 00:16:14,023
+dates.
+
+252
+00:16:14,813 --> 00:16:18,141
+Avec la touche Ctrl, on
+garde plusieurs boutons.
+
+253
+00:16:18,931 --> 00:16:23,866
+Et avant de copier un total, on vérifie
+les segments, puis on clique sur Effacer
+
+254
+00:16:23,906 --> 00:16:25,110
+le filtre si besoin.
+
+255
+00:16:27,503 --> 00:16:28,951
+Tu sais maintenant filtrer.
+
+256
+00:16:29,741 --> 00:16:34,320
+Cinquième chapitre, le graphique croisé
+dynamique, qui suit son tableau à chaque
+
+257
+00:16:34,360 --> 00:16:35,648
+filtre et à chaque tri.
+
+258
+00:16:37,187 --> 00:16:39,099
+Voici d'abord la définition.
+
+259
+00:16:39,889 --> 00:16:44,050
+Un graphique croisé dynamique est un
+graphique relié à un tableau croisé
+
+260
+00:16:44,090 --> 00:16:44,633
+dynamique.
+
+261
+00:16:45,423 --> 00:16:49,569
+On le crée dans l'onglet Analyse du
+tableau croisé dynamique, avec le bouton
+
+262
+00:16:49,609 --> 00:16:51,056
+Graphique croisé dynamique.
+
+263
+00:16:51,846 --> 00:16:55,082
+Il montre les groupes du
+tableau, sans le total général.
+
+264
+00:16:55,872 --> 00:17:00,410
+Et tout filtre, tout segment ou tout tri
+appliqué au tableau change le graphique en
+
+265
+00:17:00,450 --> 00:17:02,727
+même temps, car les deux restent ensemble.
+
+266
+00:17:04,067 --> 00:17:08,367
+En clair, le tableau donne les
+nombres, et le graphique les fait voir.
+
+267
+00:17:09,157 --> 00:17:12,913
+Un clic sur un segment, et les
+deux changent en même temps.
+
+268
+00:17:14,253 --> 00:17:15,968
+Voici un premier exemple.
+
+269
+00:17:16,758 --> 00:17:20,811
+On clique dans le tableau des primes
+par région, puis sur Graphique croisé
+
+270
+00:17:20,851 --> 00:17:24,905
+dynamique, et on choisit des colonnes,
+comme au Niveau 3 pour comparer des
+
+271
+00:17:24,945 --> 00:17:25,513
+catégories.
+
+272
+00:17:26,303 --> 00:17:30,528
+Les barres suivent le même ordre
+que le tableau, Est, Nord et Sud.
+
+273
+00:17:31,318 --> 00:17:32,957
+Le Nord domine nettement.
+
+274
+00:17:33,747 --> 00:17:38,379
+Les trois colonnes font ensemble dix mille
+neuf cents euros, mais le total général
+
+275
+00:17:38,419 --> 00:17:39,462
+n'a pas de colonne.
+
+276
+00:17:41,502 --> 00:17:43,216
+Passons au deuxième exemple.
+
+277
+00:17:44,006 --> 00:17:48,562
+On ajoute le segment Produit de la
+leçon précédente, et on clique sur Auto.
+
+278
+00:17:49,352 --> 00:17:54,089
+Le tableau ne garde que les contrats Auto,
+et le graphique se redessine aussitôt.
+
+279
+00:17:54,879 --> 00:17:58,381
+Le Nord reste en tête, avec
+deux mille cinq cents euros.
+
+280
+00:17:59,171 --> 00:18:01,418
+Les trois colonnes font cinq mille euros.
+
+281
+00:18:02,208 --> 00:18:05,356
+Un seul clic filtre donc
+le tableau et le graphique.
+
+282
+00:18:07,396 --> 00:18:09,198
+Voici le troisième exemple.
+
+283
+00:18:09,988 --> 00:18:13,572
+Par défaut, les régions sont
+rangées par ordre alphabétique.
+
+284
+00:18:14,362 --> 00:18:18,782
+On fait un clic droit sur une prime du
+tableau, puis Trier du plus grand au plus
+
+285
+00:18:18,822 --> 00:18:19,117
+petit.
+
+286
+00:18:19,907 --> 00:18:22,609
+Le tableau et le graphique
+se trient ensemble.
+
+287
+00:18:23,399 --> 00:18:27,074
+Le Nord passe en premier,
+puis le Sud, puis l'Est.
+
+288
+00:18:27,864 --> 00:18:32,502
+Les colonnes descendent comme un escalier,
+et le classement se lit d'un coup d'œil.
+
+289
+00:18:34,542 --> 00:18:36,700
+Voici maintenant l'erreur fréquente.
+
+290
+00:18:37,490 --> 00:18:42,089
+On sélectionne le tableau croisé à la
+souris, total compris, et on insère un
+
+291
+00:18:42,129 --> 00:18:43,310
+graphique ordinaire.
+
+292
+00:18:44,100 --> 00:18:48,675
+La ligne du total général devient une
+colonne, qui écrase les trois régions.
+
+293
+00:18:49,465 --> 00:18:53,672
+La correction consiste à utiliser le
+bouton Graphique croisé dynamique.
+
+294
+00:18:54,462 --> 00:18:58,147
+Le graphique croisé ne montre
+jamais le total général.
+
+295
+00:18:58,937 --> 00:19:03,142
+On trace donc toujours le graphique
+croisé, et pas un graphique ordinaire.
+
+296
+00:19:05,482 --> 00:19:07,913
+Retenons l'essentiel de cette leçon.
+
+297
+00:19:08,703 --> 00:19:13,513
+On crée le graphique croisé dynamique dans
+l'onglet Analyse, et il ne montre jamais
+
+298
+00:19:13,553 --> 00:19:14,506
+le total général.
+
+299
+00:19:15,296 --> 00:19:18,625
+Un segment filtre le tableau
+et le graphique ensemble.
+
+300
+00:19:19,415 --> 00:19:22,836
+Et pour classer les groupes, on
+trie du plus grand au plus petit.
+
+301
+00:19:25,266 --> 00:19:29,995
+Dernier chapitre avant les exercices,
+actualiser le tableau croisé et lire ses
+
+302
+00:19:30,035 --> 00:19:33,297
+valeurs avec une formule qui
+ne se trompe pas de case.
+
+303
+00:19:34,835 --> 00:19:36,816
+Voici d'abord la définition.
+
+304
+00:19:37,606 --> 00:19:42,701
+Contrairement à une formule, un tableau
+croisé dynamique ne se recalcule pas tout
+
+305
+00:19:42,741 --> 00:19:44,476
+seul quand la source change.
+
+306
+00:19:45,266 --> 00:19:50,711
+Il faut l'actualiser, avec le bouton
+Actualiser de l'onglet Analyse, ou avec
+
+307
+00:19:50,751 --> 00:19:51,433
+Alt et F5.
+
+308
+00:19:52,223 --> 00:19:55,997
+Le bouton Actualiser tout met à
+jour tous les tableaux du classeur.
+
+309
+00:19:56,787 --> 00:20:00,312
+Enfin, la fonction
+LIREDONNEESTABCROISDYNAMIQUE lit une
+
+310
+00:20:00,352 --> 00:20:05,562
+valeur du tableau croisé, en la désignant
+par les noms des champs, et non par une
+
+311
+00:20:05,602 --> 00:20:06,080
+cellule.
+
+312
+00:20:07,420 --> 00:20:12,306
+En clair, le tableau croisé est une
+photo de la source, prise au moment de sa
+
+313
+00:20:12,346 --> 00:20:12,882
+création.
+
+314
+00:20:13,672 --> 00:20:17,094
+Actualiser, c'est reprendre
+la photo après un changement.
+
+315
+00:20:18,434 --> 00:20:20,236
+Voici un premier exemple.
+
+316
+00:20:21,026 --> 00:20:24,885
+Un nouveau contrat arrive au
+Sud, une Santé à mille euros.
+
+317
+00:20:25,675 --> 00:20:29,967
+On le saisit sur la ligne sous le tableau
+Contrats, qui s'agrandit tout seul.
+
+318
+00:20:30,757 --> 00:20:35,237
+Pourtant, le tableau croisé reste
+inchangé, le Sud affiche toujours trois
+
+319
+00:20:35,277 --> 00:20:36,661
+mille neuf cents euros.
+
+320
+00:20:37,451 --> 00:20:41,486
+On clique dans le tableau croisé,
+et on appuie sur Alt et F5.
+
+321
+00:20:42,276 --> 00:20:46,919
+Le Sud passe à quatre mille neuf cents
+euros, et le total à onze mille neuf
+
+322
+00:20:46,959 --> 00:20:47,294
+cents.
+
+323
+00:20:49,334 --> 00:20:51,406
+Passons au deuxième exemple.
+
+324
+00:20:52,196 --> 00:20:56,324
+En D4, on veut la prime du
+Nord, reliée au tableau croisé.
+
+325
+00:20:57,114 --> 00:21:00,705
+On tape le signe égal, puis on
+clique sur la cellule du Nord.
+
+326
+00:21:01,495 --> 00:21:03,225
+Excel n'écrit pas B5.
+
+327
+00:21:04,015 --> 00:21:08,139
+Il écrit à la place
+
+328
+00:21:08,179 --> 00:21:21,289
+=LIREDONNEESTABCROISDYNAMIQUE("Prime";$A$3;"Région";"Nord").
+
+329
+00:21:22,079 --> 00:21:24,859
+La cellule affiche cinq
+mille trois cents euros.
+
+330
+00:21:25,649 --> 00:21:30,029
+Si le tableau change de forme, la
+formule retrouve toujours le Nord.
+
+331
+00:21:32,069 --> 00:21:33,966
+Voici le troisième exemple.
+
+332
+00:21:34,756 --> 00:21:37,271
+On ajoute le produit dans
+la zone des colonnes.
+
+333
+00:21:38,061 --> 00:21:43,074
+Le tableau s'élargit, et on déplace
+la formule en B9, hors du tableau.
+
+334
+00:21:43,864 --> 00:21:47,543
+Une référence B5 viserait
+maintenant la case Nord et Auto.
+
+335
+00:21:48,333 --> 00:21:53,078
+La formule, elle, renvoie toujours la
+prime du Nord, la somme de deux mille cinq
+
+336
+00:21:53,118 --> 00:21:57,085
+cents, huit cents et deux mille,
+soit cinq mille trois cents euros.
+
+337
+00:21:59,125 --> 00:22:01,381
+Voici maintenant l'erreur fréquente.
+
+338
+00:22:02,171 --> 00:22:08,222
+Le tableau croisé a été créé sur une plage
+fixe, de A1 à D9, et non sur un tableau
+
+339
+00:22:08,262 --> 00:22:08,965
+structuré.
+
+340
+00:22:09,755 --> 00:22:13,080
+On ajoute le contrat en
+ligne dix, puis on actualise.
+
+341
+00:22:13,870 --> 00:22:18,514
+Le total reste à dix mille neuf cents
+euros, car la ligne dix est hors de la
+
+342
+00:22:18,554 --> 00:22:18,884
+plage.
+
+343
+00:22:19,674 --> 00:22:21,644
+La correction vient du Niveau 3.
+
+344
+00:22:22,434 --> 00:22:27,842
+On convertit la plage en tableau structuré
+avec Ctrl et T, puis on choisit ce tableau
+
+345
+00:22:27,882 --> 00:22:30,919
+comme source, avec Changer
+la source de données.
+
+346
+00:22:31,709 --> 00:22:35,811
+Après actualisation, le total passe
+à onze mille neuf cents euros.
+
+347
+00:22:37,851 --> 00:22:40,111
+Retenons l'essentiel de cette leçon.
+
+348
+00:22:40,901 --> 00:22:43,787
+Un tableau croisé ne se
+recalcule pas tout seul.
+
+349
+00:22:44,577 --> 00:22:50,398
+On l'actualise avec Alt et F5, ou on
+actualise tout avec Ctrl, Alt et F5.
+
+350
+00:22:51,188 --> 00:22:54,959
+Sa source doit être un tableau
+structuré, qui grandit tout seul.
+
+351
+00:22:55,749 --> 00:23:00,642
+Et LIREDONNEESTABCROISDYNAMIQUE vise une
+valeur par le nom de son groupe, et non
+
+352
+00:23:00,682 --> 00:23:01,567
+par sa cellule.
+
+353
+00:23:07,279 --> 00:23:09,265
+Place maintenant aux exercices.
+
+354
+00:23:10,055 --> 00:23:14,897
+Il y en a six, du plus simple au type
+examen, puis un projet qui répond à la
+
+355
+00:23:14,937 --> 00:23:16,053
+question du début.
+
+356
+00:23:16,843 --> 00:23:19,021
+Ils utilisent les huit
+contrats des leçons.
+
+357
+00:23:19,811 --> 00:23:24,930
+Pour chacun, lis l'énoncé, mets la vidéo
+en pause et cherche avant de regarder la
+
+358
+00:23:24,970 --> 00:23:25,631
+correction.
+
+359
+00:23:26,971 --> 00:23:29,221
+Commençons par le premier exercice.
+
+360
+00:23:30,011 --> 00:23:32,271
+On veut la somme des
+sinistres par produit.
+
+361
+00:23:33,061 --> 00:23:37,739
+Quel champ places-tu dans la zone des
+lignes, et lequel dans la zone des valeurs
+
+362
+00:23:37,779 --> 00:23:37,798
+?
+
+363
+00:23:38,738 --> 00:23:41,540
+Puis calcule les quatre
+montants de la colonne B.
+
+364
+00:23:42,330 --> 00:23:44,579
+Mets la vidéo en pause et cherche.
+
+365
+00:23:51,119 --> 00:23:53,116
+Voici maintenant la correction.
+
+366
+00:23:53,906 --> 00:23:58,375
+Le produit va dans la zone des lignes, et
+les sinistres dans la zone des valeurs.
+
+367
+00:23:59,165 --> 00:24:04,298
+Pour l'Auto, on additionne trois cents,
+six cents, zéro et cinq cents, soit mille
+
+368
+00:24:04,338 --> 00:24:05,512
+quatre cents euros.
+
+369
+00:24:06,302 --> 00:24:10,071
+L'Habitation fait deux cents euros,
+et la Santé mille neuf cents.
+
+370
+00:24:10,861 --> 00:24:15,960
+Le contrôle donne trois mille cinq cents
+euros, exactement le total des sinistres.
+
+371
+00:24:18,500 --> 00:24:20,401
+Passons au deuxième exercice.
+
+372
+00:24:21,191 --> 00:24:23,071
+Les dates sont groupées par mois.
+
+373
+00:24:23,861 --> 00:24:25,858
+Combien de contrats compte chaque mois ?
+
+374
+00:24:26,798 --> 00:24:31,055
+Et quelle part du total des primes
+représente chaque mois, en pourcentage
+
+375
+00:24:31,095 --> 00:24:32,174
+avec une décimale ?
+
+376
+00:24:33,114 --> 00:24:35,363
+Mets la vidéo en pause et cherche.
+
+377
+00:24:41,903 --> 00:24:43,900
+Voici maintenant la correction.
+
+378
+00:24:44,690 --> 00:24:49,946
+On compte trois contrats en janvier, trois
+en février et deux en mars, soit huit au
+
+379
+00:24:49,986 --> 00:24:50,329
+total.
+
+380
+00:24:51,119 --> 00:24:55,626
+Pour les pourcentages, janvier fait quatre
+mille quatre cents divisé par dix mille
+
+381
+00:24:55,666 --> 00:24:58,454
+neuf cents, soit quarante
+virgule quatre pour cent.
+
+382
+00:24:59,244 --> 00:25:04,175
+Février fait quarante et un virgule trois
+pour cent, et mars dix-huit virgule trois.
+
+383
+00:25:04,965 --> 00:25:07,229
+Les trois parts font bien cent pour cent.
+
+384
+00:25:09,769 --> 00:25:11,667
+Voici le troisième exercice.
+
+385
+00:25:12,457 --> 00:25:16,144
+Le tableau croisé donne les primes
+et les sinistres par produit.
+
+386
+00:25:16,934 --> 00:25:21,582
+On ajoute le champ calculé Ratio,
+égal à Sinistres divisé par Prime.
+
+387
+00:25:22,372 --> 00:25:25,609
+Calcule les quatre
+ratios, avec une décimale.
+
+388
+00:25:26,399 --> 00:25:29,017
+Quel produit a le ratio le plus élevé ?
+
+389
+00:25:29,957 --> 00:25:32,206
+Mets la vidéo en pause et cherche.
+
+390
+00:25:38,746 --> 00:25:40,743
+Voici maintenant la correction.
+
+391
+00:25:41,533 --> 00:25:46,270
+Pour l'Auto, mille quatre cents divisé
+par cinq mille donne vingt-huit pour cent.
+
+392
+00:25:47,060 --> 00:25:51,592
+Pour l'Habitation, deux cents divisé par
+mille cinq cents donne treize virgule
+
+393
+00:25:51,632 --> 00:25:52,530
+trois pour cent.
+
+394
+00:25:53,320 --> 00:25:57,386
+Pour la Santé, mille neuf cents divisé
+par quatre mille quatre cents donne
+
+395
+00:25:57,426 --> 00:26:00,827
+quarante-trois virgule deux pour
+cent, le ratio le plus élevé.
+
+396
+00:26:01,617 --> 00:26:06,276
+Le total fait trente-deux virgule
+un pour cent, comme à la leçon 3.
+
+397
+00:26:08,816 --> 00:26:10,967
+Voici le quatrième exercice.
+
+398
+00:26:11,757 --> 00:26:14,626
+Le tableau croisé montre
+les primes par produit.
+
+399
+00:26:15,416 --> 00:26:20,200
+Le segment Région garde seulement le
+Nord, et la chronologie garde janvier et
+
+400
+00:26:20,240 --> 00:26:20,701
+février.
+
+401
+00:26:21,491 --> 00:26:25,711
+Quelles primes affiche le tableau pour
+chaque produit, et quel est le total ?
+
+402
+00:26:26,651 --> 00:26:28,900
+Mets la vidéo en pause et cherche.
+
+403
+00:26:35,440 --> 00:26:37,437
+Voici maintenant la correction.
+
+404
+00:26:38,227 --> 00:26:42,445
+Les deux filtres gardent les contrats
+du Nord datés de janvier ou février.
+
+405
+00:26:43,235 --> 00:26:48,336
+Il y en a trois, P-201, P-203 et P-206.
+
+406
+00:26:49,126 --> 00:26:53,667
+Le tableau affiche mille deux cents euros
+pour l'Auto, huit cents pour l'Habitation
+
+407
+00:26:53,707 --> 00:26:55,213
+et deux mille pour la Santé.
+
+408
+00:26:56,003 --> 00:26:57,997
+Le total fait quatre mille euros.
+
+409
+00:26:58,787 --> 00:27:02,996
+Le contrat P-208 du Nord est
+exclu, car il date de mars.
+
+410
+00:27:05,536 --> 00:27:08,582
+Voici le cinquième
+exercice, de type examen.
+
+411
+00:27:09,372 --> 00:27:13,141
+Un graphique croisé est relié à
+ce tableau des primes par produit.
+
+412
+00:27:13,931 --> 00:27:18,384
+Première question, dans quel ordre sont
+les colonnes après un tri du plus grand au
+
+413
+00:27:18,424 --> 00:27:19,041
+plus petit ?
+
+414
+00:27:19,981 --> 00:27:24,291
+Deuxième question, on clique ensuite
+sur Est dans le segment Région.
+
+415
+00:27:25,081 --> 00:27:27,965
+Quelles colonnes restent, et
+quelles hauteurs ont-elles ?
+
+416
+00:27:28,905 --> 00:27:31,154
+Mets la vidéo en pause et cherche.
+
+417
+00:27:39,694 --> 00:27:41,691
+Voici maintenant la correction.
+
+418
+00:27:42,481 --> 00:27:48,042
+Après le tri, l'ordre est Auto, Santé,
+puis Habitation, de cinq mille à mille
+
+419
+00:27:48,082 --> 00:27:49,278
+cinq cents euros.
+
+420
+00:27:50,068 --> 00:27:52,948
+Avec le segment Est, il ne
+reste que deux contrats.
+
+421
+00:27:53,738 --> 00:27:58,046
+Deux colonnes restent, l'Auto à mille
+euros et l'Habitation à sept cents.
+
+422
+00:27:58,836 --> 00:28:03,053
+La colonne Santé disparaît, car
+l'Est n'a aucun contrat Santé.
+
+423
+00:28:03,843 --> 00:28:08,571
+Le total affiché fait donc mille sept
+cents euros, la prime totale de l'Est.
+
+424
+00:28:11,611 --> 00:28:15,474
+Voici le sixième et dernier
+exercice, de type examen.
+
+425
+00:28:16,264 --> 00:28:21,449
+Le tableau croisé des primes par région
+a pour source la plage fixe de A1 à D9.
+
+426
+00:28:22,239 --> 00:28:25,469
+On ajoute deux contrats,
+en lignes dix et onze.
+
+427
+00:28:26,259 --> 00:28:31,307
+Première question, quel total général
+affiche le tableau croisé après Actualiser
+
+428
+00:28:31,347 --> 00:28:31,371
+?
+
+429
+00:28:32,311 --> 00:28:38,255
+Deuxième question, après avoir converti la
+source en tableau structuré et actualisé,
+
+430
+00:28:38,295 --> 00:28:40,962
+que valent le total, le Sud et l'Est ?
+
+431
+00:28:41,902 --> 00:28:44,151
+Mets la vidéo en pause et cherche.
+
+432
+00:28:52,691 --> 00:28:54,688
+Voici maintenant la correction.
+
+433
+00:28:55,478 --> 00:29:00,832
+Avec la plage fixe, les lignes dix et onze
+sont ignorées, et le total reste à dix
+
+434
+00:29:00,872 --> 00:29:02,364
+mille neuf cents euros.
+
+435
+00:29:03,154 --> 00:29:08,171
+Après la conversion en tableau structuré
+et l'actualisation, le Sud passe à quatre
+
+436
+00:29:08,211 --> 00:29:11,624
+mille neuf cents euros, et
+l'Est à deux mille six cents.
+
+437
+00:29:12,414 --> 00:29:17,326
+Le contrôle donne dix mille neuf cents,
+plus mille, plus neuf cents, soit douze
+
+438
+00:29:17,366 --> 00:29:18,768
+mille huit cents euros.
+
+439
+00:29:21,808 --> 00:29:25,756
+Voici enfin le projet du
+Niveau 5, la question du début.
+
+440
+00:29:26,546 --> 00:29:27,823
+Il y a quatre étapes.
+
+441
+00:29:28,613 --> 00:29:33,150
+Un, construire le tableau croisé des
+primes, avec la région en lignes et les
+
+442
+00:29:33,190 --> 00:29:35,318
+dates groupées par mois en colonnes.
+
+443
+00:29:36,108 --> 00:29:38,977
+Deux, trouver le mois
+qui rapporte le plus.
+
+444
+00:29:39,767 --> 00:29:44,857
+Trois, ajouter le champ calculé du ratio
+sinistres sur primes, et trouver la région
+
+445
+00:29:44,897 --> 00:29:45,846
+la plus touchée.
+
+446
+00:29:46,636 --> 00:29:49,877
+Quatre, tracer le graphique
+croisé des primes par mois.
+
+447
+00:29:50,667 --> 00:29:53,698
+Mets la vidéo en pause,
+et fais tout le projet.
+
+448
+00:30:04,238 --> 00:30:06,235
+Voici maintenant la correction.
+
+449
+00:30:07,025 --> 00:30:09,451
+Le tableau croise les régions et les mois.
+
+450
+00:30:10,241 --> 00:30:14,595
+Pour le Nord, janvier fait mille deux
+cents plus huit cents, soit deux mille
+
+451
+00:30:14,635 --> 00:30:17,659
+euros, février deux mille,
+et mars mille trois cents.
+
+452
+00:30:18,449 --> 00:30:23,096
+Les totaux des mois donnent quatre mille
+quatre cents, quatre mille cinq cents et
+
+453
+00:30:23,136 --> 00:30:24,080
+deux mille euros.
+
+454
+00:30:24,870 --> 00:30:27,121
+C'est donc février qui rapporte le plus.
+
+455
+00:30:27,911 --> 00:30:32,361
+Avec le champ calculé du ratio, l'Est
+est la région la plus touchée, avec
+
+456
+00:30:32,401 --> 00:30:34,513
+quarante-sept virgule un pour cent.
+
+457
+00:30:37,553 --> 00:30:43,032
+Pour comparer trois mois, le graphique
+croisé en colonnes suffit, car il y a peu
+
+458
+00:30:43,072 --> 00:30:43,722
+de points.
+
+459
+00:30:44,512 --> 00:30:47,223
+Février dépasse janvier
+de cent euros seulement.
+
+460
+00:30:48,013 --> 00:30:52,376
+Le total des trois colonnes fait dix
+mille neuf cents euros, comme la somme des
+
+461
+00:30:52,416 --> 00:30:52,766
+primes.
+
+462
+00:30:53,556 --> 00:30:56,078
+La réponse est donc février, de peu.
+
+463
+00:30:59,118 --> 00:31:00,839
+Résumons le Niveau 5.
+
+464
+00:31:01,629 --> 00:31:06,844
+Dans un tableau croisé dynamique, ce qu'on
+regroupe va en lignes, et ce qu'on calcule
+
+465
+00:31:06,884 --> 00:31:07,709
+va en valeurs.
+
+466
+00:31:08,499 --> 00:31:13,332
+On peut grouper les dates par mois ou les
+montants par tranches, et afficher la part
+
+467
+00:31:13,372 --> 00:31:14,318
+de chaque groupe.
+
+468
+00:31:15,108 --> 00:31:19,151
+Un champ calculé divise des sommes,
+jamais des lignes une à une.
+
+469
+00:31:19,941 --> 00:31:24,783
+Les segments, les chronologies et le
+graphique croisé filtrent tout ensemble.
+
+470
+00:31:25,573 --> 00:31:30,849
+Enfin, la source est un tableau structuré,
+et on actualise après chaque changement.
+
+471
+00:31:32,889 --> 00:31:37,462
+Si cette vidéo t'a aidé, clique sur
+j'aime, partage-la et abonne-toi.
+
+472
+00:31:38,252 --> 00:31:42,581
+Et dis-moi en commentaire combien
+d'exercices tu as réussis sur six, et quel
+
+473
+00:31:42,621 --> 00:31:45,225
+rapport tu vas transformer
+en tableau croisé !
+
+474
+00:31:46,765 --> 00:31:50,544
+La suite, ce sera le
+Niveau 6, Power Query.
+
+475
+00:31:51,334 --> 00:31:55,931
+Tu y apprendras à importer et nettoyer
+des fichiers, puis à réunir douze mois de
+
+476
+00:31:55,971 --> 00:31:59,292
+données en un seul tableau,
+qui nourrit un tableau croisé.
+
+477
+00:32:00,632 --> 00:32:03,145
+Merci d'avoir suivi tout le Niveau 5.
+
+478
+00:32:03,935 --> 00:32:08,066
+Bravo pour ton travail, et à
+très bientôt sur Actu-Basics !
+

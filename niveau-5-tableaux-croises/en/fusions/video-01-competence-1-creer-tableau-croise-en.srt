@@ -1,0 +1,268 @@
+1
+00:00:01,200 --> 00:00:03,665
+Let's begin with the first chapter, the PivotTable.
+
+2
+00:00:04,455 --> 00:00:07,918
+It summarizes a whole table in a few clicks, without a single formula.
+
+3
+00:00:09,460 --> 00:00:10,870
+Here is the definition first.
+
+4
+00:00:11,660 --> 00:00:14,181
+A PivotTable is a table that summarizes a data table.
+
+5
+00:00:14,971 --> 00:00:18,557
+It groups the rows that have the same value in a field, for example the same
+
+6
+00:00:18,597 --> 00:00:18,891
+region.
+
+7
+00:00:19,681 --> 00:00:24,258
+Then it computes a summary for each group, most often a sum or a count of rows.
+
+8
+00:00:25,048 --> 00:00:29,520
+You build it by placing fields in four areas, rows, columns, values and filters.
+
+9
+00:00:30,310 --> 00:00:33,460
+You create it from the Insert tab, starting from a structured table.
+
+10
+00:00:34,800 --> 00:00:37,871
+In plain words, imagine that each policy is a card.
+
+11
+00:00:38,661 --> 00:00:42,572
+You sort the cards into one pile per region, that is the rows area.
+
+12
+00:00:43,362 --> 00:00:46,295
+Then you take the total of each pile, that is the values area.
+
+13
+00:00:47,085 --> 00:00:50,256
+And you write no formula, Excel makes the piles for you.
+
+14
+00:00:51,596 --> 00:00:52,800
+Here is a first example.
+
+15
+00:00:53,590 --> 00:00:57,649
+The Policies table lists eight policies, with their region, their product and their
+
+16
+00:00:57,689 --> 00:00:58,044
+premium.
+
+17
+00:00:58,834 --> 00:01:02,765
+We click in the table, then on the Insert tab, on PivotTable, and we choose a new
+
+18
+00:01:02,805 --> 00:01:03,255
+worksheet.
+
+19
+00:01:04,045 --> 00:01:06,742
+The frame is empty, and the field list opens on the right.
+
+20
+00:01:07,532 --> 00:01:09,364
+We drag the Region field to the rows area.
+
+21
+00:01:10,154 --> 00:01:13,721
+Excel writes one row per region, East, North and South.
+
+22
+00:01:14,511 --> 00:01:16,866
+We drag the Premium field to the values area.
+
+23
+00:01:17,656 --> 00:01:21,918
+For the North, Excel adds one thousand two hundred, eight hundred, two thousand and
+
+24
+00:01:21,958 --> 00:01:25,753
+one thousand three hundred, which gives five thousand three hundred euros.
+
+25
+00:01:26,543 --> 00:01:30,645
+The grand total is ten thousand nine hundred euros, and the check works out, it
+
+26
+00:01:30,685 --> 00:01:32,742
+is indeed the sum of the eight premiums.
+
+27
+00:01:34,782 --> 00:01:36,085
+Let's move to the second example.
+
+28
+00:01:36,875 --> 00:01:40,664
+We keep the region in rows, and we drag the Product field to the columns area.
+
+29
+00:01:41,454 --> 00:01:44,704
+The table becomes a cross table, with one column per product.
+
+30
+00:01:45,494 --> 00:01:48,007
+Each cell is the crossing of a region and a product.
+
+31
+00:01:48,797 --> 00:01:52,925
+The North and Auto, for example, give one thousand two hundred plus one thousand
+
+32
+00:01:52,965 --> 00:01:55,843
+three hundred, which is two thousand five hundred euros.
+
+33
+00:01:56,633 --> 00:02:00,251
+A cell stays empty when no policy matches, like Home in the South.
+
+34
+00:02:01,041 --> 00:02:05,523
+Finally, the total of each column gives five thousand, one thousand five hundred
+
+35
+00:02:05,563 --> 00:02:09,933
+and four thousand four hundred euros, and their sum is still ten thousand nine
+
+36
+00:02:09,973 --> 00:02:10,724
+hundred euros.
+
+37
+00:02:12,764 --> 00:02:14,132
+Here is the third example.
+
+38
+00:02:14,922 --> 00:02:17,274
+We now want the number of policies per region.
+
+39
+00:02:18,064 --> 00:02:22,135
+We click on Sum of Premium, in the values area, then on Value Field Settings.
+
+40
+00:02:22,925 --> 00:02:25,840
+We choose to summarize by count, instead of sum.
+
+41
+00:02:26,630 --> 00:02:30,219
+The table then counts the rows of each group, two in the East, four in the North
+
+42
+00:02:30,259 --> 00:02:31,172
+and two in the South.
+
+43
+00:02:31,962 --> 00:02:34,892
+The total is eight, like the eight policies of the table.
+
+44
+00:02:36,932 --> 00:02:38,032
+Now for the common mistake.
+
+45
+00:02:38,822 --> 00:02:42,478
+We drag the Premium field to the rows area, instead of the values area.
+
+46
+00:02:43,268 --> 00:02:44,886
+Excel does not compute anything.
+
+47
+00:02:45,676 --> 00:02:48,569
+It makes a list of all the different amounts, one per row.
+
+48
+00:02:49,359 --> 00:02:50,291
+The fix is simple.
+
+49
+00:02:51,081 --> 00:02:54,489
+We move Premium back to the values area, and Region to the rows area.
+
+50
+00:02:55,279 --> 00:02:59,271
+Remember that what you group goes in rows, and what you compute goes in values.
+
+51
+00:03:01,307 --> 00:03:02,845
+Let's start with the first exercise.
+
+52
+00:03:03,635 --> 00:03:05,357
+We want the sum of claims by product.
+
+53
+00:03:06,147 --> 00:03:09,835
+Which field do you place in the rows area, and which one in the values area?
+
+54
+00:03:10,775 --> 00:03:12,809
+Then compute the four amounts of column B.
+
+55
+00:03:13,599 --> 00:03:15,148
+Pause the video and work it out.
+
+56
+00:03:21,688 --> 00:03:22,694
+Here is the solution.
+
+57
+00:03:23,484 --> 00:03:27,201
+The product goes in the rows area, and the claims go in the values area.
+
+58
+00:03:27,991 --> 00:03:32,257
+For Auto, we add three hundred, six hundred, zero and five hundred, which is
+
+59
+00:03:32,297 --> 00:03:34,070
+one thousand four hundred euros.
+
+60
+00:03:34,860 --> 00:03:38,720
+Home comes to two hundred euros, and Health to one thousand nine hundred.
+
+61
+00:03:39,510 --> 00:03:43,588
+The check gives three thousand five hundred euros, exactly the total claims.
+
+62
+00:03:46,131 --> 00:03:47,250
+Let's sum up this lesson.
+
+63
+00:03:48,040 --> 00:03:51,865
+You create a PivotTable from the Insert tab, starting from a structured table.
+
+64
+00:03:52,655 --> 00:03:56,049
+What you group goes in rows, and what you compute goes in values.
+
+65
+00:03:56,839 --> 00:03:59,081
+A field in columns crosses two criteria.
+
+66
+00:03:59,871 --> 00:04:02,780
+In the value field settings, you choose sum or count.
+
+67
+00:04:03,570 --> 00:04:06,692
+And as a check, the grand total must equal the total of the table.
+

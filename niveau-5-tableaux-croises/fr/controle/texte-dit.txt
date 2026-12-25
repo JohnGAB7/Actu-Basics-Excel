@@ -1,0 +1,379 @@
+### chapitres
+ch-01	0.00-3.98	Commençons par le premier chapitre, le tableau croisé dynamique.
+ch-01	4.38-8.46	Il résume toute une table en quelques clics, sans une seule formule.
+ch-02	0.00-1.86	Tu sais créer un tableau croisé.
+ch-02	2.26-7.31	Deuxième chapitre, regrouper des dates par mois et montrer la part de chaque groupe.
+ch-03	0.00-1.58	Tu sais maintenant regrouper.
+ch-03	1.98-7.82	Troisième chapitre, les champs calculés, pour obtenir un ratio juste comme les sinistres sur primes.
+ch-04	0.00-1.92	Les calculs sont en place.
+ch-04	2.32-7.99	Quatrième chapitre, les segments et les chronologies, qui filtrent le tableau en un seul clic.
+ch-05	0.00-1.49	Tu sais maintenant filtrer.
+ch-05	1.89-7.83	Cinquième chapitre, le graphique croisé dynamique, qui suit son tableau à chaque filtre et à chaque tri.
+ch-06	0.00-8.07	Dernier chapitre avant les exercices, actualiser le tableau croisé et lire ses valeurs avec une formule qui ne se trompe pas de case.
+
+### exercices
+ex-00-methode	0.00-2.03	Place maintenant aux exercices.
+ex-00-methode	2.43-8.46	Il y en a six, du plus simple au type examen, puis un projet qui répond à la question du début.
+ex-00-methode	8.86-11.08	Ils utilisent les huit contrats des leçons.
+ex-00-methode	11.48-17.34	Pour chacun, lis l'énoncé, mets la vidéo en pause et cherche avant de regarder la correction.
+ex-01-enonce	0.00-2.29	Commençons par le premier exercice.
+ex-01-enonce	2.69-4.99	On veut la somme des sinistres par produit.
+ex-01-enonce	5.39-10.17	Quel champ places-tu dans la zone des lignes, et lequel dans la zone des valeurs ?
+ex-01-enonce	10.77-13.61	Puis calcule les quatre montants de la colonne B.
+ex-01-enonce	14.01-16.30	Mets la vidéo en pause et cherche.
+ex-01-correction	0.00-2.04	Voici maintenant la correction.
+ex-01-correction	2.44-6.95	Le produit va dans la zone des lignes, et les sinistres dans la zone des valeurs.
+ex-01-correction	7.35-13.73	Pour l'Auto, on additionne trois cents, six cents, zéro et cinq cents, soit mille quatre cents euros.
+ex-01-correction	14.13-17.94	L'Habitation fait deux cents euros, et la Santé mille neuf cents.
+ex-01-correction	18.34-23.48	Le contrôle donne trois mille cinq cents euros, exactement le total des sinistres.
+ex-02-enonce	0.00-1.94	Passons au deuxième exercice.
+ex-02-enonce	2.34-4.26	Les dates sont groupées par mois.
+ex-02-enonce	4.66-6.70	Combien de contrats compte chaque mois ?
+ex-02-enonce	7.30-12.71	Et quelle part du total des primes représente chaque mois, en pourcentage avec une décimale ?
+ex-02-enonce	13.31-15.60	Mets la vidéo en pause et cherche.
+ex-02-correction	0.00-2.04	Voici maintenant la correction.
+ex-02-correction	2.44-8.12	On compte trois contrats en janvier, trois en février et deux en mars, soit huit au total.
+ex-02-correction	8.52-15.89	Pour les pourcentages, janvier fait quatre mille quatre cents divisé par dix mille neuf cents, soit quarante virgule quatre pour cent.
+ex-02-correction	16.29-21.26	Février fait quarante et un virgule trois pour cent, et mars dix-huit virgule trois.
+ex-02-correction	21.66-23.97	Les trois parts font bien cent pour cent.
+ex-03-enonce	0.00-1.94	Voici le troisième exercice.
+ex-03-enonce	2.34-6.07	Le tableau croisé donne les primes et les sinistres par produit.
+ex-03-enonce	6.46-11.15	On ajoute le champ calculé Ratio, égal à Sinistres divisé par Prime.
+ex-03-enonce	11.55-14.83	Calcule les quatre ratios, avec une décimale.
+ex-03-enonce	15.23-17.89	Quel produit a le ratio le plus élevé ?
+ex-03-enonce	18.49-20.78	Mets la vidéo en pause et cherche.
+ex-03-correction	0.00-2.04	Voici maintenant la correction.
+ex-03-correction	2.44-7.21	Pour l'Auto, mille quatre cents divisé par cinq mille donne vingt-huit pour cent.
+ex-03-correction	7.61-13.12	Pour l'Habitation, deux cents divisé par mille cinq cents donne treize virgule trois pour cent.
+ex-03-correction	13.52-21.07	Pour la Santé, mille neuf cents divisé par quatre mille quatre cents donne quarante-trois virgule deux pour cent, le ratio le plus élevé.
+ex-03-correction	21.47-26.17	Le total fait trente-deux virgule un pour cent, comme à la leçon 3.
+ex-04-enonce	0.00-2.19	Voici le quatrième exercice.
+ex-04-enonce	2.59-5.50	Le tableau croisé montre les primes par produit.
+ex-04-enonce	5.90-11.22	Le segment Région garde seulement le Nord, et la chronologie garde janvier et février.
+ex-04-enonce	11.62-15.88	Quelles primes affiche le tableau pour chaque produit, et quel est le total ?
+ex-04-enonce	16.48-18.77	Mets la vidéo en pause et cherche.
+ex-04-correction	0.00-2.04	Voici maintenant la correction.
+ex-04-correction	2.44-6.70	Les deux filtres gardent les contrats du Nord datés de janvier ou février.
+ex-04-correction	7.09-12.24	Il y en a trois, P-201, P-203 et P-206.
+ex-04-correction	12.64-18.76	Le tableau affiche mille deux cents euros pour l'Auto, huit cents pour l'Habitation et deux mille pour la Santé.
+ex-04-correction	19.16-21.20	Le total fait quatre mille euros.
+ex-04-correction	21.60-25.84	Le contrat P-208 du Nord est exclu, car il date de mars.
+ex-05-enonce	0.00-3.09	Voici le cinquième exercice, de type examen.
+ex-05-enonce	3.49-7.29	Un graphique croisé est relié à ce tableau des primes par produit.
+ex-05-enonce	7.70-12.85	Première question, dans quel ordre sont les colonnes après un tri du plus grand au plus petit ?
+ex-05-enonce	13.45-17.80	Deuxième question, on clique ensuite sur Est dans le segment Région.
+ex-05-enonce	18.20-21.12	Quelles colonnes restent, et quelles hauteurs ont-elles ?
+ex-05-enonce	21.72-24.01	Mets la vidéo en pause et cherche.
+ex-05-correction	0.00-2.04	Voici maintenant la correction.
+ex-05-correction	2.44-9.27	Après le tri, l'ordre est Auto, Santé, puis Habitation, de cinq mille à mille cinq cents euros.
+ex-05-correction	9.67-12.59	Avec le segment Est, il ne reste que deux contrats.
+ex-05-correction	12.99-17.34	Deux colonnes restent, l'Auto à mille euros et l'Habitation à sept cents.
+ex-05-correction	17.74-22.00	La colonne Santé disparaît, car l'Est n'a aucun contrat Santé.
+ex-05-correction	22.40-27.17	Le total affiché fait donc mille sept cents euros, la prime totale de l'Est.
+ex-06-enonce	0.00-3.90	Voici le sixième et dernier exercice, de type examen.
+ex-06-enonce	4.30-9.53	Le tableau croisé des primes par région a pour source la plage fixe de a un à dé neuf.
+ex-06-enonce	9.93-13.20	On ajoute deux contrats, en lignes dix et onze.
+ex-06-enonce	13.60-18.75	Première question, quel total général affiche le tableau croisé après Actualiser ?
+ex-06-enonce	19.35-28.04	Deuxième question, après avoir converti la source en tableau structuré et actualisé, que valent le total, le Sud et l'Est ?
+ex-06-enonce	28.64-30.93	Mets la vidéo en pause et cherche.
+ex-06-correction	0.00-2.04	Voici maintenant la correction.
+ex-06-correction	2.44-9.36	Avec la plage fixe, les lignes dix et onze sont ignorées, et le total reste à dix mille neuf cents euros.
+ex-06-correction	9.76-18.27	Après la conversion en tableau structuré et l'actualisation, le Sud passe à quatre mille neuf cents euros, et l'Est à deux mille six cents.
+ex-06-correction	18.67-25.07	Le contrôle donne dix mille neuf cents, plus mille, plus neuf cents, soit douze mille huit cents euros.
+ex-07-projet-enonce	0.00-3.99	Voici enfin le projet du Niveau 5, la question du début.
+ex-07-projet-enonce	4.39-5.71	Il y a quatre étapes.
+ex-07-projet-enonce	6.11-12.85	Un, construire le tableau croisé des primes, avec la région en lignes et les dates groupées par mois en colonnes.
+ex-07-projet-enonce	13.25-16.16	Deux, trouver le mois qui rapporte le plus.
+ex-07-projet-enonce	16.56-22.68	Trois, ajouter le champ calculé du ratio sinistres sur primes, et trouver la région la plus touchée.
+ex-07-projet-enonce	23.08-26.36	Quatre, tracer le graphique croisé des primes par mois.
+ex-07-projet-enonce	26.76-29.83	Mets la vidéo en pause, et fais tout le projet.
+ex-07-projet-correction	0.00-2.04	Voici maintenant la correction.
+ex-07-projet-correction	2.44-4.90	Le tableau croise les régions et les mois.
+ex-07-projet-correction	5.30-12.76	Pour le Nord, janvier fait mille deux cents plus huit cents, soit deux mille euros, février deux mille, et mars mille trois cents.
+ex-07-projet-correction	13.16-18.83	Les totaux des mois donnent quatre mille quatre cents, quatre mille cinq cents et deux mille euros.
+ex-07-projet-correction	19.23-21.52	C'est donc février qui rapporte le plus.
+ex-07-projet-correction	21.92-28.57	Avec le champ calculé du ratio, l'Est est la région la plus touchée, avec quarante-sept virgule un pour cent.
+ex-08-projet-graphique	0.00-6.21	Pour comparer trois mois, le graphique croisé en colonnes suffit, car il y a peu de points.
+ex-08-projet-graphique	6.61-9.36	Février dépasse janvier de cent euros seulement.
+ex-08-projet-graphique	9.76-14.55	Le total des trois colonnes fait dix mille neuf cents euros, comme la somme des primes.
+ex-08-projet-graphique	14.95-17.52	La réponse est donc février, de peu.
+ex-90-resume	0.00-1.76	Résumons le Niveau 5.
+ex-90-resume	2.16-8.28	Dans un tableau croisé dynamique, ce qu'on regroupe va en lignes, et ce qu'on calcule va en valeurs.
+ex-90-resume	8.68-14.54	On peut grouper les dates par mois ou les montants par tranches, et afficher la part de chaque groupe.
+ex-90-resume	14.94-19.02	Un champ calculé divise des sommes, jamais des lignes une à une.
+ex-90-resume	19.42-24.30	Les segments, les chronologies et le graphique croisé filtrent tout ensemble.
+ex-90-resume	24.70-30.02	Enfin, la source est un tableau structuré, et on actualise après chaque changement.
+ex-91-action	0.00-4.61	Si cette vidéo t'a aidé, clique sur j'aime, partage-la et abonne-toi.
+ex-91-action	5.01-12.03	Et dis-moi en commentaire combien d'exercices tu as réussis sur six, et quel rapport tu vas transformer en tableau croisé !
+ex-92-suite	0.00-3.82	La suite, ce sera le Niveau 6, Power Query.
+ex-92-suite	4.22-12.22	Tu y apprendras à importer et nettoyer des fichiers, puis à réunir douze mois de données en un seul tableau, qui nourrit un tableau croisé.
+ex-93-merci	0.00-2.55	Merci d'avoir suivi tout le Niveau 5.
+ex-93-merci	2.95-7.12	Bravo pour ton travail, et à très bientôt sur Actu Bèyssixe !
+
+### lecon-1
+l1-definition	0.00-2.02	Voici d'abord la définition.
+l1-definition	2.42-6.76	Un tableau croisé dynamique est un tableau qui résume une table de données.
+l1-definition	7.17-11.96	Il regroupe les lignes qui ont la même valeur dans un champ, par exemple la même région.
+l1-definition	12.36-17.74	Puis il calcule un résumé pour chaque groupe, le plus souvent une somme ou un nombre de lignes.
+l1-definition	18.14-24.61	On le construit en plaçant des champs dans quatre zones, les lignes, les colonnes, les valeurs et les filtres.
+l1-definition	25.02-29.27	On le crée dans l'onglet Insertion, à partir d'un tableau structuré.
+l1-intuition	0.00-3.36	En clair, imagine que chaque contrat est une fiche.
+l1-intuition	3.76-7.49	Tu ranges les fiches en une pile par région, c'est la zone des lignes.
+l1-intuition	7.89-11.69	Puis tu fais le total de chaque pile, c'est la zone des valeurs.
+l1-intuition	12.09-15.82	Et tu n'écris aucune formule, Excel fait les piles pour toi.
+l1-exemple-1	0.00-1.84	Voici un premier exemple.
+l1-exemple-1	2.24-7.83	Le tableau Contrats liste huit contrats, avec leur région, leur produit et leur prime.
+l1-exemple-1	8.23-15.33	On clique dans le tableau, puis dans l'onglet Insertion, sur Tableau croisé dynamique, et on choisit une nouvelle feuille.
+l1-exemple-1	15.73-19.45	Le cadre est vide, et le volet des champs s'ouvre à droite.
+l1-exemple-1	19.85-22.78	On fait glisser le champ Région dans la zone des lignes.
+l1-exemple-1	23.18-27.08	Excel écrit une ligne par région, Est, Nord et Sud.
+l1-exemple-1	27.48-30.31	On fait glisser le champ Prime dans la zone des valeurs.
+l1-exemple-1	30.71-38.35	Pour le Nord, Excel additionne mille deux cents, huit cents, deux mille et mille trois cents, soit cinq mille trois cents euros.
+l1-exemple-1	38.75-45.48	Le total général fait dix mille neuf cents euros, et le contrôle tombe juste, c'est bien la somme des huit primes.
+l1-excel-1	0.00-3.61	Voyons maintenant la même manipulation dans le vrai Excel.
+l1-excel-1	4.01-6.40	On clique dans une cellule du tableau Contrats.
+l1-excel-2	0.00-4.60	Dans l'onglet Insertion, on clique sur le bouton Tableau croisé dynamique.
+l1-excel-3	0.00-3.36	Excel propose déjà le tableau Contrats comme source.
+l1-excel-3	3.76-7.39	On garde Nouvelle feuille de calcul, puis on clique sur OK.
+l1-excel-4	0.00-3.54	Une nouvelle feuille s'ouvre, avec le volet des champs à droite.
+l1-excel-5	0.00-4.42	On fait glisser Région dans la zone Lignes, puis Prime dans la zone Valeurs.
+l1-excel-6	0.00-2.84	Excel affiche la somme des primes de chaque région.
+l1-excel-6	3.24-8.21	Le total général vaut dix mille neuf cents euros, exactement comme dans le schéma.
+l1-exemple-2	0.00-2.11	Passons au deuxième exemple.
+l1-exemple-2	2.51-7.21	On garde la région en lignes, et on fait glisser le champ Produit dans la zone des colonnes.
+l1-exemple-2	7.62-11.07	Le tableau se croise, avec une colonne par produit.
+l1-exemple-2	11.47-14.49	Chaque case est le croisement d'une région et d'un produit.
+l1-exemple-2	14.89-21.37	Le Nord et l'Auto, par exemple, font mille deux cents plus mille trois cents, soit deux mille cinq cents euros.
+l1-exemple-2	21.77-26.73	Une case reste vide quand aucun contrat ne correspond, comme l'Habitation au Sud.
+l1-exemple-2	27.13-36.19	Enfin, le total de chaque colonne donne cinq mille, mille cinq cents et quatre mille quatre cents euros, et leur somme fait encore dix mille neuf cents euros.
+l1-exemple-3	0.00-1.94	Voici le troisième exemple.
+l1-exemple-3	2.34-5.08	On veut maintenant le nombre de contrats par région.
+l1-exemple-3	5.48-11.24	On clique sur Somme de Prime, dans la zone des valeurs, puis sur Paramètres des champs de valeurs.
+l1-exemple-3	11.64-14.92	On choisit la synthèse par nombre, au lieu de la somme.
+l1-exemple-3	15.32-21.00	Le tableau compte alors les lignes de chaque groupe, deux à l'Est, quatre au Nord et deux au Sud.
+l1-exemple-3	21.40-24.95	Le total fait huit, comme les huit contrats du tableau.
+l1-erreur	0.00-2.30	Voici maintenant l'erreur fréquente.
+l1-erreur	2.70-7.30	On fait glisser le champ Prime dans la zone des lignes, au lieu de la zone des valeurs.
+l1-erreur	7.70-9.20	Excel ne calcule rien.
+l1-erreur	9.60-13.24	Il fait une liste de tous les montants différents, un par ligne.
+l1-erreur	13.64-15.31	La correction est simple.
+l1-erreur	15.71-20.32	On replace Prime dans la zone des valeurs, et Région dans la zone des lignes.
+l1-erreur	20.72-25.33	Retiens que ce qu'on regroupe va en lignes, et ce qu'on calcule va en valeurs.
+l1-retenir	0.00-2.30	Retenons l'essentiel de cette leçon.
+l1-retenir	2.70-8.28	On crée un tableau croisé dynamique depuis l'onglet Insertion, à partir d'un tableau structuré.
+l1-retenir	8.68-12.14	Ce qu'on regroupe va en lignes, et ce qu'on calcule va en valeurs.
+l1-retenir	12.54-15.09	Un champ en colonnes croise deux critères.
+l1-retenir	15.49-20.11	Dans les paramètres des champs de valeurs, on choisit la somme ou le nombre.
+l1-retenir	20.51-25.19	Et pour le contrôle, le total général doit égaler le total de la table.
+
+### lecon-2
+l2-definition	0.00-1.95	Voici d'abord la définition.
+l2-definition	2.35-8.82	Grouper, dans un tableau croisé dynamique, c'est réunir plusieurs valeurs d'un champ en un seul groupe.
+l2-definition	9.22-12.86	On réunit des dates par mois, ou des nombres par tranches.
+l2-definition	13.26-18.05	On fait un clic droit sur le champ, puis on choisit Grouper et le pas du groupement.
+l2-definition	18.45-26.34	Afficher les valeurs autrement, c'est montrer par exemple la part de chaque groupe dans le total général, en pourcentage.
+l2-definition	26.74-31.52	Dans les deux cas, les données ne changent pas, seule la présentation change.
+l2-intuition	0.00-3.09	En clair, grouper fait des piles plus grosses.
+l2-intuition	3.49-5.53	Les huit dates deviennent trois mois.
+l2-intuition	5.93-10.09	Et le pourcentage du total dit quelle part du gâteau revient à chaque groupe.
+l2-exemple-1	0.00-1.75	Voici un premier exemple.
+l2-exemple-1	2.15-4.55	On place le champ Date dans la zone des lignes.
+l2-exemple-1	4.95-9.03	On obtient une ligne par jour, ce qui est trop détaillé pour un rapport.
+l2-exemple-1	9.43-13.78	On fait un clic droit sur une date, on choisit Grouper, puis Mois.
+l2-exemple-1	14.18-15.59	Il reste trois lignes.
+l2-exemple-1	15.99-23.18	Pour janvier, Excel additionne mille deux cents, deux mille quatre cents et huit cents, soit quatre mille quatre cents euros.
+l2-exemple-1	23.58-27.40	Février fait quatre mille cinq cents euros, et c'est le meilleur mois.
+l2-exemple-1	27.80-31.40	Les versions récentes d'Excel groupent même les dates toutes seules.
+l2-exemple-2	0.00-1.75	Passons au deuxième exemple.
+l2-exemple-2	2.15-3.84	On part des primes par région.
+l2-exemple-2	4.24-10.10	On fait un clic droit sur un montant, puis Afficher les valeurs, et pourcentage du total général.
+l2-exemple-2	10.50-14.31	Pour chaque région, Excel divise sa prime par le total.
+l2-exemple-2	14.71-23.86	Pour le Nord, cinq mille trois cents divisé par dix mille neuf cents donne zéro virgule quatre cent quatre-vingt-six, soit quarante-huit virgule six pour cent.
+l2-exemple-2	24.26-26.57	Les trois parts font bien cent pour cent.
+l2-exemple-2	26.97-30.23	Le Nord apporte donc presque la moitié des primes.
+l2-exemple-3	0.00-2.92	Voici le troisième exemple, avec des nombres.
+l2-exemple-3	3.32-6.78	On place la prime en lignes et le nombre de contrats en valeurs.
+l2-exemple-3	7.18-9.13	Chaque montant a sa propre ligne.
+l2-exemple-3	9.53-16.64	On groupe la prime, avec un début à zéro, une fin à deux mille neuf cent quatre-vingt-dix-neuf, et un pas de mille.
+l2-exemple-3	17.04-18.43	On obtient trois tranches.
+l2-exemple-3	18.83-25.85	Deux contrats sous mille euros, quatre entre mille et mille neuf cent quatre-vingt-dix-neuf, et deux au-dessus de deux mille.
+l2-exemple-3	26.25-28.37	Le total fait bien huit contrats.
+l2-erreur	0.00-2.20	Voici maintenant l'erreur fréquente.
+l2-erreur	2.60-6.14	Une seule date du tableau source a été saisie comme du texte.
+l2-erreur	6.54-13.02	Au moment de grouper, Excel refuse, avec le message Impossible de grouper cette sélection.
+l2-erreur	13.42-15.54	La correction vient du Niveau 3.
+l2-erreur	15.95-23.75	On convertit la colonne en vraies dates dans le tableau source, puis on actualise le tableau croisé, et le groupement par mois marche.
+l2-retenir	0.00-2.47	Retenons l'essentiel de cette leçon.
+l2-retenir	2.87-8.54	Un clic droit, puis Grouper, réunit les dates par mois et les nombres par tranches.
+l2-retenir	8.94-16.12	Afficher les valeurs en pourcentage du total général donne la part de chaque groupe, et les parts font cent pour cent.
+l2-retenir	16.52-21.82	Enfin, pour grouper, il faut de vraies dates et de vrais nombres dans le tableau source.
+
+### lecon-3
+l3-definition	0.00-1.95	Voici d'abord la définition.
+l3-definition	2.35-8.03	Un champ calculé est un nouveau champ du tableau croisé dynamique, défini par une formule.
+l3-definition	8.43-15.80	On le crée dans l'onglet Analyse du tableau croisé dynamique, avec le bouton Champs, éléments et jeux, puis Champ calculé.
+l3-definition	16.20-19.92	La formule utilise les noms des champs, et non des cellules.
+l3-definition	20.32-24.30	Excel l'applique aux sommes de chaque groupe, puis au total général.
+l3-intuition	0.00-4.97	En clair, Excel additionne d'abord chaque pile, puis il fait le calcul.
+l3-intuition	5.37-10.69	Pour un ratio, ce sont les sinistres de la pile, divisés par les primes de la pile.
+l3-intuition	11.09-14.54	C'est le ratio sinistres sur primes, que suit tout assureur.
+l3-exemple-1	0.00-1.75	Voici un premier exemple.
+l3-exemple-1	2.15-7.22	Le tableau croisé montre déjà la somme des primes et la somme des sinistres par région.
+l3-exemple-1	7.62-14.37	On crée un champ calculé, on le nomme Ratio, et on écrit la formule égale Sinistres divisé par Prime.
+l3-exemple-1	14.77-21.16	Pour le Nord, Excel divise mille sept cents par cinq mille trois cents, soit trente-deux virgule un pour cent.
+l3-exemple-1	21.56-28.27	Pour l'Est, huit cents divisé par mille sept cents donne quarante-sept virgule un pour cent, le ratio le plus élevé.
+l3-exemple-1	28.68-35.78	Le total général fait trois mille cinq cents divisé par dix mille neuf cents, soit encore trente-deux virgule un pour cent.
+l3-exemple-2	0.00-4.24	Passons au deuxième exemple, pour voir le calcul en détail.
+l3-exemple-2	4.64-6.68	Prenons les deux contrats de l'Est.
+l3-exemple-2	7.08-12.59	Le premier a mille euros de prime et six cents euros de sinistres, le second sept cents et deux cents.
+l3-exemple-2	12.98-20.24	Le tableau croisé additionne d'abord, mille plus sept cents égale mille sept cents, et six cents plus deux cents égale huit cents.
+l3-exemple-2	20.64-26.14	Il divise ensuite huit cents par mille sept cents, ce qui donne quarante-sept virgule un pour cent.
+l3-exemple-3	0.00-1.84	Voici le troisième exemple.
+l3-exemple-3	2.24-5.69	Le conseiller touche une commission de dix pour cent de la prime.
+l3-exemple-3	6.09-10.70	On écrit un champ calculé nommé Commission, égal à Prime fois zéro virgule un.
+l3-exemple-3	11.10-16.87	Pour le Nord, cinq mille trois cents fois zéro virgule un donne cinq cent trente euros.
+l3-exemple-3	17.27-23.03	Le total général fait mille quatre-vingt-dix euros, c'est-à-dire dix pour cent du total des primes.
+l3-erreur	0.00-2.20	Voici maintenant l'erreur fréquente.
+l3-erreur	2.60-8.28	On calcule un ratio sur chaque ligne du tableau source, puis on demande sa moyenne au tableau croisé.
+l3-erreur	8.68-14.54	Pour l'Est, la moyenne de soixante et de vingt-huit virgule six donne quarante-quatre virgule trois pour cent.
+l3-erreur	14.94-18.67	C'est faux, car un petit contrat pèse alors autant qu'un gros.
+l3-erreur	19.07-24.93	Le champ calculé divise les sommes, et donne le bon ratio, quarante-sept virgule un pour cent.
+l3-retenir	0.00-2.47	Retenons l'essentiel de cette leçon.
+l3-retenir	2.87-7.56	Un champ calculé se crée dans l'onglet Analyse, avec Champs, éléments et jeux.
+l3-retenir	7.96-9.99	Sa formule utilise les noms des champs.
+l3-retenir	10.39-14.46	Excel additionne d'abord chaque groupe, puis il applique la formule.
+l3-retenir	14.86-20.46	C'est pourquoi un ratio se calcule sur les sommes, et jamais par la moyenne des ratios de chaque ligne.
+
+### lecon-4
+l4-definition	0.00-1.95	Voici d'abord la définition.
+l4-definition	2.35-8.48	Un segment est un panneau de boutons, un bouton par valeur d'un champ, par exemple un bouton par produit.
+l4-definition	8.88-11.80	Un clic sur un bouton filtre le tableau croisé.
+l4-definition	12.20-17.60	Une chronologie fait la même chose pour un champ de dates, avec une barre de mois ou de trimestres.
+l4-definition	18.00-24.84	On les ajoute dans l'onglet Analyse du tableau croisé dynamique, avec Insérer un segment et Insérer une chronologie.
+l4-definition	25.24-29.50	Leur grand avantage, c'est que le filtre en cours reste visible.
+l4-intuition	0.00-3.72	En clair, un segment est une télécommande pour ton tableau.
+l4-intuition	4.12-8.73	Chaque bouton choisit les fiches à garder, et les totaux se recalculent aussitôt.
+l4-exemple-1	0.00-1.75	Voici un premier exemple.
+l4-exemple-1	2.15-4.46	On insère un segment sur le champ Produit.
+l4-exemple-1	4.86-9.91	Il affiche trois boutons, Auto, Habitation et Santé, tous allumés.
+l4-exemple-1	10.31-11.45	On clique sur Auto.
+l4-exemple-1	11.85-14.42	Le tableau ne garde que les contrats Auto.
+l4-exemple-1	14.82-19.43	Pour le Nord, il reste mille deux cents plus mille trois cents, soit deux mille cinq cents euros.
+l4-exemple-1	19.83-23.81	Le total passe à cinq mille euros, le total des primes Auto.
+l4-exemple-2	0.00-1.75	Passons au deuxième exemple.
+l4-exemple-2	2.15-4.37	On veut l'Auto et la Santé ensemble.
+l4-exemple-2	4.77-8.04	On maintient la touche Ctrl, et on clique sur Santé.
+l4-exemple-2	8.45-10.09	Deux boutons sont allumés.
+l4-exemple-2	10.49-16.97	Pour le Sud, on additionne mille cinq cents d'Auto et deux mille quatre cents de Santé, soit trois mille neuf cents euros.
+l4-exemple-2	17.37-20.20	Le total fait neuf mille quatre cents euros.
+l4-exemple-2	20.60-26.64	Pour contrôler, on retire de dix mille neuf cents les deux contrats Habitation, huit cents et sept cents.
+l4-exemple-3	0.00-4.26	Voici le troisième exemple, avec une chronologie sur le champ Date.
+l4-exemple-3	4.66-8.02	Elle affiche une barre avec janvier, février et mars.
+l4-exemple-3	8.42-9.82	On clique sur février.
+l4-exemple-3	10.22-16.96	Il reste trois contrats, un par région, mille euros à l'Est, deux mille au Nord et mille cinq cents au Sud.
+l4-exemple-3	17.36-23.57	Le total fait quatre mille cinq cents euros, le même que le mois de février de la leçon précédente.
+l4-erreur	0.00-2.20	Voici maintenant l'erreur fréquente.
+l4-erreur	2.60-6.32	On envoie un rapport qui annonce cinq mille euros de primes au total.
+l4-erreur	6.72-10.09	Mais on a oublié que le segment filtrait encore sur Auto.
+l4-erreur	10.49-13.77	Avant de copier un total, on regarde les segments.
+l4-erreur	14.17-22.14	Le bouton Effacer le filtre, en haut à droite du segment, rallume tous les boutons, et le total revient à dix mille neuf cents euros.
+l4-retenir	0.00-2.47	Retenons l'essentiel de cette leçon.
+l4-retenir	2.87-7.75	On insère un segment pour filtrer un champ, et une chronologie pour filtrer des dates.
+l4-retenir	8.14-11.51	Avec la touche Ctrl, on garde plusieurs boutons.
+l4-retenir	11.91-18.13	Et avant de copier un total, on vérifie les segments, puis on clique sur Effacer le filtre si besoin.
+
+### lecon-5
+l5-definition	0.00-1.95	Voici d'abord la définition.
+l5-definition	2.35-7.14	Un graphique croisé dynamique est un graphique relié à un tableau croisé dynamique.
+l5-definition	7.54-13.21	On le crée dans l'onglet Analyse du tableau croisé dynamique, avec le bouton Graphique croisé dynamique.
+l5-definition	13.61-16.89	Il montre les groupes du tableau, sans le total général.
+l5-definition	17.29-24.18	Et tout filtre, tout segment ou tout tri appliqué au tableau change le graphique en même temps, car les deux restent ensemble.
+l5-intuition	0.00-4.34	En clair, le tableau donne les nombres, et le graphique les fait voir.
+l5-intuition	4.74-8.54	Un clic sur un segment, et les deux changent en même temps.
+l5-exemple-1	0.00-1.75	Voici un premier exemple.
+l5-exemple-1	2.15-10.95	On clique dans le tableau des primes par région, puis sur Graphique croisé dynamique, et on choisit des colonnes, comme au Niveau 3 pour comparer des catégories.
+l5-exemple-1	11.35-15.62	Les barres suivent le même ordre que le tableau, Est, Nord et Sud.
+l5-exemple-1	16.02-17.69	Le Nord domine nettement.
+l5-exemple-1	18.09-23.85	Les trois colonnes font ensemble dix mille neuf cents euros, mais le total général n'a pas de colonne.
+l5-exemple-2	0.00-1.75	Passons au deuxième exemple.
+l5-exemple-2	2.15-6.75	On ajoute le segment Produit de la leçon précédente, et on clique sur Auto.
+l5-exemple-2	7.15-11.93	Le tableau ne garde que les contrats Auto, et le graphique se redessine aussitôt.
+l5-exemple-2	12.33-15.87	Le Nord reste en tête, avec deux mille cinq cents euros.
+l5-exemple-2	16.27-18.55	Les trois colonnes font cinq mille euros.
+l5-exemple-2	18.95-22.14	Un seul clic filtre donc le tableau et le graphique.
+l5-exemple-3	0.00-1.84	Voici le troisième exemple.
+l5-exemple-3	2.24-5.87	Par défaut, les régions sont rangées par ordre alphabétique.
+l5-exemple-3	6.27-11.06	On fait un clic droit sur une prime du tableau, puis Trier du plus grand au plus petit.
+l5-exemple-3	11.46-14.20	Le tableau et le graphique se trient ensemble.
+l5-exemple-3	14.60-18.32	Le Nord passe en premier, puis le Sud, puis l'Est.
+l5-exemple-3	18.72-23.39	Les colonnes descendent comme un escalier, et le classement se lit d'un coup d'œil.
+l5-erreur	0.00-2.20	Voici maintenant l'erreur fréquente.
+l5-erreur	2.60-8.46	On sélectionne le tableau croisé à la souris, total compris, et on insère un graphique ordinaire.
+l5-erreur	8.86-13.47	La ligne du total général devient une colonne, qui écrase les trois régions.
+l5-erreur	13.87-18.12	La correction consiste à utiliser le bouton Graphique croisé dynamique.
+l5-erreur	18.52-22.25	Le graphique croisé ne montre jamais le total général.
+l5-erreur	22.64-26.89	On trace donc toujours le graphique croisé, et pas un graphique ordinaire.
+l5-retenir	0.00-2.47	Retenons l'essentiel de cette leçon.
+l5-retenir	2.87-8.71	On crée le graphique croisé dynamique dans l'onglet Analyse, et il ne montre jamais le total général.
+l5-retenir	9.11-12.48	Un segment filtre le tableau et le graphique ensemble.
+l5-retenir	12.88-16.34	Et pour classer les groupes, on trie du plus grand au plus petit.
+
+### lecon-6
+l6-definition	0.00-2.02	Voici d'abord la définition.
+l6-definition	2.42-9.33	Contrairement à une formule, un tableau croisé dynamique ne se recalcule pas tout seul quand la source change.
+l6-definition	9.73-15.94	Il faut l'actualiser, avec le bouton Actualiser de l'onglet Analyse, ou avec Alt et èf cinq.
+l6-definition	16.34-20.15	Le bouton Actualiser tout met à jour tous les tableaux du classeur.
+l6-definition	20.55-29.89	Enfin, la fonction LIREDONNEESTABCROISDYNAMIQUE lit une valeur du tableau croisé, en la désignant par les noms des champs, et non par une cellule.
+l6-intuition	0.00-5.50	En clair, le tableau croisé est une photo de la source, prise au moment de sa création.
+l6-intuition	5.90-9.36	Actualiser, c'est reprendre la photo après un changement.
+l6-exemple-1	0.00-1.84	Voici un premier exemple.
+l6-exemple-1	2.24-6.14	Un nouveau contrat arrive au Sud, une Santé à mille euros.
+l6-exemple-1	6.54-10.87	On le saisit sur la ligne sous le tableau Contrats, qui s'agrandit tout seul.
+l6-exemple-1	11.27-17.22	Pourtant, le tableau croisé reste inchangé, le Sud affiche toujours trois mille neuf cents euros.
+l6-exemple-1	17.62-21.69	On clique dans le tableau croisé, et on appuie sur Alt et èf cinq.
+l6-exemple-1	22.09-27.15	Le Sud passe à quatre mille neuf cents euros, et le total à onze mille neuf cents.
+l6-exemple-2	0.00-2.11	Passons au deuxième exemple.
+l6-exemple-2	2.51-6.68	En dé quatre, on veut la prime du Nord, reliée au tableau croisé.
+l6-exemple-2	7.08-10.71	On tape le signe égal, puis on clique sur la cellule du Nord.
+l6-exemple-2	11.11-12.88	Excel n'écrit pas bé cinq.
+l6-exemple-2	13.28-30.60	Il écrit à la place égal LIREDONNEESTABCROISDYNAMIQUE parenthèse ouvrante, guillemets, Prime, guillemets, point-virgule, dollar a dollar trois, point-virgule, guillemets, Région, guillemets, point-virgule, guillemets, Nord, guillemets, parenthèse fermante.
+l6-exemple-2	31.00-33.82	La cellule affiche cinq mille trois cents euros.
+l6-exemple-2	34.22-38.64	Si le tableau change de forme, la formule retrouve toujours le Nord.
+l6-exemple-3	0.00-1.94	Voici le troisième exemple.
+l6-exemple-3	2.34-4.89	On ajoute le produit dans la zone des colonnes.
+l6-exemple-3	5.29-10.35	Le tableau s'élargit, et on déplace la formule en bé neuf, hors du tableau.
+l6-exemple-3	10.74-14.46	Une référence bé cinq viserait maintenant la case Nord et Auto.
+l6-exemple-3	14.86-23.66	La formule, elle, renvoie toujours la prime du Nord, la somme de deux mille cinq cents, huit cents et deux mille, soit cinq mille trois cents euros.
+l6-erreur	0.00-2.30	Voici maintenant l'erreur fréquente.
+l6-erreur	2.70-9.53	Le tableau croisé a été créé sur une plage fixe, de a un à dé neuf, et non sur un tableau structuré.
+l6-erreur	9.93-13.29	On ajoute le contrat en ligne dix, puis on actualise.
+l6-erreur	13.70-18.75	Le total reste à dix mille neuf cents euros, car la ligne dix est hors de la plage.
+l6-erreur	19.15-21.16	La correction vient du Niveau 3.
+l6-erreur	21.56-30.08	On convertit la plage en tableau structuré avec Ctrl et T, puis on choisit ce tableau comme source, avec Changer la source de données.
+l6-erreur	30.48-34.63	Après actualisation, le total passe à onze mille neuf cents euros.
+l6-retenir	0.00-2.30	Retenons l'essentiel de cette leçon.
+l6-retenir	2.70-5.63	Un tableau croisé ne se recalcule pas tout seul.
+l6-retenir	6.03-11.89	On l'actualise avec Alt et èf cinq, ou on actualise tout avec Ctrl, Alt et èf cinq.
+l6-retenir	12.29-16.10	Sa source doit être un tableau structuré, qui grandit tout seul.
+l6-retenir	16.50-22.36	Et LIREDONNEESTABCROISDYNAMIQUE vise une valeur par le nom de son groupe, et non par sa cellule.
+
+### ouverture
+n5-01-accueil	0.00-3.00	Bonjour et bienvenue sur Actu Bèyssixe !
+n5-01-accueil	3.40-8.81	Dans cette vidéo, tu suis tout le Niveau 5 d'Excel, les tableaux croisés dynamiques.
+n5-01-accueil	9.21-16.73	Il y a six leçons, puis six exercices entièrement corrigés, et enfin un projet, le reporting mensuel d'un assureur.
+n5-02-accroche	0.00-2.21	Commençons par une question d'examen.
+n5-02-accroche	2.61-9.09	Voici les contrats d'un assureur, avec leur date, leur région, leur prime et leurs sinistres.
+n5-02-accroche	9.49-11.70	Quel mois a rapporté le plus de primes ?
+n5-02-accroche	12.30-15.76	Et quelle région a le ratio sinistres sur primes le plus élevé ?
+n5-02-accroche	16.36-18.29	Garde tes réponses en tête.
+n5-02-accroche	18.69-24.54	À la fin de la vidéo, tu sauras y répondre en un seul tableau, sans écrire une seule formule.
+n5-03-programme	0.00-2.11	Voici le programme de la vidéo.
+n5-03-programme	2.51-8.01	Tu apprendras d'abord à créer un tableau croisé dynamique, puis à regrouper les dates et les montants.
+n5-03-programme	8.41-16.22	Viendront ensuite les champs calculés, les segments et les chronologies, le graphique croisé dynamique, et enfin l'actualisation.
+n5-03-programme	16.62-21.59	Les exemples suivent les contrats d'Actu Bèyssixe Assurance, une entreprise fictive.
+n5-03-programme	21.99-26.15	Les chapitres sont dans la description, alors avance à ton rythme.
+n5-04-prerequis	0.00-3.81	Avant de commencer, un mot sur ce qu'il te faut.
+n5-04-prerequis	4.21-10.06	Ce niveau s'appuie sur une source propre, un tableau structuré sans ligne vide, comme au Niveau 3.
+n5-04-prerequis	10.46-13.89	Les tableaux croisés existent dans toutes les versions d'Excel.
+n5-04-prerequis	14.29-19.69	Les segments et les chronologies demandent Excel 2013 ou une version plus récente.
+

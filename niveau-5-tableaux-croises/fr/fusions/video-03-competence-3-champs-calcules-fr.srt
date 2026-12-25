@@ -1,0 +1,268 @@
+1
+00:00:01,202 --> 00:00:02,739
+Tu sais maintenant regrouper.
+
+2
+00:00:03,529 --> 00:00:08,093
+Troisième chapitre, les champs calculés, pour obtenir un ratio juste comme les
+
+3
+00:00:08,133 --> 00:00:09,332
+sinistres sur primes.
+
+4
+00:00:10,870 --> 00:00:12,782
+Voici d'abord la définition.
+
+5
+00:00:13,572 --> 00:00:18,697
+Un champ calculé est un nouveau champ du tableau croisé dynamique, défini par une
+
+6
+00:00:18,737 --> 00:00:19,207
+formule.
+
+7
+00:00:19,997 --> 00:00:24,587
+On le crée dans l'onglet Analyse du tableau croisé dynamique, avec le bouton
+
+8
+00:00:24,627 --> 00:00:27,329
+Champs, éléments et jeux, puis Champ calculé.
+
+9
+00:00:28,119 --> 00:00:31,804
+La formule utilise les noms des champs, et non des cellules.
+
+10
+00:00:32,594 --> 00:00:36,531
+Excel l'applique aux sommes de chaque groupe, puis au total général.
+
+11
+00:00:37,871 --> 00:00:42,797
+En clair, Excel additionne d'abord chaque pile, puis il fait le calcul.
+
+12
+00:00:43,587 --> 00:00:48,869
+Pour un ratio, ce sont les sinistres de la pile, divisés par les primes de la pile.
+
+13
+00:00:49,659 --> 00:00:53,073
+C'est le ratio sinistres sur primes, que suit tout assureur.
+
+14
+00:00:54,413 --> 00:00:56,128
+Voici un premier exemple.
+
+15
+00:00:56,918 --> 00:01:01,527
+Le tableau croisé montre déjà la somme des primes et la somme des sinistres par
+
+16
+00:01:01,567 --> 00:01:01,939
+région.
+
+17
+00:01:02,729 --> 00:01:07,617
+On crée un champ calculé, on le nomme Ratio, et on écrit la formule égale
+
+18
+00:01:07,657 --> 00:01:09,440
+Sinistres divisé par Prime.
+
+19
+00:01:10,230 --> 00:01:14,645
+Pour le Nord, Excel divise mille sept cents par cinq mille trois cents, soit
+
+20
+00:01:14,685 --> 00:01:16,580
+trente-deux virgule un pour cent.
+
+21
+00:01:17,370 --> 00:01:22,062
+Pour l'Est, huit cents divisé par mille sept cents donne quarante-sept virgule un
+
+22
+00:01:22,102 --> 00:01:24,048
+pour cent, le ratio le plus élevé.
+
+23
+00:01:24,838 --> 00:01:29,283
+Le total général fait trois mille cinq cents divisé par dix mille neuf cents,
+
+24
+00:01:29,323 --> 00:01:31,904
+soit encore trente-deux virgule un pour cent.
+
+25
+00:01:33,944 --> 00:01:38,147
+Passons au deuxième exemple, pour voir le calcul en détail.
+
+26
+00:01:38,937 --> 00:01:40,933
+Prenons les deux contrats de l'Est.
+
+27
+00:01:41,723 --> 00:01:46,098
+Le premier a mille euros de prime et six cents euros de sinistres, le second sept
+
+28
+00:01:46,138 --> 00:01:47,188
+cents et deux cents.
+
+29
+00:01:47,978 --> 00:01:52,210
+Le tableau croisé additionne d'abord, mille plus sept cents égale mille sept
+
+30
+00:01:52,250 --> 00:01:55,190
+cents, et six cents plus deux cents égale huit cents.
+
+31
+00:01:55,980 --> 00:02:00,266
+Il divise ensuite huit cents par mille sept cents, ce qui donne quarante-sept
+
+32
+00:02:00,306 --> 00:02:01,446
+virgule un pour cent.
+
+33
+00:02:03,486 --> 00:02:05,288
+Voici le troisième exemple.
+
+34
+00:02:06,078 --> 00:02:09,485
+Le conseiller touche une commission de dix pour cent de la prime.
+
+35
+00:02:10,275 --> 00:02:14,668
+On écrit un champ calculé nommé Commission, égal à Prime fois zéro virgule
+
+36
+00:02:14,708 --> 00:02:14,848
+un.
+
+37
+00:02:15,638 --> 00:02:20,964
+Pour le Nord, cinq mille trois cents fois zéro virgule un donne cinq cent trente
+
+38
+00:02:21,004 --> 00:02:21,366
+euros.
+
+39
+00:02:22,156 --> 00:02:26,109
+Le total général fait mille quatre-vingt-dix euros, c'est-à-dire dix
+
+40
+00:02:26,149 --> 00:02:27,871
+pour cent du total des primes.
+
+41
+00:02:29,911 --> 00:02:32,069
+Voici maintenant l'erreur fréquente.
+
+42
+00:02:32,859 --> 00:02:37,477
+On calcule un ratio sur chaque ligne du tableau source, puis on demande sa moyenne
+
+43
+00:02:37,517 --> 00:02:38,500
+au tableau croisé.
+
+44
+00:02:39,290 --> 00:02:42,962
+Pour l'Est, la moyenne de soixante et de vingt-huit virgule six donne
+
+45
+00:02:43,002 --> 00:02:45,114
+quarante-quatre virgule trois pour cent.
+
+46
+00:02:45,904 --> 00:02:49,588
+C'est faux, car un petit contrat pèse alors autant qu'un gros.
+
+47
+00:02:50,378 --> 00:02:55,379
+Le champ calculé divise les sommes, et donne le bon ratio, quarante-sept virgule
+
+48
+00:02:55,419 --> 00:02:56,198
+un pour cent.
+
+49
+00:02:58,240 --> 00:03:00,138
+Voici le troisième exercice.
+
+50
+00:03:00,928 --> 00:03:04,615
+Le tableau croisé donne les primes et les sinistres par produit.
+
+51
+00:03:05,405 --> 00:03:10,053
+On ajoute le champ calculé Ratio, égal à Sinistres divisé par Prime.
+
+52
+00:03:10,843 --> 00:03:14,080
+Calcule les quatre ratios, avec une décimale.
+
+53
+00:03:14,870 --> 00:03:17,488
+Quel produit a le ratio le plus élevé ?
+
+54
+00:03:18,428 --> 00:03:20,677
+Mets la vidéo en pause et cherche.
+
+55
+00:03:27,217 --> 00:03:29,214
+Voici maintenant la correction.
+
+56
+00:03:30,004 --> 00:03:34,741
+Pour l'Auto, mille quatre cents divisé par cinq mille donne vingt-huit pour cent.
+
+57
+00:03:35,531 --> 00:03:40,063
+Pour l'Habitation, deux cents divisé par mille cinq cents donne treize virgule
+
+58
+00:03:40,103 --> 00:03:41,001
+trois pour cent.
+
+59
+00:03:41,791 --> 00:03:45,857
+Pour la Santé, mille neuf cents divisé par quatre mille quatre cents donne
+
+60
+00:03:45,897 --> 00:03:49,298
+quarante-trois virgule deux pour cent, le ratio le plus élevé.
+
+61
+00:03:50,088 --> 00:03:54,747
+Le total fait trente-deux virgule un pour cent, comme à la leçon 3.
+
+62
+00:03:57,288 --> 00:03:59,719
+Retenons l'essentiel de cette leçon.
+
+63
+00:04:00,509 --> 00:04:05,157
+Un champ calculé se crée dans l'onglet Analyse, avec Champs, éléments et jeux.
+
+64
+00:04:05,947 --> 00:04:07,938
+Sa formule utilise les noms des champs.
+
+65
+00:04:08,728 --> 00:04:12,762
+Excel additionne d'abord chaque groupe, puis il applique la formule.
+
+66
+00:04:13,552 --> 00:04:17,845
+C'est pourquoi un ratio se calcule sur les sommes, et jamais par la moyenne des
+
+67
+00:04:17,885 --> 00:04:19,107
+ratios de chaque ligne.
+

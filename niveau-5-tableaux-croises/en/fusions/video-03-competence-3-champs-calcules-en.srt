@@ -1,0 +1,264 @@
+1
+00:00:01,202 --> 00:00:02,504
+You can now group values.
+
+2
+00:00:03,294 --> 00:00:06,749
+The third chapter covers calculated fields, to get a correct ratio such as
+
+3
+00:00:06,789 --> 00:00:07,693
+claims over premium.
+
+4
+00:00:09,230 --> 00:00:10,640
+Here is the definition first.
+
+5
+00:00:11,430 --> 00:00:15,187
+A calculated field is a new field of the PivotTable, defined by a formula.
+
+6
+00:00:15,977 --> 00:00:20,842
+You create it in the PivotTable Analyze tab, with the Fields, Items, and Sets
+
+7
+00:00:20,882 --> 00:00:22,753
+button, then Calculated Field.
+
+8
+00:00:23,543 --> 00:00:26,508
+The formula uses the names of the fields, not cells.
+
+9
+00:00:27,298 --> 00:00:30,735
+Excel applies it to the sums of each group, then to the grand total.
+
+10
+00:00:32,075 --> 00:00:37,037
+In plain words, Excel first adds up each pile, then it does the calculation.
+
+11
+00:00:37,827 --> 00:00:42,303
+For a ratio, that means the claims of the pile, divided by the premium of the pile.
+
+12
+00:00:43,093 --> 00:00:46,773
+It is the claims-to-premium ratio, which every insurer follows.
+
+13
+00:00:48,113 --> 00:00:49,317
+Here is a first example.
+
+14
+00:00:50,107 --> 00:00:54,187
+The PivotTable already shows the sum of premium and the sum of claims by region.
+
+15
+00:00:54,977 --> 00:00:59,493
+We create a calculated field, we name it Ratio, and we write the formula equals
+
+16
+00:00:59,533 --> 00:01:00,992
+Claims divided by Premium.
+
+17
+00:01:01,782 --> 00:01:05,791
+For the North, Excel divides one thousand seven hundred by five thousand three
+
+18
+00:01:05,831 --> 00:01:08,231
+hundred, which is thirty-two point one percent.
+
+19
+00:01:09,021 --> 00:01:13,464
+For the East, eight hundred divided by one thousand seven hundred gives forty-seven
+
+20
+00:01:13,504 --> 00:01:15,462
+point one percent, the highest ratio.
+
+21
+00:01:16,252 --> 00:01:19,752
+The grand total is three thousand five hundred divided by ten thousand nine
+
+22
+00:01:19,792 --> 00:01:22,254
+hundred, which is again thirty-two point one percent.
+
+23
+00:01:24,294 --> 00:01:27,397
+Let's move to the second example, to see the calculation in detail.
+
+24
+00:01:28,187 --> 00:01:29,783
+Take the two policies of the East.
+
+25
+00:01:30,573 --> 00:01:34,961
+The first one has one thousand euros of premium and six hundred euros of claims,
+
+26
+00:01:35,001 --> 00:01:37,451
+the second one seven hundred and two hundred.
+
+27
+00:01:38,241 --> 00:01:42,551
+The PivotTable first adds, one thousand plus seven hundred equals one thousand
+
+28
+00:01:42,591 --> 00:01:46,399
+seven hundred, and six hundred plus two hundred equals eight hundred.
+
+29
+00:01:47,189 --> 00:01:50,541
+It then divides eight hundred by one thousand seven hundred, which gives
+
+30
+00:01:50,581 --> 00:01:51,955
+forty-seven point one percent.
+
+31
+00:01:53,995 --> 00:01:55,363
+Here is the third example.
+
+32
+00:01:56,153 --> 00:01:59,055
+The advisor earns a commission of ten percent of the premium.
+
+33
+00:01:59,845 --> 00:02:04,224
+We write a calculated field named Commission, equal to Premium times zero
+
+34
+00:02:04,264 --> 00:02:04,829
+point one.
+
+35
+00:02:05,619 --> 00:02:09,827
+For the North, five thousand three hundred times zero point one gives five hundred
+
+36
+00:02:09,867 --> 00:02:10,500
+thirty euros.
+
+37
+00:02:11,290 --> 00:02:15,255
+The grand total is one thousand ninety euros, which is ten percent of total
+
+38
+00:02:15,295 --> 00:02:15,682
+premium.
+
+39
+00:02:17,722 --> 00:02:18,822
+Now for the common mistake.
+
+40
+00:02:19,612 --> 00:02:23,525
+We compute a ratio on each row of the source table, then ask the PivotTable for
+
+41
+00:02:23,565 --> 00:02:24,125
+its average.
+
+42
+00:02:24,915 --> 00:02:28,882
+For the East, the average of sixty and twenty-eight point six gives forty-four
+
+43
+00:02:28,922 --> 00:02:29,910
+point three percent.
+
+44
+00:02:30,700 --> 00:02:33,739
+That is wrong, because a small policy then weighs as much as a big one.
+
+45
+00:02:34,529 --> 00:02:38,983
+The calculated field divides the sums, and gives the right ratio, forty-seven point
+
+46
+00:02:39,023 --> 00:02:39,633
+one percent.
+
+47
+00:02:41,666 --> 00:02:43,126
+Here is the third exercise.
+
+48
+00:02:43,916 --> 00:02:46,736
+The PivotTable gives premium and claims by product.
+
+49
+00:02:47,526 --> 00:02:51,390
+We add the calculated field Ratio, equal to Claims divided by Premium.
+
+50
+00:02:52,180 --> 00:02:54,361
+Compute the four ratios, with one decimal.
+
+51
+00:02:55,151 --> 00:02:56,839
+Which product has the highest ratio?
+
+52
+00:02:57,779 --> 00:02:59,328
+Pause the video and work it out.
+
+53
+00:03:05,868 --> 00:03:06,874
+Here is the solution.
+
+54
+00:03:07,664 --> 00:03:10,919
+For Auto, one thousand four hundred divided by five thousand gives
+
+55
+00:03:10,959 --> 00:03:11,968
+twenty-eight percent.
+
+56
+00:03:12,758 --> 00:03:16,765
+For Home, two hundred divided by one thousand five hundred gives thirteen point
+
+57
+00:03:16,805 --> 00:03:17,482
+three percent.
+
+58
+00:03:18,272 --> 00:03:22,448
+For Health, one thousand nine hundred divided by four thousand four hundred
+
+59
+00:03:22,488 --> 00:03:25,539
+gives forty-three point two percent, the highest ratio.
+
+60
+00:03:26,329 --> 00:03:29,525
+The total is thirty-two point one percent, as in lesson three.
+
+61
+00:03:32,063 --> 00:03:33,182
+Let's sum up this lesson.
+
+62
+00:03:33,972 --> 00:03:38,503
+A calculated field is created in the Analyze tab, with Fields, Items, and Sets.
+
+63
+00:03:39,293 --> 00:03:41,330
+Its formula uses the names of the fields.
+
+64
+00:03:42,120 --> 00:03:45,382
+Excel first adds up each group, then it applies the formula.
+
+65
+00:03:46,172 --> 00:03:50,155
+That is why a ratio is computed on the sums, and never as the average of the
+
+66
+00:03:50,195 --> 00:03:51,161
+ratios of each row.
+

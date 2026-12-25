@@ -1,0 +1,15 @@
+0:00 Introduction and exam question
+1:27 1. Create a PivotTable
+5:25 2. Group and show values differently
+8:19 3. Calculated fields
+11:21 4. Slicers and timelines
+13:59 5. The PivotChart
+16:21 6. Refresh and read the table
+19:20 Worked exercises
+20:26 Exercise 2
+21:12 Exercise 3
+22:02 Exercise 4
+22:51 Exercise 5
+23:49 Exercise 6
+24:51 Level 5 project
+26:20 Summary, challenge and what's next
