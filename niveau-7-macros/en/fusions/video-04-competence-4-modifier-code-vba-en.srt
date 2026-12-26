@@ -1,0 +1,240 @@
+1
+00:00:01,198 --> 00:00:02,288
+You can read the code.
+
+2
+00:00:03,078 --> 00:00:06,777
+Fourth chapter, editing it yourself, with Range, Cells and variables.
+
+3
+00:00:08,320 --> 00:00:09,883
+First, here is the definition.
+
+4
+00:00:10,673 --> 00:00:14,976
+Range, followed by an address in quotes, points to a cell by its address, for
+
+5
+00:00:15,016 --> 00:00:15,597
+example C2.
+
+6
+00:00:16,387 --> 00:00:19,796
+Cells points to the same cell by its row number, then its column number.
+
+7
+00:00:20,586 --> 00:00:24,027
+Cells two, three is row two and column three, so C2.
+
+8
+00:00:24,817 --> 00:00:27,690
+The Value property reads or writes the content of a cell.
+
+9
+00:00:28,480 --> 00:00:32,422
+A variable keeps a value while the macro runs, and you declare it with Dim.
+
+10
+00:00:33,212 --> 00:00:36,103
+Finally, MsgBox shows a message on the screen.
+
+11
+00:00:37,443 --> 00:00:41,469
+In plain words, Cells works with coordinates, like a square on a game
+
+12
+00:00:41,509 --> 00:00:41,823
+board.
+
+13
+00:00:42,613 --> 00:00:44,647
+You give the row first, then the column.
+
+14
+00:00:45,437 --> 00:00:49,357
+And a variable is a box with a label, where the macro stores a number to use it
+
+15
+00:00:49,397 --> 00:00:49,658
+later.
+
+16
+00:00:50,998 --> 00:00:52,202
+Here is a first example.
+
+17
+00:00:52,992 --> 00:00:56,604
+We want the commission of policy P-401, ten percent of its premium.
+
+18
+00:00:57,394 --> 00:01:01,113
+Cells two, four is row two and column four, so cell D2.
+
+19
+00:01:01,903 --> 00:01:05,278
+Cells two, three is cell C2, the premium.
+
+20
+00:01:06,068 --> 00:01:06,864
+We run the macro.
+
+21
+00:01:07,654 --> 00:01:11,558
+D2 receives one thousand two hundred times zero point one, which is one hundred
+
+22
+00:01:11,598 --> 00:01:12,207
+twenty euros.
+
+23
+00:01:12,997 --> 00:01:17,037
+Note that in the code, zero point one is written with a point, never with a comma.
+
+24
+00:01:19,077 --> 00:01:20,162
+Here is the second example.
+
+25
+00:01:20,952 --> 00:01:25,377
+We want the total of the North premiums, policies P-401 and P-404.
+
+26
+00:01:26,167 --> 00:01:29,723
+First, we declare a variable total, of type Double, a decimal number.
+
+27
+00:01:30,513 --> 00:01:34,809
+Then the variable receives the value of C2 plus that of C5, so one thousand two
+
+28
+00:01:34,849 --> 00:01:38,925
+hundred plus one thousand six hundred, which is two thousand eight hundred.
+
+29
+00:01:39,715 --> 00:01:44,828
+Finally, MsgBox shows the message North premiums, followed by the total, joined by
+
+30
+00:01:44,868 --> 00:01:45,708
+the ampersand.
+
+31
+00:01:46,498 --> 00:01:48,050
+Nothing was written on the sheet.
+
+32
+00:01:50,090 --> 00:01:51,458
+Here is the third example.
+
+33
+00:01:52,248 --> 00:01:56,247
+In the code, WorksheetFunction gives access to Excel functions, such as the
+
+34
+00:01:56,287 --> 00:01:56,462
+sum.
+
+35
+00:01:57,252 --> 00:02:02,023
+The variable total receives the sum of the premiums from C2 to C6, which is seven
+
+36
+00:02:02,063 --> 00:02:02,914
+thousand euros.
+
+37
+00:02:03,704 --> 00:02:08,188
+The macro writes this total in C7, then it adds the label Total in A7.
+
+38
+00:02:08,978 --> 00:02:12,574
+Watch out, C7 now holds the value seven thousand, not a formula.
+
+39
+00:02:13,364 --> 00:02:16,306
+If a premium changes, you will have to run the macro again.
+
+40
+00:02:18,346 --> 00:02:19,759
+Watch out for a common mistake.
+
+41
+00:02:20,549 --> 00:02:25,350
+For the premium of P-401, we swapped the numbers, and we wrote Cells three, two.
+
+42
+00:02:26,140 --> 00:02:30,429
+But that is row three and column two, so cell B3, which holds the text South.
+
+43
+00:02:31,219 --> 00:02:35,043
+A text cannot be multiplied, and Excel shows a type mismatch error.
+
+44
+00:02:35,833 --> 00:02:40,841
+You must always give the row first, then the column, so Cells two, three.
+
+45
+00:02:42,881 --> 00:02:44,456
+Here is the fourth exercise.
+
+46
+00:02:45,246 --> 00:02:49,133
+Which cells do Cells three, three and Cells six, three point to?
+
+47
+00:02:50,073 --> 00:02:53,000
+What will cell C8 hold, and which message will appear?
+
+48
+00:02:53,940 --> 00:02:55,489
+Pause the video and work it out.
+
+49
+00:03:02,029 --> 00:03:03,035
+Here is the solution.
+
+50
+00:03:03,825 --> 00:03:09,173
+Cells three, three is row three and column three, so cell C3, two thousand four
+
+51
+00:03:09,213 --> 00:03:09,719
+hundred.
+
+52
+00:03:10,509 --> 00:03:13,438
+Cells six, three is cell C6, one thousand.
+
+53
+00:03:14,228 --> 00:03:18,326
+So the total is three thousand four hundred, and the macro writes it in C8.
+
+54
+00:03:19,116 --> 00:03:23,263
+Finally, the message shows South premiums, followed by three thousand four hundred.
+
+55
+00:03:25,801 --> 00:03:26,817
+Here is what to remember.
+
+56
+00:03:27,607 --> 00:03:31,997
+Range with an address, or Cells with the row then the column, point to the same
+
+57
+00:03:32,037 --> 00:03:32,277
+cell.
+
+58
+00:03:33,067 --> 00:03:36,758
+Value reads and writes the content, and decimals are written with a point.
+
+59
+00:03:37,548 --> 00:03:41,318
+You declare a variable with Dim, and the ampersand joins text and a number.
+
+60
+00:03:42,108 --> 00:03:45,820
+Finally, a macro writes values, so you run it again if the data changes.
+

@@ -1,0 +1,240 @@
+1
+00:00:01,205 --> 00:00:02,386
+The macro is recorded.
+
+2
+00:00:03,176 --> 00:00:06,618
+Third chapter, opening the editor and reading the code line by line.
+
+3
+00:00:08,160 --> 00:00:09,723
+First, here is the definition.
+
+4
+00:00:10,513 --> 00:00:15,157
+The shortcut Alt and F11 opens the Visual Basic Editor, where the code is stored in
+
+5
+00:00:15,197 --> 00:00:15,609
+modules.
+
+6
+00:00:16,399 --> 00:00:21,563
+A macro is a procedure, which starts with Sub followed by its name, and ends with
+
+7
+00:00:21,603 --> 00:00:22,077
+End Sub.
+
+8
+00:00:22,867 --> 00:00:27,130
+In between, every line is a statement, and Excel reads them from top to bottom.
+
+9
+00:00:27,920 --> 00:00:32,010
+A statement often follows the same pattern, an object, a dot, a property,
+
+10
+00:00:32,050 --> 00:00:34,216
+then the equals sign and the new value.
+
+11
+00:00:35,556 --> 00:00:38,058
+In plain words, a statement reads like a sentence.
+
+12
+00:00:38,848 --> 00:00:40,818
+First the what, cell A1.
+
+13
+00:00:41,608 --> 00:00:43,880
+Then the feature, its font in bold.
+
+14
+00:00:44,670 --> 00:00:46,294
+Finally the value, True.
+
+15
+00:00:47,084 --> 00:00:48,887
+Cell A1 is made bold.
+
+16
+00:00:50,227 --> 00:00:52,947
+Here is a first example, to read line by line.
+
+17
+00:00:53,737 --> 00:00:57,004
+Sub Title opens the procedure, and End Sub closes it.
+
+18
+00:00:57,794 --> 00:01:02,498
+The second line starts with an apostrophe, so it is a comment, which Excel does not
+
+19
+00:01:02,538 --> 00:01:02,727
+run.
+
+20
+00:01:03,517 --> 00:01:08,574
+Next, the Value property of cell A1 receives the text Policies 2026.
+
+21
+00:01:09,364 --> 00:01:13,413
+The next two lines change the font of A1, to bold, then to size fourteen.
+
+22
+00:01:14,203 --> 00:01:17,168
+So the macro runs three statements, read from top to bottom.
+
+23
+00:01:19,208 --> 00:01:20,293
+Here is the second example.
+
+24
+00:01:21,083 --> 00:01:24,488
+The recorder writes down everything you do, selections included.
+
+25
+00:01:25,278 --> 00:01:28,637
+It selects the cells with Select, then it acts on the Selection.
+
+26
+00:01:29,427 --> 00:01:31,851
+You can simplify by acting directly on the object.
+
+27
+00:01:32,641 --> 00:01:37,592
+You type a new procedure, with a comment, then a line that makes A1 to C1 bold, and
+
+28
+00:01:37,632 --> 00:01:39,577
+a line that autofits the columns.
+
+29
+00:01:40,367 --> 00:01:44,002
+The result is the same, with fewer lines, and the macro does not change the
+
+30
+00:01:44,042 --> 00:01:44,492
+selection.
+
+31
+00:01:46,532 --> 00:01:47,900
+Here is the third example.
+
+32
+00:01:48,690 --> 00:01:51,450
+You place the cursor in the procedure, then you press F8.
+
+33
+00:01:52,240 --> 00:01:55,370
+The first line lights up in yellow, it is the next statement to run.
+
+34
+00:01:56,160 --> 00:01:58,627
+You press F8 again, and the comment is skipped.
+
+35
+00:01:59,417 --> 00:02:02,897
+One more press runs the yellow line, and the headers turn bold on the sheet.
+
+36
+00:02:03,687 --> 00:02:05,919
+One more press, and you reach the end.
+
+37
+00:02:06,709 --> 00:02:09,120
+Stepping through lets you spot the effect of each line.
+
+38
+00:02:11,160 --> 00:02:12,573
+Watch out for a common mistake.
+
+39
+00:02:13,363 --> 00:02:16,905
+We want to make the headers bold, and we write Yes, as in everyday speech.
+
+40
+00:02:17,695 --> 00:02:18,491
+We run the macro.
+
+41
+00:02:19,281 --> 00:02:23,785
+There is no message, and yet nothing turns bold, because the word Yes means nothing
+
+42
+00:02:23,825 --> 00:02:24,661
+to the language.
+
+43
+00:02:25,451 --> 00:02:29,791
+The code always uses its own keywords, with True for yes and False for no.
+
+44
+00:02:31,834 --> 00:02:33,294
+Here is the third exercise.
+
+45
+00:02:34,084 --> 00:02:35,840
+Read this procedure line by line.
+
+46
+00:02:36,630 --> 00:02:41,563
+How many statements does Excel really run, and what happens to cell A1 of the Summary
+
+47
+00:02:41,603 --> 00:02:41,914
+sheet?
+
+48
+00:02:42,854 --> 00:02:44,403
+Pause the video and work it out.
+
+49
+00:02:50,943 --> 00:02:51,949
+Here is the solution.
+
+50
+00:02:52,739 --> 00:02:56,452
+Sub and End Sub mark the procedure, they are not actions on the sheet.
+
+51
+00:02:57,242 --> 00:02:59,559
+The second line is a comment, which does not run.
+
+52
+00:03:00,349 --> 00:03:05,372
+That leaves the line that writes the text Policies 2026 in A1, then the two lines
+
+53
+00:03:05,412 --> 00:03:07,622
+that make A1 bold and size fourteen.
+
+54
+00:03:08,412 --> 00:03:10,231
+So Excel runs three statements.
+
+55
+00:03:12,771 --> 00:03:13,787
+Here is what to remember.
+
+56
+00:03:14,577 --> 00:03:18,193
+Alt and F11 opens the editor, and the code sits in a module.
+
+57
+00:03:18,983 --> 00:03:22,603
+A macro goes from Sub to End Sub, with one statement per line.
+
+58
+00:03:23,393 --> 00:03:27,254
+A statement gives a value to the property of an object, and the apostrophe starts a
+
+59
+00:03:27,294 --> 00:03:27,630
+comment.
+
+60
+00:03:28,420 --> 00:03:31,582
+F8 steps through the code, and the code is written in English.
+

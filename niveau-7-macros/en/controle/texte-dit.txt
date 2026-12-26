@@ -1,0 +1,364 @@
+### chapitres
+ch-01	0.00-2.72	Let's begin with the first chapter, recording a macro.
+ch-01	3.12-6.14	Excel remembers your actions and replays them in one click.
+ch-02	0.00-1.28	You can record a macro.
+ch-02	1.68-6.44	Second chapter, relative references, so that the macro starts from the active cell.
+ch-03	0.00-1.22	The macro is recorded.
+ch-03	1.62-5.10	Third chapter, opening the editor and reading the code line by line.
+ch-04	0.00-1.13	You can read the code.
+ch-04	1.53-5.27	Fourth chapter, editing it yourself, with Range, Cells and variables.
+ch-05	0.00-1.23	The code is yours.
+ch-05	1.62-5.19	Fifth chapter, loops and conditions, to handle every policy.
+ch-06	0.00-1.29	The macro is complete.
+ch-06	1.69-5.05	Sixth chapter, running it with a button and opening macros safely.
+
+### exercices
+ex-00-methode	0.00-1.75	Now it is time for the exercises.
+ex-00-methode	2.15-7.47	There are six of them, from simple to exam style, then a project that answers the question from the start.
+ex-00-methode	7.87-9.70	They use the policies from the lessons.
+ex-00-methode	10.10-15.11	For each one, read the question and the code, pause the video and work it out before you look at the solution.
+ex-01-enonce	0.00-1.58	Let's start with the first exercise.
+ex-01-enonce	1.98-4.19	Here are four proposed names for a macro.
+ex-01-enonce	4.59-6.30	Which ones are valid, and why?
+ex-01-enonce	6.90-9.88	And in which format must you save the workbook to keep the macro?
+ex-01-enonce	10.48-12.07	Pause the video and work it out.
+ex-01-correction	0.00-1.05	Here is the solution.
+ex-01-correction	1.45-5.61	Format headers is not valid, because a macro name cannot contain a space.
+ex-01-correction	6.01-8.88	Format Headers is valid, as one word.
+ex-01-correction	9.28-12.77	One Total is not valid, because a name cannot start with a digit.
+ex-01-correction	13.17-16.75	Total, underscore, Month is valid, the underscore is allowed.
+ex-01-correction	17.16-20.32	Finally, you save the workbook in the dot X L S M format.
+ex-02-enonce	0.00-1.38	On to the second exercise.
+ex-02-enonce	1.78-4.34	This macro was recorded with relative references.
+ex-02-enonce	4.74-8.10	You place the cursor in D three, then you run the macro three times in a row.
+ex-02-enonce	8.50-11.79	Which cells hold the word Checked, and where is the cursor at the end?
+ex-02-enonce	12.39-13.98	Pause the video and work it out.
+ex-02-correction	0.00-1.05	Here is the solution.
+ex-02-correction	1.45-6.48	On the first run, the macro writes Checked in D three, then it goes down one row, to D four.
+ex-02-correction	6.88-9.78	The second run marks D four and goes down to D five.
+ex-02-correction	10.18-13.16	The third run marks D five and goes down to D six.
+ex-02-correction	13.56-18.78	So the word Checked is in D three, D four and D five, and the cursor ends in D six.
+ex-03-enonce	0.00-1.50	Here is the third exercise.
+ex-03-enonce	1.90-3.70	Read this procedure line by line.
+ex-03-enonce	4.10-9.42	How many statements does Excel really run, and what happens to cell ay one of the Summary sheet?
+ex-03-enonce	10.02-11.61	Pause the video and work it out.
+ex-03-correction	0.00-1.05	Here is the solution.
+ex-03-correction	1.45-5.20	Sub and End Sub mark the procedure, they are not actions on the sheet.
+ex-03-correction	5.60-7.96	The second line is a comment, which does not run.
+ex-03-correction	8.36-15.67	That leaves the line that writes the text Policies 2026 in ay one, then the two lines that make ay one bold and size fourteen.
+ex-03-correction	16.07-17.93	So Excel runs three statements.
+ex-04-enonce	0.00-1.61	Here is the fourth exercise.
+ex-04-enonce	2.02-5.94	Which cells do Cells three, three and Cells six, three point to?
+ex-04-enonce	6.54-9.51	What will cell C eight hold, and which message will appear?
+ex-04-enonce	10.11-11.70	Pause the video and work it out.
+ex-04-correction	0.00-1.05	Here is the solution.
+ex-04-correction	1.45-7.38	Cells three, three is row three and column three, so cell C three, two thousand four hundred.
+ex-04-correction	7.78-10.75	Cells six, three is cell C six, one thousand.
+ex-04-correction	11.15-15.29	So the total is three thousand four hundred, and the macro writes it in C eight.
+ex-04-correction	15.69-19.87	Finally, the message shows South premiums, followed by three thousand four hundred.
+ex-05-enonce	0.00-2.52	Here is the fifth exercise, exam style.
+ex-05-enonce	2.92-7.56	What is the value of the variable last row, and how many passes does the loop make?
+ex-05-enonce	8.16-12.14	What does the macro write in column D, and how many policies are classified Large?
+ex-05-enonce	12.74-14.33	Pause the video and work it out.
+ex-05-correction	0.00-1.05	Here is the solution.
+ex-05-correction	1.45-8.50	The last filled cell of column A is on row seven, so last row equals seven, and the loop makes six passes, from two to seven.
+ex-05-correction	8.90-13.74	For P-401, one thousand two hundred is below the threshold, and the macro writes Small.
+ex-05-correction	14.14-19.33	For P-402, two thousand four hundred reaches the threshold, and it writes Large.
+ex-05-correction	19.73-22.93	The next policies give Small, Large, Small and Large.
+ex-05-correction	23.33-26.69	In the end, there are three Large policies and three Small policies.
+ex-06-enonce	0.00-1.54	Here is the sixth exercise.
+ex-06-enonce	1.94-5.05	For each of these four situations, what is the good practice?
+ex-06-enonce	5.65-7.24	Pause the video and work it out.
+ex-06-correction	0.00-1.05	Here is the solution.
+ex-06-correction	1.45-5.54	Before running the ClearAll macro, you save the workbook, because it cannot be undone.
+ex-06-correction	5.93-9.56	The team workbook comes from a trusted source, so you can enable the content.
+ex-06-correction	9.96-12.59	The unknown attachment must never be enabled.
+ex-06-correction	12.99-17.24	And to run a macro in one click, you draw a shape, then you assign the macro to it.
+ex-07-projet-enonce	0.00-3.54	Finally, here is the Level 7 project, the question from the start.
+ex-07-projet-enonce	3.94-6.36	Write a Monthly Report macro in four steps.
+ex-07-projet-enonce	6.76-8.43	One, make the headers bold.
+ex-07-projet-enonce	8.83-10.84	Two, find the last filled row.
+ex-07-projet-enonce	11.24-18.61	Three, work out the commission of each policy, twelve percent if the premium reaches one thousand five hundred euros, otherwise ten percent.
+ex-07-projet-enonce	19.01-22.51	Four, show the total of the commissions, and run the macro with a button.
+ex-07-projet-enonce	22.91-25.13	Pause the video, and write all the code.
+ex-07-projet-correction	0.00-1.05	Here is the solution.
+ex-07-projet-correction	1.45-3.00	We type the procedure Monthly Report.
+ex-07-projet-correction	3.40-5.23	The first statement makes the headers bold.
+ex-07-projet-correction	5.63-9.53	Then the variable last row finds row seven, the row of P-406.
+ex-07-projet-correction	9.93-11.76	The loop then works out each commission.
+ex-07-projet-correction	12.16-17.59	For P-401, one hundred twenty euros, and for P-402, two hundred eighty-eight.
+ex-07-projet-correction	17.99-23.90	The other policies give eighty, one hundred ninety-two, one hundred, and two hundred forty for P-406.
+ex-07-projet-correction	24.30-29.40	The variable total receives the sum of the commissions, and the message shows one thousand twenty euros.
+ex-07-projet-correction	29.80-34.91	All that is left is to assign the macro to a button, and the report is redone every month in one click.
+ex-90-resume	0.00-1.36	Let's sum up Level 7.
+ex-90-resume	1.76-5.67	You record a macro, then you keep the workbook in the dot X L S M format.
+ex-90-resume	6.07-9.05	Relative references make the macro start from the active cell.
+ex-90-resume	9.45-14.61	You read the code in the editor, one statement per line, and you step through it with F eight.
+ex-90-resume	15.01-20.51	You point to cells with Range or Cells, you store values in variables, and message box shows a message.
+ex-90-resume	20.91-27.90	Finally, a loop and a condition handle every policy, a button runs the macro, and you only enable trusted macros.
+ex-91-action	0.00-3.19	If this video helped you, like it, share it and subscribe.
+ex-91-action	3.59-10.68	And tell me in the comments how many exercises out of six you got right, and which repetitive task you will automate with a macro!
+ex-92-suite	0.00-2.60	Coming next is Level 8, Excel at work.
+ex-92-suite	3.00-6.85	You will build dashboards and complete insurance cases, with everything you have learned.
+ex-93-merci	0.00-1.91	Thank you for following all of Level 7.
+ex-93-merci	2.31-5.74	Well done for your work, and see you very soon on Actu Basics!
+
+### lecon-1
+l1-definition	0.00-1.60	First, here is the definition.
+l1-definition	2.00-6.47	A macro is a recorded sequence of actions that Excel can replay in a single click.
+l1-definition	6.87-11.11	You record it from the Developer tab, with the Record Macro button, then Stop Recording.
+l1-definition	11.51-16.84	Meanwhile, Excel writes every action as code, in the Visual Basic for Applications language.
+l1-definition	17.24-21.76	To run the macro again, you go to View, then Macros, or you use its shortcut.
+l1-definition	22.16-25.77	And to keep it, the workbook must be saved as a macro-enabled workbook.
+l1-intuition	0.00-3.11	In plain words, the macro recorder is a tape recorder.
+l1-intuition	3.51-7.09	You press record, you do the actions only once, then you press stop.
+l1-intuition	7.49-13.03	After that, every playback repeats exactly the same actions, with nothing forgotten and no mistakes.
+l1-exemple-1	0.00-1.24	Here is a first example.
+l1-exemple-1	1.64-3.43	The Developer tab is hidden at first.
+l1-exemple-1	3.83-8.24	You show it in File, Options, Customize Ribbon, by ticking the Developer box.
+l1-exemple-1	8.64-11.15	The new tab appears, with the Record Macro button.
+l1-exemple-1	11.55-14.18	You click it, and a box asks you to name the macro.
+l1-exemple-1	14.58-20.70	You type Format Headers, as one word, you choose the shortcut Control, Shift and M, then you keep This Workbook.
+l1-exemple-1	21.10-22.90	Next, you do the actions only once.
+l1-exemple-1	23.30-27.02	You select the headers, you make them bold, then you autofit the width of the columns.
+l1-exemple-1	27.42-29.02	Finally, you stop recording.
+l1-exemple-2	0.00-1.43	Now let's see what Excel wrote.
+l1-exemple-2	1.83-7.08	On the Developer tab, the Visual Basic button opens the editor, and the code sits in a module.
+l1-exemple-2	7.48-11.75	The macro starts with the word Sub, followed by its name, and ends with End Sub.
+l1-exemple-2	12.15-17.30	The lines that start with an apostrophe are comments, which the recorder adds and Excel ignores.
+l1-exemple-2	17.70-22.00	Then the macro selects cells ay one to C one, and it makes the selection bold.
+l1-exemple-2	22.40-24.99	The next line autofits the width of the columns.
+l1-exemple-2	25.39-28.20	The whole code is a recipe, one line per action.
+l1-exemple-3	0.00-1.41	Here is the third example.
+l1-exemple-3	1.81-6.96	The next month, the February sheet arrives, with its three new policies and plain headers.
+l1-exemple-3	7.36-9.92	You press the shortcut Control, Shift and M.
+l1-exemple-3	10.32-12.62	The macro selects the headers, and it makes them bold.
+l1-exemple-3	13.02-14.40	Then it autofits the columns.
+l1-exemple-3	14.80-18.71	The job that took several clicks now takes a few seconds, always done the same way.
+l1-erreur	0.00-1.71	Watch out for a very common mistake.
+l1-erreur	2.11-6.49	The workbook is finished, and you save it as usual, in the ordinary Excel workbook format.
+l1-erreur	6.89-11.37	Excel warns that the Visual Basic project cannot be saved in a macro-free workbook.
+l1-erreur	11.77-14.47	If you click Yes without reading, the macro is lost.
+l1-erreur	14.87-21.60	To keep it, you choose the type Excel Macro-Enabled Workbook, whose extension is dot X L S M.
+l1-retenir	0.00-1.06	Here is what to remember.
+l1-retenir	1.46-6.33	You show the Developer tab, you click Record Macro, you do the actions, then you click Stop.
+l1-retenir	6.73-8.73	You give a one-word name that starts with a letter.
+l1-retenir	9.13-12.98	The code sits in a module of the Visual Basic Editor.
+l1-retenir	13.38-16.45	And you always save the workbook as dot X L S M.
+
+### lecon-2
+l2-definition	0.00-1.60	First, here is the definition.
+l2-definition	2.00-6.52	By default, the recorder writes down fixed addresses, for example cell D two.
+l2-definition	6.92-9.30	The macro then always acts on the same cells.
+l2-definition	9.70-19.67	If you turn on the Use Relative References button, on the Developer tab, the recorder writes down moves from the active cell instead, with Offset, a number of rows then a number of columns.
+l2-definition	20.07-21.98	The macro then acts where the cursor is.
+l2-intuition	0.00-3.76	In plain words, an absolute reference is a precise address.
+l2-intuition	4.16-8.11	Absolute means, go to twelve Lilac Street, wherever you start from.
+l2-intuition	8.51-11.19	Relative means, move one door from where you are.
+l2-intuition	11.59-13.51	The result then depends on the starting point.
+l2-exemple-1	0.00-1.24	Here is a first example.
+l2-exemple-1	1.64-5.19	This macro was recorded as absolute, starting from cell D two.
+l2-exemple-1	5.59-8.39	It selects D two, then it writes the word Checked there.
+l2-exemple-1	8.79-12.27	Now we want to mark policy P-404, and we move to D five.
+l2-exemple-1	12.67-13.51	We run the macro.
+l2-exemple-1	13.91-16.79	It first goes back to D two, whatever the starting cell.
+l2-exemple-1	17.19-21.22	Then it writes Checked in D two, and policy P-404 is still not marked.
+l2-exemple-2	0.00-1.12	Here is the second example.
+l2-exemple-2	1.52-4.22	We record the same action, but with relative references.
+l2-exemple-2	4.62-6.53	The code no longer has a fixed address.
+l2-exemple-2	6.93-11.86	It writes Checked in the active cell, here D five, for policy P-404.
+l2-exemple-2	12.26-17.28	Then it goes down one row, with Offset one, zero, one row down and zero columns.
+l2-exemple-2	17.68-21.97	We run the macro again, and it marks D six, policy P-405.
+l2-exemple-2	22.37-24.71	The cursor is already in place for the next policy.
+l2-exemple-3	0.00-2.85	Here is the third example, to count the moves correctly.
+l2-exemple-3	3.25-7.69	In Offset, the first number counts the rows, and the second counts the columns.
+l2-exemple-3	8.09-14.48	A positive number goes down or to the right, and a number such as minus one, minus two or minus three goes up or to the left.
+l2-exemple-3	14.88-19.15	Here, Offset one, minus three goes down one row and back three columns.
+l2-exemple-3	19.55-21.02	We run the macro from D three.
+l2-exemple-3	21.42-25.11	Row three becomes row four, and column D moves back to column A.
+l2-exemple-3	25.51-28.60	The cursor lands in ay four, at the start of the next policy.
+l2-erreur	0.00-1.45	Watch out for a common mistake.
+l2-erreur	1.85-5.09	We want to go from C two to D two, one column to the right.
+l2-erreur	5.49-7.91	We think that writing Offset one, zero is enough.
+l2-erreur	8.31-12.72	But the first number counts the rows, and the macro goes down one row, to C three.
+l2-erreur	13.12-17.89	To go right, you need zero rows and one column, so Offset zero, one.
+l2-retenir	0.00-1.06	Here is what to remember.
+l2-retenir	1.46-5.20	As absolute, the macro always goes back to the same cells.
+l2-retenir	5.60-8.26	As relative, it starts from the active cell.
+l2-retenir	8.66-12.48	Offset counts the rows first, then the columns, and down and right are positive.
+l2-retenir	12.88-16.50	You turn on the Use Relative References button before recording the actions.
+
+### lecon-3
+l3-definition	0.00-1.60	First, here is the definition.
+l3-definition	2.00-7.14	The shortcut Alt and F eleven opens the Visual Basic Editor, where the code is stored in modules.
+l3-definition	7.54-13.26	A macro is a procedure, which starts with Sub followed by its name, and ends with End Sub.
+l3-definition	13.66-17.96	In between, every line is a statement, and Excel reads them from top to bottom.
+l3-definition	18.36-24.70	A statement often follows the same pattern, an object, a dot, a property, then the equals sign and the new value.
+l3-intuition	0.00-2.54	In plain words, a statement reads like a sentence.
+l3-intuition	2.94-4.95	First the what, cell ay one.
+l3-intuition	5.35-7.66	Then the feature, its font in bold.
+l3-intuition	8.06-9.73	Finally the value, True.
+l3-intuition	10.13-11.97	Cell ay one is made bold.
+l3-exemple-1	0.00-2.76	Here is a first example, to read line by line.
+l3-exemple-1	3.16-6.47	Sub Title opens the procedure, and End Sub closes it.
+l3-exemple-1	6.87-11.84	The second line starts with an apostrophe, so it is a comment, which Excel does not run.
+l3-exemple-1	12.24-17.34	Next, the Value property of cell ay one receives the text Policies 2026.
+l3-exemple-1	17.74-21.83	The next two lines change the font of ay one, to bold, then to size fourteen.
+l3-exemple-1	22.23-25.23	So the macro runs three statements, read from top to bottom.
+l3-exemple-2	0.00-1.12	Here is the second example.
+l3-exemple-2	1.52-4.97	The recorder writes down everything you do, selections included.
+l3-exemple-2	5.37-8.77	It selects the cells with Select, then it acts on the Selection.
+l3-exemple-2	9.17-11.63	You can simplify by acting directly on the object.
+l3-exemple-2	12.03-19.01	You type a new procedure, with a comment, then a line that makes ay one to C one bold, and a line that autofits the columns.
+l3-exemple-2	19.41-23.57	The result is the same, with fewer lines, and the macro does not change the selection.
+l3-exemple-3	0.00-1.41	Here is the third example.
+l3-exemple-3	1.81-4.61	You place the cursor in the procedure, then you press F eight.
+l3-exemple-3	5.01-8.18	The first line lights up in yellow, it is the next statement to run.
+l3-exemple-3	8.58-11.09	You press F eight again, and the comment is skipped.
+l3-exemple-3	11.49-15.01	One more press runs the yellow line, and the headers turn bold on the sheet.
+l3-exemple-3	15.41-17.68	One more press, and you reach the end.
+l3-exemple-3	18.08-20.53	Stepping through lets you spot the effect of each line.
+l3-erreur	0.00-1.45	Watch out for a common mistake.
+l3-erreur	1.85-5.43	We want to make the headers bold, and we write Yes, as in everyday speech.
+l3-erreur	5.83-6.67	We run the macro.
+l3-erreur	7.07-12.49	There is no message, and yet nothing turns bold, because the word Yes means nothing to the language.
+l3-erreur	12.89-17.27	The code always uses its own keywords, with True for yes and False for no.
+l3-retenir	0.00-1.06	Here is what to remember.
+l3-retenir	1.46-5.11	Alt and F eleven opens the editor, and the code sits in a module.
+l3-retenir	5.51-9.17	A macro goes from Sub to End Sub, with one statement per line.
+l3-retenir	9.57-13.85	A statement gives a value to the property of an object, and the apostrophe starts a comment.
+l3-retenir	14.25-17.45	F eight steps through the code, and the code is written in English.
+
+### lecon-4
+l4-definition	0.00-1.60	First, here is the definition.
+l4-definition	2.00-6.97	Range, followed by an address in quotes, points to a cell by its address, for example C two.
+l4-definition	7.37-10.82	Cells points to the same cell by its row number, then its column number.
+l4-definition	11.22-14.70	Cells two, three is row two and column three, so C two.
+l4-definition	15.10-18.01	The Value property reads or writes the content of a cell.
+l4-definition	18.41-22.39	A variable keeps a value while the macro runs, and you declare it with Dim.
+l4-definition	22.79-25.72	Finally, message box shows a message on the screen.
+l4-intuition	0.00-4.42	In plain words, Cells works with coordinates, like a square on a game board.
+l4-intuition	4.82-6.89	You give the row first, then the column.
+l4-intuition	7.29-11.55	And a variable is a box with a label, where the macro stores a number to use it later.
+l4-exemple-1	0.00-1.24	Here is a first example.
+l4-exemple-1	1.64-5.30	We want the commission of policy P-401, ten percent of its premium.
+l4-exemple-1	5.70-9.46	Cells two, four is row two and column four, so cell D two.
+l4-exemple-1	9.86-13.27	Cells two, three is cell C two, the premium.
+l4-exemple-1	13.67-14.51	We run the macro.
+l4-exemple-1	14.91-19.50	D two receives one thousand two hundred times zero point one, which is one hundred twenty euros.
+l4-exemple-1	19.90-23.98	Note that in the code, zero point one is written with a point, never with a comma.
+l4-exemple-2	0.00-1.12	Here is the second example.
+l4-exemple-2	1.52-5.99	We want the total of the North premiums, policies P-401 and P-404.
+l4-exemple-2	6.39-9.98	First, we declare a variable total, of type Double, a decimal number.
+l4-exemple-2	10.38-18.84	Then the variable receives the value of C two plus that of C five, so one thousand two hundred plus one thousand six hundred, which is two thousand eight hundred.
+l4-exemple-2	19.24-25.27	Finally, message box shows the message North premiums, followed by the total, joined by the ampersand.
+l4-exemple-2	25.67-27.26	Nothing was written on the sheet.
+l4-exemple-3	0.00-1.41	Here is the third example.
+l4-exemple-3	1.81-6.06	In the code, Worksheet Function gives access to Excel functions, such as the sum.
+l4-exemple-3	6.46-12.16	The variable total receives the sum of the premiums from C two to C six, which is seven thousand euros.
+l4-exemple-3	12.56-17.09	The macro writes this total in C seven, then it adds the label Total in ay seven.
+l4-exemple-3	17.49-21.13	Watch out, C seven now holds the value seven thousand, not a formula.
+l4-exemple-3	21.53-24.51	If a premium changes, you will have to run the macro again.
+l4-erreur	0.00-1.45	Watch out for a common mistake.
+l4-erreur	1.85-6.69	For the premium of P-401, we swapped the numbers, and we wrote Cells three, two.
+l4-erreur	7.09-11.42	But that is row three and column two, so cell B three, which holds the text South.
+l4-erreur	11.82-15.69	A text cannot be multiplied, and Excel shows a type mismatch error.
+l4-erreur	16.09-21.14	You must always give the row first, then the column, so Cells two, three.
+l4-retenir	0.00-1.06	Here is what to remember.
+l4-retenir	1.46-6.17	Range with an address, or Cells with the row then the column, point to the same cell.
+l4-retenir	6.57-10.30	Value reads and writes the content, and decimals are written with a point.
+l4-retenir	10.70-14.51	You declare a variable with Dim, and the ampersand joins text and a number.
+l4-retenir	14.91-18.66	Finally, a macro writes values, so you run it again if the data changes.
+
+### lecon-5
+l5-definition	0.00-1.60	First, here is the definition.
+l5-definition	2.00-3.58	A For loop repeats statements.
+l5-definition	3.98-10.75	With For i equals two to six, then Next i, the variable i takes the values two, three, four, five and six.
+l5-definition	11.15-13.49	An If condition chooses between two paths.
+l5-definition	13.89-19.50	If the condition is true, Excel runs the Then part, otherwise the Else part, up to End If.
+l5-definition	19.90-24.50	Inside a loop, Cells i, three points to a different cell on every pass.
+l5-definition	24.90-29.64	And one line of code finds the last filled row, so that the loop adapts to the number of policies.
+l5-intuition	0.00-7.49	In plain words, the loop takes the cards from the pile one by one, from top to bottom, and it does the same action on each one.
+l5-intuition	7.88-10.63	The condition looks at each card and chooses the right stamp.
+l5-exemple-1	0.00-1.24	Here is a first example.
+l5-exemple-1	1.64-4.08	We work out the ten percent commission of each policy.
+l5-exemple-1	4.48-6.93	On the first pass, i equals two.
+l5-exemple-1	7.33-13.14	Line four of the code writes in D two one thousand two hundred times zero point one, which is one hundred twenty.
+l5-exemple-1	13.54-17.27	On the second pass, i equals three, and D three receives two hundred forty.
+l5-exemple-1	17.67-21.39	Then i takes four, five and six, for eighty, one hundred sixty and one hundred.
+l5-exemple-1	21.79-23.78	After the last pass, the loop stops.
+l5-exemple-1	24.18-26.66	The five commissions come to seven hundred euros.
+l5-exemple-2	0.00-1.12	Here is the second example.
+l5-exemple-2	1.52-7.39	The commission becomes twelve percent when the premium reaches one thousand five hundred euros, and stays at ten percent otherwise.
+l5-exemple-2	7.79-15.75	For P-401, one thousand two hundred is less than one thousand five hundred, the condition is false, and Excel goes through Else, for one hundred twenty.
+l5-exemple-2	16.15-22.40	For P-402, two thousand four hundred is above the threshold, and the Then part gives two hundred eighty-eight.
+l5-exemple-2	22.80-27.27	P-403 receives eighty, and P-404 receives one hundred ninety-two.
+l5-exemple-2	27.67-30.18	Finally, P-405 receives one hundred.
+l5-exemple-2	30.58-32.51	The total is seven hundred eighty euros.
+l5-exemple-3	0.00-1.41	Here is the third example.
+l5-exemple-3	1.81-5.23	A sixth policy arrives, P-406, on row seven.
+l5-exemple-3	5.63-8.01	With a loop from two to six, it would be left out.
+l5-exemple-3	8.41-15.58	The third line of the code starts at the very bottom of column A, with Rows dot Count, then it climbs up to the last filled cell.
+l5-exemple-3	15.98-18.23	So the variable last row equals seven.
+l5-exemple-3	18.64-25.31	The loop goes from two to last row, and P-406 receives two thousand times zero point twelve, which is two hundred forty.
+l5-exemple-3	25.71-30.75	The total goes up to one thousand twenty euros, and there is nothing to change in the code next month.
+l5-erreur	0.00-1.45	Watch out for a common mistake.
+l5-erreur	1.85-3.02	We start the loop at one.
+l5-erreur	3.42-10.54	On the first pass, i equals one, and the macro multiplies cell C one, the header Premium, by zero point one.
+l5-erreur	10.94-14.80	A text cannot be multiplied, and Excel shows a type mismatch error.
+l5-erreur	15.20-17.73	The loop must start at two, the first row of data.
+l5-retenir	0.00-1.06	Here is what to remember.
+l5-retenir	1.46-5.25	A For loop goes from row two to the last row, then Next.
+l5-retenir	5.65-8.64	An If, Then, Else, End If condition chooses for each row.
+l5-retenir	9.04-11.85	With Cells i, the cell changes on every pass.
+l5-retenir	12.25-15.55	And the last filled row is worked out, so that the macro serves every month.
+
+### lecon-6
+l6-definition	0.00-1.60	First, here is the definition.
+l6-definition	2.00-8.66	To run a macro in one click, you draw a shape with Insert, then Shapes, and you right-click the shape, then Assign Macro.
+l6-definition	9.06-15.70	When you open an dot X L S M workbook, a yellow bar says that macros are disabled, with the Enable Content button.
+l6-definition	16.10-19.90	For a file that came from the internet, a red bar says that macros are blocked.
+l6-definition	20.30-26.45	Finally, Control and Z does not undo a macro, so you must save the workbook before running it.
+l6-intuition	0.00-3.67	In plain words, the button is a light switch that turns the macro on.
+l6-intuition	4.07-7.53	But a macro can do anything in the workbook, and even on the computer.
+l6-intuition	7.93-11.00	Enabling a stranger's macro is like handing them the keys to your house.
+l6-exemple-1	0.00-1.24	Here is a first example.
+l6-exemple-1	1.64-5.47	Next to the table, you draw a rectangle with Insert, then Shapes.
+l6-exemple-1	5.87-8.58	You type the text Calculate the commissions in the shape.
+l6-exemple-1	8.98-13.87	Then you right-click the shape, you choose Assign Macro, and you select the macro Commissions three.
+l6-exemple-1	14.27-17.30	From now on, one click on the button works out all the commissions.
+l6-exemple-2	0.00-1.12	Here is the second example.
+l6-exemple-2	1.52-4.76	This macro clears the contents of cells D two to D seven.
+l6-exemple-2	5.16-7.32	You run it, and the commissions disappear.
+l6-exemple-2	7.72-12.75	You press Control and Z, but nothing comes back, because Excel cannot undo a macro.
+l6-exemple-2	13.15-14.06	The rule is simple.
+l6-exemple-2	14.46-17.80	You save the workbook before running a macro, or you test it on a copy.
+l6-exemple-3	0.00-1.41	Here is the third example.
+l6-exemple-3	1.81-4.35	Three workbooks with macros open with the yellow bar.
+l6-exemple-3	4.75-8.31	The first comes from the network drive of the actuarial team, from colleagues you know.
+l6-exemple-3	8.71-10.00	You can enable the content.
+l6-exemple-3	10.40-13.80	The second arrives by email from a stranger, with an urgent name.
+l6-exemple-3	14.20-15.42	You never enable it.
+l6-exemple-3	15.82-19.30	The third is your own report, on your computer, and you can enable it.
+l6-erreur	0.00-1.74	Watch out for a serious mistake.
+l6-erreur	2.13-8.84	An unknown email holds an urgent invoice in dot X L S M format, and the file asks you to enable the content to see the invoice.
+l6-erreur	9.24-12.83	If you enable the content, the macro can do anything on the computer.
+l6-erreur	13.23-16.08	You close the file without enabling it, and you report it.
+l6-retenir	0.00-1.06	Here is what to remember.
+l6-retenir	1.46-4.87	For a button, you draw a shape, then right-click and Assign Macro.
+l6-retenir	5.27-7.70	You enable the content only for a trusted source.
+l6-retenir	8.10-11.31	A red bar points to blocked macros in a file that came from the internet.
+l6-retenir	11.71-13.85	And remember to save before running a macro.
+
+### ouverture
+n7-01-accueil	0.00-2.35	Hello and welcome to Actu Basics!
+n7-01-accueil	2.75-6.67	In this video, you follow all of Excel Level 7, macros.
+n7-01-accueil	7.07-14.23	There are six lessons, then six fully worked exercises, and finally a project, an insurer's monthly report in a single click.
+n7-02-accroche	0.00-1.35	Let's start with an exam question.
+n7-02-accroche	1.75-11.04	Every month, you have to format the headers, then work out the commission of each policy, twelve percent if the premium reaches one thousand five hundred euros, and ten percent otherwise.
+n7-02-accroche	11.44-13.93	You also have to give the total of the commissions.
+n7-02-accroche	14.33-16.75	And next month, the number of policies changes.
+n7-02-accroche	17.15-19.39	How can you redo everything in a single click?
+n7-02-accroche	20.00-20.94	Keep your method in mind.
+n7-02-accroche	21.34-24.07	By the end of the video, you will be able to write this macro.
+

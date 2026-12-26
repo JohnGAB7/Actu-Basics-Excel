@@ -1,0 +1,364 @@
+### chapitres
+ch-01	0.00-3.81	Commençons par le premier chapitre, enregistrer une macro.
+ch-01	4.21-7.22	Excel retient tes gestes et les rejoue en un clic.
+ch-02	0.00-1.83	Tu sais enregistrer une macro.
+ch-02	2.23-8.98	Deuxième chapitre, les références relatives, pour que la macro parte de la cellule active.
+ch-03	0.00-1.86	La macro est enregistrée.
+ch-03	2.26-6.52	Troisième chapitre, ouvrir l'éditeur et lire le code ligne par ligne.
+ch-04	0.00-1.15	Tu sais lire le code.
+ch-04	1.55-7.41	Quatrième chapitre, le modifier toi-même, avec Range, Cells et les variables.
+ch-05	0.00-1.24	Le code est à toi.
+ch-05	1.64-6.08	Cinquième chapitre, les boucles et les conditions, pour traiter chaque contrat.
+ch-06	0.00-1.67	La macro est complète.
+ch-06	2.07-7.13	Sixième chapitre, la lancer avec un bouton et ouvrir les macros en toute sécurité.
+
+### exercices
+ex-00-methode	0.00-2.03	Place maintenant aux exercices.
+ex-00-methode	2.43-8.46	Il y en a six, du plus simple au type examen, puis un projet qui répond à la question du début.
+ex-00-methode	8.86-10.90	Ils utilisent les contrats des leçons.
+ex-00-methode	11.30-17.78	Pour chacun, lis l'énoncé et le code, mets la vidéo en pause et cherche avant de regarder la correction.
+ex-01-enonce	0.00-2.29	Commençons par le premier exercice.
+ex-01-enonce	2.69-5.44	Voici quatre noms proposés pour une macro.
+ex-01-enonce	5.84-8.24	Lesquels sont valides, et pourquoi ?
+ex-01-enonce	8.84-12.81	Et dans quel format faut-il enregistrer le classeur pour garder la macro ?
+ex-01-enonce	13.41-15.70	Mets la vidéo en pause et cherche.
+ex-01-correction	0.00-2.04	Voici maintenant la correction.
+ex-01-correction	2.44-7.04	Mise en forme n'est pas valide, car un nom de macro ne contient pas d'espace.
+ex-01-correction	7.44-10.16	Mise en forme est valide, en un seul mot.
+ex-01-correction	10.56-14.62	Un Total n'est pas valide, car un nom ne commence pas par un chiffre.
+ex-01-correction	15.02-19.19	Total, tiret bas, Mois est valide, le tiret bas est permis.
+ex-01-correction	19.59-24.38	Enfin, on enregistre le classeur au format point iks èl èss èm.
+ex-02-enonce	0.00-1.94	Passons au deuxième exercice.
+ex-02-enonce	2.34-5.80	Cette macro a été enregistrée avec les références relatives.
+ex-02-enonce	6.20-10.80	On place le curseur en dé trois, puis on lance la macro trois fois de suite.
+ex-02-enonce	11.20-16.15	Quelles cellules contiennent le mot Vérifié, et où se trouve le curseur à la fin ?
+ex-02-enonce	16.75-19.04	Mets la vidéo en pause et cherche.
+ex-02-correction	0.00-2.04	Voici maintenant la correction.
+ex-02-correction	2.44-9.45	Au premier lancement, la macro écrit Vérifié en dé trois, puis elle descend d'une ligne, en dé quatre.
+ex-02-correction	9.85-13.55	Le deuxième lancement marque dé quatre et descend en dé cinq.
+ex-02-correction	13.96-17.75	Le troisième lancement marque dé cinq et descend en dé six.
+ex-02-correction	18.15-24.17	Le mot Vérifié est donc en dé trois, dé quatre et dé cinq, et le curseur finit en dé six.
+ex-03-enonce	0.00-1.94	Voici le troisième exercice.
+ex-03-enonce	2.34-4.71	Lis cette procédure ligne par ligne.
+ex-03-enonce	5.11-11.05	Combien d'instructions Excel exécute-t-il vraiment, et que devient la cellule a un de la feuille Synthèse ?
+ex-03-enonce	11.65-13.94	Mets la vidéo en pause et cherche.
+ex-03-correction	0.00-2.04	Voici maintenant la correction.
+ex-03-correction	2.44-7.22	Sub et End Sub délimitent la procédure, ce ne sont pas des actions sur la feuille.
+ex-03-correction	7.62-11.26	La deuxième ligne est un commentaire, qui n'est pas exécuté.
+ex-03-correction	11.66-19.37	Il reste la ligne qui écrit le texte Contrats 2026 en a un, puis les deux lignes qui mettent a un en gras et en taille quatorze.
+ex-03-correction	19.77-22.17	Excel exécute donc trois instructions.
+ex-04-enonce	0.00-2.19	Voici le quatrième exercice.
+ex-04-enonce	2.59-6.74	Quelles cellules désignent Cells trois, trois et Cells six, trois ?
+ex-04-enonce	7.34-11.32	Que contiendra la cellule cé huit, et quel message s'affichera ?
+ex-04-enonce	11.92-14.21	Mets la vidéo en pause et cherche.
+ex-04-correction	0.00-2.04	Voici maintenant la correction.
+ex-04-correction	2.44-9.00	Cells trois, trois, c'est la ligne trois et la colonne trois, donc la cellule cé trois, deux mille quatre cents.
+ex-04-correction	9.40-13.21	Cells six, trois, c'est la cellule cé six, mille.
+ex-04-correction	13.61-18.21	Le total vaut donc trois mille quatre cents, et la macro l'écrit en cé huit.
+ex-04-correction	18.61-23.41	Enfin, le message affiche Primes du Sud, suivi de trois mille quatre cents.
+ex-05-enonce	0.00-3.09	Voici le cinquième exercice, de type examen.
+ex-05-enonce	3.49-8.10	Quelle est la valeur de la variable derniere, et combien de tours fait la boucle ?
+ex-05-enonce	8.70-13.21	Qu'écrit la macro dans la colonne D, et combien de contrats sont classés Gros ?
+ex-05-enonce	13.81-16.10	Mets la vidéo en pause et cherche.
+ex-05-correction	0.00-2.04	Voici maintenant la correction.
+ex-05-correction	2.44-10.68	La dernière cellule remplie de la colonne A est en ligne sept, donc derniere vaut sept, et la boucle fait six tours, de deux à sept.
+ex-05-correction	11.08-16.21	Pour P-401, mille deux cents est sous le seuil, et la macro écrit Petit.
+ex-05-correction	16.61-21.67	Pour P-402, deux mille quatre cents atteint le seuil, et elle écrit Gros.
+ex-05-correction	22.07-25.98	Les contrats suivants donnent Petit, Gros, Petit et Gros.
+ex-05-correction	26.38-29.65	Il y a donc trois contrats Gros et trois contrats Petit.
+ex-06-enonce	0.00-2.11	Voici le sixième exercice.
+ex-06-enonce	2.51-6.58	Pour chacune de ces quatre situations, quelle est la bonne pratique ?
+ex-06-enonce	7.18-9.47	Mets la vidéo en pause et cherche.
+ex-06-correction	0.00-2.04	Voici maintenant la correction.
+ex-06-correction	2.44-7.95	Avant de lancer la macro Effacer, on enregistre le classeur, car elle ne s'annule pas.
+ex-06-correction	8.35-13.58	Le classeur du service vient d'une source de confiance, on peut activer le contenu.
+ex-06-correction	13.98-17.34	La pièce jointe inconnue ne doit jamais être activée.
+ex-06-correction	17.73-23.22	Et pour lancer une macro d'un clic, on dessine une forme, puis on lui affecte la macro.
+ex-07-projet-enonce	0.00-3.99	Voici enfin le projet du Niveau 7, la question du début.
+ex-07-projet-enonce	4.39-7.66	Écris une macro Rapport mensuel en quatre étapes.
+ex-07-projet-enonce	8.06-10.17	Un, mettre les en-têtes en gras.
+ex-07-projet-enonce	10.57-13.23	Deux, trouver la dernière ligne remplie.
+ex-07-projet-enonce	13.63-21.18	Trois, calculer la commission de chaque contrat, douze pour cent si la prime atteint mille cinq cents euros, sinon dix pour cent.
+ex-07-projet-enonce	21.58-26.63	Quatre, afficher le total des commissions, et lancer la macro avec un bouton.
+ex-07-projet-enonce	27.03-30.22	Mets la vidéo en pause, et écris tout le code.
+ex-07-projet-correction	0.00-2.04	Voici maintenant la correction.
+ex-07-projet-correction	2.44-4.81	On tape la procédure Rapport mensuel.
+ex-07-projet-correction	5.21-7.95	La première instruction met les en-têtes en gras.
+ex-07-projet-correction	8.35-13.22	Puis la variable derniere trouve la ligne sept, celle de P-406.
+ex-07-projet-correction	13.62-16.17	La boucle calcule ensuite chaque commission.
+ex-07-projet-correction	16.57-22.61	Pour P-401, cent vingt euros, et pour P-402, deux cent quatre-vingt-huit.
+ex-07-projet-correction	23.00-30.01	Les autres contrats donnent quatre-vingts, cent quatre-vingt-douze, cent, et deux cent quarante pour P-406.
+ex-07-projet-correction	30.41-35.65	La variable total reçoit la somme des commissions, et le message affiche mille vingt euros.
+ex-07-projet-correction	36.05-41.81	Il ne reste qu'à affecter la macro à un bouton, et le rapport se refait chaque mois en un clic.
+ex-90-resume	0.00-1.67	Résumons le Niveau 7.
+ex-90-resume	2.07-7.22	On enregistre une macro, puis on garde le classeur au format point iks èl èss èm.
+ex-90-resume	7.62-11.79	Les références relatives font partir la macro de la cellule active.
+ex-90-resume	12.19-18.30	On lit le code dans l'éditeur, une instruction par ligne, et on l'exécute pas à pas avec èf huit.
+ex-90-resume	18.70-25.71	On désigne les cellules avec Range ou Cells, on range des valeurs dans des variables, et message box affiche un message.
+ex-90-resume	26.11-34.17	Enfin, une boucle et une condition traitent chaque contrat, un bouton lance la macro, et on n'active que les macros de confiance.
+ex-91-action	0.00-4.61	Si cette vidéo t'a aidé, clique sur j'aime, partage-la et abonne-toi.
+ex-91-action	5.01-12.80	Et dis-moi en commentaire combien d'exercices tu as réussis sur six, et quelle tâche répétitive tu vas automatiser avec une macro !
+ex-92-suite	0.00-4.16	La suite, ce sera le Niveau 8, Excel en entreprise.
+ex-92-suite	4.56-9.80	Tu y construiras des tableaux de bord et des cas d'assurance complets, avec tout ce que tu as appris.
+ex-93-merci	0.00-2.47	Merci d'avoir suivi tout le Niveau 7.
+ex-93-merci	2.87-7.04	Bravo pour ton travail, et à très bientôt sur Actu Bèyssixe !
+
+### lecon-1
+l1-definition	0.00-1.95	Voici d'abord la définition.
+l1-definition	2.35-7.49	Une macro est une suite d'actions enregistrée, qu'Excel peut rejouer en un seul clic.
+l1-definition	7.89-14.29	On l'enregistre dans l'onglet Développeur, avec le bouton Enregistrer une macro, puis Arrêter l'enregistrement.
+l1-definition	14.69-21.42	Pendant ce temps, Excel écrit chaque geste en code, dans le langage Visual Basic pour Applications.
+l1-definition	21.82-27.24	Pour rejouer la macro, on passe par Affichage, puis Macros, ou par son raccourci.
+l1-definition	27.64-33.31	Et pour la garder, le classeur doit être enregistré comme classeur prenant en charge les macros.
+l1-intuition	0.00-3.81	En clair, l'enregistreur de macros est un magnétophone.
+l1-intuition	4.21-9.52	On appuie sur enregistrer, on fait les gestes une seule fois, puis on appuie sur arrêter.
+l1-intuition	9.92-15.60	Ensuite, chaque lecture refait exactement les mêmes gestes, sans oubli et sans erreur.
+l1-exemple-1	0.00-1.75	Voici un premier exemple.
+l1-exemple-1	2.15-4.71	L'onglet Développeur est caché au départ.
+l1-exemple-1	5.11-10.68	On l'affiche dans Fichier, Options, Personnaliser le ruban, en cochant la case Développeur.
+l1-exemple-1	11.08-15.43	Le nouvel onglet apparaît, avec le bouton Enregistrer une macro.
+l1-exemple-1	15.83-19.19	On clique dessus, et une boîte demande de nommer la macro.
+l1-exemple-1	19.59-27.57	On écrit Mise en forme, en un seul mot, on choisit le raccourci Contrôle, Majuscule et M, puis on garde Ce classeur.
+l1-exemple-1	27.97-30.71	Ensuite, on fait les gestes une seule fois.
+l1-exemple-1	31.11-36.33	On sélectionne les en-têtes, on les met en gras, puis on ajuste la largeur des colonnes.
+l1-exemple-1	36.73-39.36	Enfin, on arrête l'enregistrement.
+l1-exemple-2	0.00-2.30	Voyons maintenant ce qu'Excel a écrit.
+l1-exemple-2	2.70-9.45	Dans l'onglet Développeur, le bouton Visual Basic ouvre l'éditeur, et le code se trouve dans un module.
+l1-exemple-2	9.85-15.15	La macro commence par le mot Sub, suivi de son nom, et finit par End Sub.
+l1-exemple-2	15.55-22.45	Les lignes qui commencent par une apostrophe sont des commentaires, que l'enregistreur ajoute et qu'Excel ignore.
+l1-exemple-2	22.85-27.73	Puis la macro sélectionne les cellules a un à cé un, et elle met la sélection en gras.
+l1-exemple-2	28.12-31.38	La ligne suivante ajuste la largeur des colonnes.
+l1-exemple-2	31.78-34.78	Tout le code forme une recette, une ligne par geste.
+l1-exemple-3	0.00-1.84	Voici le troisième exemple.
+l1-exemple-3	2.24-8.81	Le mois suivant, la feuille de février arrive, avec ses trois nouveaux contrats et des en-têtes ordinaires.
+l1-exemple-3	9.21-12.66	On appuie sur le raccourci Contrôle, Majuscule et M.
+l1-exemple-3	13.06-16.79	La macro sélectionne les en-têtes, et elle les met en gras.
+l1-exemple-3	17.19-19.03	Puis elle ajuste les colonnes.
+l1-exemple-3	19.43-25.29	Le travail qui demandait plusieurs clics se fait maintenant en quelques secondes, toujours de la même façon.
+l1-erreur	0.00-2.30	Attention à une erreur très fréquente.
+l1-erreur	2.70-9.01	Le classeur est terminé, et on l'enregistre comme d'habitude, au format classeur Excel ordinaire.
+l1-erreur	9.40-15.79	Excel avertit que le projet Visual Basic ne peut pas être enregistré dans un classeur sans macros.
+l1-erreur	16.19-19.47	Si on clique sur Oui sans lire, la macro est perdue.
+l1-erreur	19.87-27.86	Pour la garder, on choisit le type classeur Excel prenant en charge les macros, dont l'extension est point iks èl èss èm.
+l1-retenir	0.00-1.24	Ce qu'il faut retenir.
+l1-retenir	1.64-8.47	On affiche l'onglet Développeur, on clique sur Enregistrer une macro, on fait les gestes, puis on clique sur Arrêter.
+l1-retenir	8.87-12.14	On donne un nom en un seul mot, qui commence par une lettre.
+l1-retenir	12.54-16.18	Le code se trouve dans un module de l'éditeur Visual Basic.
+l1-retenir	16.58-21.19	Et on enregistre toujours le classeur en point iks èl èss èm.
+
+### lecon-2
+l2-definition	0.00-1.95	Voici d'abord la définition.
+l2-definition	2.35-7.74	Par défaut, l'enregistreur note des adresses fixes, par exemple la cellule dé deux.
+l2-definition	8.14-11.23	La macro agit alors toujours sur les mêmes cellules.
+l2-definition	11.63-25.04	Si on active le bouton Utiliser les références relatives, dans l'onglet Développeur, l'enregistreur note plutôt des déplacements à partir de la cellule active, avec Offset, un nombre de lignes puis un nombre de colonnes.
+l2-definition	25.44-28.51	La macro agit alors là où se trouve le curseur.
+l2-intuition	0.00-3.89	En clair, une référence absolue est une adresse précise.
+l2-intuition	4.29-8.54	Absolu veut dire, va au douze, rue des Lilas, d'où que tu partes.
+l2-intuition	8.94-13.54	Relatif veut dire, avance d'une porte à partir de l'endroit où tu es.
+l2-intuition	13.94-16.68	Le résultat dépend alors du point de départ.
+l2-exemple-1	0.00-1.75	Voici un premier exemple.
+l2-exemple-1	2.15-6.83	Cette macro a été enregistrée en absolu, en partant de la cellule dé deux.
+l2-exemple-1	7.23-10.78	Elle sélectionne dé deux, puis elle y écrit le mot Vérifié.
+l2-exemple-1	11.18-16.15	On veut maintenant marquer le contrat P-404, et on se place en dé cinq.
+l2-exemple-1	16.55-17.77	On lance la macro.
+l2-exemple-1	18.18-22.16	Elle retourne d'abord en dé deux, quelle que soit la cellule de départ.
+l2-exemple-1	22.56-27.98	Puis elle écrit Vérifié en dé deux, et le contrat P-404 n'est toujours pas marqué.
+l2-exemple-2	0.00-1.76	Voici le deuxième exemple.
+l2-exemple-2	2.17-5.98	On enregistre la même action, mais avec les références relatives.
+l2-exemple-2	6.38-8.49	Le code n'a plus d'adresse fixe.
+l2-exemple-2	8.89-15.11	Il écrit Vérifié dans la cellule active, ici dé cinq, pour le contrat P-404.
+l2-exemple-2	15.51-22.07	Puis il descend d'une ligne, avec Offset un, zéro, une ligne plus bas et zéro colonne.
+l2-exemple-2	22.47-27.79	On relance la macro, et elle marque dé six, le contrat P-405.
+l2-exemple-2	28.18-31.02	Le curseur est déjà prêt pour le contrat suivant.
+l2-exemple-3	0.00-3.81	Voici le troisième exemple, pour bien compter les déplacements.
+l2-exemple-3	4.21-9.25	Dans Offset, le premier nombre compte les lignes, et le second compte les colonnes.
+l2-exemple-3	9.65-17.46	Un nombre positif va vers le bas ou vers la droite, et un nombre moins un, moins deux ou moins trois va vers le haut ou vers la gauche.
+l2-exemple-3	17.86-23.09	Ici, Offset un, moins trois descend d'une ligne et recule de trois colonnes.
+l2-exemple-3	23.49-25.42	On lance la macro depuis dé trois.
+l2-exemple-3	25.82-30.78	La ligne trois devient la ligne quatre, et la colonne D recule jusqu'à la colonne A.
+l2-exemple-3	31.18-35.08	Le curseur arrive en a quatre, au début du contrat suivant.
+l2-erreur	0.00-2.55	Attention à une erreur fréquente.
+l2-erreur	2.95-6.31	On veut passer de cé deux à dé deux, une colonne à droite.
+l2-erreur	6.71-9.63	On croit qu'il suffit d'écrire Offset un, zéro.
+l2-erreur	10.03-15.54	Mais le premier nombre compte les lignes, et la macro descend d'une ligne, en cé trois.
+l2-erreur	15.94-21.33	Pour aller à droite, il faut zéro ligne et une colonne, donc Offset zéro, un.
+l2-retenir	0.00-1.24	Ce qu'il faut retenir.
+l2-retenir	1.64-5.36	En absolu, la macro revient toujours aux mêmes cellules.
+l2-retenir	5.76-8.77	En relatif, elle part de la cellule active.
+l2-retenir	9.17-14.83	Offset compte d'abord les lignes, puis les colonnes, et le bas et la droite sont positifs.
+l2-retenir	15.23-20.20	On active le bouton Utiliser les références relatives avant d'enregistrer les gestes.
+
+### lecon-3
+l3-definition	0.00-1.95	Voici d'abord la définition.
+l3-definition	2.35-8.92	Le raccourci Alt et èf onze ouvre l'éditeur Visual Basic, où le code est rangé dans des modules.
+l3-definition	9.32-15.62	Une macro est une procédure, qui commence par Sub suivi de son nom, et se termine par End Sub.
+l3-definition	16.02-20.72	Entre les deux, chaque ligne est une instruction, et Excel les lit de haut en bas.
+l3-definition	21.12-29.38	Une instruction suit souvent le même modèle, un objet, un point, une propriété, puis le signe égal et la nouvelle valeur.
+l3-intuition	0.00-3.18	En clair, une instruction se lit comme une phrase.
+l3-intuition	3.58-6.04	D'abord le quoi, la cellule a un.
+l3-intuition	6.44-9.45	Puis la caractéristique, sa police en gras.
+l3-intuition	9.85-13.04	Enfin la valeur, True, qui veut dire vrai.
+l3-intuition	13.44-15.37	La cellule a un est mise en gras.
+l3-exemple-1	0.00-3.37	Voici un premier exemple, à lire ligne par ligne.
+l3-exemple-1	3.77-7.49	Sub Titre ouvre la procédure, et End Sub la ferme.
+l3-exemple-1	7.89-13.93	La deuxième ligne commence par une apostrophe, c'est un commentaire, qu'Excel n'exécute pas.
+l3-exemple-1	14.33-20.17	Ensuite, la propriété Value de la cellule a un reçoit le texte Contrats 2026.
+l3-exemple-1	20.57-25.87	Les deux lignes suivantes changent la police de a un, en gras, puis en taille quatorze.
+l3-exemple-1	26.27-30.26	La macro exécute donc trois instructions, lues de haut en bas.
+l3-exemple-2	0.00-1.76	Voici le deuxième exemple.
+l3-exemple-2	2.17-6.14	L'enregistreur écrit tout ce qu'on fait, y compris les sélections.
+l3-exemple-2	6.54-10.72	Il sélectionne les cellules avec Select, puis il agit sur la Selection.
+l3-exemple-2	11.12-14.22	On peut simplifier en agissant directement sur l'objet.
+l3-exemple-2	14.62-22.87	On tape une nouvelle procédure, avec un commentaire, puis une ligne qui met a un à cé un en gras, et une ligne qui ajuste les colonnes.
+l3-exemple-2	23.27-28.51	Le résultat est le même, avec moins de lignes, et la macro ne change pas la sélection.
+l3-exemple-3	0.00-1.84	Voici le troisième exemple.
+l3-exemple-3	2.24-6.39	On place le curseur dans la procédure, puis on appuie sur èf huit.
+l3-exemple-3	6.79-11.50	La première ligne s'allume en jaune, c'est la prochaine instruction à exécuter.
+l3-exemple-3	11.90-15.45	On appuie encore sur èf huit, et le commentaire est sauté.
+l3-exemple-3	15.85-21.16	Un nouvel appui exécute la ligne en jaune, et les en-têtes passent en gras dans la feuille.
+l3-exemple-3	21.57-24.49	Encore un appui, puis on arrive à la fin.
+l3-exemple-3	24.89-28.16	Le pas à pas permet de repérer l'effet de chaque ligne.
+l3-erreur	0.00-2.55	Attention à une erreur fréquente.
+l3-erreur	2.95-8.90	On veut mettre les en-têtes en gras, et on écrit Vrai, en français, comme dans une formule Excel.
+l3-erreur	9.30-10.53	On lance la macro.
+l3-erreur	10.93-17.13	Il n'y a aucun message, et pourtant rien n'est mis en gras, car le mot Vrai n'a aucun sens pour le langage.
+l3-erreur	17.53-22.13	Le code s'écrit toujours en anglais, avec True pour vrai et False pour faux.
+l3-retenir	0.00-1.24	Ce qu'il faut retenir.
+l3-retenir	1.64-6.25	Alt et èf onze ouvre l'éditeur, et le code se trouve dans un module.
+l3-retenir	6.65-11.08	Une macro va de Sub à End Sub, avec une instruction par ligne.
+l3-retenir	11.48-17.34	Une instruction donne une valeur à la propriété d'un objet, et l'apostrophe commence un commentaire.
+l3-retenir	17.74-21.55	Èf huit exécute pas à pas, et le code s'écrit en anglais.
+
+### lecon-4
+l4-definition	0.00-1.95	Voici d'abord la définition.
+l4-definition	2.35-8.84	Range, suivi d'une adresse entre guillemets, désigne une cellule par son adresse, par exemple cé deux.
+l4-definition	9.23-13.85	Cells désigne la même cellule par son numéro de ligne, puis son numéro de colonne.
+l4-definition	14.25-18.77	Cells deux, trois, c'est la ligne deux et la colonne trois, donc cé deux.
+l4-definition	19.17-23.14	La propriété Value lit ou écrit le contenu d'une cellule.
+l4-definition	23.54-28.34	Une variable garde une valeur pendant la macro, et on la déclare avec Dim.
+l4-definition	28.73-32.01	Enfin, message box affiche un message à l'écran.
+l4-intuition	0.00-4.97	En clair, Cells fonctionne avec des coordonnées, comme la case d'un plateau de jeu.
+l4-intuition	5.37-8.03	On donne d'abord la ligne, puis la colonne.
+l4-intuition	8.43-15.25	Et une variable, c'est une boîte avec une étiquette, dans laquelle la macro range un nombre pour s'en servir plus tard.
+l4-exemple-1	0.00-1.75	Voici un premier exemple.
+l4-exemple-1	2.15-6.50	On veut la commission du contrat P-401, dix pour cent de sa prime.
+l4-exemple-1	6.90-12.05	Cells deux, quatre, c'est la ligne deux et la colonne quatre, donc la cellule dé deux.
+l4-exemple-1	12.45-16.00	Cells deux, trois, c'est la cellule cé deux, la prime.
+l4-exemple-1	16.40-17.63	On lance la macro.
+l4-exemple-1	18.03-22.73	Dé deux reçoit mille deux cents fois zéro virgule un, soit cent vingt euros.
+l4-exemple-1	23.13-27.30	Attention, dans le code, zéro virgule un s'écrit avec un point.
+l4-exemple-2	0.00-1.76	Voici le deuxième exemple.
+l4-exemple-2	2.17-7.66	On veut le total des primes du Nord, les contrats P-401 et P-404.
+l4-exemple-2	8.06-12.94	On déclare d'abord une variable total, de type Double, un nombre décimal.
+l4-exemple-2	13.34-21.67	Puis la variable reçoit la valeur de cé deux plus celle de cé cinq, donc mille deux cents plus mille six cents, soit deux mille huit cents.
+l4-exemple-2	22.07-28.82	Enfin, message box affiche le message Primes du Nord, suivi du total, collé par l'esperluette.
+l4-exemple-2	29.22-31.13	Rien n'a été écrit dans la feuille.
+l4-exemple-3	0.00-1.84	Voici le troisième exemple.
+l4-exemple-3	2.24-7.57	Dans le code, Worksheet Function donne accès aux fonctions d'Excel, comme la somme.
+l4-exemple-3	7.97-13.46	La variable total reçoit la somme des primes de cé deux à cé six, soit sept mille euros.
+l4-exemple-3	13.86-19.35	La macro écrit ce total en cé sept, puis elle ajoute l'étiquette Total en a sept.
+l4-exemple-3	19.75-24.81	Attention, cé sept contient maintenant la valeur sept mille, et non une formule.
+l4-exemple-3	25.21-28.22	Si une prime change, il faudra relancer la macro.
+l4-erreur	0.00-2.55	Attention à une erreur fréquente.
+l4-erreur	2.95-8.90	Pour la prime de P-401, on a inversé les nombres, et on a écrit Cells trois, deux.
+l4-erreur	9.30-15.57	Mais c'est la ligne trois et la colonne deux, donc la cellule bé trois, qui contient le texte Sud.
+l4-erreur	15.97-21.91	Un texte ne se multiplie pas, et Excel affiche une erreur d'incompatibilité de type.
+l4-erreur	22.32-27.46	Il faut toujours donner la ligne d'abord, puis la colonne, donc Cells deux, trois.
+l4-retenir	0.00-1.24	Ce qu'il faut retenir.
+l4-retenir	1.64-7.14	Range avec une adresse, ou Cells avec la ligne puis la colonne, désignent la même cellule.
+l4-retenir	7.54-12.24	Value lit et écrit le contenu, et les décimales s'écrivent avec un point.
+l4-retenir	12.64-17.42	On déclare une variable avec Dim, et l'esperluette colle du texte et un nombre.
+l4-retenir	17.82-23.04	Enfin, une macro écrit des valeurs, qu'il faut relancer si les données changent.
+
+### lecon-5
+l5-definition	0.00-1.95	Voici d'abord la définition.
+l5-definition	2.35-5.09	Une boucle For répète des instructions.
+l5-definition	5.49-13.74	Avec For i égal deux jusqu'à six, puis Next i, la variable i prend les valeurs deux, trois, quatre, cinq et six.
+l5-definition	14.14-16.71	Une condition If choisit entre deux chemins.
+l5-definition	17.11-23.41	Si la condition est vraie, Excel exécute la partie Then, sinon la partie Else, jusqu'à End If.
+l5-definition	23.80-28.86	Dans une boucle, Cells i, trois désigne une cellule différente à chaque tour.
+l5-definition	29.26-35.47	Et une ligne de code permet de trouver la dernière ligne remplie, pour que la boucle s'adapte au nombre de contrats.
+l5-intuition	0.00-6.91	En clair, la boucle prend les fiches de la pile une à une, de haut en bas, et elle fait le même geste sur chacune.
+l5-intuition	7.31-10.95	La condition regarde chaque fiche et choisit le bon tampon.
+l5-exemple-1	0.00-1.75	Voici un premier exemple.
+l5-exemple-1	2.15-5.23	On calcule la commission de dix pour cent de chaque contrat.
+l5-exemple-1	5.63-7.57	Au premier tour, i vaut deux.
+l5-exemple-1	7.97-13.47	La ligne quatre du code écrit en dé deux mille deux cents fois zéro virgule un, soit cent vingt.
+l5-exemple-1	13.87-18.66	Au deuxième tour, i vaut trois, et dé trois reçoit deux cent quarante.
+l5-exemple-1	19.06-24.12	Puis i vaut quatre, cinq et six, pour quatre-vingts, cent soixante et cent.
+l5-exemple-1	24.52-28.06	Après le dernier tour, la boucle s'arrête.
+l5-exemple-1	28.46-30.95	Les cinq commissions font sept cents euros.
+l5-exemple-2	0.00-1.76	Voici le deuxième exemple.
+l5-exemple-2	2.17-8.38	La commission devient douze pour cent quand la prime atteint mille cinq cents euros, et reste à dix pour cent sinon.
+l5-exemple-2	8.78-17.39	Pour P-401, mille deux cents est plus petit que mille cinq cents, la condition est fausse, et Excel passe par Else, pour cent vingt.
+l5-exemple-2	17.79-24.80	Pour P-402, deux mille quatre cents dépasse le seuil, et la partie Then donne deux cent quatre-vingt-huit.
+l5-exemple-2	25.20-31.49	P-403 reçoit quatre-vingts, et P-404 reçoit cent quatre-vingt-douze.
+l5-exemple-2	31.89-35.15	Enfin, P-405 reçoit cent.
+l5-exemple-2	35.55-38.12	Le total vaut sept cent quatre-vingts euros.
+l5-exemple-3	0.00-1.84	Voici le troisième exemple.
+l5-exemple-3	2.24-7.03	Un sixième contrat arrive, P-406, à la ligne sept.
+l5-exemple-3	7.43-10.60	Avec une boucle de deux à six, il serait oublié.
+l5-exemple-3	11.00-19.09	La troisième ligne du code part tout en bas de la colonne A, avec Rows point Count, puis elle remonte jusqu'à la dernière cellule remplie.
+l5-exemple-3	19.49-22.04	La variable derniere vaut donc sept.
+l5-exemple-3	22.44-29.98	La boucle va de deux jusqu'à derniere, et P-406 reçoit deux mille fois zéro virgule douze, soit deux cent quarante.
+l5-exemple-3	30.38-35.52	Le total passe à mille vingt euros, et il n'y a rien à changer dans le code le mois prochain.
+l5-erreur	0.00-2.55	Attention à une erreur fréquente.
+l5-erreur	2.95-4.81	On fait commencer la boucle à un.
+l5-erreur	5.21-13.29	Au premier tour, i vaut un, et la macro multiplie la cellule cé un, l'en-tête Prime, par zéro virgule un.
+l5-erreur	13.69-19.63	Un texte ne se multiplie pas, et Excel affiche une erreur d'incompatibilité de type.
+l5-erreur	20.03-23.84	La boucle doit commencer à deux, la première ligne de données.
+l5-retenir	0.00-1.24	Ce qu'il faut retenir.
+l5-retenir	1.64-5.80	Une boucle For va de la ligne deux jusqu'à la dernière, puis Next.
+l5-retenir	6.20-10.80	Une condition If, Then, Else, End If choisit pour chaque ligne.
+l5-retenir	11.20-14.38	Avec Cells i, la cellule change à chaque tour.
+l5-retenir	14.78-19.40	Et la dernière ligne remplie se calcule, pour que la macro serve tous les mois.
+
+### lecon-6
+l6-definition	0.00-1.95	Voici d'abord la définition.
+l6-definition	2.35-11.58	Pour lancer une macro d'un clic, on dessine une forme avec Insertion, puis Formes, et on fait un clic droit sur la forme, puis Affecter une macro.
+l6-definition	11.98-21.03	À l'ouverture d'un classeur point iks èl èss èm, une barre jaune indique que les macros sont désactivées, avec le bouton Activer le contenu.
+l6-definition	21.43-26.48	Pour un fichier venu d'Internet, une barre rouge indique que les macros sont bloquées.
+l6-definition	26.88-33.63	Enfin, Contrôle et Z n'annule pas une macro, il faut donc enregistrer le classeur avant de la lancer.
+l6-intuition	0.00-4.26	En clair, le bouton est un interrupteur, qui allume la macro.
+l6-intuition	4.66-9.25	Mais une macro peut tout faire dans le classeur, et même sur l'ordinateur.
+l6-intuition	9.65-13.82	Activer la macro d'un inconnu, c'est comme lui donner les clés de la maison.
+l6-exemple-1	0.00-1.75	Voici un premier exemple.
+l6-exemple-1	2.15-7.47	À côté du tableau, on dessine un rectangle avec Insertion, puis Formes.
+l6-exemple-1	7.87-11.15	On écrit le texte Calculer les commissions dans la forme.
+l6-exemple-1	11.55-18.65	Puis on fait un clic droit sur la forme, on choisit Affecter une macro, et on sélectionne la macro Commissions trois.
+l6-exemple-1	19.05-22.94	Désormais, un clic sur le bouton calcule toutes les commissions.
+l6-exemple-2	0.00-1.76	Voici le deuxième exemple.
+l6-exemple-2	2.17-5.70	Cette macro efface le contenu des cellules dé deux à dé sept.
+l6-exemple-2	6.10-8.75	On la lance, et les commissions disparaissent.
+l6-exemple-2	9.15-14.20	On appuie sur Contrôle et Z, mais rien ne revient, car Excel n'annule pas une macro.
+l6-exemple-2	14.60-16.01	La règle est simple.
+l6-exemple-2	16.41-21.37	On enregistre le classeur avant de lancer une macro, ou on la teste sur une copie.
+l6-exemple-3	0.00-1.84	Voici le troisième exemple.
+l6-exemple-3	2.24-5.34	Trois classeurs avec macros s'ouvrent avec la barre jaune.
+l6-exemple-3	5.74-9.99	Le premier vient du réseau du service actuariat, de collègues connus.
+l6-exemple-3	10.39-11.96	On peut activer le contenu.
+l6-exemple-3	12.36-16.35	Le deuxième arrive par e-mail d'un inconnu, avec un nom pressant.
+l6-exemple-3	16.75-17.99	On ne l'active jamais.
+l6-exemple-3	18.39-23.44	Le troisième est ton propre rapport, sur ton ordinateur, et on peut l'activer.
+l6-erreur	0.00-2.22	Attention à une erreur grave.
+l6-erreur	2.62-11.30	Un e-mail inconnu contient une facture urgente au format point iks èl èss èm, et le fichier demande d'activer le contenu pour voir la facture.
+l6-erreur	11.71-16.32	Si on active le contenu, la macro peut faire n'importe quoi sur l'ordinateur.
+l6-erreur	16.71-19.82	On ferme le fichier sans l'activer, et on le signale.
+l6-retenir	0.00-1.24	Ce qu'il faut retenir.
+l6-retenir	1.64-6.59	Pour un bouton, on dessine une forme, puis clic droit et Affecter une macro.
+l6-retenir	7.00-10.35	On active le contenu seulement pour une source de confiance.
+l6-retenir	10.75-15.17	Une barre rouge signale des macros bloquées dans un fichier venu d'Internet.
+l6-retenir	15.57-18.41	Et on pense à enregistrer avant de lancer une macro.
+
+### ouverture
+n7-01-accueil	0.00-3.00	Bonjour et bienvenue sur Actu Bèyssixe !
+n7-01-accueil	3.40-7.93	Dans cette vidéo, tu suis tout le Niveau 7 d'Excel, les macros.
+n7-01-accueil	8.33-16.93	Il y a six leçons, puis six exercices entièrement corrigés, et enfin un projet, le rapport mensuel d'un assureur en un seul clic.
+n7-02-accroche	0.00-2.21	Commençons par une question d'examen.
+n7-02-accroche	2.61-12.82	Chaque mois, il faut mettre les en-têtes en forme, puis calculer la commission de chaque contrat, douze pour cent si la prime atteint mille cinq cents euros, et dix pour cent sinon.
+n7-02-accroche	13.22-15.62	Il faut aussi donner le total des commissions.
+n7-02-accroche	16.02-19.02	Et le mois prochain, le nombre de contrats change.
+n7-02-accroche	19.42-21.71	Comment tout refaire en un seul clic ?
+n7-02-accroche	22.32-24.17	Garde ta méthode en tête.
+n7-02-accroche	24.57-27.84	À la fin de la vidéo, tu sauras écrire cette macro.
+

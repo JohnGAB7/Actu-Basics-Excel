@@ -1,0 +1,15 @@
+0:00 Introduction and exam question
+0:54 1. Record a macro
+3:59 2. Relative references
+6:56 3. Read the code in the editor
+9:47 4. Edit the code
+12:51 5. Loops and conditions
+16:06 6. Button and security
+18:37 Worked exercises
+19:43 Exercise 2
+20:27 Exercise 3
+21:08 Exercise 4
+21:51 Exercise 5
+22:44 Exercise 6
+23:19 Level 7 project
+24:38 Summary, challenge and what's next

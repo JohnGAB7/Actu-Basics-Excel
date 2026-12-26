@@ -1,0 +1,208 @@
+1
+00:00:01,204 --> 00:00:02,456
+The macro is complete.
+
+2
+00:00:03,246 --> 00:00:06,564
+Sixth chapter, running it with a button and opening macros safely.
+
+3
+00:00:08,100 --> 00:00:09,663
+First, here is the definition.
+
+4
+00:00:10,453 --> 00:00:14,797
+To run a macro in one click, you draw a shape with Insert, then Shapes, and you
+
+5
+00:00:14,837 --> 00:00:17,072
+right-click the shape, then Assign Macro.
+
+6
+00:00:17,862 --> 00:00:22,850
+When you open an .xlsm workbook, a yellow bar says that macros are disabled, with
+
+7
+00:00:22,890 --> 00:00:24,464
+the Enable Content button.
+
+8
+00:00:25,254 --> 00:00:29,013
+For a file that came from the internet, a red bar says that macros are blocked.
+
+9
+00:00:29,803 --> 00:00:34,719
+Finally, Control and Z does not undo a macro, so you must save the workbook
+
+10
+00:00:34,759 --> 00:00:35,909
+before running it.
+
+11
+00:00:37,249 --> 00:00:40,878
+In plain words, the button is a light switch that turns the macro on.
+
+12
+00:00:41,668 --> 00:00:45,087
+But a macro can do anything in the workbook, and even on the computer.
+
+13
+00:00:45,877 --> 00:00:48,909
+Enabling a stranger's macro is like handing them the keys to your house.
+
+14
+00:00:50,249 --> 00:00:51,453
+Here is a first example.
+
+15
+00:00:52,243 --> 00:00:56,025
+Next to the table, you draw a rectangle with Insert, then Shapes.
+
+16
+00:00:56,815 --> 00:00:59,491
+You type the text Calculate the commissions in the shape.
+
+17
+00:01:00,281 --> 00:01:04,453
+Then you right-click the shape, you choose Assign Macro, and you select the macro
+
+18
+00:01:04,493 --> 00:01:05,129
+Commissions3.
+
+19
+00:01:05,919 --> 00:01:08,904
+From now on, one click on the button works out all the commissions.
+
+20
+00:01:10,944 --> 00:01:12,029
+Here is the second example.
+
+21
+00:01:12,819 --> 00:01:16,018
+This macro clears the contents of cells D2 to D7.
+
+22
+00:01:16,808 --> 00:01:18,920
+You run it, and the commissions disappear.
+
+23
+00:01:19,710 --> 00:01:24,706
+You press Control and Z, but nothing comes back, because Excel cannot undo a macro.
+
+24
+00:01:25,496 --> 00:01:26,368
+The rule is simple.
+
+25
+00:01:27,158 --> 00:01:30,458
+You save the workbook before running a macro, or you test it on a copy.
+
+26
+00:01:32,498 --> 00:01:33,866
+Here is the third example.
+
+27
+00:01:34,656 --> 00:01:37,155
+Three workbooks with macros open with the yellow bar.
+
+28
+00:01:37,945 --> 00:01:41,258
+The first comes from the network drive of the actuarial team, from colleagues you
+
+29
+00:01:41,298 --> 00:01:41,465
+know.
+
+30
+00:01:42,255 --> 00:01:43,510
+You can enable the content.
+
+31
+00:01:44,300 --> 00:01:47,657
+The second arrives by email from a stranger, with an urgent name.
+
+32
+00:01:48,447 --> 00:01:49,625
+You never enable it.
+
+33
+00:01:50,415 --> 00:01:53,860
+The third is your own report, on your computer, and you can enable it.
+
+34
+00:01:55,900 --> 00:01:57,595
+Watch out for a serious mistake.
+
+35
+00:01:58,385 --> 00:02:02,925
+An unknown email holds an urgent invoice in .xlsm format, and the file asks you to
+
+36
+00:02:02,965 --> 00:02:05,047
+enable the content to see the invoice.
+
+37
+00:02:05,837 --> 00:02:09,386
+If you enable the content, the macro can do anything on the computer.
+
+38
+00:02:10,176 --> 00:02:12,992
+You close the file without enabling it, and you report it.
+
+39
+00:02:15,030 --> 00:02:16,532
+Here is the sixth exercise.
+
+40
+00:02:17,322 --> 00:02:20,391
+For each of these four situations, what is the good practice?
+
+41
+00:02:21,331 --> 00:02:22,880
+Pause the video and work it out.
+
+42
+00:02:29,420 --> 00:02:30,426
+Here is the solution.
+
+43
+00:02:31,216 --> 00:02:34,928
+Before running the ClearAll macro, you save the workbook, because it cannot be
+
+44
+00:02:34,968 --> 00:02:35,265
+undone.
+
+45
+00:02:36,055 --> 00:02:39,638
+The team workbook comes from a trusted source, so you can enable the content.
+
+46
+00:02:40,428 --> 00:02:43,017
+The unknown attachment must never be enabled.
+
+47
+00:02:43,807 --> 00:02:48,018
+And to run a macro in one click, you draw a shape, then you assign the macro to it.
+
+48
+00:02:50,562 --> 00:02:51,578
+Here is what to remember.
+
+49
+00:02:52,368 --> 00:02:55,743
+For a button, you draw a shape, then right-click and Assign Macro.
+
+50
+00:02:56,533 --> 00:02:58,921
+You enable the content only for a trusted source.
+
+51
+00:02:59,711 --> 00:03:02,884
+A red bar points to blocked macros in a file that came from the internet.
+
+52
+00:03:03,674 --> 00:03:05,775
+And remember to save before running a macro.
+

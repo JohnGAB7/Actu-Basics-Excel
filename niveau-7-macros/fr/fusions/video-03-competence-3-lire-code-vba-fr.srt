@@ -1,0 +1,256 @@
+1
+00:00:01,202 --> 00:00:03,023
+La macro est enregistrée.
+
+2
+00:00:03,813 --> 00:00:08,035
+Troisième chapitre, ouvrir l'éditeur et lire le code ligne par ligne.
+
+3
+00:00:09,580 --> 00:00:11,492
+Voici d'abord la définition.
+
+4
+00:00:12,282 --> 00:00:17,943
+Le raccourci Alt et F11 ouvre l'éditeur Visual Basic, où le code est rangé dans
+
+5
+00:00:17,983 --> 00:00:18,809
+des modules.
+
+6
+00:00:19,599 --> 00:00:25,050
+Une macro est une procédure, qui commence par Sub suivi de son nom, et se termine
+
+7
+00:00:25,090 --> 00:00:25,863
+par End Sub.
+
+8
+00:00:26,653 --> 00:00:31,082
+Entre les deux, chaque ligne est une instruction, et Excel les lit de haut en
+
+9
+00:00:31,122 --> 00:00:31,314
+bas.
+
+10
+00:00:32,104 --> 00:00:37,498
+Une instruction suit souvent le même modèle, un objet, un point, une propriété,
+
+11
+00:00:37,538 --> 00:00:40,318
+puis le signe égal et la nouvelle valeur.
+
+12
+00:00:41,658 --> 00:00:44,794
+En clair, une instruction se lit comme une phrase.
+
+13
+00:00:45,584 --> 00:00:48,005
+D'abord le quoi, la cellule A1.
+
+14
+00:00:48,795 --> 00:00:51,763
+Puis la caractéristique, sa police en gras.
+
+15
+00:00:52,553 --> 00:00:55,704
+Enfin la valeur, True, qui veut dire vrai.
+
+16
+00:00:56,494 --> 00:00:58,389
+La cellule A1 est mise en gras.
+
+17
+00:00:59,729 --> 00:01:03,060
+Voici un premier exemple, à lire ligne par ligne.
+
+18
+00:01:03,850 --> 00:01:07,532
+Sub Titre ouvre la procédure, et End Sub la ferme.
+
+19
+00:01:08,322 --> 00:01:13,388
+La deuxième ligne commence par une apostrophe, c'est un commentaire, qu'Excel
+
+20
+00:01:13,428 --> 00:01:14,316
+n'exécute pas.
+
+21
+00:01:15,106 --> 00:01:20,909
+Ensuite, la propriété Value de la cellule A1 reçoit le texte Contrats 2026.
+
+22
+00:01:21,699 --> 00:01:26,394
+Les deux lignes suivantes changent la police de A1, en gras, puis en taille
+
+23
+00:01:26,434 --> 00:01:26,962
+quatorze.
+
+24
+00:01:27,752 --> 00:01:31,701
+La macro exécute donc trois instructions, lues de haut en bas.
+
+25
+00:01:33,741 --> 00:01:35,466
+Voici le deuxième exemple.
+
+26
+00:01:36,256 --> 00:01:40,194
+L'enregistreur écrit tout ce qu'on fait, y compris les sélections.
+
+27
+00:01:40,984 --> 00:01:45,119
+Il sélectionne les cellules avec Select, puis il agit sur la Selection.
+
+28
+00:01:45,909 --> 00:01:48,972
+On peut simplifier en agissant directement sur l'objet.
+
+29
+00:01:49,762 --> 00:01:54,840
+On tape une nouvelle procédure, avec un commentaire, puis une ligne qui met A1 à
+
+30
+00:01:54,880 --> 00:01:57,974
+C1 en gras, et une ligne qui ajuste les colonnes.
+
+31
+00:01:58,764 --> 00:02:03,345
+Le résultat est le même, avec moins de lignes, et la macro ne change pas la
+
+32
+00:02:03,385 --> 00:02:03,961
+sélection.
+
+33
+00:02:06,001 --> 00:02:07,803
+Voici le troisième exemple.
+
+34
+00:02:08,593 --> 00:02:12,706
+On place le curseur dans la procédure, puis on appuie sur F8.
+
+35
+00:02:13,496 --> 00:02:18,164
+La première ligne s'allume en jaune, c'est la prochaine instruction à exécuter.
+
+36
+00:02:18,954 --> 00:02:22,461
+On appuie encore sur F8, et le commentaire est sauté.
+
+37
+00:02:23,251 --> 00:02:28,054
+Un nouvel appui exécute la ligne en jaune, et les en-têtes passent en gras dans la
+
+38
+00:02:28,094 --> 00:02:28,527
+feuille.
+
+39
+00:02:29,317 --> 00:02:32,199
+Encore un appui, puis on arrive à la fin.
+
+40
+00:02:32,989 --> 00:02:36,224
+Le pas à pas permet de repérer l'effet de chaque ligne.
+
+41
+00:02:38,264 --> 00:02:40,777
+Attention à une erreur fréquente.
+
+42
+00:02:41,567 --> 00:02:46,607
+On veut mettre les en-têtes en gras, et on écrit Vrai, en français, comme dans une
+
+43
+00:02:46,647 --> 00:02:47,474
+formule Excel.
+
+44
+00:02:48,264 --> 00:02:49,453
+On lance la macro.
+
+45
+00:02:50,243 --> 00:02:54,825
+Il n'y a aucun message, et pourtant rien n'est mis en gras, car le mot Vrai n'a
+
+46
+00:02:54,865 --> 00:02:56,405
+aucun sens pour le langage.
+
+47
+00:02:57,195 --> 00:03:01,754
+Le code s'écrit toujours en anglais, avec True pour vrai et False pour faux.
+
+48
+00:03:03,795 --> 00:03:05,693
+Voici le troisième exercice.
+
+49
+00:03:06,483 --> 00:03:08,819
+Lis cette procédure ligne par ligne.
+
+50
+00:03:09,609 --> 00:03:14,309
+Combien d'instructions Excel exécute-t-il vraiment, et que devient la cellule A1 de
+
+51
+00:03:14,349 --> 00:03:15,508
+la feuille Synthèse ?
+
+52
+00:03:16,448 --> 00:03:18,697
+Mets la vidéo en pause et cherche.
+
+53
+00:03:25,237 --> 00:03:27,234
+Voici maintenant la correction.
+
+54
+00:03:28,024 --> 00:03:32,772
+Sub et End Sub délimitent la procédure, ce ne sont pas des actions sur la feuille.
+
+55
+00:03:33,562 --> 00:03:37,159
+La deuxième ligne est un commentaire, qui n'est pas exécuté.
+
+56
+00:03:37,949 --> 00:03:42,798
+Il reste la ligne qui écrit le texte Contrats 2026 en A1, puis les deux lignes
+
+57
+00:03:42,838 --> 00:03:45,618
+qui mettent A1 en gras et en taille quatorze.
+
+58
+00:03:46,408 --> 00:03:48,763
+Excel exécute donc trois instructions.
+
+59
+00:03:51,304 --> 00:03:52,499
+Ce qu'il faut retenir.
+
+60
+00:03:53,289 --> 00:03:57,860
+Alt et F11 ouvre l'éditeur, et le code se trouve dans un module.
+
+61
+00:03:58,650 --> 00:04:03,047
+Une macro va de Sub à End Sub, avec une instruction par ligne.
+
+62
+00:04:03,837 --> 00:04:08,235
+Une instruction donne une valeur à la propriété d'un objet, et l'apostrophe
+
+63
+00:04:08,275 --> 00:04:09,655
+commence un commentaire.
+
+64
+00:04:10,445 --> 00:04:14,219
+F8 exécute pas à pas, et le code s'écrit en anglais.
+

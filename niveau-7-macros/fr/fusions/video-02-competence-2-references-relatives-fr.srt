@@ -1,0 +1,244 @@
+1
+00:00:01,201 --> 00:00:02,992
+Tu sais enregistrer une macro.
+
+2
+00:00:03,782 --> 00:00:09,354
+Deuxième chapitre, les références relatives, pour que la macro parte de la
+
+3
+00:00:09,394 --> 00:00:10,492
+cellule active.
+
+4
+00:00:12,030 --> 00:00:13,942
+Voici d'abord la définition.
+
+5
+00:00:14,732 --> 00:00:20,076
+Par défaut, l'enregistreur note des adresses fixes, par exemple la cellule D2.
+
+6
+00:00:20,866 --> 00:00:23,922
+La macro agit alors toujours sur les mêmes cellules.
+
+7
+00:00:24,712 --> 00:00:29,039
+Si on active le bouton Utiliser les références relatives, dans l'onglet
+
+8
+00:00:29,079 --> 00:00:33,898
+Développeur, l'enregistreur note plutôt des déplacements à partir de la cellule
+
+9
+00:00:33,938 --> 00:00:38,081
+active, avec Offset, un nombre de lignes puis un nombre de colonnes.
+
+10
+00:00:38,871 --> 00:00:41,903
+La macro agit alors là où se trouve le curseur.
+
+11
+00:00:43,243 --> 00:00:47,096
+En clair, une référence absolue est une adresse précise.
+
+12
+00:00:47,886 --> 00:00:52,096
+Absolu veut dire, va au douze, rue des Lilas, d'où que tu partes.
+
+13
+00:00:52,886 --> 00:00:57,443
+Relatif veut dire, avance d'une porte à partir de l'endroit où tu es.
+
+14
+00:00:58,233 --> 00:01:00,937
+Le résultat dépend alors du point de départ.
+
+15
+00:01:02,277 --> 00:01:03,992
+Voici un premier exemple.
+
+16
+00:01:04,782 --> 00:01:09,416
+Cette macro a été enregistrée en absolu, en partant de la cellule D2.
+
+17
+00:01:10,206 --> 00:01:13,717
+Elle sélectionne D2, puis elle y écrit le mot Vérifié.
+
+18
+00:01:14,507 --> 00:01:19,433
+On veut maintenant marquer le contrat P-404, et on se place en D5.
+
+19
+00:01:20,223 --> 00:01:21,412
+On lance la macro.
+
+20
+00:01:22,202 --> 00:01:26,151
+Elle retourne d'abord en D2, quelle que soit la cellule de départ.
+
+21
+00:01:26,941 --> 00:01:32,312
+Puis elle écrit Vérifié en D2, et le contrat P-404 n'est toujours pas marqué.
+
+22
+00:01:34,352 --> 00:01:36,077
+Voici le deuxième exemple.
+
+23
+00:01:36,867 --> 00:01:40,643
+On enregistre la même action, mais avec les références relatives.
+
+24
+00:01:41,433 --> 00:01:43,508
+Le code n'a plus d'adresse fixe.
+
+25
+00:01:44,298 --> 00:01:50,469
+Il écrit Vérifié dans la cellule active, ici D5, pour le contrat P-404.
+
+26
+00:01:51,259 --> 00:01:57,164
+Puis il descend d'une ligne, avec Offset un, zéro, une ligne plus bas et zéro
+
+27
+00:01:57,204 --> 00:01:57,782
+colonne.
+
+28
+00:01:58,572 --> 00:02:03,848
+On relance la macro, et elle marque D6, le contrat P-405.
+
+29
+00:02:04,638 --> 00:02:07,438
+Le curseur est déjà prêt pour le contrat suivant.
+
+30
+00:02:09,478 --> 00:02:13,244
+Voici le troisième exemple, pour bien compter les déplacements.
+
+31
+00:02:14,034 --> 00:02:19,038
+Dans Offset, le premier nombre compte les lignes, et le second compte les colonnes.
+
+32
+00:02:19,828 --> 00:02:24,450
+Un nombre positif va vers le bas ou vers la droite, et un nombre moins un, moins
+
+33
+00:02:24,490 --> 00:02:27,597
+deux ou moins trois va vers le haut ou vers la gauche.
+
+34
+00:02:28,387 --> 00:02:33,577
+Ici, Offset un, moins trois descend d'une ligne et recule de trois colonnes.
+
+35
+00:02:34,367 --> 00:02:36,260
+On lance la macro depuis D3.
+
+36
+00:02:37,050 --> 00:02:41,969
+La ligne trois devient la ligne quatre, et la colonne D recule jusqu'à la colonne A.
+
+37
+00:02:42,759 --> 00:02:46,621
+Le curseur arrive en A4, au début du contrat suivant.
+
+38
+00:02:48,661 --> 00:02:51,174
+Attention à une erreur fréquente.
+
+39
+00:02:51,964 --> 00:02:55,284
+On veut passer de C2 à D2, une colonne à droite.
+
+40
+00:02:56,074 --> 00:02:58,955
+On croit qu'il suffit d'écrire Offset un, zéro.
+
+41
+00:02:59,745 --> 00:03:05,206
+Mais le premier nombre compte les lignes, et la macro descend d'une ligne, en C3.
+
+42
+00:03:05,996 --> 00:03:11,354
+Pour aller à droite, il faut zéro ligne et une colonne, donc Offset zéro, un.
+
+43
+00:03:13,392 --> 00:03:15,293
+Passons au deuxième exercice.
+
+44
+00:03:16,083 --> 00:03:19,497
+Cette macro a été enregistrée avec les références relatives.
+
+45
+00:03:20,287 --> 00:03:24,849
+On place le curseur en D3, puis on lance la macro trois fois de suite.
+
+46
+00:03:25,639 --> 00:03:30,249
+Quelles cellules contiennent le mot Vérifié, et où se trouve le curseur à la
+
+47
+00:03:30,289 --> 00:03:30,555
+fin ?
+
+48
+00:03:31,495 --> 00:03:33,744
+Mets la vidéo en pause et cherche.
+
+49
+00:03:40,284 --> 00:03:42,281
+Voici maintenant la correction.
+
+50
+00:03:43,071 --> 00:03:49,005
+Au premier lancement, la macro écrit Vérifié en D3, puis elle descend d'une
+
+51
+00:03:49,045 --> 00:03:50,040
+ligne, en D4.
+
+52
+00:03:50,830 --> 00:03:54,499
+Le deuxième lancement marque D4 et descend en D5.
+
+53
+00:03:55,289 --> 00:03:59,045
+Le troisième lancement marque D5 et descend en D6.
+
+54
+00:03:59,835 --> 00:04:05,815
+Le mot Vérifié est donc en D3, D4 et D5, et le curseur finit en D6.
+
+55
+00:04:08,354 --> 00:04:09,549
+Ce qu'il faut retenir.
+
+56
+00:04:10,339 --> 00:04:14,023
+En absolu, la macro revient toujours aux mêmes cellules.
+
+57
+00:04:14,813 --> 00:04:17,782
+En relatif, elle part de la cellule active.
+
+58
+00:04:18,572 --> 00:04:23,623
+Offset compte d'abord les lignes, puis les colonnes, et le bas et la droite sont
+
+59
+00:04:23,663 --> 00:04:24,196
+positifs.
+
+60
+00:04:24,986 --> 00:04:29,258
+On active le bouton Utiliser les références relatives avant d'enregistrer
+
+61
+00:04:29,298 --> 00:04:29,908
+les gestes.
+

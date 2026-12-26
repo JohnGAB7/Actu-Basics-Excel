@@ -1,0 +1,212 @@
+1
+00:00:01,197 --> 00:00:02,831
+La macro est complète.
+
+2
+00:00:03,621 --> 00:00:08,642
+Sixième chapitre, la lancer avec un bouton et ouvrir les macros en toute sécurité.
+
+3
+00:00:10,180 --> 00:00:12,092
+Voici d'abord la définition.
+
+4
+00:00:12,882 --> 00:00:17,552
+Pour lancer une macro d'un clic, on dessine une forme avec Insertion, puis
+
+5
+00:00:17,592 --> 00:00:22,072
+Formes, et on fait un clic droit sur la forme, puis Affecter une macro.
+
+6
+00:00:22,862 --> 00:00:28,465
+À l'ouverture d'un classeur .xlsm, une barre jaune indique que les macros sont
+
+7
+00:00:28,505 --> 00:00:31,865
+désactivées, avec le bouton Activer le contenu.
+
+8
+00:00:32,655 --> 00:00:37,137
+Pour un fichier venu d'Internet, une barre rouge indique que les macros sont
+
+9
+00:00:37,177 --> 00:00:37,672
+bloquées.
+
+10
+00:00:38,462 --> 00:00:43,283
+Enfin, Contrôle et Z n'annule pas une macro, il faut donc enregistrer le
+
+11
+00:00:43,323 --> 00:00:45,174
+classeur avant de la lancer.
+
+12
+00:00:46,514 --> 00:00:50,730
+En clair, le bouton est un interrupteur, qui allume la macro.
+
+13
+00:00:51,520 --> 00:00:56,077
+Mais une macro peut tout faire dans le classeur, et même sur l'ordinateur.
+
+14
+00:00:56,867 --> 00:01:00,997
+Activer la macro d'un inconnu, c'est comme lui donner les clés de la maison.
+
+15
+00:01:02,337 --> 00:01:04,052
+Voici un premier exemple.
+
+16
+00:01:04,842 --> 00:01:10,114
+À côté du tableau, on dessine un rectangle avec Insertion, puis Formes.
+
+17
+00:01:10,904 --> 00:01:14,143
+On écrit le texte Calculer les commissions dans la forme.
+
+18
+00:01:14,933 --> 00:01:19,819
+Puis on fait un clic droit sur la forme, on choisit Affecter une macro, et on
+
+19
+00:01:19,859 --> 00:01:21,994
+sélectionne la macro Commissions3.
+
+20
+00:01:22,784 --> 00:01:26,633
+Désormais, un clic sur le bouton calcule toutes les commissions.
+
+21
+00:01:28,673 --> 00:01:30,398
+Voici le deuxième exemple.
+
+22
+00:01:31,188 --> 00:01:34,685
+Cette macro efface le contenu des cellules D2 à D7.
+
+23
+00:01:35,475 --> 00:01:38,086
+On la lance, et les commissions disparaissent.
+
+24
+00:01:38,876 --> 00:01:43,886
+On appuie sur Contrôle et Z, mais rien ne revient, car Excel n'annule pas une macro.
+
+25
+00:01:44,676 --> 00:01:46,041
+La règle est simple.
+
+26
+00:01:46,831 --> 00:01:51,758
+On enregistre le classeur avant de lancer une macro, ou on la teste sur une copie.
+
+27
+00:01:53,798 --> 00:01:55,600
+Voici le troisième exemple.
+
+28
+00:01:56,390 --> 00:01:59,450
+Trois classeurs avec macros s'ouvrent avec la barre jaune.
+
+29
+00:02:00,240 --> 00:02:04,443
+Le premier vient du réseau du service actuariat, de collègues connus.
+
+30
+00:02:05,233 --> 00:02:06,770
+On peut activer le contenu.
+
+31
+00:02:07,560 --> 00:02:11,509
+Le deuxième arrive par e-mail d'un inconnu, avec un nom pressant.
+
+32
+00:02:12,299 --> 00:02:13,495
+On ne l'active jamais.
+
+33
+00:02:14,285 --> 00:02:19,301
+Le troisième est ton propre rapport, sur ton ordinateur, et on peut l'activer.
+
+34
+00:02:21,341 --> 00:02:23,519
+Attention à une erreur grave.
+
+35
+00:02:24,309 --> 00:02:29,536
+Un e-mail inconnu contient une facture urgente au format .xlsm, et le fichier
+
+36
+00:02:29,576 --> 00:02:32,956
+demande d'activer le contenu pour voir la facture.
+
+37
+00:02:33,746 --> 00:02:38,316
+Si on active le contenu, la macro peut faire n'importe quoi sur l'ordinateur.
+
+38
+00:02:39,106 --> 00:02:42,168
+On ferme le fichier sans l'activer, et on le signale.
+
+39
+00:02:44,205 --> 00:02:46,275
+Voici le sixième exercice.
+
+40
+00:02:47,065 --> 00:02:51,096
+Pour chacune de ces quatre situations, quelle est la bonne pratique ?
+
+41
+00:02:52,036 --> 00:02:54,285
+Mets la vidéo en pause et cherche.
+
+42
+00:03:00,825 --> 00:03:02,822
+Voici maintenant la correction.
+
+43
+00:03:03,612 --> 00:03:08,238
+Avant de lancer la macro Effacer, on enregistre le classeur, car elle ne
+
+44
+00:03:08,278 --> 00:03:09,080
+s'annule pas.
+
+45
+00:03:09,870 --> 00:03:15,066
+Le classeur du service vient d'une source de confiance, on peut activer le contenu.
+
+46
+00:03:15,856 --> 00:03:19,170
+La pièce jointe inconnue ne doit jamais être activée.
+
+47
+00:03:19,960 --> 00:03:25,024
+Et pour lancer une macro d'un clic, on dessine une forme, puis on lui affecte la
+
+48
+00:03:25,064 --> 00:03:25,407
+macro.
+
+49
+00:03:27,948 --> 00:03:29,143
+Ce qu'il faut retenir.
+
+50
+00:03:29,933 --> 00:03:34,853
+Pour un bouton, on dessine une forme, puis clic droit et Affecter une macro.
+
+51
+00:03:35,643 --> 00:03:38,962
+On active le contenu seulement pour une source de confiance.
+
+52
+00:03:39,752 --> 00:03:44,132
+Une barre rouge signale des macros bloquées dans un fichier venu d'Internet.
+
+53
+00:03:44,922 --> 00:03:47,722
+Et on pense à enregistrer avant de lancer une macro.
+

@@ -1,0 +1,244 @@
+1
+00:00:01,195 --> 00:00:02,306
+Tu sais lire le code.
+
+2
+00:00:03,096 --> 00:00:08,910
+Quatrième chapitre, le modifier toi-même, avec Range, Cells et les variables.
+
+3
+00:00:10,450 --> 00:00:12,362
+Voici d'abord la définition.
+
+4
+00:00:13,152 --> 00:00:17,974
+Range, suivi d'une adresse entre guillemets, désigne une cellule par son
+
+5
+00:00:18,014 --> 00:00:19,595
+adresse, par exemple C2.
+
+6
+00:00:20,385 --> 00:00:24,503
+Cells désigne la même cellule par son numéro de ligne, puis son numéro de
+
+7
+00:00:24,543 --> 00:00:24,959
+colonne.
+
+8
+00:00:25,749 --> 00:00:30,230
+Cells deux, trois, c'est la ligne deux et la colonne trois, donc C2.
+
+9
+00:00:31,020 --> 00:00:34,954
+La propriété Value lit ou écrit le contenu d'une cellule.
+
+10
+00:00:35,744 --> 00:00:40,495
+Une variable garde une valeur pendant la macro, et on la déclare avec Dim.
+
+11
+00:00:41,285 --> 00:00:44,524
+Enfin, MsgBox affiche un message à l'écran.
+
+12
+00:00:45,864 --> 00:00:50,552
+En clair, Cells fonctionne avec des coordonnées, comme la case d'un plateau de
+
+13
+00:00:50,592 --> 00:00:50,794
+jeu.
+
+14
+00:00:51,584 --> 00:00:54,203
+On donne d'abord la ligne, puis la colonne.
+
+15
+00:00:54,993 --> 00:00:59,809
+Et une variable, c'est une boîte avec une étiquette, dans laquelle la macro range un
+
+16
+00:00:59,849 --> 00:01:01,775
+nombre pour s'en servir plus tard.
+
+17
+00:01:03,115 --> 00:01:04,830
+Voici un premier exemple.
+
+18
+00:01:05,620 --> 00:01:09,925
+On veut la commission du contrat P-401, dix pour cent de sa prime.
+
+19
+00:01:10,715 --> 00:01:15,823
+Cells deux, quatre, c'est la ligne deux et la colonne quatre, donc la cellule D2.
+
+20
+00:01:16,613 --> 00:01:20,125
+Cells deux, trois, c'est la cellule C2, la prime.
+
+21
+00:01:20,915 --> 00:01:22,104
+On lance la macro.
+
+22
+00:01:22,894 --> 00:01:27,555
+D2 reçoit mille deux cents fois zéro virgule un, soit cent vingt euros.
+
+23
+00:01:28,345 --> 00:01:32,470
+Attention, dans le code, zéro virgule un s'écrit avec un point.
+
+24
+00:01:34,510 --> 00:01:36,235
+Voici le deuxième exemple.
+
+25
+00:01:37,025 --> 00:01:42,481
+On veut le total des primes du Nord, les contrats P-401 et P-404.
+
+26
+00:01:43,271 --> 00:01:48,111
+On déclare d'abord une variable total, de type Double, un nombre décimal.
+
+27
+00:01:48,901 --> 00:01:54,004
+Puis la variable reçoit la valeur de C2 plus celle de C5, donc mille deux cents
+
+28
+00:01:54,044 --> 00:01:57,194
+plus mille six cents, soit deux mille huit cents.
+
+29
+00:01:57,984 --> 00:02:03,613
+Enfin, MsgBox affiche le message Primes du Nord, suivi du total, collé par
+
+30
+00:02:03,653 --> 00:02:04,686
+l'esperluette.
+
+31
+00:02:05,476 --> 00:02:07,350
+Rien n'a été écrit dans la feuille.
+
+32
+00:02:09,390 --> 00:02:11,192
+Voici le troisième exemple.
+
+33
+00:02:11,982 --> 00:02:16,871
+Dans le code, WorksheetFunction donne accès aux fonctions d'Excel, comme la
+
+34
+00:02:16,911 --> 00:02:17,265
+somme.
+
+35
+00:02:18,055 --> 00:02:23,513
+La variable total reçoit la somme des primes de C2 à C6, soit sept mille euros.
+
+36
+00:02:24,303 --> 00:02:29,750
+La macro écrit ce total en C7, puis elle ajoute l'étiquette Total en A7.
+
+37
+00:02:30,540 --> 00:02:35,556
+Attention, C7 contient maintenant la valeur sept mille, et non une formule.
+
+38
+00:02:36,346 --> 00:02:39,324
+Si une prime change, il faudra relancer la macro.
+
+39
+00:02:41,364 --> 00:02:43,877
+Attention à une erreur fréquente.
+
+40
+00:02:44,667 --> 00:02:50,573
+Pour la prime de P-401, on a inversé les nombres, et on a écrit Cells trois, deux.
+
+41
+00:02:51,363 --> 00:02:56,908
+Mais c'est la ligne trois et la colonne deux, donc la cellule B3, qui contient le
+
+42
+00:02:56,948 --> 00:02:57,597
+texte Sud.
+
+43
+00:02:58,387 --> 00:03:03,931
+Un texte ne se multiplie pas, et Excel affiche une erreur d'incompatibilité de
+
+44
+00:03:03,971 --> 00:03:04,289
+type.
+
+45
+00:03:05,079 --> 00:03:10,185
+Il faut toujours donner la ligne d'abord, puis la colonne, donc Cells deux, trois.
+
+46
+00:03:12,223 --> 00:03:14,374
+Voici le quatrième exercice.
+
+47
+00:03:15,164 --> 00:03:19,270
+Quelles cellules désignent Cells trois, trois et Cells six, trois ?
+
+48
+00:03:20,210 --> 00:03:24,154
+Que contiendra la cellule C8, et quel message s'affichera ?
+
+49
+00:03:25,094 --> 00:03:27,343
+Mets la vidéo en pause et cherche.
+
+50
+00:03:33,883 --> 00:03:35,880
+Voici maintenant la correction.
+
+51
+00:03:36,670 --> 00:03:41,691
+Cells trois, trois, c'est la ligne trois et la colonne trois, donc la cellule C3,
+
+52
+00:03:41,731 --> 00:03:43,191
+deux mille quatre cents.
+
+53
+00:03:43,981 --> 00:03:47,756
+Cells six, trois, c'est la cellule C6, mille.
+
+54
+00:03:48,546 --> 00:03:53,103
+Le total vaut donc trois mille quatre cents, et la macro l'écrit en C8.
+
+55
+00:03:53,893 --> 00:03:58,648
+Enfin, le message affiche Primes du Sud, suivi de trois mille quatre cents.
+
+56
+00:04:01,195 --> 00:04:02,390
+Ce qu'il faut retenir.
+
+57
+00:04:03,180 --> 00:04:08,147
+Range avec une adresse, ou Cells avec la ligne puis la colonne, désignent la même
+
+58
+00:04:08,187 --> 00:04:08,641
+cellule.
+
+59
+00:04:09,431 --> 00:04:14,097
+Value lit et écrit le contenu, et les décimales s'écrivent avec un point.
+
+60
+00:04:14,887 --> 00:04:19,624
+On déclare une variable avec Dim, et l'esperluette colle du texte et un nombre.
+
+61
+00:04:20,414 --> 00:04:25,599
+Enfin, une macro écrit des valeurs, qu'il faut relancer si les données changent.
+

@@ -1,0 +1,224 @@
+1
+00:00:01,202 --> 00:00:02,445
+You can record a macro.
+
+2
+00:00:03,235 --> 00:00:07,665
+Second chapter, relative references, so that the macro starts from the active
+
+3
+00:00:07,705 --> 00:00:07,955
+cell.
+
+4
+00:00:09,490 --> 00:00:11,053
+First, here is the definition.
+
+5
+00:00:11,843 --> 00:00:16,321
+By default, the recorder writes down fixed addresses, for example cell D2.
+
+6
+00:00:17,111 --> 00:00:19,455
+The macro then always acts on the same cells.
+
+7
+00:00:20,245 --> 00:00:24,734
+If you turn on the Use Relative References button, on the Developer tab, the recorder
+
+8
+00:00:24,774 --> 00:00:28,837
+writes down moves from the active cell instead, with Offset, a number of rows
+
+9
+00:00:28,877 --> 00:00:30,169
+then a number of columns.
+
+10
+00:00:30,959 --> 00:00:32,832
+The macro then acts where the cursor is.
+
+11
+00:00:34,172 --> 00:00:37,890
+In plain words, an absolute reference is a precise address.
+
+12
+00:00:38,680 --> 00:00:42,588
+Absolute means, go to twelve Lilac Street, wherever you start from.
+
+13
+00:00:43,378 --> 00:00:46,023
+Relative means, move one door from where you are.
+
+14
+00:00:46,813 --> 00:00:48,695
+The result then depends on the starting point.
+
+15
+00:00:50,035 --> 00:00:51,239
+Here is a first example.
+
+16
+00:00:52,029 --> 00:00:55,535
+This macro was recorded as absolute, starting from cell D2.
+
+17
+00:00:56,325 --> 00:00:59,090
+It selects D2, then it writes the word Checked there.
+
+18
+00:00:59,880 --> 00:01:03,319
+Now we want to mark policy P-404, and we move to D5.
+
+19
+00:01:04,109 --> 00:01:04,905
+We run the macro.
+
+20
+00:01:05,695 --> 00:01:08,536
+It first goes back to D2, whatever the starting cell.
+
+21
+00:01:09,326 --> 00:01:13,313
+Then it writes Checked in D2, and policy P-404 is still not marked.
+
+22
+00:01:15,353 --> 00:01:16,438
+Here is the second example.
+
+23
+00:01:17,228 --> 00:01:19,880
+We record the same action, but with relative references.
+
+24
+00:01:20,670 --> 00:01:22,548
+The code no longer has a fixed address.
+
+25
+00:01:23,338 --> 00:01:28,220
+It writes Checked in the active cell, here D5, for policy P-404.
+
+26
+00:01:29,010 --> 00:01:33,997
+Then it goes down one row, with Offset one, zero, one row down and zero columns.
+
+27
+00:01:34,787 --> 00:01:39,030
+We run the macro again, and it marks D6, policy P-405.
+
+28
+00:01:39,820 --> 00:01:42,124
+The cursor is already in place for the next policy.
+
+29
+00:01:44,164 --> 00:01:46,973
+Here is the third example, to count the moves correctly.
+
+30
+00:01:47,763 --> 00:01:52,162
+In Offset, the first number counts the rows, and the second counts the columns.
+
+31
+00:01:52,952 --> 00:01:56,830
+A positive number goes down or to the right, and a number such as minus one,
+
+32
+00:01:56,870 --> 00:01:59,304
+minus two or minus three goes up or to the left.
+
+33
+00:02:00,094 --> 00:02:04,327
+Here, Offset one, minus three goes down one row and back three columns.
+
+34
+00:02:05,117 --> 00:02:06,547
+We run the macro from D3.
+
+35
+00:02:07,337 --> 00:02:10,988
+Row three becomes row four, and column D moves back to column A.
+
+36
+00:02:11,778 --> 00:02:14,822
+The cursor lands in A4, at the start of the next policy.
+
+37
+00:02:16,862 --> 00:02:18,275
+Watch out for a common mistake.
+
+38
+00:02:19,065 --> 00:02:22,260
+We want to go from C2 to D2, one column to the right.
+
+39
+00:02:23,050 --> 00:02:25,430
+We think that writing Offset one, zero is enough.
+
+40
+00:02:26,220 --> 00:02:30,588
+But the first number counts the rows, and the macro goes down one row, to C3.
+
+41
+00:02:31,378 --> 00:02:36,113
+To go right, you need zero rows and one column, so Offset zero, one.
+
+42
+00:02:38,145 --> 00:02:39,489
+On to the second exercise.
+
+43
+00:02:40,279 --> 00:02:42,792
+This macro was recorded with relative references.
+
+44
+00:02:43,582 --> 00:02:46,903
+You place the cursor in D3, then you run the macro three times in a row.
+
+45
+00:02:47,693 --> 00:02:50,943
+Which cells hold the word Checked, and where is the cursor at the end?
+
+46
+00:02:51,883 --> 00:02:53,432
+Pause the video and work it out.
+
+47
+00:02:59,972 --> 00:03:00,978
+Here is the solution.
+
+48
+00:03:01,768 --> 00:03:06,761
+On the first run, the macro writes Checked in D3, then it goes down one row, to D4.
+
+49
+00:03:07,551 --> 00:03:10,413
+The second run marks D4 and goes down to D5.
+
+50
+00:03:11,203 --> 00:03:14,145
+The third run marks D5 and goes down to D6.
+
+51
+00:03:14,935 --> 00:03:20,114
+So the word Checked is in D3, D4 and D5, and the cursor ends in D6.
+
+52
+00:03:22,653 --> 00:03:23,669
+Here is what to remember.
+
+53
+00:03:24,459 --> 00:03:28,159
+As absolute, the macro always goes back to the same cells.
+
+54
+00:03:28,949 --> 00:03:31,572
+As relative, it starts from the active cell.
+
+55
+00:03:32,362 --> 00:03:36,143
+Offset counts the rows first, then the columns, and down and right are positive.
+
+56
+00:03:36,933 --> 00:03:40,512
+You turn on the Use Relative References button before recording the actions.
+

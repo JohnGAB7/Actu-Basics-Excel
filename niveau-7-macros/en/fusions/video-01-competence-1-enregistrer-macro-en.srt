@@ -1,0 +1,264 @@
+1
+00:00:01,200 --> 00:00:03,880
+Let's begin with the first chapter, recording a macro.
+
+2
+00:00:04,670 --> 00:00:07,652
+Excel remembers your actions and replays them in one click.
+
+3
+00:00:09,190 --> 00:00:10,753
+First, here is the definition.
+
+4
+00:00:11,543 --> 00:00:15,972
+A macro is a recorded sequence of actions that Excel can replay in a single click.
+
+5
+00:00:16,762 --> 00:00:20,476
+You record it from the Developer tab, with the Record Macro button, then Stop
+
+6
+00:00:20,516 --> 00:00:20,964
+Recording.
+
+7
+00:00:21,754 --> 00:00:26,515
+Meanwhile, Excel writes every action as code, in the Visual Basic for Applications
+
+8
+00:00:26,555 --> 00:00:27,042
+language.
+
+9
+00:00:27,832 --> 00:00:32,311
+To run the macro again, you go to View, then Macros, or you use its shortcut.
+
+10
+00:00:33,101 --> 00:00:36,668
+And to keep it, the workbook must be saved as a macro-enabled workbook.
+
+11
+00:00:38,008 --> 00:00:41,075
+In plain words, the macro recorder is a tape recorder.
+
+12
+00:00:41,865 --> 00:00:45,407
+You press record, you do the actions only once, then you press stop.
+
+13
+00:00:46,197 --> 00:00:50,803
+After that, every playback repeats exactly the same actions, with nothing forgotten
+
+14
+00:00:50,843 --> 00:00:51,699
+and no mistakes.
+
+15
+00:00:53,039 --> 00:00:54,243
+Here is a first example.
+
+16
+00:00:55,033 --> 00:00:56,778
+The Developer tab is hidden at first.
+
+17
+00:00:57,568 --> 00:01:01,943
+You show it in File, Options, Customize Ribbon, by ticking the Developer box.
+
+18
+00:01:02,733 --> 00:01:05,195
+The new tab appears, with the Record Macro button.
+
+19
+00:01:05,985 --> 00:01:08,581
+You click it, and a box asks you to name the macro.
+
+20
+00:01:09,371 --> 00:01:13,891
+You type FormatHeaders, as one word, you choose the shortcut Control, Shift and M,
+
+21
+00:01:13,931 --> 00:01:15,448
+then you keep This Workbook.
+
+22
+00:01:16,238 --> 00:01:17,996
+Next, you do the actions only once.
+
+23
+00:01:18,786 --> 00:01:22,118
+You select the headers, you make them bold, then you autofit the width of the
+
+24
+00:01:22,158 --> 00:01:22,468
+columns.
+
+25
+00:01:23,258 --> 00:01:24,818
+Finally, you stop recording.
+
+26
+00:01:26,858 --> 00:01:28,246
+Now let's see what Excel wrote.
+
+27
+00:01:29,036 --> 00:01:33,573
+On the Developer tab, the Visual Basic button opens the editor, and the code sits
+
+28
+00:01:33,613 --> 00:01:34,251
+in a module.
+
+29
+00:01:35,041 --> 00:01:39,049
+The macro starts with the word Sub, followed by its name, and ends with End
+
+30
+00:01:39,089 --> 00:01:39,265
+Sub.
+
+31
+00:01:40,055 --> 00:01:44,410
+The lines that start with an apostrophe are comments, which the recorder adds and
+
+32
+00:01:44,450 --> 00:01:45,170
+Excel ignores.
+
+33
+00:01:45,960 --> 00:01:50,220
+Then the macro selects cells A1 to C1, and it makes the selection bold.
+
+34
+00:01:51,010 --> 00:01:53,554
+The next line autofits the width of the columns.
+
+35
+00:01:54,344 --> 00:01:57,114
+The whole code is a recipe, one line per action.
+
+36
+00:01:59,154 --> 00:02:00,522
+Here is the third example.
+
+37
+00:02:01,312 --> 00:02:05,615
+The next month, the February sheet arrives, with its three new policies and
+
+38
+00:02:05,655 --> 00:02:06,426
+plain headers.
+
+39
+00:02:07,216 --> 00:02:09,735
+You press the shortcut Control, Shift and M.
+
+40
+00:02:10,525 --> 00:02:12,787
+The macro selects the headers, and it makes them bold.
+
+41
+00:02:13,577 --> 00:02:14,917
+Then it autofits the columns.
+
+42
+00:02:15,707 --> 00:02:19,573
+The job that took several clicks now takes a few seconds, always done the same way.
+
+43
+00:02:21,613 --> 00:02:23,279
+Watch out for a very common mistake.
+
+44
+00:02:24,069 --> 00:02:28,070
+The workbook is finished, and you save it as usual, in the ordinary Excel workbook
+
+45
+00:02:28,110 --> 00:02:28,415
+format.
+
+46
+00:02:29,205 --> 00:02:33,643
+Excel warns that the Visual Basic project cannot be saved in a macro-free workbook.
+
+47
+00:02:34,433 --> 00:02:37,097
+If you click Yes without reading, the macro is lost.
+
+48
+00:02:37,887 --> 00:02:44,107
+To keep it, you choose the type Excel Macro-Enabled Workbook, whose extension is
+
+49
+00:02:44,147 --> 00:02:44,576
+.xlsm.
+
+50
+00:02:46,617 --> 00:02:48,155
+Let's start with the first exercise.
+
+51
+00:02:48,945 --> 00:02:51,119
+Here are four proposed names for a macro.
+
+52
+00:02:51,909 --> 00:02:53,581
+Which ones are valid, and why?
+
+53
+00:02:54,521 --> 00:02:57,461
+And in which format must you save the workbook to keep the macro?
+
+54
+00:02:58,401 --> 00:02:59,950
+Pause the video and work it out.
+
+55
+00:03:06,490 --> 00:03:07,496
+Here is the solution.
+
+56
+00:03:08,286 --> 00:03:12,410
+Format headers is not valid, because a macro name cannot contain a space.
+
+57
+00:03:13,200 --> 00:03:16,031
+FormatHeaders is valid, as one word.
+
+58
+00:03:16,821 --> 00:03:20,271
+One Total is not valid, because a name cannot start with a digit.
+
+59
+00:03:21,061 --> 00:03:24,606
+Total, underscore, Month is valid, the underscore is allowed.
+
+60
+00:03:25,396 --> 00:03:28,525
+Finally, you save the workbook in the .xlsm format.
+
+61
+00:03:31,066 --> 00:03:32,082
+Here is what to remember.
+
+62
+00:03:32,872 --> 00:03:37,117
+You show the Developer tab, you click Record Macro, you do the actions, then you
+
+63
+00:03:37,157 --> 00:03:37,706
+click Stop.
+
+64
+00:03:38,496 --> 00:03:40,459
+You give a one-word name that starts with a letter.
+
+65
+00:03:41,249 --> 00:03:45,055
+The code sits in a module of the Visual Basic Editor.
+
+66
+00:03:45,845 --> 00:03:48,871
+And you always save the workbook as .xlsm.
+
