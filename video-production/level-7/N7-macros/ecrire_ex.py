@@ -252,10 +252,10 @@ seq += [
   "Si cette vidéo t'a aidé, clique sur j'aime, partage-la et abonne-toi. Et dis-moi en commentaire combien "
   "d'exercices tu as réussis sur six, et quelle tâche répétitive tu vas automatiser avec une macro !",
   image="john-prof-joie", detail="Réponds en commentaire · clique sur j'aime · partage la vidéo · abonne-toi"),
- carton("ex-92-suite", "LA SUITE", "Niveau 8 : Excel en entreprise", None,
-  "La suite, ce sera le Niveau 8, Excel en entreprise. Tu y construiras des tableaux de bord et des cas d'assurance "
-  "complets, avec tout ce que tu as appris.", image="john-prof-cahier",
-  detail="Tableaux de bord, cas d'assurance, contrôles. Bientôt sur la chaîne."),
+ carton("ex-92-suite", "LA SUITE", "Niveau 8 : les formules modernes", None,
+  "La suite, ce sera le Niveau 8, les formules modernes. Tu y écriras des formules plus courtes et plus sûres, qui "
+  "choisissent, nomment leurs étapes et renvoient des tableaux entiers.", image="john-prof-cahier",
+  detail="Conditions multiples, erreurs maîtrisées, LET, LAMBDA. Bientôt sur la chaîne."),
  carton("ex-93-merci", "MERCI", "Bravo, tu as terminé le Niveau 7 !", None,
   "Merci d'avoir suivi tout le Niveau 7. Bravo pour ton travail, et à très bientôt sur Actu-Basics !",
   image="john-prof-pouce", detail="Parcours Excel · Actu-Basics"),

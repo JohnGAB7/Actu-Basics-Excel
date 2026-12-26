@@ -875,13 +875,13 @@ sequences:
 - id: ex-92-suite
   type: carton
   surtitre: LA SUITE
-  texte: 'Niveau 8 : Excel en entreprise'
-  voix: La suite, ce sera le Niveau 8, Excel en entreprise. Tu y construiras des tableaux de bord et des cas d'assurance complets,
-    avec tout ce que tu as appris.
+  texte: 'Niveau 8 : les formules modernes'
+  voix: La suite, ce sera le Niveau 8, les formules modernes. Tu y écriras des formules plus courtes et plus sûres, qui choisissent,
+    nomment leurs étapes et renvoient des tableaux entiers.
   apres: 0.8
   bruitages: true
   zoom_continu: true
-  detail: Tableaux de bord, cas d'assurance, contrôles. Bientôt sur la chaîne.
+  detail: Conditions multiples, erreurs maîtrisées, LET, LAMBDA. Bientôt sur la chaîne.
   perso:
     image: john-prof-cahier
 - id: ex-93-merci

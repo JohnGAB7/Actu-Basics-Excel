@@ -83,8 +83,8 @@ VOIX = {
   "If this video helped you, like it, share it and subscribe. And tell me in the comments how many exercises out of "
   "six you got right, and which repetitive task you will automate with a macro!", {}),
  "ex-92-suite": (
-  "Coming next is Level 8, Excel at work. You will build dashboards and complete insurance cases, with everything "
-  "you have learned.", {}),
+  "Coming next is Level 8, modern formulas. You will write shorter and safer formulas, which choose, name their "
+  "steps and return whole tables.", {}),
  "ex-93-merci": (
   "Thank you for following all of Level 7. Well done for your work, and see you very soon on Actu-Basics!", {}),
  "ex-99-fin": ("", {}),
