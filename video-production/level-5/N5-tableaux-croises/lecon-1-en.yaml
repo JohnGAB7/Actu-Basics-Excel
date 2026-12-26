@@ -172,6 +172,62 @@ sequences:
     poses:
     - image: john-prof-pouce
       a: mot:check
+# Real take in Excel (JG's PC, same framing as the French take approved by JG on 25/12/2026): these six sequences carry the voice;
+# their picture is replaced by prises/prise-tcd-en.mp4 (incruster_prises.py, from prises/prises.yaml).
+- id: l1-excel-1
+  type: carton
+  surtitre: IN THE REAL EXCEL
+  texte: Real take
+  voix: Now let's see the same steps in the real Excel. You click a cell of the Policies table.
+  apres: 0.3
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l1-excel-2
+  type: carton
+  surtitre: IN THE REAL EXCEL
+  texte: Real take
+  voix: On the Insert tab, you click the PivotTable button.
+  apres: 0.3
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l1-excel-3
+  type: carton
+  surtitre: IN THE REAL EXCEL
+  texte: Real take
+  voix: Excel already suggests the Policies table as the source. You keep New Worksheet, then you click OK.
+  apres: 0.3
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l1-excel-4
+  type: carton
+  surtitre: IN THE REAL EXCEL
+  texte: Real take
+  voix: A new sheet opens, with the field list on the right.
+  apres: 0.3
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l1-excel-5
+  type: carton
+  surtitre: IN THE REAL EXCEL
+  texte: Real take
+  voix: You drag Region into the Rows area, then Premium into the Values area.
+  apres: 0.3
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l1-excel-6
+  type: carton
+  surtitre: IN THE REAL EXCEL
+  texte: Real take
+  voix: Excel shows the sum of the premiums for each region. The Grand Total is ten thousand nine hundred euros, exactly as in the diagram.
+  apres: 2.0
+  fondu: 0
+  perso:
+    image: john-prof-montre
 - id: l1-exemple-2
   type: schema
   colonnes: 4

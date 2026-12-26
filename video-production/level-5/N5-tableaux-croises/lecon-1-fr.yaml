@@ -157,7 +157,7 @@ sequences:
     - image: john-prof-pouce
       a: "mot:contrôle"
 # Prise réelle dans Excel (PC de JG, validée par JG le 25/12/2026, version brute sans zoom) : ces six séquences portent la voix ;
-# leur image est remplacée par prises/prise-tcd-fr.mp4 (incruster_prises.py, d'après prises/prises.yaml). Français seulement.
+# leur image est remplacée par prises/prise-tcd-fr.mp4 (incruster_prises.py, d'après prises/prises.yaml). Version anglaise dans lecon-1-en.yaml.
 - id: l1-excel-1
   type: carton
   surtitre: DANS LE VRAI EXCEL

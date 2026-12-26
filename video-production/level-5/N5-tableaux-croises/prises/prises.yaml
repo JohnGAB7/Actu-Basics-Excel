@@ -1,4 +1,4 @@
-# Prises réelles d'Excel incrustées dans les leçons rendues (français seulement pour l'instant).
+# Prises réelles d'Excel incrustées dans les leçons rendues (français et anglais).
 # Pour chaque séquence de voix, l'intervalle de la prise (en secondes) qui lui correspond. La prise est accélérée si
 # la voix est plus courte (pauses sans geste), et sa dernière image est tenue si la voix est plus longue.
 # Source : prise brute en plein écran, sans zoom ni légende (choix de JG, 25/12/2026).
@@ -13,3 +13,14 @@ lecon-1:
     l1-excel-5: [35.0, 44.0]
     l1-excel-6: [44.0, 64.2]
 # Légendes d'étapes ajoutées par legender_prise.py, dans une zone vide de la grille (JG, 25/12/2026).
+lecon-1-en:
+  langue: en
+  partie: lecon-1
+  prise: prise-tcd-en.mp4
+  plans:
+    l1-excel-1: [0.0, 6.5]
+    l1-excel-2: [6.5, 12.0]
+    l1-excel-3: [12.0, 26.0]
+    l1-excel-4: [26.0, 32.0]
+    l1-excel-5: [32.0, 43.0]
+    l1-excel-6: [43.0, 61.6]

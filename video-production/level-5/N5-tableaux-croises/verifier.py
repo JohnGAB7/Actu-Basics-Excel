@@ -209,7 +209,7 @@ def mots(p: str) -> int:
     return len(re.findall(r"[\wÀ-ÿ€%$.'’-]+", p))
 
 
-PRISES_EN = set()   # parties dont la prise anglaise est filmée
+PRISES_EN = {"lecon-1"}   # parties dont la prise anglaise est filmée
 tl = {}
 for nom in FICHIERS:
     for lg in ("fr", "en"):
@@ -241,7 +241,7 @@ for nom in FICHIERS:
                     ok(toks.count(m.group(1).lower()) >= int(m.group(2) or 1), f"{f.name} {s['id']} : {r} trop loin")
     if (nom, "fr") in tl and (nom, "en") in tl:
         # séquences des prises réelles d'Excel (prises/prises.yaml) : seulement dans la langue déjà filmée
-        a = [s for s in tl[(nom, "fr")]["sequences"] if not s["id"].startswith("l1-excel-") or (nom, "en") in PRISES_EN]
+        a = [s for s in tl[(nom, "fr")]["sequences"] if not s["id"].startswith("l1-excel-") or nom in PRISES_EN]
         b = tl[(nom, "en")]["sequences"]
         ok([s["id"] for s in a] == [s["id"] for s in b], f"{nom} : séquences FR/EN différentes")
         for x, y in zip(a, b):
