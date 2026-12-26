@@ -1,0 +1,348 @@
+# Excel Niveau 7 — leçon 5 : boucles et conditions (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; l'éditeur Visual Basic est dessiné par le moteur (type « code »), pas une capture d'Excel.
+langue: fr
+nom_fichier: actu-basics-n7-lecon-5-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+  annuler: Annuler
+sequences:
+- id: l5-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: For … Next répète, If … Then … Else choisit
+  points:
+  - texte: 'For i = 2 To 6 … Next i : i prend 2, 3, 4, 5 et 6'
+    a: mot:prend
+  - texte: 'If condition Then … Else … End If : deux chemins'
+    a: mot:condition
+  - texte: 'Cells(i, 3) : la cellule change à chaque tour'
+    a: mot:tour
+  - texte: 'Cells(Rows.Count, 1).End(xlUp).Row : la dernière ligne remplie'
+    a: mot:dernière
+  voix: Voici d'abord la définition. Une boucle For répète des instructions. Avec For i égal deux jusqu'à six, puis Next i,
+    la variable i prend les valeurs deux, trois, quatre, cinq et six. Une condition If choisit entre deux chemins. Si la condition
+    est vraie, Excel exécute la partie Then, sinon la partie Else, jusqu'à End If. Dans une boucle, Cells i, trois désigne
+    une cellule différente à chaque tour. Et une ligne de code permet de trouver la dernière ligne remplie, pour que la boucle
+    s'adapte au nombre de contrats.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l5-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Un tampon sur chaque fiche de la pile
+  points:
+  - texte: La boucle prend les fiches une à une, de haut en bas
+    a: mot:fiches
+  - texte: La condition choisit le tampon selon la fiche
+    a: mot:choisit
+  voix: En clair, la boucle prend les fiches de la pile une à une, de haut en bas, et elle fait le même geste sur chacune.
+    La condition regarde chaque fiche et choisit le bon tampon.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l5-exemple-1
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub Commissions()
+  - '    Dim i As Long'
+  - '    For i = 2 To 6'
+  - '        Cells(i, 4).Value = Cells(i, 3).Value * 0.1'
+  - '    Next i'
+  - End Sub
+  feuille: &id001
+    colonnes: 4
+    lignes: 7
+    nom: Feuille Contrats
+    largeur: 600
+  etats:
+  - visibles: 6
+    valeurs: &id002
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      D1: Commission
+      A2: P-401
+      B2: Nord
+      C2: 1 200
+      A3: P-402
+      B3: Sud
+      C3: 2 400
+      A4: P-403
+      B4: Est
+      C4: '800'
+      A5: P-404
+      B5: Nord
+      C5: 1 600
+      A6: P-405
+      B6: Sud
+      C6: 1 000
+    gras: &id003
+    - A1
+    - B1
+    - C1
+    - D1
+    cellule: null
+  - a: mot:deux
+    actif: 4
+    cellule: D2
+    valeurs:
+      D2: '120'
+    calcul: 'i = 2 : D2 = 1 200 × 0,1 = 120'
+  - a: mot:trois
+    actif: 4
+    cellule: D3
+    valeurs:
+      D3: '240'
+    calcul: 'i = 3 : D3 = 2 400 × 0,1 = 240'
+  - a: mot:quatre#2
+    actif: 4
+    cellule: D4
+    valeurs:
+      D4: '80'
+      D5: '160'
+      D6: '100'
+    calcul: 'i = 4, 5, 6 : 80, 160 et 100'
+  - a: mot:sept
+    actif: 6
+    cellule: null
+    resultat: Cinq commissions, 700 € en tout
+  voix: Voici un premier exemple. On calcule la commission de dix pour cent de chaque contrat. Au premier tour, i vaut deux.
+    La ligne quatre du code écrit en D2 mille deux cents fois zéro virgule un, soit cent vingt. Au deuxième tour, i vaut trois,
+    et D3 reçoit deux cent quarante. Puis i vaut quatre, cinq et six, pour quatre-vingts, cent soixante et cent. Après le
+    dernier tour, la boucle s'arrête. Les cinq commissions font sept cents euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Une boucle sur les contrats
+    couleur: turquoise
+- id: l5-exemple-2
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub Commissions2()
+  - '    Dim i As Long'
+  - '    For i = 2 To 6'
+  - '        If Cells(i, 3).Value >= 1500 Then'
+  - '            Cells(i, 4).Value = Cells(i, 3).Value * 0.12'
+  - '        Else'
+  - '            Cells(i, 4).Value = Cells(i, 3).Value * 0.1'
+  - '        End If'
+  - '    Next i'
+  - End Sub
+  feuille: *id001
+  taille_code: 27
+  etats:
+  - visibles: 10
+    valeurs: *id002
+    gras: *id003
+    cellule: null
+  - a: mot:mille
+    surligne:
+    - 4
+    note: 'Prime ≥ 1 500 € : 12 %, sinon 10 %'
+  - a: mot:fausse
+    surligne: []
+    actif: 7
+    cellule: D2
+    valeurs:
+      D2: '120'
+    note: '1 200 < 1 500 : 1 200 × 0,1 = 120'
+  - a: mot:seuil
+    actif: 5
+    cellule: D3
+    valeurs:
+      D3: '288'
+    note: '2 400 ≥ 1 500 : 2 400 × 0,12 = 288'
+  - a: mot:quatre-vingts
+    actif: 5
+    cellule: D5
+    valeurs:
+      D4: '80'
+      D5: '192'
+    note: 800 × 0,1 = 80 · 1 600 × 0,12 = 192
+  - a: mot:enfin
+    actif: null
+    cellule: D6
+    valeurs:
+      D6: '100'
+    note: 1 000 × 0,1 = 100
+    resultat: 120 + 288 + 80 + 192 + 100 = 780 €
+  voix: Voici le deuxième exemple. La commission devient douze pour cent quand la prime atteint mille cinq cents euros, et
+    reste à dix pour cent sinon. Pour P-401, mille deux cents est plus petit que mille cinq cents, la condition est fausse,
+    et Excel passe par Else, pour cent vingt. Pour P-402, deux mille quatre cents dépasse le seuil, et la partie Then donne
+    deux cent quatre-vingt-huit. P-403 reçoit quatre-vingts, et P-404 reçoit cent quatre-vingt-douze. Enfin, P-405 reçoit
+    cent. Le total vaut sept cent quatre-vingts euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Une condition dans la boucle
+    couleur: turquoise
+- id: l5-exemple-3
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub Commissions3()
+  - '    Dim i As Long, derniere As Long'
+  - '    derniere = Cells(Rows.Count, 1).End(xlUp).Row'
+  - '    For i = 2 To derniere'
+  - '        If Cells(i, 3).Value >= 1500 Then'
+  - '            Cells(i, 4).Value = Cells(i, 3).Value * 0.12'
+  - '        Else'
+  - '            Cells(i, 4).Value = Cells(i, 3).Value * 0.1'
+  - '        End If'
+  - '    Next i'
+  - End Sub
+  feuille: *id001
+  taille_code: 26
+  etats:
+  - visibles: 11
+    valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      D1: Commission
+      A2: P-401
+      B2: Nord
+      C2: 1 200
+      A3: P-402
+      B3: Sud
+      C3: 2 400
+      A4: P-403
+      B4: Est
+      C4: '800'
+      A5: P-404
+      B5: Nord
+      C5: 1 600
+      A6: P-405
+      B6: Sud
+      C6: 1 000
+      D2: '120'
+      D3: '288'
+      D4: '80'
+      D5: '192'
+      D6: '100'
+      A7: P-406
+      B7: Est
+      C7: 2 000
+    gras: *id003
+    cellule: A7
+    note: 'Un sixième contrat arrive : P-406, ligne 7'
+  - a: mot:rows.count
+    actif: 3
+    note: Depuis le bas de la colonne A, on remonte
+  - a: mot:remonte
+    cellule: A7
+    calcul: derniere = 7
+  - a: mot:jusqu'à
+    actif: 6
+    cellule: D7
+    valeurs:
+      D7: '240'
+    calcul: 'i = 7 : 2 000 ≥ 1 500, 2 000 × 0,12 = 240'
+  - a: mot:rien
+    actif: null
+    cellule: null
+    resultat: 780 + 240 = 1 020 €, sans changer le code
+  voix: Voici le troisième exemple. Un sixième contrat arrive, P-406, à la ligne sept. Avec une boucle de deux à six, il serait
+    oublié. La troisième ligne du code part tout en bas de la colonne A, avec Rows.Count, puis elle remonte jusqu'à la dernière
+    cellule remplie. La variable derniere vaut donc sept. La boucle va de deux jusqu'à derniere, et P-406 reçoit deux mille
+    fois zéro virgule douze, soit deux cent quarante. Le total passe à mille vingt euros, et il n'y a rien à changer dans
+    le code le mois prochain.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: S'adapter au nombre de contrats
+    couleur: turquoise
+- id: l5-erreur
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub Commissions()
+  - '    Dim i As Long'
+  - '    For i = 1 To 6'
+  - '        Cells(i, 4).Value = Cells(i, 3).Value * 0.1'
+  - '    Next i'
+  - End Sub
+  feuille:
+    colonnes: 4
+    lignes: 6
+    nom: Feuille Contrats
+    largeur: 600
+  etats:
+  - visibles: 6
+    valeurs: *id002
+    gras: *id003
+    cellule: null
+  - a: mot:un
+    surligne:
+    - 3
+    note: La boucle commence à 1 ?
+  - a: mot:l'en-tête
+    surligne: []
+    actif: 4
+    cellule: C1
+    faux: true
+    message: 'Erreur d''exécution ''13'' : Incompatibilité de type'
+    note: 'Ligne 1 : C1 contient « Prime »'
+  - a: mot:deux
+    actif: null
+    message: null
+    faux: false
+    cellule: C2
+    note: 'For i = 2 To … : on saute la ligne des en-têtes'
+    resultat: La boucle commence à la première donnée
+  voix: Attention à une erreur fréquente. On fait commencer la boucle à un. Au premier tour, i vaut un, et la macro multiplie
+    la cellule C1, l'en-tête Prime, par zéro virgule un. Un texte ne se multiplie pas, et Excel affiche une erreur d'incompatibilité
+    de type. La boucle doit commencer à deux, la première ligne de données.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: La ligne des en-têtes dans la boucle
+    couleur: orange
+- id: l5-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Boucles et conditions
+  points:
+  - texte: For i = 2 To derniere … Next i, à partir de la ligne 2
+    a: mot:ligne
+  - texte: If … Then … Else … End If choisit pour chaque ligne
+    a: mot:choisit
+  - texte: Cells(i, colonne) change de cellule à chaque tour
+    a: mot:tour
+  - texte: La dernière ligne remplie se trouve avec End(xlUp)
+    a: mot:dernière
+  voix: Ce qu'il faut retenir. Une boucle For va de la ligne deux jusqu'à la dernière, puis Next. Une condition If, Then,
+    Else, End If choisit pour chaque ligne. Avec Cells i, la cellule change à chaque tour. Et la dernière ligne remplie se
+    calcule, pour que la macro serve tous les mois.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce

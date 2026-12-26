@@ -1,0 +1,213 @@
+# Vidéos fusionnées pour TikTok et Instagram, Niveau 7 (JG, 24/12/2026 : fusion dès le Niveau 2 ; format fusionné dès le départ).
+# Une compétence = une vidéo : la carte de chapitre (une seule introduction), la leçon complète, l'exercice corrigé de la
+# même compétence, puis « À retenir » comme conclusion unique. Le projet reste dans la vidéo longue.
+# Jamais de logo ; « Actu-Basics » en petit ; carte de fin « lien dans la bio », aucune mention de YouTube (DEC-071).
+# Un Short ne sort jamais avant sa vidéo longue (DEC-111).
+# Rendu : python3 ../../level-1/tools/fusion.py fr --config fusions.yaml --cours <dossier de la vidéo longue> --sortie <dossier>
+marque:
+  fr: Actu-Basics · Excel Niveau 7
+  en: Actu-Basics · Excel Level 7
+fin:
+  fr:
+    titre: Le cours complet du Niveau 7
+    lien: lien dans la bio
+  en:
+    titre: The full Level 7 course
+    lien: link in bio
+videos:
+- nom: competence-1-enregistrer-macro
+  morceaux:
+  - chapitre-1
+  - l1-definition
+  - l1-intuition
+  - l1-exemple-1
+  - l1-exemple-2
+  - l1-exemple-3
+  - l1-erreur
+  - ex-01-enonce
+  - ex-01-correction
+  - l1-retenir
+  titre:
+    fr: Enregistrer une macro
+    en: Record a macro
+  legende:
+    fr: 'Enregistrer une macro dans Excel : l''onglet Développeur, le nom, le classeur .xlsm, l''erreur du .xlsx, puis un
+      exercice corrigé. Niveau 7, compétence 1.'
+    en: 'Record an Excel macro: the Developer tab, the name, the .xlsm workbook, the .xlsx mistake, then a worked exercise.
+      Level 7, skill 1.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#VBA'
+    - '#Macros'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    en:
+    - '#Excel'
+    - '#VBA'
+    - '#Macros'
+    - '#ExcelTips'
+    - '#Learn'
+- nom: competence-2-references-relatives
+  morceaux:
+  - chapitre-2
+  - l2-definition
+  - l2-intuition
+  - l2-exemple-1
+  - l2-exemple-2
+  - l2-exemple-3
+  - l2-erreur
+  - ex-02-enonce
+  - ex-02-correction
+  - l2-retenir
+  titre:
+    fr: Les références relatives
+    en: Relative references
+  legende:
+    fr: 'Références absolues ou relatives dans une macro : agir là où est le curseur, l''erreur d''Offset, puis un exercice
+      corrigé. Niveau 7, compétence 2.'
+    en: 'Absolute or relative references in a macro: act where the cursor is, the Offset mistake, then a worked exercise.
+      Level 7, skill 2.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#VBA'
+    - '#Macros'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    en:
+    - '#Excel'
+    - '#VBA'
+    - '#Macros'
+    - '#ExcelTips'
+    - '#Learn'
+- nom: competence-3-lire-code-vba
+  morceaux:
+  - chapitre-3
+  - l3-definition
+  - l3-intuition
+  - l3-exemple-1
+  - l3-exemple-2
+  - l3-exemple-3
+  - l3-erreur
+  - ex-03-enonce
+  - ex-03-correction
+  - l3-retenir
+  titre:
+    fr: Lire le code dans l'éditeur
+    en: Read the code in the editor
+  legende:
+    fr: Lire le code d'une macro ligne par ligne, simplifier les Select, exécuter pas à pas avec F8, puis un exercice corrigé.
+      Niveau 7, compétence 3.
+    en: Read a macro's code line by line, simplify Select, step through with F8, then a worked exercise. Level 7, skill 3.
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#VBA'
+    - '#Macros'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    en:
+    - '#Excel'
+    - '#VBA'
+    - '#Macros'
+    - '#ExcelTips'
+    - '#Learn'
+- nom: competence-4-modifier-code-vba
+  morceaux:
+  - chapitre-4
+  - l4-definition
+  - l4-intuition
+  - l4-exemple-1
+  - l4-exemple-2
+  - l4-exemple-3
+  - l4-erreur
+  - ex-04-enonce
+  - ex-04-correction
+  - l4-retenir
+  titre:
+    fr: Modifier le code
+    en: Edit the code
+  legende:
+    fr: 'Range, Cells, Dim et MsgBox : modifier le code d''une macro, l''erreur d''incompatibilité de type, puis un exercice
+      corrigé. Niveau 7, compétence 4.'
+    en: 'Range, Cells, Dim and MsgBox: edit a macro''s code, the type mismatch error, then a worked exercise. Level 7, skill
+      4.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#VBA'
+    - '#Macros'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    en:
+    - '#Excel'
+    - '#VBA'
+    - '#Macros'
+    - '#ExcelTips'
+    - '#Learn'
+- nom: competence-5-boucles-conditions
+  morceaux:
+  - chapitre-5
+  - l5-definition
+  - l5-intuition
+  - l5-exemple-1
+  - l5-exemple-2
+  - l5-exemple-3
+  - l5-erreur
+  - ex-05-enonce
+  - ex-05-correction
+  - l5-retenir
+  titre:
+    fr: Boucles et conditions
+    en: Loops and conditions
+  legende:
+    fr: 'Boucle For et condition If en VBA : une commission par contrat, la dernière ligne, l''erreur de l''en-tête, puis
+      un exercice corrigé. Niveau 7, compétence 5.'
+    en: 'For loops and If conditions in VBA: a commission per contract, the last row, the header mistake, then a worked exercise.
+      Level 7, skill 5.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#VBA'
+    - '#Macros'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    en:
+    - '#Excel'
+    - '#VBA'
+    - '#Macros'
+    - '#ExcelTips'
+    - '#Learn'
+- nom: competence-6-bouton-securite
+  morceaux:
+  - chapitre-6
+  - l6-definition
+  - l6-intuition
+  - l6-exemple-1
+  - l6-exemple-2
+  - l6-exemple-3
+  - l6-erreur
+  - ex-06-enonce
+  - ex-06-correction
+  - l6-retenir
+  titre:
+    fr: Bouton et sécurité
+    en: Button and security
+  legende:
+    fr: Lancer une macro avec un bouton, ce que Ctrl+Z n'annule pas, ouvrir les macros en sécurité, puis un exercice corrigé.
+      Niveau 7, compétence 6.
+    en: Run a macro with a button, what Ctrl+Z can't undo, open macros safely, then a worked exercise. Level 7, skill 6.
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#VBA'
+    - '#Macros'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    en:
+    - '#Excel'
+    - '#VBA'
+    - '#Macros'
+    - '#ExcelTips'
+    - '#Learn'

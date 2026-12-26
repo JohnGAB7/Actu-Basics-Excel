@@ -1,0 +1,396 @@
+# Excel Niveau 7 — leçon 6 : bouton et sécurité (EN). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; l'éditeur Visual Basic est dessiné par le moteur (type « code »), pas une capture d'Excel.
+# Traduction : traduction/appliquer.py
+langue: en
+nom_fichier: actu-basics-n7-lesson-6-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+  annuler: Cancel
+sequences:
+- id: l6-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: A button to run the macro, and macros kept safe
+  points:
+  - texte: Insert > Shapes, then right-click > Assign Macro
+    a: mot:assign
+  - texte: 'On opening: yellow bar, Enable Content'
+    a: mot:yellow
+  - texte: 'File from the internet: red bar, macros blocked'
+    a: mot:red
+  - texte: 'Ctrl + Z does not undo a macro: save first'
+    a: mot:undo
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  fondu: 0
+  perso:
+    image: john-prof-montre
+  voix: First, here is the definition. To run a macro in one click, you draw a shape with Insert, then Shapes, and you right-click
+    the shape, then Assign Macro. When you open an .xlsm workbook, a yellow bar says that macros are disabled, with the Enable
+    Content button. For a file that came from the internet, a red bar says that macros are blocked. Finally, Control and Z
+    does not undo a macro, so you must save the workbook before running it.
+- id: l6-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: A macro can do anything, so you choose who you let in
+  points:
+  - texte: 'A button: a light switch for the macro'
+    a: mot:switch
+  - texte: 'An unknown macro: a stranger you hand your keys to'
+    a: mot:keys
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+  voix: In plain words, the button is a light switch that turns the macro on. But a macro can do anything in the workbook,
+    and even on the computer. Enabling a stranger's macro is like handing them the keys to your house.
+- id: l6-exemple-1
+  type: schema
+  colonnes: 5
+  lignes: 7
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      D1: Commission
+      A2: P-401
+      B2: North
+      C2: 1,200
+      A3: P-402
+      B3: South
+      C3: 2,400
+      A4: P-403
+      B4: East
+      C4: '800'
+      A5: P-404
+      B5: North
+      C5: 1,600
+      A6: P-405
+      B6: South
+      C6: 1,000
+    actif: E2
+    zone_nom: E2
+    formule: ''
+    note: Insert > Shapes > Rectangle, drawn next to the table
+  - a: mot:text
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      D1: Commission
+      A2: P-401
+      B2: North
+      C2: 1,200
+      A3: P-402
+      B3: South
+      C3: 2,400
+      A4: P-403
+      B4: East
+      C4: '800'
+      A5: P-404
+      B5: North
+      C5: 1,600
+      A6: P-405
+      B6: South
+      C6: 1,000
+      E2: Calculate
+    remplissages:
+      E2: bleu
+    note: 'Shape text: Calculate the commissions'
+  - a: mot:right-click
+    alerte: null
+    note: Right-click the shape > Assign Macro > Commissions3
+  - a: mot:click
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      D1: Commission
+      A2: P-401
+      B2: North
+      C2: 1,200
+      A3: P-402
+      B3: South
+      C3: 2,400
+      A4: P-403
+      B4: East
+      C4: '800'
+      A5: P-404
+      B5: North
+      C5: 1,600
+      A6: P-405
+      B6: South
+      C6: 1,000
+      E2: Calculate
+      D2: '120'
+      D3: '288'
+      D4: '80'
+      D5: '192'
+      D6: '100'
+    remplissages:
+      E2: bleu
+      D2:D6: vert
+    actif: D6
+    zone_nom: D6
+    resultat: One click on the button runs the macro
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: A button for the macro
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:click
+  voix: Here is a first example. Next to the table, you draw a rectangle with Insert, then Shapes. You type the text Calculate
+    the commissions in the shape. Then you right-click the shape, you choose Assign Macro, and you select the macro Commissions3.
+    From now on, one click on the button works out all the commissions.
+- id: l6-exemple-2
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub ClearAll()
+  - '    Range("D2:D7").ClearContents'
+  - End Sub
+  feuille:
+    colonnes: 4
+    lignes: 7
+    nom: Policies sheet
+    largeur: 600
+  etats:
+  - visibles: 3
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      D1: Commission
+      A2: P-401
+      B2: North
+      C2: 1,200
+      A3: P-402
+      B3: South
+      C3: 2,400
+      A4: P-403
+      B4: East
+      C4: '800'
+      A5: P-404
+      B5: North
+      C5: 1,600
+      A6: P-405
+      B6: South
+      C6: 1,000
+      D2: '120'
+      D3: '288'
+      D4: '80'
+      D5: '192'
+      D6: '100'
+      A7: P-406
+      B7: East
+      C7: 2,000
+      D7: '240'
+    gras:
+    - A1
+    - B1
+    - C1
+    - D1
+    cellule: null
+  - a: mot:clears
+    surligne:
+    - 2
+    note: ClearContents empties cells D2 to D7
+  - a: mot:run
+    surligne: []
+    actif: 2
+    valeurs:
+      D2: null
+      D3: null
+      D4: null
+      D5: null
+      D6: null
+      D7: null
+    note: The commissions are cleared
+  - a: mot:back
+    actif: null
+    faux: true
+    note: 'Ctrl + Z: nothing comes back'
+  - a: mot:save
+    faux: false
+    note: Save first, or test on a copy
+    resultat: A macro cannot be undone
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: Ctrl + Z does not undo a macro
+    couleur: turquoise
+  voix: Here is the second example. This macro clears the contents of cells D2 to D7. You run it, and the commissions disappear.
+    You press Control and Z, but nothing comes back, because Excel cannot undo a macro. The rule is simple. You save the workbook
+    before running a macro, or you test it on a copy.
+- id: l6-exemple-3
+  type: schema
+  colonnes: 3
+  lignes: 4
+  largeur_cellule: 330
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: .xlsm file
+      B1: Source
+      C1: Enable?
+      A2: commission-calculations.xlsm
+      B2: Team network drive
+      A3: urgent-invoice.xlsm
+      B3: Unknown, email
+      A4: my-report.xlsm
+      B4: My computer
+    actif: C2
+    zone_nom: C2
+    formule: ''
+    note: 'Yellow bar: Security Warning, Enable Content'
+  - a: mot:team
+    valeurs:
+      A1: .xlsm file
+      B1: Source
+      C1: Enable?
+      A2: commission-calculations.xlsm
+      B2: Team network drive
+      C2: 'Yes'
+      A3: urgent-invoice.xlsm
+      B3: Unknown, email
+      A4: my-report.xlsm
+      B4: My computer
+    remplissages:
+      C2: vert
+  - a: mot:stranger
+    valeurs:
+      A1: .xlsm file
+      B1: Source
+      C1: Enable?
+      A2: commission-calculations.xlsm
+      B2: Team network drive
+      C2: 'Yes'
+      A3: urgent-invoice.xlsm
+      B3: Unknown, email
+      C3: 'No'
+      A4: my-report.xlsm
+      B4: My computer
+    remplissages:
+      C2: vert
+      C3: rouge
+    actif: C3
+    zone_nom: C3
+  - a: mot:own
+    valeurs:
+      A1: .xlsm file
+      B1: Source
+      C1: Enable?
+      A2: commission-calculations.xlsm
+      B2: Team network drive
+      C2: 'Yes'
+      A3: urgent-invoice.xlsm
+      B3: Unknown, email
+      C3: 'No'
+      A4: my-report.xlsm
+      B4: My computer
+      C4: 'Yes'
+    remplissages:
+      C2: vert
+      C3: rouge
+      C4: vert
+    actif: C4
+    zone_nom: C4
+    resultat: Enable only a trusted source
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: Enable Content, or not
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:own
+  voix: Here is the third example. Three workbooks with macros open with the yellow bar. The first comes from the network
+    drive of the actuarial team, from colleagues you know. You can enable the content. The second arrives by email from a
+    stranger, with an urgent name. You never enable it. The third is your own report, on your computer, and you can enable
+    it.
+- id: l6-erreur
+  type: schema
+  colonnes: 3
+  lignes: 2
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Attachment
+      B1: Sender
+      C1: Bar
+      A2: urgent-invoice.xlsm
+      B2: Unknown
+      C2: Yellow
+    actif: A2
+    zone_nom: A2
+    formule: ''
+    note: “Enable the content to see the invoice”
+  - a: mot:enable#2
+    faux: true
+    note: Enable content from a stranger
+  - a: mot:close
+    faux: false
+    note: Close the file, do not enable it
+    resultat: No macro from an unknown source
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: Enabling a stranger's macro
+    couleur: orange
+  perso:
+    image: john-prof-determine
+  voix: Watch out for a serious mistake. An unknown email holds an urgent invoice in .xlsm format, and the file asks you to
+    enable the content to see the invoice. If you enable the content, the macro can do anything on the computer. You close
+    the file without enabling it, and you report it.
+- id: l6-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: Button and security
+  points:
+  - texte: A shape, right-click, Assign Macro
+    a: mot:shape
+  - texte: Enable Content only for a trusted source
+    a: mot:trusted
+  - texte: 'Red bar: macros blocked, file from the internet'
+    a: mot:red
+  - texte: Save before running a macro
+    a: mot:save
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+  voix: Here is what to remember. For a button, you draw a shape, then right-click and Assign Macro. You enable the content
+    only for a trusted source. A red bar points to blocked macros in a file that came from the internet. And remember to save
+    before running a macro.

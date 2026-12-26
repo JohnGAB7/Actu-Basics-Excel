@@ -1,0 +1,317 @@
+# Excel Niveau 7 — leçon 1 : enregistrer une macro (EN). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; l'éditeur Visual Basic est dessiné par le moteur (type « code »), pas une capture d'Excel.
+# Traduction : traduction/appliquer.py
+langue: en
+nom_fichier: actu-basics-n7-lesson-1-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+  annuler: Cancel
+sequences:
+- id: l1-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: A macro is a recorded sequence of actions that Excel replays in one click
+  points:
+  - texte: Developer tab > Record Macro, then Stop Recording
+    a: mot:developer
+  - texte: Excel writes every action as code, in the VBA language
+    a: mot:writes
+  - texte: View > Macros, or a shortcut, to run it again
+    a: mot:again
+  - texte: An .xlsm workbook is required to keep the macros
+    a: mot:macro-enabled
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  fondu: 0
+  perso:
+    image: john-prof-montre
+  voix: First, here is the definition. A macro is a recorded sequence of actions that Excel can replay in a single click.
+    You record it from the Developer tab, with the Record Macro button, then Stop Recording. Meanwhile, Excel writes every
+    action as code, in the Visual Basic for Applications language. To run the macro again, you go to View, then Macros, or
+    you use its shortcut. And to keep it, the workbook must be saved as a macro-enabled workbook.
+- id: l1-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: A tape recorder for your actions in Excel
+  points:
+  - texte: Record, do the actions once, then stop
+    a: mot:stop
+  - texte: 'Playback: Excel repeats the same actions, with no mistake'
+    a: mot:playback
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+  voix: In plain words, the macro recorder is a tape recorder. You press record, you do the actions only once, then you press
+    stop. After that, every playback repeats exactly the same actions, with nothing forgotten and no mistakes.
+- id: l1-exemple-1
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      A2: P-401
+      B2: North
+      C2: 1,200
+      A3: P-402
+      B3: South
+      C3: 2,400
+      A4: P-403
+      B4: East
+      C4: '800'
+      A5: P-404
+      B5: North
+      C5: 1,600
+      A6: P-405
+      B6: South
+      C6: 1,000
+    actif: A1
+    zone_nom: A1
+    formule: Policy
+    note: File > Options > Customize Ribbon > tick Developer
+  - a: mot:appears
+    note: 'A new tab: Developer, with Record Macro'
+  - a: mot:name
+    selection: A1:C1
+    actif: A1
+    note: Name FormatHeaders · shortcut Ctrl + Shift + M · This Workbook
+  - a: mot:bold
+    remplissages:
+      A1:C1: bleu
+    note: 'The actions: bold headers, autofit columns'
+  - a: mot:stop
+    selection: null
+    remplissages: {}
+    actif: A1
+    note: Developer > Stop Recording
+    resultat: The FormatHeaders macro is recorded
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: Record the FormatHeaders macro
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:stop
+  voix: Here is a first example. The Developer tab is hidden at first. You show it in File, Options, Customize Ribbon, by
+    ticking the Developer box. The new tab appears, with the Record Macro button. You click it, and a box asks you to name
+    the macro. You type FormatHeaders, as one word, you choose the shortcut Control, Shift and M, then you keep This Workbook.
+    Next, you do the actions only once. You select the headers, you make them bold, then you autofit the width of the columns.
+    Finally, you stop recording.
+- id: l1-exemple-2
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub FormatHeaders()
+  - ''''
+  - ''' FormatHeaders Macro'
+  - ''''
+  - '    Range("A1:C1").Select'
+  - '    Selection.Font.Bold = True'
+  - '    Columns("A:C").EntireColumn.AutoFit'
+  - End Sub
+  etats:
+  - visibles: 0
+    boite:
+      titre: Record a macro
+      champs:
+      - - Macro name
+        - FormatHeaders
+      - - Shortcut key
+        - Ctrl + Shift + M
+      - - Store macro in
+        - This Workbook
+  - a: mot:module
+    boite: null
+    visibles: 8
+    note: 'Developer > Visual Basic: the code written by Excel'
+  - a: mot:apostrophe
+    surligne:
+    - 2
+    - 3
+    - 4
+    note: 'Green lines: comments, ignored by Excel'
+  - a: mot:selects
+    surligne:
+    - 5
+    - 6
+    note: Select A1:C1, then make the selection bold
+  - a: mot:width
+    surligne:
+    - 7
+    note: Autofit the width of columns A to C
+  - a: mot:recipe
+    surligne: []
+    resultat: Every action has become a line of code
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: The code written by the recorder
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:recipe
+  voix: Now let's see what Excel wrote. On the Developer tab, the Visual Basic button opens the editor, and the code sits
+    in a module. The macro starts with the word Sub, followed by its name, and ends with End Sub. The lines that start with
+    an apostrophe are comments, which the recorder adds and Excel ignores. Then the macro selects cells A1 to C1, and it makes
+    the selection bold. The next line autofits the width of the columns. The whole code is a recipe, one line per action.
+- id: l1-exemple-3
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub FormatHeaders()
+  - ''''
+  - ''' FormatHeaders Macro'
+  - ''''
+  - '    Range("A1:C1").Select'
+  - '    Selection.Font.Bold = True'
+  - '    Columns("A:C").EntireColumn.AutoFit'
+  - End Sub
+  feuille:
+    colonnes: 3
+    lignes: 4
+    nom: February sheet
+    largeur: 500
+  etats:
+  - visibles: 8
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      A2: P-406
+      B2: East
+      C2: 2,000
+      A3: P-407
+      B3: North
+      C3: '900'
+      A4: P-408
+      B4: South
+      C4: 1,500
+    cellule: A1
+  - a: mot:shortcut
+    actif: 5
+    note: Ctrl + Shift + M runs FormatHeaders
+  - a: mot:bold
+    actif: 6
+    gras:
+    - A1
+    - B1
+    - C1
+    cellule: null
+  - a: mot:columns
+    actif: 7
+  - a: mot:seconds
+    actif: null
+    resultat: The February sheet is ready in a second
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: Run the macro again the next month
+    couleur: turquoise
+  voix: Here is the third example. The next month, the February sheet arrives, with its three new policies and plain headers.
+    You press the shortcut Control, Shift and M. The macro selects the headers, and it makes them bold. Then it autofits the
+    columns. The job that took several clicks now takes a few seconds, always done the same way.
+- id: l1-erreur
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      A2: P-401
+      B2: North
+      C2: 1,200
+      A3: P-402
+      B3: South
+      C3: 2,400
+      A4: P-403
+      B4: East
+      C4: '800'
+      A5: P-404
+      B5: North
+      C5: 1,600
+      A6: P-405
+      B6: South
+      C6: 1,000
+    actif: A1
+    zone_nom: A1
+    formule: Policy
+    note: File > Save As > Excel Workbook (*.xlsx)
+  - a: mot:warns
+    alerte:
+      titre: Microsoft Excel
+      texte: 'The following features cannot be saved in macro-free workbooks: VB project'
+  - a: mot:lost
+    alerte: null
+    faux: true
+    note: In .xlsx, the macro is removed when you save
+  - a: mot:macro-enabled
+    faux: false
+    note: 'Type: Excel Macro-Enabled Workbook (*.xlsm)'
+    resultat: policies-2026.xlsm keeps the macro
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: A macro lost when saving
+    couleur: orange
+  perso:
+    image: john-prof-determine
+  voix: Watch out for a very common mistake. The workbook is finished, and you save it as usual, in the ordinary Excel workbook
+    format. Excel warns that the Visual Basic project cannot be saved in a macro-free workbook. If you click Yes without reading,
+    the macro is lost. To keep it, you choose the type Excel Macro-Enabled Workbook, whose extension is .xlsm.
+- id: l1-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: Record a macro
+  points:
+  - texte: Developer > Record Macro, the actions, then Stop
+    a: mot:stop
+  - texte: A one-word name that starts with a letter
+    a: mot:name
+  - texte: The code is in the Visual Basic Editor, in a module
+    a: mot:module
+  - texte: Always save as .xlsm
+    a: mot:always
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+  voix: Here is what to remember. You show the Developer tab, you click Record Macro, you do the actions, then you click Stop.
+    You give a one-word name that starts with a letter. The code sits in a module of the Visual Basic Editor. And you always
+    save the workbook as .xlsm.

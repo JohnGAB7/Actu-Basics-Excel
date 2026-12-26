@@ -50,6 +50,13 @@ prononciation:
     "#VALEUR!": "dièse valeur"
     "#REF!": "dièse réf"
     "#####": "une suite de dièses"
+    # Niveau 7 : mots du code Visual Basic pour Applications, lus comme des mots
+    MsgBox: "message box"
+    MiseEnForme: "Mise en forme"
+    RapportMensuel: "Rapport mensuel"
+    WorksheetFunction: "Worksheet Function"
+    Commissions3: "Commissions trois"
+    Rows.Count: "Rows point Count"
   en:
     Actu-Basics: "Actu Basics"
     VBA: "Visual Basic for Applications"
@@ -64,6 +71,13 @@ prononciation:
     "#VALUE!": "hash value"
     "#REF!": "hash ref"
     "#####": "a row of hash signs"
+    MsgBox: "message box"
+    WorksheetFunction: "Worksheet Function"
+    Commissions3: "Commissions three"
+    FormatHeaders: "Format Headers"
+    MonthlyReport: "Monthly Report"
+    lastRow: "last row"
+    Rows.Count: "Rows dot Count"
 
 # Qwen3-TTS : voix française des vidéos Excel à venir (DEC-077, JG 14/12/2026 : « pour les vidéos suivantes on va
 # utiliser Qwen3 comme les vidéos du parcours statistique »). Mêmes réglages que le Parcours statistique

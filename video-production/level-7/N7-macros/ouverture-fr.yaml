@@ -1,0 +1,96 @@
+# Excel Niveau 7 « Les macros » — ouverture (FR) : seule salutation de la vidéo (DEC-057, DEC-080).
+# Le clip du bureau (DEC-078) est placé avant par assembler.py. Données fictives (Actu-Basics Assurance).
+langue: fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+  annuler: Annuler
+nom_fichier: actu-basics-n7-ouverture-fr
+sequences:
+- id: n7-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · NIVEAU 7 · COURS COMPLET
+  titre: Excel, les macros
+  soustitre: 6 leçons, 6 exercices résolus et un projet
+  duree_min: 5
+  fondu: 0
+- id: n7-01-accueil
+  type: carton
+  surtitre: BONJOUR ET BIENVENUE
+  texte: Tout le Niveau 7 d'Excel en une seule vidéo
+  points:
+  - texte: Six leçons, avec définitions et exemples résolus
+    a: mot:leçons
+  - texte: Six exercices, du plus simple au type examen
+    a: mot:exercices
+  - texte: Un projet, le rapport mensuel d'un assureur en un clic
+    a: mot:projet
+  voix: Bonjour et bienvenue sur Actu-Basics ! Dans cette vidéo, tu suis tout le Niveau 7 d'Excel, les macros. Il y a six
+    leçons, puis six exercices entièrement corrigés, et enfin un projet, le rapport mensuel d'un assureur en un seul clic.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  bulle: Bienvenue !
+  a_bulle: 0.6
+  perso:
+    image: john-prof-invite
+  fondu: 0
+- id: n7-02-accroche
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      D1: Commission
+      A2: P-401
+      B2: Nord
+      C2: 1 200
+      A3: P-402
+      B3: Sud
+      C3: 2 400
+      A4: P-403
+      B4: Est
+      C4: '800'
+      A5: P-404
+      B5: Nord
+      C5: 1 600
+      A6: P-405
+      B6: Sud
+      C6: 1 000
+      A7: P-406
+      B7: Est
+      C7: 2 000
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: mot:commission
+    selection: D2:D7
+    note: 12 % si la prime atteint 1 500 €, sinon 10 %
+  - a: mot:change
+    selection: null
+    note: Et le mois prochain, avec un autre nombre de contrats ?
+  voix: Commençons par une question d'examen. Chaque mois, il faut mettre les en-têtes en forme, puis calculer la commission
+    de chaque contrat, douze pour cent si la prime atteint mille cinq cents euros, et dix pour cent sinon. Il faut aussi donner
+    le total des commissions. Et le mois prochain, le nombre de contrats change. Comment tout refaire en un seul clic ? Garde
+    ta méthode en tête. À la fin de la vidéo, tu sauras écrire cette macro.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: LA QUESTION D'EXAMEN
+    titre: Six contrats, un rapport en un clic
+    couleur: or
+  perso:
+    image: john-prof-montre

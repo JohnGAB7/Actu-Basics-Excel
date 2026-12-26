@@ -1,0 +1,395 @@
+# Excel Niveau 7 — leçon 6 : bouton et sécurité (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; l'éditeur Visual Basic est dessiné par le moteur (type « code »), pas une capture d'Excel.
+langue: fr
+nom_fichier: actu-basics-n7-lecon-6-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+  annuler: Annuler
+sequences:
+- id: l6-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Un bouton pour lancer la macro, et des macros en sécurité
+  points:
+  - texte: Insertion > Formes, puis clic droit > Affecter une macro
+    a: mot:affecter
+  - texte: 'À l''ouverture : barre jaune, Activer le contenu'
+    a: mot:jaune
+  - texte: 'Fichier d''Internet : barre rouge, macros bloquées'
+    a: mot:rouge
+  - texte: 'Ctrl + Z n''annule pas une macro : enregistrer avant'
+    a: mot:n'annule
+  voix: Voici d'abord la définition. Pour lancer une macro d'un clic, on dessine une forme avec Insertion, puis Formes, et
+    on fait un clic droit sur la forme, puis Affecter une macro. À l'ouverture d'un classeur .xlsm, une barre jaune indique
+    que les macros sont désactivées, avec le bouton Activer le contenu. Pour un fichier venu d'Internet, une barre rouge indique
+    que les macros sont bloquées. Enfin, Contrôle et Z n'annule pas une macro, il faut donc enregistrer le classeur avant
+    de la lancer.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l6-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Une macro peut tout faire, alors on choisit qui on laisse entrer
+  points:
+  - texte: 'Un bouton : un interrupteur pour la macro'
+    a: mot:interrupteur
+  - texte: 'Une macro inconnue : un inconnu à qui l''on donne ses clés'
+    a: mot:clés
+  voix: En clair, le bouton est un interrupteur, qui allume la macro. Mais une macro peut tout faire dans le classeur, et
+    même sur l'ordinateur. Activer la macro d'un inconnu, c'est comme lui donner les clés de la maison.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l6-exemple-1
+  type: schema
+  colonnes: 5
+  lignes: 7
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      D1: Commission
+      A2: P-401
+      B2: Nord
+      C2: 1 200
+      A3: P-402
+      B3: Sud
+      C3: 2 400
+      A4: P-403
+      B4: Est
+      C4: '800'
+      A5: P-404
+      B5: Nord
+      C5: 1 600
+      A6: P-405
+      B6: Sud
+      C6: 1 000
+    actif: E2
+    zone_nom: E2
+    formule: ''
+    note: Insertion > Formes > Rectangle, dessiné à côté du tableau
+  - a: mot:texte
+    valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      D1: Commission
+      A2: P-401
+      B2: Nord
+      C2: 1 200
+      A3: P-402
+      B3: Sud
+      C3: 2 400
+      A4: P-403
+      B4: Est
+      C4: '800'
+      A5: P-404
+      B5: Nord
+      C5: 1 600
+      A6: P-405
+      B6: Sud
+      C6: 1 000
+      E2: Calculer
+    remplissages:
+      E2: bleu
+    note: 'Texte de la forme : Calculer les commissions'
+  - a: mot:droit
+    alerte: null
+    note: Clic droit sur la forme > Affecter une macro > Commissions3
+  - a: mot:clic#2
+    valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      D1: Commission
+      A2: P-401
+      B2: Nord
+      C2: 1 200
+      A3: P-402
+      B3: Sud
+      C3: 2 400
+      A4: P-403
+      B4: Est
+      C4: '800'
+      A5: P-404
+      B5: Nord
+      C5: 1 600
+      A6: P-405
+      B6: Sud
+      C6: 1 000
+      E2: Calculer
+      D2: '120'
+      D3: '288'
+      D4: '80'
+      D5: '192'
+      D6: '100'
+    remplissages:
+      E2: bleu
+      D2:D6: vert
+    actif: D6
+    zone_nom: D6
+    resultat: Un clic sur le bouton lance la macro
+  voix: Voici un premier exemple. À côté du tableau, on dessine un rectangle avec Insertion, puis Formes. On écrit le texte
+    Calculer les commissions dans la forme. Puis on fait un clic droit sur la forme, on choisit Affecter une macro, et on
+    sélectionne la macro Commissions3. Désormais, un clic sur le bouton calcule toutes les commissions.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Un bouton pour la macro
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:clic#2
+- id: l6-exemple-2
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub Effacer()
+  - '    Range("D2:D7").ClearContents'
+  - End Sub
+  feuille:
+    colonnes: 4
+    lignes: 7
+    nom: Feuille Contrats
+    largeur: 600
+  etats:
+  - visibles: 3
+    valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      D1: Commission
+      A2: P-401
+      B2: Nord
+      C2: 1 200
+      A3: P-402
+      B3: Sud
+      C3: 2 400
+      A4: P-403
+      B4: Est
+      C4: '800'
+      A5: P-404
+      B5: Nord
+      C5: 1 600
+      A6: P-405
+      B6: Sud
+      C6: 1 000
+      D2: '120'
+      D3: '288'
+      D4: '80'
+      D5: '192'
+      D6: '100'
+      A7: P-406
+      B7: Est
+      C7: 2 000
+      D7: '240'
+    gras:
+    - A1
+    - B1
+    - C1
+    - D1
+    cellule: null
+  - a: mot:efface
+    surligne:
+    - 2
+    note: ClearContents vide les cellules D2 à D7
+  - a: mot:lance
+    surligne: []
+    actif: 2
+    valeurs:
+      D2: null
+      D3: null
+      D4: null
+      D5: null
+      D6: null
+      D7: null
+    note: Les commissions sont effacées
+  - a: mot:revient
+    actif: null
+    faux: true
+    note: 'Ctrl + Z : rien ne revient'
+  - a: mot:enregistre
+    faux: false
+    note: Enregistrer avant, ou tester sur une copie
+    resultat: Une macro ne s'annule pas
+  voix: Voici le deuxième exemple. Cette macro efface le contenu des cellules D2 à D7. On la lance, et les commissions disparaissent.
+    On appuie sur Contrôle et Z, mais rien ne revient, car Excel n'annule pas une macro. La règle est simple. On enregistre
+    le classeur avant de lancer une macro, ou on la teste sur une copie.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Ctrl + Z n'annule pas une macro
+    couleur: turquoise
+- id: l6-exemple-3
+  type: schema
+  colonnes: 3
+  lignes: 4
+  largeur_cellule: 330
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Fichier .xlsm
+      B1: Origine
+      C1: Activer ?
+      A2: calculs-commissions.xlsm
+      B2: Réseau du service
+      A3: facture-urgente.xlsm
+      B3: Inconnu, e-mail
+      A4: mon-rapport.xlsm
+      B4: Mon ordinateur
+    actif: C2
+    zone_nom: C2
+    formule: ''
+    note: 'Barre jaune : Avertissement de sécurité, Activer le contenu'
+  - a: mot:service
+    valeurs:
+      A1: Fichier .xlsm
+      B1: Origine
+      C1: Activer ?
+      A2: calculs-commissions.xlsm
+      B2: Réseau du service
+      C2: Oui
+      A3: facture-urgente.xlsm
+      B3: Inconnu, e-mail
+      A4: mon-rapport.xlsm
+      B4: Mon ordinateur
+    remplissages:
+      C2: vert
+  - a: mot:inconnu
+    valeurs:
+      A1: Fichier .xlsm
+      B1: Origine
+      C1: Activer ?
+      A2: calculs-commissions.xlsm
+      B2: Réseau du service
+      C2: Oui
+      A3: facture-urgente.xlsm
+      B3: Inconnu, e-mail
+      C3: Non
+      A4: mon-rapport.xlsm
+      B4: Mon ordinateur
+    remplissages:
+      C2: vert
+      C3: rouge
+    actif: C3
+    zone_nom: C3
+  - a: mot:propre
+    valeurs:
+      A1: Fichier .xlsm
+      B1: Origine
+      C1: Activer ?
+      A2: calculs-commissions.xlsm
+      B2: Réseau du service
+      C2: Oui
+      A3: facture-urgente.xlsm
+      B3: Inconnu, e-mail
+      C3: Non
+      A4: mon-rapport.xlsm
+      B4: Mon ordinateur
+      C4: Oui
+    remplissages:
+      C2: vert
+      C3: rouge
+      C4: vert
+    actif: C4
+    zone_nom: C4
+    resultat: On active seulement une source de confiance
+  voix: Voici le troisième exemple. Trois classeurs avec macros s'ouvrent avec la barre jaune. Le premier vient du réseau
+    du service actuariat, de collègues connus. On peut activer le contenu. Le deuxième arrive par e-mail d'un inconnu, avec
+    un nom pressant. On ne l'active jamais. Le troisième est ton propre rapport, sur ton ordinateur, et on peut l'activer.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Activer le contenu, ou pas
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:propre
+- id: l6-erreur
+  type: schema
+  colonnes: 3
+  lignes: 2
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Pièce jointe
+      B1: Expéditeur
+      C1: Barre
+      A2: facture-urgente.xlsm
+      B2: Inconnu
+      C2: Jaune
+    actif: A2
+    zone_nom: A2
+    formule: ''
+    note: « Activez le contenu pour voir la facture »
+  - a: mot:active
+    faux: true
+    note: Activer le contenu d'un inconnu
+  - a: mot:ferme
+    faux: false
+    note: On ferme le fichier, on ne l'active pas
+    resultat: Aucune macro d'une source inconnue
+  voix: Attention à une erreur grave. Un e-mail inconnu contient une facture urgente au format .xlsm, et le fichier demande
+    d'activer le contenu pour voir la facture. Si on active le contenu, la macro peut faire n'importe quoi sur l'ordinateur.
+    On ferme le fichier sans l'activer, et on le signale.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Activer la macro d'un inconnu
+    couleur: orange
+  perso:
+    image: john-prof-determine
+- id: l6-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Bouton et sécurité
+  points:
+  - texte: Une forme, clic droit, Affecter une macro
+    a: mot:forme
+  - texte: Activer le contenu seulement pour une source de confiance
+    a: mot:confiance
+  - texte: 'Barre rouge : macros bloquées, fichier venu d''Internet'
+    a: mot:rouge
+  - texte: Enregistrer avant de lancer une macro
+    a: mot:enregistrer
+  voix: Ce qu'il faut retenir. Pour un bouton, on dessine une forme, puis clic droit et Affecter une macro. On active le contenu
+    seulement pour une source de confiance. Une barre rouge signale des macros bloquées dans un fichier venu d'Internet. Et
+    on pense à enregistrer avant de lancer une macro.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce

@@ -1,0 +1,343 @@
+# Excel Niveau 7 — leçon 4 : modifier le code (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; l'éditeur Visual Basic est dessiné par le moteur (type « code »), pas une capture d'Excel.
+langue: fr
+nom_fichier: actu-basics-n7-lecon-4-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+  annuler: Annuler
+sequences:
+- id: l4-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Range, Cells, Value, les variables et MsgBox
+  points:
+  - texte: 'Range("C2") : une cellule par son adresse'
+    a: mot:adresse
+  - texte: 'Cells(2, 3) : la même cellule, ligne 2 et colonne 3'
+    a: mot:ligne
+  - texte: .Value lit ou écrit le contenu d'une cellule
+    a: mot:value
+  - texte: 'Dim total As Double : une variable ; MsgBox affiche un message'
+    a: mot:variable
+  voix: Voici d'abord la définition. Range, suivi d'une adresse entre guillemets, désigne une cellule par son adresse, par
+    exemple C2. Cells désigne la même cellule par son numéro de ligne, puis son numéro de colonne. Cells deux, trois, c'est
+    la ligne deux et la colonne trois, donc C2. La propriété Value lit ou écrit le contenu d'une cellule. Une variable garde
+    une valeur pendant la macro, et on la déclare avec Dim. Enfin, MsgBox affiche un message à l'écran.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l4-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Cells, ce sont des coordonnées
+  points:
+  - texte: D'abord la ligne, puis la colonne, comme une case d'un plateau de jeu
+    a: mot:plateau
+  - texte: Une variable, c'est une boîte avec une étiquette
+    a: mot:boîte
+  voix: En clair, Cells fonctionne avec des coordonnées, comme la case d'un plateau de jeu. On donne d'abord la ligne, puis
+    la colonne. Et une variable, c'est une boîte avec une étiquette, dans laquelle la macro range un nombre pour s'en servir
+    plus tard.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l4-exemple-1
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub Commission1()
+  - '    Cells(2, 4).Value = Cells(2, 3).Value * 0.1'
+  - End Sub
+  feuille: &id001
+    colonnes: 4
+    lignes: 6
+    nom: Feuille Contrats
+    largeur: 600
+  etats:
+  - visibles: 3
+    valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      D1: Commission
+      A2: P-401
+      B2: Nord
+      C2: 1 200
+      A3: P-402
+      B3: Sud
+      C3: 2 400
+      A4: P-403
+      B4: Est
+      C4: '800'
+      A5: P-404
+      B5: Nord
+      C5: 1 600
+      A6: P-405
+      B6: Sud
+      C6: 1 000
+    gras: &id002
+    - A1
+    - B1
+    - C1
+    - D1
+    cellule: null
+  - a: mot:quatre
+    surligne:
+    - 2
+    cellule: D2
+    note: 'Cells(2, 4) : ligne 2, colonne 4, donc D2'
+  - a: mot:c2
+    cellule: C2
+    note: 'Cells(2, 3) : ligne 2, colonne 3, donc C2'
+  - a: mot:lance
+    surligne: []
+    actif: 2
+    cellule: D2
+    valeurs:
+      D2: '120'
+    calcul: D2 = 1 200 × 0,1 = 120
+  - a: mot:point
+    actif: null
+    resultat: Dans le code, 0.1 s'écrit avec un point
+  voix: Voici un premier exemple. On veut la commission du contrat P-401, dix pour cent de sa prime. Cells deux, quatre, c'est
+    la ligne deux et la colonne quatre, donc la cellule D2. Cells deux, trois, c'est la cellule C2, la prime. On lance la
+    macro. D2 reçoit mille deux cents fois zéro virgule un, soit cent vingt euros. Attention, dans le code, zéro virgule un
+    s'écrit avec un point.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Écrire une commission avec Cells
+    couleur: turquoise
+- id: l4-exemple-2
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub TotalNord()
+  - '    Dim total As Double'
+  - '    total = Range("C2").Value + Range("C5").Value'
+  - '    MsgBox "Primes du Nord : " & total'
+  - End Sub
+  feuille: *id001
+  etats:
+  - visibles: 5
+    valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      A2: P-401
+      B2: Nord
+      C2: 1 200
+      A3: P-402
+      B3: Sud
+      C3: 2 400
+      A4: P-403
+      B4: Est
+      C4: '800'
+      A5: P-404
+      B5: Nord
+      C5: 1 600
+      A6: P-405
+      B6: Sud
+      C6: 1 000
+    gras:
+    - A1
+    - B1
+    - C1
+    cellule: null
+  - a: mot:déclare
+    surligne:
+    - 2
+    note: 'Dim : une variable total, de type nombre décimal'
+  - a: mot:reçoit
+    surligne: []
+    actif: 3
+    cellule: C5
+    note: total = 1 200 + 1 600 = 2 800
+  - a: mot:affiche
+    actif: 4
+    message: 'Primes du Nord : 2800'
+    note: L'esperluette & colle le texte et le nombre
+  - a: mot:feuille
+    actif: null
+    resultat: La variable a gardé 2 800 pour le message
+  voix: Voici le deuxième exemple. On veut le total des primes du Nord, les contrats P-401 et P-404. On déclare d'abord une
+    variable total, de type Double, un nombre décimal. Puis la variable reçoit la valeur de C2 plus celle de C5, donc mille
+    deux cents plus mille six cents, soit deux mille huit cents. Enfin, MsgBox affiche le message Primes du Nord, suivi du
+    total, collé par l'esperluette. Rien n'a été écrit dans la feuille.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Une variable et un message
+    couleur: turquoise
+- id: l4-exemple-3
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub TotalPrimes()
+  - '    Dim total As Double'
+  - '    total = WorksheetFunction.Sum(Range("C2:C6"))'
+  - '    Range("C7").Value = total'
+  - '    Range("A7").Value = "Total"'
+  - End Sub
+  feuille:
+    colonnes: 4
+    lignes: 7
+    nom: Feuille Contrats
+    largeur: 600
+  etats:
+  - visibles: 6
+    valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      A2: P-401
+      B2: Nord
+      C2: 1 200
+      A3: P-402
+      B3: Sud
+      C3: 2 400
+      A4: P-403
+      B4: Est
+      C4: '800'
+      A5: P-404
+      B5: Nord
+      C5: 1 600
+      A6: P-405
+      B6: Sud
+      C6: 1 000
+    gras:
+    - A1
+    - B1
+    - C1
+    cellule: null
+  - a: mot:worksheetfunction
+    actif: 3
+    note: 'WorksheetFunction : les fonctions d''Excel dans le code'
+  - a: mot:somme
+    calcul: 1 200 + 2 400 + 800 + 1 600 + 1 000 = 7 000
+  - a: mot:écrit
+    actif: 4
+    cellule: C7
+    valeurs:
+      C7: 7 000
+  - a: mot:l'étiquette
+    actif: 5
+    valeurs:
+      A7: Total
+    cellule: A7
+  - a: mot:valeur
+    actif: null
+    resultat: C7 contient la valeur 7 000, pas une formule
+  voix: Voici le troisième exemple. Dans le code, WorksheetFunction donne accès aux fonctions d'Excel, comme la somme. La
+    variable total reçoit la somme des primes de C2 à C6, soit sept mille euros. La macro écrit ce total en C7, puis elle
+    ajoute l'étiquette Total en A7. Attention, C7 contient maintenant la valeur sept mille, et non une formule. Si une prime
+    change, il faudra relancer la macro.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Utiliser une fonction d'Excel
+    couleur: turquoise
+- id: l4-erreur
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub Commission1()
+  - '    Cells(2, 4).Value = Cells(3, 2).Value * 0.1'
+  - End Sub
+  feuille: *id001
+  etats:
+  - visibles: 3
+    valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      D1: Commission
+      A2: P-401
+      B2: Nord
+      C2: 1 200
+      A3: P-402
+      B3: Sud
+      C3: 2 400
+      A4: P-403
+      B4: Est
+      C4: '800'
+      A5: P-404
+      B5: Nord
+      C5: 1 600
+      A6: P-405
+      B6: Sud
+      C6: 1 000
+    gras: *id002
+    cellule: null
+  - a: mot:inversé
+    surligne:
+    - 2
+    cellule: B3
+    note: 'Cells(3, 2) : ligne 3, colonne 2, donc B3'
+  - a: mot:texte
+    surligne: []
+    actif: 2
+    faux: true
+    message: 'Erreur d''exécution ''13'' : Incompatibilité de type'
+    note: B3 contient « Sud », un texte
+  - a: mot:ligne#2
+    actif: null
+    message: null
+    faux: false
+    cellule: C2
+    note: 'La prime de P-401 : Cells(2, 3)'
+    resultat: Cells(ligne, colonne), toujours dans cet ordre
+  voix: Attention à une erreur fréquente. Pour la prime de P-401, on a inversé les nombres, et on a écrit Cells trois, deux.
+    Mais c'est la ligne trois et la colonne deux, donc la cellule B3, qui contient le texte Sud. Un texte ne se multiplie
+    pas, et Excel affiche une erreur d'incompatibilité de type. Il faut toujours donner la ligne d'abord, puis la colonne,
+    donc Cells deux, trois.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Ligne et colonne inversées
+    couleur: orange
+- id: l4-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Modifier le code
+  points:
+  - texte: 'Range("C2") ou Cells(2, 3) : la même cellule'
+    a: mot:cells
+  - texte: .Value lit et écrit le contenu ; 0.1 avec un point
+    a: mot:point
+  - texte: Dim pour une variable, & pour coller du texte
+    a: mot:dim
+  - texte: 'Une macro écrit des valeurs : la relancer si les données changent'
+    a: mot:relancer
+  voix: Ce qu'il faut retenir. Range avec une adresse, ou Cells avec la ligne puis la colonne, désignent la même cellule.
+    Value lit et écrit le contenu, et les décimales s'écrivent avec un point. On déclare une variable avec Dim, et l'esperluette
+    colle du texte et un nombre. Enfin, une macro écrit des valeurs, qu'il faut relancer si les données changent.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce

@@ -1,0 +1,152 @@
+# Excel Niveau 7 — cartes de chapitre (FR), placées avant chaque leçon (DEC-080 : pas de salutation).
+langue: fr
+nom_fichier: actu-basics-n7-chapitres-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes: {}
+sequences:
+- id: ch-01
+  type: chapitre
+  numero: 1
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPITRE 1 SUR 6
+  titre: Enregistrer une macro
+  detail: Excel écrit le code pour toi
+  voix: Commençons par le premier chapitre, enregistrer une macro. Excel retient tes gestes et les rejoue en un clic.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+- id: ch-02
+  type: chapitre
+  numero: 2
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPITRE 2 SUR 6
+  titre: Les références relatives
+  detail: Agir là où est le curseur
+  voix: Tu sais enregistrer une macro. Deuxième chapitre, les références relatives, pour que la macro parte de la cellule
+    active.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: ch-03
+  type: chapitre
+  numero: 3
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPITRE 3 SUR 6
+  titre: Lire le code dans l'éditeur
+  detail: Une instruction par ligne
+  voix: La macro est enregistrée. Troisième chapitre, ouvrir l'éditeur et lire le code ligne par ligne.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+- id: ch-04
+  type: chapitre
+  numero: 4
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPITRE 4 SUR 6
+  titre: Modifier le code
+  detail: Range, Cells et les variables
+  voix: Tu sais lire le code. Quatrième chapitre, le modifier toi-même, avec Range, Cells et les variables.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: ch-05
+  type: chapitre
+  numero: 5
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPITRE 5 SUR 6
+  titre: Boucles et conditions
+  detail: Traiter chaque contrat
+  voix: Le code est à toi. Cinquième chapitre, les boucles et les conditions, pour traiter chaque contrat.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-determine
+- id: ch-06
+  type: chapitre
+  numero: 6
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPITRE 6 SUR 6
+  titre: Bouton et sécurité
+  detail: Un clic, en toute confiance
+  voix: La macro est complète. Sixième chapitre, la lancer avec un bouton et ouvrir les macros en toute sécurité.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite

@@ -1,0 +1,300 @@
+# Excel Niveau 7 — leçon 2 : les références relatives (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; l'éditeur Visual Basic est dessiné par le moteur (type « code »), pas une capture d'Excel.
+langue: fr
+nom_fichier: actu-basics-n7-lecon-2-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+  annuler: Annuler
+sequences:
+- id: l2-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: 'Références absolues ou relatives : où la macro agit-elle ?'
+  points:
+  - texte: 'Par défaut, des adresses fixes : Range("D2")'
+    a: mot:défaut
+  - texte: Développeur > Utiliser les références relatives
+    a: mot:utiliser
+  - texte: 'Relatif : des déplacements depuis la cellule active, Offset(lignes, colonnes)'
+    a: mot:déplacements
+  - texte: La macro agit là où se trouve le curseur
+    a: mot:curseur
+  voix: Voici d'abord la définition. Par défaut, l'enregistreur note des adresses fixes, par exemple la cellule D2. La macro
+    agit alors toujours sur les mêmes cellules. Si on active le bouton Utiliser les références relatives, dans l'onglet Développeur,
+    l'enregistreur note plutôt des déplacements à partir de la cellule active, avec Offset, un nombre de lignes puis un nombre
+    de colonnes. La macro agit alors là où se trouve le curseur.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l2-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Une adresse fixe, ou un pas à partir d'ici
+  points:
+  - texte: 'Absolu : « va au 12, rue des Lilas »'
+    a: mot:absolu
+  - texte: 'Relatif : « avance d''une porte vers la droite »'
+    a: mot:relatif
+  voix: En clair, une référence absolue est une adresse précise. Absolu veut dire, va au douze, rue des Lilas, d'où que tu
+    partes. Relatif veut dire, avance d'une porte à partir de l'endroit où tu es. Le résultat dépend alors du point de départ.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l2-exemple-1
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub Verifier()
+  - '    Range("D2").Select'
+  - '    ActiveCell.FormulaR1C1 = "Vérifié"'
+  - End Sub
+  feuille: &id003
+    colonnes: 4
+    lignes: 6
+    nom: Feuille Contrats
+    largeur: 600
+  etats:
+  - visibles: 4
+    valeurs: &id001
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      D1: Statut
+      A2: P-401
+      B2: Nord
+      C2: 1 200
+      A3: P-402
+      B3: Sud
+      C3: 2 400
+      A4: P-403
+      B4: Est
+      C4: '800'
+      A5: P-404
+      B5: Nord
+      C5: 1 600
+      A6: P-405
+      B6: Sud
+      C6: 1 000
+    gras: &id002
+    - A1
+    - B1
+    - C1
+    - D1
+    cellule: D2
+  - a: mot:enregistrée
+    surligne:
+    - 2
+    - 3
+    note: Enregistrée en absolu, depuis D2
+  - a: mot:marquer
+    surligne: []
+    cellule: D5
+    note: On veut marquer P-404 · cellule active D5
+  - a: mot:lance
+    actif: 2
+    cellule: D2
+  - a: mot:écrit#2
+    actif: 3
+    valeurs:
+      D2: Vérifié
+    faux: true
+    note: Vérifié s'écrit en D2, pas en D5
+  voix: Voici un premier exemple. Cette macro a été enregistrée en absolu, en partant de la cellule D2. Elle sélectionne D2,
+    puis elle y écrit le mot Vérifié. On veut maintenant marquer le contrat P-404, et on se place en D5. On lance la macro.
+    Elle retourne d'abord en D2, quelle que soit la cellule de départ. Puis elle écrit Vérifié en D2, et le contrat P-404
+    n'est toujours pas marqué.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Une macro enregistrée en absolu
+    couleur: turquoise
+- id: l2-exemple-2
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub VerifierIci()
+  - '    ActiveCell.FormulaR1C1 = "Vérifié"'
+  - '    ActiveCell.Offset(1, 0).Range("A1").Select'
+  - End Sub
+  feuille:
+    colonnes: 4
+    lignes: 7
+    nom: Feuille Contrats
+    largeur: 600
+  etats:
+  - visibles: 4
+    valeurs: *id001
+    gras: *id002
+    cellule: D5
+  - a: mot:relatives
+    surligne:
+    - 2
+    - 3
+    note: Enregistrée avec les références relatives
+  - a: mot:active
+    surligne: []
+    actif: 2
+    valeurs:
+      D5: Vérifié
+  - a: mot:descend
+    actif: 3
+    cellule: D6
+    note: 'Offset(1, 0) : une ligne plus bas, même colonne'
+  - a: mot:relance
+    actif: 2
+    valeurs:
+      D6: Vérifié
+  - a: mot:suivant
+    actif: 3
+    cellule: D7
+    resultat: Une macro qui marque la ligne où l'on est
+  voix: Voici le deuxième exemple. On enregistre la même action, mais avec les références relatives. Le code n'a plus d'adresse
+    fixe. Il écrit Vérifié dans la cellule active, ici D5, pour le contrat P-404. Puis il descend d'une ligne, avec Offset
+    un, zéro, une ligne plus bas et zéro colonne. On relance la macro, et elle marque D6, le contrat P-405. Le curseur est
+    déjà prêt pour le contrat suivant.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: La même macro en relatif
+    couleur: turquoise
+- id: l2-exemple-3
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub LigneSuivante()
+  - '    ActiveCell.Offset(1, -3).Range("A1").Select'
+  - End Sub
+  feuille: *id003
+  etats:
+  - visibles: 3
+    valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      D1: Statut
+      A2: P-401
+      B2: Nord
+      C2: 1 200
+      A3: P-402
+      B3: Sud
+      C3: 2 400
+      A4: P-403
+      B4: Est
+      C4: '800'
+      A5: P-404
+      B5: Nord
+      C5: 1 600
+      A6: P-405
+      B6: Sud
+      C6: 1 000
+      D2: Vérifié
+      D3: Vérifié
+    gras: *id002
+    cellule: D3
+  - a: mot:lignes
+    surligne:
+    - 2
+    note: 'Offset(lignes, colonnes) : d''abord les lignes'
+  - a: mot:moins
+    note: 1 ligne vers le bas, 3 colonnes vers la gauche
+  - a: mot:lance
+    surligne: []
+    actif: 2
+    cellule: A4
+    calcul: D3 → ligne 3 + 1 = 4, colonne D − 3 = A
+  - a: mot:a4
+    actif: null
+    resultat: De D3, Offset(1, -3) mène en A4
+  voix: Voici le troisième exemple, pour bien compter les déplacements. Dans Offset, le premier nombre compte les lignes,
+    et le second compte les colonnes. Un nombre positif va vers le bas ou vers la droite, et un nombre moins un, moins deux
+    ou moins trois va vers le haut ou vers la gauche. Ici, Offset un, moins trois descend d'une ligne et recule de trois colonnes.
+    On lance la macro depuis D3. La ligne trois devient la ligne quatre, et la colonne D recule jusqu'à la colonne A. Le curseur
+    arrive en A4, au début du contrat suivant.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Compter un déplacement Offset
+    couleur: turquoise
+- id: l2-erreur
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub Droite()
+  - '    ActiveCell.Offset(1, 0).Range("A1").Select'
+  - End Sub
+  feuille: *id003
+  etats:
+  - visibles: 3
+    valeurs: *id001
+    gras: *id002
+    cellule: C2
+    note: 'But : passer de C2 à D2, une colonne à droite'
+  - a: mot:croit
+    surligne:
+    - 2
+    note: Offset(1, 0) pour aller à droite ?
+  - a: mot:descend
+    surligne: []
+    actif: 2
+    cellule: C3
+    faux: true
+    note: 'Offset(1, 0) descend d''une ligne : C3'
+  - a: mot:zéro#2
+    actif: null
+    faux: false
+    cellule: D2
+    note: 'Pour aller à droite : Offset(0, 1)'
+    resultat: Offset(lignes, colonnes), jamais l'inverse
+  voix: Attention à une erreur fréquente. On veut passer de C2 à D2, une colonne à droite. On croit qu'il suffit d'écrire
+    Offset un, zéro. Mais le premier nombre compte les lignes, et la macro descend d'une ligne, en C3. Pour aller à droite,
+    il faut zéro ligne et une colonne, donc Offset zéro, un.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Lignes et colonnes inversées
+    couleur: orange
+- id: l2-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Les références relatives
+  points:
+  - texte: 'Absolu : la macro revient toujours aux mêmes cellules'
+    a: mot:absolu
+  - texte: 'Relatif : elle part de la cellule active'
+    a: mot:relatif
+  - texte: Offset(lignes, colonnes), bas et droite positifs
+    a: mot:offset
+  - texte: Bouton Utiliser les références relatives, avant d'enregistrer
+    a: mot:avant
+  voix: Ce qu'il faut retenir. En absolu, la macro revient toujours aux mêmes cellules. En relatif, elle part de la cellule
+    active. Offset compte d'abord les lignes, puis les colonnes, et le bas et la droite sont positifs. On active le bouton
+    Utiliser les références relatives avant d'enregistrer les gestes.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
