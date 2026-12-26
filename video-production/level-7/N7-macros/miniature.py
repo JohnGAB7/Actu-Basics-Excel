@@ -18,7 +18,7 @@ TEXTES = {
     "fr": {"tag": "EXCEL · NIVEAU 7", "mots": ["Enregistrer.", "Lire.", "Automatiser."], "chiffre": "7"},
     "en": {"tag": "EXCEL · LEVEL 7", "mots": ["Record.", "Read.", "Automate."], "chiffre": "7"},
 }
-ZONE_GRAPHIQUE = (96, 170, 1760, 870)    # l'éditeur et la feuille dans l'image 1920 x 1080 du projet
+ZONE_GRAPHIQUE = (96, 170, 1215, 870)    # l'éditeur de code dans l'image 1920 x 1080 du projet
 
 
 def police(nom, taille):
@@ -40,7 +40,7 @@ def miniature(langue, image):
     d.text((40, 40), t["chiffre"], font=police("Inter-Black.otf", 560), fill="#1A4168")
     d.text((60, 60), t["tag"], font=police("Inter-Bold.otf", 34), fill=TURQUOISE)
     taille = 96            # réduite si le mot le plus long toucherait la tête du personnage
-    while max(d.textlength(m, font=police("Inter-ExtraBold.otf", taille)) for m in t["mots"]) > 470:
+    while max(d.textlength(m, font=police("Inter-ExtraBold.otf", taille)) for m in t["mots"]) > 430:
         taille -= 2
     f = police("Inter-ExtraBold.otf", taille)
     y = 130
