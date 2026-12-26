@@ -1,0 +1,308 @@
+# Excel Niveau 7 — leçon 3 : lire le code dans l'éditeur (EN). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; l'éditeur Visual Basic est dessiné par le moteur (type « code »), pas une capture d'Excel.
+# Traduction : traduction/appliquer.py
+langue: en
+nom_fichier: actu-basics-n7-lesson-3-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+  annuler: Cancel
+sequences:
+- id: l3-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: 'The Visual Basic Editor: modules, procedures and statements'
+  points:
+  - texte: Alt + F11 opens the editor, the code is stored in modules
+    a: mot:modules
+  - texte: 'A macro is a procedure: Sub Name() … End Sub'
+    a: mot:procedure
+  - texte: One statement per line, read from top to bottom
+    a: mot:top
+  - texte: Object.Property = value, for example Range("A1").Font.Bold = True
+    a: mot:object
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  fondu: 0
+  perso:
+    image: john-prof-montre
+  voix: First, here is the definition. The shortcut Alt and F11 opens the Visual Basic Editor, where the code is stored in
+    modules. A macro is a procedure, which starts with Sub followed by its name, and ends with End Sub. In between, every
+    line is a statement, and Excel reads them from top to bottom. A statement often follows the same pattern, an object, a
+    dot, a property, then the equals sign and the new value.
+- id: l3-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: 'A sentence: what, which feature, which value'
+  points:
+  - texte: 'Range("A1"): cell A1, the what'
+    a: mot:what
+  - texte: '.Font.Bold: its font, bold, the feature'
+    a: mot:feature
+  - texte: '= True: the new value, true'
+    a: mot:true
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+  voix: In plain words, a statement reads like a sentence. First the what, cell A1. Then the feature, its font in bold. Finally
+    the value, True. Cell A1 is made bold.
+- id: l3-exemple-1
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub Title()
+  - '    '' Sheet title'
+  - '    Range("A1").Value = "Policies 2026"'
+  - '    Range("A1").Font.Bold = True'
+  - '    Range("A1").Font.Size = 14'
+  - End Sub
+  etats:
+  - visibles: 6
+  - a: mot:sub
+    surligne:
+    - 1
+    - 6
+    note: The start and the end of the Title procedure
+  - a: mot:comment
+    surligne:
+    - 2
+    note: 'A comment: Excel does not run it'
+  - a: mot:value
+    surligne:
+    - 3
+    note: 'Range("A1").Value: the content of A1'
+  - a: mot:font
+    surligne:
+    - 4
+    - 5
+    note: 'Font.Bold and Font.Size: the font of A1'
+  - a: mot:three
+    surligne: []
+    resultat: Three statements, read from top to bottom
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: Read a procedure
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:three
+  voix: Here is a first example, to read line by line. Sub Title opens the procedure, and End Sub closes it. The second line
+    starts with an apostrophe, so it is a comment, which Excel does not run. Next, the Value property of cell A1 receives
+    the text Policies 2026. The next two lines change the font of A1, to bold, then to size fourteen. So the macro runs three
+    statements, read from top to bottom.
+- id: l3-exemple-2
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub FormatHeaders()
+  - '    Range("A1:C1").Select'
+  - '    Selection.Font.Bold = True'
+  - '    Columns("A:C").EntireColumn.AutoFit'
+  - End Sub
+  - ''
+  - Sub FormatHeaders2()
+  - '    '' Bold headers, autofit columns'
+  - '    Range("A1:C1").Font.Bold = True'
+  - '    Columns("A:C").AutoFit'
+  - End Sub
+  lignes_min: 11
+  etats:
+  - visibles: 5
+  - a: mot:select
+    surligne:
+    - 2
+    - 3
+    note: 'Select, then Selection: two lines for a single action'
+  - a: mot:directly
+    visibles: 11
+    taper: true
+    surligne: []
+    note: We act on the object directly
+  - a: mot:same
+    surligne:
+    - 9
+    - 10
+    resultat: Same result, without selecting anything
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: Simplify the recorded code
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:same
+  voix: Here is the second example. The recorder writes down everything you do, selections included. It selects the cells
+    with Select, then it acts on the Selection. You can simplify by acting directly on the object. You type a new procedure,
+    with a comment, then a line that makes A1 to C1 bold, and a line that autofits the columns. The result is the same, with
+    fewer lines, and the macro does not change the selection.
+- id: l3-exemple-3
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub FormatHeaders2()
+  - '    '' Bold headers, autofit columns'
+  - '    Range("A1:C1").Font.Bold = True'
+  - '    Columns("A:C").AutoFit'
+  - End Sub
+  feuille:
+    colonnes: 3
+    lignes: 6
+    nom: Policies sheet
+    largeur: 500
+  etats:
+  - visibles: 5
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      A2: P-401
+      B2: North
+      C2: 1,200
+      A3: P-402
+      B3: South
+      C3: 2,400
+      A4: P-403
+      B4: East
+      C4: '800'
+      A5: P-404
+      B5: North
+      C5: 1,600
+      A6: P-405
+      B6: South
+      C6: 1,000
+    cellule: null
+  - a: mot:f8
+    actif: 1
+    note: 'Cursor in the procedure, then F8: step by step'
+  - a: mot:comment
+    actif: 3
+    note: The comment is skipped
+  - a: mot:bold
+    actif: 4
+    gras:
+    - A1
+    - B1
+    - C1
+    note: 'Line 3 runs: bold headers'
+  - a: mot:end
+    actif: 5
+    note: 'End Sub: the macro ends'
+  - a: mot:spot
+    actif: null
+    resultat: F8 shows the effect of each line
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: Step through with F8
+    couleur: turquoise
+  voix: Here is the third example. You place the cursor in the procedure, then you press F8. The first line lights up in yellow,
+    it is the next statement to run. You press F8 again, and the comment is skipped. One more press runs the yellow line,
+    and the headers turn bold on the sheet. One more press, and you reach the end. Stepping through lets you spot the effect
+    of each line.
+- id: l3-erreur
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub MakeBold()
+  - '    Range("A1:C1").Font.Bold = Yes'
+  - End Sub
+  feuille:
+    colonnes: 3
+    lignes: 6
+    nom: Policies sheet
+    largeur: 500
+  etats:
+  - visibles: 3
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      A2: P-401
+      B2: North
+      C2: 1,200
+      A3: P-402
+      B3: South
+      C3: 2,400
+      A4: P-403
+      B4: East
+      C4: '800'
+      A5: P-404
+      B5: North
+      C5: 1,600
+      A6: P-405
+      B6: South
+      C6: 1,000
+    cellule: null
+  - a: mot:speech
+    surligne:
+    - 2
+    note: Yes, as in everyday English?
+  - a: mot:no
+    surligne: []
+    actif: 2
+    faux: true
+    note: No message, and nothing turns bold
+  - a: mot:keywords
+    actif: null
+    faux: false
+    gras:
+    - A1
+    - B1
+    - C1
+    note: 'The code is in English: True and False'
+    resultat: Range("A1:C1").Font.Bold = True
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: Yes is not True
+    couleur: orange
+  voix: Watch out for a common mistake. We want to make the headers bold, and we write Yes, as in everyday speech. We run
+    the macro. There is no message, and yet nothing turns bold, because the word Yes means nothing to the language. The code
+    always uses its own keywords, with True for yes and False for no.
+- id: l3-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: Read the code
+  points:
+  - texte: 'Alt + F11: the editor, the code is in a module'
+    a: mot:module
+  - texte: Sub Name() … End Sub, one statement per line
+    a: mot:statement
+  - texte: Object.Property = value; the apostrophe comments
+    a: mot:apostrophe
+  - texte: F8 steps through; the code is in English
+    a: mot:english
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+  voix: Here is what to remember. Alt and F11 opens the editor, and the code sits in a module. A macro goes from Sub to End
+    Sub, with one statement per line. A statement gives a value to the property of an object, and the apostrophe starts a
+    comment. F8 steps through the code, and the code is written in English.

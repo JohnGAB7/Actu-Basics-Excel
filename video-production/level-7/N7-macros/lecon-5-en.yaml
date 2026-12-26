@@ -1,0 +1,406 @@
+# Excel Niveau 7 — leçon 5 : boucles et conditions (EN). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; l'éditeur Visual Basic est dessiné par le moteur (type « code »), pas une capture d'Excel.
+# Traduction : traduction/appliquer.py
+langue: en
+nom_fichier: actu-basics-n7-lesson-5-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+  annuler: Cancel
+sequences:
+- id: l5-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: For … Next repeats, If … Then … Else chooses
+  points:
+  - texte: 'For i = 2 To 6 … Next i: i takes 2, 3, 4, 5 and 6'
+    a: mot:takes
+  - texte: 'If condition Then … Else … End If: two paths'
+    a: mot:condition
+  - texte: 'Cells(i, 3): the cell changes on every pass'
+    a: mot:pass
+  - texte: 'Cells(Rows.Count, 1).End(xlUp).Row: the last filled row'
+    a: mot:last
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  fondu: 0
+  perso:
+    image: john-prof-montre
+  voix: First, here is the definition. A For loop repeats statements. With For i equals two to six, then Next i, the variable
+    i takes the values two, three, four, five and six. An If condition chooses between two paths. If the condition is true,
+    Excel runs the Then part, otherwise the Else part, up to End If. Inside a loop, Cells i, three points to a different cell
+    on every pass. And one line of code finds the last filled row, so that the loop adapts to the number of policies.
+- id: l5-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: A stamp on every card in the pile
+  points:
+  - texte: The loop takes the cards one by one, from top to bottom
+    a: mot:cards
+  - texte: The condition picks the stamp for each card
+    a: mot:chooses
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+  voix: In plain words, the loop takes the cards from the pile one by one, from top to bottom, and it does the same action
+    on each one. The condition looks at each card and chooses the right stamp.
+- id: l5-exemple-1
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub Commissions()
+  - '    Dim i As Long'
+  - '    For i = 2 To 6'
+  - '        Cells(i, 4).Value = Cells(i, 3).Value * 0.1'
+  - '    Next i'
+  - End Sub
+  feuille:
+    colonnes: 4
+    lignes: 7
+    nom: Policies sheet
+    largeur: 600
+  etats:
+  - visibles: 6
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      D1: Commission
+      A2: P-401
+      B2: North
+      C2: 1,200
+      A3: P-402
+      B3: South
+      C3: 2,400
+      A4: P-403
+      B4: East
+      C4: '800'
+      A5: P-404
+      B5: North
+      C5: 1,600
+      A6: P-405
+      B6: South
+      C6: 1,000
+    gras:
+    - A1
+    - B1
+    - C1
+    - D1
+    cellule: null
+  - a: mot:two
+    actif: 4
+    cellule: D2
+    valeurs:
+      D2: '120'
+    calcul: 'i = 2: D2 = 1,200 × 0.1 = 120'
+  - a: mot:three
+    actif: 4
+    cellule: D3
+    valeurs:
+      D3: '240'
+    calcul: 'i = 3: D3 = 2,400 × 0.1 = 240'
+  - a: mot:four#2
+    actif: 4
+    cellule: D4
+    valeurs:
+      D4: '80'
+      D5: '160'
+      D6: '100'
+    calcul: 'i = 4, 5, 6: 80, 160 and 100'
+  - a: mot:seven
+    actif: 6
+    cellule: null
+    resultat: Five commissions, €700 in all
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: A loop over the policies
+    couleur: turquoise
+  voix: Here is a first example. We work out the ten percent commission of each policy. On the first pass, i equals two. Line
+    four of the code writes in D2 one thousand two hundred times zero point one, which is one hundred twenty. On the second
+    pass, i equals three, and D3 receives two hundred forty. Then i takes four, five and six, for eighty, one hundred sixty
+    and one hundred. After the last pass, the loop stops. The five commissions come to seven hundred euros.
+- id: l5-exemple-2
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub Commissions2()
+  - '    Dim i As Long'
+  - '    For i = 2 To 6'
+  - '        If Cells(i, 3).Value >= 1500 Then'
+  - '            Cells(i, 4).Value = Cells(i, 3).Value * 0.12'
+  - '        Else'
+  - '            Cells(i, 4).Value = Cells(i, 3).Value * 0.1'
+  - '        End If'
+  - '    Next i'
+  - End Sub
+  feuille:
+    colonnes: 4
+    lignes: 7
+    nom: Policies sheet
+    largeur: 600
+  taille_code: 27
+  etats:
+  - visibles: 10
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      D1: Commission
+      A2: P-401
+      B2: North
+      C2: 1,200
+      A3: P-402
+      B3: South
+      C3: 2,400
+      A4: P-403
+      B4: East
+      C4: '800'
+      A5: P-404
+      B5: North
+      C5: 1,600
+      A6: P-405
+      B6: South
+      C6: 1,000
+    gras:
+    - A1
+    - B1
+    - C1
+    - D1
+    cellule: null
+  - a: mot:thousand
+    surligne:
+    - 4
+    note: 'Premium ≥ €1,500: 12%, otherwise 10%'
+  - a: mot:false
+    surligne: []
+    actif: 7
+    cellule: D2
+    valeurs:
+      D2: '120'
+    note: '1,200 < 1,500: 1,200 × 0.1 = 120'
+  - a: mot:threshold
+    actif: 5
+    cellule: D3
+    valeurs:
+      D3: '288'
+    note: '2,400 ≥ 1,500: 2,400 × 0.12 = 288'
+  - a: mot:eighty
+    actif: 5
+    cellule: D5
+    valeurs:
+      D4: '80'
+      D5: '192'
+    note: 800 × 0.1 = 80 · 1,600 × 0.12 = 192
+  - a: mot:finally
+    actif: null
+    cellule: D6
+    valeurs:
+      D6: '100'
+    note: 1,000 × 0.1 = 100
+    resultat: 120 + 288 + 80 + 192 + 100 = €780
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: A condition inside the loop
+    couleur: turquoise
+  voix: Here is the second example. The commission becomes twelve percent when the premium reaches one thousand five hundred
+    euros, and stays at ten percent otherwise. For P-401, one thousand two hundred is less than one thousand five hundred,
+    the condition is false, and Excel goes through Else, for one hundred twenty. For P-402, two thousand four hundred is above
+    the threshold, and the Then part gives two hundred eighty-eight. P-403 receives eighty, and P-404 receives one hundred
+    ninety-two. Finally, P-405 receives one hundred. The total is seven hundred eighty euros.
+- id: l5-exemple-3
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub Commissions3()
+  - '    Dim i As Long, lastRow As Long'
+  - '    lastRow = Cells(Rows.Count, 1).End(xlUp).Row'
+  - '    For i = 2 To lastRow'
+  - '        If Cells(i, 3).Value >= 1500 Then'
+  - '            Cells(i, 4).Value = Cells(i, 3).Value * 0.12'
+  - '        Else'
+  - '            Cells(i, 4).Value = Cells(i, 3).Value * 0.1'
+  - '        End If'
+  - '    Next i'
+  - End Sub
+  feuille:
+    colonnes: 4
+    lignes: 7
+    nom: Policies sheet
+    largeur: 600
+  taille_code: 26
+  etats:
+  - visibles: 11
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      D1: Commission
+      A2: P-401
+      B2: North
+      C2: 1,200
+      A3: P-402
+      B3: South
+      C3: 2,400
+      A4: P-403
+      B4: East
+      C4: '800'
+      A5: P-404
+      B5: North
+      C5: 1,600
+      A6: P-405
+      B6: South
+      C6: 1,000
+      D2: '120'
+      D3: '288'
+      D4: '80'
+      D5: '192'
+      D6: '100'
+      A7: P-406
+      B7: East
+      C7: 2,000
+    gras:
+    - A1
+    - B1
+    - C1
+    - D1
+    cellule: A7
+    note: 'A sixth policy arrives: P-406, row 7'
+  - a: mot:rows.count
+    actif: 3
+    note: From the bottom of column A, we go up
+  - a: mot:climbs
+    cellule: A7
+    calcul: lastRow = 7
+  - a: mot:last
+    actif: 6
+    cellule: D7
+    valeurs:
+      D7: '240'
+    calcul: 'i = 7: 2,000 ≥ 1,500, 2,000 × 0.12 = 240'
+  - a: mot:nothing
+    actif: null
+    cellule: null
+    resultat: 780 + 240 = €1,020, without changing the code
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: Adapt to the number of policies
+    couleur: turquoise
+  voix: Here is the third example. A sixth policy arrives, P-406, on row seven. With a loop from two to six, it would be left
+    out. The third line of the code starts at the very bottom of column A, with Rows.Count, then it climbs up to the last
+    filled cell. So the variable lastRow equals seven. The loop goes from two to lastRow, and P-406 receives two thousand
+    times zero point twelve, which is two hundred forty. The total goes up to one thousand twenty euros, and there is nothing
+    to change in the code next month.
+- id: l5-erreur
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub Commissions()
+  - '    Dim i As Long'
+  - '    For i = 1 To 6'
+  - '        Cells(i, 4).Value = Cells(i, 3).Value * 0.1'
+  - '    Next i'
+  - End Sub
+  feuille:
+    colonnes: 4
+    lignes: 6
+    nom: Policies sheet
+    largeur: 600
+  etats:
+  - visibles: 6
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      D1: Commission
+      A2: P-401
+      B2: North
+      C2: 1,200
+      A3: P-402
+      B3: South
+      C3: 2,400
+      A4: P-403
+      B4: East
+      C4: '800'
+      A5: P-404
+      B5: North
+      C5: 1,600
+      A6: P-405
+      B6: South
+      C6: 1,000
+    gras:
+    - A1
+    - B1
+    - C1
+    - D1
+    cellule: null
+  - a: mot:one
+    surligne:
+    - 3
+    note: The loop starts at 1?
+  - a: mot:header
+    surligne: []
+    actif: 4
+    cellule: C1
+    faux: true
+    message: 'Run-time error ''13'': Type mismatch'
+    note: 'Row 1: C1 holds “Premium”'
+  - a: mot:two
+    actif: null
+    message: null
+    faux: false
+    cellule: C2
+    note: 'For i = 2 To …: we skip the header row'
+    resultat: The loop starts at the first data row
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: The header row inside the loop
+    couleur: orange
+  voix: Watch out for a common mistake. We start the loop at one. On the first pass, i equals one, and the macro multiplies
+    cell C1, the header Premium, by zero point one. A text cannot be multiplied, and Excel shows a type mismatch error. The
+    loop must start at two, the first row of data.
+- id: l5-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: Loops and conditions
+  points:
+  - texte: For i = 2 To lastRow … Next i, from row 2
+    a: mot:row
+  - texte: If … Then … Else … End If chooses for each row
+    a: mot:chooses
+  - texte: Cells(i, column) moves to a new cell on every pass
+    a: mot:pass
+  - texte: The last filled row is found with End(xlUp)
+    a: mot:last
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+  voix: Here is what to remember. A For loop goes from row two to the last row, then Next. An If, Then, Else, End If condition
+    chooses for each row. With Cells i, the cell changes on every pass. And the last filled row is worked out, so that the
+    macro serves every month.

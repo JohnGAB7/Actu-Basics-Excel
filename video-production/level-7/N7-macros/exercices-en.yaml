@@ -1,0 +1,1020 @@
+# Excel Niveau 7 — exercices gradués, projet de niveau, résumé et clôture (EN). Généré par ecrire_ex.py.
+# DEC-058 : énoncé complet d'abord, la correction ne complète que les cases vides. Chiffres recalculés par verifier.py.
+# Un exercice par leçon, dans l'ordre 1 à 6 (vidéos fusionnées : leçon k + exercice k). Données fictives.
+# Traduction : traduction/appliquer.py
+langue: en
+nom_fichier: actu-basics-n7-exercises-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+  annuler: Cancel
+sequences:
+- id: ex-00-titre
+  type: chapitre
+  numero: 7
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: LAST STAGE
+  titre: Exercises and level project
+  detail: Six exercises from simple to exam style, then a full project
+  duree_min: 4
+  fondu: 0
+  son: jingle
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+- id: ex-00-methode
+  type: carton
+  surtitre: METHOD
+  texte: Read the question, pause, work it out, then compare
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Six graded exercises, then the Level 7 project. All the data is fictional.
+  perso:
+    image: john-prof-neutre
+  voix: Now it is time for the exercises. There are six of them, from simple to exam style, then a project that answers the
+    question from the start. They use the policies from the lessons. For each one, read the question and the code, pause the
+    video and work it out before you look at the solution.
+- id: ex-01-enonce
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Proposed name
+      B1: Valid?
+      C1: Why
+      A2: Format headers
+      A3: FormatHeaders
+      A4: 1Total
+      A5: Total_Month
+      A6: Workbook format
+    actif: B2
+    zone_nom: B2
+    formule: ''
+    note: Which macro names are valid? Which workbook format?
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 1
+    titre: Name and keep a macro
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+  compte_a_rebours: true
+  voix: Let's start with the first exercise. Here are four proposed names for a macro. Which ones are valid, and why? And
+    in which format must you save the workbook to keep the macro? Pause the video and work it out.
+- id: ex-01-correction
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Proposed name
+      B1: Valid?
+      C1: Why
+      A2: Format headers
+      A3: FormatHeaders
+      A4: 1Total
+      A5: Total_Month
+      A6: Workbook format
+    actif: B2
+    zone_nom: B2
+    formule: ''
+  - a: mot:space
+    valeurs:
+      A1: Proposed name
+      B1: Valid?
+      C1: Why
+      A2: Format headers
+      A3: FormatHeaders
+      A4: 1Total
+      A5: Total_Month
+      A6: Workbook format
+      B2: 'No'
+      C2: A space
+      B3: 'Yes'
+      C3: One word
+    remplissages:
+      B2: rouge
+      B3: vert
+  - a: mot:digit
+    valeurs:
+      A1: Proposed name
+      B1: Valid?
+      C1: Why
+      A2: Format headers
+      A3: FormatHeaders
+      A4: 1Total
+      A5: Total_Month
+      A6: Workbook format
+      B2: 'No'
+      C2: A space
+      B3: 'Yes'
+      C3: One word
+      B4: 'No'
+      C4: A digit first
+      B5: 'Yes'
+      C5: Letter, then _
+      B6: null
+      C6: null
+    remplissages:
+      B2: rouge
+      B3: vert
+      B4: rouge
+      B5: vert
+  - a: mot:xlsm
+    valeurs:
+      A1: Proposed name
+      B1: Valid?
+      C1: Why
+      A2: Format headers
+      A3: FormatHeaders
+      A4: 1Total
+      A5: Total_Month
+      A6: Workbook format
+      B2: 'No'
+      C2: A space
+      B3: 'Yes'
+      C3: One word
+      B4: 'No'
+      C4: A digit first
+      B5: 'Yes'
+      C5: Letter, then _
+      B6: .xlsm
+      C6: Keeps the macro
+    remplissages:
+      B2: rouge
+      B3: vert
+      B4: rouge
+      B5: vert
+      B6: vert
+    resultat: Two valid names, and an .xlsm workbook
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 1
+    titre: Solution · names and format
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:xlsm
+  voix: Here is the solution. Format headers is not valid, because a macro name cannot contain a space. FormatHeaders is valid,
+    as one word. One Total is not valid, because a name cannot start with a digit. Total, underscore, Month is valid, the
+    underscore is allowed. Finally, you save the workbook in the .xlsm format.
+- id: ex-02-enonce
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub CheckHere()
+  - '    ActiveCell.FormulaR1C1 = "Checked"'
+  - '    ActiveCell.Offset(1, 0).Range("A1").Select'
+  - End Sub
+  feuille:
+    colonnes: 4
+    lignes: 7
+    nom: Policies sheet
+    largeur: 600
+  etats:
+  - visibles: 4
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      D1: Status
+      A2: P-401
+      B2: North
+      C2: 1,200
+      A3: P-402
+      B3: South
+      C3: 2,400
+      A4: P-403
+      B4: East
+      C4: '800'
+      A5: P-404
+      B5: North
+      C5: 1,600
+      A6: P-405
+      B6: South
+      C6: 1,000
+    gras:
+    - A1
+    - B1
+    - C1
+    - D1
+    cellule: D3
+    note: 'Run three times from D3: which cells? Where does the cursor end?'
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 2
+    titre: Three runs from D3
+    couleur: turquoise
+  compte_a_rebours: true
+  voix: On to the second exercise. This macro was recorded with relative references. You place the cursor in D3, then you
+    run the macro three times in a row. Which cells hold the word Checked, and where is the cursor at the end? Pause the video
+    and work it out.
+- id: ex-02-correction
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub CheckHere()
+  - '    ActiveCell.FormulaR1C1 = "Checked"'
+  - '    ActiveCell.Offset(1, 0).Range("A1").Select'
+  - End Sub
+  feuille:
+    colonnes: 4
+    lignes: 7
+    nom: Policies sheet
+    largeur: 600
+  fondu: 0
+  etats:
+  - visibles: 4
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      D1: Status
+      A2: P-401
+      B2: North
+      C2: 1,200
+      A3: P-402
+      B3: South
+      C3: 2,400
+      A4: P-403
+      B4: East
+      C4: '800'
+      A5: P-404
+      B5: North
+      C5: 1,600
+      A6: P-405
+      B6: South
+      C6: 1,000
+    gras:
+    - A1
+    - B1
+    - C1
+    - D1
+    cellule: D3
+  - a: mot:first
+    actif: 2
+    valeurs:
+      D3: Checked
+  - a: mot:down
+    actif: 3
+    cellule: D4
+  - a: mot:second
+    actif: 2
+    valeurs:
+      D4: Checked
+  - a: mot:third
+    actif: 3
+    valeurs:
+      D5: Checked
+    cellule: D6
+  - a: mot:ends
+    actif: null
+    resultat: Checked in D3, D4 and D5 · cursor in D6
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 2
+    titre: Solution · three marked cells
+    couleur: or
+  voix: Here is the solution. On the first run, the macro writes Checked in D3, then it goes down one row, to D4. The second
+    run marks D4 and goes down to D5. The third run marks D5 and goes down to D6. So the word Checked is in D3, D4 and D5,
+    and the cursor ends in D6.
+- id: ex-03-enonce
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub Title()
+  - '    '' Sheet title'
+  - '    Range("A1").Value = "Policies 2026"'
+  - '    Range("A1").Font.Bold = True'
+  - '    Range("A1").Font.Size = 14'
+  - End Sub
+  feuille:
+    colonnes: 3
+    lignes: 3
+    nom: Summary sheet
+    largeur: 520
+  etats:
+  - visibles: 6
+    valeurs: {}
+    cellule: A1
+    note: How many statements run? What happens to A1?
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 3
+    titre: Read a procedure
+    couleur: turquoise
+  compte_a_rebours: true
+  voix: Here is the third exercise. Read this procedure line by line. How many statements does Excel really run, and what
+    happens to cell A1 of the Summary sheet? Pause the video and work it out.
+- id: ex-03-correction
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub Title()
+  - '    '' Sheet title'
+  - '    Range("A1").Value = "Policies 2026"'
+  - '    Range("A1").Font.Bold = True'
+  - '    Range("A1").Font.Size = 14'
+  - End Sub
+  feuille:
+    colonnes: 3
+    lignes: 3
+    nom: Summary sheet
+    largeur: 520
+  fondu: 0
+  etats:
+  - visibles: 6
+    valeurs: {}
+    cellule: A1
+  - a: mot:mark
+    surligne:
+    - 1
+    - 6
+    note: Sub and End Sub mark the procedure
+  - a: mot:comment
+    surligne:
+    - 2
+    note: The comment does not run
+  - a: mot:text
+    surligne:
+    - 3
+    valeurs:
+      A1: Policies 2026
+  - a: mot:bold
+    surligne:
+    - 4
+    - 5
+    gras:
+    - A1
+    note: Bold, then size 14
+  - a: mot:three
+    surligne: []
+    note: null
+    resultat: Three statements · A1 = Policies 2026, bold, size 14
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 3
+    titre: Solution · three statements
+    couleur: or
+  voix: Here is the solution. Sub and End Sub mark the procedure, they are not actions on the sheet. The second line is a
+    comment, which does not run. That leaves the line that writes the text Policies 2026 in A1, then the two lines that make
+    A1 bold and size fourteen. So Excel runs three statements.
+- id: ex-04-enonce
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub TotalSouth()
+  - '    Dim total As Double'
+  - '    total = Cells(3, 3).Value + Cells(6, 3).Value'
+  - '    Range("C8").Value = total'
+  - '    MsgBox "South premiums: " & total'
+  - End Sub
+  feuille:
+    colonnes: 3
+    lignes: 8
+    nom: Policies sheet
+    largeur: 520
+    hauteur_cellule: 48
+  etats:
+  - visibles: 6
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      A2: P-401
+      B2: North
+      C2: 1,200
+      A3: P-402
+      B3: South
+      C3: 2,400
+      A4: P-403
+      B4: East
+      C4: '800'
+      A5: P-404
+      B5: North
+      C5: 1,600
+      A6: P-405
+      B6: South
+      C6: 1,000
+    gras:
+    - A1
+    - B1
+    - C1
+    cellule: null
+    note: Which cells? What does C8 hold? Which message?
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 4
+    titre: Read Cells and a variable
+    couleur: turquoise
+  compte_a_rebours: true
+  voix: Here is the fourth exercise. Which cells do Cells three, three and Cells six, three point to? What will cell C8 hold,
+    and which message will appear? Pause the video and work it out.
+- id: ex-04-correction
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub TotalSouth()
+  - '    Dim total As Double'
+  - '    total = Cells(3, 3).Value + Cells(6, 3).Value'
+  - '    Range("C8").Value = total'
+  - '    MsgBox "South premiums: " & total'
+  - End Sub
+  feuille:
+    colonnes: 3
+    lignes: 8
+    nom: Policies sheet
+    largeur: 520
+    hauteur_cellule: 48
+  fondu: 0
+  etats:
+  - visibles: 6
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      A2: P-401
+      B2: North
+      C2: 1,200
+      A3: P-402
+      B3: South
+      C3: 2,400
+      A4: P-403
+      B4: East
+      C4: '800'
+      A5: P-404
+      B5: North
+      C5: 1,600
+      A6: P-405
+      B6: South
+      C6: 1,000
+    gras:
+    - A1
+    - B1
+    - C1
+    cellule: null
+  - a: mot:c3
+    actif: 3
+    cellule: C3
+    note: 'Cells(3, 3): row 3, column 3, so C3 = 2,400'
+  - a: mot:c6
+    cellule: C6
+    note: 'Cells(6, 3): row 6, column 3, so C6 = 1,000'
+  - a: mot:total
+    actif: 4
+    cellule: C8
+    valeurs:
+      C8: 3,400
+    note: total = 2,400 + 1,000 = 3,400
+  - a: mot:message
+    actif: 5
+    message: 'South premiums: 3400'
+    note: null
+  - a: mot:south
+    actif: null
+    resultat: C8 = 3,400 · the message shows 3400
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 4
+    titre: Solution · Cells and a variable
+    couleur: or
+  voix: Here is the solution. Cells three, three is row three and column three, so cell C3, two thousand four hundred. Cells
+    six, three is cell C6, one thousand. So the total is three thousand four hundred, and the macro writes it in C8. Finally,
+    the message shows South premiums, followed by three thousand four hundred.
+- id: ex-05-enonce
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub Classify()
+  - '    Dim i As Long, lastRow As Long'
+  - '    lastRow = Cells(Rows.Count, 1).End(xlUp).Row'
+  - '    For i = 2 To lastRow'
+  - '        If Cells(i, 3).Value >= 1500 Then'
+  - '            Cells(i, 4).Value = "Large"'
+  - '        Else'
+  - '            Cells(i, 4).Value = "Small"'
+  - '        End If'
+  - '    Next i'
+  - End Sub
+  feuille:
+    colonnes: 4
+    lignes: 7
+    nom: Policies sheet
+    largeur: 600
+  taille_code: 27
+  etats:
+  - visibles: 11
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      D1: Size
+      A2: P-401
+      B2: North
+      C2: 1,200
+      A3: P-402
+      B3: South
+      C3: 2,400
+      A4: P-403
+      B4: East
+      C4: '800'
+      A5: P-404
+      B5: North
+      C5: 1,600
+      A6: P-405
+      B6: South
+      C6: 1,000
+      A7: P-406
+      B7: East
+      C7: 2,000
+    gras:
+    - A1
+    - B1
+    - C1
+    - D1
+    cellule: null
+    note: Value of lastRow? How many passes? Column D? How many Large?
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 5
+    titre: Classify the policies
+    couleur: turquoise
+  compte_a_rebours: true
+  voix: Here is the fifth exercise, exam style. What is the value of the variable lastRow, and how many passes does the loop
+    make? What does the macro write in column D, and how many policies are classified Large? Pause the video and work it out.
+- id: ex-05-correction
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub Classify()
+  - '    Dim i As Long, lastRow As Long'
+  - '    lastRow = Cells(Rows.Count, 1).End(xlUp).Row'
+  - '    For i = 2 To lastRow'
+  - '        If Cells(i, 3).Value >= 1500 Then'
+  - '            Cells(i, 4).Value = "Large"'
+  - '        Else'
+  - '            Cells(i, 4).Value = "Small"'
+  - '        End If'
+  - '    Next i'
+  - End Sub
+  feuille:
+    colonnes: 4
+    lignes: 7
+    nom: Policies sheet
+    largeur: 600
+  fondu: 0
+  taille_code: 27
+  etats:
+  - visibles: 11
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      D1: Size
+      A2: P-401
+      B2: North
+      C2: 1,200
+      A3: P-402
+      B3: South
+      C3: 2,400
+      A4: P-403
+      B4: East
+      C4: '800'
+      A5: P-404
+      B5: North
+      C5: 1,600
+      A6: P-405
+      B6: South
+      C6: 1,000
+      A7: P-406
+      B7: East
+      C7: 2,000
+    gras:
+    - A1
+    - B1
+    - C1
+    - D1
+    cellule: null
+  - a: mot:seven
+    actif: 3
+    cellule: A7
+    note: 'lastRow = 7: the loop goes from 2 to 7, six passes'
+  - a: mot:below
+    actif: 8
+    cellule: D2
+    valeurs:
+      D2: Small
+    note: '1,200 < 1,500: Small'
+  - a: mot:reaches
+    actif: 6
+    cellule: D3
+    valeurs:
+      D3: Large
+    note: '2,400 ≥ 1,500: Large'
+  - a: mot:next
+    actif: 10
+    cellule: null
+    valeurs:
+      D4: Small
+      D5: Large
+      D6: Small
+      D7: Large
+    note: 800 Small · 1,600 Large · 1,000 Small · 2,000 Large
+  - a: mot:end
+    actif: null
+    remplissages:
+      D3: vert
+      D5: vert
+      D7: vert
+    note: null
+    resultat: lastRow = 7 · six passes · three Large, three Small
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 5
+    titre: Solution · loop and condition
+    couleur: or
+  voix: Here is the solution. The last filled cell of column A is on row seven, so lastRow equals seven, and the loop makes
+    six passes, from two to seven. For P-401, one thousand two hundred is below the threshold, and the macro writes Small.
+    For P-402, two thousand four hundred reaches the threshold, and it writes Large. The next policies give Small, Large,
+    Small and Large. In the end, there are three Large policies and three Small policies.
+- id: ex-06-enonce
+  type: schema
+  colonnes: 2
+  lignes: 5
+  largeur_cellule: 440
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Situation
+      B1: Good practice
+      A2: Run the ClearAll macro
+      A3: Team workbook, yellow bar
+      A4: Unknown .xlsm attachment
+      A5: Run a macro in one click
+    actif: B2
+    zone_nom: B2
+    formule: ''
+    note: Which good practice for each situation?
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 6
+    titre: The right habits
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+  compte_a_rebours: true
+  voix: Here is the sixth exercise. For each of these four situations, what is the good practice? Pause the video and work
+    it out.
+- id: ex-06-correction
+  type: schema
+  colonnes: 2
+  lignes: 5
+  largeur_cellule: 440
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Situation
+      B1: Good practice
+      A2: Run the ClearAll macro
+      A3: Team workbook, yellow bar
+      A4: Unknown .xlsm attachment
+      A5: Run a macro in one click
+    actif: B2
+    zone_nom: B2
+    formule: ''
+  - a: mot:clearall
+    valeurs:
+      A1: Situation
+      B1: Good practice
+      A2: Run the ClearAll macro
+      A3: Team workbook, yellow bar
+      A4: Unknown .xlsm attachment
+      A5: Run a macro in one click
+      B2: Save first
+    remplissages:
+      B2: vert
+  - a: mot:team
+    valeurs:
+      A1: Situation
+      B1: Good practice
+      A2: Run the ClearAll macro
+      A3: Team workbook, yellow bar
+      A4: Unknown .xlsm attachment
+      A5: Run a macro in one click
+      B2: Save first
+      B3: Enable Content
+    remplissages:
+      B2: vert
+      B3: vert
+  - a: mot:unknown
+    valeurs:
+      A1: Situation
+      B1: Good practice
+      A2: Run the ClearAll macro
+      A3: Team workbook, yellow bar
+      A4: Unknown .xlsm attachment
+      A5: Run a macro in one click
+      B2: Save first
+      B3: Enable Content
+      B4: Do not enable
+      B5: null
+    remplissages:
+      B2: vert
+      B3: vert
+      B4: rouge
+  - a: mot:shape
+    valeurs:
+      A1: Situation
+      B1: Good practice
+      A2: Run the ClearAll macro
+      A3: Team workbook, yellow bar
+      A4: Unknown .xlsm attachment
+      A5: Run a macro in one click
+      B2: Save first
+      B3: Enable Content
+      B4: Do not enable
+      B5: Shape + Assign
+    remplissages:
+      B2: vert
+      B3: vert
+      B4: rouge
+      B5: vert
+    resultat: Save, trust, and a button
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 6
+    titre: Solution · the right habits
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:shape
+  voix: Here is the solution. Before running the ClearAll macro, you save the workbook, because it cannot be undone. The team
+    workbook comes from a trusted source, so you can enable the content. The unknown attachment must never be enabled. And
+    to run a macro in one click, you draw a shape, then you assign the macro to it.
+- id: ex-07-projet-enonce
+  type: carton
+  surtitre: LEVEL 7 PROJECT
+  texte: The monthly report in one click
+  points:
+  - texte: 1. Make the headers A1:D1 bold
+    a: mot:bold
+  - texte: 2. Find the last filled row
+    a: mot:last
+  - texte: '3. Commission: 12% if the premium reaches €1,500, otherwise 10%'
+    a: mot:commission
+  - texte: 4. Show the total of the commissions, then a button
+    a: mot:button
+  apres: 10
+  bruitages: true
+  zoom_continu: true
+  compte_a_rebours: true
+  transition: pinceau
+  perso:
+    image: john-prof-invite
+  voix: Finally, here is the Level 7 project, the question from the start. Write a MonthlyReport macro in four steps. One,
+    make the headers bold. Two, find the last filled row. Three, work out the commission of each policy, twelve percent if
+    the premium reaches one thousand five hundred euros, otherwise ten percent. Four, show the total of the commissions, and
+    run the macro with a button. Pause the video, and write all the code.
+- id: ex-07-projet-correction
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub MonthlyReport()
+  - '    Dim i As Long, lastRow As Long, total As Double'
+  - '    Range("A1:D1").Font.Bold = True'
+  - '    lastRow = Cells(Rows.Count, 1).End(xlUp).Row'
+  - '    For i = 2 To lastRow'
+  - '        If Cells(i, 3).Value >= 1500 Then'
+  - '            Cells(i, 4).Value = Cells(i, 3).Value * 0.12'
+  - '        Else'
+  - '            Cells(i, 4).Value = Cells(i, 3).Value * 0.1'
+  - '        End If'
+  - '    Next i'
+  - '    total = WorksheetFunction.Sum(Range("D2:D" & lastRow))'
+  - '    MsgBox "Commissions: " & total'
+  - End Sub
+  feuille:
+    colonnes: 4
+    lignes: 7
+    nom: Policies sheet
+    largeur: 560
+    hauteur_cellule: 48
+  fondu: 0
+  taille_code: 27
+  lignes_min: 14
+  etats:
+  - visibles: 0
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      D1: Commission
+      A2: P-401
+      B2: North
+      C2: 1,200
+      A3: P-402
+      B3: South
+      C3: 2,400
+      A4: P-403
+      B4: East
+      C4: '800'
+      A5: P-404
+      B5: North
+      C5: 1,600
+      A6: P-405
+      B6: South
+      C6: 1,000
+      A7: P-406
+      B7: East
+      C7: 2,000
+    cellule: null
+  - a: mot:procedure
+    visibles: 14
+    taper: true
+  - a: mot:bold
+    actif: 3
+    gras:
+    - A1
+    - B1
+    - C1
+    - D1
+  - a: mot:lastrow
+    actif: 4
+    cellule: A7
+    note: lastRow = 7
+  - a: mot:works
+    actif: 9
+    cellule: D2
+    valeurs:
+      D2: '120'
+      D3: '288'
+    note: 1,200 × 0.1 = 120 · 2,400 × 0.12 = 288
+  - a: mot:other
+    actif: 11
+    cellule: D7
+    valeurs:
+      D2: '120'
+      D3: '288'
+      D4: '80'
+      D5: '192'
+      D6: '100'
+      D7: '240'
+    note: 80 · 192 · 100 · 2,000 × 0.12 = 240
+  - a: mot:sum
+    actif: 12
+    cellule: null
+    note: total = 120 + 288 + 80 + 192 + 100 + 240 = 1,020
+  - a: mot:message
+    actif: 13
+    message: 'Commissions: 1020'
+  - a: mot:button
+    actif: null
+    resultat: One button, and the whole report is redone every month
+  apres: 2.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: LEVEL 7 PROJECT
+    titre: Solution · the monthly report
+    couleur: or
+  voix: Here is the solution. We type the procedure MonthlyReport. The first statement makes the headers bold. Then the variable
+    lastRow finds row seven, the row of P-406. The loop then works out each commission. For P-401, one hundred twenty euros,
+    and for P-402, two hundred eighty-eight. The other policies give eighty, one hundred ninety-two, one hundred, and two
+    hundred forty for P-406. The variable total receives the sum of the commissions, and the message shows one thousand twenty
+    euros. All that is left is to assign the macro to a button, and the report is redone every month in one click.
+- id: ex-90-resume
+  type: carton
+  surtitre: LEVEL 7 SUMMARY
+  texte: What to remember
+  points:
+  - texte: Record a macro, then save as .xlsm
+    a: mot:record
+  - texte: Relative references · Offset(rows, columns)
+    a: mot:relative
+  - texte: Sub … End Sub · Object.Property = value · F8
+    a: mot:read
+  - texte: Range, Cells(row, column), Dim, MsgBox
+    a: mot:cells
+  - texte: For … Next, If … Then … Else, last row · a button, and security
+    a: mot:loop
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre
+  voix: Let's sum up Level 7. You record a macro, then you keep the workbook in the .xlsm format. Relative references make
+    the macro start from the active cell. You read the code in the editor, one statement per line, and you step through it
+    with F8. You point to cells with Range or Cells, you store values in variables, and MsgBox shows a message. Finally, a
+    loop and a condition handle every policy, a button runs the macro, and you only enable trusted macros.
+- id: ex-91-action
+  type: carton
+  surtitre: YOUR TURN
+  texte: Which repetitive task will you automate?
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Answer in the comments · like · share the video · subscribe
+  perso:
+    image: john-prof-joie
+    bulle: Your score?
+    a_bulle: 1.0
+  voix: If this video helped you, like it, share it and subscribe. And tell me in the comments how many exercises out of six
+    you got right, and which repetitive task you will automate with a macro!
+- id: ex-92-suite
+  type: carton
+  surtitre: COMING NEXT
+  texte: 'Level 8: Excel at work'
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Dashboards, insurance cases, checks. Coming soon on the channel.
+  perso:
+    image: john-prof-cahier
+  voix: Coming next is Level 8, Excel at work. You will build dashboards and complete insurance cases, with everything you
+    have learned.
+- id: ex-93-merci
+  type: carton
+  surtitre: THANK YOU
+  texte: Well done, you have finished Level 7!
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Excel path · Actu-Basics
+  perso:
+    image: john-prof-pouce
+    bulle: See you soon!
+    a_bulle: 1.0
+  voix: Thank you for following all of Level 7. Well done for your work, and see you very soon on Actu-Basics!
+- id: ex-99-fin
+  type: fin
+  texte: Thank you and see you soon!
+  lien: Actu-Basics Excel · Level 7 · Macros
+  mentions:
+  - Fictional data · Actu-Basics Insurance is a fictional company
+  duree_min: 6

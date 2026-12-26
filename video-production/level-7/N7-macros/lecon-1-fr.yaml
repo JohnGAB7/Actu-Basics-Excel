@@ -1,0 +1,312 @@
+# Excel Niveau 7 — leçon 1 : enregistrer une macro (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; l'éditeur Visual Basic est dessiné par le moteur (type « code »), pas une capture d'Excel.
+langue: fr
+nom_fichier: actu-basics-n7-lecon-1-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+  annuler: Annuler
+sequences:
+- id: l1-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Une macro est une suite d'actions enregistrée, qu'Excel rejoue en un clic
+  points:
+  - texte: Onglet Développeur > Enregistrer une macro, puis Arrêter l'enregistrement
+    a: mot:développeur
+  - texte: Excel écrit chaque geste en code, dans le langage VBA
+    a: mot:écrit
+  - texte: Affichage > Macros, ou un raccourci, pour la rejouer
+    a: mot:rejouer
+  - texte: Classeur .xlsm obligatoire pour garder les macros
+    a: mot:prenant
+  voix: Voici d'abord la définition. Une macro est une suite d'actions enregistrée, qu'Excel peut rejouer en un seul clic.
+    On l'enregistre dans l'onglet Développeur, avec le bouton Enregistrer une macro, puis Arrêter l'enregistrement. Pendant
+    ce temps, Excel écrit chaque geste en code, dans le langage Visual Basic pour Applications. Pour rejouer la macro, on
+    passe par Affichage, puis Macros, ou par son raccourci. Et pour la garder, le classeur doit être enregistré comme classeur
+    prenant en charge les macros.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  fondu: 0
+  perso:
+    image: john-prof-montre
+- id: l1-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Un magnétophone pour tes gestes dans Excel
+  points:
+  - texte: Enregistrer, faire les gestes une fois, puis arrêter
+    a: mot:arrêter
+  - texte: 'Lecture : Excel refait les mêmes gestes, sans erreur'
+    a: mot:lecture
+  voix: En clair, l'enregistreur de macros est un magnétophone. On appuie sur enregistrer, on fait les gestes une seule fois,
+    puis on appuie sur arrêter. Ensuite, chaque lecture refait exactement les mêmes gestes, sans oubli et sans erreur.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+- id: l1-exemple-1
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      A2: P-401
+      B2: Nord
+      C2: 1 200
+      A3: P-402
+      B3: Sud
+      C3: 2 400
+      A4: P-403
+      B4: Est
+      C4: '800'
+      A5: P-404
+      B5: Nord
+      C5: 1 600
+      A6: P-405
+      B6: Sud
+      C6: 1 000
+    actif: A1
+    zone_nom: A1
+    formule: Contrat
+    note: Fichier > Options > Personnaliser le ruban > cocher Développeur
+  - a: mot:apparaît
+    note: 'Un nouvel onglet : Développeur, avec Enregistrer une macro'
+  - a: mot:nommer
+    selection: A1:C1
+    actif: A1
+    note: Nom MiseEnForme · raccourci Ctrl + Maj + M · Ce classeur
+  - a: mot:gras
+    remplissages:
+      A1:C1: bleu
+    note: 'Les gestes : en-têtes en gras, colonnes ajustées'
+  - a: mot:arrête
+    selection: null
+    remplissages: {}
+    actif: A1
+    note: Développeur > Arrêter l'enregistrement
+    resultat: La macro MiseEnForme est enregistrée
+  voix: Voici un premier exemple. L'onglet Développeur est caché au départ. On l'affiche dans Fichier, Options, Personnaliser
+    le ruban, en cochant la case Développeur. Le nouvel onglet apparaît, avec le bouton Enregistrer une macro. On clique dessus,
+    et une boîte demande de nommer la macro. On écrit MiseEnForme, en un seul mot, on choisit le raccourci Contrôle, Majuscule
+    et M, puis on garde Ce classeur. Ensuite, on fait les gestes une seule fois. On sélectionne les en-têtes, on les met en
+    gras, puis on ajuste la largeur des colonnes. Enfin, on arrête l'enregistrement.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Enregistrer la macro MiseEnForme
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:arrête
+- id: l1-exemple-2
+  type: code
+  fenetre: Module1 (Code)
+  lignes: &id001
+  - Sub MiseEnForme()
+  - ''''
+  - ''' MiseEnForme Macro'
+  - ''''
+  - '    Range("A1:C1").Select'
+  - '    Selection.Font.Bold = True'
+  - '    Columns("A:C").EntireColumn.AutoFit'
+  - End Sub
+  etats:
+  - visibles: 0
+    boite:
+      titre: Enregistrer une macro
+      champs:
+      - - Nom de la macro
+        - MiseEnForme
+      - - Touche de raccourci
+        - Ctrl + Maj + M
+      - - Enregistrer la macro dans
+        - Ce classeur
+  - a: mot:module
+    boite: null
+    visibles: 8
+    note: 'Développeur > Visual Basic : le code écrit par Excel'
+  - a: mot:apostrophe
+    surligne:
+    - 2
+    - 3
+    - 4
+    note: 'Lignes vertes : des commentaires, ignorés par Excel'
+  - a: mot:sélectionne
+    surligne:
+    - 5
+    - 6
+    note: Sélectionner A1:C1, puis mettre la sélection en gras
+  - a: mot:largeur
+    surligne:
+    - 7
+    note: Ajuster la largeur des colonnes A à C
+  - a: mot:recette
+    surligne: []
+    resultat: Chaque geste est devenu une ligne de code
+  voix: Voyons maintenant ce qu'Excel a écrit. Dans l'onglet Développeur, le bouton Visual Basic ouvre l'éditeur, et le code
+    se trouve dans un module. La macro commence par le mot Sub, suivi de son nom, et finit par End Sub. Les lignes qui commencent
+    par une apostrophe sont des commentaires, que l'enregistreur ajoute et qu'Excel ignore. Puis la macro sélectionne les
+    cellules A1 à C1, et elle met la sélection en gras. La ligne suivante ajuste la largeur des colonnes. Tout le code forme
+    une recette, une ligne par geste.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Le code écrit par l'enregistreur
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:recette
+- id: l1-exemple-3
+  type: code
+  fenetre: Module1 (Code)
+  lignes: *id001
+  feuille:
+    colonnes: 3
+    lignes: 4
+    nom: Feuille Février
+    largeur: 500
+  etats:
+  - visibles: 8
+    valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      A2: P-406
+      B2: Est
+      C2: 2 000
+      A3: P-407
+      B3: Nord
+      C3: '900'
+      A4: P-408
+      B4: Sud
+      C4: 1 500
+    cellule: A1
+  - a: mot:raccourci
+    actif: 5
+    note: Ctrl + Maj + M lance MiseEnForme
+  - a: mot:gras
+    actif: 6
+    gras:
+    - A1
+    - B1
+    - C1
+    cellule: null
+  - a: mot:colonnes
+    actif: 7
+  - a: mot:secondes
+    actif: null
+    resultat: La feuille de février est prête en une seconde
+  voix: Voici le troisième exemple. Le mois suivant, la feuille de février arrive, avec ses trois nouveaux contrats et des
+    en-têtes ordinaires. On appuie sur le raccourci Contrôle, Majuscule et M. La macro sélectionne les en-têtes, et elle les
+    met en gras. Puis elle ajuste les colonnes. Le travail qui demandait plusieurs clics se fait maintenant en quelques secondes,
+    toujours de la même façon.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Rejouer la macro le mois suivant
+    couleur: turquoise
+- id: l1-erreur
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      A2: P-401
+      B2: Nord
+      C2: 1 200
+      A3: P-402
+      B3: Sud
+      C3: 2 400
+      A4: P-403
+      B4: Est
+      C4: '800'
+      A5: P-404
+      B5: Nord
+      C5: 1 600
+      A6: P-405
+      B6: Sud
+      C6: 1 000
+    actif: A1
+    zone_nom: A1
+    formule: Contrat
+    note: Fichier > Enregistrer sous > Classeur Excel (*.xlsx)
+  - a: mot:avertit
+    alerte:
+      titre: Microsoft Excel
+      texte: 'Les éléments suivants ne peuvent pas être enregistrés dans des classeurs sans macros : projet VB'
+  - a: mot:perdue
+    alerte: null
+    faux: true
+    note: En .xlsx, la macro est supprimée à l'enregistrement
+  - a: mot:prenant
+    faux: false
+    note: 'Type : Classeur Excel (prenant en charge les macros) (*.xlsm)'
+    resultat: contrats-2026.xlsm garde la macro
+  voix: Attention à une erreur très fréquente. Le classeur est terminé, et on l'enregistre comme d'habitude, au format classeur
+    Excel ordinaire. Excel avertit que le projet Visual Basic ne peut pas être enregistré dans un classeur sans macros. Si
+    on clique sur Oui sans lire, la macro est perdue. Pour la garder, on choisit le type classeur Excel prenant en charge
+    les macros, dont l'extension est .xlsm.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Une macro perdue à l'enregistrement
+    couleur: orange
+  perso:
+    image: john-prof-determine
+- id: l1-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Enregistrer une macro
+  points:
+  - texte: Développeur > Enregistrer une macro, les gestes, puis Arrêter
+    a: mot:arrêter
+  - texte: Un nom en un seul mot, qui commence par une lettre
+    a: mot:nom
+  - texte: Le code est dans l'éditeur Visual Basic, dans un module
+    a: mot:module
+  - texte: Toujours enregistrer en .xlsm
+    a: mot:toujours
+  voix: Ce qu'il faut retenir. On affiche l'onglet Développeur, on clique sur Enregistrer une macro, on fait les gestes, puis
+    on clique sur Arrêter. On donne un nom en un seul mot, qui commence par une lettre. Le code se trouve dans un module de
+    l'éditeur Visual Basic. Et on enregistre toujours le classeur en .xlsm.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce

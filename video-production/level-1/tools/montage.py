@@ -1616,6 +1616,375 @@ class Montage:
         ctx.show_text(txt.get("graphique", "GRAPHIQUE — tracé par Actu-Basics, pas une capture d'Excel"))
         self.draw_perso(ctx, s, lt)
 
+    # ---- éditeur VBA animé (Niveau 7, opt-in) : code dessiné par le moteur, jamais une capture
+    VBA_MOTS = {"sub", "end", "dim", "as", "for", "to", "next", "if", "then", "else", "elseif", "long", "string",
+                "double", "integer", "boolean", "with", "do", "loop", "while", "until", "function", "exit", "true",
+                "false", "and", "or", "not", "each", "in", "set", "step", "call", "const", "private", "public",
+                "option", "explicit", "byval", "variant", "nothing", "mod", "is"}
+
+    def _vba_jetons(self, ligne):
+        """Découpe une ligne VBA en (texte, couleur) : mots-clés, chaînes, nombres, commentaire."""
+        out = []
+        i = 0
+        while i < len(ligne):
+            c = ligne[i]
+            if c == "'":
+                out.append((ligne[i:], (0.45, 0.78, 0.45)))
+                break
+            if c == '"':
+                j = ligne.find('"', i + 1)
+                j = len(ligne) if j < 0 else j + 1
+                out.append((ligne[i:j], (0.96, 0.78, 0.45)))
+                i = j
+                continue
+            m = re.match(r"[A-Za-z_][A-Za-z0-9_]*", ligne[i:])
+            if m:
+                w = m.group(0)
+                out.append((w, (0.38, 0.80, 0.98) if w.lower() in self.VBA_MOTS else (0.93, 0.95, 0.97)))
+                i += len(w)
+                continue
+            m = re.match(r"\d+(?:\.\d+)?", ligne[i:])
+            if m:
+                out.append((m.group(0), (0.80, 0.90, 0.62)))
+                i += len(m.group(0))
+                continue
+            out.append((c, (0.80, 0.85, 0.90)))
+            i += 1
+        return out
+
+    def draw_code(self, ctx, s, lt):
+        """Éditeur VBA (« Module1 ») : lignes qui apparaissent ou se tapent, ligne exécutée en jaune, lignes
+        surlignées ; à droite, une mini-feuille facultative qui se remplit pendant l'exécution, et un message
+        (MsgBox) ou une boîte de dialogue (« boite ») facultatifs. Chaque état complète le précédent."""
+        d = s.data
+        txt = self.tl["textes"]
+        self.bg(ctx, lt, grid=False)
+        a_in = ease(lt / 0.5)
+        etats_t = self._etats(s)
+        cur, prev, t_cur = etats_t[0][1], None, 0.0
+        for te, e in etats_t[1:]:
+            if lt >= te:                     # les valeurs de la feuille s'accumulent d'un état à l'autre
+                nv = {**cur, **e}
+                nv["valeurs"] = {**(cur.get("valeurs") or {}), **(e.get("valeurs") or {})}
+                prev, cur, t_cur = cur, nv, te
+        lignes = d.get("lignes", [])
+        if d.get("bandeau"):
+            b = d["bandeau"]
+            self.draw_bandeau(ctx, b.get("titre", ""), b["etiquette"], b.get("couleur", "or"), lt)
+        set_font(ctx, 24, bold=True)
+        ctx.set_source_rgba(*GOLD, a_in)
+        ctx.move_to(200 if d.get("bandeau") else 90, 140 if d.get("bandeau") else 100)
+        ctx.show_text(txt.get("schema", "SCHÉMA"))
+        fe = d.get("feuille")
+        perso = bool(d.get("perso"))
+        gauche, droite = (CONTENU[0], CONTENU[1]) if perso else (110, W - 110)
+        if fe:
+            fw = float(fe.get("largeur", 560))
+            ew = droite - gauche - fw - 50
+        else:
+            ew = droite - gauche
+        taille = int(d.get("taille_code", 34))
+        plus_longue = max([len(l_) for l_ in lignes] + [1])
+        taille = int(min(taille, (ew - 130) / (0.6 * plus_longue)))     # la plus longue ligne tient dans l'éditeur
+        lh = int(max(taille, 26) * 1.5)
+        nb = max(len(lignes), int(d.get("lignes_min", 6)))
+        eh = 64 + 24 + nb * lh + 24
+        x0 = gauche
+        sous = 64 * any(e.get("note") for _, e in etats_t) + 54 * sum(bool(e.get("calcul")) for _, e in etats_t) \
+            + 96 * any(e.get("resultat") for _, e in etats_t)
+        haut = 175 if d.get("bandeau") else 150
+        if fe:                               # place pour la feuille, et pour le message (MsgBox) sous la feuille
+            avec_msg = any(e.get("message") for _, e in etats_t)
+            eh = max(eh, 24 + 40 + int(fe.get("lignes", 6)) * float(fe.get("hauteur_cellule", 60)) + 30
+                     + (230 if avec_msg else 0))
+        y0 = haut + max(0.0, (H - 60 - haut - sous - eh) / 2)
+        # fenêtre de l'éditeur
+        ctx.save()
+        rrect(ctx, x0 + 8, y0 + 10, ew, eh, 14)
+        ctx.set_source_rgba(0, 0, 0, 0.30 * a_in)
+        ctx.fill()
+        rrect(ctx, x0, y0, ew, eh, 14)
+        ctx.set_source_rgba(0.09, 0.12, 0.17, a_in)
+        ctx.fill()
+        rrect(ctx, x0, y0, ew, 64, 14)
+        ctx.rectangle(x0, y0 + 40, ew, 24)
+        ctx.set_source_rgba(0.16, 0.22, 0.30, a_in)
+        ctx.fill()
+        for i_, col in enumerate(((0.93, 0.36, 0.33), (0.96, 0.75, 0.25), (0.35, 0.78, 0.40))):
+            ctx.arc(x0 + 34 + 30 * i_, y0 + 32, 9, 0, 2 * math.pi)
+            ctx.set_source_rgba(*col, a_in)
+            ctx.fill()
+        set_font(ctx, 26, bold=True)
+        ctx.set_source_rgba(0.85, 0.92, 0.95, a_in)
+        ctx.move_to(x0 + 140, y0 + 41)
+        ctx.show_text(d.get("fenetre", "Module1 (Code)"))
+        # lignes visibles (tapées si l'état le demande)
+        vis = int(cur.get("visibles", len(lignes)))
+        vis_av = int(prev.get("visibles", len(lignes))) if prev is not None else vis
+        tape = bool(cur.get("taper")) and prev is not None and vis > vis_av
+        if tape:
+            total = sum(len(lignes[i_]) for i_ in range(vis_av, vis))
+            n_car = int(total * min(1.0, (lt - t_cur) / max(0.8, 0.045 * total)))
+        ctx.select_font_face("JetBrains Mono", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
+        ctx.set_font_size(taille)
+        cw_ = ctx.text_extents("M").x_advance
+        gx = x0 + 96
+        ytop = y0 + 64 + 24
+        act = cur.get("actif")
+        surl = set(cur.get("surligne") or [])
+        for i_ in range(vis):
+            ligne = lignes[i_]
+            if tape and i_ >= vis_av:
+                if n_car <= 0:
+                    break
+                vue = ligne[:n_car]
+                n_car -= len(ligne)
+            else:
+                vue = ligne
+            yb = ytop + i_ * lh
+            if act == i_ + 1:
+                u = ease((lt - t_cur) / 0.3) if prev is None or prev.get("actif") != act else 1.0
+                ctx.set_source_rgba(0.98, 0.86, 0.25, 0.28 * u * a_in)
+                ctx.rectangle(x0 + 70, yb, ew - 84, lh)
+                ctx.fill()
+                ctx.set_source_rgba(0.98, 0.86, 0.25, u * a_in)       # flèche jaune de l'exécution pas à pas
+                ctx.move_to(x0 + 10, yb + lh * 0.28)
+                ctx.line_to(x0 + 34, yb + lh * 0.5)
+                ctx.line_to(x0 + 10, yb + lh * 0.72)
+                ctx.close_path()
+                ctx.fill()
+            elif (i_ + 1) in surl:
+                u = ease((lt - t_cur) / 0.4) if prev is None or (i_ + 1) not in set(prev.get("surligne") or []) else 1.0
+                ctx.set_source_rgba(*TURQ, 0.22 * u * a_in)
+                ctx.rectangle(x0 + 70, yb, ew - 84, lh)
+                ctx.fill()
+            ctx.set_source_rgba(0.45, 0.52, 0.60, a_in)
+            num = str(i_ + 1)
+            ctx.select_font_face("JetBrains Mono", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
+            ctx.set_font_size(taille * 0.75)
+            ctx.move_to(x0 + 62 - ctx.text_extents(num).x_advance, yb + lh * 0.68)
+            ctx.show_text(num)
+            ctx.set_font_size(taille)
+            x = gx
+            for morceau, col in self._vba_jetons(vue):
+                ctx.set_source_rgba(*col, a_in)
+                ctx.move_to(x, yb + lh * 0.70)
+                ctx.show_text(morceau)
+                x += cw_ * len(morceau)
+            if tape and i_ >= vis_av and n_car <= 0 and (lt * 2) % 1 < 0.6:
+                ctx.set_source_rgba(*WHITE, a_in)
+                ctx.rectangle(x + 2, yb + lh * 0.15, 3, lh * 0.7)
+                ctx.fill()
+        ctx.restore()
+        # mini-feuille de calcul à droite
+        if fe:
+            ncol, nrow = int(fe.get("colonnes", 3)), int(fe.get("lignes", 6))
+            hw_, hh_ = 50, 40
+            cwf = (fw - hw_) / ncol
+            chf = float(fe.get("hauteur_cellule", 60))
+            fx, fy = droite - fw, y0 + 20
+            gh_ = hh_ + nrow * chf
+            set_font(ctx, 24, bold=True)
+            ctx.set_source_rgba(*TURQ, a_in)
+            ctx.move_to(fx, fy - 12 + 10)
+            if fe.get("nom"):
+                ctx.show_text(fe["nom"])
+            fy += 24
+            rrect(ctx, fx, fy, fw, gh_, 10)
+            ctx.set_source_rgba(0.96, 0.97, 0.98, a_in)
+            ctx.fill()
+            ctx.set_source_rgba(*NAVY, 0.10 * a_in)
+            ctx.rectangle(fx, fy, fw, hh_)
+            ctx.rectangle(fx, fy + hh_, hw_, gh_ - hh_)
+            ctx.fill()
+            vals = {k_: v_ for k_, v_ in (cur.get("valeurs") or {}).items() if v_ is not None}
+            anciennes = (prev or {}).get("valeurs") or {}
+            for plage, nom_c in (cur.get("remplissages") or {}).items():
+                if nom_c in REMPLISSAGES:
+                    a_, b_ = plage.split(":") if ":" in plage else (plage, plage)
+                    ca, ra = self._ref(a_)
+                    cb, rb = self._ref(b_)
+                    for r in range(ra, rb + 1):
+                        for c in range(ca, cb + 1):
+                            if c < ncol and r < nrow:
+                                ctx.set_source_rgba(*REMPLISSAGES[nom_c][0], a_in)
+                                ctx.rectangle(fx + hw_ + c * cwf, fy + hh_ + r * chf, cwf, chf)
+                                ctx.fill()
+            if prev is not None and lt - t_cur < 0.8:
+                for ref, v in vals.items():
+                    c, r = self._ref(ref)
+                    if anciennes.get(ref) != v and c < ncol and r < nrow:
+                        ctx.set_source_rgba(*GOLD, 0.55 * (1 - (lt - t_cur) / 0.8) * a_in)
+                        ctx.rectangle(fx + hw_ + c * cwf, fy + hh_ + r * chf, cwf, chf)
+                        ctx.fill()
+            ctx.set_line_width(1)
+            ctx.set_source_rgba(0.55, 0.62, 0.7, a_in)
+            for i_ in range(ncol + 1):
+                ctx.move_to(fx + hw_ + i_ * cwf, fy)
+                ctx.line_to(fx + hw_ + i_ * cwf, fy + gh_)
+            for j_ in range(nrow + 1):
+                ctx.move_to(fx, fy + hh_ + j_ * chf)
+                ctx.line_to(fx + fw, fy + hh_ + j_ * chf)
+            ctx.stroke()
+            set_font(ctx, 22, bold=True)
+            ctx.set_source_rgba(*NAVY, a_in)
+            for i_ in range(ncol):
+                L = chr(65 + i_)
+                ctx.move_to(fx + hw_ + i_ * cwf + cwf / 2 - text_w(ctx, L) / 2, fy + 28)
+                ctx.show_text(L)
+            for j_ in range(nrow):
+                N = str(j_ + 1)
+                ctx.move_to(fx + hw_ / 2 - text_w(ctx, N) / 2, fy + hh_ + j_ * chf + chf / 2 + 8)
+                ctx.show_text(N)
+            gras = set(cur.get("gras") or [])
+            for ref, v in vals.items():
+                c, r = self._ref(ref)
+                if c >= ncol or r >= nrow:
+                    continue
+                vs = str(v)
+                tf = 27
+                set_font(ctx, tf, bold=ref in gras)
+                while text_w(ctx, vs) > cwf - 16 and tf > 14:
+                    tf -= 1
+                    set_font(ctx, tf, bold=ref in gras)
+                encre = NAVY
+                for plage, nom_c in (cur.get("remplissages") or {}).items():
+                    if nom_c in REMPLISSAGES and ref in plage.split(":"):
+                        encre = REMPLISSAGES[nom_c][1]
+                ctx.set_source_rgba(*encre, a_in)
+                num = bool(re.fullmatch(r"[-\d.,  %€]+", vs))
+                xx = fx + hw_ + c * cwf + (cwf - text_w(ctx, vs) - 10 if num else 10)
+                ctx.move_to(xx, fy + hh_ + r * chf + chf / 2 + 8)
+                ctx.show_text(vs)
+            if cur.get("cellule"):
+                c, r = self._ref(cur["cellule"])
+                ctx.set_source_rgba(*TURQ, a_in)
+                ctx.set_line_width(4)
+                rrect(ctx, fx + hw_ + c * cwf - 2, fy + hh_ + r * chf - 2, cwf + 4, chf + 4, 5)
+                ctx.stroke()
+        # MsgBox ou boîte de dialogue (au-dessus de tout, centrée sur l'éditeur ou la feuille)
+        bo = cur.get("boite")
+        msg = cur.get("message")
+        if bo or msg:
+            nouveau = prev is None or (prev.get("boite") != bo or prev.get("message") != msg)
+            u = ease((lt - t_cur) / 0.3) if nouveau else 1.0
+            set_font(ctx, 30)
+            if msg:
+                corps = wrap(ctx, msg, 600)
+                champs = []
+                titre = d.get("titre_message", "Microsoft Excel")
+                boutons = ["OK"]
+            else:
+                corps = wrap(ctx, bo.get("texte", ""), 640) if bo.get("texte") else []
+                champs = bo.get("champs", [])
+                titre = bo.get("titre", "")
+                boutons = bo.get("boutons", ["OK", txt.get("annuler", "Annuler")])
+            set_font(ctx, 26)
+            lab_w = max([text_w(ctx, str(l_)) for l_, _ in champs] + [200]) + 60
+            set_font(ctx, 26, bold=True)
+            val_w = max([text_w(ctx, str(v_)) for _, v_ in champs] + [200]) + 60
+            bw_ = max(760, 36 + lab_w + val_w + 36) if champs else 760
+            bh_ = 70 + 30 + 44 * len(corps) + 66 * len(champs) + 90
+            cxb = (droite - fw / 2) if (fe and msg) else (gauche + (droite - gauche) / 2)
+            if fe and msg:
+                bw_ = fw
+                corps = wrap(ctx, msg, fw - 72)
+                bh_ = 70 + 30 + 44 * len(corps) + 90
+            bx_ = min(max(cxb - bw_ / 2, 30), W - bw_ - 30)
+            by_ = y0 + eh / 2 - bh_ / 2
+            if fe and msg:                       # sous la feuille, sans cacher le code ni les valeurs
+                by_ = fy + gh_ + 24
+            ctx.save()
+            ctx.translate(bx_ + bw_ / 2, by_ + bh_ / 2)
+            ctx.scale(0.9 + 0.1 * u, 0.9 + 0.1 * u)
+            ctx.translate(-(bx_ + bw_ / 2), -(by_ + bh_ / 2))
+            rrect(ctx, bx_ + 8, by_ + 10, bw_, bh_, 12)
+            ctx.set_source_rgba(0, 0, 0, 0.3 * u)
+            ctx.fill()
+            rrect(ctx, bx_, by_, bw_, bh_, 12)
+            ctx.set_source_rgba(1, 1, 1, u)
+            ctx.fill()
+            ctx.set_source_rgba(0.90, 0.93, 0.96, u)
+            ctx.rectangle(bx_, by_ + 12, bw_, 46)
+            ctx.fill()
+            set_font(ctx, 26, bold=True)
+            ctx.set_source_rgba(*NAVY, u)
+            ctx.move_to(bx_ + 24, by_ + 45)
+            ctx.show_text(titre)
+            y = by_ + 70 + 30
+            set_font(ctx, 30)
+            for l_ in corps:
+                ctx.move_to(bx_ + 36, y + 22)
+                ctx.show_text(l_)
+                y += 44
+            for lab, val in champs:
+                set_font(ctx, 26)
+                ctx.set_source_rgba(0.30, 0.36, 0.44, u)
+                ctx.move_to(bx_ + 36, y + 30)
+                ctx.show_text(str(lab))
+                rrect(ctx, bx_ + 36 + lab_w, y + 4, bw_ - 72 - lab_w, 44, 6)
+                ctx.set_source_rgba(0.97, 0.98, 0.99, u)
+                ctx.fill_preserve()
+                ctx.set_source_rgba(0.6, 0.66, 0.74, u)
+                ctx.set_line_width(1.5)
+                ctx.stroke()
+                set_font(ctx, 26, bold=True)
+                ctx.set_source_rgba(*NAVY, u)
+                ctx.move_to(bx_ + 52 + lab_w, y + 35)
+                ctx.show_text(str(val))
+                y += 66
+            set_font(ctx, 26, bold=True)
+            bx2 = bx_ + bw_ - 30
+            for k_, lab in enumerate(reversed(boutons)):
+                bwb = max(130, text_w(ctx, lab) + 50)
+                bx2 -= bwb
+                rrect(ctx, bx2, by_ + bh_ - 74, bwb, 50, 8)
+                prim = k_ == len(boutons) - 1
+                ctx.set_source_rgba(*((0.06, 0.45, 0.47) if prim else (0.92, 0.94, 0.96)), u)
+                ctx.fill()
+                ctx.set_source_rgba(*(WHITE if prim else NAVY), u)
+                ctx.move_to(bx2 + (bwb - text_w(ctx, lab)) / 2, by_ + bh_ - 40)
+                ctx.show_text(lab)
+                bx2 -= 16
+            ctx.restore()
+        # sous l'éditeur : note, calculs, résultat, tampon « FAUX ! » (comme le schéma)
+        cx = gauche + (ew if fe else droite - gauche) / 2
+        y = y0 + eh + 30
+        if cur.get("note"):
+            lb_a = ease((lt - t_cur) / 0.4) if prev else a_in
+            tn = 32
+            set_font(ctx, tn, bold=True)
+            dispo = (ew if fe else droite - gauche) - 64 - (300 if cur.get("faux") else 0)
+            if text_w(ctx, cur["note"]) > dispo:
+                tn = tn * dispo / text_w(ctx, cur["note"])
+            draw_label(ctx, cx, y, cur["note"], lb_a, size=tn, anchor="tc")
+            set_font(ctx, tn, bold=True)
+            note_d = cx + (text_w(ctx, cur["note"]) + 44) / 2
+            y += 64
+        else:
+            note_d = cx
+        for te, e in etats_t:
+            if e.get("calcul") and lt >= te:
+                u = ease((lt - te) / 0.35)
+                set_font(ctx, 34, bold=True)
+                tw = text_w(ctx, e["calcul"])
+                ctx.set_source_rgba(*WHITE, u)
+                ctx.move_to(cx - tw / 2 - 30 * (1 - u), y + 38)
+                ctx.show_text(e["calcul"])
+                y += 54
+        for te, e in etats_t:
+            if e.get("resultat"):
+                self.draw_carte(ctx, cx, y + 8, e["resultat"], lt - te)
+        if cur.get("faux"):
+            self.draw_tampon(ctx, min(droite - 60.0, note_d + 110), y0 + eh + 58, txt.get("faux", "FAUX !"),
+                             lt - t_cur, petit=True)
+        if d.get("compte_a_rebours"):          # énoncé d'exercice : temps restant avant la correction
+            set_font(ctx, 30, bold=True)
+            ctx.set_source_rgba(*TURQ, a_in)
+            ctx.move_to(gauche, H - 40)
+            ctx.show_text(f"{math.ceil(max(0, s.dur - lt))} s")
+        self.draw_perso(ctx, s, lt)
+
     def camera_at(self, s, lt, img_w, img_h):
         cams = s.data.get("camera") or [{"a": 0, "cadre": "plein"}]
         def resolve(c):
@@ -1856,6 +2225,16 @@ class Montage:
                     ev.append((s.start + self.at(s, d["faux_a"]) + 0.02, "faux", 0.45))
                 if d.get("corrige_a") is not None:
                     ev.append((s.start + self.at(s, d["corrige_a"]), "glisse", 0.5))
+            if d["type"] == "code":
+                etats = self._etats(s)
+                for i, (te, e) in enumerate(etats[1:], 1):
+                    t = s.start + te
+                    if e.get("resultat"):
+                        ev.append((t, "carillon", 0.30))
+                    elif e.get("faux"):
+                        ev.append((t + 0.02, "faux", 0.45))
+                    elif e.get("valeurs") or e.get("message") or e.get("boite"):
+                        ev.append((t, "pop", 0.22))
             if d["type"] == "schema":
                 etats = self._etats(s)
                 for i, (te, e) in enumerate(etats[1:], 1):

@@ -1,0 +1,354 @@
+# Excel Niveau 7 — leçon 4 : modifier le code (EN). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; l'éditeur Visual Basic est dessiné par le moteur (type « code »), pas une capture d'Excel.
+# Traduction : traduction/appliquer.py
+langue: en
+nom_fichier: actu-basics-n7-lesson-4-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+  annuler: Cancel
+sequences:
+- id: l4-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: Range, Cells, Value, variables and MsgBox
+  points:
+  - texte: 'Range("C2"): a cell by its address'
+    a: mot:address
+  - texte: 'Cells(2, 3): the same cell, row 2 and column 3'
+    a: mot:row
+  - texte: .Value reads or writes the content of a cell
+    a: mot:value
+  - texte: 'Dim total As Double: a variable; MsgBox shows a message'
+    a: mot:variable
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  fondu: 0
+  perso:
+    image: john-prof-montre
+  voix: First, here is the definition. Range, followed by an address in quotes, points to a cell by its address, for example
+    C2. Cells points to the same cell by its row number, then its column number. Cells two, three is row two and column three,
+    so C2. The Value property reads or writes the content of a cell. A variable keeps a value while the macro runs, and you
+    declare it with Dim. Finally, MsgBox shows a message on the screen.
+- id: l4-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: Cells are coordinates
+  points:
+  - texte: Row first, then column, like a square on a game board
+    a: mot:board
+  - texte: A variable is a box with a label
+    a: mot:box
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-neutre
+  voix: In plain words, Cells works with coordinates, like a square on a game board. You give the row first, then the column.
+    And a variable is a box with a label, where the macro stores a number to use it later.
+- id: l4-exemple-1
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub Commission1()
+  - '    Cells(2, 4).Value = Cells(2, 3).Value * 0.1'
+  - End Sub
+  feuille:
+    colonnes: 4
+    lignes: 6
+    nom: Policies sheet
+    largeur: 600
+  etats:
+  - visibles: 3
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      D1: Commission
+      A2: P-401
+      B2: North
+      C2: 1,200
+      A3: P-402
+      B3: South
+      C3: 2,400
+      A4: P-403
+      B4: East
+      C4: '800'
+      A5: P-404
+      B5: North
+      C5: 1,600
+      A6: P-405
+      B6: South
+      C6: 1,000
+    gras:
+    - A1
+    - B1
+    - C1
+    - D1
+    cellule: null
+  - a: mot:four
+    surligne:
+    - 2
+    cellule: D2
+    note: 'Cells(2, 4): row 2, column 4, so D2'
+  - a: mot:c2
+    cellule: C2
+    note: 'Cells(2, 3): row 2, column 3, so C2'
+  - a: mot:run
+    surligne: []
+    actif: 2
+    cellule: D2
+    valeurs:
+      D2: '120'
+    calcul: D2 = 1,200 × 0.1 = 120
+  - a: mot:comma
+    actif: null
+    resultat: In the code, 0.1 is written with a point
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: Write a commission with Cells
+    couleur: turquoise
+  voix: Here is a first example. We want the commission of policy P-401, ten percent of its premium. Cells two, four is row
+    two and column four, so cell D2. Cells two, three is cell C2, the premium. We run the macro. D2 receives one thousand
+    two hundred times zero point one, which is one hundred twenty euros. Note that in the code, zero point one is written
+    with a point, never with a comma.
+- id: l4-exemple-2
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub TotalNorth()
+  - '    Dim total As Double'
+  - '    total = Range("C2").Value + Range("C5").Value'
+  - '    MsgBox "North premiums: " & total'
+  - End Sub
+  feuille:
+    colonnes: 4
+    lignes: 6
+    nom: Policies sheet
+    largeur: 600
+  etats:
+  - visibles: 5
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      A2: P-401
+      B2: North
+      C2: 1,200
+      A3: P-402
+      B3: South
+      C3: 2,400
+      A4: P-403
+      B4: East
+      C4: '800'
+      A5: P-404
+      B5: North
+      C5: 1,600
+      A6: P-405
+      B6: South
+      C6: 1,000
+    gras:
+    - A1
+    - B1
+    - C1
+    cellule: null
+  - a: mot:declare
+    surligne:
+    - 2
+    note: 'Dim: a variable total, of decimal number type'
+  - a: mot:receives
+    surligne: []
+    actif: 3
+    cellule: C5
+    note: total = 1,200 + 1,600 = 2,800
+  - a: mot:shows
+    actif: 4
+    message: 'North premiums: 2800'
+    note: The ampersand & joins the text and the number
+  - a: mot:sheet
+    actif: null
+    resultat: The variable kept 2,800 for the message
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: A variable and a message
+    couleur: turquoise
+  voix: Here is the second example. We want the total of the North premiums, policies P-401 and P-404. First, we declare a
+    variable total, of type Double, a decimal number. Then the variable receives the value of C2 plus that of C5, so one thousand
+    two hundred plus one thousand six hundred, which is two thousand eight hundred. Finally, MsgBox shows the message North
+    premiums, followed by the total, joined by the ampersand. Nothing was written on the sheet.
+- id: l4-exemple-3
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub TotalPremiums()
+  - '    Dim total As Double'
+  - '    total = WorksheetFunction.Sum(Range("C2:C6"))'
+  - '    Range("C7").Value = total'
+  - '    Range("A7").Value = "Total"'
+  - End Sub
+  feuille:
+    colonnes: 4
+    lignes: 7
+    nom: Policies sheet
+    largeur: 600
+  etats:
+  - visibles: 6
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      A2: P-401
+      B2: North
+      C2: 1,200
+      A3: P-402
+      B3: South
+      C3: 2,400
+      A4: P-403
+      B4: East
+      C4: '800'
+      A5: P-404
+      B5: North
+      C5: 1,600
+      A6: P-405
+      B6: South
+      C6: 1,000
+    gras:
+    - A1
+    - B1
+    - C1
+    cellule: null
+  - a: mot:worksheetfunction
+    actif: 3
+    note: 'WorksheetFunction: Excel functions in the code'
+  - a: mot:sum
+    calcul: 1,200 + 2,400 + 800 + 1,600 + 1,000 = 7,000
+  - a: mot:writes
+    actif: 4
+    cellule: C7
+    valeurs:
+      C7: 7,000
+  - a: mot:label
+    actif: 5
+    valeurs:
+      A7: Total
+    cellule: A7
+  - a: mot:value
+    actif: null
+    resultat: C7 holds the value 7,000, not a formula
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: Use an Excel function
+    couleur: turquoise
+  voix: Here is the third example. In the code, WorksheetFunction gives access to Excel functions, such as the sum. The variable
+    total receives the sum of the premiums from C2 to C6, which is seven thousand euros. The macro writes this total in C7,
+    then it adds the label Total in A7. Watch out, C7 now holds the value seven thousand, not a formula. If a premium changes,
+    you will have to run the macro again.
+- id: l4-erreur
+  type: code
+  fenetre: Module1 (Code)
+  lignes:
+  - Sub Commission1()
+  - '    Cells(2, 4).Value = Cells(3, 2).Value * 0.1'
+  - End Sub
+  feuille:
+    colonnes: 4
+    lignes: 6
+    nom: Policies sheet
+    largeur: 600
+  etats:
+  - visibles: 3
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      D1: Commission
+      A2: P-401
+      B2: North
+      C2: 1,200
+      A3: P-402
+      B3: South
+      C3: 2,400
+      A4: P-403
+      B4: East
+      C4: '800'
+      A5: P-404
+      B5: North
+      C5: 1,600
+      A6: P-405
+      B6: South
+      C6: 1,000
+    gras:
+    - A1
+    - B1
+    - C1
+    - D1
+    cellule: null
+  - a: mot:swapped
+    surligne:
+    - 2
+    cellule: B3
+    note: 'Cells(3, 2): row 3, column 2, so B3'
+  - a: mot:text
+    surligne: []
+    actif: 2
+    faux: true
+    message: 'Run-time error ''13'': Type mismatch'
+    note: B3 holds “South”, a text
+  - a: mot:row#2
+    actif: null
+    message: null
+    faux: false
+    cellule: C2
+    note: 'The premium of P-401: Cells(2, 3)'
+    resultat: Cells(row, column), always in this order
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: Row and column swapped
+    couleur: orange
+  voix: Watch out for a common mistake. For the premium of P-401, we swapped the numbers, and we wrote Cells three, two. But
+    that is row three and column two, so cell B3, which holds the text South. A text cannot be multiplied, and Excel shows
+    a type mismatch error. You must always give the row first, then the column, so Cells two, three.
+- id: l4-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: Edit the code
+  points:
+  - texte: 'Range("C2") or Cells(2, 3): the same cell'
+    a: mot:cells
+  - texte: .Value reads and writes the content; 0.1 with a point
+    a: mot:point
+  - texte: Dim for a variable, & to join text
+    a: mot:dim
+  - texte: 'A macro writes values: run it again if the data changes'
+    a: mot:again
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+  voix: Here is what to remember. Range with an address, or Cells with the row then the column, point to the same cell. Value
+    reads and writes the content, and decimals are written with a point. You declare a variable with Dim, and the ampersand
+    joins text and a number. Finally, a macro writes values, so you run it again if the data changes.

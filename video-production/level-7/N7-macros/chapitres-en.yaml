@@ -1,0 +1,152 @@
+# Excel Niveau 7 — cartes de chapitre (EN), placées avant chaque leçon (DEC-080 : pas de salutation).
+# Traduction : traduction/appliquer.py
+langue: en
+nom_fichier: actu-basics-n7-chapters-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes: {}
+sequences:
+- id: ch-01
+  type: chapitre
+  numero: 1
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPTER 1 OF 6
+  titre: Record a macro
+  detail: Excel writes the code for you
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+  voix: Let's begin with the first chapter, recording a macro. Excel remembers your actions and replays them in one click.
+- id: ch-02
+  type: chapitre
+  numero: 2
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPTER 2 OF 6
+  titre: Relative references
+  detail: Act where the cursor is
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+  voix: You can record a macro. Second chapter, relative references, so that the macro starts from the active cell.
+- id: ch-03
+  type: chapitre
+  numero: 3
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPTER 3 OF 6
+  titre: Read the code in the editor
+  detail: One statement per line
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+  voix: The macro is recorded. Third chapter, opening the editor and reading the code line by line.
+- id: ch-04
+  type: chapitre
+  numero: 4
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPTER 4 OF 6
+  titre: Edit the code
+  detail: Range, Cells and variables
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+  voix: You can read the code. Fourth chapter, editing it yourself, with Range, Cells and variables.
+- id: ch-05
+  type: chapitre
+  numero: 5
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPTER 5 OF 6
+  titre: Loops and conditions
+  detail: Handle every policy
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-determine
+  voix: The code is yours. Fifth chapter, loops and conditions, to handle every policy.
+- id: ch-06
+  type: chapitre
+  numero: 6
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPTER 6 OF 6
+  titre: Button and security
+  detail: One click, with full confidence
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+  voix: The macro is complete. Sixth chapter, running it with a button and opening macros safely.

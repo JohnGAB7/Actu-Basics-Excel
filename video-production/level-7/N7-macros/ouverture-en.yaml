@@ -1,0 +1,97 @@
+# Excel Niveau 7 « Les macros » — ouverture (EN) : seule salutation de la vidéo (DEC-057, DEC-080).
+# Le clip du bureau (DEC-078) est placé avant par assembler.py. Données fictives (Actu-Basics Assurance).
+# Traduction : traduction/appliquer.py
+langue: en
+nom_fichier: actu-basics-n7-opening-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+  annuler: Cancel
+sequences:
+- id: n7-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · LEVEL 7 · FULL COURSE
+  titre: Excel macros
+  soustitre: 6 lessons, 6 worked exercises and a project
+  duree_min: 5
+  fondu: 0
+- id: n7-01-accueil
+  type: carton
+  surtitre: HELLO AND WELCOME
+  texte: All of Excel Level 7 in a single video
+  points:
+  - texte: Six lessons, with definitions and worked examples
+    a: mot:lessons
+  - texte: Six exercises, from simple to exam style
+    a: mot:exercises
+  - texte: A project, an insurer's monthly report in one click
+    a: mot:project
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  bulle: Welcome!
+  a_bulle: 0.6
+  perso:
+    image: john-prof-invite
+  fondu: 0
+  voix: Hello and welcome to Actu-Basics! In this video, you follow all of Excel Level 7, macros. There are six lessons, then
+    six fully worked exercises, and finally a project, an insurer's monthly report in a single click.
+- id: n7-02-accroche
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      D1: Commission
+      A2: P-401
+      B2: North
+      C2: 1,200
+      A3: P-402
+      B3: South
+      C3: 2,400
+      A4: P-403
+      B4: East
+      C4: '800'
+      A5: P-404
+      B5: North
+      C5: 1,600
+      A6: P-405
+      B6: South
+      C6: 1,000
+      A7: P-406
+      B7: East
+      C7: 2,000
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: mot:commission
+    selection: D2:D7
+    note: 12% if the premium reaches €1,500, otherwise 10%
+  - a: mot:changes
+    selection: null
+    note: And next month, with a different number of policies?
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: THE EXAM QUESTION
+    titre: Six policies, a report in one click
+    couleur: or
+  perso:
+    image: john-prof-montre
+  voix: Let's start with an exam question. Every month, you have to format the headers, then work out the commission of each
+    policy, twelve percent if the premium reaches one thousand five hundred euros, and ten percent otherwise. You also have
+    to give the total of the commissions. And next month, the number of policies changes. How can you redo everything in a
+    single click? Keep your method in mind. By the end of the video, you will be able to write this macro.

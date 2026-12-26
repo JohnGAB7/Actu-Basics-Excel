@@ -1,0 +1,239 @@
+# Excel Niveau 7 « Les macros » : vidéo longue FR et EN, et ses vidéos fusionnées TikTok / Instagram (une par compétence).
+# Même format que « Excel, les fondations » (DEC-077 à DEC-080) : voix française Qwen3-TTS, voix anglaise Chatterbox,
+# clip du bureau, cartes de chapitre, -14 LUFS.
+# Chaque partie (ouverture, chapitres, six leçons, exercices) est voisée et montée dans son propre job, en parallèle :
+# Qwen3 est lent sur processeur (plus de 4 h pour 24 min d'un seul tenant).
+# Ne publie rien : artefacts, et livrables poussés sur la branche <branche>-livrables pour relecture.
+# Déclenchement : à la main (workflow_dispatch), ou par un push dont le message contient [compilation-n7].
+name: Cours complet Niveau 7
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "video-production/level-7/**"
+      - ".github/workflows/compilation-niveau7.yml"
+  workflow_dispatch:
+    inputs:
+      reprise:
+        description: "Identifiant d'un run précédent dont les 18 parties ont réussi : on ne refait que l'assemblage et les vidéos fusionnées"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: compilation-niveau7-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  DOSSIER: video-production/level-7/N7-macros
+
+jobs:
+  controles:
+    if: contains(github.event.head_commit.message, '[compilation-n7]') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pyyaml
+      - name: Calculs, voix, repères, cohérence FR/EN
+        run: python3 $DOSSIER/verifier.py
+
+  parties:
+    needs: controles
+    if: github.event_name != 'workflow_dispatch' || inputs.reprise == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 8           # laisse de la place aux rendus des autres parcours (compte partagé)
+      matrix:
+        langue: [fr, en]
+        partie: [ouverture, chapitres, lecon-1, lecon-2, lecon-3, lecon-4, lecon-5, lecon-6, exercices]
+    env:
+      MOTEUR: ${{ matrix.langue == 'fr' && 'qwen3' || 'chatterbox' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils système
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng fonts-inter fonts-jetbrains-mono libcairo2-dev pkg-config
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bibliothèques Python
+        run: pip install -q kokoro-onnx==0.5.0 numpy pyyaml pycairo pillow
+      - name: Modèles Kokoro (cache)
+        uses: actions/cache@v4
+        with:
+          path: ~/kokoro
+          key: kokoro-v1.0
+      - name: Téléchargement vérifié des modèles Kokoro (référence de timbre seulement)
+        run: |
+          mkdir -p ~/kokoro
+          python3 - <<'PY'
+          import hashlib, urllib.request, yaml, pathlib
+          conf = yaml.safe_load(open("video-production/level-1/voix/voix.yaml", encoding="utf-8"))
+          d = pathlib.Path.home() / "kokoro"
+          for nom, info in conf["kokoro_telechargements"].items():
+              f = d / nom
+              if not f.exists() or hashlib.sha256(f.read_bytes()).hexdigest() != info["sha256"]:
+                  urllib.request.urlretrieve(info["url"], f)
+              assert hashlib.sha256(f.read_bytes()).hexdigest() == info["sha256"], nom
+              print("ok", nom)
+          PY
+      - name: Référence de timbre
+        run: python3 video-production/level-1/tools/voix_chatterbox.py reference --langue ${{ matrix.langue }} --modeles ~/kokoro --sortie /tmp/reference.wav --moteur $MOTEUR
+      - uses: actions/setup-python@v5
+        id: py311
+        with:
+          python-version: "3.11"
+          update-environment: false
+      - name: Modèle Chatterbox (cache Hugging Face)
+        if: matrix.langue == 'en'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-hf-v3
+      - name: Chatterbox (processeur, licence MIT)
+        if: matrix.langue == 'en'
+        run: |
+          "${{ steps.py311.outputs.python-path }}" -m venv /tmp/venv-voix
+          /tmp/venv-voix/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          /tmp/venv-voix/bin/pip install -q "git+https://github.com/resemble-ai/chatterbox.git"
+      - name: Modèle Qwen3-TTS (cache Hugging Face)
+        if: matrix.langue == 'fr'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: qwen3-tts-hf-1.7b-base-v1
+      - name: Qwen3-TTS (processeur, qwen-tts 0.1.1, licence Apache 2.0)
+        if: matrix.langue == 'fr'
+        run: |
+          pip install -q uv
+          uv venv -q /tmp/venv-voix --python 3.12
+          uv pip install -q --python /tmp/venv-voix/bin/python torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          uv pip install -q --python /tmp/venv-voix/bin/python "qwen-tts==0.1.1" soundfile
+      - name: Cache des phrases déjà synthétisées
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache-voix
+          key: voix-n7-${{ matrix.partie }}-${{ matrix.langue }}-${{ env.MOTEUR }}-${{ hashFiles(format('video-production/level-7/N7-macros/{0}-{1}.yaml', matrix.partie, matrix.langue), 'video-production/level-1/voix/voix.yaml', 'video-production/level-1/tools/lecture_excel.py', 'video-production/level-1/tools/voix_chatterbox.py') }}
+          restore-keys: voix-n7-${{ matrix.partie }}-${{ matrix.langue }}-${{ env.MOTEUR }}-
+      - name: Voix
+        run: |
+          python3 video-production/level-1/tools/voix_chatterbox.py synthese "$DOSSIER/${{ matrix.partie }}-${{ matrix.langue }}.yaml" \
+            --reference /tmp/reference.wav --python-chatterbox /tmp/venv-voix/bin/python --moteur $MOTEUR \
+            --sortie voix --cache .cache-voix
+      - name: Sauver les voix tout de suite (un échec plus loin ne les perd pas)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .cache-voix
+          key: voix-n7-${{ matrix.partie }}-${{ matrix.langue }}-${{ env.MOTEUR }}-${{ hashFiles(format('video-production/level-7/N7-macros/{0}-{1}.yaml', matrix.partie, matrix.langue), 'video-production/level-1/voix/voix.yaml', 'video-production/level-1/tools/lecture_excel.py', 'video-production/level-1/tools/voix_chatterbox.py') }}-${{ github.run_id }}
+      - name: Montage
+        run: |
+          python3 video-production/level-1/tools/montage.py "$DOSSIER/${{ matrix.partie }}-${{ matrix.langue }}.yaml" --voix voix --sortie rendu
+          cp voix/texte-dit.txt rendu/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: n7-${{ matrix.langue }}-${{ matrix.partie }}
+          path: |
+            rendu/*.mp4
+            rendu/*.srt
+            rendu/*-script-minute.csv
+            rendu/texte-dit.txt
+            rendu/controle/planche.jpg
+          retention-days: 7
+
+  assemblage:
+    needs: [controles, parties]
+    if: always() && needs.controles.result == 'success' && (needs.parties.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.reprise != ''))
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        langue: [fr, en]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils système
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-inter fonts-jetbrains-mono
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pyyaml pillow
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: n7-${{ matrix.langue }}-*
+          path: telecharges
+          run-id: ${{ inputs.reprise || github.run_id }}
+          github-token: ${{ github.token }}
+      - name: Parties rangées
+        run: |
+          for d in telecharges/n7-${{ matrix.langue }}-*; do mkdir -p rendu; mv "$d" "rendu/${d#telecharges/n7-${{ matrix.langue }}-}"; done
+          ls -R rendu | head -80
+      - name: Assemblage de la vidéo longue
+        run: python3 $DOSSIER/assembler.py ${{ matrix.langue }} --rendu rendu --sortie livrables/${{ matrix.langue }}
+      - name: Vidéos fusionnées TikTok et Instagram (une par compétence, DEC-071)
+        timeout-minutes: 90
+        continue-on-error: true
+        run: |
+          cd $DOSSIER
+          python3 ../../level-1/tools/fusion.py ${{ matrix.langue }} --config fusions.yaml \
+            --cours "$GITHUB_WORKSPACE/livrables/${{ matrix.langue }}" --sortie "$GITHUB_WORKSPACE/livrables/${{ matrix.langue }}/fusions"
+      - name: Contrôles joints
+        if: always()
+        run: |
+          mkdir -p livrables/${{ matrix.langue }}/controle
+          for p in rendu/*; do
+            n=$(basename "$p")
+            cp "$p/controle/planche.jpg" "livrables/${{ matrix.langue }}/controle/planche-$n.jpg" 2>/dev/null || true
+            [ -f "$p/texte-dit.txt" ] && { echo "### $n"; cat "$p/texte-dit.txt"; echo; } >> livrables/${{ matrix.langue }}/controle/texte-dit.txt
+          done
+          ls -laR livrables
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n7-livrables-${{ matrix.langue }}
+          path: livrables/${{ matrix.langue }}
+          retention-days: 30
+
+  livrables:
+    needs: assemblage
+    if: always() && needs.assemblage.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: n7-livrables-*
+          path: telecharges
+      - name: Pousser les livrables sur la branche de relecture
+        env:
+          BRANCHE: ${{ github.ref_name }}-livrables-n7
+          TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          git init -q depot && cd depot
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan "$BRANCHE"
+          mkdir -p niveau-7-macros
+          for lg in fr en; do cp -r "../telecharges/n7-livrables-$lg" "niveau-7-macros/$lg"; done
+          # GitHub refuse les fichiers de plus de 100 Mo : morceaux de 90 Mo (recoller avec « cat f.mp4.part-* > f.mp4 »).
+          find . -path ./.git -prune -o -type f -size +95M -print | while read -r f; do
+            split -b 90M -d "$f" "$f.part-" && rm "$f"
+          done
+          git add -A
+          git commit -qm "Livrables Excel Niveau 7 (run ${{ github.run_id }}), pour relecture ; rien n'est publié"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/$BRANCHE"
+          echo "Poussé sur $BRANCHE"
