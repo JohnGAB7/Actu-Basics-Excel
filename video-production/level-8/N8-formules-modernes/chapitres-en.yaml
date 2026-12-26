@@ -1,0 +1,152 @@
+# Excel Niveau 8 — cartes de chapitre (EN), placées avant chaque leçon (DEC-080 : pas de salutation).
+# Traduction : traduction/appliquer.py
+langue: en
+nom_fichier: actu-basics-n8-chapters-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes: {}
+sequences:
+- id: ch-01
+  type: chapitre
+  numero: 1
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPTER 1 OF 6
+  titre: IFS and SWITCH
+  detail: Choose without nested IFs
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+  voix: Let's begin with the first chapter, IFS and SWITCH, to choose between several cases without nested IFs.
+- id: ch-02
+  type: chapitre
+  numero: 2
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPTER 2 OF 6
+  titre: IFERROR and IFNA
+  detail: Control errors
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+  voix: You can choose between several cases. Second chapter, IFERROR and IFNA, to replace expected errors.
+- id: ch-03
+  type: chapitre
+  numero: 3
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPTER 3 OF 6
+  titre: LET
+  detail: Name the steps of a calculation
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+  voix: The errors are under control. Third chapter, the LET function, to give a name to the steps of a calculation.
+- id: ch-04
+  type: chapitre
+  numero: 4
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPTER 4 OF 6
+  titre: Advanced dynamic arrays
+  detail: SEQUENCE, CHOOSECOLS, TAKE, VSTACK
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+  voix: Your formulas are easier to read. Fourth chapter, dynamic arrays, which return whole tables.
+- id: ch-05
+  type: chapitre
+  numero: 5
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPTER 5 OF 6
+  titre: SUMPRODUCT
+  detail: Totals with conditions
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-determine
+  voix: You can return tables. Fifth chapter, SUMPRODUCT, to multiply and then add, with conditions.
+- id: ch-06
+  type: chapitre
+  numero: 6
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPTER 6 OF 6
+  titre: LAMBDA
+  detail: Create your own function
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+  voix: One step is left. Sixth chapter, LAMBDA, to create your own function and use it across the whole workbook.

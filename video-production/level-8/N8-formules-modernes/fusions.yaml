@@ -1,0 +1,211 @@
+# Vidéos fusionnées pour TikTok et Instagram, Niveau 8 (JG, 24/12/2026 : fusion dès le Niveau 2 ; format fusionné dès le départ).
+# Une compétence = une vidéo : la carte de chapitre (une seule introduction), la leçon complète, l'exercice corrigé de la
+# même compétence, puis « À retenir » comme conclusion unique. Le projet reste dans la vidéo longue.
+# Jamais de logo ; « Actu-Basics » en petit ; carte de fin « lien dans la bio », aucune mention de YouTube (DEC-071).
+# Un Short ne sort jamais avant sa vidéo longue (DEC-111).
+# Rendu : python3 ../../level-1/tools/fusion.py fr --config fusions.yaml --cours <dossier de la vidéo longue> --sortie <dossier>
+marque:
+  fr: Actu-Basics · Excel Niveau 8
+  en: Actu-Basics · Excel Level 8
+fin:
+  fr:
+    titre: Le cours complet du Niveau 8
+    lien: lien dans la bio
+  en:
+    titre: The full Level 8 course
+    lien: link in bio
+videos:
+- nom: competence-1-si-conditions
+  morceaux:
+  - chapitre-1
+  - l1-definition
+  - l1-intuition
+  - l1-exemple-1
+  - l1-exemple-2
+  - l1-exemple-3
+  - l1-erreur
+  - ex-01-enonce
+  - ex-01-correction
+  - l1-retenir
+  titre:
+    fr: SI.CONDITIONS et SI.MULTIPLE
+    en: IFS and SWITCH
+  legende:
+    fr: 'Choisir parmi plusieurs cas sans SI imbriqués : SI.CONDITIONS, SI.MULTIPLE, l''ordre des tests, puis un exercice
+      corrigé. Niveau 8, compétence 1.'
+    en: 'Choose between several cases without nested IFs: IFS, SWITCH, the order of the tests, then a worked exercise. Level
+      8, skill 1.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#SICONDITIONS'
+    - '#FormulesExcel'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    en:
+    - '#Excel'
+    - '#IFS'
+    - '#ExcelFormulas'
+    - '#ExcelTips'
+    - '#Learn'
+- nom: competence-2-sierreur
+  morceaux:
+  - chapitre-2
+  - l2-definition
+  - l2-intuition
+  - l2-exemple-1
+  - l2-exemple-2
+  - l2-exemple-3
+  - l2-erreur
+  - ex-02-enonce
+  - ex-02-correction
+  - l2-retenir
+  titre:
+    fr: SIERREUR et SI.NON.DISP
+    en: IFERROR and IFNA
+  legende:
+    fr: 'Maîtriser les erreurs : SIERREUR, SI.NON.DISP, le piège du faux zéro, puis un exercice corrigé. Niveau 8, compétence
+      2.'
+    en: 'Control errors: IFERROR, IFNA, the fake zero trap, then a worked exercise. Level 8, skill 2.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#SIERREUR'
+    - '#FormulesExcel'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    en:
+    - '#Excel'
+    - '#IFERROR'
+    - '#ExcelFormulas'
+    - '#ExcelTips'
+    - '#Learn'
+- nom: competence-3-let
+  morceaux:
+  - chapitre-3
+  - l3-definition
+  - l3-intuition
+  - l3-exemple-1
+  - l3-exemple-2
+  - l3-exemple-3
+  - l3-erreur
+  - ex-03-enonce
+  - ex-03-correction
+  - l3-retenir
+  titre:
+    fr: La fonction LET
+    en: The LET function
+  legende:
+    fr: Nommer les étapes d'un calcul avec LET, vérifier une étape, l'argument oublié, puis un exercice corrigé. Niveau 8,
+      compétence 3.
+    en: Name the steps of a calculation with LET, check a step, the forgotten argument, then a worked exercise. Level 8, skill
+      3.
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#LET'
+    - '#FormulesExcel'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    en:
+    - '#Excel'
+    - '#LET'
+    - '#ExcelFormulas'
+    - '#ExcelTips'
+    - '#Learn'
+- nom: competence-4-matrices
+  morceaux:
+  - chapitre-4
+  - l4-definition
+  - l4-intuition
+  - l4-exemple-1
+  - l4-exemple-2
+  - l4-exemple-3
+  - l4-erreur
+  - ex-04-enonce
+  - ex-04-correction
+  - l4-retenir
+  titre:
+    fr: Matrices dynamiques avancées
+    en: Advanced dynamic arrays
+  legende:
+    fr: 'SEQUENCE, CHOISIRCOLS, PRENDRE, ASSEMB.V et l''erreur #PROPAGATION!, puis un exercice corrigé. Niveau 8, compétence
+      4.'
+    en: 'SEQUENCE, CHOOSECOLS, TAKE, VSTACK and the #SPILL! error, then a worked exercise. Level 8, skill 4.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#MatricesDynamiques'
+    - '#FormulesExcel'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    en:
+    - '#Excel'
+    - '#DynamicArrays'
+    - '#ExcelFormulas'
+    - '#ExcelTips'
+    - '#Learn'
+- nom: competence-5-sommeprod
+  morceaux:
+  - chapitre-5
+  - l5-definition
+  - l5-intuition
+  - l5-exemple-1
+  - l5-exemple-2
+  - l5-exemple-3
+  - l5-erreur
+  - ex-05-enonce
+  - ex-05-correction
+  - l5-retenir
+  titre:
+    fr: SOMMEPROD
+    en: SUMPRODUCT
+  legende:
+    fr: 'Des totaux avec une ou deux conditions grâce à SOMMEPROD, l''erreur #VALEUR!, puis un exercice corrigé. Niveau 8,
+      compétence 5.'
+    en: 'Totals with one or two conditions using SUMPRODUCT, the #VALUE! error, then a worked exercise. Level 8, skill 5.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#SOMMEPROD'
+    - '#FormulesExcel'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    en:
+    - '#Excel'
+    - '#SUMPRODUCT'
+    - '#ExcelFormulas'
+    - '#ExcelTips'
+    - '#Learn'
+- nom: competence-6-lambda
+  morceaux:
+  - chapitre-6
+  - l6-definition
+  - l6-intuition
+  - l6-exemple-1
+  - l6-exemple-2
+  - l6-exemple-3
+  - l6-erreur
+  - ex-06-enonce
+  - ex-06-correction
+  - l6-retenir
+  titre:
+    fr: 'LAMBDA : ta propre fonction'
+    en: 'LAMBDA: your own function'
+  legende:
+    fr: 'Créer ta propre fonction avec LAMBDA, la nommer, l''erreur #CALC!, puis un exercice corrigé. Niveau 8, compétence
+      6.'
+    en: 'Create your own function with LAMBDA, name it, the #CALC! error, then a worked exercise. Level 8, skill 6.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#LAMBDA'
+    - '#FormulesExcel'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    en:
+    - '#Excel'
+    - '#LAMBDA'
+    - '#ExcelFormulas'
+    - '#ExcelTips'
+    - '#Learn'

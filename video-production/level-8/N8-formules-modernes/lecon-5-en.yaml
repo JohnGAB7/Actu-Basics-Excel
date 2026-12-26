@@ -1,0 +1,414 @@
+# Excel Niveau 8 — leçon 5 : SOMMEPROD (EN). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; le tableur est dessiné par le moteur (schéma), pas une capture d'Excel.
+# Traduction : traduction/appliquer.py
+langue: en
+nom_fichier: actu-basics-n8-lesson-5-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+  annuler: Cancel
+sequences:
+- id: l5-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: SUMPRODUCT multiplies item by item, then adds
+  points:
+  - texte: 'SUMPRODUCT(array1,array2,…): Σ of the products row by row'
+    a: mot:row
+  - texte: The arrays all have the same size
+    a: mot:size
+  - texte: A test like (B2:B6="North") gives 1 or 0
+    a: mot:test
+  - texte: 'Multiplying tests: all the conditions at once'
+    a: mot:conditions
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+  voix: Here is the definition first. SUMPRODUCT takes several ranges of the same size. It multiplies the values row by row,
+    then adds up all the products. A test on a range, for example regions equal to North, gives true or false for each row,
+    which the calculation treats as one or zero. By multiplying tests, you apply several conditions at once.
+- id: l5-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: The till receipt
+  points:
+  - texte: Quantity × price on each line, then the total
+    a: mot:total
+  - texte: A test at 0 removes the line from the total
+    a: mot:removes
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+  voix: In plain words, SUMPRODUCT makes a till receipt. On each line, the quantity times the price, then the total at the
+    bottom. And a test that equals zero simply removes the line from the total.
+- id: l5-exemple-1
+  type: schema
+  colonnes: 3
+  lignes: 5
+  largeur_cellule: 250
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Product
+      B1: Count
+      C1: Average premium
+      A2: Car
+      B2: '120'
+      C2: 1,000
+      A3: Health
+      B3: '80'
+      C3: 1,400
+      A4: Home
+      B4: '50'
+      C4: '900'
+      A5: Total
+    actif: C5
+    zone_nom: C5
+    formule: ''
+  - a: mot:write
+    formule: =SUMPRODUCT(B2:B4,C2:C4)
+    hl: formule
+    taper: true
+  - a: mot:multiplies
+    hl: null
+    taper: false
+    selection: B2:C4
+    note: 120 × 1,000 = 120,000 · 80 × 1,400 = 112,000 · 50 × 900 = 45,000
+  - a: mot:adds
+    selection: C5
+    valeurs:
+      A1: Product
+      B1: Count
+      C1: Average premium
+      A2: Car
+      B2: '120'
+      C2: 1,000
+      A3: Health
+      B3: '80'
+      C3: 1,400
+      A4: Home
+      B4: '50'
+      C4: '900'
+      A5: Total
+      C5: 277,000
+    note: 120,000 + 112,000 + 45,000
+    resultat: €277,000 of premiums in total
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: A total without a helper column
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:adds
+  voix: Here is a first example. For each product, you know the number of policies and the average premium. In C5, you write
+    =SUMPRODUCT(B2:B4,C2:C4). Excel multiplies row by row. One hundred and twenty times one thousand, eighty times one thousand
+    four hundred, and fifty times nine hundred. Then it adds them up, one hundred and twenty thousand plus one hundred and
+    twelve thousand plus forty-five thousand, that is two hundred and seventy-seven thousand euros of premiums.
+- id: l5-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      D1: Product
+      A2: P-501
+      B2: North
+      C2: 1,430
+      D2: Car
+      A3: P-502
+      B3: South
+      C3: 1,350
+      D3: Health
+      A4: P-503
+      B4: East
+      C4: '960'
+      D4: Home
+      A5: P-504
+      B5: North
+      C5: 1,320
+      D5: Health
+      A6: P-505
+      B6: South
+      C6: '900'
+      D6: Car
+      A7: North
+    actif: C7
+    zone_nom: C7
+    formule: ''
+  - a: mot:write
+    formule: =SUMPRODUCT((B2:B6="North")*C2:C6)
+    hl: formule
+    taper: true
+  - a: mot:tests
+    hl: null
+    taper: false
+    selection: B2:B6
+    remplissages:
+      B2: vert
+      B3: rouge
+      B4: rouge
+      B5: vert
+      B6: rouge
+    note: 1, 0, 0, 1, 0
+  - a: mot:multiplies
+    selection: C2:C6
+    note: 1,430 + 0 + 0 + 1,320 + 0
+  - a: mot:two
+    selection: C7
+    remplissages: {}
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      D1: Product
+      A2: P-501
+      B2: North
+      C2: 1,430
+      D2: Car
+      A3: P-502
+      B3: South
+      C3: 1,350
+      D3: Health
+      A4: P-503
+      B4: East
+      C4: '960'
+      D4: Home
+      A5: P-504
+      B5: North
+      C5: 1,320
+      D5: Health
+      A6: P-505
+      B6: South
+      C6: '900'
+      D6: Car
+      A7: North
+      C7: 2,750
+    note: null
+    resultat: 'North premiums: €2,750'
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: A total with one condition
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:two
+  voix: Let's move on to the second example. You want the total of the North premiums. In C7, you write =SUMPRODUCT((B2:B6="North")*C2:C6).
+    Excel tests each region, and gets one, zero, zero, one, zero. It multiplies these figures by the premiums, and only one
+    thousand four hundred and thirty and one thousand three hundred and twenty are left. The North total is two thousand seven
+    hundred and fifty euros.
+- id: l5-exemple-3
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      D1: Product
+      A2: P-501
+      B2: North
+      C2: 1,430
+      D2: Car
+      A3: P-502
+      B3: South
+      C3: 1,350
+      D3: Health
+      A4: P-503
+      B4: East
+      C4: '960'
+      D4: Home
+      A5: P-504
+      B5: North
+      C5: 1,320
+      D5: Health
+      A6: P-505
+      B6: South
+      C6: '900'
+      D6: Car
+      A7: South and Car
+    actif: C7
+    zone_nom: C7
+    formule: ''
+  - a: mot:write
+    formule: =SUMPRODUCT((B2:B6="South")*(D2:D6="Car")*C2:C6)
+    hl: formule
+    taper: true
+  - a: mot:product
+    hl: null
+    taper: false
+    selection: B2:D6
+    note: 'South: 0, 1, 0, 0, 1 · Car: 1, 0, 0, 0, 1'
+  - a: mot:single
+    note: Both tests equal 1 only for P-505
+    selection: A6:D6
+  - a: mot:nine
+    selection: C7
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      D1: Product
+      A2: P-501
+      B2: North
+      C2: 1,430
+      D2: Car
+      A3: P-502
+      B3: South
+      C3: 1,350
+      D3: Health
+      A4: P-503
+      B4: East
+      C4: '960'
+      D4: Home
+      A5: P-504
+      B5: North
+      C5: 1,320
+      D5: Health
+      A6: P-505
+      B6: South
+      C6: '900'
+      D6: Car
+      A7: South and Car
+      C7: '900'
+    note: null
+    resultat: 'South and Car: €900'
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: Two conditions at once
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:nine
+  voix: Here is the third example, with two conditions. You want the Car premiums of the South. In C7, you write =SUMPRODUCT((B2:B6="South")*(D2:D6="Car")*C2:C6).
+    The first test equals one for the South policies, and the second for the Car policies. Their product equals one only when
+    both are true, here for the single policy P-505. The total is nine hundred euros.
+- id: l5-erreur
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 250
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Product
+      B1: Count
+      C1: Average premium
+      A2: Car
+      B2: '120'
+      C2: 1,000
+      A3: Health
+      B3: '80'
+      C3: 1,400
+      A4: Home
+      B4: '50'
+      C4: '900'
+      A5: Total
+    actif: C5
+    zone_nom: C5
+    formule: =SUMPRODUCT(B2:B4,C2:C5)
+  - a: mot:value
+    valeurs:
+      A1: Product
+      B1: Count
+      C1: Average premium
+      A2: Car
+      B2: '120'
+      C2: 1,000
+      A3: Health
+      B3: '80'
+      C3: 1,400
+      A4: Home
+      B4: '50'
+      C4: '900'
+      A5: Total
+      C5: '#VALUE!'
+    faux: true
+    note: 'B2:B4: 3 rows · C2:C5: 4 rows'
+  - a: mot:same
+    faux: false
+    formule: =SUMPRODUCT(B2:B4,C2:C4)
+    valeurs:
+      A1: Product
+      B1: Count
+      C1: Average premium
+      A2: Car
+      B2: '120'
+      C2: 1,000
+      A3: Health
+      B3: '80'
+      C3: 1,400
+      A4: Home
+      B4: '50'
+      C4: '900'
+      A5: Total
+      C5: 277,000
+    note: Two ranges of 3 rows
+    resultat: Ranges of the same size
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: Ranges of different sizes
+    couleur: orange
+  perso:
+    image: john-prof-determine
+  voix: 'Watch out for a common mistake. Here SUMPRODUCT was written with the range B2 to B4, three rows, and the range C2
+    to C5, four rows. Excel cannot match the rows, and it returns the error #VALUE! The ranges must have the same size, here
+    B2 to B4 and C2 to C4.'
+- id: l5-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: SUMPRODUCT
+  points:
+  - texte: Multiply row by row, then add
+    a: mot:adds
+  - texte: '(range=value): 1 or 0, a condition'
+    a: mot:condition
+  - texte: Multiply the tests to combine the conditions
+    a: mot:combine
+  - texte: Ranges of the same size
+    a: mot:size
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+  voix: Here are the key points. SUMPRODUCT multiplies row by row, then adds up. A test on a range equals one or zero, and
+    works as a condition. You multiply the tests to combine the conditions. And all the ranges have the same size.

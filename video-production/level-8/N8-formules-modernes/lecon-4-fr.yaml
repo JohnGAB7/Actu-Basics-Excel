@@ -1,0 +1,346 @@
+# Excel Niveau 8 — leçon 4 : matrices dynamiques avancées (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; le tableur est dessiné par le moteur (schéma), pas une capture d'Excel.
+langue: fr
+nom_fichier: actu-basics-n8-lecon-4-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+  annuler: Annuler
+sequences:
+- id: l4-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Des formules qui renvoient des tableaux entiers
+  points:
+  - texte: 'SEQUENCE(lignes;colonnes;début;pas) : une suite de nombres'
+    a: mot:suite
+  - texte: 'CHOISIRCOLS(tableau;n°1;n°2…) : garde certaines colonnes'
+    a: mot:garde
+  - texte: 'PRENDRE(tableau;n) : les n premières lignes'
+    a: mot:premières
+  - texte: 'ASSEMB.V(tableau1;tableau2) : empile des tableaux'
+    a: mot:empile
+  voix: Voici d'abord la définition. Ces fonctions renvoient un tableau entier, qui se déverse sur plusieurs cellules, comme
+    FILTRE et TRIER au Niveau 4. SEQUENCE crée une suite de nombres, avec un nombre de lignes, de colonnes, un début et un
+    pas. CHOISIRCOLS garde seulement certaines colonnes d'un tableau. PRENDRE garde les premières lignes. Et ASSEMB.V empile
+    plusieurs tableaux les uns sous les autres.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l4-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Des briques qui s'emboîtent
+  points:
+  - texte: Chaque fonction reçoit un tableau et en renvoie un autre
+    a: mot:renvoie
+  - texte: On les emboîte, de l'intérieur vers l'extérieur
+    a: mot:l'intérieur
+  voix: En clair, ces fonctions sont des briques. Chacune reçoit un tableau et en renvoie un autre. On les emboîte, et on
+    lit la formule de l'intérieur vers l'extérieur.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+- id: l4-exemple-1
+  type: schema
+  colonnes: 2
+  lignes: 6
+  largeur_cellule: 260
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Année
+      B1: Prime prévue
+    actif: A2
+    zone_nom: A2
+    formule: ''
+  - a: mot:écrit
+    formule: =SEQUENCE(5;1;2026)
+    hl: formule
+    taper: true
+  - a: mot:déverse
+    hl: null
+    taper: false
+    selection: A2:A6
+    valeurs:
+      A1: Année
+      B1: Prime prévue
+      A2: '2026'
+      A3: '2027'
+      A4: '2028'
+      A5: '2029'
+      A6: '2030'
+    note: 5 lignes, 1 colonne, début 2026, pas de 1
+  - a: mot:pas
+    note: 'SEQUENCE(5;1;2026;5) : 2026, 2031, 2036…'
+    resultat: Cinq années en une formule
+  voix: Voici un premier exemple. On prépare un tableau de prévisions sur cinq ans. En A2, on écrit =SEQUENCE(5;1;2026). Cinq
+    lignes, une colonne, en commençant à deux mille vingt-six. Excel déverse les années de deux mille vingt-six à deux mille
+    trente, de A2 à A6. Un quatrième argument donnerait le pas, par exemple cinq, pour avancer de cinq ans en cinq ans.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Une suite d'années avec SEQUENCE
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:pas
+- id: l4-exemple-2
+  type: schema
+  colonnes: 6
+  lignes: 6
+  largeur_cellule: 150
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      A2: P-501
+      B2: Nord
+      C2: 1 430
+      A3: P-502
+      B3: Sud
+      C3: 1 350
+      A4: P-503
+      B4: Est
+      C4: '960'
+      A5: P-504
+      B5: Nord
+      C5: 1 320
+      A6: P-505
+      B6: Sud
+      C6: '900'
+      E1: Contrat
+      F1: Prime
+    tableau:
+      nom: Contrats
+      plage: A1:C6
+    actif: E2
+    zone_nom: E2
+    formule: ''
+  - a: mot:écrit
+    formule: =PRENDRE(TRIER(CHOISIRCOLS(Contrats;1;3);2;-1);3)
+    hl: formule
+    taper: true
+  - a: mot:choisircols#2
+    hl: null
+    taper: false
+    note: 'CHOISIRCOLS : colonnes 1 et 3, Contrat et Prime'
+    selection: A2:A6
+  - a: mot:trier#2
+    note: 'TRIER : colonne 2, ordre -1, décroissant'
+    selection: C2:C6
+  - a: mot:prendre#2
+    selection: E2:F4
+    note: 'PRENDRE : les 3 premières lignes'
+    valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      A2: P-501
+      B2: Nord
+      C2: 1 430
+      A3: P-502
+      B3: Sud
+      C3: 1 350
+      A4: P-503
+      B4: Est
+      C4: '960'
+      A5: P-504
+      B5: Nord
+      C5: 1 320
+      A6: P-505
+      B6: Sud
+      C6: '900'
+      E1: Contrat
+      F1: Prime
+      E2: P-501
+      F2: 1 430
+      E3: P-502
+      F3: 1 350
+      E4: P-504
+      F4: 1 320
+  - a: mot:podium
+    resultat: Les trois plus grosses primes
+  voix: Passons au deuxième exemple. On veut les trois plus grosses primes. En E2, on écrit =PRENDRE(TRIER(CHOISIRCOLS(Contrats;1;3);2;-1);3).
+    On lit de l'intérieur. CHOISIRCOLS garde les colonnes un et trois, le contrat et la prime. TRIER classe ce tableau selon
+    sa deuxième colonne, avec moins un pour l'ordre décroissant. Enfin, PRENDRE garde les trois premières lignes. Le podium
+    s'affiche, P-501, P-502 et P-504.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Le podium des primes
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:podium
+- id: l4-exemple-3
+  type: schema
+  colonnes: 5
+  lignes: 7
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Janvier
+      B1: Prime
+      A2: P-501
+      B2: 1 430
+      A3: P-502
+      B3: 1 350
+      A5: Février
+      B5: Prime
+      A6: P-506
+      B6: 1 100
+      A7: P-507
+      B7: 1 250
+      D1: Contrat
+      E1: Prime
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: mot:écrit
+    formule: =ASSEMB.V(Janvier;Février)
+    hl: formule
+    taper: true
+    note: 'Janvier : A2:B3 · Février : A6:B7, deux tableaux structurés'
+  - a: mot:dessous
+    hl: null
+    taper: false
+    selection: D2:E5
+    valeurs:
+      A1: Janvier
+      B1: Prime
+      A2: P-501
+      B2: 1 430
+      A3: P-502
+      B3: 1 350
+      A5: Février
+      B5: Prime
+      A6: P-506
+      B6: 1 100
+      A7: P-507
+      B7: 1 250
+      D1: Contrat
+      E1: Prime
+      D2: P-501
+      E2: 1 430
+      D3: P-502
+      E3: 1 350
+      D4: P-506
+      E4: 1 100
+      D5: P-507
+      E5: 1 250
+    note: null
+  - a: mot:ligne
+    resultat: Un seul tableau, à jour avec les deux mois
+  voix: Voici le troisième exemple. Les contrats de janvier et ceux de février sont dans deux tableaux structurés. En D2,
+    on écrit =ASSEMB.V(Janvier;Février). Excel place les lignes de février juste en dessous de celles de janvier, et on obtient
+    quatre contrats dans un seul tableau. Si on ajoute une ligne à l'un des deux tableaux, elle apparaît aussi dans le résultat.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Empiler deux mois
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:ligne
+- id: l4-erreur
+  type: schema
+  colonnes: 2
+  lignes: 6
+  largeur_cellule: 260
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Année
+      B1: Prime prévue
+      A4: à vérifier
+    actif: A2
+    zone_nom: A2
+    formule: =SEQUENCE(5;1;2026)
+  - a: mot:propagation
+    valeurs:
+      A1: Année
+      B1: Prime prévue
+      A4: à vérifier
+      A2: '#PROPAGATION!'
+    faux: true
+    selection: A2:A6
+    note: 'A4 n''est pas vide : le résultat ne peut pas se déverser'
+  - a: mot:vide
+    faux: false
+    valeurs:
+      A1: Année
+      B1: Prime prévue
+      A2: '#PROPAGATION!'
+    note: On vide A4
+  - a: mot:déverse
+    valeurs:
+      A1: Année
+      B1: Prime prévue
+      A2: '2026'
+      A3: '2027'
+      A4: '2028'
+      A5: '2029'
+      A6: '2030'
+    note: null
+    resultat: La zone de déversement doit être libre
+  voix: 'Attention à une erreur fréquente. La cellule A4 contient une note, à vérifier. On écrit la même formule SEQUENCE
+    en A2, et Excel affiche #PROPAGATION!. Le résultat a besoin des cellules A2 à A6, mais A4 n''est pas vide. On vide A4,
+    et Excel déverse aussitôt les cinq années.'
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Une cellule qui bloque le déversement
+    couleur: orange
+  perso:
+    image: john-prof-determine
+- id: l4-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Matrices dynamiques avancées
+  points:
+  - texte: 'SEQUENCE : une suite de nombres'
+    a: mot:suite
+  - texte: 'CHOISIRCOLS et PRENDRE : des colonnes, puis des lignes'
+    a: mot:colonnes
+  - texte: 'ASSEMB.V : empiler des tableaux'
+    a: mot:empile
+  - texte: Laisser libre la zone de déversement
+    a: mot:libre
+  voix: Ce qu'il faut retenir. SEQUENCE crée une suite de nombres. CHOISIRCOLS garde des colonnes, et PRENDRE garde les premières
+    lignes. ASSEMB.V empile des tableaux. On lit les formules emboîtées de l'intérieur, et on laisse libre la zone de déversement.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce

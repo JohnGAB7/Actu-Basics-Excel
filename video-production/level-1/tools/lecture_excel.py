@@ -80,7 +80,13 @@ FONCTIONS_DITES = {
            "NB.SI.ENS": "èn bé si ensemble", "GAUCHE": "gauche", "DROITE": "droite", "STXT": "esse té ixe té",
            "NBCAR": "èn bé car", "CNUM": "cé num", "DATE": "date", "ANNEE": "année", "MOIS": "mois", "JOUR": "jour",
            "FIN.MOIS": "fin mois", "AUJOURDHUI": "aujourd'hui", "FILTRE": "filtre", "TRIER": "trier",
-           "UNIQUE": "unique", "RECHERCHEV": "recherche V"},
+           "UNIQUE": "unique", "RECHERCHEV": "recherche V",
+           # Niveau 8
+           "SI.CONDITIONS": "si conditions", "SI.MULTIPLE": "si multiple", "SI.NON.DISP": "si non disponible",
+           "LET": "lette", "SEQUENCE": "séquence", "CHOISIRCOLS": "choisir colonnes", "PRENDRE": "prendre",
+           "ASSEMB.V": "assemblage vertical", "SOMMEPROD": "somme prod", "LAMBDA": "lambda",
+           "RECHERCHX": "recherche X",     # faute de frappe montrée dans la leçon 2
+           "TAXER": "taxer", "TARIF": "tarif", "MARGE": "marge", "PRIME": "prime"},   # fonctions LAMBDA nommées
     "en": {"SUM": "sum", "AVERAGE": "average", "MIN": "min", "MAX": "max", "COUNT": "count", "COUNTA": "count A",
            "IF": "if", "AND": "and", "OR": "or", "IFERROR": "if error", "COUNTBLANK": "count blank", "ROUND": "round",
            "SUBTOTAL": "subtotal", "TRIM": "trim", "COUNTIF": "count if",
@@ -88,7 +94,12 @@ FONCTIONS_DITES = {
            "XLOOKUP": "X lookup", "INDEX": "index", "MATCH": "match", "SUMIFS": "sum ifs", "COUNTIFS": "count ifs",
            "LEFT": "left", "RIGHT": "right", "MID": "mid", "LEN": "len", "VALUE": "value", "DATE": "date",
            "YEAR": "year", "MONTH": "month", "DAY": "day", "EOMONTH": "end of month", "TODAY": "today",
-           "FILTER": "filter", "SORT": "sort", "UNIQUE": "unique", "VLOOKUP": "V lookup"},
+           "FILTER": "filter", "SORT": "sort", "UNIQUE": "unique", "VLOOKUP": "V lookup",
+           # Level 8
+           "IFS": "if S", "SWITCH": "switch", "IFNA": "if N A", "LET": "let", "SEQUENCE": "sequence",
+           "CHOOSECOLS": "choose columns", "TAKE": "take", "VSTACK": "V stack", "SUMPRODUCT": "sum product",
+           "LAMBDA": "lambda", "XLOOKP": "X lookup",
+           "ADDTAX": "add tax", "PRICING": "pricing", "MARGIN": "margin", "PREMIUM": "premium"},
 }
 
 
@@ -109,7 +120,7 @@ def formule_fonctions(f: str, langue: str) -> str:
     corps = f[1:]
     nb = r"\d+(?:,\d+)?" if fr else r"\d+(?:\.\d+)?"     # en anglais, la virgule sépare les arguments (MID(A2,5,4))
     jetons = re.findall(rf'"[^"]*"|[A-Za-zÀ-ÿ_]*\[@?[^\]]*\]|{REF}:{REF}|{REF}|[A-Z][A-Z.]*(?=\()|{nb}|>=|<=|<>|[=*+\-/^&%()<>;,]'
-                        r"|[A-Za-zÀ-ÿ_]{2,}", corps)       # nom de tableau seul (FILTRE(Contrats;…), Niveau 4)
+                        r"|[A-Za-zÀ-ÿ_]+", corps)       # nom de tableau seul (FILTRE(Contrats;…), Niveau 4)
     for j in jetons:
         if "[" in j:                              # références structurées d'un tableau (Niveau 3)
             nom_t, col = j.split("[", 1)
@@ -151,7 +162,7 @@ def lire(texte: str, langue: str, lexique: dict | None = None) -> str:
     for ecrit, dit in ((lexique or {}).get(langue) or {}).items():
         t = re.sub(rf"(?<!\w){re.escape(ecrit)}(?!\w)", dit, t)
     # formules du Niveau 2 : fonctions (SOMME, SI…), séparateurs, comparaisons, texte entre guillemets, puissance
-    t = re.sub(r'(?<![\w])=(?=[A-Z]{2,}[A-Z.]*\(|\[|[^\s]*[;"<>^&%\[]|[^\s]*[A-Z]{2,}[A-Z.]*\()[^\s]+?(?=[.,!?…]?(?:\s|$))',
+    t = re.sub(r'(?<![\w])=(?=[A-Z]{2,}[A-Z.]*\(|\[|[^\s]*[;"<>^&%\[]|[^\s]*[A-Z]{2,}[A-Z.]*\()(?:"[^"]*"|[^\s"])+?(?=[.,!?…]?(?:\s|$))',
                lambda m: formule_fonctions(m.group(0), langue), t)
     # noms de fonctions cités hors formule (« la fonction SOMME ») : dits comme un mot, jamais épelés
     for nom, dit in sorted(FONCTIONS_DITES[langue].items(), key=lambda x: -len(x[0])):

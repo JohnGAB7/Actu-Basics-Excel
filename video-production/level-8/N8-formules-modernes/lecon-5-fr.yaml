@@ -1,0 +1,413 @@
+# Excel Niveau 8 — leçon 5 : SOMMEPROD (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; le tableur est dessiné par le moteur (schéma), pas une capture d'Excel.
+langue: fr
+nom_fichier: actu-basics-n8-lecon-5-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+  annuler: Annuler
+sequences:
+- id: l5-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: SOMMEPROD multiplie terme à terme, puis additionne
+  points:
+  - texte: 'SOMMEPROD(matrice1;matrice2;…) : Σ des produits ligne par ligne'
+    a: mot:ligne
+  - texte: Les matrices ont toutes la même taille
+    a: mot:taille
+  - texte: Un test comme (B2:B6="Nord") donne 1 ou 0
+    a: mot:test
+  - texte: 'Multiplier des tests : toutes les conditions à la fois'
+    a: mot:conditions
+  voix: Voici d'abord la définition. SOMMEPROD reçoit plusieurs plages de même taille. Elle multiplie les valeurs ligne par
+    ligne, puis additionne tous les produits. Un test sur une plage, par exemple les régions égales à Nord, donne vrai ou
+    faux pour chaque ligne, que le calcul traite comme un ou zéro. En multipliant des tests, on applique plusieurs conditions
+    à la fois.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l5-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Le ticket de caisse
+  points:
+  - texte: Quantité × prix sur chaque ligne, puis le total
+    a: mot:total
+  - texte: Un test à 0 efface la ligne du total
+    a: mot:efface
+  voix: En clair, SOMMEPROD fait un ticket de caisse. Sur chaque ligne, la quantité fois le prix, puis le total en bas. Et
+    un test qui vaut zéro efface simplement la ligne du total.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+- id: l5-exemple-1
+  type: schema
+  colonnes: 3
+  lignes: 5
+  largeur_cellule: 250
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Produit
+      B1: Nombre
+      C1: Prime moyenne
+      A2: Auto
+      B2: '120'
+      C2: 1 000
+      A3: Santé
+      B3: '80'
+      C3: 1 400
+      A4: Habitation
+      B4: '50'
+      C4: '900'
+      A5: Total
+    actif: C5
+    zone_nom: C5
+    formule: ''
+  - a: mot:écrit
+    formule: =SOMMEPROD(B2:B4;C2:C4)
+    hl: formule
+    taper: true
+  - a: mot:multiplie
+    hl: null
+    taper: false
+    selection: B2:C4
+    note: 120 × 1 000 = 120 000 · 80 × 1 400 = 112 000 · 50 × 900 = 45 000
+  - a: mot:additionne
+    selection: C5
+    valeurs:
+      A1: Produit
+      B1: Nombre
+      C1: Prime moyenne
+      A2: Auto
+      B2: '120'
+      C2: 1 000
+      A3: Santé
+      B3: '80'
+      C3: 1 400
+      A4: Habitation
+      B4: '50'
+      C4: '900'
+      A5: Total
+      C5: 277 000
+    note: 120 000 + 112 000 + 45 000
+    resultat: 277 000 € de primes au total
+  voix: Voici un premier exemple. Pour chaque produit, on connaît le nombre de contrats et la prime moyenne. En C5, on écrit
+    =SOMMEPROD(B2:B4;C2:C4). Excel multiplie ligne par ligne. Cent vingt fois mille, quatre-vingts fois mille quatre cents,
+    et cinquante fois neuf cents. Puis il additionne, cent vingt mille plus cent douze mille plus quarante-cinq mille, soit
+    deux cent soixante-dix-sept mille euros de primes.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Un total sans colonne intermédiaire
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:additionne
+- id: l5-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      D1: Produit
+      A2: P-501
+      B2: Nord
+      C2: 1 430
+      D2: Auto
+      A3: P-502
+      B3: Sud
+      C3: 1 350
+      D3: Santé
+      A4: P-503
+      B4: Est
+      C4: '960'
+      D4: Habitation
+      A5: P-504
+      B5: Nord
+      C5: 1 320
+      D5: Santé
+      A6: P-505
+      B6: Sud
+      C6: '900'
+      D6: Auto
+      A7: Nord
+    actif: C7
+    zone_nom: C7
+    formule: ''
+  - a: mot:écrit
+    formule: =SOMMEPROD((B2:B6="Nord")*C2:C6)
+    hl: formule
+    taper: true
+  - a: mot:teste
+    hl: null
+    taper: false
+    selection: B2:B6
+    remplissages:
+      B2: vert
+      B3: rouge
+      B4: rouge
+      B5: vert
+      B6: rouge
+    note: 1, 0, 0, 1, 0
+  - a: mot:multiplie
+    selection: C2:C6
+    note: 1 430 + 0 + 0 + 1 320 + 0
+  - a: mot:deux
+    selection: C7
+    remplissages: {}
+    valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      D1: Produit
+      A2: P-501
+      B2: Nord
+      C2: 1 430
+      D2: Auto
+      A3: P-502
+      B3: Sud
+      C3: 1 350
+      D3: Santé
+      A4: P-503
+      B4: Est
+      C4: '960'
+      D4: Habitation
+      A5: P-504
+      B5: Nord
+      C5: 1 320
+      D5: Santé
+      A6: P-505
+      B6: Sud
+      C6: '900'
+      D6: Auto
+      A7: Nord
+      C7: 2 750
+    note: null
+    resultat: 'Primes du Nord : 2 750 €'
+  voix: Passons au deuxième exemple. On veut le total des primes du Nord. En C7, on écrit =SOMMEPROD((B2:B6="Nord")*C2:C6).
+    Excel teste chaque région, et obtient un, zéro, zéro, un, zéro. Il multiplie ces chiffres par les primes, et il ne reste
+    que mille quatre cent trente et mille trois cent vingt. Le total du Nord vaut deux mille sept cent cinquante euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Un total avec une condition
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:deux
+- id: l5-exemple-3
+  type: schema
+  colonnes: 4
+  lignes: 7
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      D1: Produit
+      A2: P-501
+      B2: Nord
+      C2: 1 430
+      D2: Auto
+      A3: P-502
+      B3: Sud
+      C3: 1 350
+      D3: Santé
+      A4: P-503
+      B4: Est
+      C4: '960'
+      D4: Habitation
+      A5: P-504
+      B5: Nord
+      C5: 1 320
+      D5: Santé
+      A6: P-505
+      B6: Sud
+      C6: '900'
+      D6: Auto
+      A7: Sud et Auto
+    actif: C7
+    zone_nom: C7
+    formule: ''
+  - a: mot:écrit
+    formule: =SOMMEPROD((B2:B6="Sud")*(D2:D6="Auto")*C2:C6)
+    hl: formule
+    taper: true
+  - a: mot:produit
+    hl: null
+    taper: false
+    selection: B2:D6
+    note: 'Sud : 0, 1, 0, 0, 1 · Auto : 1, 0, 0, 0, 1'
+  - a: mot:seul
+    note: Les deux tests valent 1 seulement pour P-505
+    selection: A6:D6
+  - a: mot:neuf
+    selection: C7
+    valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      D1: Produit
+      A2: P-501
+      B2: Nord
+      C2: 1 430
+      D2: Auto
+      A3: P-502
+      B3: Sud
+      C3: 1 350
+      D3: Santé
+      A4: P-503
+      B4: Est
+      C4: '960'
+      D4: Habitation
+      A5: P-504
+      B5: Nord
+      C5: 1 320
+      D5: Santé
+      A6: P-505
+      B6: Sud
+      C6: '900'
+      D6: Auto
+      A7: Sud et Auto
+      C7: '900'
+    note: null
+    resultat: 'Sud et Auto : 900 €'
+  voix: Voici le troisième exemple, avec deux conditions. On veut les primes Auto du Sud. En C7, on écrit =SOMMEPROD((B2:B6="Sud")*(D2:D6="Auto")*C2:C6).
+    Le premier test vaut un pour les contrats du Sud, et le second pour les contrats Auto. Leur produit vaut un seulement
+    quand les deux sont vrais, ici pour le seul contrat P-505. Le total vaut neuf cents euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Deux conditions à la fois
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:neuf
+- id: l5-erreur
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 250
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Produit
+      B1: Nombre
+      C1: Prime moyenne
+      A2: Auto
+      B2: '120'
+      C2: 1 000
+      A3: Santé
+      B3: '80'
+      C3: 1 400
+      A4: Habitation
+      B4: '50'
+      C4: '900'
+      A5: Total
+    actif: C5
+    zone_nom: C5
+    formule: =SOMMEPROD(B2:B4;C2:C5)
+  - a: mot:valeur
+    valeurs:
+      A1: Produit
+      B1: Nombre
+      C1: Prime moyenne
+      A2: Auto
+      B2: '120'
+      C2: 1 000
+      A3: Santé
+      B3: '80'
+      C3: 1 400
+      A4: Habitation
+      B4: '50'
+      C4: '900'
+      A5: Total
+      C5: '#VALEUR!'
+    faux: true
+    note: 'B2:B4 : 3 lignes · C2:C5 : 4 lignes'
+  - a: mot:même
+    faux: false
+    formule: =SOMMEPROD(B2:B4;C2:C4)
+    valeurs:
+      A1: Produit
+      B1: Nombre
+      C1: Prime moyenne
+      A2: Auto
+      B2: '120'
+      C2: 1 000
+      A3: Santé
+      B3: '80'
+      C3: 1 400
+      A4: Habitation
+      B4: '50'
+      C4: '900'
+      A5: Total
+      C5: 277 000
+    note: Deux plages de 3 lignes
+    resultat: Des plages de même taille
+  voix: 'Attention à une erreur fréquente. On a écrit SOMMEPROD avec la plage B2 à B4, de trois lignes, et la plage C2 à C5,
+    de quatre lignes. Excel ne peut pas associer les lignes, et il renvoie l''erreur #VALEUR!. Les plages doivent avoir la
+    même taille, ici B2 à B4 et C2 à C4.'
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Des plages de tailles différentes
+    couleur: orange
+  perso:
+    image: john-prof-determine
+- id: l5-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: SOMMEPROD
+  points:
+  - texte: Multiplier ligne par ligne, puis additionner
+    a: mot:additionne
+  - texte: '(plage=valeur) : 1 ou 0, une condition'
+    a: mot:condition
+  - texte: Multiplier les tests pour cumuler les conditions
+    a: mot:cumuler
+  - texte: Des plages de même taille
+    a: mot:taille
+  voix: Ce qu'il faut retenir. SOMMEPROD multiplie ligne par ligne, puis additionne. Un test sur une plage vaut un ou zéro,
+    et sert de condition. On multiplie les tests pour cumuler les conditions. Et toutes les plages ont la même taille.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce

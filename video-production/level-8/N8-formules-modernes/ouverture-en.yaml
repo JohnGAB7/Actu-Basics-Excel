@@ -1,0 +1,100 @@
+# Excel Niveau 8 « Les formules modernes » — ouverture (EN) : seule salutation de la vidéo (DEC-057, DEC-080).
+# Le clip du bureau (DEC-078) est placé avant par assembler.py. Données fictives (Actu-Basics Assurance).
+# Traduction : traduction/appliquer.py
+langue: en
+nom_fichier: actu-basics-n8-opening-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+  annuler: Cancel
+sequences:
+- id: n8-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · LEVEL 8 · FULL COURSE
+  titre: Excel modern formulas
+  soustitre: 6 lessons, 6 worked exercises and a project
+  duree_min: 5
+  fondu: 0
+- id: n8-01-accueil
+  type: carton
+  surtitre: HELLO AND WELCOME
+  texte: All of Excel Level 8 in a single video
+  points:
+  - texte: Six lessons, with definitions and worked examples
+    a: mot:lessons
+  - texte: Six exercises, from simple to exam style
+    a: mot:exercises
+  - texte: A project, an insurer's rate table in one function
+    a: mot:project
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  bulle: Welcome!
+  a_bulle: 0.6
+  perso:
+    image: john-prof-invite
+  fondu: 0
+  voix: Hello and welcome to Actu-Basics! In this video, you follow all of Excel Level 8, modern formulas. There are six lessons,
+    then six fully worked exercises, and finally a project, an insurer's rate table in a single function.
+- id: n8-02-accroche
+  type: schema
+  colonnes: 5
+  lignes: 6
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Age
+      C1: Region
+      D1: Base
+      E1: Premium
+      A2: P-501
+      B2: '22'
+      C2: North
+      D2: 1,000
+      A3: P-502
+      B3: '41'
+      C3: South
+      D3: 1,500
+      A4: P-503
+      B4: '67'
+      C4: East
+      D4: '800'
+      A5: P-504
+      B5: '25'
+      C5: North
+      D5: 1,200
+      A6: P-505
+      B6: '59'
+      C6: South
+      D6: 1,000
+    actif: E2
+    zone_nom: E2
+    formule: ''
+  - a: mot:factor
+    selection: B2:C6
+    note: 'Age: 1.3 · 1 · 1.2   Region: North 1.1 · South 0.9 · otherwise 1'
+  - a: mot:changes
+    selection: E2:E6
+    note: One rule, written once, for the whole workbook?
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: THE EXAM QUESTION
+    titre: Five policies, one pricing rule
+    couleur: or
+  perso:
+    image: john-prof-montre
+  voix: Let's start with an exam question. At Actu-Basics Insurance, a fictional company, the premium of a policy is the base,
+    multiplied by an age factor and by a regional factor. How can you write this rule only once, without nested IFs, so that
+    the whole workbook uses it, and you only need to edit one place when a factor changes? Keep your method in mind. By the
+    end of the video, you will be able to write this function.

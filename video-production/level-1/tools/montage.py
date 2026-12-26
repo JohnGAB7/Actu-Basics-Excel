@@ -261,6 +261,63 @@ class Seg:
     phrases: list | None = None
 
 
+def dessiner_boite(ctx, titre, corps, champs, boutons, bx_, by_, bw_, bh_, lab_w, u):
+    """Boîte de dialogue d'Excel dessinée (titre, texte, champs libellé/valeur, boutons) ; u : apparition 0 → 1."""
+    ctx.save()
+    ctx.translate(bx_ + bw_ / 2, by_ + bh_ / 2)
+    ctx.scale(0.9 + 0.1 * u, 0.9 + 0.1 * u)
+    ctx.translate(-(bx_ + bw_ / 2), -(by_ + bh_ / 2))
+    rrect(ctx, bx_ + 8, by_ + 10, bw_, bh_, 12)
+    ctx.set_source_rgba(0, 0, 0, 0.3 * u)
+    ctx.fill()
+    rrect(ctx, bx_, by_, bw_, bh_, 12)
+    ctx.set_source_rgba(1, 1, 1, u)
+    ctx.fill()
+    ctx.set_source_rgba(0.90, 0.93, 0.96, u)
+    ctx.rectangle(bx_, by_ + 12, bw_, 46)
+    ctx.fill()
+    set_font(ctx, 26, bold=True)
+    ctx.set_source_rgba(*NAVY, u)
+    ctx.move_to(bx_ + 24, by_ + 45)
+    ctx.show_text(titre)
+    y = by_ + 70 + 30
+    set_font(ctx, 30)
+    for l_ in corps:
+        ctx.move_to(bx_ + 36, y + 22)
+        ctx.show_text(l_)
+        y += 44
+    for lab, val in champs:
+        set_font(ctx, 26)
+        ctx.set_source_rgba(0.30, 0.36, 0.44, u)
+        ctx.move_to(bx_ + 36, y + 30)
+        ctx.show_text(str(lab))
+        rrect(ctx, bx_ + 36 + lab_w, y + 4, bw_ - 72 - lab_w, 44, 6)
+        ctx.set_source_rgba(0.97, 0.98, 0.99, u)
+        ctx.fill_preserve()
+        ctx.set_source_rgba(0.6, 0.66, 0.74, u)
+        ctx.set_line_width(1.5)
+        ctx.stroke()
+        set_font(ctx, 26, bold=True)
+        ctx.set_source_rgba(*NAVY, u)
+        ctx.move_to(bx_ + 52 + lab_w, y + 35)
+        ctx.show_text(str(val))
+        y += 66
+    set_font(ctx, 26, bold=True)
+    bx2 = bx_ + bw_ - 30
+    for k_, lab in enumerate(reversed(boutons)):
+        bwb = max(130, text_w(ctx, lab) + 50)
+        bx2 -= bwb
+        rrect(ctx, bx2, by_ + bh_ - 74, bwb, 50, 8)
+        prim = k_ == len(boutons) - 1
+        ctx.set_source_rgba(*((0.06, 0.45, 0.47) if prim else (0.92, 0.94, 0.96)), u)
+        ctx.fill()
+        ctx.set_source_rgba(*(WHITE if prim else NAVY), u)
+        ctx.move_to(bx2 + (bwb - text_w(ctx, lab)) / 2, by_ + bh_ - 40)
+        ctx.show_text(lab)
+        bx2 -= 16
+    ctx.restore()
+
+
 class Montage:
     def __init__(self, tl_path: Path, voix_dir: Path | None):
         self.tl_path = tl_path
@@ -582,7 +639,7 @@ class Montage:
             rem = max(0, s.dur - lt)
             set_font(ctx, 30)
             ctx.set_source_rgba(*TURQ, a)
-            ctx.move_to(gx - 42, 920)
+            ctx.move_to(gx - 42, min(1060, max(920, y + 80)))    # sous la barre, jamais sur les points
             ctx.show_text(f"{math.ceil(rem)} s")
         self.draw_perso(ctx, s, lt)
 
@@ -1334,6 +1391,25 @@ class Montage:
                 ctx.move_to(bx_ + 116, by_ + 132 + 42 * i_)
                 ctx.show_text(l_)
             ctx.restore()
+        # Niveau 8 (opt-in) : boîte de dialogue (« boite: {titre, champs, boutons} »), ex. le Gestionnaire de noms
+        bo = cur.get("boite")
+        if bo:
+            u = ease((lt - t_cur) / 0.3) if prev is None or prev.get("boite") != bo else 1.0
+            champs = bo.get("champs", [])
+            corps = []
+            if bo.get("texte"):
+                set_font(ctx, 30)
+                corps = wrap(ctx, bo["texte"], 640)
+            set_font(ctx, 26)
+            lab_w = max([text_w(ctx, str(l_)) for l_, _ in champs] + [200]) + 60
+            set_font(ctx, 26, bold=True)
+            val_w = max([text_w(ctx, str(v_)) for _, v_ in champs] + [200]) + 60
+            bw_ = max(760, 36 + lab_w + val_w + 36)
+            bh_ = 70 + 30 + 44 * len(corps) + 66 * len(champs) + 90
+            bx_ = min(max((cx if d.get("perso") else W / 2) - bw_ / 2, 30), W - bw_ - 30)
+            by_ = y0 + gh / 2 - bh_ / 2
+            dessiner_boite(ctx, bo.get("titre", ""), corps, champs, bo.get("boutons", ["OK", "Annuler"]),
+                           bx_, by_, bw_, bh_, lab_w, u)
         # sous la grille : la note de l'état, puis les lignes de calcul et la carte du résultat
         y = y0 + gh + 30
         if cur.get("note"):
@@ -1894,59 +1970,7 @@ class Montage:
             by_ = y0 + eh / 2 - bh_ / 2
             if fe and msg:                       # sous la feuille, sans cacher le code ni les valeurs
                 by_ = fy + gh_ + 24
-            ctx.save()
-            ctx.translate(bx_ + bw_ / 2, by_ + bh_ / 2)
-            ctx.scale(0.9 + 0.1 * u, 0.9 + 0.1 * u)
-            ctx.translate(-(bx_ + bw_ / 2), -(by_ + bh_ / 2))
-            rrect(ctx, bx_ + 8, by_ + 10, bw_, bh_, 12)
-            ctx.set_source_rgba(0, 0, 0, 0.3 * u)
-            ctx.fill()
-            rrect(ctx, bx_, by_, bw_, bh_, 12)
-            ctx.set_source_rgba(1, 1, 1, u)
-            ctx.fill()
-            ctx.set_source_rgba(0.90, 0.93, 0.96, u)
-            ctx.rectangle(bx_, by_ + 12, bw_, 46)
-            ctx.fill()
-            set_font(ctx, 26, bold=True)
-            ctx.set_source_rgba(*NAVY, u)
-            ctx.move_to(bx_ + 24, by_ + 45)
-            ctx.show_text(titre)
-            y = by_ + 70 + 30
-            set_font(ctx, 30)
-            for l_ in corps:
-                ctx.move_to(bx_ + 36, y + 22)
-                ctx.show_text(l_)
-                y += 44
-            for lab, val in champs:
-                set_font(ctx, 26)
-                ctx.set_source_rgba(0.30, 0.36, 0.44, u)
-                ctx.move_to(bx_ + 36, y + 30)
-                ctx.show_text(str(lab))
-                rrect(ctx, bx_ + 36 + lab_w, y + 4, bw_ - 72 - lab_w, 44, 6)
-                ctx.set_source_rgba(0.97, 0.98, 0.99, u)
-                ctx.fill_preserve()
-                ctx.set_source_rgba(0.6, 0.66, 0.74, u)
-                ctx.set_line_width(1.5)
-                ctx.stroke()
-                set_font(ctx, 26, bold=True)
-                ctx.set_source_rgba(*NAVY, u)
-                ctx.move_to(bx_ + 52 + lab_w, y + 35)
-                ctx.show_text(str(val))
-                y += 66
-            set_font(ctx, 26, bold=True)
-            bx2 = bx_ + bw_ - 30
-            for k_, lab in enumerate(reversed(boutons)):
-                bwb = max(130, text_w(ctx, lab) + 50)
-                bx2 -= bwb
-                rrect(ctx, bx2, by_ + bh_ - 74, bwb, 50, 8)
-                prim = k_ == len(boutons) - 1
-                ctx.set_source_rgba(*((0.06, 0.45, 0.47) if prim else (0.92, 0.94, 0.96)), u)
-                ctx.fill()
-                ctx.set_source_rgba(*(WHITE if prim else NAVY), u)
-                ctx.move_to(bx2 + (bwb - text_w(ctx, lab)) / 2, by_ + bh_ - 40)
-                ctx.show_text(lab)
-                bx2 -= 16
-            ctx.restore()
+            dessiner_boite(ctx, titre, corps, champs, boutons, bx_, by_, bw_, bh_, lab_w, u)
         # sous l'éditeur : note, calculs, résultat, tampon « FAUX ! » (comme le schéma)
         cx = gauche + (ew if fe else droite - gauche) / 2
         y = y0 + eh + 30

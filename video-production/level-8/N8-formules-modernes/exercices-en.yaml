@@ -1,0 +1,1306 @@
+# Excel Niveau 8 — exercices gradués, projet de niveau, résumé et clôture (EN). Généré par ecrire_ex.py.
+# DEC-058 : énoncé complet d'abord, la correction ne complète que les cases vides. Chiffres recalculés par verifier.py.
+# Un exercice par leçon, dans l'ordre 1 à 6 (vidéos fusionnées : leçon k + exercice k). Données fictives.
+# Traduction : traduction/appliquer.py
+langue: en
+nom_fichier: actu-basics-n8-exercises-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+  annuler: Cancel
+sequences:
+- id: ex-00-titre
+  type: chapitre
+  numero: 7
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: LAST STEP
+  titre: Exercises and level project
+  detail: Six exercises from simple to exam style, then a full project
+  duree_min: 4
+  fondu: 0
+  son: jingle
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+- id: ex-00-methode
+  type: carton
+  surtitre: METHOD
+  texte: Read the task, pause, work it out, then compare
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Six graded exercises, then the Level 8 project. All data is fictional.
+  perso:
+    image: john-prof-neutre
+  voix: Now it's time for the exercises. There are six, from simple to exam style, then a project that answers the question
+    from the start. For each one, read the task, pause the video and work it out, before you look at the answer.
+- id: ex-01-enonce
+  type: schema
+  colonnes: 5
+  lignes: 5
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Insured
+      B1: Age
+      C1: Band
+      D1: Region
+      E1: Factor
+      A2: A-1
+      B2: '19'
+      D2: East
+      A3: A-2
+      B3: '30'
+      D3: North
+      A4: A-3
+      B4: '60'
+      D4: South
+      A5: A-4
+      B5: '75'
+      D5: West
+    actif: C2
+    zone_nom: C2
+    formule: =IFS(B2<25,"Young",B2<60,"Adult",TRUE,"Senior")
+    note: 'Factor: SWITCH, North 1.1 · South 0.9 · otherwise 1'
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 1
+    titre: Bands and factors
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+  compte_a_rebours: true
+  voix: Let's start with the first exercise. You reuse the age band formula, and the regional factor from the lesson, one
+    point one for the North, zero point nine for the South, and one elsewhere. Find the band and the factor of these four
+    insured people. Watch out for the insured who is exactly sixty. Pause the video and work it out.
+- id: ex-01-correction
+  type: schema
+  colonnes: 5
+  lignes: 5
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Insured
+      B1: Age
+      C1: Band
+      D1: Region
+      E1: Factor
+      A2: A-1
+      B2: '19'
+      D2: East
+      A3: A-2
+      B3: '30'
+      D3: North
+      A4: A-3
+      B4: '60'
+      D4: South
+      A5: A-4
+      B5: '75'
+      D5: West
+    actif: C2
+    zone_nom: C2
+    formule: =IFS(B2<25,"Young",B2<60,"Adult",TRUE,"Senior")
+  - a: mot:nineteen
+    valeurs:
+      A1: Insured
+      B1: Age
+      C1: Band
+      D1: Region
+      E1: Factor
+      A2: A-1
+      B2: '19'
+      D2: East
+      A3: A-2
+      B3: '30'
+      D3: North
+      A4: A-3
+      B4: '60'
+      D4: South
+      A5: A-4
+      B5: '75'
+      D5: West
+      C2: Young
+      C3: Adult
+    note: '19 < 25: Young · 30 < 60: Adult'
+  - a: mot:exactly
+    valeurs:
+      A1: Insured
+      B1: Age
+      C1: Band
+      D1: Region
+      E1: Factor
+      A2: A-1
+      B2: '19'
+      D2: East
+      A3: A-2
+      B3: '30'
+      D3: North
+      A4: A-3
+      B4: '60'
+      D4: South
+      A5: A-4
+      B5: '75'
+      D5: West
+      C2: Young
+      C3: Adult
+      C4: Senior
+      C5: Senior
+    actif: C4
+    zone_nom: C4
+    note: '60 < 60: false, so Senior'
+    remplissages:
+      C4: vert
+  - a: mot:factors
+    valeurs:
+      A1: Insured
+      B1: Age
+      C1: Band
+      D1: Region
+      E1: Factor
+      A2: A-1
+      B2: '19'
+      D2: East
+      A3: A-2
+      B3: '30'
+      D3: North
+      A4: A-3
+      B4: '60'
+      D4: South
+      A5: A-4
+      B5: '75'
+      D5: West
+      C2: Young
+      C3: Adult
+      C4: Senior
+      C5: Senior
+      E2: '1'
+      E3: '1.1'
+      E4: '0.9'
+      E5: '1'
+    actif: E2
+    zone_nom: E2
+    remplissages: {}
+    formule: =SWITCH(D2,"North",1.1,"South",0.9,1)
+    note: 'East and West: no value from the list, so 1'
+    resultat: Young, Adult, Senior, Senior · 1, 1.1, 0.9, 1
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 1
+    titre: Answer · bands and factors
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:south
+  voix: Here is the answer. Nineteen is under twenty-five, so Young. Thirty is under sixty, so Adult. Exactly sixty is not
+    less than sixty, this test is false, and the insured is Senior, like the one aged seventy-five. Now let's look at the
+    factors. The East and the West are not in the list, they get the default value, one. The North gives one point one, and
+    the South zero point nine.
+- id: ex-02-enonce
+  type: schema
+  colonnes: 3
+  lignes: 4
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Situation
+      B1: Error
+      C1: What to do?
+      A2: Ratio 300 / 0
+      A3: Code LIF missing
+      A4: XLOOKP(…)
+    actif: B2
+    zone_nom: B2
+    formule: ''
+    note: Which error, and should you replace it?
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 2
+    titre: Choose the right response to an error
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+  compte_a_rebours: true
+  voix: Here is the second exercise. For each situation, which error does Excel show? And what should you do, replace the
+    error with IFERROR, replace it with IFNA, or fix the formula? Pause the video and work it out.
+- id: ex-02-correction
+  type: schema
+  colonnes: 3
+  lignes: 4
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Situation
+      B1: Error
+      C1: What to do?
+      A2: Ratio 300 / 0
+      A3: Code LIF missing
+      A4: XLOOKP(…)
+    actif: B2
+    zone_nom: B2
+    formule: ''
+  - a: mot:division
+    valeurs:
+      A1: Situation
+      B1: Error
+      C1: What to do?
+      A2: Ratio 300 / 0
+      A3: Code LIF missing
+      A4: XLOOKP(…)
+      B2: '#DIV/0!'
+      C2: IFERROR
+    remplissages:
+      C2: vert
+  - a: mot:missing
+    valeurs:
+      A1: Situation
+      B1: Error
+      C1: What to do?
+      A2: Ratio 300 / 0
+      A3: Code LIF missing
+      A4: XLOOKP(…)
+      B2: '#DIV/0!'
+      C2: IFERROR
+      B3: '#N/A'
+      C3: IFNA
+    remplissages:
+      C2: vert
+      C3: vert
+  - a: mot:hide
+    valeurs:
+      A1: Situation
+      B1: Error
+      C1: What to do?
+      A2: Ratio 300 / 0
+      A3: Code LIF missing
+      A4: XLOOKP(…)
+      B2: '#DIV/0!'
+      C2: IFERROR
+      B3: '#N/A'
+      C3: IFNA
+      B4: '#NAME?'
+      C4: Fix it
+    remplissages:
+      C2: vert
+      C3: vert
+      C4: rouge
+    resultat: Replace an expected error, fix a typo
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 2
+    titre: Answer · errors and remedies
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:fix
+  voix: 'Here is the answer. A division by zero gives the error #DIV/0! It is expected, for a policy with no premium, and
+    IFERROR replaces it with a text. A code missing from the table gives the error #N/A. You choose IFNA, which only replaces
+    that error. Finally, a typo in the name of the function gives the error #NAME? You must not hide it, you must fix the
+    formula.'
+- id: ex-03-enonce
+  type: schema
+  colonnes: 3
+  lignes: 5
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Name
+      B1: Formula
+      C1: Value
+      A2: Base
+      C2: 1,200
+      A3: t
+      B3: Base × 1.5
+      A4: f
+      B4: t × 0.1
+      A5: Result
+      B5: t + f
+    actif: C5
+    zone_nom: C5
+    formule: =LET(t,C2*1.5,f,t*0.1,t+f)
+    note: What is each name worth, and what is the result?
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 3
+    titre: Follow a LET step by step
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+  compte_a_rebours: true
+  voix: Here is the third exercise. The base is one thousand two hundred euros, in C2. You write the formula =LET(t,C2*1.5,f,t*0.1,t+f).
+    What are the names t and f worth, and what result does the formula return? Pause the video and work it out.
+- id: ex-03-correction
+  type: schema
+  colonnes: 3
+  lignes: 5
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Name
+      B1: Formula
+      C1: Value
+      A2: Base
+      C2: 1,200
+      A3: t
+      B3: Base × 1.5
+      A4: f
+      B4: t × 0.1
+      A5: Result
+      B5: t + f
+    actif: C5
+    zone_nom: C5
+    formule: =LET(t,C2*1.5,f,t*0.1,t+f)
+  - a: mot:multiplied
+    valeurs:
+      A1: Name
+      B1: Formula
+      C1: Value
+      A2: Base
+      C2: 1,200
+      A3: t
+      B3: Base × 1.5
+      A4: f
+      B4: t × 0.1
+      A5: Result
+      B5: t + f
+      C3: 1,800
+    note: t = 1,200 × 1.5 = 1,800
+    actif: C3
+  - a: mot:tenth
+    valeurs:
+      A1: Name
+      B1: Formula
+      C1: Value
+      A2: Base
+      C2: 1,200
+      A3: t
+      B3: Base × 1.5
+      A4: f
+      B4: t × 0.1
+      A5: Result
+      B5: t + f
+      C3: 1,800
+      C4: '180'
+    note: f = 1,800 × 0.1 = 180
+    actif: C4
+  - a: mot:gives
+    valeurs:
+      A1: Name
+      B1: Formula
+      C1: Value
+      A2: Base
+      C2: 1,200
+      A3: t
+      B3: Base × 1.5
+      A4: f
+      B4: t × 0.1
+      A5: Result
+      B5: t + f
+      C3: 1,800
+      C4: '180'
+      C5: 1,980
+    note: t + f = 1,800 + 180 = 1,980
+    actif: C5
+    resultat: The formula returns 1,980
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 3
+    titre: Answer · a LET step by step
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:gives
+  voix: Here is the answer. The name t receives the base multiplied by one point five, that is one thousand eight hundred.
+    The name f receives a tenth of t, that is one hundred and eighty. The last argument is the final calculation, t plus f.
+    So the formula gives one thousand eight hundred plus one hundred and eighty, that is one thousand nine hundred and eighty
+    euros.
+- id: ex-04-enonce
+  type: schema
+  colonnes: 6
+  lignes: 6
+  largeur_cellule: 140
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      E1: Policy
+      F1: Premium
+      A2: P-501
+      B2: North
+      C2: 1,430
+      A3: P-502
+      B3: South
+      C3: 1,350
+      A4: P-503
+      B4: East
+      C4: '960'
+      A5: P-504
+      B5: North
+      C5: 1,320
+      A6: P-505
+      B6: South
+      C6: '900'
+    actif: E2
+    zone_nom: E2
+    formule: ''
+    tableau:
+      nom: Policies
+      plage: A1:C6
+    note: 'In E2: the two smallest premiums, in one formula'
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 4
+    titre: The two smallest premiums
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+  compte_a_rebours: true
+  voix: Here is the fourth exercise. The Policies table holds the rated premiums of the five policies. In E2, write a single
+    formula that shows the policy and the premium of the two smallest premiums, from the smallest to the largest. Pause the
+    video and work it out.
+- id: ex-04-correction
+  type: schema
+  colonnes: 6
+  lignes: 6
+  largeur_cellule: 140
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      E1: Policy
+      F1: Premium
+      A2: P-501
+      B2: North
+      C2: 1,430
+      A3: P-502
+      B3: South
+      C3: 1,350
+      A4: P-503
+      B4: East
+      C4: '960'
+      A5: P-504
+      B5: North
+      C5: 1,320
+      A6: P-505
+      B6: South
+      C6: '900'
+    actif: E2
+    zone_nom: E2
+    formule: ''
+    tableau:
+      nom: Policies
+      plage: A1:C6
+  - a: mot:choosecols
+    formule: =TAKE(SORT(CHOOSECOLS(Policies,1,3),2,1),2)
+    hl: formule
+    taper: true
+  - a: mot:ascending
+    hl: null
+    taper: false
+    note: 'CHOOSECOLS: columns 1 and 3 · SORT(…,2,1): ascending'
+  - a: mot:first
+    selection: E2:F3
+    note: 'TAKE(…,2): the first 2 rows'
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      E1: Policy
+      F1: Premium
+      A2: P-501
+      B2: North
+      C2: 1,430
+      A3: P-502
+      B3: South
+      C3: 1,350
+      A4: P-503
+      B4: East
+      C4: '960'
+      A5: P-504
+      B5: North
+      C5: 1,320
+      A6: P-505
+      B6: South
+      C6: '900'
+      E2: P-505
+      F2: '900'
+      E3: P-503
+      F3: '960'
+    resultat: 'P-505: €900 · P-503: €960'
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 4
+    titre: Answer · the two smallest premiums
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:spills
+  voix: Here is the answer. In E2, you write =TAKE(SORT(CHOOSECOLS(Policies,1,3),2,1),2). CHOOSECOLS keeps the policy and
+    the premium. SORT orders the rows by the second column, and the one asks for ascending order. Finally, TAKE keeps the
+    first two rows. The result then spills. P-505, nine hundred euros, then P-503, nine hundred and sixty euros.
+- id: ex-05-enonce
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      D1: Product
+      A2: P-501
+      B2: North
+      C2: 1,430
+      D2: Car
+      A3: P-502
+      B3: South
+      C3: 1,350
+      D3: Health
+      A4: P-503
+      B4: East
+      C4: '960'
+      D4: Home
+      A5: P-504
+      B5: North
+      C5: 1,320
+      D5: Health
+      A6: P-505
+      B6: South
+      C6: '900'
+      D6: Car
+      A7: Health
+      A8: North and Health
+    actif: C7
+    zone_nom: C7
+    formule: ''
+    note: 'With SUMPRODUCT: Health total, then North and Health total'
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 5
+    titre: Totals with conditions
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+  compte_a_rebours: true
+  voix: Here is the fifth exercise. With SUMPRODUCT, work out in C7 the total of the Health premiums, then in C8 the total
+    of the premiums that are both North and Health. Write the formulas and the results. Pause the video and work it out.
+- id: ex-05-correction
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      D1: Product
+      A2: P-501
+      B2: North
+      C2: 1,430
+      D2: Car
+      A3: P-502
+      B3: South
+      C3: 1,350
+      D3: Health
+      A4: P-503
+      B4: East
+      C4: '960'
+      D4: Home
+      A5: P-504
+      B5: North
+      C5: 1,320
+      D5: Health
+      A6: P-505
+      B6: South
+      C6: '900'
+      D6: Car
+      A7: Health
+      A8: North and Health
+    actif: C7
+    zone_nom: C7
+    formule: ''
+  - a: mot:sumproduct
+    formule: =SUMPRODUCT((D2:D6="Health")*C2:C6)
+    hl: formule
+    taper: true
+  - a: mot:is#2
+    hl: null
+    taper: false
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      D1: Product
+      A2: P-501
+      B2: North
+      C2: 1,430
+      D2: Car
+      A3: P-502
+      B3: South
+      C3: 1,350
+      D3: Health
+      A4: P-503
+      B4: East
+      C4: '960'
+      D4: Home
+      A5: P-504
+      B5: North
+      C5: 1,320
+      D5: Health
+      A6: P-505
+      B6: South
+      C6: '900'
+      D6: Car
+      A7: Health
+      A8: North and Health
+      C7: 2,670
+    note: 1,350 + 1,320 = 2,670
+  - a: mot:multiply
+    actif: C8
+    zone_nom: C8
+    hl: formule
+    taper: true
+    formule: =SUMPRODUCT((B2:B6="North")*(D2:D6="Health")*C2:C6)
+  - a: mot:passes
+    hl: null
+    taper: false
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      D1: Product
+      A2: P-501
+      B2: North
+      C2: 1,430
+      D2: Car
+      A3: P-502
+      B3: South
+      C3: 1,350
+      D3: Health
+      A4: P-503
+      B4: East
+      C4: '960'
+      D4: Home
+      A5: P-504
+      B5: North
+      C5: 1,320
+      D5: Health
+      A6: P-505
+      B6: South
+      C6: '900'
+      D6: Car
+      A7: Health
+      A8: North and Health
+      C7: 2,670
+      C8: 1,320
+    note: 'Only P-504 is North and Health: 1,320'
+    resultat: 'Health: €2,670 · North and Health: €1,320'
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 5
+    titre: Answer · totals with conditions
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:three#3
+  voix: Here is the answer. In C7, you write =SUMPRODUCT((D2:D6="Health")*C2:C6). The test equals one for P-502 and P-504,
+    the two Health policies. The total is one thousand three hundred and fifty plus one thousand three hundred and twenty,
+    that is two thousand six hundred and seventy. In C8, you multiply the two tests, and you write =SUMPRODUCT((B2:B6="North")*(D2:D6="Health")*C2:C6).
+    Only P-504 passes both tests, and the total is one thousand three hundred and twenty.
+- id: ex-06-enonce
+  type: schema
+  colonnes: 4
+  lignes: 5
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Premium
+      C1: Claims
+      D1: Margin
+      A2: P-501
+      B2: 1,000
+      C2: '400'
+      A3: P-502
+      B3: 1,500
+      C3: '900'
+      A4: P-503
+      B4: '800'
+      C4: 1,000
+      A5: LAMBDA alone
+    actif: D2
+    zone_nom: D2
+    formule: ''
+    boite:
+      titre: New Name
+      champs:
+      - - Name
+        - MARGIN
+      - - Scope
+        - Workbook
+      - - Refers to
+        - =LAMBDA(premium,claims,premium-claims)
+  - a: mot:return
+    boite: null
+    note: =MARGIN(B2,C2) in D2:D4 · and the LAMBDA alone in D5?
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 6
+    titre: A MARGIN function
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+  compte_a_rebours: true
+  voix: Here is the sixth exercise, exam style. The LAMBDA function was named MARGIN, with two parameters, the premium and
+    the claims, and the calculation premium minus claims. What does =MARGIN(B2,C2) return for each policy? And what does the
+    LAMBDA function return on its own, written in a cell without a value? Pause the video and work it out.
+- id: ex-06-correction
+  type: schema
+  colonnes: 4
+  lignes: 5
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Premium
+      C1: Claims
+      D1: Margin
+      A2: P-501
+      B2: 1,000
+      C2: '400'
+      A3: P-502
+      B3: 1,500
+      C3: '900'
+      A4: P-503
+      B4: '800'
+      C4: 1,000
+      A5: LAMBDA alone
+    actif: D2
+    zone_nom: D2
+    formule: =MARGIN(B2,C2)
+  - a: mot:also
+    valeurs:
+      A1: Policy
+      B1: Premium
+      C1: Claims
+      D1: Margin
+      A2: P-501
+      B2: 1,000
+      C2: '400'
+      A3: P-502
+      B3: 1,500
+      C3: '900'
+      A4: P-503
+      B4: '800'
+      C4: 1,000
+      A5: LAMBDA alone
+      D2: '600'
+      D3: '600'
+    selection: D2:D3
+    note: 1,000 − 400 = 600 · 1,500 − 900 = 600
+  - a: mot:negative
+    valeurs:
+      A1: Policy
+      B1: Premium
+      C1: Claims
+      D1: Margin
+      A2: P-501
+      B2: 1,000
+      C2: '400'
+      A3: P-502
+      B3: 1,500
+      C3: '900'
+      A4: P-503
+      B4: '800'
+      C4: 1,000
+      A5: LAMBDA alone
+      D2: '600'
+      D3: '600'
+      D4: −200
+    actif: D4
+    zone_nom: D4
+    selection: null
+    note: '800 − 1,000 = −200: the claims exceed the premium'
+    remplissages:
+      D4: rouge
+  - a: mot:calc
+    actif: D5
+    zone_nom: D5
+    formule: =LAMBDA(premium,claims,premium-claims)
+    valeurs:
+      A1: Policy
+      B1: Premium
+      C1: Claims
+      D1: Margin
+      A2: P-501
+      B2: 1,000
+      C2: '400'
+      A3: P-502
+      B3: 1,500
+      C3: '900'
+      A4: P-503
+      B4: '800'
+      C4: 1,000
+      A5: LAMBDA alone
+      D2: '600'
+      D3: '600'
+      D4: −200
+      D5: '#CALC!'
+    faux: true
+    note: Without values, the function calculates nothing
+    resultat: '600 · 600 · −200 · and #CALC!'
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 6
+    titre: Answer · a MARGIN function
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:calc
+  voix: 'Here is the answer. For P-501, one thousand minus four hundred gives six hundred. For P-502, one thousand five hundred
+    minus nine hundred also gives six hundred. For P-503, eight hundred minus one thousand gives minus two hundred. The margin
+    is negative, because the claims are higher than the premium. Finally, the LAMBDA function on its own, without values,
+    returns the error #CALC!'
+- id: ex-07-projet-enonce
+  type: carton
+  surtitre: LEVEL 8 PROJECT
+  texte: The rate table
+  points:
+  - texte: 'Age: 1.3 under 25 · 1 under 60 · otherwise 1.2'
+    a: mot:age
+  - texte: 'Region: North 1.1 · South 0.9 · elsewhere 1'
+    a: mot:regional
+  - texte: A PREMIUM(age,region,base) function with LET
+    a: mot:function
+  - texte: Five premiums, North total, grand total
+    a: mot:total
+  apres: 10
+  bruitages: true
+  zoom_continu: true
+  compte_a_rebours: true
+  transition: pinceau
+  perso:
+    image: john-prof-invite
+  voix: Here, finally, is the Level 8 project, the question from the start. The premium of a policy is the base, multiplied
+    by an age factor and by a regional factor. The age factor is one point three under twenty-five, one under sixty, and otherwise
+    one point two. The regional factor is one point one for the North, zero point nine for the South, and one elsewhere. Create
+    a PREMIUM function, with LET and LAMBDA. Then work out the five premiums, the North total with SUMPRODUCT, and the grand
+    total. Pause the video, and write it all.
+- id: ex-07-projet-fonction
+  type: code
+  fenetre: Name Manager · PREMIUM · Refers to
+  lignes:
+  - =LAMBDA(age,region,base,
+  - '  LET(af,IFS(age<25,1.3,'
+  - '               age<60,1,TRUE,1.2),'
+  - '      rf,SWITCH(region,"North",1.1,'
+  - '                     "South",0.9,1),'
+  - '      base*af*rf))'
+  taille_code: 30
+  etats:
+  - visibles: 0
+  - a: mot:parameters
+    visibles: 1
+    actif: 1
+  - a: mot:af
+    visibles: 3
+    actif: null
+    hl:
+    - 2
+    - 3
+  - a: mot:rf
+    visibles: 5
+    hl:
+    - 4
+    - 5
+  - a: mot:product
+    visibles: 6
+    hl:
+    - 6
+    note: PREMIUM = base × age factor × regional factor
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: LEVEL 8 PROJECT
+    titre: Answer · the PREMIUM function
+    couleur: or
+  perso:
+    image: john-prof-montre
+  voix: Here is the answer. In the Name Manager, you create the name PREMIUM. The LAMBDA function takes three parameters,
+    the age, the region and the base. Inside a LET, the name af receives the age factor, calculated with IFS. The name rf
+    receives the regional factor, calculated with SWITCH. The final calculation is the product of the base by af and by rf.
+- id: ex-07-projet-correction
+  type: schema
+  colonnes: 5
+  lignes: 8
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Age
+      C1: Region
+      D1: Base
+      E1: Premium
+      A2: P-501
+      B2: '22'
+      C2: North
+      D2: 1,000
+      A3: P-502
+      B3: '41'
+      C3: South
+      D3: 1,500
+      A4: P-503
+      B4: '67'
+      C4: East
+      D4: '800'
+      A5: P-504
+      B5: '25'
+      C5: North
+      D5: 1,200
+      A6: P-505
+      B6: '59'
+      C6: South
+      D6: 1,000
+      A7: North
+      A8: Total
+    actif: E2
+    zone_nom: E2
+    formule: ''
+  - a: mot:write
+    formule: =PREMIUM(B2,C2,D2)
+    hl: formule
+    taper: true
+  - a: mot:four
+    hl: null
+    taper: false
+    valeurs:
+      A1: Policy
+      B1: Age
+      C1: Region
+      D1: Base
+      E1: Premium
+      A2: P-501
+      B2: '22'
+      C2: North
+      D2: 1,000
+      A3: P-502
+      B3: '41'
+      C3: South
+      D3: 1,500
+      A4: P-503
+      B4: '67'
+      C4: East
+      D4: '800'
+      A5: P-504
+      B5: '25'
+      C5: North
+      D5: 1,200
+      A6: P-505
+      B6: '59'
+      C6: South
+      D6: 1,000
+      A7: North
+      A8: Total
+      E2: 1,430
+    note: 1,000 × 1.3 × 1.1 = 1,430
+  - a: mot:copy
+    selection: E2:E6
+    note: 1,500 × 1 × 0.9 = 1,350 · 800 × 1.2 × 1 = 960
+    valeurs:
+      A1: Policy
+      B1: Age
+      C1: Region
+      D1: Base
+      E1: Premium
+      A2: P-501
+      B2: '22'
+      C2: North
+      D2: 1,000
+      A3: P-502
+      B3: '41'
+      C3: South
+      D3: 1,500
+      A4: P-503
+      B4: '67'
+      C4: East
+      D4: '800'
+      A5: P-504
+      B5: '25'
+      C5: North
+      D5: 1,200
+      A6: P-505
+      B6: '59'
+      C6: South
+      D6: 1,000
+      A7: North
+      A8: Total
+      E2: 1,430
+      E3: 1,350
+      E4: '960'
+      E5: 1,320
+      E6: '900'
+  - a: mot:e7
+    selection: null
+    actif: E7
+    zone_nom: E7
+    formule: =SUMPRODUCT((C2:C6="North")*E2:E6)
+    valeurs:
+      A1: Policy
+      B1: Age
+      C1: Region
+      D1: Base
+      E1: Premium
+      A2: P-501
+      B2: '22'
+      C2: North
+      D2: 1,000
+      A3: P-502
+      B3: '41'
+      C3: South
+      D3: 1,500
+      A4: P-503
+      B4: '67'
+      C4: East
+      D4: '800'
+      A5: P-504
+      B5: '25'
+      C5: North
+      D5: 1,200
+      A6: P-505
+      B6: '59'
+      C6: South
+      D6: 1,000
+      A7: North
+      A8: Total
+      E2: 1,430
+      E3: 1,350
+      E4: '960'
+      E5: 1,320
+      E6: '900'
+      E7: 2,750
+    note: 1,430 + 1,320 = 2,750
+  - a: mot:grand
+    actif: E8
+    zone_nom: E8
+    formule: =SUM(E2:E6)
+    valeurs:
+      A1: Policy
+      B1: Age
+      C1: Region
+      D1: Base
+      E1: Premium
+      A2: P-501
+      B2: '22'
+      C2: North
+      D2: 1,000
+      A3: P-502
+      B3: '41'
+      C3: South
+      D3: 1,500
+      A4: P-503
+      B4: '67'
+      C4: East
+      D4: '800'
+      A5: P-504
+      B5: '25'
+      C5: North
+      D5: 1,200
+      A6: P-505
+      B6: '59'
+      C6: South
+      D6: 1,000
+      A7: North
+      A8: Total
+      E2: 1,430
+      E3: 1,350
+      E4: '960'
+      E5: 1,320
+      E6: '900'
+      E7: 2,750
+      E8: 5,960
+    note: 1,430 + 1,350 + 960 + 1,320 + 900 = 5,960
+    resultat: 'One function, five premiums: North €2,750, total €5,960'
+  apres: 2.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: LEVEL 8 PROJECT
+    titre: Answer · five premiums and two totals
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:grand
+  voix: In E2, you write =PREMIUM(B2,C2,D2). For P-501, twenty-two years old in the North, one thousand times one point three
+    times one point one gives one thousand four hundred and thirty. You copy the formula. P-502 gives one thousand three hundred
+    and fifty, P-503 nine hundred and sixty, P-504 one thousand three hundred and twenty, and P-505 nine hundred. In E7, the
+    sum of the North premiums is two thousand seven hundred and fifty. In E8, the grand total is five thousand nine hundred
+    and sixty euros. If a factor changes, you edit the PREMIUM function only once.
+- id: ex-90-resume
+  type: carton
+  surtitre: LEVEL 8 SUMMARY
+  texte: What to remember
+  points:
+  - texte: IFS and SWITCH · no more nested IFs
+    a: mot:nested
+  - texte: 'IFERROR for an expected error · IFNA for #N/A only'
+    a: mot:expected
+  - texte: 'LET: name the steps of a calculation'
+    a: mot:steps
+  - texte: SEQUENCE, CHOOSECOLS, TAKE, VSTACK · empty spill range
+    a: mot:spill
+  - texte: 'SUMPRODUCT with conditions · LAMBDA: your own function'
+    a: mot:lambda
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre
+  voix: 'Let''s sum up Level 8. IFS and SWITCH replace nested IFs. IFERROR replaces an expected error, and IFNA only replaces
+    the #N/A error. LET gives a name to the steps of a calculation. SEQUENCE, CHOOSECOLS, TAKE and VSTACK return whole tables,
+    as long as the spill range is empty. SUMPRODUCT makes totals with conditions, and LAMBDA creates your own function.'
+- id: ex-91-action
+  type: carton
+  surtitre: YOUR TURN
+  texte: Which formula will you modernize?
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Answer in the comments · like · share the video · subscribe
+  perso:
+    image: john-prof-joie
+    bulle: Your score?
+    a_bulle: 1.0
+  voix: If this video helped you, like it, share it and subscribe. And tell me in the comments how many exercises you got
+    right out of six, and which old formula you will replace with a modern one!
+- id: ex-92-suite
+  type: carton
+  surtitre: WHAT'S NEXT
+  texte: 'Level 9: simulation and financial calculations'
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Scenarios, goal seek, loans, investments. Coming soon on the channel.
+  perso:
+    image: john-prof-cahier
+  voix: Coming next is Level 9, simulation and financial calculations. You will build scenario tables, goal seeks, loans and
+    investments, with the formulas from this level.
+- id: ex-93-merci
+  type: carton
+  surtitre: THANK YOU
+  texte: Well done, you've finished Level 8!
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Excel path · Actu-Basics
+  perso:
+    image: john-prof-pouce
+    bulle: See you soon!
+    a_bulle: 1.0
+  voix: Thank you for following all of Level 8. Well done for your work, and see you very soon on Actu-Basics!
+- id: ex-99-fin
+  type: fin
+  texte: Thank you and see you soon!
+  lien: Actu-Basics Excel · Level 8 · Modern formulas
+  mentions:
+  - Fictional data · Actu-Basics Insurance is a fictional company
+  duree_min: 6

@@ -1,0 +1,497 @@
+# Excel Niveau 8 — leçon 2 : SIERREUR et SI.NON.DISP (EN). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; le tableur est dessiné par le moteur (schéma), pas une capture d'Excel.
+# Traduction : traduction/appliquer.py
+langue: en
+nom_fichier: actu-basics-n8-lesson-2-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+  annuler: Cancel
+sequences:
+- id: l2-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: Expected errors, under control
+  points:
+  - texte: 'IFERROR(value,value_if_error): replaces any error'
+    a: mot:be
+  - texte: 'IFNA(value,value_if_na): replaces only #N/A'
+    a: mot:only
+  - texte: '#N/A: a value looked up and not found'
+    a: mot:found
+  - texte: 'Other errors stay visible: a wrong formula shows'
+    a: mot:visible
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+  voix: 'Here is the definition first. The IFERROR function calculates a value, and if that value is an error, whatever it
+    may be, it replaces it with what you give it. The IFNA function is more precise. It replaces only the #N/A error, which
+    lookup functions return when the value you look for is not found. With IFNA, other errors stay visible, and a badly written
+    formula shows straight away.'
+- id: l2-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: A safety net, wide or targeted
+  points:
+  - texte: 'IFERROR: a big net that catches everything'
+    a: mot:catches
+  - texte: 'IFNA: a net that catches only one expected case'
+    a: mot:expected
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+  voix: In plain words, IFERROR is a big net that catches everything that falls, even what you would have wanted to see. IFNA
+    is a targeted net, which only catches the expected case, the value that cannot be found.
+- id: l2-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 5
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Premium
+      C1: Claims
+      D1: Ratio
+      A2: P-501
+      B2: 1,000
+      C2: '400'
+      A3: P-502
+      B3: 1,500
+      C3: '900'
+      A4: P-503
+      B4: '0'
+      C4: '200'
+    actif: D2
+    zone_nom: D2
+    formule: =C2/B2
+    note: Ratio = claims ÷ premium
+  - a: mot:division
+    valeurs:
+      A1: Policy
+      B1: Premium
+      C1: Claims
+      D1: Ratio
+      A2: P-501
+      B2: 1,000
+      C2: '400'
+      A3: P-502
+      B3: 1,500
+      C3: '900'
+      A4: P-503
+      B4: '0'
+      C4: '200'
+      D2: 40%
+      D3: 60%
+      D4: '#DIV/0!'
+    selection: D4
+    note: '200 ÷ 0: #DIV/0!'
+  - a: mot:wrap
+    formule: =IFERROR(C2/B2,"No premium")
+    hl: formule
+    taper: true
+    selection: null
+  - a: mot:shows
+    hl: null
+    taper: false
+    valeurs:
+      A1: Policy
+      B1: Premium
+      C1: Claims
+      D1: Ratio
+      A2: P-501
+      B2: 1,000
+      C2: '400'
+      A3: P-502
+      B3: 1,500
+      C3: '900'
+      A4: P-503
+      B4: '0'
+      C4: '200'
+      D2: 40%
+      D3: 60%
+      D4: No premium
+    selection: D4
+    resultat: '40%, 60%, and No premium instead of #DIV/0!'
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: A ratio without a division error
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:shows
+  voix: 'Here is a first example. The claims ratio divides the claims by the premium. For P-501, four hundred divided by one
+    thousand gives forty percent, and for P-502, nine hundred divided by one thousand five hundred gives sixty percent. But
+    P-503 is cancelled, its premium is zero, and the division by zero returns #DIV/0! You wrap the calculation in IFERROR,
+    and you write =IFERROR(C2/B2,"No premium"). P-503 now shows No premium, instead of the error.'
+- id: l2-exemple-2
+  type: schema
+  colonnes: 6
+  lignes: 4
+  largeur_cellule: 140
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Code
+      C1: Product
+      E1: Code
+      F1: Label
+      A2: P-501
+      B2: CAR
+      E2: CAR
+      F2: Car
+      A3: P-502
+      B3: HEA
+      E3: HEA
+      F3: Health
+      A4: P-503
+      B4: LIF
+      E4: HOM
+      F4: Home
+    tableau:
+      nom: Products
+      plage: E1:F4
+    actif: C2
+    zone_nom: C2
+    formule: =XLOOKUP(B2,Products[Code],Products[Label])
+  - a: mot:finds
+    valeurs:
+      A1: Policy
+      B1: Code
+      C1: Product
+      E1: Code
+      F1: Label
+      A2: P-501
+      B2: CAR
+      E2: CAR
+      F2: Car
+      A3: P-502
+      B3: HEA
+      E3: HEA
+      F3: Health
+      A4: P-503
+      B4: LIF
+      E4: HOM
+      F4: Home
+      C2: Car
+      C3: Health
+      C4: '#N/A'
+    selection: C4
+    note: 'LIF is not in the Products table: #N/A'
+  - a: mot:wrap
+    formule: =IFNA(XLOOKUP(B2,Products[Code],Products[Label]),"Unknown")
+    hl: formule
+    taper: true
+    selection: null
+  - a: mot:unknown#2
+    hl: null
+    taper: false
+    valeurs:
+      A1: Policy
+      B1: Code
+      C1: Product
+      E1: Code
+      F1: Label
+      A2: P-501
+      B2: CAR
+      E2: CAR
+      F2: Car
+      A3: P-502
+      B3: HEA
+      E3: HEA
+      F3: Health
+      A4: P-503
+      B4: LIF
+      E4: HOM
+      F4: Home
+      C2: Car
+      C3: Health
+      C4: Unknown
+    selection: C4
+    resultat: The missing code becomes Unknown
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: 'A lookup without #N/A'
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:unknown#2
+  voix: 'Let''s move on to the second example. In C2, XLOOKUP looks for the product code in the Products table. It finds Car
+    for P-501 and Health for P-502. But the life insurance code of P-503 is not in the table, and XLOOKUP returns #N/A. You
+    wrap the lookup in IFNA, and you write =IFNA(XLOOKUP(B2,Products[Code],Products[Label]),"Unknown"). The missing code now
+    shows Unknown.'
+- id: l2-exemple-3
+  type: schema
+  colonnes: 6
+  lignes: 4
+  largeur_cellule: 140
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Code
+      C1: Product
+      E1: Code
+      F1: Label
+      A2: P-501
+      B2: CAR
+      E2: CAR
+      F2: Car
+      A3: P-502
+      B3: HEA
+      E3: HEA
+      F3: Health
+      A4: P-503
+      B4: LIF
+      E4: HOM
+      F4: Home
+    tableau:
+      nom: Products
+      plage: E1:F4
+    actif: C2
+    zone_nom: C2
+    formule: =IFERROR(XLOOKP(B2,Products[Code],Products[Label]),"Unknown")
+  - a: mot:typo
+    valeurs:
+      A1: Policy
+      B1: Code
+      C1: Product
+      E1: Code
+      F1: Label
+      A2: P-501
+      B2: CAR
+      E2: CAR
+      F2: Car
+      A3: P-502
+      B3: HEA
+      E3: HEA
+      F3: Health
+      A4: P-503
+      B4: LIF
+      E4: HOM
+      F4: Home
+      C2: Unknown
+      C3: Unknown
+      C4: Unknown
+    faux: true
+    note: 'XLOOKP doesn''t exist: #NAME?, hidden by IFERROR'
+  - a: mot:ifna
+    faux: false
+    formule: =IFNA(XLOOKP(B2,Products[Code],Products[Label]),"Unknown")
+    valeurs:
+      A1: Policy
+      B1: Code
+      C1: Product
+      E1: Code
+      F1: Label
+      A2: P-501
+      B2: CAR
+      E2: CAR
+      F2: Car
+      A3: P-502
+      B3: HEA
+      E3: HEA
+      F3: Health
+      A4: P-503
+      B4: LIF
+      E4: HOM
+      F4: Home
+      C2: '#NAME?'
+      C3: '#NAME?'
+      C4: '#NAME?'
+    note: '#NAME? stays visible: you see the typo'
+  - a: mot:fix
+    formule: =IFNA(XLOOKUP(B2,Products[Code],Products[Label]),"Unknown")
+    valeurs:
+      A1: Policy
+      B1: Code
+      C1: Product
+      E1: Code
+      F1: Label
+      A2: P-501
+      B2: CAR
+      E2: CAR
+      F2: Car
+      A3: P-502
+      B3: HEA
+      E3: HEA
+      F3: Health
+      A4: P-503
+      B4: LIF
+      E4: HOM
+      F4: Home
+      C2: Car
+      C3: Health
+      C4: Unknown
+    note: null
+    resultat: Only the truly missing code becomes Unknown
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: IFERROR also hides typos
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:fix
+  voix: 'Here is the third example, to choose between the two. Here, there is a typo in the name of the function, XLOOKP without
+    the U. Excel returns the error #NAME?, but IFERROR hides it, and all three policies show Unknown, even Car and Health.
+    With IFNA, the name error stays visible, because only the #N/A error is replaced. So you see the typo, you fix the name
+    of the function, and only the truly missing code shows Unknown.'
+- id: l2-erreur
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Premium
+      C1: Claims
+      D1: Ratio
+      A2: P-501
+      B2: 1,000
+      C2: '400'
+      A3: P-502
+      B3: 1,500
+      C3: '900'
+      A4: P-503
+      B4: '0'
+      C4: '200'
+      A5: Average
+    actif: D2
+    zone_nom: D2
+    formule: =IFERROR(C2/B2,0)
+  - a: mot:zero#2
+    valeurs:
+      A1: Policy
+      B1: Premium
+      C1: Claims
+      D1: Ratio
+      A2: P-501
+      B2: 1,000
+      C2: '400'
+      A3: P-502
+      B3: 1,500
+      C3: '900'
+      A4: P-503
+      B4: '0'
+      C4: '200'
+      A5: Average
+      D2: 40%
+      D3: 60%
+      D4: 0%
+    selection: D4
+    note: P-503 doesn't have a 0% ratio, it has no ratio
+  - a: mot:average
+    valeurs:
+      A1: Policy
+      B1: Premium
+      C1: Claims
+      D1: Ratio
+      A2: P-501
+      B2: 1,000
+      C2: '400'
+      A3: P-502
+      B3: 1,500
+      C3: '900'
+      A4: P-503
+      B4: '0'
+      C4: '200'
+      A5: Average
+      D2: 40%
+      D3: 60%
+      D4: 0%
+      D5: 33.3%
+    selection: D5
+    actif: D5
+    zone_nom: D5
+    formule: =AVERAGE(D2:D4)
+    faux: true
+    note: (40 + 60 + 0) ÷ 3 = 33.3%
+  - a: mot:ignores
+    faux: false
+    valeurs:
+      A1: Policy
+      B1: Premium
+      C1: Claims
+      D1: Ratio
+      A2: P-501
+      B2: 1,000
+      C2: '400'
+      A3: P-502
+      B3: 1,500
+      C3: '900'
+      A4: P-503
+      B4: '0'
+      C4: '200'
+      A5: Average
+      D2: 40%
+      D3: 60%
+      D4: No premium
+      D5: 50%
+    note: 'AVERAGE ignores text: (40 + 60) ÷ 2 = 50%'
+    resultat: A text, not a fake zero
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: A fake zero that skews the average
+    couleur: orange
+  perso:
+    image: john-prof-determine
+  voix: Watch out for a common mistake. Here the error was replaced with zero, with IFERROR, C2 divided by B2, comma, zero.
+    P-503 shows zero percent, as if this policy had no claims. And the average of the ratios drops to thirty-three point three
+    percent, instead of fifty. With the text No premium, AVERAGE ignores the cell, and the average of forty and sixty does
+    give fifty percent.
+- id: l2-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: IFERROR and IFNA
+  points:
+  - texte: 'IFERROR replaces every error, IFNA only #N/A'
+    a: mot:every
+  - texte: For a lookup, prefer IFNA
+    a: mot:lookup
+  - texte: A formula typo must stay visible
+    a: mot:visible
+  - texte: Replace with a text, not with a fake zero
+    a: mot:text
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+  voix: 'Here are the key points. IFERROR replaces every error, and IFNA only the #N/A error. For a lookup, you prefer IFNA,
+    because a formula typo must stay visible. And you replace an error with a clear text, never with a fake zero that skews
+    the calculations.'

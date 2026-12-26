@@ -1,0 +1,100 @@
+# Excel Niveau 8 « Les formules modernes » — ouverture (FR) : seule salutation de la vidéo (DEC-057, DEC-080).
+# Le clip du bureau (DEC-078) est placé avant par assembler.py. Données fictives (Actu-Basics Assurance).
+langue: fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+  annuler: Annuler
+nom_fichier: actu-basics-n8-ouverture-fr
+sequences:
+- id: n8-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · NIVEAU 8 · COURS COMPLET
+  titre: Excel, les formules modernes
+  soustitre: 6 leçons, 6 exercices résolus et un projet
+  duree_min: 5
+  fondu: 0
+- id: n8-01-accueil
+  type: carton
+  surtitre: BONJOUR ET BIENVENUE
+  texte: Tout le Niveau 8 d'Excel en une seule vidéo
+  points:
+  - texte: Six leçons, avec définitions et exemples résolus
+    a: mot:leçons
+  - texte: Six exercices, du plus simple au type examen
+    a: mot:exercices
+  - texte: Un projet, la grille tarifaire d'un assureur en une fonction
+    a: mot:projet
+  voix: Bonjour et bienvenue sur Actu-Basics ! Dans cette vidéo, tu suis tout le Niveau 8 d'Excel, les formules modernes.
+    Il y a six leçons, puis six exercices entièrement corrigés, et enfin un projet, la grille tarifaire d'un assureur en une
+    seule fonction.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  bulle: Bienvenue !
+  a_bulle: 0.6
+  perso:
+    image: john-prof-invite
+  fondu: 0
+- id: n8-02-accroche
+  type: schema
+  colonnes: 5
+  lignes: 6
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Âge
+      C1: Région
+      D1: Base
+      E1: Prime
+      A2: P-501
+      B2: '22'
+      C2: Nord
+      D2: 1 000
+      A3: P-502
+      B3: '41'
+      C3: Sud
+      D3: 1 500
+      A4: P-503
+      B4: '67'
+      C4: Est
+      D4: '800'
+      A5: P-504
+      B5: '25'
+      C5: Nord
+      D5: 1 200
+      A6: P-505
+      B6: '59'
+      C6: Sud
+      D6: 1 000
+    actif: E2
+    zone_nom: E2
+    formule: ''
+  - a: mot:coefficient
+    selection: B2:C6
+    note: 'Âge : 1,3 · 1 · 1,2   Région : Nord 1,1 · Sud 0,9 · sinon 1'
+  - a: mot:change
+    selection: E2:E6
+    note: Une seule règle, écrite une fois, pour tout le classeur ?
+  voix: Commençons par une question d'examen. Chez Actu-Basics Assurance, entreprise fictive, la prime d'un contrat vaut la
+    base, multipliée par un coefficient d'âge et par un coefficient régional. Comment écrire cette règle une seule fois, sans
+    SI imbriqués, pour que tout le classeur l'utilise, et qu'il suffise de la modifier à un seul endroit quand un coefficient
+    change ? Garde ta méthode en tête. À la fin de la vidéo, tu sauras écrire cette fonction.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: LA QUESTION D'EXAMEN
+    titre: Cinq contrats, une règle de tarif
+    couleur: or
+  perso:
+    image: john-prof-montre

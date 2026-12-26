@@ -1,0 +1,494 @@
+# Excel Niveau 8 — leçon 2 : SIERREUR et SI.NON.DISP (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; le tableur est dessiné par le moteur (schéma), pas une capture d'Excel.
+langue: fr
+nom_fichier: actu-basics-n8-lecon-2-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+  annuler: Annuler
+sequences:
+- id: l2-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Des erreurs prévues et maîtrisées
+  points:
+  - texte: 'SIERREUR(valeur;valeur_si_erreur) : remplace toute erreur'
+    a: mot:soit
+  - texte: 'SI.NON.DISP(valeur;valeur_si_na) : remplace seulement #N/A'
+    a: mot:seulement
+  - texte: '#N/A : une valeur cherchée et pas trouvée'
+    a: mot:trouvée
+  - texte: 'Les autres erreurs restent visibles : une formule fausse se voit'
+    a: mot:visibles
+  voix: 'Voici d''abord la définition. La fonction SIERREUR calcule une valeur, et si cette valeur est une erreur, quelle
+    qu''elle soit, elle la remplace par ce qu''on lui donne. La fonction SI.NON.DISP est plus précise. Elle remplace seulement
+    l''erreur #N/A, que les fonctions de recherche renvoient quand la valeur cherchée n''est pas trouvée. Avec SI.NON.DISP,
+    les autres erreurs restent visibles, et une formule mal écrite se voit tout de suite.'
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l2-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Un filet de sécurité, large ou ciblé
+  points:
+  - texte: 'SIERREUR : un grand filet qui attrape tout'
+    a: mot:attrape
+  - texte: 'SI.NON.DISP : un filet qui ne rattrape qu''un seul cas prévu'
+    a: mot:prévu
+  voix: En clair, SIERREUR est un grand filet qui attrape tout ce qui tombe, même ce qu'on aurait voulu voir. SI.NON.DISP
+    est un filet ciblé, qui ne rattrape que le cas prévu, la valeur introuvable.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+- id: l2-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 5
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Prime
+      C1: Sinistres
+      D1: Ratio
+      A2: P-501
+      B2: 1 000
+      C2: '400'
+      A3: P-502
+      B3: 1 500
+      C3: '900'
+      A4: P-503
+      B4: '0'
+      C4: '200'
+    actif: D2
+    zone_nom: D2
+    formule: =C2/B2
+    note: Ratio = sinistres ÷ prime
+  - a: mot:division
+    valeurs:
+      A1: Contrat
+      B1: Prime
+      C1: Sinistres
+      D1: Ratio
+      A2: P-501
+      B2: 1 000
+      C2: '400'
+      A3: P-502
+      B3: 1 500
+      C3: '900'
+      A4: P-503
+      B4: '0'
+      C4: '200'
+      D2: 40 %
+      D3: 60 %
+      D4: '#DIV/0!'
+    selection: D4
+    note: '200 ÷ 0 : #DIV/0!'
+  - a: mot:entoure
+    formule: =SIERREUR(C2/B2;"Sans prime")
+    hl: formule
+    taper: true
+    selection: null
+  - a: mot:affiche
+    hl: null
+    taper: false
+    valeurs:
+      A1: Contrat
+      B1: Prime
+      C1: Sinistres
+      D1: Ratio
+      A2: P-501
+      B2: 1 000
+      C2: '400'
+      A3: P-502
+      B3: 1 500
+      C3: '900'
+      A4: P-503
+      B4: '0'
+      C4: '200'
+      D2: 40 %
+      D3: 60 %
+      D4: Sans prime
+    selection: D4
+    resultat: '40 %, 60 %, et Sans prime au lieu de #DIV/0!'
+  voix: 'Voici un premier exemple. Le ratio sinistres sur prime divise les sinistres par la prime. Pour P-501, quatre cents
+    divisé par mille donne quarante pour cent, et pour P-502, neuf cents divisé par mille cinq cents donne soixante pour cent.
+    Mais P-503 est résilié, sa prime vaut zéro, et la division par zéro renvoie #DIV/0!. On entoure le calcul avec SIERREUR,
+    et on écrit =SIERREUR(C2/B2;"Sans prime"). P-503 affiche maintenant Sans prime, à la place de l''erreur.'
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Un ratio sans erreur de division
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:affiche
+- id: l2-exemple-2
+  type: schema
+  colonnes: 6
+  lignes: 4
+  largeur_cellule: 140
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Code
+      C1: Produit
+      E1: Code
+      F1: Libellé
+      A2: P-501
+      B2: AUT
+      E2: AUT
+      F2: Auto
+      A3: P-502
+      B3: SAN
+      E3: SAN
+      F3: Santé
+      A4: P-503
+      B4: VIE
+      E4: HAB
+      F4: Habitation
+    tableau: &id001
+      nom: Produits
+      plage: E1:F4
+    actif: C2
+    zone_nom: C2
+    formule: =RECHERCHEX(B2;Produits[Code];Produits[Libellé])
+  - a: mot:trouve
+    valeurs:
+      A1: Contrat
+      B1: Code
+      C1: Produit
+      E1: Code
+      F1: Libellé
+      A2: P-501
+      B2: AUT
+      E2: AUT
+      F2: Auto
+      A3: P-502
+      B3: SAN
+      E3: SAN
+      F3: Santé
+      A4: P-503
+      B4: VIE
+      E4: HAB
+      F4: Habitation
+      C2: Auto
+      C3: Santé
+      C4: '#N/A'
+    selection: C4
+    note: 'VIE n''est pas dans la table Produits : #N/A'
+  - a: mot:entoure
+    formule: =SI.NON.DISP(RECHERCHEX(B2;Produits[Code];Produits[Libellé]);"Inconnu")
+    hl: formule
+    taper: true
+    selection: null
+  - a: mot:inconnu#2
+    hl: null
+    taper: false
+    valeurs:
+      A1: Contrat
+      B1: Code
+      C1: Produit
+      E1: Code
+      F1: Libellé
+      A2: P-501
+      B2: AUT
+      E2: AUT
+      F2: Auto
+      A3: P-502
+      B3: SAN
+      E3: SAN
+      F3: Santé
+      A4: P-503
+      B4: VIE
+      E4: HAB
+      F4: Habitation
+      C2: Auto
+      C3: Santé
+      C4: Inconnu
+    selection: C4
+    resultat: Le code absent devient Inconnu
+  voix: 'Passons au deuxième exemple. En C2, RECHERCHEX cherche le code du produit dans la table Produits. Elle trouve Auto
+    pour P-501 et Santé pour P-502. Mais le code VIE de P-503 n''existe pas dans la table, et RECHERCHEX renvoie #N/A. On
+    entoure la recherche avec SI.NON.DISP, et on écrit =SI.NON.DISP(RECHERCHEX(B2;Produits[Code];Produits[Libellé]);"Inconnu").
+    Le code absent affiche maintenant Inconnu.'
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: 'Une recherche sans #N/A'
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:inconnu#2
+- id: l2-exemple-3
+  type: schema
+  colonnes: 6
+  lignes: 4
+  largeur_cellule: 140
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Code
+      C1: Produit
+      E1: Code
+      F1: Libellé
+      A2: P-501
+      B2: AUT
+      E2: AUT
+      F2: Auto
+      A3: P-502
+      B3: SAN
+      E3: SAN
+      F3: Santé
+      A4: P-503
+      B4: VIE
+      E4: HAB
+      F4: Habitation
+    tableau: *id001
+    actif: C2
+    zone_nom: C2
+    formule: =SIERREUR(RECHERCHX(B2;Produits[Code];Produits[Libellé]);"Inconnu")
+  - a: mot:faute
+    valeurs:
+      A1: Contrat
+      B1: Code
+      C1: Produit
+      E1: Code
+      F1: Libellé
+      A2: P-501
+      B2: AUT
+      E2: AUT
+      F2: Auto
+      A3: P-502
+      B3: SAN
+      E3: SAN
+      F3: Santé
+      A4: P-503
+      B4: VIE
+      E4: HAB
+      F4: Habitation
+      C2: Inconnu
+      C3: Inconnu
+      C4: Inconnu
+    faux: true
+    note: 'RECHERCHX n''existe pas : #NOM?, caché par SIERREUR'
+  - a: mot:si.non.disp
+    faux: false
+    formule: =SI.NON.DISP(RECHERCHX(B2;Produits[Code];Produits[Libellé]);"Inconnu")
+    valeurs:
+      A1: Contrat
+      B1: Code
+      C1: Produit
+      E1: Code
+      F1: Libellé
+      A2: P-501
+      B2: AUT
+      E2: AUT
+      F2: Auto
+      A3: P-502
+      B3: SAN
+      E3: SAN
+      F3: Santé
+      A4: P-503
+      B4: VIE
+      E4: HAB
+      F4: Habitation
+      C2: '#NOM?'
+      C3: '#NOM?'
+      C4: '#NOM?'
+    note: '#NOM? reste visible : on voit la faute'
+  - a: mot:corrige
+    formule: =SI.NON.DISP(RECHERCHEX(B2;Produits[Code];Produits[Libellé]);"Inconnu")
+    valeurs:
+      A1: Contrat
+      B1: Code
+      C1: Produit
+      E1: Code
+      F1: Libellé
+      A2: P-501
+      B2: AUT
+      E2: AUT
+      F2: Auto
+      A3: P-502
+      B3: SAN
+      E3: SAN
+      F3: Santé
+      A4: P-503
+      B4: VIE
+      E4: HAB
+      F4: Habitation
+      C2: Auto
+      C3: Santé
+      C4: Inconnu
+    note: null
+    resultat: Seul le vrai code absent devient Inconnu
+  voix: 'Voici le troisième exemple, pour choisir entre les deux. Ici, on a fait une faute de frappe dans le nom de la fonction,
+    RECHERCHX sans le E. Excel renvoie l''erreur #NOM?, mais SIERREUR la cache, et les trois contrats affichent Inconnu, même
+    Auto et Santé. Avec SI.NON.DISP, l''erreur de nom reste visible, car seule l''erreur #N/A est remplacée. On voit donc
+    la faute, on corrige le nom de la fonction, et seul le vrai code absent affiche Inconnu.'
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: SIERREUR cache aussi les fautes
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:corrige
+- id: l2-erreur
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Prime
+      C1: Sinistres
+      D1: Ratio
+      A2: P-501
+      B2: 1 000
+      C2: '400'
+      A3: P-502
+      B3: 1 500
+      C3: '900'
+      A4: P-503
+      B4: '0'
+      C4: '200'
+      A5: Moyenne
+    actif: D2
+    zone_nom: D2
+    formule: =SIERREUR(C2/B2;0)
+  - a: mot:zéro#2
+    valeurs:
+      A1: Contrat
+      B1: Prime
+      C1: Sinistres
+      D1: Ratio
+      A2: P-501
+      B2: 1 000
+      C2: '400'
+      A3: P-502
+      B3: 1 500
+      C3: '900'
+      A4: P-503
+      B4: '0'
+      C4: '200'
+      A5: Moyenne
+      D2: 40 %
+      D3: 60 %
+      D4: 0 %
+    selection: D4
+    note: P-503 n'a pas un ratio de 0 %, il n'a pas de ratio
+  - a: mot:moyenne
+    valeurs:
+      A1: Contrat
+      B1: Prime
+      C1: Sinistres
+      D1: Ratio
+      A2: P-501
+      B2: 1 000
+      C2: '400'
+      A3: P-502
+      B3: 1 500
+      C3: '900'
+      A4: P-503
+      B4: '0'
+      C4: '200'
+      A5: Moyenne
+      D2: 40 %
+      D3: 60 %
+      D4: 0 %
+      D5: 33,3 %
+    selection: D5
+    actif: D5
+    zone_nom: D5
+    formule: =MOYENNE(D2:D4)
+    faux: true
+    note: (40 + 60 + 0) ÷ 3 = 33,3 %
+  - a: mot:ignore
+    faux: false
+    valeurs:
+      A1: Contrat
+      B1: Prime
+      C1: Sinistres
+      D1: Ratio
+      A2: P-501
+      B2: 1 000
+      C2: '400'
+      A3: P-502
+      B3: 1 500
+      C3: '900'
+      A4: P-503
+      B4: '0'
+      C4: '200'
+      A5: Moyenne
+      D2: 40 %
+      D3: 60 %
+      D4: Sans prime
+      D5: 50 %
+    note: 'MOYENNE ignore le texte : (40 + 60) ÷ 2 = 50 %'
+    resultat: Un texte, pas un faux zéro
+  voix: Attention à une erreur fréquente. On a remplacé l'erreur par zéro, avec SIERREUR, C2 divisé par B2, point-virgule,
+    zéro. P-503 affiche zéro pour cent, comme si ce contrat n'avait aucun sinistre. Et la moyenne des ratios tombe à trente-trois
+    virgule trois pour cent, au lieu de cinquante. Avec le texte Sans prime, MOYENNE ignore la cellule, et la moyenne de quarante
+    et soixante donne bien cinquante pour cent.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Un faux zéro qui fausse la moyenne
+    couleur: orange
+  perso:
+    image: john-prof-determine
+- id: l2-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: SIERREUR et SI.NON.DISP
+  points:
+  - texte: 'SIERREUR remplace toutes les erreurs, SI.NON.DISP seulement #N/A'
+    a: mot:toutes
+  - texte: Pour une recherche, préférer SI.NON.DISP
+    a: mot:recherche
+  - texte: Une faute de formule doit rester visible
+    a: mot:visible
+  - texte: Remplacer par un texte, pas par un faux zéro
+    a: mot:texte
+  voix: 'Ce qu''il faut retenir. SIERREUR remplace toutes les erreurs, et SI.NON.DISP seulement l''erreur #N/A. Pour une recherche,
+    on préfère SI.NON.DISP, car une faute de formule doit rester visible. Et on remplace une erreur par un texte clair, jamais
+    par un faux zéro qui fausse les calculs.'
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce

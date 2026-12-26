@@ -1,0 +1,345 @@
+# Excel Niveau 8 — leçon 4 : matrices dynamiques avancées (EN). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; le tableur est dessiné par le moteur (schéma), pas une capture d'Excel.
+# Traduction : traduction/appliquer.py
+langue: en
+nom_fichier: actu-basics-n8-lesson-4-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+  annuler: Cancel
+sequences:
+- id: l4-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: Formulas that return whole tables
+  points:
+  - texte: 'SEQUENCE(rows,columns,start,step): a series of numbers'
+    a: mot:series
+  - texte: 'CHOOSECOLS(array,no.1,no.2…): keeps some columns'
+    a: mot:keeps
+  - texte: 'TAKE(array,n): the first n rows'
+    a: mot:first
+  - texte: 'VSTACK(array1,array2): stacks arrays'
+    a: mot:stacks
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+  voix: Here is the definition first. These functions return a whole table, which spills over several cells, like FILTER and
+    SORT in Level 4. SEQUENCE creates a series of numbers, with a number of rows, of columns, a start and a step. CHOOSECOLS
+    keeps only some columns of a table. TAKE keeps the first rows. And VSTACK stacks several tables one under the other.
+- id: l4-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: Bricks that fit together
+  points:
+  - texte: Each function takes an array and returns another one
+    a: mot:returns
+  - texte: You nest them, from the inside out
+    a: mot:inside
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+  voix: In plain words, these functions are bricks. Each one takes a table and returns another one. You nest them, and you
+    read the formula from the inside out.
+- id: l4-exemple-1
+  type: schema
+  colonnes: 2
+  lignes: 6
+  largeur_cellule: 260
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Year
+      B1: Planned premium
+    actif: A2
+    zone_nom: A2
+    formule: ''
+  - a: mot:write
+    formule: =SEQUENCE(5,1,2026)
+    hl: formule
+    taper: true
+  - a: mot:spills
+    hl: null
+    taper: false
+    selection: A2:A6
+    valeurs:
+      A1: Year
+      B1: Planned premium
+      A2: '2026'
+      A3: '2027'
+      A4: '2028'
+      A5: '2029'
+      A6: '2030'
+    note: 5 rows, 1 column, start 2026, step 1
+  - a: mot:step
+    note: 'SEQUENCE(5,1,2026,5): 2026, 2031, 2036…'
+    resultat: Five years in one formula
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: A series of years with SEQUENCE
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:step
+  voix: Here is a first example. You prepare a forecast table over five years. In A2, you write =SEQUENCE(5,1,2026). Five
+    rows, one column, starting at twenty twenty-six. Excel spills the years from twenty twenty-six to twenty thirty, from
+    A2 to A6. A fourth argument would give the step, for example five, to move forward five years at a time.
+- id: l4-exemple-2
+  type: schema
+  colonnes: 6
+  lignes: 6
+  largeur_cellule: 150
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      A2: P-501
+      B2: North
+      C2: 1,430
+      A3: P-502
+      B3: South
+      C3: 1,350
+      A4: P-503
+      B4: East
+      C4: '960'
+      A5: P-504
+      B5: North
+      C5: 1,320
+      A6: P-505
+      B6: South
+      C6: '900'
+      E1: Policy
+      F1: Premium
+    tableau:
+      nom: Policies
+      plage: A1:C6
+    actif: E2
+    zone_nom: E2
+    formule: ''
+  - a: mot:write
+    formule: =TAKE(SORT(CHOOSECOLS(Policies,1,3),2,-1),3)
+    hl: formule
+    taper: true
+  - a: mot:choosecols#2
+    hl: null
+    taper: false
+    note: 'CHOOSECOLS: columns 1 and 3, Policy and Premium'
+    selection: A2:A6
+  - a: mot:sort#2
+    note: 'SORT: column 2, order -1, descending'
+    selection: C2:C6
+  - a: mot:take#2
+    selection: E2:F4
+    note: 'TAKE: the first 3 rows'
+    valeurs:
+      A1: Policy
+      B1: Region
+      C1: Premium
+      A2: P-501
+      B2: North
+      C2: 1,430
+      A3: P-502
+      B3: South
+      C3: 1,350
+      A4: P-503
+      B4: East
+      C4: '960'
+      A5: P-504
+      B5: North
+      C5: 1,320
+      A6: P-505
+      B6: South
+      C6: '900'
+      E1: Policy
+      F1: Premium
+      E2: P-501
+      F2: 1,430
+      E3: P-502
+      F3: 1,350
+      E4: P-504
+      F4: 1,320
+  - a: mot:podium
+    resultat: The three largest premiums
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: The premium podium
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:podium
+  voix: Let's move on to the second example. You want the three largest premiums. In E2, you write =TAKE(SORT(CHOOSECOLS(Policies,1,3),2,-1),3).
+    You read from the inside. CHOOSECOLS keeps columns one and three, the policy and the premium. SORT orders this table by
+    its second column, with minus one for descending order. Finally, TAKE keeps the first three rows. The podium appears,
+    P-501, P-502 and P-504.
+- id: l4-exemple-3
+  type: schema
+  colonnes: 5
+  lignes: 7
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: January
+      B1: Premium
+      A2: P-501
+      B2: 1,430
+      A3: P-502
+      B3: 1,350
+      A5: February
+      B5: Premium
+      A6: P-506
+      B6: 1,100
+      A7: P-507
+      B7: 1,250
+      D1: Policy
+      E1: Premium
+    actif: D2
+    zone_nom: D2
+    formule: ''
+  - a: mot:write
+    formule: =VSTACK(January,February)
+    hl: formule
+    taper: true
+    note: 'January: A2:B3 · February: A6:B7, two structured tables'
+  - a: mot:below
+    hl: null
+    taper: false
+    selection: D2:E5
+    valeurs:
+      A1: January
+      B1: Premium
+      A2: P-501
+      B2: 1,430
+      A3: P-502
+      B3: 1,350
+      A5: February
+      B5: Premium
+      A6: P-506
+      B6: 1,100
+      A7: P-507
+      B7: 1,250
+      D1: Policy
+      E1: Premium
+      D2: P-501
+      E2: 1,430
+      D3: P-502
+      E3: 1,350
+      D4: P-506
+      E4: 1,100
+      D5: P-507
+      E5: 1,250
+    note: null
+  - a: mot:row
+    resultat: A single table, up to date with both months
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: Stack two months
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:row
+  voix: Here is the third example. The January policies and the February ones are in two structured tables. In D2, you write
+    =VSTACK(January,February). Excel puts the February rows just below the January ones, and you get four policies in a single
+    table. If you add a row to one of the two tables, it also appears in the result.
+- id: l4-erreur
+  type: schema
+  colonnes: 2
+  lignes: 6
+  largeur_cellule: 260
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Year
+      B1: Planned premium
+      A4: to check
+    actif: A2
+    zone_nom: A2
+    formule: =SEQUENCE(5,1,2026)
+  - a: mot:spill
+    valeurs:
+      A1: Year
+      B1: Planned premium
+      A4: to check
+      A2: '#SPILL!'
+    faux: true
+    selection: A2:A6
+    note: 'A4 is not empty: the result cannot spill'
+  - a: mot:clear
+    faux: false
+    valeurs:
+      A1: Year
+      B1: Planned premium
+      A2: '#SPILL!'
+    note: Clear A4
+  - a: mot:spills
+    valeurs:
+      A1: Year
+      B1: Planned premium
+      A2: '2026'
+      A3: '2027'
+      A4: '2028'
+      A5: '2029'
+      A6: '2030'
+    note: null
+    resultat: The spill range must be empty
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: A cell that blocks the spill
+    couleur: orange
+  perso:
+    image: john-prof-determine
+  voix: 'Watch out for a common mistake. Cell A4 holds a note, to check. You write the same SEQUENCE formula in A2, and Excel
+    shows #SPILL! The result needs cells A2 to A6, but A4 is not empty. You clear A4, and Excel spills the five years at once.'
+- id: l4-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: Advanced dynamic arrays
+  points:
+  - texte: 'SEQUENCE: a series of numbers'
+    a: mot:series
+  - texte: 'CHOOSECOLS and TAKE: columns, then rows'
+    a: mot:columns
+  - texte: 'VSTACK: stack arrays'
+    a: mot:stacks
+  - texte: Keep the spill range empty
+    a: mot:empty
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+  voix: Here are the key points. SEQUENCE creates a series of numbers. CHOOSECOLS keeps columns, and TAKE keeps the first
+    rows. VSTACK stacks several tables. You read nested formulas from the inside, and you keep the spill range empty.
