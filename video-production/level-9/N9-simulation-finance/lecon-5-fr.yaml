@@ -28,7 +28,7 @@ sequences:
   voix: Voici d'abord la définition. Le Solveur est un complément d'Excel, qu'on active une fois, dans Fichier, Options, Compléments.
     Il apparaît alors dans l'onglet Données. On lui donne un objectif, une cellule à rendre maximale, minimale, ou égale à
     une valeur. On lui donne les cellules variables, qui sont les leviers, et des contraintes, qui sont les règles à respecter.
-    On choisit enfin une méthode, le Simplex PL quand le modèle est linéaire, et la méthode non linéaire sinon.
+    On choisit enfin une méthode, la méthode du simplexe quand le modèle est linéaire, et la méthode non linéaire sinon.
   apres: 0.8
   bruitages: true
   zoom_continu: true
@@ -409,8 +409,8 @@ sequences:
   - texte: Contrainte entier pour des quantités entières
     a: mot:entières
   voix: Ce qu'il faut retenir. Le Solveur a un objectif, maximiser, minimiser ou atteindre une valeur. On lui donne les cellules
-    variables, puis les contraintes, une par une. On choisit le Simplex PL si le modèle est linéaire, et la méthode non linéaire
-    sinon. Et on ajoute la contrainte entier pour des quantités entières.
+    variables, puis les contraintes, une par une. On choisit la méthode du simplexe si le modèle est linéaire, et la méthode
+    non linéaire sinon. Et on ajoute la contrainte entier pour des quantités entières.
   apres: 0.8
   bruitages: true
   zoom_continu: true

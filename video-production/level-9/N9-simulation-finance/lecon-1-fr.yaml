@@ -27,9 +27,9 @@ sequences:
     a: mot:négatif
   voix: Voici d'abord la définition. Les fonctions financières d'Excel décrivent des flux d'argent dans le temps. On leur
     donne un taux par période et un nombre de périodes, toujours dans la même unité, des années avec un taux annuel, des mois
-    avec un taux mensuel. La fonction VA donne la valeur actuelle, celle d'aujourd'hui. La fonction VC donne la valeur capitalisée,
-    celle de la fin. La fonction VPM donne le paiement constant de chaque période. Et Excel suit une convention de signe.
-    L'argent qui sort de ta poche est négatif, l'argent que tu reçois est positif.
+    avec un taux mensuel. La fonction VA donne la valeur d'aujourd'hui. La fonction VC donne la valeur à la fin, intérêts
+    compris. La fonction VPM donne le montant constant versé à chaque période. Et Excel suit une convention de signe. L'argent
+    qui sort de ta poche est négatif, l'argent que tu reçois est positif.
   apres: 0.8
   bruitages: true
   zoom_continu: true
@@ -487,9 +487,9 @@ sequences:
     a: mot:unité
   - texte: L'argent versé est négatif, l'argent reçu positif
     a: mot:positif
-  voix: Ce qu'il faut retenir. La fonction VC sert à capitaliser, et la fonction VA à actualiser. VPM donne le paiement constant,
-    et TAUX donne le taux qui équilibre les flux. Le taux et le nombre de périodes sont toujours dans la même unité. Et l'argent
-    versé est négatif, l'argent reçu positif.
+  voix: Ce qu'il faut retenir. La fonction VC sert à capitaliser, et la fonction VA à actualiser. La fonction VPM donne le
+    paiement constant, et la fonction TAUX le taux qui équilibre les flux. Le taux et le nombre de périodes sont toujours
+    dans la même unité. Et l'argent versé est négatif, l'argent reçu positif.
   apres: 0.8
   bruitages: true
   zoom_continu: true

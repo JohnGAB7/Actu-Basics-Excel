@@ -25,11 +25,10 @@ sequences:
     a: mot:zéro
   - texte: 'VAN positive : le projet rapporte plus que le taux exigé'
     a: mot:exigé
-  voix: Voici d'abord la définition. La valeur actuelle nette, la VAN, ramène tous les flux d'un projet à aujourd'hui, puis
-    les additionne. Dans Excel, la fonction VAN actualise le premier flux de sa liste d'une période, le deuxième de deux périodes,
-    et ainsi de suite. L'investissement de l'année zéro, déjà aujourd'hui, s'ajoute donc à part. Le taux de rendement interne,
-    avec la fonction TRI, est le taux qui rend la VAN égale à zéro. Si la VAN est positive, le projet rapporte plus que le
-    taux exigé.
+  voix: Voici d'abord la définition. La valeur actuelle nette ramène tous les flux d'un projet à aujourd'hui, puis les additionne.
+    Dans Excel, la fonction VAN actualise le premier flux de sa liste d'une période, le deuxième de deux périodes, et ainsi
+    de suite. L'investissement de l'année zéro, déjà aujourd'hui, s'ajoute donc à part. La fonction TRI renvoie le taux qui
+    rend la VAN égale à zéro. Si la VAN est positive, le projet rapporte plus que le taux exigé.
   apres: 0.8
   bruitages: true
   zoom_continu: true
@@ -388,10 +387,10 @@ sequences:
     selection: E5
     resultat: 'Le solde tombe à zéro : prêt remboursé'
   voix: Voici le troisième exemple, le tableau d'amortissement. On emprunte dix mille euros à cinq pour cent, remboursés en
-    quatre annuités de deux mille huit cent vingt euros et douze centimes, données par VPM. La première année, l'intérêt vaut
-    le solde fois cinq pour cent, cinq cents euros. Le reste de l'annuité rembourse le capital, deux mille trois cent vingt
-    euros. Le solde de fin d'année vaut le solde du début moins ce capital. On recopie la ligne. Chaque année, l'intérêt baisse
-    et le capital remboursé augmente. À la fin, le solde tombe exactement à zéro.
+    quatre annuités de deux mille huit cent vingt euros et douze centimes, données par la fonction VPM. La première année,
+    l'intérêt vaut le solde fois cinq pour cent, cinq cents euros. Le reste de l'annuité rembourse le capital, deux mille
+    trois cent vingt euros. Le solde de fin d'année vaut le solde du début moins ce capital. On recopie la ligne. Chaque année,
+    l'intérêt baisse et le capital remboursé augmente. À la fin, le solde tombe exactement à zéro.
   apres: 1.5
   bruitages: true
   zoom_continu: true

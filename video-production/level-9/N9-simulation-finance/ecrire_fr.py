@@ -63,8 +63,8 @@ l1 = [
    ("Signe : l'argent qui sort de ta poche est négatif", "mot:négatif")],
   "Voici d'abord la définition. Les fonctions financières d'Excel décrivent des flux d'argent dans le temps. On "
   "leur donne un taux par période et un nombre de périodes, toujours dans la même unité, des années avec un taux "
-  "annuel, des mois avec un taux mensuel. La fonction VA donne la valeur actuelle, celle d'aujourd'hui. La fonction "
-  "VC donne la valeur capitalisée, celle de la fin. La fonction VPM donne le paiement constant de chaque période. "
+  "annuel, des mois avec un taux mensuel. La fonction VA donne la valeur d'aujourd'hui. La fonction VC donne la "
+  "valeur à la fin, intérêts compris. La fonction VPM donne le montant constant versé à chaque période. "
   "Et Excel suit une convention de signe. L'argent qui sort de ta poche est négatif, l'argent que tu reçois est "
   "positif.", image="john-prof-montre"),
  carton("l1-intuition", CLAIR, "Un euro aujourd'hui vaut plus qu'un euro demain", [
@@ -144,8 +144,8 @@ l1 = [
    ("VPM : le paiement constant · TAUX : le taux qui équilibre", "mot:équilibre"),
    ("Taux et nombre de périodes dans la même unité", "mot:unité"),
    ("L'argent versé est négatif, l'argent reçu positif", "mot:positif")],
-  "Ce qu'il faut retenir. La fonction VC sert à capitaliser, et la fonction VA à actualiser. VPM donne le paiement "
-  "constant, et TAUX donne le taux qui équilibre les flux. Le taux et le nombre de périodes sont toujours dans la "
+  "Ce qu'il faut retenir. La fonction VC sert à capitaliser, et la fonction VA à actualiser. La fonction VPM donne le "
+  "paiement constant, et la fonction TAUX le taux qui équilibre les flux. Le taux et le nombre de périodes sont toujours dans la "
   "même unité. Et l'argent versé est négatif, l'argent reçu positif.", image="john-prof-pouce"),
 ]
 
@@ -170,10 +170,10 @@ l2 = [
    ("L'investissement de l'année 0 s'ajoute à part", "mot:part"),
    ("TRI(flux) : le taux qui rend la VAN égale à zéro", "mot:zéro"),
    ("VAN positive : le projet rapporte plus que le taux exigé", "mot:exigé")],
-  "Voici d'abord la définition. La valeur actuelle nette, la VAN, ramène tous les flux d'un projet à aujourd'hui, "
+  "Voici d'abord la définition. La valeur actuelle nette ramène tous les flux d'un projet à aujourd'hui, "
   "puis les additionne. Dans Excel, la fonction VAN actualise le premier flux de sa liste d'une période, le "
   "deuxième de deux périodes, et ainsi de suite. L'investissement de l'année zéro, déjà aujourd'hui, s'ajoute donc à "
-  "part. Le taux de rendement interne, avec la fonction TRI, est le taux qui rend la VAN égale à zéro. Si la VAN "
+  "part. La fonction TRI renvoie le taux qui rend la VAN égale à zéro. Si la VAN "
   "est positive, le projet rapporte plus que le taux exigé.", image="john-prof-montre"),
  carton("l2-intuition", CLAIR, "Tout ramener à aujourd'hui, puis comparer", [
    ("VAN : ce que le projet ajoute, en euros d'aujourd'hui", "mot:ajoute"),
@@ -224,7 +224,7 @@ l2 = [
                 ((f"A{k + 1}", str(k)), (f"B{k + 1}", m(b)), (f"C{k + 1}", m(i)), (f"D{k + 1}", m(c)), (f"E{k + 1}", m(e)))}},
    {"a": "mot:zéro", "selection": "E5", "resultat": "Le solde tombe à zéro : prêt remboursé"}],
   f"Voici le troisième exemple, le tableau d'amortissement. On emprunte dix mille euros à cinq pour cent, remboursés "
-  f"en quatre annuités de deux mille huit cent vingt euros et douze centimes, données par VPM. La première année, "
+  f"en quatre annuités de deux mille huit cent vingt euros et douze centimes, données par la fonction VPM. La première année, "
   f"l'intérêt vaut le solde fois cinq pour cent, cinq cents euros. Le reste de l'annuité rembourse le capital, deux "
   f"mille trois cent vingt euros. Le solde de fin d'année vaut le solde du début moins ce capital. On recopie la "
   f"ligne. Chaque année, l'intérêt baisse et le capital remboursé augmente. À la fin, le solde tombe exactement à "
@@ -321,7 +321,7 @@ l3 = [
    {"a": "mot:saisie", "boite": None, "faux": False, "selection": "B1", "note": "Cellule à modifier : B1, une valeur saisie",
     "resultat": "Modifier une entrée, jamais une formule"}],
   "Attention à une erreur fréquente. On veut un résultat nul, et on choisit de modifier les frais, la cellule B3. "
-  "Excel affiche un message. La cellule doit contenir une valeur. B3 contient une formule, vingt pour cent des "
+  "Excel affiche un message. La cellule doit contenir une valeur. La cellule B3 contient une formule, vingt pour cent des "
   "primes, et Excel ne peut pas l'écraser. La cellule à modifier doit être une entrée saisie, ici les primes en B1.",
   "Une formule comme cellule à modifier", etiquette="ERREUR FRÉQUENTE", couleur="orange",
   image="john-prof-determine", larg=300),
@@ -443,7 +443,7 @@ l5 = [
   "Voici d'abord la définition. Le Solveur est un complément d'Excel, qu'on active une fois, dans Fichier, Options, "
   "Compléments. Il apparaît alors dans l'onglet Données. On lui donne un objectif, une cellule à rendre maximale, "
   "minimale, ou égale à une valeur. On lui donne les cellules variables, qui sont les leviers, et des contraintes, "
-  "qui sont les règles à respecter. On choisit enfin une méthode, le Simplex PL quand le modèle est linéaire, et la "
+  "qui sont les règles à respecter. On choisit enfin une méthode, la méthode du simplexe quand le modèle est linéaire, et la "
   "méthode non linéaire sinon.", image="john-prof-montre"),
  carton("l5-intuition", CLAIR, "Une valeur cible avec plusieurs leviers et des règles", [
    ("Plusieurs cellules à la fois", "mot:fois"),
@@ -516,7 +516,7 @@ l5 = [
    ("Simplex PL si linéaire, non linéaire sinon", "mot:sinon"),
    ("Contrainte entier pour des quantités entières", "mot:entières")],
   "Ce qu'il faut retenir. Le Solveur a un objectif, maximiser, minimiser ou atteindre une valeur. On lui donne les "
-  "cellules variables, puis les contraintes, une par une. On choisit le Simplex PL si le modèle est linéaire, et la "
+  "cellules variables, puis les contraintes, une par une. On choisit la méthode du simplexe si le modèle est linéaire, et la "
   "méthode non linéaire sinon. Et on ajoute la contrainte entier pour des quantités entières.",
   image="john-prof-pouce"),
 ]
@@ -527,7 +527,7 @@ DE = [rng.randint(1, 6) for _ in range(600)]
 FREQ = [DE.count(k) for k in range(1, 7)]
 ND = NormalDist(500000, 80000)
 SIM = [ND.inv_cdf(rng.random()) for _ in range(1000)]
-BORNES = list(range(250000, 800000, 50000))                           # tranches de 50 000 € pour l'histogramme
+BORNES = list(range(250000, 850000, 50000))                           # tranches de 50 000 € pour l'histogramme
 HISTO = [sum(1 for x in SIM if b <= x < b + 50000) for b in BORNES[:-1]]
 HISTO_CAT = [f"{b // 1000}k" for b in BORNES[:-1]]
 
@@ -554,9 +554,9 @@ l6 = [
    ("CENTILE.INCLURE(plage;k) : la valeur sous laquelle tombe la part k", "mot:part"),
    ("F9 : nouveau tirage", "mot:tirage")],
   "Voici d'abord la définition. La fonction ALEA, sans argument, renvoie un nombre au hasard entre zéro et un, "
-  "chaque valeur ayant la même chance, c'est la loi uniforme. ALEA.ENTRE.BORNES renvoie un nombre entier au hasard "
-  "entre deux bornes. LOI.NORMALE.INVERSE.N reçoit une probabilité p, une moyenne et un écart type, et renvoie la "
-  "valeur x telle que la probabilité d'être sous x vaut p. CENTILE.INCLURE renvoie la valeur sous laquelle tombe une "
+  "chaque valeur ayant la même chance, c'est la loi uniforme. La fonction ALEA.ENTRE.BORNES renvoie un nombre entier au hasard "
+  "entre deux bornes. La fonction LOI.NORMALE.INVERSE.N reçoit une probabilité p, une moyenne et un écart type, et renvoie la "
+  "valeur x telle que la probabilité d'être sous x vaut p. La fonction CENTILE.INCLURE renvoie la valeur sous laquelle tombe une "
   "part donnée des données. Et chaque appui sur F9 fait un nouveau tirage.", image="john-prof-montre"),
  carton("l6-intuition", CLAIR, "Rejouer l'année mille fois", [
    ("On ne connaît pas les sinistres de l'an prochain", "mot:prochain"),
@@ -586,7 +586,7 @@ l6 = [
     "resultat": "ALEA() à la place de u : une année tirée au hasard"}],
   "Passons au deuxième exemple. Chez Actu-Basics Assurance, entreprise fictive, on modélise les sinistres d'une "
   "année par une loi normale, de moyenne cinq cent mille euros et d'écart type quatre-vingt mille. "
-  "LOI.NORMALE.INVERSE.N transforme une probabilité u en montant. Pour u égal à zéro virgule cinq, on obtient cinq "
+  "La fonction LOI.NORMALE.INVERSE.N transforme une probabilité u en montant. Pour u égal à zéro virgule cinq, on obtient cinq "
   "cent mille, la moitié des années font moins. Pour zéro virgule huit quatre un trois, on ajoute un écart type, "
   "cinq cent quatre-vingt mille. Pour zéro virgule neuf sept cinq, on ajoute un virgule quatre-vingt-seize écart "
   "type, six cent cinquante-six mille huit cents. Si on remplace u par ALEA, chaque recalcul tire une année au "
@@ -612,7 +612,7 @@ l6 = [
    {"a": "mot:collage", "faux": False, "formule": m(SIM[0], 0),
     "note": "Copier, puis Collage spécial, Valeurs", "valeurs": {"B2": m(SIM[0], 0), "B3": m(SIM[1], 0), "B4": m(SIM[2], 0)},
     "resultat": "Figer le tirage avant de comparer"}],
-  "Attention à une erreur fréquente. ALEA se recalcule à chaque modification du classeur. On note la réserve, on "
+  "Attention à une erreur fréquente. La fonction ALEA se recalcule à chaque modification du classeur. On note la réserve, on "
   "tape une valeur ailleurs, et tous les tirages changent. Les chiffres qu'on compare ne viennent plus du même "
   "tirage. Pour figer un tirage, on copie la colonne, puis on fait un collage spécial des valeurs.",
   "Des tirages qui changent sans prévenir", etiquette="ERREUR FRÉQUENTE", couleur="orange",
@@ -622,8 +622,8 @@ l6 = [
    ("LOI.NORMALE.INVERSE.N(ALEA();moyenne;écart_type) : un tirage normal", "mot:normal"),
    ("Mille tirages, puis MOYENNE et CENTILE.INCLURE", "mot:mille"),
    ("Figer le tirage avec un collage des valeurs", "mot:figer")],
-  "Ce qu'il faut retenir. ALEA tire un nombre uniforme entre zéro et un, et ALEA.ENTRE.BORNES un entier. "
-  "LOI.NORMALE.INVERSE.N appliquée à ALEA donne un tirage normal. On fait mille tirages, puis on calcule la moyenne "
+  "Ce qu'il faut retenir. La fonction ALEA tire un nombre uniforme entre zéro et un, et ALEA.ENTRE.BORNES un entier. "
+  "La loi normale inverse appliquée à ALEA donne un tirage normal. On fait mille tirages, puis on calcule la moyenne "
   "et le centile voulu. Et on pense à figer le tirage avec un collage des valeurs.", image="john-prof-pouce"),
 ]
 

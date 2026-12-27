@@ -28,10 +28,10 @@ sequences:
   - texte: 'F9 : nouveau tirage'
     a: mot:tirage
   voix: Voici d'abord la définition. La fonction ALEA, sans argument, renvoie un nombre au hasard entre zéro et un, chaque
-    valeur ayant la même chance, c'est la loi uniforme. ALEA.ENTRE.BORNES renvoie un nombre entier au hasard entre deux bornes.
-    LOI.NORMALE.INVERSE.N reçoit une probabilité p, une moyenne et un écart type, et renvoie la valeur x telle que la probabilité
-    d'être sous x vaut p. CENTILE.INCLURE renvoie la valeur sous laquelle tombe une part donnée des données. Et chaque appui
-    sur F9 fait un nouveau tirage.
+    valeur ayant la même chance, c'est la loi uniforme. La fonction ALEA.ENTRE.BORNES renvoie un nombre entier au hasard entre
+    deux bornes. La fonction LOI.NORMALE.INVERSE.N reçoit une probabilité p, une moyenne et un écart type, et renvoie la valeur
+    x telle que la probabilité d'être sous x vaut p. La fonction CENTILE.INCLURE renvoie la valeur sous laquelle tombe une
+    part donnée des données. Et chaque appui sur F9 fait un nouveau tirage.
   apres: 0.8
   bruitages: true
   zoom_continu: true
@@ -162,10 +162,10 @@ sequences:
     calcul: null
     resultat: 'ALEA() à la place de u : une année tirée au hasard'
   voix: Passons au deuxième exemple. Chez Actu-Basics Assurance, entreprise fictive, on modélise les sinistres d'une année
-    par une loi normale, de moyenne cinq cent mille euros et d'écart type quatre-vingt mille. LOI.NORMALE.INVERSE.N transforme
-    une probabilité u en montant. Pour u égal à zéro virgule cinq, on obtient cinq cent mille, la moitié des années font moins.
-    Pour zéro virgule huit quatre un trois, on ajoute un écart type, cinq cent quatre-vingt mille. Pour zéro virgule neuf
-    sept cinq, on ajoute un virgule quatre-vingt-seize écart type, six cent cinquante-six mille huit cents. Si on remplace
+    par une loi normale, de moyenne cinq cent mille euros et d'écart type quatre-vingt mille. La fonction LOI.NORMALE.INVERSE.N
+    transforme une probabilité u en montant. Pour u égal à zéro virgule cinq, on obtient cinq cent mille, la moitié des années
+    font moins. Pour zéro virgule huit quatre un trois, on ajoute un écart type, cinq cent quatre-vingt mille. Pour zéro virgule
+    neuf sept cinq, on ajoute un virgule quatre-vingt-seize écart type, six cent cinquante-six mille huit cents. Si on remplace
     u par ALEA, chaque recalcul tire une année au hasard selon ce modèle.
   apres: 1.5
   bruitages: true
@@ -194,6 +194,7 @@ sequences:
   - 600k
   - 650k
   - 700k
+  - 750k
   valeurs:
   - 7
   - 24
@@ -205,6 +206,7 @@ sequences:
   - 64
   - 18
   - 6
+  - 1
   unite: ''
   titre_graphique: Années simulées par tranche de sinistres (1 000 tirages)
   trace_a: mot:construit
@@ -311,9 +313,9 @@ sequences:
       A1001: '1000'
       B1001: 440 823
     resultat: Figer le tirage avant de comparer
-  voix: Attention à une erreur fréquente. ALEA se recalcule à chaque modification du classeur. On note la réserve, on tape
-    une valeur ailleurs, et tous les tirages changent. Les chiffres qu'on compare ne viennent plus du même tirage. Pour figer
-    un tirage, on copie la colonne, puis on fait un collage spécial des valeurs.
+  voix: Attention à une erreur fréquente. La fonction ALEA se recalcule à chaque modification du classeur. On note la réserve,
+    on tape une valeur ailleurs, et tous les tirages changent. Les chiffres qu'on compare ne viennent plus du même tirage.
+    Pour figer un tirage, on copie la colonne, puis on fait un collage spécial des valeurs.
   apres: 1.5
   bruitages: true
   zoom_continu: true
@@ -337,9 +339,9 @@ sequences:
     a: mot:mille
   - texte: Figer le tirage avec un collage des valeurs
     a: mot:figer
-  voix: Ce qu'il faut retenir. ALEA tire un nombre uniforme entre zéro et un, et ALEA.ENTRE.BORNES un entier. LOI.NORMALE.INVERSE.N
-    appliquée à ALEA donne un tirage normal. On fait mille tirages, puis on calcule la moyenne et le centile voulu. Et on
-    pense à figer le tirage avec un collage des valeurs.
+  voix: Ce qu'il faut retenir. La fonction ALEA tire un nombre uniforme entre zéro et un, et ALEA.ENTRE.BORNES un entier.
+    La loi normale inverse appliquée à ALEA donne un tirage normal. On fait mille tirages, puis on calcule la moyenne et le
+    centile voulu. Et on pense à figer le tirage avec un collage des valeurs.
   apres: 0.8
   bruitages: true
   zoom_continu: true

@@ -294,8 +294,8 @@ sequences:
     note: 'Cellule à modifier : B1, une valeur saisie'
     resultat: Modifier une entrée, jamais une formule
   voix: Attention à une erreur fréquente. On veut un résultat nul, et on choisit de modifier les frais, la cellule B3. Excel
-    affiche un message. La cellule doit contenir une valeur. B3 contient une formule, vingt pour cent des primes, et Excel
-    ne peut pas l'écraser. La cellule à modifier doit être une entrée saisie, ici les primes en B1.
+    affiche un message. La cellule doit contenir une valeur. La cellule B3 contient une formule, vingt pour cent des primes,
+    et Excel ne peut pas l'écraser. La cellule à modifier doit être une entrée saisie, ici les primes en B1.
   apres: 1.5
   bruitages: true
   zoom_continu: true

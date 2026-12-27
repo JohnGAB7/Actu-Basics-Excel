@@ -1,0 +1,151 @@
+# Excel Niveau 9 — cartes de chapitre (FR), placées avant chaque leçon (DEC-080 : pas de salutation).
+langue: fr
+nom_fichier: actu-basics-n9-chapitres-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes: {}
+sequences:
+- id: ch-01
+  type: chapitre
+  numero: 1
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPITRE 1 SUR 6
+  titre: VA, VC, VPM et TAUX
+  detail: La valeur temps de l'argent
+  voix: Commençons par le premier chapitre, les fonctions VA, VC, VPM et TAUX, pour calculer avec la valeur temps de l'argent.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+- id: ch-02
+  type: chapitre
+  numero: 2
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPITRE 2 SUR 6
+  titre: VAN, TRI et amortissement
+  detail: Juger un projet, rembourser un prêt
+  voix: Tu sais capitaliser et actualiser. Deuxième chapitre, la VAN, le TRI et le tableau d'amortissement d'un prêt.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: ch-03
+  type: chapitre
+  numero: 3
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPITRE 3 SUR 6
+  titre: La valeur cible
+  detail: Une formule à l'envers
+  voix: Tu sais juger un projet. Troisième chapitre, la valeur cible, pour trouver la donnée qui mène au résultat voulu.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+- id: ch-04
+  type: chapitre
+  numero: 4
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPITRE 4 SUR 6
+  titre: Tables de données et scénarios
+  detail: Toutes les hypothèses d'un coup d'œil
+  voix: Tu sais viser un résultat. Quatrième chapitre, les tables de données et les scénarios, pour comparer des hypothèses.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: ch-05
+  type: chapitre
+  numero: 5
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPITRE 5 SUR 6
+  titre: Le Solveur
+  detail: Optimiser sous contraintes
+  voix: Tu sais comparer des hypothèses. Cinquième chapitre, le Solveur, pour trouver la meilleure solution sous contraintes.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-determine
+- id: ch-06
+  type: chapitre
+  numero: 6
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPITRE 6 SUR 6
+  titre: ALEA et Monte-Carlo
+  detail: Simuler le hasard
+  voix: Il reste une étape. Sixième chapitre, ALEA et la méthode de Monte-Carlo, pour simuler mille années de sinistres.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
