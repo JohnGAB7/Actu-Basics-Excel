@@ -1,0 +1,151 @@
+# Excel Niveau 8 — cartes de chapitre (FR), placées avant chaque leçon (DEC-080 : pas de salutation).
+langue: fr
+nom_fichier: actu-basics-n8-chapitres-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes: {}
+sequences:
+- id: ch-01
+  type: chapitre
+  numero: 1
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPITRE 1 SUR 6
+  titre: SI.CONDITIONS et SI.MULTIPLE
+  detail: Choisir sans SI imbriqués
+  voix: Commençons par le premier chapitre, SI.CONDITIONS et SI.MULTIPLE, pour choisir parmi plusieurs cas sans SI imbriqués.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+- id: ch-02
+  type: chapitre
+  numero: 2
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPITRE 2 SUR 6
+  titre: SIERREUR et SI.NON.DISP
+  detail: Maîtriser les erreurs
+  voix: Tu sais choisir entre plusieurs cas. Deuxième chapitre, SIERREUR et SI.NON.DISP, pour remplacer les erreurs prévues.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: ch-03
+  type: chapitre
+  numero: 3
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPITRE 3 SUR 6
+  titre: LET
+  detail: Nommer les étapes d'un calcul
+  voix: Les erreurs sont maîtrisées. Troisième chapitre, la fonction LET, pour donner un nom aux étapes d'un calcul.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+- id: ch-04
+  type: chapitre
+  numero: 4
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPITRE 4 SUR 6
+  titre: Matrices dynamiques avancées
+  detail: SEQUENCE, CHOISIRCOLS, PRENDRE, ASSEMB.V
+  voix: Tes formules sont plus lisibles. Quatrième chapitre, les matrices dynamiques, qui renvoient des tableaux entiers.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: ch-05
+  type: chapitre
+  numero: 5
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPITRE 5 SUR 6
+  titre: SOMMEPROD
+  detail: Des totaux avec conditions
+  voix: Tu sais renvoyer des tableaux. Cinquième chapitre, SOMMEPROD, pour multiplier puis additionner, avec des conditions.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-determine
+- id: ch-06
+  type: chapitre
+  numero: 6
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPITRE 6 SUR 6
+  titre: LAMBDA
+  detail: Créer ta propre fonction
+  voix: Il reste une étape. Sixième chapitre, LAMBDA, pour créer ta propre fonction et l'utiliser dans tout le classeur.
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite

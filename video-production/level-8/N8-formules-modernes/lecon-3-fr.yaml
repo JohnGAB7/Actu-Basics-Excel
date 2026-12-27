@@ -1,0 +1,431 @@
+# Excel Niveau 8 — leçon 3 : LET (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; le tableur est dessiné par le moteur (schéma), pas une capture d'Excel.
+langue: fr
+nom_fichier: actu-basics-n8-lecon-3-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+  annuler: Annuler
+sequences:
+- id: l3-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: LET donne un nom aux étapes d'un calcul
+  points:
+  - texte: LET(nom1;valeur1;nom2;valeur2;…;calcul)
+    a: mot:paires
+  - texte: Chaque nom est calculé une seule fois
+    a: mot:fois
+  - texte: Un nom peut servir dans les valeurs suivantes
+    a: mot:suivantes
+  - texte: Le dernier argument est le calcul renvoyé
+    a: mot:dernier
+  voix: Voici d'abord la définition. La fonction LET reçoit des paires, un nom puis sa valeur, et enfin un calcul qui utilise
+    ces noms. Chaque valeur est calculée une seule fois, même si son nom revient plusieurs fois. Un nom peut servir dans les
+    valeurs suivantes. Et le dernier argument est toujours le calcul que la formule renvoie.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l3-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Des étiquettes sur les étapes
+  points:
+  - texte: 'Comme en mathématiques : posons p = base × coefficient'
+    a: mot:posons
+  - texte: La formule se lit comme un raisonnement
+    a: mot:raisonnement
+  voix: En clair, LET fait ce qu'on fait sur une copie de mathématiques. Posons p égal à la base fois le coefficient, puis
+    calculons avec p. La formule se lit alors comme un raisonnement, étape par étape.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+- id: l3-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Base
+      C1: Coef
+      D1: Prime
+      A2: P-501
+      B2: 1 000
+      C2: 1,3
+      A3: P-502
+      B3: 1 500
+      C3: 1,2
+      A4: P-503
+      B4: '800'
+      C4: 0,9
+      A5: P-504
+      B5: 1 200
+      C5: 1,4
+      A6: P-505
+      B6: 1 000
+      C6: '1'
+    actif: D2
+    zone_nom: D2
+    formule: =SI(B2*C2>1500;B2*C2*0,95;B2*C2)
+    note: B2*C2 écrit trois fois
+  - a: mot:trois
+    valeurs:
+      A1: Contrat
+      B1: Base
+      C1: Coef
+      D1: Prime
+      A2: P-501
+      B2: 1 000
+      C2: 1,3
+      A3: P-502
+      B3: 1 500
+      C3: 1,2
+      A4: P-503
+      B4: '800'
+      C4: 0,9
+      A5: P-504
+      B5: 1 200
+      C5: 1,4
+      A6: P-505
+      B6: 1 000
+      C6: '1'
+      D2: 1 300
+    note: '1 000 × 1,3 = 1 300, pas plus de 1 500 : 1 300'
+  - a: mot:nomme
+    formule: =LET(p;B2*C2;SI(p>1500;p*0,95;p))
+    hl: formule
+    taper: true
+    note: p = B2*C2, calculé une fois
+  - a: mot:recopie
+    hl: null
+    taper: false
+    selection: D2:D6
+    valeurs:
+      A1: Contrat
+      B1: Base
+      C1: Coef
+      D1: Prime
+      A2: P-501
+      B2: 1 000
+      C2: 1,3
+      A3: P-502
+      B3: 1 500
+      C3: 1,2
+      A4: P-503
+      B4: '800'
+      C4: 0,9
+      A5: P-504
+      B5: 1 200
+      C5: 1,4
+      A6: P-505
+      B6: 1 000
+      C6: '1'
+      D2: 1 300
+      D3: 1 710
+      D4: '720'
+      D5: 1 596
+      D6: 1 000
+    note: 'P-502 : 1 500 × 1,2 = 1 800 > 1 500, donc 1 800 × 0,95 = 1 710'
+  - a: mot:même
+    selection: null
+    resultat: Même résultat, p écrit une seule fois
+  voix: Voici un premier exemple. La prime vaut la base fois le coefficient, avec une remise de cinq pour cent quand elle
+    dépasse mille cinq cents euros. Sans LET, on écrit =SI(B2*C2>1500;B2*C2*0,95;B2*C2). Le produit B2 fois C2 apparaît trois
+    fois. Pour P-501, mille fois un virgule trois donne mille trois cents, sans remise. On nomme ce produit p, et on écrit
+    =LET(p;B2*C2;SI(p>1500;p*0,95;p)). On recopie la formule. Pour P-502, mille cinq cents fois un virgule deux donne mille
+    huit cents, qui dépasse le seuil, et la remise donne mille sept cent dix. Le résultat est le même, mais p n'est écrit
+    qu'une fois.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Nommer un calcul répété
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:même
+- id: l3-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Base
+      C1: Coef
+      D1: Prime
+      A2: P-501
+      B2: 1 000
+      C2: 1,3
+      A3: P-502
+      B3: 1 500
+      C3: 1,2
+      A4: P-503
+      B4: '800'
+      C4: 0,9
+      A5: P-504
+      B5: 1 200
+      C5: 1,4
+      A6: P-505
+      B6: 1 000
+      C6: '1'
+      D2: 1 300
+      D3: 1 710
+      D4: '720'
+      D5: 1 596
+      D6: 1 000
+    actif: D2
+    zone_nom: D2
+    formule: =LET(p;B2*C2;SI(p>1500;p*0,95;p))
+  - a: mot:plusieurs
+    formule: =LET(base;B2;coef;C2;p;base*coef;SI(p>1500;p*0,95;p))
+    hl: formule
+    taper: true
+  - a: mot:base#3
+    hl: null
+    taper: false
+    note: base = B2 · coef = C2 · p = base*coef
+  - a: mot:lit
+    selection: D2:D6
+    resultat: Chaque étape a un nom qui se lit
+  voix: Passons au deuxième exemple. On peut poser plusieurs noms dans le même LET. En D2, on écrit maintenant =LET(base;B2;coef;C2;p;base*coef;SI(p>1500;p*0,95;p)).
+    La base est en B2, le coefficient en C2, et p se calcule avec les deux noms précédents, base fois coef. Les primes ne
+    changent pas, mais la formule se lit comme une phrase, sans chercher ce que contient chaque cellule.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Plusieurs noms dans un LET
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:lit
+- id: l3-exemple-3
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Base
+      C1: Coef
+      D1: Prime
+      A2: P-501
+      B2: 1 000
+      C2: 1,3
+      A3: P-502
+      B3: 1 500
+      C3: 1,2
+      A4: P-503
+      B4: '800'
+      C4: 0,9
+      A5: P-504
+      B5: 1 200
+      C5: 1,4
+      A6: P-505
+      B6: 1 000
+      C6: '1'
+      D2: 1 300
+      D3: 1 710
+      D4: '720'
+      D5: 1 596
+      D6: 1 000
+    actif: D3
+    zone_nom: D3
+    formule: =LET(p;B3*C3;SI(p>1500;p*0,95;p))
+    selection: D3
+  - a: mot:remplace
+    formule: =LET(p;B3*C3;p)
+    valeurs:
+      A1: Contrat
+      B1: Base
+      C1: Coef
+      D1: Prime
+      A2: P-501
+      B2: 1 000
+      C2: 1,3
+      A3: P-502
+      B3: 1 500
+      C3: 1,2
+      A4: P-503
+      B4: '800'
+      C4: 0,9
+      A5: P-504
+      B5: 1 200
+      C5: 1,4
+      A6: P-505
+      B6: 1 000
+      C6: '1'
+      D2: 1 300
+      D3: 1 800
+      D4: '720'
+      D5: 1 596
+      D6: 1 000
+    note: 'Le calcul final remplacé par p : on voit l''étape'
+  - a: mot:dépasse
+    note: '1 800 > 1 500 : la remise s''applique bien'
+  - a: mot:remet
+    formule: =LET(p;B3*C3;SI(p>1500;p*0,95;p))
+    valeurs:
+      A1: Contrat
+      B1: Base
+      C1: Coef
+      D1: Prime
+      A2: P-501
+      B2: 1 000
+      C2: 1,3
+      A3: P-502
+      B3: 1 500
+      C3: 1,2
+      A4: P-503
+      B4: '800'
+      C4: 0,9
+      A5: P-504
+      B5: 1 200
+      C5: 1,4
+      A6: P-505
+      B6: 1 000
+      C6: '1'
+      D2: 1 300
+      D3: 1 710
+      D4: '720'
+      D5: 1 596
+      D6: 1 000
+    note: null
+    resultat: Vérifier une étape, puis remettre le calcul
+  voix: Voici le troisième exemple, une astuce pour vérifier une formule. Sur la ligne de P-502, on remplace le calcul final
+    par le nom p. La cellule affiche mille huit cents, la valeur de cette étape. On voit qu'elle dépasse bien mille cinq cents,
+    donc la remise doit s'appliquer. Puis on remet le calcul final, et la cellule revient à mille sept cent dix.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Vérifier une étape
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:remet
+- id: l3-erreur
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Base
+      C1: Coef
+      D1: Prime
+      A2: P-501
+      B2: 1 000
+      C2: 1,3
+      A3: P-502
+      B3: 1 500
+      C3: 1,2
+      A4: P-503
+      B4: '800'
+      C4: 0,9
+      A5: P-504
+      B5: 1 200
+      C5: 1,4
+      A6: P-505
+      B6: 1 000
+      C6: '1'
+    actif: D2
+    zone_nom: D2
+    formule: =LET(p;B2*C2)
+  - a: mot:valide
+    alerte:
+      titre: Microsoft Excel
+      texte: Vous avez tapé trop peu d'arguments pour cette fonction.
+  - a: mot:manque
+    alerte: null
+    note: Il manque le calcul final
+  - a: mot:ajoute
+    formule: =LET(p;B2*C2;SI(p>1500;p*0,95;p))
+    valeurs:
+      A1: Contrat
+      B1: Base
+      C1: Coef
+      D1: Prime
+      A2: P-501
+      B2: 1 000
+      C2: 1,3
+      A3: P-502
+      B3: 1 500
+      C3: 1,2
+      A4: P-503
+      B4: '800'
+      C4: 0,9
+      A5: P-504
+      B5: 1 200
+      C5: 1,4
+      A6: P-505
+      B6: 1 000
+      C6: '1'
+      D2: 1 300
+    note: null
+    resultat: Toujours un calcul après les paires
+  voix: Attention à une erreur fréquente. On a écrit LET avec le nom p et sa valeur, puis on a fermé la parenthèse. On valide,
+    et Excel refuse la formule, avec le message trop peu d'arguments. Il manque le calcul final, le dernier argument. On ajoute
+    le calcul après les paires, et la formule renvoie mille trois cents.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Oublier le calcul final
+    couleur: orange
+  perso:
+    image: john-prof-determine
+- id: l3-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: LET
+  points:
+  - texte: 'LET(nom;valeur;…;calcul) : des paires, puis le calcul'
+    a: mot:paires
+  - texte: Un nom calculé une fois, réutilisé partout
+    a: mot:réutilisé
+  - texte: Remplacer le calcul final par un nom pour vérifier une étape
+    a: mot:vérifier
+  - texte: Ne jamais oublier le dernier argument
+    a: mot:n'oublie
+  voix: Ce qu'il faut retenir. LET reçoit des paires, un nom et sa valeur, puis le calcul final. Chaque nom est calculé une
+    fois et réutilisé partout. Pour vérifier une étape, on remplace un moment le calcul final par un nom. Et on n'oublie jamais
+    le dernier argument.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce

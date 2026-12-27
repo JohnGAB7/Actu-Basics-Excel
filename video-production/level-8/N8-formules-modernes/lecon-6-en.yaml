@@ -1,0 +1,353 @@
+# Excel Niveau 8 — leçon 6 : LAMBDA et fonctions nommées (EN). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; le tableur est dessiné par le moteur (schéma), pas une capture d'Excel.
+# Traduction : traduction/appliquer.py
+langue: en
+nom_fichier: actu-basics-n8-lesson-6-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+  annuler: Cancel
+sequences:
+- id: l6-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: LAMBDA creates your own function
+  points:
+  - texte: LAMBDA(parameter1,parameter2,…,calculation)
+    a: mot:parameter
+  - texte: 'To test it: =LAMBDA(p,p*1.09)(1000)'
+    a: mot:test
+  - texte: 'Formulas > Name Manager > New: give it a name'
+    a: mot:manager
+  - texte: 'Then: =ADDTAX(B2), like an Excel function'
+    a: mot:after
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+  voix: Here is the definition first. The LAMBDA function creates a custom function. It takes parameter names, then a calculation
+    that uses them. To test it, you write the values of the parameters in brackets, at the very end. Then you give it a name
+    in the Formulas tab, with the Name Manager. After that, you use it across the whole workbook, like an Excel function.
+- id: l6-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: A recipe in your name
+  points:
+  - texte: 'The parameters: the ingredients'
+    a: mot:ingredients
+  - texte: 'The calculation: the recipe, written only once'
+    a: mot:recipe
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+  voix: In plain words, a LAMBDA function is a recipe in your name. The parameters are the ingredients, the calculation is
+    the recipe. You write it only once, and everyone can cook it with their own ingredients.
+- id: l6-exemple-1
+  type: schema
+  colonnes: 2
+  lignes: 4
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Premium
+      B1: With tax
+      A2: 1,000
+    actif: B2
+    zone_nom: B2
+    formule: ''
+  - a: mot:write
+    formule: =LAMBDA(p,p*1.09)(1000)
+    hl: formule
+    taper: true
+  - a: mot:p#3
+    hl: null
+    taper: false
+    note: p receives 1,000
+  - a: mot:thousand#3
+    valeurs:
+      A1: Premium
+      B1: With tax
+      A2: 1,000
+      B2: 1,090
+    note: 1,000 × 1.09 = 1,090
+    resultat: 'The function works: you can name it'
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: Test a LAMBDA function
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:thousand#3
+  voix: Here is a first example. At Actu-Basics Insurance, a fictional tax of nine percent is added to the premium. You write
+    the function and test it straight away, with =LAMBDA(p,p*1.09)(1000). The parameter p receives the value one thousand,
+    written in the last brackets. The calculation gives one thousand times one point zero nine, that is one thousand and ninety.
+- id: l6-exemple-2
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Base
+      C1: With tax
+      A2: P-501
+      B2: 1,000
+      A3: P-502
+      B3: 1,500
+      A4: P-503
+      B4: '800'
+      A5: P-504
+      B5: 1,200
+      A6: P-505
+      B6: 1,000
+    actif: C2
+    zone_nom: C2
+    formule: ''
+    boite:
+      titre: New Name
+      champs:
+      - - Name
+        - ADDTAX
+      - - Scope
+        - Workbook
+      - - Refers to
+        - =LAMBDA(p,p*1.09)
+  - a: mot:ok
+    boite: null
+    note: The ADDTAX function exists in the whole workbook
+  - a: mot:write#2
+    formule: =ADDTAX(B2)
+    hl: formule
+    taper: true
+  - a: mot:copy
+    hl: null
+    taper: false
+    selection: C2:C6
+    valeurs:
+      A1: Policy
+      B1: Base
+      C1: With tax
+      A2: P-501
+      B2: 1,000
+      A3: P-502
+      B3: 1,500
+      A4: P-503
+      B4: '800'
+      A5: P-504
+      B5: 1,200
+      A6: P-505
+      B6: 1,000
+      C2: 1,090
+      C3: 1,635
+      C4: '872'
+      C5: 1,308
+      C6: 1,090
+    note: 1,500 × 1.09 = 1,635
+  - a: mot:changes
+    resultat: A rule written once, used everywhere
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: Name the ADDTAX function
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:changes
+  voix: Let's move on to the second example. In the Formulas tab, you open the Name Manager, then New. You type the name ADDTAX,
+    and in Refers to, you write the LAMBDA function, without the test values. Then you click OK. In C2, you write =ADDTAX(B2),
+    and you copy the formula. For P-502, one thousand five hundred times one point zero nine gives one thousand six hundred
+    and thirty-five. If the tax changes, you edit the name only once.
+- id: l6-exemple-3
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Age
+      C1: Base
+      D1: Rate
+      A2: P-501
+      B2: '22'
+      C2: 1,000
+      A3: P-502
+      B3: '41'
+      C3: 1,500
+      A4: P-503
+      B4: '67'
+      C4: '800'
+      A5: P-504
+      B5: '25'
+      C5: 1,200
+      A6: P-505
+      B6: '59'
+      C6: 1,000
+    actif: D2
+    zone_nom: D2
+    formule: =LAMBDA(age,base,base*IFS(age<25,1.3,age<60,1,TRUE,1.2))
+    note: 'Name PRICING, two parameters: age and base'
+  - a: mot:write
+    formule: =PRICING(B2,C2)
+    hl: formule
+    taper: true
+    note: null
+  - a: mot:young
+    hl: null
+    taper: false
+    valeurs:
+      A1: Policy
+      B1: Age
+      C1: Base
+      D1: Rate
+      A2: P-501
+      B2: '22'
+      C2: 1,000
+      A3: P-502
+      B3: '41'
+      C3: 1,500
+      A4: P-503
+      B4: '67'
+      C4: '800'
+      A5: P-504
+      B5: '25'
+      C5: 1,200
+      A6: P-505
+      B6: '59'
+      C6: 1,000
+      D2: 1,300
+    note: '22 years old: 1,000 × 1.3 = 1,300'
+  - a: mot:copy
+    selection: D2:D6
+    valeurs:
+      A1: Policy
+      B1: Age
+      C1: Base
+      D1: Rate
+      A2: P-501
+      B2: '22'
+      C2: 1,000
+      A3: P-502
+      B3: '41'
+      C3: 1,500
+      A4: P-503
+      B4: '67'
+      C4: '800'
+      A5: P-504
+      B5: '25'
+      C5: 1,200
+      A6: P-505
+      B6: '59'
+      C6: 1,000
+      D2: 1,300
+      D3: 1,500
+      D4: '960'
+      D5: 1,200
+      D6: 1,000
+    note: '67 years old: 800 × 1.2 = 960'
+    resultat: A function with two parameters
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: A function with two parameters
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:copy
+  voix: Here is the third example, with two parameters. You name PRICING the function =LAMBDA(age,base,base*IFS(age<25,1.3,age<60,1,TRUE,1.2)).
+    It multiplies the base by an age factor. In D2, you write =PRICING(B2,C2). P-501 is twenty-two, a young driver, and the
+    base of one thousand euros becomes one thousand three hundred. You copy the formula. P-503, at sixty-seven, goes from
+    eight hundred to nine hundred and sixty.
+- id: l6-erreur
+  type: schema
+  colonnes: 2
+  lignes: 4
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Premium
+      B1: With tax
+      A2: 1,000
+    actif: B2
+    zone_nom: B2
+    formule: =LAMBDA(p,p*1.09)
+  - a: mot:calc
+    valeurs:
+      A1: Premium
+      B1: With tax
+      A2: 1,000
+      B2: '#CALC!'
+    faux: true
+    note: A function with no value for p
+  - a: mot:call
+    faux: false
+    formule: =LAMBDA(p,p*1.09)(A2)
+    valeurs:
+      A1: Premium
+      B1: With tax
+      A2: 1,000
+      B2: 1,090
+    note: Give it a value, or name it
+    resultat: A LAMBDA is called or named
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: A LAMBDA without a value
+    couleur: orange
+  perso:
+    image: john-prof-determine
+  voix: 'Watch out for a common mistake. You write the LAMBDA function in a cell, with no value for the parameter. Excel shows
+    the error #CALC!, because it doesn''t know what value to give to p. A LAMBDA on its own calculates nothing. You call it
+    with a value in brackets, here A2, or you name it in the Name Manager.'
+- id: l6-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: LAMBDA and named functions
+  points:
+  - texte: 'LAMBDA(parameters,calculation): your own function'
+    a: mot:own
+  - texte: Test it with values in brackets
+    a: mot:test
+  - texte: Name it in the Name Manager
+    a: mot:name
+  - texte: 'Alone in a cell: #CALC!'
+    a: mot:its
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+  voix: 'Here are the key points. LAMBDA creates your own function, with parameters then a calculation. You test it with values
+    in brackets, then you name it in the Name Manager. On its own in a cell, without a value, it returns #CALC!'

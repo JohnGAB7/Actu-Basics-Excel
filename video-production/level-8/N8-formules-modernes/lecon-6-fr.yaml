@@ -1,0 +1,354 @@
+# Excel Niveau 8 — leçon 6 : LAMBDA et fonctions nommées (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; le tableur est dessiné par le moteur (schéma), pas une capture d'Excel.
+langue: fr
+nom_fichier: actu-basics-n8-lecon-6-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+  annuler: Annuler
+sequences:
+- id: l6-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: LAMBDA crée ta propre fonction
+  points:
+  - texte: LAMBDA(paramètre1;paramètre2;…;calcul)
+    a: mot:paramètres
+  - texte: 'Pour tester : =LAMBDA(p;p*1,09)(1000)'
+    a: mot:tester
+  - texte: 'Formules > Gestionnaire de noms > Nouveau : on lui donne un nom'
+    a: mot:gestionnaire
+  - texte: 'Ensuite : =TAXER(B2), comme une fonction d''Excel'
+    a: mot:ensuite
+  voix: Voici d'abord la définition. La fonction LAMBDA crée une fonction personnalisée. Elle reçoit des noms de paramètres,
+    puis un calcul qui les utilise. Pour la tester, on écrit les valeurs des paramètres entre parenthèses, juste après. Puis
+    on lui donne un nom dans l'onglet Formules, avec le Gestionnaire de noms. Ensuite, on l'utilise dans tout le classeur,
+    comme une fonction d'Excel.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l6-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Une recette à ton nom
+  points:
+  - texte: 'Les paramètres : les ingrédients'
+    a: mot:ingrédients
+  - texte: 'Le calcul : la recette, écrite une seule fois'
+    a: mot:recette
+  voix: En clair, une fonction LAMBDA est une recette à ton nom. Les paramètres sont les ingrédients, le calcul est la recette.
+    On l'écrit une seule fois, et chacun peut la cuisiner avec ses propres ingrédients.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+- id: l6-exemple-1
+  type: schema
+  colonnes: 2
+  lignes: 4
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Prime
+      B1: Avec taxe
+      A2: 1 000
+    actif: B2
+    zone_nom: B2
+    formule: ''
+  - a: mot:écrit
+    formule: =LAMBDA(p;p*1,09)(1000)
+    hl: formule
+    taper: true
+  - a: mot:p#3
+    hl: null
+    taper: false
+    note: p reçoit 1 000
+  - a: mot:mille#3
+    valeurs:
+      A1: Prime
+      B1: Avec taxe
+      A2: 1 000
+      B2: 1 090
+    note: 1 000 × 1,09 = 1 090
+    resultat: 'La fonction marche : on peut la nommer'
+  voix: Voici un premier exemple. Chez Actu-Basics Assurance, une taxe fictive de neuf pour cent s'ajoute à la prime. On écrit
+    la fonction et on la teste tout de suite, avec =LAMBDA(p;p*1,09)(1000). Le paramètre p reçoit la valeur mille, écrite
+    entre les dernières parenthèses. Le calcul donne mille fois un virgule zéro neuf, soit mille quatre-vingt-dix.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Tester une fonction LAMBDA
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:mille#3
+- id: l6-exemple-2
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Base
+      C1: Avec taxe
+      A2: P-501
+      B2: 1 000
+      A3: P-502
+      B3: 1 500
+      A4: P-503
+      B4: '800'
+      A5: P-504
+      B5: 1 200
+      A6: P-505
+      B6: 1 000
+    actif: C2
+    zone_nom: C2
+    formule: ''
+    boite:
+      titre: Nouveau nom
+      champs:
+      - - Nom
+        - TAXER
+      - - Zone
+        - Classeur
+      - - Fait référence à
+        - =LAMBDA(p;p*1,09)
+  - a: mot:ok
+    boite: null
+    note: La fonction TAXER existe dans tout le classeur
+  - a: mot:écrit#2
+    formule: =TAXER(B2)
+    hl: formule
+    taper: true
+  - a: mot:recopie
+    hl: null
+    taper: false
+    selection: C2:C6
+    valeurs:
+      A1: Contrat
+      B1: Base
+      C1: Avec taxe
+      A2: P-501
+      B2: 1 000
+      A3: P-502
+      B3: 1 500
+      A4: P-503
+      B4: '800'
+      A5: P-504
+      B5: 1 200
+      A6: P-505
+      B6: 1 000
+      C2: 1 090
+      C3: 1 635
+      C4: '872'
+      C5: 1 308
+      C6: 1 090
+    note: 1 500 × 1,09 = 1 635
+  - a: mot:change
+    resultat: Une règle écrite une fois, utilisée partout
+  voix: Passons au deuxième exemple. Dans l'onglet Formules, on ouvre le Gestionnaire de noms, puis Nouveau. On donne le nom
+    TAXER, et dans Fait référence à, on écrit la fonction LAMBDA, sans les valeurs de test. On clique sur OK. En C2, on écrit
+    =TAXER(B2), et on recopie la formule. Pour P-502, mille cinq cents fois un virgule zéro neuf donne mille six cent trente-cinq.
+    Si la taxe change, on modifie le nom une seule fois.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Nommer la fonction TAXER
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:change
+- id: l6-exemple-3
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Âge
+      C1: Base
+      D1: Tarif
+      A2: P-501
+      B2: '22'
+      C2: 1 000
+      A3: P-502
+      B3: '41'
+      C3: 1 500
+      A4: P-503
+      B4: '67'
+      C4: '800'
+      A5: P-504
+      B5: '25'
+      C5: 1 200
+      A6: P-505
+      B6: '59'
+      C6: 1 000
+    actif: D2
+    zone_nom: D2
+    formule: =LAMBDA(age;base;base*SI.CONDITIONS(age<25;1,3;age<60;1;VRAI;1,2))
+    note: 'Nom TARIF, deux paramètres : age et base'
+  - a: mot:écrit
+    formule: =TARIF(B2;C2)
+    hl: formule
+    taper: true
+    note: null
+  - a: mot:jeune
+    hl: null
+    taper: false
+    valeurs:
+      A1: Contrat
+      B1: Âge
+      C1: Base
+      D1: Tarif
+      A2: P-501
+      B2: '22'
+      C2: 1 000
+      A3: P-502
+      B3: '41'
+      C3: 1 500
+      A4: P-503
+      B4: '67'
+      C4: '800'
+      A5: P-504
+      B5: '25'
+      C5: 1 200
+      A6: P-505
+      B6: '59'
+      C6: 1 000
+      D2: 1 300
+    note: '22 ans : 1 000 × 1,3 = 1 300'
+  - a: mot:recopie
+    selection: D2:D6
+    valeurs:
+      A1: Contrat
+      B1: Âge
+      C1: Base
+      D1: Tarif
+      A2: P-501
+      B2: '22'
+      C2: 1 000
+      A3: P-502
+      B3: '41'
+      C3: 1 500
+      A4: P-503
+      B4: '67'
+      C4: '800'
+      A5: P-504
+      B5: '25'
+      C5: 1 200
+      A6: P-505
+      B6: '59'
+      C6: 1 000
+      D2: 1 300
+      D3: 1 500
+      D4: '960'
+      D5: 1 200
+      D6: 1 000
+    note: '67 ans : 800 × 1,2 = 960'
+    resultat: Une fonction à deux paramètres
+  voix: Voici le troisième exemple, avec deux paramètres. On nomme TARIF la fonction =LAMBDA(age;base;base*SI.CONDITIONS(age<25;1,3;age<60;1;VRAI;1,2)).
+    Elle multiplie la base par un coefficient d'âge. En D2, on écrit =TARIF(B2;C2). P-501 a vingt-deux ans, il est jeune,
+    et sa base de mille euros devient mille trois cents. On recopie la formule. P-503, à soixante-sept ans, passe de huit
+    cents à neuf cent soixante.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Une fonction à deux paramètres
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:recopie
+- id: l6-erreur
+  type: schema
+  colonnes: 2
+  lignes: 4
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Prime
+      B1: Avec taxe
+      A2: 1 000
+    actif: B2
+    zone_nom: B2
+    formule: =LAMBDA(p;p*1,09)
+  - a: mot:calc
+    valeurs:
+      A1: Prime
+      B1: Avec taxe
+      A2: 1 000
+      B2: '#CALC!'
+    faux: true
+    note: Une fonction sans valeur pour p
+  - a: mot:l'appelle
+    faux: false
+    formule: =LAMBDA(p;p*1,09)(A2)
+    valeurs:
+      A1: Prime
+      B1: Avec taxe
+      A2: 1 000
+      B2: 1 090
+    note: On lui donne une valeur, ou on la nomme
+    resultat: Une LAMBDA s'appelle ou se nomme
+  voix: 'Attention à une erreur fréquente. On écrit la fonction LAMBDA dans une cellule, sans valeur pour le paramètre. Excel
+    affiche l''erreur #CALC!, car il ne sait pas quelle valeur donner à p. Une LAMBDA seule ne calcule rien. On l''appelle
+    avec une valeur entre parenthèses, ici A2, ou on la nomme dans le Gestionnaire de noms.'
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Une LAMBDA sans valeur
+    couleur: orange
+  perso:
+    image: john-prof-determine
+- id: l6-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: LAMBDA et fonctions nommées
+  points:
+  - texte: 'LAMBDA(paramètres;calcul) : ta propre fonction'
+    a: mot:propre
+  - texte: La tester avec des valeurs entre parenthèses
+    a: mot:teste
+  - texte: La nommer dans le Gestionnaire de noms
+    a: mot:nommer
+  - texte: 'Seule dans une cellule : #CALC!'
+    a: mot:seule
+  voix: 'Ce qu''il faut retenir. LAMBDA crée ta propre fonction, avec des paramètres puis un calcul. On la teste avec des
+    valeurs entre parenthèses, puis on va la nommer dans le Gestionnaire de noms. Seule dans une cellule, sans valeur, elle
+    renvoie #CALC!.'
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce

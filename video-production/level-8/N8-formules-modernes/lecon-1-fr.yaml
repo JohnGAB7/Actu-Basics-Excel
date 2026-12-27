@@ -1,0 +1,394 @@
+# Excel Niveau 8 — leçon 1 : SI.CONDITIONS et SI.MULTIPLE (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; le tableur est dessiné par le moteur (schéma), pas une capture d'Excel.
+langue: fr
+nom_fichier: actu-basics-n8-lecon-1-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+  annuler: Annuler
+sequences:
+- id: l1-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Choisir parmi plusieurs cas, sans SI imbriqués
+  points:
+  - texte: 'SI.CONDITIONS(test1;valeur1;test2;valeur2;…) : le premier test vrai l''emporte'
+    a: mot:premier
+  - texte: 'VRAI comme dernier test : la valeur par défaut'
+    a: mot:défaut
+  - texte: 'SI.MULTIPLE(expression;valeur1;résultat1;…;défaut) : compare à une liste'
+    a: mot:compare
+  - texte: Un seul jeu de parenthèses, lu de gauche à droite
+    a: mot:parenthèses
+  voix: Voici d'abord la définition. La fonction SI.CONDITIONS reçoit des paires, un test puis la valeur à renvoyer si ce
+    test est vrai. Excel teste les paires dans l'ordre, et le premier test vrai l'emporte. On termine souvent par le test
+    VRAI, qui est toujours vrai, pour donner une valeur par défaut. La fonction SI.MULTIPLE, elle, prend une expression et
+    la compare à une liste de valeurs, chacune avec son résultat, puis un résultat par défaut. Dans les deux cas, il n'y a
+    qu'un seul jeu de parenthèses, au lieu de plusieurs SI imbriqués.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l1-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Un aiguillage, de haut en bas
+  points:
+  - texte: 'SI.CONDITIONS : on descend la liste jusqu''au premier oui'
+    a: mot:descend
+  - texte: 'SI.MULTIPLE : on cherche l''étiquette qui correspond'
+    a: mot:l'étiquette
+  voix: En clair, SI.CONDITIONS est un aiguillage. On descend la liste des questions, et on s'arrête au premier oui. SI.MULTIPLE
+    ressemble plutôt à un vestiaire. On cherche l'étiquette qui correspond, et on prend ce qui est rangé derrière.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+- id: l1-exemple-1
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Âge
+      C1: Tranche
+      A2: P-501
+      B2: 22
+      A3: P-502
+      B3: 41
+      A4: P-503
+      B4: 67
+      A5: P-504
+      B5: 25
+      A6: P-505
+      B6: 59
+    actif: C2
+    zone_nom: C2
+    formule: ''
+  - a: mot:écrit
+    formule: =SI.CONDITIONS(B2<25;"Jeune";B2<60;"Adulte";VRAI;"Senior")
+    hl: formule
+    taper: true
+  - a: mot:vingt-deux
+    hl: null
+    taper: false
+    note: '22 < 25 : vrai, donc Jeune'
+    valeurs:
+      A1: Contrat
+      B1: Âge
+      C1: Tranche
+      A2: P-501
+      B2: 22
+      A3: P-502
+      B3: 41
+      A4: P-503
+      B4: 67
+      A5: P-504
+      B5: 25
+      A6: P-505
+      B6: 59
+      C2: Jeune
+  - a: mot:recopie
+    selection: C2:C6
+    valeurs:
+      A1: Contrat
+      B1: Âge
+      C1: Tranche
+      A2: P-501
+      B2: 22
+      A3: P-502
+      B3: 41
+      A4: P-503
+      B4: 67
+      A5: P-504
+      B5: 25
+      A6: P-505
+      B6: 59
+      C2: Jeune
+      C3: Adulte
+      C4: Senior
+      C5: Adulte
+      C6: Adulte
+    note: '41 : Adulte · 67 : Senior · 59 : Adulte'
+  - a: mot:vingt-cinq#3
+    selection: C5
+    actif: C5
+    zone_nom: C5
+    note: '25 < 25 : faux · 25 < 60 : vrai, donc Adulte'
+    resultat: À 25 ans pile, l'assuré est Adulte
+  voix: Voici un premier exemple. Chez Actu-Basics Assurance, entreprise fictive, l'âge de l'assuré donne une tranche. Moins
+    de vingt-cinq ans, c'est Jeune, moins de soixante ans, c'est Adulte, et sinon c'est Senior. En C2, on écrit =SI.CONDITIONS(B2<25;"Jeune";B2<60;"Adulte";VRAI;"Senior").
+    Pour P-501, vingt-deux est plus petit que vingt-cinq, le premier test est vrai, et Excel renvoie Jeune. On recopie la
+    formule jusqu'en C6. Regardons P-504, qui a vingt-cinq ans pile. Le test vingt-cinq plus petit que vingt-cinq est faux.
+    Le test suivant est vrai, donc P-504 est Adulte.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: La tranche d'âge avec SI.CONDITIONS
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:vingt-cinq#3
+- id: l1-exemple-2
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Coefficient
+      A2: P-501
+      B2: Nord
+      A3: P-502
+      B3: Sud
+      A4: P-503
+      B4: Est
+      A5: P-504
+      B5: Nord
+      A6: P-505
+      B6: Sud
+    actif: C2
+    zone_nom: C2
+    formule: ''
+  - a: mot:écrit
+    formule: =SI.MULTIPLE(B2;"Nord";1,1;"Sud";0,9;1)
+    hl: formule
+    taper: true
+  - a: mot:nord#3
+    hl: null
+    taper: false
+    note: 'B2 vaut Nord : résultat 1,1'
+    valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Coefficient
+      A2: P-501
+      B2: Nord
+      A3: P-502
+      B3: Sud
+      A4: P-503
+      B4: Est
+      A5: P-504
+      B5: Nord
+      A6: P-505
+      B6: Sud
+      C2: 1,1
+  - a: mot:recopie
+    selection: C2:C6
+    valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Coefficient
+      A2: P-501
+      B2: Nord
+      A3: P-502
+      B3: Sud
+      A4: P-503
+      B4: Est
+      A5: P-504
+      B5: Nord
+      A6: P-505
+      B6: Sud
+      C2: 1,1
+      C3: 0,9
+      C4: '1'
+      C5: 1,1
+      C6: 0,9
+    note: 'Sud : 0,9 · Est : aucune valeur de la liste, donc 1'
+  - a: mot:défaut
+    selection: C4
+    actif: C4
+    zone_nom: C4
+    resultat: Est prend le coefficient par défaut
+  voix: Passons au deuxième exemple. Chaque région a un coefficient, un virgule un pour le Nord, zéro virgule neuf pour le
+    Sud, et un partout ailleurs. En C2, on écrit =SI.MULTIPLE(B2;"Nord";1,1;"Sud";0,9;1). Excel compare B2 à la liste. B2
+    vaut Nord, donc le résultat est un virgule un. On recopie la formule. Le Sud reçoit zéro virgule neuf. Pour l'Est, aucune
+    valeur de la liste ne correspond, et Excel prend le dernier argument, la valeur par défaut, un.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Le coefficient régional avec SI.MULTIPLE
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:défaut
+- id: l1-exemple-3
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Âge
+      C1: Tranche
+      A2: P-501
+      B2: 22
+      A3: P-502
+      B3: 41
+      A4: P-503
+      B4: 67
+      A5: P-504
+      B5: 25
+      A6: P-505
+      B6: 59
+      C2: Jeune
+      C3: Adulte
+      C4: Senior
+      C5: Adulte
+      C6: Adulte
+    actif: C2
+    zone_nom: C2
+    formule: =SI(B2<25;"Jeune";SI(B2<60;"Adulte";"Senior"))
+    note: Deux SI imbriqués, deux parenthèses à fermer
+  - a: mot:remplace
+    formule: =SI.CONDITIONS(B2<25;"Jeune";B2<60;"Adulte";VRAI;"Senior")
+    hl: formule
+    taper: true
+    note: Une seule fonction, des paires lisibles
+  - a: mot:mêmes
+    hl: null
+    taper: false
+    selection: C2:C6
+    note: null
+    resultat: Même résultat, formule plus lisible
+  voix: Voici le troisième exemple. Avant, on écrivait la tranche avec deux SI imbriqués. Le second SI se cache dans le troisième
+    argument du premier, et il faut fermer deux parenthèses à la fin. Avec plus de cas, la formule devient illisible. On remplace
+    donc les SI imbriqués par SI.CONDITIONS. Les cinq tranches restent les mêmes, et chaque cas se lit comme une paire, un
+    test puis sa valeur.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Remplacer des SI imbriqués
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:mêmes
+- id: l1-erreur
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Âge
+      C1: Tranche
+      A2: P-501
+      B2: 22
+      A3: P-502
+      B3: 41
+      A4: P-503
+      B4: 67
+      A5: P-504
+      B5: 25
+      A6: P-505
+      B6: 59
+    actif: C2
+    zone_nom: C2
+    formule: =SI.CONDITIONS(B2<60;"Adulte";B2<25;"Jeune";VRAI;"Senior")
+  - a: mot:adulte
+    valeurs:
+      A1: Contrat
+      B1: Âge
+      C1: Tranche
+      A2: P-501
+      B2: 22
+      A3: P-502
+      B3: 41
+      A4: P-503
+      B4: 67
+      A5: P-504
+      B5: 25
+      A6: P-505
+      B6: 59
+      C2: Adulte
+    faux: true
+    note: '22 < 60 est déjà vrai : Adulte'
+  - a: mot:jamais
+    note: Le test B2 < 25 n'est jamais atteint
+  - a: mot:strict
+    faux: false
+    formule: =SI.CONDITIONS(B2<25;"Jeune";B2<60;"Adulte";VRAI;"Senior")
+    valeurs:
+      A1: Contrat
+      B1: Âge
+      C1: Tranche
+      A2: P-501
+      B2: 22
+      A3: P-502
+      B3: 41
+      A4: P-503
+      B4: 67
+      A5: P-504
+      B5: 25
+      A6: P-505
+      B6: 59
+      C2: Jeune
+    note: Du test le plus strict au plus large
+    resultat: P-501 redevient Jeune
+  voix: Attention à une erreur fréquente. Ici, on a écrit le test moins de soixante ans avant le test moins de vingt-cinq
+    ans. Pour P-501, vingt-deux est plus petit que soixante, ce premier test est vrai, et Excel renvoie Adulte. Le test des
+    moins de vingt-cinq ans n'est jamais atteint. Il faut écrire les tests du plus strict au plus large, d'abord moins de
+    vingt-cinq, puis moins de soixante.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: L'ordre des tests
+    couleur: orange
+  perso:
+    image: john-prof-determine
+- id: l1-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: SI.CONDITIONS et SI.MULTIPLE
+  points:
+  - texte: 'SI.CONDITIONS : des paires test, valeur ; le premier test vrai l''emporte'
+    a: mot:paires
+  - texte: Les tests du plus strict au plus large, VRAI pour finir
+    a: mot:strict
+  - texte: 'SI.MULTIPLE : une expression comparée à une liste, puis un défaut'
+    a: mot:liste
+  - texte: Plus de SI imbriqués
+    a: mot:imbriqués
+  voix: Ce qu'il faut retenir. SI.CONDITIONS reçoit des paires, un test puis une valeur, et le premier test vrai l'emporte.
+    On écrit les tests du plus strict au plus large, et on finit par VRAI pour la valeur par défaut. SI.MULTIPLE compare une
+    expression à une liste, avec un résultat par défaut. Et on n'a plus besoin de SI imbriqués.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce

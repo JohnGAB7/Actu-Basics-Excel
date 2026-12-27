@@ -1,0 +1,1303 @@
+# Excel Niveau 8 — exercices gradués, projet de niveau, résumé et clôture (FR). Généré par ecrire_ex.py.
+# DEC-058 : énoncé complet d'abord, la correction ne complète que les cases vides. Chiffres recalculés par verifier.py.
+# Un exercice par leçon, dans l'ordre 1 à 6 (vidéos fusionnées : leçon k + exercice k). Données fictives.
+langue: fr
+nom_fichier: actu-basics-n8-exercices-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+  annuler: Annuler
+sequences:
+- id: ex-00-titre
+  type: chapitre
+  numero: 7
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: DERNIÈRE ÉTAPE
+  titre: Exercices et projet de niveau
+  detail: Six exercices du plus simple au type examen, puis un projet complet
+  duree_min: 4
+  fondu: 0
+  son: jingle
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+- id: ex-00-methode
+  type: carton
+  surtitre: MÉTHODE
+  texte: Lis l'énoncé, mets pause, cherche, puis compare
+  voix: Place maintenant aux exercices. Il y en a six, du plus simple au type examen, puis un projet qui répond à la question
+    du début. Pour chacun, lis l'énoncé, mets la vidéo en pause et cherche, avant de regarder la correction.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Six exercices gradués, puis le projet du Niveau 8. Toutes les données sont fictives.
+  perso:
+    image: john-prof-neutre
+- id: ex-01-enonce
+  type: schema
+  colonnes: 5
+  lignes: 5
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Assuré
+      B1: Âge
+      C1: Tranche
+      D1: Région
+      E1: Coef
+      A2: A-1
+      B2: '19'
+      D2: Est
+      A3: A-2
+      B3: '30'
+      D3: Nord
+      A4: A-3
+      B4: '60'
+      D4: Sud
+      A5: A-4
+      B5: '75'
+      D5: Ouest
+    actif: C2
+    zone_nom: C2
+    formule: =SI.CONDITIONS(B2<25;"Jeune";B2<60;"Adulte";VRAI;"Senior")
+    note: 'Coef : SI.MULTIPLE, Nord 1,1 · Sud 0,9 · sinon 1'
+  voix: Commençons par le premier exercice. On reprend la formule des tranches d'âge, et le coefficient régional de la leçon,
+    un virgule un pour le Nord, zéro virgule neuf pour le Sud, et un ailleurs. Trouve la tranche et le coefficient de ces
+    quatre assurés. Attention à l'assuré qui a soixante ans pile. Mets la vidéo en pause et cherche.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 1
+    titre: Tranches et coefficients
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: mot:pause
+  compte_a_rebours: true
+- id: ex-01-correction
+  type: schema
+  colonnes: 5
+  lignes: 5
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Assuré
+      B1: Âge
+      C1: Tranche
+      D1: Région
+      E1: Coef
+      A2: A-1
+      B2: '19'
+      D2: Est
+      A3: A-2
+      B3: '30'
+      D3: Nord
+      A4: A-3
+      B4: '60'
+      D4: Sud
+      A5: A-4
+      B5: '75'
+      D5: Ouest
+    actif: C2
+    zone_nom: C2
+    formule: =SI.CONDITIONS(B2<25;"Jeune";B2<60;"Adulte";VRAI;"Senior")
+  - a: mot:dix-neuf
+    valeurs:
+      A1: Assuré
+      B1: Âge
+      C1: Tranche
+      D1: Région
+      E1: Coef
+      A2: A-1
+      B2: '19'
+      D2: Est
+      A3: A-2
+      B3: '30'
+      D3: Nord
+      A4: A-3
+      B4: '60'
+      D4: Sud
+      A5: A-4
+      B5: '75'
+      D5: Ouest
+      C2: Jeune
+      C3: Adulte
+    note: '19 < 25 : Jeune · 30 < 60 : Adulte'
+  - a: mot:pile
+    valeurs:
+      A1: Assuré
+      B1: Âge
+      C1: Tranche
+      D1: Région
+      E1: Coef
+      A2: A-1
+      B2: '19'
+      D2: Est
+      A3: A-2
+      B3: '30'
+      D3: Nord
+      A4: A-3
+      B4: '60'
+      D4: Sud
+      A5: A-4
+      B5: '75'
+      D5: Ouest
+      C2: Jeune
+      C3: Adulte
+      C4: Senior
+      C5: Senior
+    actif: C4
+    zone_nom: C4
+    note: '60 < 60 : faux, donc Senior'
+    remplissages:
+      C4: vert
+  - a: mot:coefficients
+    valeurs:
+      A1: Assuré
+      B1: Âge
+      C1: Tranche
+      D1: Région
+      E1: Coef
+      A2: A-1
+      B2: '19'
+      D2: Est
+      A3: A-2
+      B3: '30'
+      D3: Nord
+      A4: A-3
+      B4: '60'
+      D4: Sud
+      A5: A-4
+      B5: '75'
+      D5: Ouest
+      C2: Jeune
+      C3: Adulte
+      C4: Senior
+      C5: Senior
+      E2: '1'
+      E3: 1,1
+      E4: 0,9
+      E5: '1'
+    actif: E2
+    zone_nom: E2
+    remplissages: {}
+    formule: =SI.MULTIPLE(D2;"Nord";1,1;"Sud";0,9;1)
+    note: 'Est et Ouest : aucune valeur de la liste, donc 1'
+    resultat: Jeune, Adulte, Senior, Senior · 1 ; 1,1 ; 0,9 ; 1
+  voix: Voici maintenant la correction. Dix-neuf ans, c'est moins de vingt-cinq, donc Jeune. Trente ans, c'est moins de soixante,
+    donc Adulte. Soixante ans pile n'est pas plus petit que soixante, ce test est faux, et l'assuré est Senior, comme celui
+    de soixante-quinze ans. Passons maintenant aux coefficients. L'Est et l'Ouest ne sont pas dans la liste, ils prennent
+    la valeur par défaut, un. Le Nord donne un virgule un, et le Sud zéro virgule neuf.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 1
+    titre: Correction · tranches et coefficients
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:sud
+- id: ex-02-enonce
+  type: schema
+  colonnes: 3
+  lignes: 4
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Situation
+      B1: Erreur
+      C1: Que faire ?
+      A2: Ratio 300 / 0
+      A3: Code VIE absent
+      A4: RECHERCHX(…)
+    actif: B2
+    zone_nom: B2
+    formule: ''
+    note: Quelle erreur, et faut-il la remplacer ?
+  voix: Voici le deuxième exercice. Pour chaque situation, quelle erreur Excel affiche-t-il ? Et que faut-il faire, remplacer
+    l'erreur avec SIERREUR, la remplacer avec SI.NON.DISP, ou corriger la formule ? Mets la vidéo en pause et cherche.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 2
+    titre: Choisir la bonne réponse à une erreur
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: mot:pause
+  compte_a_rebours: true
+- id: ex-02-correction
+  type: schema
+  colonnes: 3
+  lignes: 4
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Situation
+      B1: Erreur
+      C1: Que faire ?
+      A2: Ratio 300 / 0
+      A3: Code VIE absent
+      A4: RECHERCHX(…)
+    actif: B2
+    zone_nom: B2
+    formule: ''
+  - a: mot:division
+    valeurs:
+      A1: Situation
+      B1: Erreur
+      C1: Que faire ?
+      A2: Ratio 300 / 0
+      A3: Code VIE absent
+      A4: RECHERCHX(…)
+      B2: '#DIV/0!'
+      C2: SIERREUR
+    remplissages:
+      C2: vert
+  - a: mot:absent
+    valeurs:
+      A1: Situation
+      B1: Erreur
+      C1: Que faire ?
+      A2: Ratio 300 / 0
+      A3: Code VIE absent
+      A4: RECHERCHX(…)
+      B2: '#DIV/0!'
+      C2: SIERREUR
+      B3: '#N/A'
+      C3: SI.NON.DISP
+    remplissages:
+      C2: vert
+      C3: vert
+  - a: mot:cacher
+    valeurs:
+      A1: Situation
+      B1: Erreur
+      C1: Que faire ?
+      A2: Ratio 300 / 0
+      A3: Code VIE absent
+      A4: RECHERCHX(…)
+      B2: '#DIV/0!'
+      C2: SIERREUR
+      B3: '#N/A'
+      C3: SI.NON.DISP
+      B4: '#NOM?'
+      C4: Corriger
+    remplissages:
+      C2: vert
+      C3: vert
+      C4: rouge
+    resultat: On remplace une erreur prévue, on corrige une faute
+  voix: 'Voici maintenant la correction. Une division par zéro donne l''erreur #DIV/0!. Elle est prévue, pour un contrat sans
+    prime, et SIERREUR la remplace par un texte. Un code absent de la table donne l''erreur #N/A. On choisit SI.NON.DISP,
+    qui ne remplace que cette erreur-là. Enfin, une faute dans le nom de la fonction donne l''erreur #NOM?. Il ne faut surtout
+    pas la cacher, il faut corriger la formule.'
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 2
+    titre: Correction · erreurs et remèdes
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:corriger
+- id: ex-03-enonce
+  type: schema
+  colonnes: 3
+  lignes: 5
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Nom
+      B1: Calcul
+      C1: Valeur
+      A2: Base
+      C2: 1 200
+      A3: t
+      B3: Base × 1,5
+      A4: f
+      B4: t × 0,1
+      A5: Résultat
+      B5: t + f
+    actif: C5
+    zone_nom: C5
+    formule: =LET(t;C2*1,5;f;t*0,1;t+f)
+    note: Que vaut chaque nom, et quel est le résultat ?
+  voix: Voici le troisième exercice. La base vaut mille deux cents euros, en C2. On écrit la formule =LET(t;C2*1,5;f;t*0,1;t+f).
+    Que valent les noms t et f, et quel résultat la formule renvoie-t-elle ? Mets la vidéo en pause et cherche.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 3
+    titre: Suivre un LET pas à pas
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: mot:pause
+  compte_a_rebours: true
+- id: ex-03-correction
+  type: schema
+  colonnes: 3
+  lignes: 5
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Nom
+      B1: Calcul
+      C1: Valeur
+      A2: Base
+      C2: 1 200
+      A3: t
+      B3: Base × 1,5
+      A4: f
+      B4: t × 0,1
+      A5: Résultat
+      B5: t + f
+    actif: C5
+    zone_nom: C5
+    formule: =LET(t;C2*1,5;f;t*0,1;t+f)
+  - a: mot:multipliée
+    valeurs:
+      A1: Nom
+      B1: Calcul
+      C1: Valeur
+      A2: Base
+      C2: 1 200
+      A3: t
+      B3: Base × 1,5
+      A4: f
+      B4: t × 0,1
+      A5: Résultat
+      B5: t + f
+      C3: 1 800
+    note: t = 1 200 × 1,5 = 1 800
+    actif: C3
+  - a: mot:dixième
+    valeurs:
+      A1: Nom
+      B1: Calcul
+      C1: Valeur
+      A2: Base
+      C2: 1 200
+      A3: t
+      B3: Base × 1,5
+      A4: f
+      B4: t × 0,1
+      A5: Résultat
+      B5: t + f
+      C3: 1 800
+      C4: '180'
+    note: f = 1 800 × 0,1 = 180
+    actif: C4
+  - a: mot:renvoie
+    valeurs:
+      A1: Nom
+      B1: Calcul
+      C1: Valeur
+      A2: Base
+      C2: 1 200
+      A3: t
+      B3: Base × 1,5
+      A4: f
+      B4: t × 0,1
+      A5: Résultat
+      B5: t + f
+      C3: 1 800
+      C4: '180'
+      C5: 1 980
+    note: t + f = 1 800 + 180 = 1 980
+    actif: C5
+    resultat: La formule renvoie 1 980
+  voix: Voici maintenant la correction. Le nom t reçoit la base multipliée par un virgule cinq, soit mille huit cents. Le
+    nom f reçoit un dixième de t, soit cent quatre-vingts. Le dernier argument est le calcul final, t plus f. La formule renvoie
+    donc mille huit cents plus cent quatre-vingts, soit mille neuf cent quatre-vingts euros.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 3
+    titre: Correction · un LET pas à pas
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:renvoie
+- id: ex-04-enonce
+  type: schema
+  colonnes: 6
+  lignes: 6
+  largeur_cellule: 140
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      E1: Contrat
+      F1: Prime
+      A2: P-501
+      B2: Nord
+      C2: 1 430
+      A3: P-502
+      B3: Sud
+      C3: 1 350
+      A4: P-503
+      B4: Est
+      C4: '960'
+      A5: P-504
+      B5: Nord
+      C5: 1 320
+      A6: P-505
+      B6: Sud
+      C6: '900'
+    actif: E2
+    zone_nom: E2
+    formule: ''
+    tableau: &id001
+      nom: Contrats
+      plage: A1:C6
+    note: 'En E2 : les deux plus petites primes, en une formule'
+  voix: Voici le quatrième exercice. Le tableau Contrats contient les primes tarifées des cinq contrats. En E2, écris une
+    seule formule qui affiche le contrat et la prime des deux plus petites primes, de la plus petite à la plus grande. Mets
+    la vidéo en pause et cherche.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 4
+    titre: Les deux plus petites primes
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: mot:pause
+  compte_a_rebours: true
+- id: ex-04-correction
+  type: schema
+  colonnes: 6
+  lignes: 6
+  largeur_cellule: 140
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      E1: Contrat
+      F1: Prime
+      A2: P-501
+      B2: Nord
+      C2: 1 430
+      A3: P-502
+      B3: Sud
+      C3: 1 350
+      A4: P-503
+      B4: Est
+      C4: '960'
+      A5: P-504
+      B5: Nord
+      C5: 1 320
+      A6: P-505
+      B6: Sud
+      C6: '900'
+    actif: E2
+    zone_nom: E2
+    formule: ''
+    tableau: *id001
+  - a: mot:choisircols
+    formule: =PRENDRE(TRIER(CHOISIRCOLS(Contrats;1;3);2;1);2)
+    hl: formule
+    taper: true
+  - a: mot:croissant
+    hl: null
+    taper: false
+    note: 'CHOISIRCOLS : colonnes 1 et 3 · TRIER(…;2;1) : croissant'
+  - a: mot:premières
+    selection: E2:F3
+    note: 'PRENDRE(…;2) : les 2 premières lignes'
+    valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      E1: Contrat
+      F1: Prime
+      A2: P-501
+      B2: Nord
+      C2: 1 430
+      A3: P-502
+      B3: Sud
+      C3: 1 350
+      A4: P-503
+      B4: Est
+      C4: '960'
+      A5: P-504
+      B5: Nord
+      C5: 1 320
+      A6: P-505
+      B6: Sud
+      C6: '900'
+      E2: P-505
+      F2: '900'
+      E3: P-503
+      F3: '960'
+    resultat: 'P-505 : 900 € · P-503 : 960 €'
+  voix: Voici maintenant la correction. En E2, on écrit =PRENDRE(TRIER(CHOISIRCOLS(Contrats;1;3);2;1);2). CHOISIRCOLS garde
+    le contrat et la prime. TRIER range les lignes selon la deuxième colonne, et le un demande l'ordre croissant. Enfin, PRENDRE
+    garde les deux premières lignes. Le résultat se déverse. P-505, neuf cents euros, puis P-503, neuf cent soixante euros.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 4
+    titre: Correction · les deux plus petites primes
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:déverse
+- id: ex-05-enonce
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      D1: Produit
+      A2: P-501
+      B2: Nord
+      C2: 1 430
+      D2: Auto
+      A3: P-502
+      B3: Sud
+      C3: 1 350
+      D3: Santé
+      A4: P-503
+      B4: Est
+      C4: '960'
+      D4: Habitation
+      A5: P-504
+      B5: Nord
+      C5: 1 320
+      D5: Santé
+      A6: P-505
+      B6: Sud
+      C6: '900'
+      D6: Auto
+      A7: Santé
+      A8: Nord et Santé
+    actif: C7
+    zone_nom: C7
+    formule: ''
+    note: 'Avec SOMMEPROD : total Santé, puis total Nord et Santé'
+  voix: Voici le cinquième exercice. Avec SOMMEPROD, calcule en C7 le total des primes du produit Santé, puis en C8 le total
+    des primes à la fois du Nord et du produit Santé. Écris les formules et les résultats. Mets la vidéo en pause et cherche.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 5
+    titre: Totaux avec conditions
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: mot:pause
+  compte_a_rebours: true
+- id: ex-05-correction
+  type: schema
+  colonnes: 4
+  lignes: 8
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      D1: Produit
+      A2: P-501
+      B2: Nord
+      C2: 1 430
+      D2: Auto
+      A3: P-502
+      B3: Sud
+      C3: 1 350
+      D3: Santé
+      A4: P-503
+      B4: Est
+      C4: '960'
+      D4: Habitation
+      A5: P-504
+      B5: Nord
+      C5: 1 320
+      D5: Santé
+      A6: P-505
+      B6: Sud
+      C6: '900'
+      D6: Auto
+      A7: Santé
+      A8: Nord et Santé
+    actif: C7
+    zone_nom: C7
+    formule: ''
+  - a: mot:sommeprod
+    formule: =SOMMEPROD((D2:D6="Santé")*C2:C6)
+    hl: formule
+    taper: true
+  - a: mot:soit
+    hl: null
+    taper: false
+    valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      D1: Produit
+      A2: P-501
+      B2: Nord
+      C2: 1 430
+      D2: Auto
+      A3: P-502
+      B3: Sud
+      C3: 1 350
+      D3: Santé
+      A4: P-503
+      B4: Est
+      C4: '960'
+      D4: Habitation
+      A5: P-504
+      B5: Nord
+      C5: 1 320
+      D5: Santé
+      A6: P-505
+      B6: Sud
+      C6: '900'
+      D6: Auto
+      A7: Santé
+      A8: Nord et Santé
+      C7: 2 670
+    note: 1 350 + 1 320 = 2 670
+  - a: mot:multiplie
+    actif: C8
+    zone_nom: C8
+    hl: formule
+    taper: true
+    formule: =SOMMEPROD((B2:B6="Nord")*(D2:D6="Santé")*C2:C6)
+  - a: mot:passe
+    hl: null
+    taper: false
+    valeurs:
+      A1: Contrat
+      B1: Région
+      C1: Prime
+      D1: Produit
+      A2: P-501
+      B2: Nord
+      C2: 1 430
+      D2: Auto
+      A3: P-502
+      B3: Sud
+      C3: 1 350
+      D3: Santé
+      A4: P-503
+      B4: Est
+      C4: '960'
+      D4: Habitation
+      A5: P-504
+      B5: Nord
+      C5: 1 320
+      D5: Santé
+      A6: P-505
+      B6: Sud
+      C6: '900'
+      D6: Auto
+      A7: Santé
+      A8: Nord et Santé
+      C7: 2 670
+      C8: 1 320
+    note: 'Seul P-504 est du Nord et en Santé : 1 320'
+    resultat: 'Santé : 2 670 € · Nord et Santé : 1 320 €'
+  voix: Voici maintenant la correction. En C7, on écrit =SOMMEPROD((D2:D6="Santé")*C2:C6). Le test vaut un pour P-502 et P-504,
+    les deux contrats Santé. Le total vaut mille trois cent cinquante plus mille trois cent vingt, soit deux mille six cent
+    soixante-dix. En C8, on multiplie les deux tests, et on écrit =SOMMEPROD((B2:B6="Nord")*(D2:D6="Santé")*C2:C6). Seul P-504
+    passe les deux tests, et le total vaut mille trois cent vingt.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 5
+    titre: Correction · totaux avec conditions
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:trois#3
+- id: ex-06-enonce
+  type: schema
+  colonnes: 4
+  lignes: 5
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Prime
+      C1: Sinistres
+      D1: Marge
+      A2: P-501
+      B2: 1 000
+      C2: '400'
+      A3: P-502
+      B3: 1 500
+      C3: '900'
+      A4: P-503
+      B4: '800'
+      C4: 1 000
+      A5: LAMBDA seule
+    actif: D2
+    zone_nom: D2
+    formule: ''
+    boite:
+      titre: Nouveau nom
+      champs:
+      - - Nom
+        - MARGE
+      - - Zone
+        - Classeur
+      - - Fait référence à
+        - =LAMBDA(prime;sinistres;prime-sinistres)
+  - a: mot:renvoie
+    boite: null
+    note: =MARGE(B2;C2) en D2:D4 · et la LAMBDA seule en D5 ?
+  voix: Voici le sixième exercice, de type examen. On a nommé MARGE la fonction LAMBDA, avec deux paramètres, la prime et
+    les sinistres, et le calcul prime moins sinistres. Que renvoie =MARGE(B2;C2) pour chaque contrat ? Et que renvoie la fonction
+    LAMBDA seule, écrite dans une cellule sans valeur ? Mets la vidéo en pause et cherche.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 6
+    titre: Une fonction MARGE
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: mot:pause
+  compte_a_rebours: true
+- id: ex-06-correction
+  type: schema
+  colonnes: 4
+  lignes: 5
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Prime
+      C1: Sinistres
+      D1: Marge
+      A2: P-501
+      B2: 1 000
+      C2: '400'
+      A3: P-502
+      B3: 1 500
+      C3: '900'
+      A4: P-503
+      B4: '800'
+      C4: 1 000
+      A5: LAMBDA seule
+    actif: D2
+    zone_nom: D2
+    formule: =MARGE(B2;C2)
+  - a: mot:aussi
+    valeurs:
+      A1: Contrat
+      B1: Prime
+      C1: Sinistres
+      D1: Marge
+      A2: P-501
+      B2: 1 000
+      C2: '400'
+      A3: P-502
+      B3: 1 500
+      C3: '900'
+      A4: P-503
+      B4: '800'
+      C4: 1 000
+      A5: LAMBDA seule
+      D2: '600'
+      D3: '600'
+    selection: D2:D3
+    note: 1 000 − 400 = 600 · 1 500 − 900 = 600
+  - a: mot:négative
+    valeurs:
+      A1: Contrat
+      B1: Prime
+      C1: Sinistres
+      D1: Marge
+      A2: P-501
+      B2: 1 000
+      C2: '400'
+      A3: P-502
+      B3: 1 500
+      C3: '900'
+      A4: P-503
+      B4: '800'
+      C4: 1 000
+      A5: LAMBDA seule
+      D2: '600'
+      D3: '600'
+      D4: −200
+    actif: D4
+    zone_nom: D4
+    selection: null
+    note: '800 − 1 000 = −200 : les sinistres dépassent la prime'
+    remplissages:
+      D4: rouge
+  - a: mot:calc
+    actif: D5
+    zone_nom: D5
+    formule: =LAMBDA(prime;sinistres;prime-sinistres)
+    valeurs:
+      A1: Contrat
+      B1: Prime
+      C1: Sinistres
+      D1: Marge
+      A2: P-501
+      B2: 1 000
+      C2: '400'
+      A3: P-502
+      B3: 1 500
+      C3: '900'
+      A4: P-503
+      B4: '800'
+      C4: 1 000
+      A5: LAMBDA seule
+      D2: '600'
+      D3: '600'
+      D4: −200
+      D5: '#CALC!'
+    faux: true
+    note: Sans valeurs, la fonction ne calcule rien
+    resultat: '600 · 600 · −200 · et #CALC!'
+  voix: 'Voici maintenant la correction. Pour P-501, mille moins quatre cents donne six cents. Pour P-502, mille cinq cents
+    moins neuf cents donne aussi six cents. Pour P-503, huit cents moins mille donne moins deux cents. La marge est négative,
+    car les sinistres dépassent la prime. Enfin, la fonction LAMBDA seule, sans valeurs, renvoie l''erreur #CALC!.'
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 6
+    titre: Correction · une fonction MARGE
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:calc
+- id: ex-07-projet-enonce
+  type: carton
+  surtitre: PROJET DU NIVEAU 8
+  texte: La grille tarifaire
+  points:
+  - texte: 'Âge : 1,3 avant 25 ans · 1 avant 60 ans · sinon 1,2'
+    a: mot:d'âge
+  - texte: 'Région : Nord 1,1 · Sud 0,9 · ailleurs 1'
+    a: mot:régional
+  - texte: Une fonction PRIME(âge;région;base) avec LET
+    a: mot:fonction
+  - texte: Cinq primes, total du Nord, total général
+    a: mot:total
+  voix: Voici enfin le projet du Niveau 8, la question du début. La prime d'un contrat vaut la base, multipliée par un coefficient
+    d'âge et par un coefficient régional. Le coefficient d'âge vaut un virgule trois avant vingt-cinq ans, un avant soixante
+    ans, et sinon un virgule deux. Le coefficient régional vaut un virgule un pour le Nord, zéro virgule neuf pour le Sud,
+    et un ailleurs. Crée une fonction PRIME, avec LET et LAMBDA. Puis calcule les cinq primes, le total du Nord avec SOMMEPROD,
+    et le total général. Mets la vidéo en pause, et écris tout.
+  apres: 10
+  bruitages: true
+  zoom_continu: true
+  compte_a_rebours: true
+  transition: pinceau
+  perso:
+    image: john-prof-invite
+- id: ex-07-projet-fonction
+  type: code
+  fenetre: Gestionnaire de noms · PRIME · Fait référence à
+  lignes:
+  - =LAMBDA(age;region;base;
+  - '  LET(ca;SI.CONDITIONS(age<25;1,3;'
+  - '               age<60;1;VRAI;1,2);'
+  - '      cr;SI.MULTIPLE(region;"Nord";1,1;'
+  - '                     "Sud";0,9;1);'
+  - '      base*ca*cr))'
+  taille_code: 30
+  etats:
+  - visibles: 0
+  - a: mot:paramètres
+    visibles: 1
+    actif: 1
+  - a: mot:ca
+    visibles: 3
+    actif: null
+    hl:
+    - 2
+    - 3
+  - a: mot:cr
+    visibles: 5
+    hl:
+    - 4
+    - 5
+  - a: mot:produit
+    visibles: 6
+    hl:
+    - 6
+    note: PRIME = base × coefficient d'âge × coefficient régional
+  voix: Voici maintenant la correction. Dans le Gestionnaire de noms, on crée le nom PRIME. La fonction LAMBDA reçoit trois
+    paramètres, l'âge, la région et la base. Dans un LET, le nom ca reçoit le coefficient d'âge, calculé avec SI.CONDITIONS.
+    Le nom cr reçoit le coefficient régional, calculé avec SI.MULTIPLE. Le calcul final est le produit de la base par ca et
+    par cr.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  bandeau:
+    etiquette: PROJET DU NIVEAU 8
+    titre: Correction · la fonction PRIME
+    couleur: or
+  perso:
+    image: john-prof-montre
+- id: ex-07-projet-correction
+  type: schema
+  colonnes: 5
+  lignes: 8
+  largeur_cellule: 160
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Contrat
+      B1: Âge
+      C1: Région
+      D1: Base
+      E1: Prime
+      A2: P-501
+      B2: '22'
+      C2: Nord
+      D2: 1 000
+      A3: P-502
+      B3: '41'
+      C3: Sud
+      D3: 1 500
+      A4: P-503
+      B4: '67'
+      C4: Est
+      D4: '800'
+      A5: P-504
+      B5: '25'
+      C5: Nord
+      D5: 1 200
+      A6: P-505
+      B6: '59'
+      C6: Sud
+      D6: 1 000
+      A7: Nord
+      A8: Total
+    actif: E2
+    zone_nom: E2
+    formule: ''
+  - a: mot:écrit
+    formule: =PRIME(B2;C2;D2)
+    hl: formule
+    taper: true
+  - a: mot:quatre
+    hl: null
+    taper: false
+    valeurs:
+      A1: Contrat
+      B1: Âge
+      C1: Région
+      D1: Base
+      E1: Prime
+      A2: P-501
+      B2: '22'
+      C2: Nord
+      D2: 1 000
+      A3: P-502
+      B3: '41'
+      C3: Sud
+      D3: 1 500
+      A4: P-503
+      B4: '67'
+      C4: Est
+      D4: '800'
+      A5: P-504
+      B5: '25'
+      C5: Nord
+      D5: 1 200
+      A6: P-505
+      B6: '59'
+      C6: Sud
+      D6: 1 000
+      A7: Nord
+      A8: Total
+      E2: 1 430
+    note: 1 000 × 1,3 × 1,1 = 1 430
+  - a: mot:recopie
+    selection: E2:E6
+    note: 1 500 × 1 × 0,9 = 1 350 · 800 × 1,2 × 1 = 960
+    valeurs:
+      A1: Contrat
+      B1: Âge
+      C1: Région
+      D1: Base
+      E1: Prime
+      A2: P-501
+      B2: '22'
+      C2: Nord
+      D2: 1 000
+      A3: P-502
+      B3: '41'
+      C3: Sud
+      D3: 1 500
+      A4: P-503
+      B4: '67'
+      C4: Est
+      D4: '800'
+      A5: P-504
+      B5: '25'
+      C5: Nord
+      D5: 1 200
+      A6: P-505
+      B6: '59'
+      C6: Sud
+      D6: 1 000
+      A7: Nord
+      A8: Total
+      E2: 1 430
+      E3: 1 350
+      E4: '960'
+      E5: 1 320
+      E6: '900'
+  - a: mot:e7
+    selection: null
+    actif: E7
+    zone_nom: E7
+    formule: =SOMMEPROD((C2:C6="Nord")*E2:E6)
+    valeurs:
+      A1: Contrat
+      B1: Âge
+      C1: Région
+      D1: Base
+      E1: Prime
+      A2: P-501
+      B2: '22'
+      C2: Nord
+      D2: 1 000
+      A3: P-502
+      B3: '41'
+      C3: Sud
+      D3: 1 500
+      A4: P-503
+      B4: '67'
+      C4: Est
+      D4: '800'
+      A5: P-504
+      B5: '25'
+      C5: Nord
+      D5: 1 200
+      A6: P-505
+      B6: '59'
+      C6: Sud
+      D6: 1 000
+      A7: Nord
+      A8: Total
+      E2: 1 430
+      E3: 1 350
+      E4: '960'
+      E5: 1 320
+      E6: '900'
+      E7: 2 750
+    note: 1 430 + 1 320 = 2 750
+  - a: mot:général
+    actif: E8
+    zone_nom: E8
+    formule: =SOMME(E2:E6)
+    valeurs:
+      A1: Contrat
+      B1: Âge
+      C1: Région
+      D1: Base
+      E1: Prime
+      A2: P-501
+      B2: '22'
+      C2: Nord
+      D2: 1 000
+      A3: P-502
+      B3: '41'
+      C3: Sud
+      D3: 1 500
+      A4: P-503
+      B4: '67'
+      C4: Est
+      D4: '800'
+      A5: P-504
+      B5: '25'
+      C5: Nord
+      D5: 1 200
+      A6: P-505
+      B6: '59'
+      C6: Sud
+      D6: 1 000
+      A7: Nord
+      A8: Total
+      E2: 1 430
+      E3: 1 350
+      E4: '960'
+      E5: 1 320
+      E6: '900'
+      E7: 2 750
+      E8: 5 960
+    note: 1 430 + 1 350 + 960 + 1 320 + 900 = 5 960
+    resultat: 'Une fonction, cinq primes : Nord 2 750 €, total 5 960 €'
+  voix: En E2, on écrit =PRIME(B2;C2;D2). Pour P-501, vingt-deux ans dans le Nord, mille fois un virgule trois fois un virgule
+    un donne mille quatre cent trente. On recopie la formule. P-502 donne mille trois cent cinquante, P-503 neuf cent soixante,
+    P-504 mille trois cent vingt, et P-505 neuf cents. En E7, la somme des primes du Nord vaut deux mille sept cent cinquante.
+    En E8, le total général vaut cinq mille neuf cent soixante euros. Si un coefficient change, on modifie la fonction PRIME
+    une seule fois.
+  apres: 2.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: PROJET DU NIVEAU 8
+    titre: Correction · cinq primes et deux totaux
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:général
+- id: ex-90-resume
+  type: carton
+  surtitre: RÉSUMÉ DU NIVEAU 8
+  texte: Ce qu'il faut retenir
+  points:
+  - texte: SI.CONDITIONS et SI.MULTIPLE · plus de SI imbriqués
+    a: mot:imbriqués
+  - texte: 'SIERREUR pour une erreur prévue · SI.NON.DISP pour #N/A seulement'
+    a: mot:prévue
+  - texte: 'LET : nommer les étapes d''un calcul'
+    a: mot:étapes
+  - texte: SEQUENCE, CHOISIRCOLS, PRENDRE, ASSEMB.V · zone de déversement libre
+    a: mot:déversement
+  - texte: 'SOMMEPROD avec conditions · LAMBDA : ta propre fonction'
+    a: mot:lambda
+  voix: 'Résumons le Niveau 8. SI.CONDITIONS et SI.MULTIPLE remplacent les SI imbriqués. SIERREUR remplace une erreur prévue,
+    et SI.NON.DISP ne remplace que l''erreur #N/A. LET donne un nom aux étapes d''un calcul. SEQUENCE, CHOISIRCOLS, PRENDRE
+    et ASSEMB.V renvoient des tableaux entiers, à condition que la zone de déversement soit libre. SOMMEPROD fait des totaux
+    avec conditions, et LAMBDA crée ta propre fonction.'
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre
+- id: ex-91-action
+  type: carton
+  surtitre: À TOI DE JOUER
+  texte: Quelle formule vas-tu moderniser ?
+  voix: Si cette vidéo t'a aidé, clique sur j'aime, partage-la et abonne-toi. Et dis-moi en commentaire combien d'exercices
+    tu as réussis sur six, et quelle vieille formule tu vas remplacer par une formule moderne !
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Réponds en commentaire · clique sur j'aime · partage la vidéo · abonne-toi
+  perso:
+    image: john-prof-joie
+    bulle: Ton score ?
+    a_bulle: 1.0
+- id: ex-92-suite
+  type: carton
+  surtitre: LA SUITE
+  texte: 'Niveau 9 : simulation et calculs financiers'
+  voix: La suite, ce sera le Niveau 9, la simulation et les calculs financiers. Tu y feras des tables de scénarios, des valeurs
+    cibles, des emprunts et des placements, avec les formules de ce niveau.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Scénarios, valeur cible, emprunts, placements. Bientôt sur la chaîne.
+  perso:
+    image: john-prof-cahier
+- id: ex-93-merci
+  type: carton
+  surtitre: MERCI
+  texte: Bravo, tu as terminé le Niveau 8 !
+  voix: Merci d'avoir suivi tout le Niveau 8. Bravo pour ton travail, et à très bientôt sur Actu-Basics !
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Parcours Excel · Actu-Basics
+  perso:
+    image: john-prof-pouce
+    bulle: À bientôt !
+    a_bulle: 1.0
+- id: ex-99-fin
+  type: fin
+  texte: Merci et à bientôt !
+  lien: Actu-Basics Excel · Niveau 8 · Les formules modernes
+  mentions:
+  - Données fictives · Actu-Basics Assurance est une entreprise fictive
+  duree_min: 6

@@ -1,0 +1,433 @@
+# Excel Niveau 8 — leçon 3 : LET (EN). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; le tableur est dessiné par le moteur (schéma), pas une capture d'Excel.
+# Traduction : traduction/appliquer.py
+langue: en
+nom_fichier: actu-basics-n8-lesson-3-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+  annuler: Cancel
+sequences:
+- id: l3-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: LET gives a name to the steps of a calculation
+  points:
+  - texte: LET(name1,value1,name2,value2,…,calculation)
+    a: mot:pairs
+  - texte: Each name is calculated only once
+    a: mot:once
+  - texte: A name can be used in the following values
+    a: mot:following
+  - texte: The last argument is the calculation returned
+    a: mot:last
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+  voix: Here is the definition first. The LET function takes pairs, a name and then its value, and finally a calculation that
+    uses these names. Each value is calculated only once, even if its name comes back several times. A name can be used in
+    the following values. And the last argument is always the calculation that the formula returns.
+- id: l3-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: Labels on the steps
+  points:
+  - texte: 'As in mathematics: let p = base × factor'
+    a: mot:equal
+  - texte: The formula reads like a line of reasoning
+    a: mot:reasoning
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+  voix: In plain words, LET does what you do on a maths paper. Let p equal the base times the factor, then calculate with
+    p. The formula then reads like a line of reasoning, step by step.
+- id: l3-exemple-1
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Base
+      C1: Factor
+      D1: Premium
+      A2: P-501
+      B2: 1,000
+      C2: '1.3'
+      A3: P-502
+      B3: 1,500
+      C3: '1.2'
+      A4: P-503
+      B4: '800'
+      C4: '0.9'
+      A5: P-504
+      B5: 1,200
+      C5: '1.4'
+      A6: P-505
+      B6: 1,000
+      C6: '1'
+    actif: D2
+    zone_nom: D2
+    formule: =IF(B2*C2>1500,B2*C2*0.95,B2*C2)
+    note: B2*C2 written three times
+  - a: mot:three
+    valeurs:
+      A1: Policy
+      B1: Base
+      C1: Factor
+      D1: Premium
+      A2: P-501
+      B2: 1,000
+      C2: '1.3'
+      A3: P-502
+      B3: 1,500
+      C3: '1.2'
+      A4: P-503
+      B4: '800'
+      C4: '0.9'
+      A5: P-504
+      B5: 1,200
+      C5: '1.4'
+      A6: P-505
+      B6: 1,000
+      C6: '1'
+      D2: 1,300
+    note: '1,000 × 1.3 = 1,300, not more than 1,500: 1,300'
+  - a: mot:name
+    formule: =LET(p,B2*C2,IF(p>1500,p*0.95,p))
+    hl: formule
+    taper: true
+    note: p = B2*C2, calculated once
+  - a: mot:copy
+    hl: null
+    taper: false
+    selection: D2:D6
+    valeurs:
+      A1: Policy
+      B1: Base
+      C1: Factor
+      D1: Premium
+      A2: P-501
+      B2: 1,000
+      C2: '1.3'
+      A3: P-502
+      B3: 1,500
+      C3: '1.2'
+      A4: P-503
+      B4: '800'
+      C4: '0.9'
+      A5: P-504
+      B5: 1,200
+      C5: '1.4'
+      A6: P-505
+      B6: 1,000
+      C6: '1'
+      D2: 1,300
+      D3: 1,710
+      D4: '720'
+      D5: 1,596
+      D6: 1,000
+    note: 'P-502: 1,500 × 1.2 = 1,800 > 1,500, so 1,800 × 0.95 = 1,710'
+  - a: mot:same
+    selection: null
+    resultat: Same result, p written only once
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: Name a repeated calculation
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:same
+  voix: Here is a first example. The premium is the base times the factor, with a five percent discount when it goes over
+    one thousand five hundred euros. Without LET, you write =IF(B2*C2>1500,B2*C2*0.95,B2*C2). The product B2 times C2 appears
+    three times. For P-501, one thousand times one point three gives one thousand three hundred, with no discount. You name
+    this product p, and you write =LET(p,B2*C2,IF(p>1500,p*0.95,p)). You copy the formula. For P-502, one thousand five hundred
+    times one point two gives one thousand eight hundred, which is over the threshold, and the discount gives one thousand
+    seven hundred and ten. The result is the same, but p is written only once.
+- id: l3-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Base
+      C1: Factor
+      D1: Premium
+      A2: P-501
+      B2: 1,000
+      C2: '1.3'
+      A3: P-502
+      B3: 1,500
+      C3: '1.2'
+      A4: P-503
+      B4: '800'
+      C4: '0.9'
+      A5: P-504
+      B5: 1,200
+      C5: '1.4'
+      A6: P-505
+      B6: 1,000
+      C6: '1'
+      D2: 1,300
+      D3: 1,710
+      D4: '720'
+      D5: 1,596
+      D6: 1,000
+    actif: D2
+    zone_nom: D2
+    formule: =LET(p,B2*C2,IF(p>1500,p*0.95,p))
+  - a: mot:several
+    formule: =LET(base,B2,factor,C2,p,base*factor,IF(p>1500,p*0.95,p))
+    hl: formule
+    taper: true
+  - a: mot:base#3
+    hl: null
+    taper: false
+    note: base = B2 · factor = C2 · p = base*factor
+  - a: mot:reads
+    selection: D2:D6
+    resultat: Each step has a readable name
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: Several names in one LET
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:reads
+  voix: Let's move on to the second example. You can set several names in the same LET. In D2, you now write =LET(base,B2,factor,C2,p,base*factor,IF(p>1500,p*0.95,p)).
+    The base is in B2, the factor in C2, and p is calculated with the two previous names, base times factor. The premiums
+    don't change, but the formula reads like a sentence, without looking up what each cell contains.
+- id: l3-exemple-3
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Base
+      C1: Factor
+      D1: Premium
+      A2: P-501
+      B2: 1,000
+      C2: '1.3'
+      A3: P-502
+      B3: 1,500
+      C3: '1.2'
+      A4: P-503
+      B4: '800'
+      C4: '0.9'
+      A5: P-504
+      B5: 1,200
+      C5: '1.4'
+      A6: P-505
+      B6: 1,000
+      C6: '1'
+      D2: 1,300
+      D3: 1,710
+      D4: '720'
+      D5: 1,596
+      D6: 1,000
+    actif: D3
+    zone_nom: D3
+    formule: =LET(p,B3*C3,IF(p>1500,p*0.95,p))
+    selection: D3
+  - a: mot:replace
+    formule: =LET(p,B3*C3,p)
+    valeurs:
+      A1: Policy
+      B1: Base
+      C1: Factor
+      D1: Premium
+      A2: P-501
+      B2: 1,000
+      C2: '1.3'
+      A3: P-502
+      B3: 1,500
+      C3: '1.2'
+      A4: P-503
+      B4: '800'
+      C4: '0.9'
+      A5: P-504
+      B5: 1,200
+      C5: '1.4'
+      A6: P-505
+      B6: 1,000
+      C6: '1'
+      D2: 1,300
+      D3: 1,800
+      D4: '720'
+      D5: 1,596
+      D6: 1,000
+    note: 'The final calculation replaced by p: you see the step'
+  - a: mot:over
+    note: '1,800 > 1,500: the discount does apply'
+  - a: mot:back
+    formule: =LET(p,B3*C3,IF(p>1500,p*0.95,p))
+    valeurs:
+      A1: Policy
+      B1: Base
+      C1: Factor
+      D1: Premium
+      A2: P-501
+      B2: 1,000
+      C2: '1.3'
+      A3: P-502
+      B3: 1,500
+      C3: '1.2'
+      A4: P-503
+      B4: '800'
+      C4: '0.9'
+      A5: P-504
+      B5: 1,200
+      C5: '1.4'
+      A6: P-505
+      B6: 1,000
+      C6: '1'
+      D2: 1,300
+      D3: 1,710
+      D4: '720'
+      D5: 1,596
+      D6: 1,000
+    note: null
+    resultat: Check a step, then put the calculation back
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: Check a step
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:back
+  voix: Here is the third example, a trick to check a formula. On the row of P-502, you replace the final calculation with
+    the name p. The cell shows one thousand eight hundred, the value of this step. You can see that it is indeed over one
+    thousand five hundred, so the discount must apply. Then you put the final calculation back, and the cell returns to one
+    thousand seven hundred and ten.
+- id: l3-erreur
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Policy
+      B1: Base
+      C1: Factor
+      D1: Premium
+      A2: P-501
+      B2: 1,000
+      C2: '1.3'
+      A3: P-502
+      B3: 1,500
+      C3: '1.2'
+      A4: P-503
+      B4: '800'
+      C4: '0.9'
+      A5: P-504
+      B5: 1,200
+      C5: '1.4'
+      A6: P-505
+      B6: 1,000
+      C6: '1'
+    actif: D2
+    zone_nom: D2
+    formule: =LET(p,B2*C2)
+  - a: mot:confirm
+    alerte:
+      titre: Microsoft Excel
+      texte: You've entered too few arguments for this function.
+  - a: mot:missing
+    alerte: null
+    note: The final calculation is missing
+  - a: mot:add
+    formule: =LET(p,B2*C2,IF(p>1500,p*0.95,p))
+    valeurs:
+      A1: Policy
+      B1: Base
+      C1: Factor
+      D1: Premium
+      A2: P-501
+      B2: 1,000
+      C2: '1.3'
+      A3: P-502
+      B3: 1,500
+      C3: '1.2'
+      A4: P-503
+      B4: '800'
+      C4: '0.9'
+      A5: P-504
+      B5: 1,200
+      C5: '1.4'
+      A6: P-505
+      B6: 1,000
+      C6: '1'
+      D2: 1,300
+    note: null
+    resultat: Always a calculation after the pairs
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: Forgetting the final calculation
+    couleur: orange
+  perso:
+    image: john-prof-determine
+  voix: Watch out for a common mistake. Here LET was written with the name p and its value, then the bracket was closed. You
+    confirm, and Excel refuses the formula, with the message too few arguments. The final calculation is missing, the last
+    argument. You add the calculation after the pairs, and the formula returns one thousand three hundred.
+- id: l3-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: LET
+  points:
+  - texte: 'LET(name,value,…,calculation): pairs, then the calculation'
+    a: mot:pairs
+  - texte: A name calculated once, reused everywhere
+    a: mot:reused
+  - texte: Replace the final calculation with a name to check a step
+    a: mot:check
+  - texte: Never forget the last argument
+    a: mot:forget
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+  voix: Here are the key points. LET takes pairs, a name and its value, then the final calculation. Each name is calculated
+    once and reused everywhere. To check a step, you briefly replace the final calculation with a name. And you never forget
+    the last argument.
