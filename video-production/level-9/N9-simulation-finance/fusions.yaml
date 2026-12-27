@@ -1,0 +1,215 @@
+# Vidéos fusionnées pour TikTok et Instagram, Niveau 9 (JG, 24/12/2026 : fusion dès le Niveau 2 ; format fusionné dès le départ).
+# Une compétence = une vidéo : la carte de chapitre (une seule introduction), la leçon complète, l'exercice corrigé de la
+# même compétence, puis « À retenir » comme conclusion unique. Le projet reste dans la vidéo longue.
+# Jamais de logo ; « Actu-Basics » en petit ; carte de fin « lien dans la bio », aucune mention de YouTube (DEC-071).
+# Un Short ne sort jamais avant sa vidéo longue (DEC-111).
+# Rendu : python3 ../../level-1/tools/fusion.py fr --config fusions.yaml --cours <dossier de la vidéo longue> --sortie <dossier>
+marque:
+  fr: Actu-Basics · Excel Niveau 9
+  en: Actu-Basics · Excel Level 9
+fin:
+  fr:
+    titre: Le cours complet du Niveau 9
+    lien: lien dans la bio
+  en:
+    titre: The full Level 9 course
+    lien: link in bio
+videos:
+- nom: competence-1-va-vc-vpm
+  morceaux:
+  - chapitre-1
+  - l1-definition
+  - l1-intuition
+  - l1-exemple-1
+  - l1-exemple-2
+  - l1-exemple-3
+  - l1-erreur
+  - ex-01-enonce
+  - ex-01-correction
+  - l1-retenir
+  titre:
+    fr: VA, VC, VPM et TAUX
+    en: PV, FV, PMT and RATE
+  legende:
+    fr: Capitaliser, actualiser, calculer la mensualité d'un prêt et son taux avec VC, VA, VPM et TAUX, le piège du taux annuel,
+      puis un exercice corrigé. Niveau 9, compétence 1.
+    en: Grow, discount, find a loan payment and its rate with FV, PV, PMT and RATE, the annual rate trap, then a worked exercise.
+      Level 9, skill 1.
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#VPM'
+    - '#MathsFinancières'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    en:
+    - '#Excel'
+    - '#PMT'
+    - '#FinancialMath'
+    - '#ExcelTips'
+    - '#Learn'
+- nom: competence-2-van-tri
+  morceaux:
+  - chapitre-2
+  - l2-definition
+  - l2-intuition
+  - l2-exemple-1
+  - l2-exemple-2
+  - l2-exemple-3
+  - l2-erreur
+  - ex-02-enonce
+  - ex-02-correction
+  - l2-retenir
+  titre:
+    fr: VAN, TRI et amortissement
+    en: NPV, IRR and amortization
+  legende:
+    fr: Décider d'un investissement avec la VAN et le TRI, construire un tableau d'amortissement, le piège de l'année 0, puis
+      un exercice corrigé. Niveau 9, compétence 2.
+    en: Decide on an investment with NPV and IRR, build an amortization table, the year 0 trap, then a worked exercise. Level
+      9, skill 2.
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#VAN'
+    - '#Finance'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    en:
+    - '#Excel'
+    - '#NPV'
+    - '#Finance'
+    - '#ExcelTips'
+    - '#Learn'
+- nom: competence-3-valeur-cible
+  morceaux:
+  - chapitre-3
+  - l3-definition
+  - l3-intuition
+  - l3-exemple-1
+  - l3-exemple-2
+  - l3-exemple-3
+  - l3-erreur
+  - ex-03-enonce
+  - ex-03-correction
+  - l3-retenir
+  titre:
+    fr: La valeur cible
+    en: Goal Seek
+  legende:
+    fr: 'Trouver la valeur d''entrée qui donne le résultat voulu avec la valeur cible : seuil de rentabilité, montant empruntable,
+      taux, puis un exercice corrigé. Niveau 9, compétence 3.'
+    en: 'Find the input that gives the result you want with Goal Seek: break-even, how much you can borrow, a rate, then a
+      worked exercise. Level 9, skill 3.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#ValeurCible'
+    - '#AnalyseScénarios'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    en:
+    - '#Excel'
+    - '#GoalSeek'
+    - '#WhatIfAnalysis'
+    - '#ExcelTips'
+    - '#Learn'
+- nom: competence-4-tables-scenarios
+  morceaux:
+  - chapitre-4
+  - l4-definition
+  - l4-intuition
+  - l4-exemple-1
+  - l4-exemple-2
+  - l4-exemple-3
+  - l4-erreur
+  - ex-04-enonce
+  - ex-04-correction
+  - l4-retenir
+  titre:
+    fr: Tables de données et scénarios
+    en: Data tables and scenarios
+  legende:
+    fr: 'Tester plusieurs hypothèses d''un coup : table à une entrée, table à deux entrées, gestionnaire de scénarios, puis
+      un exercice corrigé. Niveau 9, compétence 4.'
+    en: 'Test many assumptions at once: one-variable table, two-variable table, Scenario Manager, then a worked exercise.
+      Level 9, skill 4.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#TableDeDonnées'
+    - '#AnalyseScénarios'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    en:
+    - '#Excel'
+    - '#DataTable'
+    - '#WhatIfAnalysis'
+    - '#ExcelTips'
+    - '#Learn'
+- nom: competence-5-solveur
+  morceaux:
+  - chapitre-5
+  - l5-definition
+  - l5-intuition
+  - l5-exemple-1
+  - l5-exemple-2
+  - l5-exemple-3
+  - l5-erreur
+  - ex-05-enonce
+  - ex-05-correction
+  - l5-retenir
+  titre:
+    fr: Le Solveur
+    en: Solver
+  legende:
+    fr: 'Optimiser sous contraintes avec le Solveur : placement, meilleur mélange de contrats, contrainte entière oubliée,
+      puis un exercice corrigé. Niveau 9, compétence 5.'
+    en: 'Optimize under constraints with Solver: an investment, the best mix of policies, the forgotten integer constraint,
+      then a worked exercise. Level 9, skill 5.'
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#Solveur'
+    - '#Optimisation'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    en:
+    - '#Excel'
+    - '#Solver'
+    - '#Optimization'
+    - '#ExcelTips'
+    - '#Learn'
+- nom: competence-6-monte-carlo
+  morceaux:
+  - chapitre-6
+  - l6-definition
+  - l6-intuition
+  - l6-exemple-1
+  - l6-exemple-2
+  - l6-exemple-3
+  - l6-erreur
+  - ex-06-enonce
+  - ex-06-correction
+  - l6-retenir
+  titre:
+    fr: ALEA et Monte-Carlo
+    en: RAND and Monte Carlo
+  legende:
+    fr: Simuler le hasard avec ALEA, ALEA.ENTRE.BORNES et la loi normale inverse, mille années de sinistres et la réserve
+      à 99,5 %, puis un exercice corrigé. Niveau 9, compétence 6.
+    en: Simulate randomness with RAND, RANDBETWEEN and the inverse normal, a thousand years of claims and the 99.5% reserve,
+      then a worked exercise. Level 9, skill 6.
+  hashtags:
+    fr:
+    - '#Excel'
+    - '#MonteCarlo'
+    - '#Simulation'
+    - '#ExcelAstuces'
+    - '#Apprendre'
+    en:
+    - '#Excel'
+    - '#MonteCarlo'
+    - '#Simulation'
+    - '#ExcelTips'
+    - '#Learn'
