@@ -98,7 +98,7 @@ l1 = [
                  + [["Total", None, None]]), "actif": "C2", "zone_nom": "C2", "formule": "=B2/1,04^A2"},
    {"a": "mot:divise", "valeurs": {"C2": m(ACT[0])}, "note": "2 000 ÷ 1,04 = 1 923,08"},
    {"a": "mot:recopie", "selection": "C2:C11", "valeurs": {f"C{k + 2}": m(ACT[k]) for k in range(1, 10)},
-    "calcul": "2 000 ÷ 1,04¹⁰ = 1 351,13"},
+    "note": "2 000 ÷ 1,04¹⁰ = 1 351,13"},
    {"a": "mot:additionne", "selection": None, "actif": "C12", "zone_nom": "C12", "formule": "=SOMME(C2:C11)",
     "valeurs": {"C12": m(sum(ACT))}, "calcul": "2 000 × (1 − 1,04⁻¹⁰) ÷ 0,04 = 16 221,79"},
    {"a": "mot:écrit", "formule": F_VA, "hl": "formule", "taper": True},

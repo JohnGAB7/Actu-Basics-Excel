@@ -1,0 +1,82 @@
+# Excel Niveau 9 « Simulation et calculs financiers » — ouverture (EN) : seule salutation (DEC-057, DEC-080).
+# Le clip du bureau (DEC-078) est placé avant par assembler.py. Données fictives (Actu-Basics Assurance).
+# Traduction : traduction/appliquer.py
+langue: en
+nom_fichier: actu-basics-n9-opening-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+  annuler: Cancel
+sequences:
+- id: n9-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · LEVEL 9 · FULL COURSE
+  titre: Excel simulation and financial calculations
+  soustitre: 6 lessons, 6 worked exercises and a project
+  duree_min: 5
+  fondu: 0
+- id: n9-01-accueil
+  type: carton
+  surtitre: HELLO AND WELCOME
+  texte: All of Excel Level 9 in a single video
+  points:
+  - texte: Six lessons, with definitions and worked examples
+    a: mot:lessons
+  - texte: Six exercises, from simple to exam style
+    a: mot:exercises
+  - texte: A project, a thousand simulated years of claims
+    a: mot:project
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  bulle: Welcome!
+  a_bulle: 0.6
+  perso:
+    image: john-prof-invite
+  fondu: 0
+  voix: Hello and welcome to Actu-Basics! In this video, you follow all of Excel Level 9, simulation and financial calculations.
+    There are six lessons, then six fully worked exercises, and finally a project, a thousand simulated years of claims to
+    estimate a reserve.
+- id: n9-02-accroche
+  type: schema
+  colonnes: 2
+  lignes: 6
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Amount borrowed
+      B1: 20,000
+      A2: Annual rate
+      B2: 6%
+      A3: Term (months)
+      B3: '48'
+      A4: Monthly payment
+    actif: B4
+    zone_nom: B4
+    formule: ''
+  - a: mot:payment
+    selection: B4
+    note: Which monthly payment?
+  - a: mot:borrow
+    selection: B1
+    note: And how much can you borrow with €400 a month?
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: THE EXAM QUESTION
+    titre: One loan, two questions
+    couleur: or
+  perso:
+    image: john-prof-montre
+  voix: Let's start with an exam question. A loan of twenty thousand euros, over forty-eight months, at six percent a year.
+    What is the monthly payment? And if you can only pay four hundred euros a month, how much can you borrow? Keep your method
+    in mind. You will be able to answer both questions by lesson three.

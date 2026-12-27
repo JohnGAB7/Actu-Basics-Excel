@@ -1,0 +1,329 @@
+# Excel Niveau 9 — leçon 3 : valeur cible (EN). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; le tableur est dessiné par le moteur (schéma), pas une capture d'Excel.
+# Traduction : traduction/appliquer.py
+langue: en
+nom_fichier: actu-basics-n9-lesson-3-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+  annuler: Cancel
+sequences:
+- id: l3-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: 'Goal Seek: run a formula in reverse'
+  points:
+  - texte: Data, What-If Analysis, Goal Seek
+    a: mot:what-if
+  - texte: 'Set cell: the one that holds the formula'
+    a: mot:formula
+  - texte: 'To value: the result you want'
+    a: mot:want
+  - texte: 'By changing cell: a typed value, never a formula'
+    a: mot:never
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+  voix: Here is the definition first. Goal Seek is on the Data tab, in the What-If Analysis menu. You give it three things.
+    The set cell is the one that holds the formula. The to value is the result you want. The by changing cell is an input
+    of the model, a typed value, never a formula. Excel tries values, closer and closer, until it gets the result you want.
+- id: l3-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: You know the answer, you look for the input
+  points:
+  - texte: 'Usually: inputs, then result'
+    a: mot:usually
+  - texte: 'Goal Seek: wanted result, then input'
+    a: mot:then
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+  voix: In plain words, usually, you start from the inputs to find the result. With Goal Seek, you start from the result you
+    want, then Excel finds the input that leads to it.
+- id: l3-exemple-1
+  type: schema
+  colonnes: 2
+  lignes: 6
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Premiums
+      B1: 100,000
+      A2: Claims
+      B2: 72,000
+      A3: Expenses (20%)
+      B3: 20,000
+      A4: Result
+      B4: 8,000
+    actif: B4
+    zone_nom: B4
+    formule: =B1-B2-B3
+    note: B3 holds =20%*B1
+  - a: mot:open
+    boite:
+      titre: Goal Seek
+      champs:
+      - - Set cell
+        - B4
+      - - To value
+        - '0'
+      - - By changing cell
+        - B1
+    note: null
+  - a: mot:ok
+    boite: null
+    valeurs:
+      A1: Premiums
+      B1: 90,000
+      A2: Claims
+      B2: 72,000
+      A3: Expenses (20%)
+      B3: 18,000
+      A4: Result
+      B4: '0'
+    selection: B1
+  - a: mot:check
+    calcul: 0.8 × P = 72,000, so P = 72,000 ÷ 0.8 = 90,000
+    resultat: 'Break-even: €90,000 of premiums'
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: The break-even point
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:check
+  voix: Here is a first example. Actu-Basics Insurance collects one hundred thousand euros of premiums, pays seventy-two thousand
+    euros of claims, and its expenses are twenty percent of the premiums. The result is eight thousand euros. What level of
+    premiums gives a zero result? We open Goal Seek. The set cell is B4, the to value is zero, and the by changing cell is
+    B1. Then we click OK. Excel finds ninety thousand euros of premiums. We check by hand. Zero point eight times the premiums
+    remain after expenses, and this must equal seventy-two thousand. So the premiums are seventy-two thousand divided by zero
+    point eight, ninety thousand.
+- id: l3-exemple-2
+  type: schema
+  colonnes: 2
+  lignes: 6
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Amount borrowed
+      B1: 20,000
+      A2: Annual rate
+      B2: 6%
+      A3: Term (months)
+      B3: '48'
+      A4: Monthly payment
+      B4: '-469.70'
+    actif: B4
+    zone_nom: B4
+    formule: =PMT(B2/12,B3,B1)
+  - a: mot:open
+    boite:
+      titre: Goal Seek
+      champs:
+      - - Set cell
+        - B4
+      - - To value
+        - '-400'
+      - - By changing cell
+        - B1
+  - a: mot:ok
+    boite: null
+    valeurs:
+      A1: Amount borrowed
+      B1: 17,032.13
+      A2: Annual rate
+      B2: 6%
+      A3: Term (months)
+      B3: '48'
+      A4: Monthly payment
+      B4: '-400.00'
+    selection: B1
+  - a: mot:check
+    actif: B6
+    zone_nom: B6
+    formule: =PV(0.5%,48,-400)
+    valeurs:
+      A1: Amount borrowed
+      B1: 17,032.13
+      A2: Annual rate
+      B2: 6%
+      A3: Term (months)
+      B3: '48'
+      A4: Monthly payment
+      B4: '-400.00'
+      A6: Check
+      B6: 17,032.13
+    selection: null
+    resultat: 'With €400 a month: €17,032.13 can be borrowed'
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: How much to borrow for €400 a month?
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:check
+  voix: Let's move on to the second example, the exam question from the start. We take the loan of twenty thousand euros again.
+    You can only pay four hundred euros a month. So how much can you borrow? We open Goal Seek. We want B4 to reach minus
+    four hundred, by changing the amount in B1. Then we click OK. Excel finds seventeen thousand and thirty-two euros and
+    thirteen cents. A quick check with the PV function, which does this calculation in reverse directly. We get the same amount.
+- id: l3-exemple-3
+  type: schema
+  colonnes: 2
+  lignes: 6
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Investment
+      B1: 10,000
+      A2: Annual rate
+      B2: 3.00%
+      A3: Years
+      B3: '5'
+      A4: Final value
+      B4: 11,592.74
+    actif: B4
+    zone_nom: B4
+    formule: =FV(B2,B3,0,-B1)
+  - a: mot:open
+    boite:
+      titre: Goal Seek
+      champs:
+      - - Set cell
+        - B4
+      - - To value
+        - '12000'
+      - - By changing cell
+        - B2
+  - a: mot:ok
+    boite: null
+    valeurs:
+      A1: Investment
+      B1: 10,000
+      A2: Annual rate
+      B2: 3.71%
+      A3: Years
+      B3: '5'
+      A4: Final value
+      B4: 12,000.00
+    selection: B2
+  - a: mot:formula
+    calcul: 1.2^(1/5) − 1 = 3.71%
+    resultat: You need 3.71% a year
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: The rate to reach €12,000
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:formula
+  voix: Here is the third example. The investment of ten thousand euros at three percent gives eleven thousand five hundred
+    and ninety-two euros in five years. What rate would reach twelve thousand euros? We open Goal Seek, B4 must equal twelve
+    thousand, by changing the rate in B2. Then we click OK. Excel finds three point seven one percent. Here, a formula also
+    exists. One point two to the power of one fifth, minus one, gives the same rate.
+- id: l3-erreur
+  type: schema
+  colonnes: 2
+  lignes: 6
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Premiums
+      B1: 100,000
+      A2: Claims
+      B2: 72,000
+      A3: Expenses (20%)
+      B3: 20,000
+      A4: Result
+      B4: 8,000
+    actif: B4
+    zone_nom: B4
+    formule: =B1-B2-B3
+  - a: mot:expenses
+    boite:
+      titre: Goal Seek
+      champs:
+      - - Set cell
+        - B4
+      - - To value
+        - '0'
+      - - By changing cell
+        - B3
+  - a: mot:message
+    boite:
+      titre: Goal Seek
+      texte: Cell must contain a value.
+      boutons:
+      - OK
+    faux: true
+  - a: mot:typed
+    boite: null
+    faux: false
+    selection: B1
+    note: 'By changing cell: B1, a typed value'
+    resultat: Change an input, never a formula
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: A formula as the changing cell
+    couleur: orange
+  perso:
+    image: john-prof-determine
+  voix: Watch out for a common mistake. We want a zero result, and we choose to change the expenses, cell B3. Excel shows
+    a message. Cell must contain a value. Cell B3 holds a formula, twenty percent of the premiums, and Excel cannot overwrite
+    it. The by changing cell must be a typed input, here the premiums in B1.
+- id: l3-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: Goal Seek
+  points:
+  - texte: Data, What-If Analysis, Goal Seek
+    a: mot:what-if
+  - texte: 'Set cell: the formula · changing cell: a typed input'
+    a: mot:input
+  - texte: Only one changing cell
+    a: mot:only
+  - texte: Check with an inverse formula when one exists
+    a: mot:inverse
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+  voix: Here are the key points. Goal Seek is under Data, then What-If Analysis. The set cell holds the formula, and the by
+    changing cell is a typed input. Goal Seek changes only one cell. And you check the result with an inverse formula when
+    one exists.

@@ -259,7 +259,7 @@ sequences:
       C9: 1 461,38
       C10: 1 405,17
       C11: 1 351,13
-    calcul: 2 000 ÷ 1,04¹⁰ = 1 351,13
+    note: 2 000 ÷ 1,04¹⁰ = 1 351,13
   - a: mot:additionne
     selection: null
     actif: C12

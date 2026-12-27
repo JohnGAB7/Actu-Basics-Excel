@@ -1,0 +1,364 @@
+# Excel Niveau 9 — leçon 4 : tables de données et scénarios (EN). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; le tableur est dessiné par le moteur (schéma), pas une capture d'Excel.
+# Traduction : traduction/appliquer.py
+langue: en
+nom_fichier: actu-basics-n9-lesson-4-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+  annuler: Cancel
+sequences:
+- id: l4-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: Vary the inputs of a model
+  points:
+  - texte: 'Data table: one result for each value of an input'
+    a: mot:each
+  - texte: 'Two inputs: a grid, formula in the corner'
+    a: mot:corner
+  - texte: 'Scenario Manager: named sets of values'
+    a: mot:named
+  - texte: 'Summary: every scenario side by side'
+    a: mot:side
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+  voix: Here is the definition first. A data table, in What-If Analysis, computes a result for each value of an input. You
+    type the values to test in a column, the result formula at the top, on the right, and you give the input cell that Excel
+    must replace. With two inputs, you get a grid, with the formula in the corner. The Scenario Manager stores named sets
+    of values, and its summary shows them side by side.
+- id: l4-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: Every assumption at a glance
+  points:
+  - texte: No need to retype each value
+    a: mot:retyping
+  - texte: You see how the result reacts
+    a: mot:reacts
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+  voix: In plain words, instead of retyping each value to see what changes, you see every assumption at a glance, and you
+    understand how the result reacts.
+- id: l4-exemple-1
+  type: schema
+  colonnes: 5
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Amount
+      B1: 20,000
+      A2: Annual rate
+      B2: 6%
+      A3: Term (months)
+      B3: '48'
+      A4: Monthly payment
+      B4: '-469.70'
+      D1: Rate
+      E1: Monthly payment
+      D2: 4%
+      D3: 5%
+      D4: 6%
+      D5: 7%
+    actif: E1
+    zone_nom: E1
+    formule: =B4
+  - a: mot:returns
+    valeurs:
+      A1: Amount
+      B1: 20,000
+      A2: Annual rate
+      B2: 6%
+      A3: Term (months)
+      B3: '48'
+      A4: Monthly payment
+      B4: '-469.70'
+      D1: Rate
+      E1: '-469.70'
+      D2: 4%
+      D3: 5%
+      D4: 6%
+      D5: 7%
+    selection: D1:E5
+  - a: mot:open
+    boite:
+      titre: Data Table
+      champs:
+      - - Row input cell
+        - ''
+      - - Column input cell
+        - B2
+  - a: mot:ok
+    boite: null
+    valeurs:
+      A1: Amount
+      B1: 20,000
+      A2: Annual rate
+      B2: 6%
+      A3: Term (months)
+      B3: '48'
+      A4: Monthly payment
+      B4: '-469.70'
+      D1: Rate
+      E1: '-469.70'
+      D2: 4%
+      D3: 5%
+      D4: 6%
+      D5: 7%
+      E2: '-451.58'
+      E3: '-460.59'
+      E4: '-469.70'
+      E5: '-478.92'
+    note: Each row replaces B2 with its rate
+  - a: mot:point
+    selection: E2:E5
+    resultat: 'One rate point: about €9 a month'
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: A one-variable data table
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:point
+  voix: Here is a first example. We take the loan of twenty thousand euros over forty-eight months again. In D2 to D5, we
+    type four rates, from four to seven percent. In E1, the formula =B4 returns the model's monthly payment. We select D1
+    to E5 and open the data table. The rates are in a column, so the column input cell is B2. Then we click OK. Each row replaces
+    B2 with its rate and recalculates the payment. One rate point costs about nine euros a month.
+- id: l4-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 230
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: '-469.70'
+      B1: '36'
+      C1: '48'
+      D1: '60'
+      A2: 4%
+      A3: 5%
+      A4: 6%
+      A5: 7%
+    actif: A1
+    zone_nom: A1
+    formule: =B4
+    note: Terms in a row, rates in a column, formula in the corner
+    selection: A1:D5
+  - a: mot:open
+    boite:
+      titre: Data Table
+      champs:
+      - - Row input cell
+        - B3
+      - - Column input cell
+        - B2
+    note: null
+  - a: mot:ok
+    boite: null
+    valeurs:
+      A1: '-469.70'
+      B1: '36'
+      C1: '48'
+      D1: '60'
+      A2: 4%
+      A3: 5%
+      A4: 6%
+      A5: 7%
+      B2: '-590.48'
+      C2: '-451.58'
+      D2: '-368.33'
+      B3: '-599.42'
+      C3: '-460.59'
+      D3: '-377.42'
+      B4: '-608.44'
+      C4: '-469.70'
+      D4: '-386.66'
+      B5: '-617.54'
+      C5: '-478.92'
+      D5: '-396.02'
+  - a: mot:longer
+    selection: B4:D4
+    note: 'At 6%: 608.44 · 469.70 · 386.66'
+    resultat: A longer term lowers the monthly payment
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: A rate and term grid
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:longer
+  voix: Let's move on to the second example, a two-variable table. In the corner, A1, the formula =B4. The terms, thirty-six,
+    forty-eight and sixty months, are in a row. The rates are in a column. We select the whole grid and open the data table.
+    The row input cell is the term, B3, and the column input cell is the rate, B2. We click OK, and the twelve monthly payments
+    appear. A longer term lowers the payment, but you pay for longer.
+- id: l4-exemple-3
+  type: schema
+  colonnes: 4
+  lignes: 5
+  largeur_cellule: 230
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      B1: Claims
+      C1: Expenses
+      D1: Result
+      A2: Optimistic
+      A3: Central
+      A4: Pessimistic
+    actif: B3
+    zone_nom: B3
+    formule: ''
+  - a: mot:add
+    boite:
+      titre: Edit Scenario
+      champs:
+      - - Scenario name
+        - Optimistic
+      - - Changing cells
+        - B2,B3
+  - a: mot:summary
+    boite: null
+    valeurs:
+      B1: Claims
+      C1: Expenses
+      D1: Result
+      A2: Optimistic
+      A3: Central
+      A4: Pessimistic
+      B2: 65,000
+      C2: 18%
+      D2: 17,000
+      B3: 72,000
+      C3: 20%
+      D3: 8,000
+      B4: 85,000
+      C4: 22%
+      D4: -7,000
+  - a: mot:pessimistic#2
+    selection: D4
+    calcul: 100,000 − 85,000 − 22,000 = −7,000
+    resultat: The pessimistic scenario loses €7,000
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: Three scenarios and their summary
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:pessimistic#2
+  voix: Here is the third example, the Scenario Manager. For one hundred thousand euros of premiums, Actu-Basics Insurance
+    imagines three scenarios for claims and expenses. In the manager, we add the Optimistic scenario, with its changing cells,
+    then the Central and the Pessimistic ones. The Summary button creates a table that shows all three side by side. Optimistic,
+    the result is seventeen thousand euros. Central, eight thousand remain. In the pessimistic scenario, one hundred thousand
+    minus eighty-five thousand minus twenty-two thousand gives a loss of seven thousand euros.
+- id: l4-erreur
+  type: schema
+  colonnes: 5
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Amount
+      B1: 20,000
+      A2: Annual rate
+      B2: 6%
+      A3: Term (months)
+      B3: '48'
+      A4: Monthly payment
+      B4: '-469.70'
+      D1: Rate
+      E1: Monthly payment
+      D2: 4%
+      D3: 5%
+      D4: 6%
+      D5: 7%
+    actif: E1
+    zone_nom: E1
+    formule: =B4
+    selection: D1:E5
+  - a: mot:sheet
+    boite:
+      titre: Data Table
+      champs:
+      - - Row input cell
+        - ''
+      - - Column input cell
+        - Assumptions!B2
+  - a: mot:message
+    boite:
+      titre: Data Table
+      texte: Input cell reference is not valid.
+      boutons:
+      - OK
+    faux: true
+  - a: mot:same
+    boite: null
+    faux: false
+    note: The input cell must be on the same sheet as the table
+    resultat: Table and input cell on the same sheet
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: An input cell on another sheet
+    couleur: orange
+  perso:
+    image: john-prof-determine
+  voix: Watch out for a common mistake. The table is on one sheet, and we choose an input cell on another sheet, the assumptions
+    sheet. Excel shows a message. Input cell reference is not valid. The input cell must be on the same sheet as the table.
+    Place the table next to the model, or link a cell of this sheet to the assumptions.
+- id: l4-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: Data tables and scenarios
+  points:
+  - texte: 'One input: values in a column, formula top right'
+    a: mot:right
+  - texte: 'Two inputs: formula in the corner, one input in a row, one in a column'
+    a: mot:corner
+  - texte: Input cell on the same sheet as the table
+    a: mot:sheet
+  - texte: 'Scenarios: named sets, compared by the summary'
+    a: mot:summary
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+  voix: Here are the key points. For a one-variable table, the values go in a column and the formula at the top right. With
+    two inputs, the formula goes in the corner, with one input in a row and one in a column. The input cell is on the same
+    sheet as the table. And scenarios are named sets, compared by the summary.

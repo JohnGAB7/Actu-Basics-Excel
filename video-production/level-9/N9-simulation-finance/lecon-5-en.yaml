@@ -1,0 +1,419 @@
+# Excel Niveau 9 — leçon 5 : Solveur (EN). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; le tableur est dessiné par le moteur (schéma), pas une capture d'Excel.
+# Traduction : traduction/appliquer.py
+langue: en
+nom_fichier: actu-basics-n9-lesson-5-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+  annuler: Cancel
+sequences:
+- id: l5-definition
+  type: carton
+  surtitre: DEFINITION
+  texte: 'Solver: optimize under constraints'
+  points:
+  - texte: 'An add-in to enable once: File, Options, Add-ins'
+    a: mot:enable
+  - texte: 'Objective: a cell to maximize, minimize or set'
+    a: mot:equal
+  - texte: 'Changing cells: the levers · constraints: the rules'
+    a: mot:rules
+  - texte: 'Method: Simplex LP if the model is linear'
+    a: mot:linear
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+  voix: Here is the definition first. Solver is an Excel add-in, which you enable once, in File, Options, Add-ins. It then
+    appears on the Data tab. You give it an objective, a cell to make as large as possible, as small as possible, or equal
+    to a value. You give it the changing cells, which are the levers, and constraints, which are the rules to respect. Finally,
+    you choose a method, the simplex method when the model is linear, and the nonlinear method otherwise.
+- id: l5-intuition
+  type: carton
+  surtitre: IN PLAIN WORDS
+  texte: A Goal Seek with several levers and rules
+  points:
+  - texte: Several cells at once
+    a: mot:once
+  - texte: The best solution, not just a solution
+    a: mot:best
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+  voix: In plain words, Solver is a more powerful Goal Seek. It moves several cells at once, it respects rules, and it looks
+    for the best solution, not just a solution.
+- id: l5-exemple-1
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 250
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      B1: Amount
+      C1: Return
+      A2: Stocks (7%)
+      B2: 500,000
+      C2: 35,000
+      A3: Bonds (3%)
+      B3: 500,000
+      C3: 15,000
+      A4: Total
+      B4: 1,000,000
+      C4: 50,000
+    actif: C4
+    zone_nom: C4
+    formule: =C2+C3
+    note: 'Rule: at most 30% in stocks'
+  - a: mot:open
+    boite:
+      titre: Solver Parameters
+      champs:
+      - - Set Objective
+        - C4
+      - - To
+        - Max
+      - - Changing cells
+        - B2:B3
+      - - Constraints
+        - B4 = 1,000,000 · B2 <= 30% × B4
+    note: null
+  - a: mot:solve
+    boite: null
+    valeurs:
+      B1: Amount
+      C1: Return
+      A2: Stocks (7%)
+      B2: 300,000
+      C2: 21,000
+      A3: Bonds (3%)
+      B3: 700,000
+      C3: 21,000
+      A4: Total
+      B4: 1,000,000
+      C4: 42,000
+  - a: mot:points
+    calcul: 300,000 × 7% + 700,000 × 3% = 42,000
+    resultat: 'As many stocks as allowed: €42,000 a year'
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 1
+    titre: Invest a million under a prudence rule
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:points
+  voix: Here is a first example. Actu-Basics Insurance invests one million euros. Stocks return seven percent, bonds three
+    percent, but the prudence rule limits stocks to thirty percent of the total. Now we open Solver. The objective is the
+    total return in C4, to maximize. The changing cells are the two amounts. The constraints are a total of one million, and
+    stocks less than or equal to thirty percent of the total. Then we click Solve. Solver puts three hundred thousand euros
+    in stocks and seven hundred thousand in bonds, for forty-two thousand euros a year. It makes perfect sense. Each euro
+    in stocks earns four more points, so you put in as much as allowed.
+- id: l5-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 230
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      B1: Car
+      C1: Home
+      D1: Total
+      A2: Policies
+      B2: '0'
+      C2: '0'
+      A3: Unit margin
+      B3: '120'
+      C3: '90'
+      D3: '0'
+      A4: Advice (h)
+      B4: '2'
+      C4: '3'
+      D4: 0 / 175
+      A5: Checking (h)
+      B5: '3'
+      C5: '1'
+      D5: 0 / 120
+    actif: D3
+    zone_nom: D3
+    formule: =SUMPRODUCT(B2:C2,B3:C3)
+    note: How many policies of each kind?
+  - a: mot:open
+    boite:
+      titre: Solver Parameters
+      champs:
+      - - Set Objective
+        - D3
+      - - To
+        - Max
+      - - Changing cells
+        - B2:C2
+      - - Constraints
+        - D4 <= 175 · D5 <= 120 · B2:C2 = integer
+    note: null
+  - a: mot:solve
+    boite: null
+    valeurs:
+      B1: Car
+      C1: Home
+      D1: Total
+      A2: Policies
+      B2: '26'
+      C2: '41'
+      A3: Unit margin
+      B3: '120'
+      C3: '90'
+      D3: 6,810
+      A4: Advice (h)
+      B4: '2'
+      C4: '3'
+      D4: 175 / 175
+      A5: Checking (h)
+      B5: '3'
+      C5: '1'
+      D5: 119 / 120
+  - a: mot:check
+    calcul: 26 × 120 + 41 × 90 = 3,120 + 3,690 = 6,810
+    note: 2 × 26 + 3 × 41 = 175 h · 3 × 26 + 41 = 119 h
+    resultat: '26 Car and 41 Home: €6,810'
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 2
+    titre: The best mix of policies
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:check
+  voix: Let's move on to the second example. An agency sells Car policies, with a margin of one hundred and twenty euros,
+    and Home policies, with a margin of ninety euros. A Car policy needs two hours of advice and three hours of checking.
+    A Home policy, three hours of advice and one of checking. The agency has one hundred and seventy-five hours of advice
+    and one hundred and twenty of checking. The total margin is computed with SUMPRODUCT, seen in Level 8. We open Solver,
+    objective D3 to maximize, changing cells B2 and C2, constraints on the hours, and whole numbers of policies. Then we click
+    Solve. Twenty-six Car policies and forty-one Home policies. We check the result. The margin is six thousand eight hundred
+    and ten euros, and the hours stay within the limits.
+- id: l5-exemple-3
+  type: schema
+  colonnes: 3
+  lignes: 9
+  largeur_cellule: 260
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Year
+      B1: Cash flow
+      C1: Discounted
+      A2: '0'
+      B2: -50,000
+      A3: '1'
+      B3: 15,000
+      A4: '2'
+      B4: 18,000
+      A5: '3'
+      B5: 20,000
+      A6: '4'
+      B6: 12,000
+      A8: NPV
+      B8: 4,017.99
+      A9: Rate
+      B9: 8.00%
+    actif: B8
+    zone_nom: B8
+    formule: =NPV(B9,B3:B6)+B2
+    note: 'Trial rate in B9: 8%'
+  - a: mot:open
+    boite:
+      titre: Solver Parameters
+      champs:
+      - - Set Objective
+        - B8
+      - - To
+        - Value Of 0
+      - - Changing cells
+        - B9
+      - - Constraints
+        - B9 >= 0 · GRG Nonlinear method
+    note: null
+  - a: mot:solve
+    boite: null
+    valeurs:
+      A1: Year
+      B1: Cash flow
+      C1: Discounted
+      A2: '0'
+      B2: -50,000
+      A3: '1'
+      B3: 15,000
+      A4: '2'
+      B4: 18,000
+      A5: '3'
+      B5: 20,000
+      A6: '4'
+      B6: 12,000
+      A8: NPV
+      B8: '0.00'
+      A9: Rate
+      B9: 11.62%
+    selection: B9
+    note: Solver finds B9 = 11.62%
+  - a: mot:irr
+    resultat: The same rate as the IRR function
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXAMPLE 3
+    titre: Find the IRR again with Solver
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:irr
+  voix: Here is the third example. Solver can also set a cell to a value. We take the project from the previous lesson again.
+    In B9, we put a trial rate, and in B8, the NPV at this rate. Now we open Solver. The objective B8 must equal zero, the
+    changing cell is the rate B9, which must stay positive. The model is not linear, so we choose the nonlinear method. Then
+    we click Solve. Solver finds eleven point six two percent, exactly the IRR.
+- id: l5-erreur
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 230
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      B1: Car
+      C1: Home
+      D1: Total
+      A2: Policies
+      B2: '0'
+      C2: '0'
+      A3: Unit margin
+      B3: '120'
+      C3: '90'
+      D3: '0'
+      A4: Advice (h)
+      B4: '2'
+      C4: '3'
+      D4: 0 / 175
+      A5: Checking (h)
+      B5: '3'
+      C5: '1'
+      D5: 0 / 120
+    actif: D3
+    zone_nom: D3
+    formule: =SUMPRODUCT(B2:C2,B3:C3)
+  - a: mot:forget
+    boite:
+      titre: Solver Parameters
+      champs:
+      - - Set Objective
+        - D3
+      - - To
+        - Max
+      - - Changing cells
+        - B2:C2
+      - - Constraints
+        - D4 <= 175 · D5 <= 120
+    note: null
+  - a: mot:half
+    boite: null
+    valeurs:
+      B1: Car
+      C1: Home
+      D1: Total
+      A2: Policies
+      B2: '26.43'
+      C2: '40.71'
+      A3: Unit margin
+      B3: '120'
+      C3: '90'
+      D3: '6835.71'
+      A4: Advice (h)
+      B4: '2'
+      C4: '3'
+      D4: 175 / 175
+      A5: Checking (h)
+      B5: '3'
+      C5: '1'
+      D5: 120 / 120
+    faux: true
+    note: 26.43 policies? Impossible
+  - a: mot:integer
+    faux: false
+    valeurs:
+      B1: Car
+      C1: Home
+      D1: Total
+      A2: Policies
+      B2: '26'
+      C2: '41'
+      A3: Unit margin
+      B3: '120'
+      C3: '90'
+      D3: 6,810
+      A4: Advice (h)
+      B4: '2'
+      C4: '3'
+      D4: 175 / 175
+      A5: Checking (h)
+      B5: '3'
+      C5: '1'
+      D5: 119 / 120
+    note: Constraint B2:C2 = integer
+    resultat: 'Whole policies: 26 and 41'
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: COMMON MISTAKE
+    titre: Policies in pieces
+    couleur: orange
+  perso:
+    image: john-prof-determine
+  voix: Watch out for a common mistake. We forget the whole number constraint. Solver answers twenty-six point four three
+    Car policies, and forty point seven one Home policies. You cannot sell half a policy. We add the integer constraint on
+    B2 and C2, and we get twenty-six and forty-one again. Be careful, rounding the first answer is not always enough, and
+    can break a constraint.
+- id: l5-retenir
+  type: carton
+  surtitre: KEY POINTS
+  texte: Solver
+  points:
+  - texte: 'Objective: maximize, minimize or reach a value'
+    a: mot:reach
+  - texte: Changing cells, then constraints, one by one
+    a: mot:one
+  - texte: Simplex LP if linear, GRG Nonlinear otherwise
+    a: mot:otherwise
+  - texte: Integer constraint for whole quantities
+    a: mot:whole
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+  voix: Here are the key points. Solver has an objective, maximize, minimize or reach a value. You give it the changing cells,
+    then the constraints, one by one. You choose the simplex method if the model is linear, and the nonlinear method otherwise.
+    And you add the integer constraint for whole quantities.
