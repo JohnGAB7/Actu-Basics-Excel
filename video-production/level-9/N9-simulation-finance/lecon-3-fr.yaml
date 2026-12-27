@@ -251,6 +251,83 @@ sequences:
     poses:
     - image: john-prof-pouce
       a: mot:formule
+- id: l3-exemple-4
+  type: schema
+  colonnes: 2
+  lignes: 5
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Besoin net
+      B1: 20 000
+      A2: Frais (2 % du prêt)
+      A3: Montant emprunté
+    actif: B2
+    zone_nom: B2
+    formule: ''
+  - a: mot:écrit
+    formule: =2%*B3
+    valeurs:
+      A1: Besoin net
+      B1: 20 000
+      A2: Frais (2 % du prêt)
+      A3: Montant emprunté
+      B2: 0,00
+    taper: true
+  - a: mot:b3#2
+    actif: B3
+    zone_nom: B3
+    formule: =B1+B2
+    valeurs:
+      A1: Besoin net
+      B1: 20 000
+      A2: Frais (2 % du prêt)
+      A3: Montant emprunté
+      B2: 0,00
+      B3: 0,00
+  - a: mot:avertissement
+    boite:
+      titre: Microsoft Excel
+      texte: Il existe une ou plusieurs références circulaires…
+      boutons:
+      - OK
+  - a: mot:itératif
+    boite: null
+    note: 'Fichier, Options, Formules : Activer le calcul itératif'
+  - a: mot:boucle
+    calcul: 'B3 : 20 000 → 20 400 → 20 408 → 20 408,16'
+    valeurs:
+      A1: Besoin net
+      B1: 20 000
+      A2: Frais (2 % du prêt)
+      A3: Montant emprunté
+      B2: 408,16
+      B3: 20 408,16
+  - a: mot:vérification
+    calcul: 20 000 ÷ 0,98 = 20 408,16
+    resultat: Emprunter 20 408,16 € pour garder 20 000 €
+  voix: Voici un quatrième exemple, une référence circulaire voulue. Une référence circulaire est une formule qui dépend de
+    sa propre cellule, directement ou par d'autres cellules. Actu-Basics Assurance, entreprise fictive, a besoin de vingt
+    mille euros nets. La banque prend des frais de deux pour cent du montant emprunté. Les frais dépendent donc du montant,
+    et le montant dépend des frais. En B2, on écrit les frais, deux pour cent de B3. En B3, le montant emprunté vaut B1 plus
+    B2. Excel affiche un avertissement de référence circulaire. Pour la résoudre volontairement, on active le calcul itératif,
+    dans Fichier, Options, Formules. Excel recalcule alors en boucle. Vingt mille, puis vingt mille quatre cents, puis vingt
+    mille quatre cent huit, et la valeur se stabilise. Vérification, vingt mille divisé par zéro virgule neuf huit donne vingt
+    mille quatre cent huit euros et seize centimes. Il faut donc emprunter ce montant pour garder vingt mille euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 4
+    titre: Une référence circulaire voulue
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:vérification
 - id: l3-erreur
   type: schema
   colonnes: 2
@@ -319,9 +396,11 @@ sequences:
     a: mot:seule
   - texte: Vérifier par une formule inverse quand elle existe
     a: mot:inverse
+  - texte: 'Référence circulaire voulue : activer le calcul itératif'
+    a: mot:circulaire
   voix: Ce qu'il faut retenir. La valeur cible est dans Données, puis Analyse de scénarios. La cellule à définir contient
-    la formule, et la cellule à modifier est une entrée saisie. La valeur cible ne modifie qu'une seule cellule. Et on vérifie
-    le résultat par une formule inverse quand elle existe.
+    la formule, et la cellule à modifier est une entrée saisie. La valeur cible ne modifie qu'une seule cellule. On vérifie
+    le résultat par une formule inverse quand elle existe. Et pour une référence circulaire voulue, on active le calcul itératif.
   apres: 0.8
   bruitages: true
   zoom_continu: true

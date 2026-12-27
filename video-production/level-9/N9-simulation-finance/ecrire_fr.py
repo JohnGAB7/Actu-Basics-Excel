@@ -259,6 +259,7 @@ BOITE_VC = lambda d, v, c: {"titre": "Valeur cible", "champs": [["Cellule à dé
 RES_T = T([["Primes", "100 000"], ["Sinistres", "72 000"], ["Frais (20 %)", "20 000"], ["Résultat", "8 000"]])
 EMPR = VA(0.005, 48, -400)                                            # 17 032,13
 TX12 = 1.2 ** (1 / 5) - 1                                             # 3,71 %
+CIRC = 20000 / 0.98             # montant emprunté quand les frais valent 2 % de ce montant (point fixe)
 l3 = [
  carton("l3-definition", DEF, "Valeur cible : faire marcher une formule à l'envers", [
    ("Données, Analyse de scénarios, Valeur cible", "mot:scénarios"),
@@ -313,6 +314,30 @@ l3 = [
   "cible, B4 doit valoir douze mille, en modifiant le taux B2. On clique sur OK. Excel trouve trois virgule sept un "
   "pour cent. Ici, une formule existe aussi. Un virgule deux puissance un cinquième, moins un, donne le même taux.",
   "Le taux pour atteindre 12 000 €", etiquette="EXEMPLE 3", larg=300, poses=[("john-prof-pouce", "mot:formule")]),
+ sch("l3-exemple-4", 2, 5, [
+   {"valeurs": T([["Besoin net", "20 000"], ["Frais (2 % du prêt)", ""], ["Montant emprunté", ""]]), "actif": "B2",
+    "zone_nom": "B2", "formule": ""},
+   {"a": "mot:écrit", "formule": "=2%*B3", "valeurs": {"B2": "0,00"}, "taper": True},
+   {"a": "mot:b3#2", "actif": "B3", "zone_nom": "B3", "formule": "=B1+B2", "valeurs": {"B3": "0,00"}},
+   {"a": "mot:avertissement", "boite": {"titre": "Microsoft Excel",
+                                        "texte": "Il existe une ou plusieurs références circulaires…",
+                                        "boutons": ["OK"]}},
+   {"a": "mot:itératif", "boite": None,
+    "note": "Fichier, Options, Formules : Activer le calcul itératif"},
+   {"a": "mot:boucle", "calcul": "B3 : 20 000 → 20 400 → 20 408 → 20 408,16",
+    "valeurs": {"B2": m(CIRC * 0.02), "B3": m(CIRC)}},
+   {"a": "mot:vérification", "calcul": "20 000 ÷ 0,98 = 20 408,16",
+    "resultat": "Emprunter 20 408,16 € pour garder 20 000 €"}],
+  "Voici un quatrième exemple, une référence circulaire voulue. Une référence circulaire est une formule qui dépend "
+  "de sa propre cellule, directement ou par d'autres cellules. Actu-Basics Assurance, entreprise fictive, a besoin de "
+  "vingt mille euros nets. La banque prend des frais de deux pour cent du montant emprunté. Les frais dépendent donc "
+  "du montant, et le montant dépend des frais. En B2, on écrit les frais, deux pour cent de B3. En B3, le montant "
+  "emprunté vaut B1 plus B2. Excel affiche un avertissement de référence circulaire. Pour la résoudre volontairement, "
+  "on active le calcul itératif, dans Fichier, Options, Formules. Excel recalcule alors en boucle. Vingt mille, puis "
+  "vingt mille quatre cents, puis vingt mille quatre cent huit, et la valeur se stabilise. Vérification, vingt mille "
+  "divisé par zéro virgule neuf huit donne vingt mille quatre cent huit euros et seize centimes. Il faut donc "
+  "emprunter ce montant pour garder vingt mille euros.",
+  "Une référence circulaire voulue", etiquette="EXEMPLE 4", larg=300, poses=[("john-prof-pouce", "mot:vérification")]),
  sch("l3-erreur", 2, 6, [
    {"valeurs": RES_T, "actif": "B4", "zone_nom": "B4", "formule": "=B1-B2-B3"},
    {"a": "mot:frais", "boite": BOITE_VC("B4", "0", "B3")},
@@ -329,10 +354,12 @@ l3 = [
    ("Données, Analyse de scénarios, Valeur cible", "mot:scénarios"),
    ("À définir : la formule · à modifier : une entrée saisie", "mot:entrée"),
    ("Une seule cellule à modifier", "mot:seule"),
-   ("Vérifier par une formule inverse quand elle existe", "mot:inverse")],
+   ("Vérifier par une formule inverse quand elle existe", "mot:inverse"),
+   ("Référence circulaire voulue : activer le calcul itératif", "mot:circulaire")],
   "Ce qu'il faut retenir. La valeur cible est dans Données, puis Analyse de scénarios. La cellule à définir contient "
-  "la formule, et la cellule à modifier est une entrée saisie. La valeur cible ne modifie qu'une seule cellule. Et "
-  "on vérifie le résultat par une formule inverse quand elle existe.", image="john-prof-pouce"),
+  "la formule, et la cellule à modifier est une entrée saisie. La valeur cible ne modifie qu'une seule cellule. On "
+  "vérifie le résultat par une formule inverse quand elle existe. Et pour une référence circulaire voulue, on active "
+  "le calcul itératif.", image="john-prof-pouce"),
 ]
 
 # ======================================================================== leçon 4 : tables de données et scénarios

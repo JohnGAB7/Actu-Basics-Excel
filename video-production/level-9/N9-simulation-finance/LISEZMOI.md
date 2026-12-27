@@ -9,7 +9,7 @@ Conception (ancrage examen FM, MO-211, cartes de conception, jumeau interactif p
 |---|---|
 | 1 | VA, VC, VPM et TAUX (PV, FV, PMT, RATE) |
 | 2 | VAN, TRI et tableau d'amortissement (NPV, IRR) |
-| 3 | La valeur cible (Goal Seek) |
+| 3 | La valeur cible (Goal Seek), référence circulaire voulue et calcul itératif |
 | 4 | Tables de données à une et deux entrées, gestionnaire de scénarios |
 | 5 | Le Solveur (contraintes, variables entières, méthode du simplexe) |
 | 6 | ALEA, ALEA.ENTRE.BORNES, loi normale inverse et Monte-Carlo (RAND, RANDBETWEEN, NORM.INV) |

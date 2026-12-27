@@ -32,6 +32,18 @@ VOIX = {
   "must equal twelve thousand, by changing the rate in B2. Then we click OK. Excel finds three point seven one percent. "
   "Here, a formula also exists. One point two to the power of one fifth, minus one, gives the same rate.",
   {"ouvre": "open", "ok": "ok", "formule": "formula"}),
+ "l3-exemple-4": (
+  "Here is a fourth example, an intended circular reference. A circular reference is a formula that depends on its "
+  "own cell, directly or through other cells. Actu-Basics Insurance, a fictional company, needs twenty thousand euros "
+  "net. The bank charges fees of two percent of the amount borrowed. So the fees depend on the amount, and the amount "
+  "depends on the fees. In B2, we write the fees, two percent of B3. In B3, the amount borrowed equals B1 plus B2. "
+  "Excel shows a circular reference warning. To solve it on purpose, we turn on iterative calculation, in File, "
+  "Options, Formulas. Excel then recalculates in a loop. Twenty thousand, then twenty thousand four hundred, then "
+  "twenty thousand four hundred and eight, and the value settles. As a check, twenty thousand divided by zero point "
+  "nine eight gives twenty thousand four hundred and eight euros and sixteen cents. So we must borrow this amount to "
+  "keep twenty thousand euros.",
+  {"écrit": "write", "b3#2": "b3#2", "avertissement": "warning", "itératif": "iterative", "boucle": "loop",
+   "vérification": "check"}),
  "l3-erreur": (
   "Watch out for a common mistake. We want a zero result, and we choose to change the expenses, cell B3. Excel shows "
   "a message. Cell must contain a value. Cell B3 holds a formula, twenty percent of the premiums, and Excel cannot "
@@ -40,8 +52,8 @@ VOIX = {
  "l3-retenir": (
   "Here are the key points. Goal Seek is under Data, then What-If Analysis. The set cell holds the formula, and the "
   "by changing cell is a typed input. Goal Seek changes only one cell. And you check the result with an inverse "
-  "formula when one exists.",
-  {"scénarios": "what-if", "entrée": "input", "seule": "only", "inverse": "inverse"}),
+  "formula when one exists. And for an intended circular reference, you turn on iterative calculation.",
+  {"scénarios": "what-if", "entrée": "input", "seule": "only", "inverse": "inverse", "circulaire": "circular"}),
  # ---------------------------------------------------------------- leçon 4
  "l4-definition": (
   "Here is the definition first. A data table, in What-If Analysis, computes a result for each value of an input. "

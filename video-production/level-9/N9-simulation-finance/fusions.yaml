@@ -89,6 +89,7 @@ videos:
   - l3-exemple-1
   - l3-exemple-2
   - l3-exemple-3
+  - l3-exemple-4
   - l3-erreur
   - ex-03-enonce
   - ex-03-correction
@@ -99,7 +100,7 @@ videos:
   legende:
     fr: 'Trouver la valeur d''entrée qui donne le résultat voulu avec la valeur cible : seuil de rentabilité, montant empruntable,
       taux, puis un exercice corrigé. Niveau 9, compétence 3.'
-    en: 'Find the input that gives the result you want with Goal Seek: break-even, how much you can borrow, a rate, then a
+    en: 'Find the input that gives the result you want with Goal Seek: break-even, how much you can borrow, a rate, an intended circular reference, then a
       worked exercise. Level 9, skill 3.'
   hashtags:
     fr:

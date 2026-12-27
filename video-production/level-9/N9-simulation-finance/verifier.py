@@ -138,6 +138,17 @@ attendu("lecon-3", "l3-exemple-2", "B6", eu(k400))
 ok(eu(k400) == "17 032,13", "montant empruntable pour 400 €")
 tx = newton(lambda i: capitalise(10000, i, 5) - 12000)
 attendu("lecon-3", "l3-exemple-3", "B2", pc(tx))
+# référence circulaire : on itère comme Excel (calcul itératif) jusqu'au point fixe, puis on compare aux cellules
+b2 = b3 = 0.0
+suite = []
+for _ in range(100):
+    b2, b3 = 0.02 * b3, 20000 + 0.02 * b3
+    suite.append(b3)
+    if len(suite) > 1 and abs(suite[-1] - suite[-2]) < 0.001:
+        break
+attendu("lecon-3", "l3-exemple-4", "B3", eu(b3))
+attendu("lecon-3", "l3-exemple-4", "B2", eu(b2))
+ok([round(x) for x in suite[:3]] == [20000, 20400, 20408] and eu(b3) == "20 408,16", "itérations de la référence circulaire")
 
 # leçon 4
 for k, t in enumerate([0.04, 0.05, 0.06, 0.07]):
