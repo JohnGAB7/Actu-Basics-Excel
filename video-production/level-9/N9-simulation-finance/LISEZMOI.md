@@ -35,7 +35,9 @@ python3 ecrire_fr.py && python3 ecrire_ex.py && python3 ecrire_ouv.py
 cd traduction && python3 appliquer.py && cd .. && python3 verifier.py && python3 creer_fichiers.py
 ```
 Rendu : workflow « Cours complet Niveau 9 » (`[compilation-n9]` dans le message du commit, ou lancement à la main).
-Le rendu attend que le stock de vidéos Excel prêtes redescende à dix (DEC-115).
+Le rendu attend que le stock de vidéos Excel prêtes redescende à dix (DEC-115). Il produit aussi une version légère de
+la vidéo longue (`…-leger-fr.mp4`, `…-leger-en.mp4` : 854 × 480, 24 i/s, CRF 30, ou 32 au-delà de 4 Mo par minute, son
+AAC mono 48 kbit/s), format du fil Site pour DEC-136 ; la vidéo normale ne change pas.
 
 Nouveautés du moteur apportées par ce niveau : lecture à voix haute de VA, VC, VPM, TAUX, VAN, TRI, ALEA,
 ALEA.ENTRE.BORNES, LOI.NORMALE.INVERSE.N, CENTILE.INCLURE et de leurs noms anglais.
