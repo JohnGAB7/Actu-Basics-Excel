@@ -16,6 +16,7 @@ Conception (ancrage examen FM, MO-211, cartes de conception, jumeau interactif p
 
 ## Fichiers
 
+- Le calcul itératif (référence circulaire voulue) est l'exemple 4 de la leçon 3, ajouté après le contrôle face au MO-211.
 - `n9.py` : gabarits (cartons, schémas, éditeur, graphiques en colonnes), formats `money()` et `pct()`.
 - `ecrire_fr.py`, `ecrire_ex.py`, `ecrire_ouv.py` : écrivent les timelines françaises (les calculs financiers et la
   simulation, graine 2027, sont faits dans le script : aucun nombre recopié à la main).

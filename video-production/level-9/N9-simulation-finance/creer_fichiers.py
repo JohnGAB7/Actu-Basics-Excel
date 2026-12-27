@@ -115,7 +115,7 @@ def classeur(langue):
     ws.sheet_properties.tabColor = "13B8B0"
     for l in range(1, 7):
         seqs = {s["id"]: s for s in yaml.safe_load((ICI / f"lecon-{l}-{langue}.yaml").read_text(encoding="utf-8"))["sequences"]}
-        for k in range(1, 4):
+        for k in range(1, 5):
             s = seqs.get(f"l{l}-exemple-{k}")
             if s and s.get("type") == "schema":
                 feuille(wb, t["exemple"].format(l=l, k=k), s, langue)
