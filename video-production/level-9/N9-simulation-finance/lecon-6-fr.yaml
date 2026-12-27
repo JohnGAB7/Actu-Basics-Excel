@@ -1,0 +1,349 @@
+# Excel Niveau 9 — leçon 6 : ALEA et Monte-Carlo (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; le tableur est dessiné par le moteur (schéma), pas une capture d'Excel.
+langue: fr
+nom_fichier: actu-basics-n9-lecon-6-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+  annuler: Annuler
+sequences:
+- id: l6-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Tirer au hasard dans Excel
+  points:
+  - texte: 'ALEA() : un nombre au hasard entre 0 et 1, loi uniforme'
+    a: mot:uniforme
+  - texte: 'ALEA.ENTRE.BORNES(min;max) : un entier au hasard'
+    a: mot:entier
+  - texte: 'LOI.NORMALE.INVERSE.N(p;moyenne;écart_type) : le x tel que P(X ≤ x) = p'
+    a: mot:telle
+  - texte: 'CENTILE.INCLURE(plage;k) : la valeur sous laquelle tombe la part k'
+    a: mot:part
+  - texte: 'F9 : nouveau tirage'
+    a: mot:tirage
+  voix: Voici d'abord la définition. La fonction ALEA, sans argument, renvoie un nombre au hasard entre zéro et un, chaque
+    valeur ayant la même chance, c'est la loi uniforme. La fonction ALEA.ENTRE.BORNES renvoie un nombre entier au hasard entre
+    deux bornes. La fonction LOI.NORMALE.INVERSE.N reçoit une probabilité p, une moyenne et un écart type, et renvoie la valeur
+    x telle que la probabilité d'être sous x vaut p. La fonction CENTILE.INCLURE renvoie la valeur sous laquelle tombe une
+    part donnée des données. Et chaque appui sur F9 fait un nouveau tirage.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l6-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Rejouer l'année mille fois
+  points:
+  - texte: On ne connaît pas les sinistres de l'an prochain
+    a: mot:prochain
+  - texte: On simule mille années possibles, puis on compte
+    a: mot:compte
+  voix: En clair, on ne connaît pas les sinistres de l'an prochain. Alors on rejoue l'année mille fois, au hasard, selon un
+    modèle, puis on compte. C'est la méthode de Monte-Carlo.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+- id: l6-exemple-1
+  type: graphique
+  genre: colonnes
+  categories:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  valeurs:
+  - 94
+  - 102
+  - 96
+  - 108
+  - 99
+  - 101
+  unite: ''
+  axe_max: 140
+  pas: 20
+  titre_graphique: Nombre de sorties de chaque face (600 lancers)
+  trace_a: mot:compte
+  duree_trace: 2.0
+  notes:
+  - texte: =ALEA.ENTRE.BORNES(1;6), puis NB.SI pour chaque face
+    a: mot:compte
+  - texte: 'Attendu : 600 ÷ 6 = 100 · obtenu : de 94 à 108'
+    a: mot:égales
+  resultat:
+    texte: 'Plus de lancers : fréquences plus proches de 1/6'
+    a: mot:rapprochent
+  voix: Voici un premier exemple, pour voir le hasard. En A2, on écrit =ALEA.ENTRE.BORNES(1;6), et on recopie la formule sur
+    six cents lignes. On compte chaque face avec NB.SI. Sur ce tirage, chaque face sort environ cent fois, entre quatre-vingt-quatorze
+    et cent huit fois. Les colonnes ne sont pas parfaitement égales. C'est normal, c'est le hasard. Plus on lance, plus les
+    fréquences se rapprochent d'un sixième.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Six cents lancers de dé simulés
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+- id: l6-exemple-2
+  type: schema
+  colonnes: 3
+  lignes: 5
+  largeur_cellule: 270
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: u
+      B1: Sinistres
+      C1: Lecture
+      A2: 0,5
+      A3: 0,8413
+      A4: 0,975
+    actif: B2
+    zone_nom: B2
+    formule: =LOI.NORMALE.INVERSE.N(A2;500000;80000)
+    note: 'Modèle fictif : sinistres annuels de loi normale, moyenne 500 000 €, écart type 80 000 €'
+  - a: mot:moitié
+    valeurs:
+      A1: u
+      B1: Sinistres
+      C1: Lecture
+      A2: 0,5
+      A3: 0,8413
+      A4: 0,975
+      B2: 500 000
+      C2: la médiane
+    note: null
+  - a: mot:écart
+    valeurs:
+      A1: u
+      B1: Sinistres
+      C1: Lecture
+      A2: 0,5
+      A3: 0,8413
+      A4: 0,975
+      B2: 500 000
+      C2: la médiane
+      B3: 579 985
+      C3: + 1 écart type
+    calcul: 500 000 + 1 × 80 000 ≈ 580 000
+  - a: mot:quatre-vingt-seize
+    valeurs:
+      A1: u
+      B1: Sinistres
+      C1: Lecture
+      A2: 0,5
+      A3: 0,8413
+      A4: 0,975
+      B2: 500 000
+      C2: la médiane
+      B3: 579 985
+      C3: + 1 écart type
+      B4: 656 797
+      C4: + 1,96 écart type
+    calcul: 500 000 + 1,96 × 80 000 = 656 800
+  - a: mot:remplace
+    formule: =LOI.NORMALE.INVERSE.N(ALEA();500000;80000)
+    hl: formule
+    taper: true
+    calcul: null
+    resultat: 'ALEA() à la place de u : une année tirée au hasard'
+  voix: Passons au deuxième exemple. Chez Actu-Basics Assurance, entreprise fictive, on modélise les sinistres d'une année
+    par une loi normale, de moyenne cinq cent mille euros et d'écart type quatre-vingt mille. La fonction LOI.NORMALE.INVERSE.N
+    transforme une probabilité u en montant. Pour u égal à zéro virgule cinq, on obtient cinq cent mille, la moitié des années
+    font moins. Pour zéro virgule huit quatre un trois, on ajoute un écart type, cinq cent quatre-vingt mille. Pour zéro virgule
+    neuf sept cinq, on ajoute un virgule quatre-vingt-seize écart type, six cent cinquante-six mille huit cents. Si on remplace
+    u par ALEA, chaque recalcul tire une année au hasard selon ce modèle.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: D'une probabilité à un montant de sinistres
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:remplace
+- id: l6-exemple-3
+  type: graphique
+  genre: colonnes
+  categories:
+  - 250k
+  - 300k
+  - 350k
+  - 400k
+  - 450k
+  - 500k
+  - 550k
+  - 600k
+  - 650k
+  - 700k
+  - 750k
+  valeurs:
+  - 7
+  - 24
+  - 68
+  - 134
+  - 250
+  - 257
+  - 171
+  - 64
+  - 18
+  - 6
+  - 1
+  unite: ''
+  titre_graphique: Années simulées par tranche de sinistres (1 000 tirages)
+  trace_a: mot:construit
+  duree_trace: 2.0
+  notes:
+  - texte: '=CENTILE.INCLURE(B2:B1001;0,995) : 706 175 €'
+    a: mot:trouve
+  - texte: 'Théorie : 500 000 + 2,576 × 80 000 = 706 066 €'
+    a: mot:théorie
+  resultat:
+    texte: 'Réserve à 99,5 % : environ 706 000 €'
+    a: mot:rapproche
+  voix: Voici le troisième exemple. On recopie la formule sur mille lignes, mille années simulées. On classe les montants
+    par tranches de cinquante mille euros, et l'histogramme se construit. Il prend la forme d'une cloche, centrée vers cinq
+    cent mille. La moyenne de ce tirage vaut cinq cent mille quatre cent quinze euros. Combien faut-il en réserve pour payer
+    les sinistres de quatre-vingt-dix-neuf virgule cinq pour cent des années ? Dans Excel, on écrit =CENTILE.INCLURE(B2:B1001;0,995).
+    Sur ce tirage, on trouve sept cent six mille cent soixante-quinze euros. La théorie donne sept cent six mille soixante-six
+    euros. Avec plus de tirages, le résultat s'en rapproche.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Mille années de sinistres
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+- id: l6-erreur
+  type: schema
+  colonnes: 2
+  lignes: 8
+  largeur_cellule: 300
+  hauteur_cellule: 42
+  etats:
+  - valeurs:
+      A1: Année
+      B1: Sinistres
+      A2: '1'
+      B2: 372 031
+      A3: '2'
+      B3: 545 679
+      A4: '3'
+      B4: 512 238
+      A5: '4'
+      B5: 554 987
+      A6: '5'
+      B6: 477 977
+      A7: '6'
+      B7: 440 296
+      A1001: '1000'
+      B1001: 440 823
+    actif: B2
+    zone_nom: B2
+    formule: =LOI.NORMALE.INVERSE.N(ALEA();500000;80000)
+    lignes_affichees:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 1001
+  - a: mot:changent
+    valeurs:
+      A1: Année
+      B1: Sinistres
+      A2: '1'
+      B2: 569 090
+      A3: '2'
+      B3: 503 787
+      A4: '3'
+      B4: 380 831
+      A5: '4'
+      B5: 554 987
+      A6: '5'
+      B6: 477 977
+      A7: '6'
+      B7: 440 296
+      A1001: '1000'
+      B1001: 440 823
+    faux: true
+    note: Chaque modification recalcule tous les tirages
+  - a: mot:collage
+    faux: false
+    formule: 372 031
+    note: Copier, puis Collage spécial, Valeurs
+    valeurs:
+      A1: Année
+      B1: Sinistres
+      A2: '1'
+      B2: 372 031
+      A3: '2'
+      B3: 545 679
+      A4: '3'
+      B4: 512 238
+      A5: '4'
+      B5: 554 987
+      A6: '5'
+      B6: 477 977
+      A7: '6'
+      B7: 440 296
+      A1001: '1000'
+      B1001: 440 823
+    resultat: Figer le tirage avant de comparer
+  voix: Attention à une erreur fréquente. La fonction ALEA se recalcule à chaque modification du classeur. On note la réserve,
+    on tape une valeur ailleurs, et tous les tirages changent. Les chiffres qu'on compare ne viennent plus du même tirage.
+    Pour figer un tirage, on copie la colonne, puis on fait un collage spécial des valeurs.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Des tirages qui changent sans prévenir
+    couleur: orange
+  perso:
+    image: john-prof-determine
+- id: l6-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: ALEA et Monte-Carlo
+  points:
+  - texte: 'ALEA : uniforme entre 0 et 1 · ALEA.ENTRE.BORNES : un entier'
+    a: mot:entier
+  - texte: 'LOI.NORMALE.INVERSE.N(ALEA();moyenne;écart_type) : un tirage normal'
+    a: mot:normal
+  - texte: Mille tirages, puis MOYENNE et CENTILE.INCLURE
+    a: mot:mille
+  - texte: Figer le tirage avec un collage des valeurs
+    a: mot:figer
+  voix: Ce qu'il faut retenir. La fonction ALEA tire un nombre uniforme entre zéro et un, et ALEA.ENTRE.BORNES un entier.
+    La loi normale inverse appliquée à ALEA donne un tirage normal. On fait mille tirages, puis on calcule la moyenne et le
+    centile voulu. Et on pense à figer le tirage avec un collage des valeurs.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce

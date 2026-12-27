@@ -1,0 +1,152 @@
+# Excel Niveau 9 — cartes de chapitre (EN), placées avant chaque leçon (DEC-080 : pas de salutation).
+# Traduction : traduction/appliquer.py
+langue: en
+nom_fichier: actu-basics-n9-chapters-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes: {}
+sequences:
+- id: ch-01
+  type: chapitre
+  numero: 1
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPTER 1 OF 6
+  titre: PV, FV, PMT and RATE
+  detail: The time value of money
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+  voix: Let's begin with the first chapter, the PV, FV, PMT and RATE functions, to work with the time value of money.
+- id: ch-02
+  type: chapitre
+  numero: 2
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPTER 2 OF 6
+  titre: NPV, IRR and amortization
+  detail: Judge a project, repay a loan
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+  voix: You can accumulate and discount. Second chapter, the NPV, the IRR and a loan amortization schedule.
+- id: ch-03
+  type: chapitre
+  numero: 3
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPTER 3 OF 6
+  titre: Goal Seek
+  detail: A formula in reverse
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+  voix: You can judge a project. Third chapter, Goal Seek, to find the input that leads to the result you want.
+- id: ch-04
+  type: chapitre
+  numero: 4
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPTER 4 OF 6
+  titre: Data tables and scenarios
+  detail: Every assumption at a glance
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+  voix: You can aim at a result. Fourth chapter, data tables and scenarios, to compare assumptions.
+- id: ch-05
+  type: chapitre
+  numero: 5
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPTER 5 OF 6
+  titre: Solver
+  detail: Optimize under constraints
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-determine
+  voix: You can compare assumptions. Fifth chapter, Solver, to find the best solution under constraints.
+- id: ch-06
+  type: chapitre
+  numero: 6
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: CHAPTER 6 OF 6
+  titre: RAND and Monte Carlo
+  detail: Simulate chance
+  avant: 1.2
+  apres: 1.0
+  fondu: 0
+  bruitages: true
+  son: glisse
+  son_gain: 0.6
+  zoom_continu: true
+  perso:
+    image: john-prof-invite
+  voix: One step is left. Sixth chapter, the RAND function and the Monte Carlo method, to simulate a thousand years of claims.

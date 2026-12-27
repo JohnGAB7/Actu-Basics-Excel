@@ -1,0 +1,81 @@
+# Excel Niveau 9 « Simulation et calculs financiers » — ouverture (FR) : seule salutation (DEC-057, DEC-080).
+# Le clip du bureau (DEC-078) est placé avant par assembler.py. Données fictives (Actu-Basics Assurance).
+langue: fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+  annuler: Annuler
+nom_fichier: actu-basics-n9-ouverture-fr
+sequences:
+- id: n9-00-titre
+  type: titre
+  surtitre: ACTU-BASICS EXCEL · NIVEAU 9 · COURS COMPLET
+  titre: Excel, simulation et calculs financiers
+  soustitre: 6 leçons, 6 exercices résolus et un projet
+  duree_min: 5
+  fondu: 0
+- id: n9-01-accueil
+  type: carton
+  surtitre: BONJOUR ET BIENVENUE
+  texte: Tout le Niveau 9 d'Excel en une seule vidéo
+  points:
+  - texte: Six leçons, avec définitions et exemples résolus
+    a: mot:leçons
+  - texte: Six exercices, du plus simple au type examen
+    a: mot:exercices
+  - texte: Un projet, mille années de sinistres simulées
+    a: mot:projet
+  voix: Bonjour et bienvenue sur Actu-Basics ! Dans cette vidéo, tu suis tout le Niveau 9 d'Excel, la simulation et les calculs
+    financiers. Il y a six leçons, puis six exercices entièrement corrigés, et enfin un projet, mille années de sinistres
+    simulées pour estimer une réserve.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  bulle: Bienvenue !
+  a_bulle: 0.6
+  perso:
+    image: john-prof-invite
+  fondu: 0
+- id: n9-02-accroche
+  type: schema
+  colonnes: 2
+  lignes: 6
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Montant emprunté
+      B1: 20 000
+      A2: Taux annuel
+      B2: 6 %
+      A3: Durée (mois)
+      B3: '48'
+      A4: Mensualité
+    actif: B4
+    zone_nom: B4
+    formule: ''
+  - a: mot:mensualité
+    selection: B4
+    note: Quelle mensualité ?
+  - a: mot:emprunter
+    selection: B1
+    note: Et combien emprunter avec 400 € par mois ?
+  voix: Commençons par une question d'examen. Un emprunt de vingt mille euros, sur quarante-huit mois, à six pour cent par
+    an. Quelle est la mensualité ? Et si l'on ne peut payer que quatre cents euros par mois, combien peut-on emprunter ? Garde
+    ta méthode en tête. Tu sauras répondre aux deux questions dès la leçon trois.
+  apres: 1.2
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: LA QUESTION D'EXAMEN
+    titre: Un prêt, deux questions
+    couleur: or
+  perso:
+    image: john-prof-montre

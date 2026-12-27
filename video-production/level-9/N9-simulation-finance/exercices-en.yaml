@@ -1,0 +1,1033 @@
+# Excel Niveau 9 — exercices gradués, projet de niveau, résumé et clôture (EN). Généré par ecrire_ex.py.
+# DEC-058 : énoncé complet d'abord, la correction ne complète que les cases vides. Chiffres recalculés par verifier.py.
+# Un exercice par leçon, dans l'ordre 1 à 6 (vidéos fusionnées : leçon k + exercice k). Données fictives.
+# Traduction : traduction/appliquer.py
+langue: en
+nom_fichier: actu-basics-n9-exercises-en
+logo: ../../level-1/brand/logo-dark-en.png
+personnages: ../../level-1/personnages
+textes:
+  schema: DIAGRAM — illustration, not an Excel screenshot
+  zone_nom: Name Box
+  barre_formule: Formula bar
+  faux: WRONG!
+  tableau: Table
+  annuler: Cancel
+sequences:
+- id: ex-00-titre
+  type: chapitre
+  numero: 7
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: LAST STEP
+  titre: Exercises and level project
+  detail: Six exercises from simple to exam style, then a complete project
+  duree_min: 4
+  fondu: 0
+  son: jingle
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+- id: ex-00-methode
+  type: carton
+  surtitre: METHOD
+  texte: Read, pause, work it out, then compare
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Six graded exercises, then the Level 9 project. All data is fictional.
+  perso:
+    image: john-prof-neutre
+  voix: Now it's time for the exercises. There are six, from simple to exam style, then a project that simulates a thousand
+    years of claims. For each one, read the question, pause the video and work it out, before you watch the solution.
+- id: ex-01-enonce
+  type: schema
+  colonnes: 2
+  lignes: 9
+  largeur_cellule: 280
+  hauteur_cellule: 44
+  etats:
+  - valeurs:
+      A1: Investment
+      B1: 5,000
+      A2: Annual rate
+      B2: 2%
+      A3: Years
+      B3: '8'
+      A4: Final value
+      A6: Loan
+      B6: 15,000
+      A7: Annual rate
+      B7: 4.8%
+      A8: Term (months)
+      B8: '36'
+      A9: Monthly payment
+    actif: B4
+    zone_nom: B4
+    formule: ''
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 1
+    titre: An investment and a loan
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+  compte_a_rebours: true
+  voix: Let's start with the first exercise. A policyholder invests five thousand euros at two percent a year for eight years.
+    How much will they have at the end? They also borrow fifteen thousand euros at four point eight percent a year, repaid
+    over thirty-six months. What is the monthly payment? Pause the video and work it out.
+- id: ex-01-correction
+  type: schema
+  colonnes: 2
+  lignes: 9
+  largeur_cellule: 280
+  hauteur_cellule: 44
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Investment
+      B1: 5,000
+      A2: Annual rate
+      B2: 2%
+      A3: Years
+      B3: '8'
+      A4: Final value
+      A6: Loan
+      B6: 15,000
+      A7: Annual rate
+      B7: 4.8%
+      A8: Term (months)
+      B8: '36'
+      A9: Monthly payment
+    actif: B4
+    zone_nom: B4
+    formule: ''
+  - a: mot:accumulate
+    formule: =FV(B2,B3,0,-B1)
+    valeurs:
+      A1: Investment
+      B1: 5,000
+      A2: Annual rate
+      B2: 2%
+      A3: Years
+      B3: '8'
+      A4: Final value
+      A6: Loan
+      B6: 15,000
+      A7: Annual rate
+      B7: 4.8%
+      A8: Term (months)
+      B8: '36'
+      A9: Monthly payment
+      B4: 5,858.30
+    note: 5,000 × 1.02⁸ = 5,858.30
+  - a: mot:twelve
+    actif: B9
+    zone_nom: B9
+    formule: =PMT(B7/12,B8,B6)
+    valeurs:
+      A1: Investment
+      B1: 5,000
+      A2: Annual rate
+      B2: 2%
+      A3: Years
+      B3: '8'
+      A4: Final value
+      A6: Loan
+      B6: 15,000
+      A7: Annual rate
+      B7: 4.8%
+      A8: Term (months)
+      B8: '36'
+      A9: Monthly payment
+      B4: 5,858.30
+      B9: '-448.22'
+    note: 'Monthly rate: 4.8% ÷ 12 = 0.4%'
+    resultat: €5,858.30 · monthly payment €448.22
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 1
+    titre: Solution · an investment and a loan
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:payment
+  voix: Here is the solution. For the investment, we accumulate with the FV function, at a rate of two percent, over eight
+    periods, with minus five thousand as the present value. We get five thousand eight hundred and fifty-eight euros and thirty
+    cents, which is five thousand times one point zero two to the power of eight. For the loan, we divide the rate by twelve,
+    so zero point four percent a month, over thirty-six months. The monthly payment is four hundred and forty-eight euros
+    and twenty-two cents.
+- id: ex-02-enonce
+  type: schema
+  colonnes: 2
+  lignes: 8
+  largeur_cellule: 280
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Year
+      B1: Cash flow
+      A2: '0'
+      B2: -30,000
+      A3: '1'
+      B3: 12,000
+      A4: '2'
+      B4: 12,000
+      A5: '3'
+      B5: 12,000
+      A7: NPV at 10%
+      A8: IRR
+    actif: B7
+    zone_nom: B7
+    formule: ''
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 2
+    titre: Accept or reject a project
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+  compte_a_rebours: true
+  voix: Here is the second exercise, in exam style. A project costs thirty thousand euros, then brings in twelve thousand
+    euros a year for three years. The company requires ten percent. Compute the NPV and the IRR. Should the project be accepted?
+    Pause the video and work it out.
+- id: ex-02-correction
+  type: schema
+  colonnes: 2
+  lignes: 8
+  largeur_cellule: 280
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Year
+      B1: Cash flow
+      A2: '0'
+      B2: -30,000
+      A3: '1'
+      B3: 12,000
+      A4: '2'
+      B4: 12,000
+      A5: '3'
+      B5: 12,000
+      A7: NPV at 10%
+      A8: IRR
+    actif: B7
+    zone_nom: B7
+    formule: ''
+  - a: mot:type
+    formule: =NPV(10%,B3:B5)+B2
+    valeurs:
+      A1: Year
+      B1: Cash flow
+      A2: '0'
+      B2: -30,000
+      A3: '1'
+      B3: 12,000
+      A4: '2'
+      B4: 12,000
+      A5: '3'
+      B5: 12,000
+      A7: NPV at 10%
+      A8: IRR
+      B7: '-157.78'
+    note: 12,000 × 2.4869 − 30,000 = −157.78
+  - a: mot:irr
+    actif: B8
+    zone_nom: B8
+    formule: =IRR(B2:B5)
+    valeurs:
+      A1: Year
+      B1: Cash flow
+      A2: '0'
+      B2: -30,000
+      A3: '1'
+      B3: 12,000
+      A4: '2'
+      B4: 12,000
+      A5: '3'
+      B5: 12,000
+      A7: NPV at 10%
+      A8: IRR
+      B7: '-157.78'
+      B8: 9.70%
+  - a: mot:reject
+    note: IRR 9.70% < 10% required
+    resultat: 'Negative NPV: reject the project'
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 2
+    titre: Solution · accept or reject
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:reject
+  voix: Here is the solution. In B7, we type =NPV(10%,B3:B5)+B2. The three discounted flows are worth twenty-nine thousand
+    eight hundred and forty-two euros together, a little less than the thirty thousand invested. The NPV is negative, about
+    minus one hundred and fifty-eight euros. The IRR confirms this verdict. It is nine point seven percent, below the ten
+    percent required. So we reject the project, by a narrow margin.
+- id: ex-03-enonce
+  type: schema
+  colonnes: 2
+  lignes: 6
+  largeur_cellule: 280
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Amount borrowed
+      B1: 15,000
+      A2: Annual rate
+      B2: 4.8%
+      A3: Term (months)
+      B3: '36'
+      A4: Monthly payment
+      B4: '-448.22'
+    actif: B4
+    zone_nom: B4
+    formule: =PMT(B2/12,B3,B1)
+    note: Which cells in the box, and what amount?
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 3
+    titre: The amount for €400 a month
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+  compte_a_rebours: true
+  voix: Here is the third exercise. We take the loan from exercise one again. The policyholder can only pay four hundred euros
+    a month. With Goal Seek, how much can they borrow? Give the three boxes of the dialog, then the amount. Pause the video
+    and work it out.
+- id: ex-03-correction
+  type: schema
+  colonnes: 2
+  lignes: 6
+  largeur_cellule: 280
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Amount borrowed
+      B1: 15,000
+      A2: Annual rate
+      B2: 4.8%
+      A3: Term (months)
+      B3: '36'
+      A4: Monthly payment
+      B4: '-448.22'
+    actif: B4
+    zone_nom: B4
+    formule: =PMT(B2/12,B3,B1)
+  - a: mot:box
+    boite:
+      titre: Goal Seek
+      champs:
+      - - Set cell
+        - B4
+      - - To value
+        - '-400'
+      - - By changing cell
+        - B1
+  - a: mot:finds
+    boite: null
+    valeurs:
+      A1: Amount borrowed
+      B1: 13,386.35
+      A2: Annual rate
+      B2: 4.8%
+      A3: Term (months)
+      B3: '36'
+      A4: Monthly payment
+      B4: '-400.00'
+    selection: B1
+  - a: mot:check
+    note: 'Check: =PV(0.4%,36,-400) = 13,386.35'
+    resultat: €13,386.35 can be borrowed
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 3
+    titre: Solution · the amount for €400 a month
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:check
+  voix: Here is the solution. In the dialog box, the set cell is the monthly payment in B4, the to value is minus four hundred,
+    because it is a payment, and the by changing cell is the amount in B1. Excel finds thirteen thousand three hundred and
+    eighty-six euros and thirty-five cents. A quick check with the PV function gives the same amount.
+- id: ex-04-enonce
+  type: schema
+  colonnes: 5
+  lignes: 5
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Investment
+      B1: 5,000
+      A2: Annual rate
+      B2: 2%
+      A3: Years
+      B3: '8'
+      A4: Final value
+      B4: 5,858.30
+      D1: Rate
+      E1: 5,858.30
+      D2: 1%
+      D3: 2%
+      D4: 3%
+    actif: E1
+    zone_nom: E1
+    formule: =B4
+    selection: D1:E4
+    note: Which input cell, and which values?
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 4
+    titre: Three rates at once
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+  compte_a_rebours: true
+  voix: Here is the fourth exercise. We take the investment of five thousand euros over eight years again. We want the final
+    value for three rates, one, two and three percent, with a data table. Which input cell should you give, and in a row or
+    a column? Which values do you get? Pause the video and work it out.
+- id: ex-04-correction
+  type: schema
+  colonnes: 5
+  lignes: 5
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Investment
+      B1: 5,000
+      A2: Annual rate
+      B2: 2%
+      A3: Years
+      B3: '8'
+      A4: Final value
+      B4: 5,858.30
+      D1: Rate
+      E1: 5,858.30
+      D2: 1%
+      D3: 2%
+      D4: 3%
+    actif: E1
+    zone_nom: E1
+    formule: =B4
+    selection: D1:E4
+  - a: mot:column#2
+    boite:
+      titre: Data Table
+      champs:
+      - - Row input cell
+        - ''
+      - - Column input cell
+        - B2
+  - a: mot:ok
+    boite: null
+    valeurs:
+      A1: Investment
+      B1: 5,000
+      A2: Annual rate
+      B2: 2%
+      A3: Years
+      B3: '8'
+      A4: Final value
+      B4: 5,858.30
+      D1: Rate
+      E1: 5,858.30
+      D2: 1%
+      D3: 2%
+      D4: 3%
+      E2: 5,414.28
+      E3: 5,858.30
+      E4: 6,333.85
+  - a: mot:points
+    note: 'From 1% to 3%: + €919.57'
+    resultat: 5,414.28 · 5,858.30 · 6,333.85
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 4
+    titre: Solution · three rates at once
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:points
+  voix: Here is the solution. The rates are written in a column, so we fill in the column input cell, with the model's rate,
+    B2. Then we click OK. One percent gives five thousand four hundred and fourteen euros, two percent five thousand eight
+    hundred and fifty-eight, and three percent six thousand three hundred and thirty-four. Two rate points add more than nine
+    hundred euros over eight years.
+- id: ex-05-enonce
+  type: schema
+  colonnes: 3
+  lignes: 5
+  largeur_cellule: 250
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      B1: Amount
+      C1: Return
+      A2: Stocks (6%)
+      A3: Bonds (3%)
+      A4: Total
+      B4: 500,000
+    actif: C4
+    zone_nom: C4
+    formule: =C2+C3
+    note: 'At least 40% in bonds: which split?'
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 5
+    titre: Invest €500,000 at best
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+  compte_a_rebours: true
+  voix: Here is the fifth exercise. We invest five hundred thousand euros. Stocks return six percent, bonds three percent.
+    The rule requires at least forty percent in bonds. Write the Solver parameters, then give the best split and its return.
+    Pause the video and work it out.
+- id: ex-05-correction
+  type: schema
+  colonnes: 3
+  lignes: 5
+  largeur_cellule: 250
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      B1: Amount
+      C1: Return
+      A2: Stocks (6%)
+      A3: Bonds (3%)
+      A4: Total
+      B4: 500,000
+    actif: C4
+    zone_nom: C4
+    formule: =C2+C3
+  - a: mot:parameters
+    boite:
+      titre: Solver Parameters
+      champs:
+      - - Set Objective
+        - C4
+      - - To
+        - Max
+      - - Changing cells
+        - B2:B3
+      - - Constraints
+        - B4 = 500,000 · B3 >= 40% × B4
+  - a: mot:solve
+    boite: null
+    valeurs:
+      B1: Amount
+      C1: Return
+      A2: Stocks (6%)
+      A3: Bonds (3%)
+      A4: Total
+      B4: 500,000
+      B2: 300,000
+      B3: 200,000
+      C2: 18,000
+      C3: 6,000
+      C4: 24,000
+  - a: mot:ceiling
+    note: 300,000 × 6% + 200,000 × 3% = 24,000
+    resultat: 'Maximum return: €24,000'
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 5
+    titre: Solution · invest €500,000 at best
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:ceiling
+  voix: Here is the solution. In the Solver parameters, the objective is the return in C4, to maximize, the changing cells
+    are the two amounts, and the constraints are a total of five hundred thousand, and bonds of at least forty percent of
+    the total. Then we click Solve. Stocks return more, so Solver pushes them up to the allowed ceiling, three hundred thousand
+    euros, and leaves two hundred thousand in bonds. The return is twenty-four thousand euros.
+- id: ex-06-enonce
+  type: schema
+  colonnes: 2
+  lignes: 5
+  largeur_cellule: 560
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Formula
+      B1: Result
+      A2: =NORM.INV(0.5,200,30)
+      A3: =NORM.INV(0.9,200,30)
+      A4: =RANDBETWEEN(1,4)
+    actif: B2
+    zone_nom: B2
+    formule: ''
+    note: Exact value for the first two, possible values for the third
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 6
+    titre: Read an inverse normal
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause!
+    a_bulle: mot:pause
+  compte_a_rebours: true
+  voix: Here is the sixth exercise, in exam style. The cost of a claim follows a normal distribution with a mean of two hundred
+    euros and a standard deviation of thirty. What do these three formulas return? For the last one, give the possible values.
+    A hint, the ninety percent quantile of the standard normal distribution is one point two eight one six. Pause the video
+    and work it out.
+- id: ex-06-correction
+  type: schema
+  colonnes: 2
+  lignes: 5
+  largeur_cellule: 560
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Formula
+      B1: Result
+      A2: =NORM.INV(0.5,200,30)
+      A3: =NORM.INV(0.9,200,30)
+      A4: =RANDBETWEEN(1,4)
+    actif: B2
+    zone_nom: B2
+    formule: ''
+  - a: mot:median
+    valeurs:
+      A1: Formula
+      B1: Result
+      A2: =NORM.INV(0.5,200,30)
+      A3: =NORM.INV(0.9,200,30)
+      A4: =RANDBETWEEN(1,4)
+      B2: '200.00'
+    note: Half of the claims cost less than €200
+  - a: mot:add
+    valeurs:
+      A1: Formula
+      B1: Result
+      A2: =NORM.INV(0.5,200,30)
+      A3: =NORM.INV(0.9,200,30)
+      A4: =RANDBETWEEN(1,4)
+      B2: '200.00'
+      B3: '238.45'
+    note: 200 + 1.2816 × 30 = 238.45
+  - a: mot:integer
+    valeurs:
+      A1: Formula
+      B1: Result
+      A2: =NORM.INV(0.5,200,30)
+      A3: =NORM.INV(0.9,200,30)
+      A4: =RANDBETWEEN(1,4)
+      B2: '200.00'
+      B3: '238.45'
+      B4: 1, 2, 3 or 4
+    note: null
+    resultat: 200.00 · 238.45 · an integer from 1 to 4
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCISE 6
+    titre: Solution · read an inverse normal
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:integer
+  voix: Here is the solution. With a probability of zero point five, we get the median, which equals the mean for a normal
+    distribution, two hundred euros. With zero point nine, we add one point two eight one six standard deviations, two hundred
+    plus one point two eight one six times thirty, two hundred and thirty-eight euros and forty-five cents. Nine claims out
+    of ten cost less. The last formula returns a random integer, one, two, three or four, each with the same chance.
+- id: ex-07-projet-enonce
+  type: carton
+  surtitre: LEVEL 9 PROJECT
+  texte: A thousand years of claims
+  points:
+  - texte: 'Annual claims: normal, €500,000 and €80,000'
+    a: mot:normal
+  - texte: Mean and 99.5% reserve of 1,000 simulated years
+    a: mot:reserve
+  - texte: Premiums that cover mean claims and 20% expenses
+    a: mot:expenses
+  apres: 10
+  bruitages: true
+  zoom_continu: true
+  compte_a_rebours: true
+  transition: pinceau
+  perso:
+    image: john-prof-invite
+  voix: Here, finally, is the Level 9 project. At Actu-Basics Insurance, a fictional company, the claims of one year follow
+    a normal distribution with a mean of five hundred thousand euros and a standard deviation of eighty thousand. Then simulate
+    a thousand years. Compute the mean of the simulated claims, the reserve that is enough for ninety-nine point five percent
+    of the years, and the safety margin, the gap between the two. Finally, with Goal Seek, find the premiums that cover the
+    mean claims and expenses of twenty percent of the premiums. Pause the video, and build the workbook.
+- id: ex-07-projet-simulation
+  type: schema
+  colonnes: 5
+  lignes: 8
+  largeur_cellule: 240
+  hauteur_cellule: 44
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Year
+      B1: Claims
+      D1: Measure
+      E1: Value
+      A2: '1'
+      A3: '2'
+      A4: '3'
+      A5: '4'
+      A6: '5'
+      A7: '6'
+      A1001: '1000'
+      D2: Mean
+      D3: Reserve at 99.5%
+      D4: Safety margin
+    actif: B2
+    zone_nom: B2
+    formule: ''
+    lignes_affichees:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 1001
+  - a: mot:type
+    formule: =NORM.INV(RAND(),500000,80000)
+    hl: formule
+    taper: true
+  - a: mot:copy
+    hl: null
+    taper: false
+    valeurs:
+      A1: Year
+      B1: Claims
+      D1: Measure
+      E1: Value
+      A2: '1'
+      A3: '2'
+      A4: '3'
+      A5: '4'
+      A6: '5'
+      A7: '6'
+      A1001: '1000'
+      D2: Mean
+      D3: Reserve at 99.5%
+      D4: Safety margin
+      B2: 372,031
+      B3: 545,679
+      B4: 512,238
+      B5: 554,987
+      B6: 477,977
+      B7: 440,296
+      B1001: 440,823
+    selection: B2:B7
+    note: Then Copy, Paste Special, Values, to freeze the draw
+  - a: mot:mean
+    selection: null
+    actif: E2
+    zone_nom: E2
+    formule: =AVERAGE(B2:B1001)
+    valeurs:
+      A1: Year
+      B1: Claims
+      D1: Measure
+      E1: Value
+      A2: '1'
+      A3: '2'
+      A4: '3'
+      A5: '4'
+      A6: '5'
+      A7: '6'
+      A1001: '1000'
+      D2: Mean
+      D3: Reserve at 99.5%
+      D4: Safety margin
+      B2: 372,031
+      B3: 545,679
+      B4: 512,238
+      B5: 554,987
+      B6: 477,977
+      B7: 440,296
+      B1001: 440,823
+      E2: 500,415
+    note: null
+  - a: mot:percentile.inc
+    actif: E3
+    zone_nom: E3
+    formule: =PERCENTILE.INC(B2:B1001,0.995)
+    valeurs:
+      A1: Year
+      B1: Claims
+      D1: Measure
+      E1: Value
+      A2: '1'
+      A3: '2'
+      A4: '3'
+      A5: '4'
+      A6: '5'
+      A7: '6'
+      A1001: '1000'
+      D2: Mean
+      D3: Reserve at 99.5%
+      D4: Safety margin
+      B2: 372,031
+      B3: 545,679
+      B4: 512,238
+      B5: 554,987
+      B6: 477,977
+      B7: 440,296
+      B1001: 440,823
+      E2: 500,415
+      E3: 706,175
+  - a: mot:gap
+    actif: E4
+    zone_nom: E4
+    formule: =E3-E2
+    valeurs:
+      A1: Year
+      B1: Claims
+      D1: Measure
+      E1: Value
+      A2: '1'
+      A3: '2'
+      A4: '3'
+      A5: '4'
+      A6: '5'
+      A7: '6'
+      A1001: '1000'
+      D2: Mean
+      D3: Reserve at 99.5%
+      D4: Safety margin
+      B2: 372,031
+      B3: 545,679
+      B4: 512,238
+      B5: 554,987
+      B6: 477,977
+      B7: 440,296
+      B1001: 440,823
+      E2: 500,415
+      E3: 706,175
+      E4: 205,760
+    resultat: Reserve €706,175 · safety margin €205,760
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: LEVEL 9 PROJECT
+    titre: Solution · simulate and read
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:gap
+  voix: Here is the solution. In B2, we type the formula from lesson six, the inverse normal applied to RAND. We copy the
+    formula down to row one thousand and one, then we freeze the draw by pasting the values. In E2, the mean of the thousand
+    years is five hundred thousand four hundred and fifteen euros. In E3, PERCENTILE.INC at zero point nine nine five gives
+    the reserve, seven hundred and six thousand one hundred and seventy-five euros. In E4, the gap between the two, the safety
+    margin, is two hundred and five thousand seven hundred and sixty euros.
+- id: ex-07-projet-primes
+  type: schema
+  colonnes: 2
+  lignes: 6
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Premiums
+      B1: 500,000
+      A2: Expenses (20%)
+      B2: 100,000
+      A3: Mean claims
+      B3: 500,415
+      A4: Mean result
+      B4: -100,415
+    actif: B4
+    zone_nom: B4
+    formule: =B1-B2-B3
+    note: B2 holds =20%*B1 · B3 holds =E2
+  - a: mot:open
+    boite:
+      titre: Goal Seek
+      champs:
+      - - Set cell
+        - B4
+      - - To value
+        - '0'
+      - - By changing cell
+        - B1
+    note: null
+  - a: mot:ok
+    boite: null
+    selection: B1
+    valeurs:
+      A1: Premiums
+      B1: 625,519
+      A2: Expenses (20%)
+      B2: 125,104
+      A3: Mean claims
+      B3: 500,415
+      A4: Mean result
+      B4: '0'
+  - a: mot:check
+    calcul: 0.8 × P = 500,415, so P = 500,415 ÷ 0.8 = 625,519
+    resultat: 'Premiums needed: €625,519'
+  apres: 2.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: LEVEL 9 PROJECT
+    titre: Solution · the premiums needed
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:check
+  voix: For the premiums, the mean result is the premiums, minus the expenses, minus the mean claims. We open Goal Seek. Cell
+    B4 must equal zero, by changing the premiums in B1. Then we click OK. Excel finds six hundred and twenty-five thousand
+    five hundred and nineteen euros. We check by hand. After expenses, zero point eight times the premiums remain, and they
+    must cover five hundred thousand four hundred and fifteen euros. And the reserve protects the insurer against the bad
+    years.
+- id: ex-90-resume
+  type: carton
+  surtitre: LEVEL 9 SUMMARY
+  texte: Key points
+  points:
+  - texte: PV, FV, PMT, RATE · rate and periods in the same unit
+    a: mot:unit
+  - texte: NPV from year 1 to n, plus the investment · IRR on the whole range
+    a: mot:range
+  - texte: 'Goal Seek: a formula in reverse'
+    a: mot:reverse
+  - texte: Data tables and scenarios · Solver under constraints
+    a: mot:constraints
+  - texte: 'RAND and NORM.INV: the Monte Carlo method'
+    a: mot:monte
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre
+  voix: Let's sum up Level 9. The PV, FV, PMT and RATE functions compute flows of money over time, with a rate and periods
+    in the same unit. The NPV takes the flows from year one to the last, plus the investment, and the IRR takes the whole
+    range. Goal Seek runs a formula in reverse. Data tables and scenarios vary the assumptions, and Solver optimizes under
+    constraints. Finally, the RAND and NORM.INV functions make the Monte Carlo method possible.
+- id: ex-91-action
+  type: carton
+  surtitre: YOUR TURN
+  texte: What will you simulate?
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Answer in the comments · like · share the video · subscribe
+  perso:
+    image: john-prof-joie
+    bulle: Your score?
+    a_bulle: 1.0
+  voix: If this video helped you, like it, share it and subscribe. And tell me in the comments how many exercises you solved
+    out of six, and what you would like to simulate with Excel!
+- id: ex-92-suite
+  type: carton
+  surtitre: WHAT'S NEXT
+  texte: 'Level 10: statistics with Excel'
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Descriptive statistics, distributions, regression. Coming soon on the channel.
+  perso:
+    image: john-prof-cahier
+  voix: Next comes Level 10, statistics with Excel. You will work with descriptive statistics, histograms, probability distributions
+    and regressions, on the claims of a portfolio.
+- id: ex-93-merci
+  type: carton
+  surtitre: THANK YOU
+  texte: Well done, you have finished Level 9!
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Excel path · Actu-Basics
+  perso:
+    image: john-prof-pouce
+    bulle: See you soon!
+    a_bulle: 1.0
+  voix: Thank you for following all of Level 9. Well done for your work, and see you very soon on Actu-Basics!
+- id: ex-99-fin
+  type: fin
+  texte: Thank you and see you soon!
+  lien: Actu-Basics Excel · Level 9 · Simulation and financial calculations
+  mentions:
+  - Fictional data · Actu-Basics Insurance is a fictional company
+  duree_min: 6

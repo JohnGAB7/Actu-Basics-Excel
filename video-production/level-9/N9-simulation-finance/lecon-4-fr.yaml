@@ -1,0 +1,363 @@
+# Excel Niveau 9 — leçon 4 : tables de données et scénarios (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; le tableur est dessiné par le moteur (schéma), pas une capture d'Excel.
+langue: fr
+nom_fichier: actu-basics-n9-lecon-4-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+  annuler: Annuler
+sequences:
+- id: l4-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: Faire varier les entrées d'un modèle
+  points:
+  - texte: 'Table de données : un résultat pour chaque valeur d''une entrée'
+    a: mot:chaque
+  - texte: 'À deux entrées : une grille, formule dans le coin'
+    a: mot:coin
+  - texte: 'Gestionnaire de scénarios : des jeux de valeurs nommés'
+    a: mot:nommés
+  - texte: 'Synthèse : tous les scénarios côte à côte'
+    a: mot:côte
+  voix: Voici d'abord la définition. La table de données, dans Analyse de scénarios, calcule un résultat pour chaque valeur
+    d'une entrée. On écrit les valeurs à tester dans une colonne, la formule du résultat en haut, à droite, et on indique
+    la cellule d'entrée qu'Excel doit remplacer. À deux entrées, on obtient une grille, avec la formule dans le coin. Le gestionnaire
+    de scénarios, lui, enregistre des jeux de valeurs nommés, et sa synthèse les montre côte à côte.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l4-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Toutes les hypothèses d'un coup d'œil
+  points:
+  - texte: Plus besoin de retaper chaque valeur
+    a: mot:retaper
+  - texte: On voit comment le résultat réagit
+    a: mot:réagit
+  voix: En clair, au lieu de retaper chaque valeur pour voir ce qui change, on voit toutes les hypothèses d'un coup d'œil,
+    et on comprend comment le résultat réagit.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+- id: l4-exemple-1
+  type: schema
+  colonnes: 5
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Montant
+      B1: 20 000
+      A2: Taux annuel
+      B2: 6 %
+      A3: Durée (mois)
+      B3: '48'
+      A4: Mensualité
+      B4: -469,70
+      D1: Taux
+      E1: Mensualité
+      D2: 4 %
+      D3: 5 %
+      D4: 6 %
+      D5: 7 %
+    actif: E1
+    zone_nom: E1
+    formule: =B4
+  - a: mot:renvoie
+    valeurs:
+      A1: Montant
+      B1: 20 000
+      A2: Taux annuel
+      B2: 6 %
+      A3: Durée (mois)
+      B3: '48'
+      A4: Mensualité
+      B4: -469,70
+      D1: Taux
+      E1: -469,70
+      D2: 4 %
+      D3: 5 %
+      D4: 6 %
+      D5: 7 %
+    selection: D1:E5
+  - a: mot:ouvre
+    boite:
+      titre: Table de données
+      champs:
+      - - Cellule d'entrée en ligne
+        - ''
+      - - Cellule d'entrée en colonne
+        - B2
+  - a: mot:ok
+    boite: null
+    valeurs:
+      A1: Montant
+      B1: 20 000
+      A2: Taux annuel
+      B2: 6 %
+      A3: Durée (mois)
+      B3: '48'
+      A4: Mensualité
+      B4: -469,70
+      D1: Taux
+      E1: -469,70
+      D2: 4 %
+      D3: 5 %
+      D4: 6 %
+      D5: 7 %
+      E2: -451,58
+      E3: -460,59
+      E4: -469,70
+      E5: -478,92
+    note: Chaque ligne remplace B2 par son taux
+  - a: mot:point
+    selection: E2:E5
+    resultat: 'Un point de taux : environ 9 € par mois'
+  voix: Voici un premier exemple. On reprend le prêt de vingt mille euros sur quarante-huit mois. En D2 à D5, on écrit quatre
+    taux, de quatre à sept pour cent. En E1, la formule =B4 renvoie la mensualité du modèle. On sélectionne D1 à E5 et on
+    ouvre la table de données. Les taux sont en colonne, donc la cellule d'entrée en colonne est B2. On clique sur OK. Chaque
+    ligne remplace B2 par son taux et recalcule la mensualité. Un point de taux coûte environ neuf euros par mois.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Une table de données à une entrée
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:point
+- id: l4-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 230
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: -469,70
+      B1: '36'
+      C1: '48'
+      D1: '60'
+      A2: 4 %
+      A3: 5 %
+      A4: 6 %
+      A5: 7 %
+    actif: A1
+    zone_nom: A1
+    formule: =B4
+    note: Durées en ligne, taux en colonne, formule dans le coin
+    selection: A1:D5
+  - a: mot:ouvre
+    boite:
+      titre: Table de données
+      champs:
+      - - Cellule d'entrée en ligne
+        - B3
+      - - Cellule d'entrée en colonne
+        - B2
+    note: null
+  - a: mot:ok
+    boite: null
+    valeurs:
+      A1: -469,70
+      B1: '36'
+      C1: '48'
+      D1: '60'
+      A2: 4 %
+      A3: 5 %
+      A4: 6 %
+      A5: 7 %
+      B2: -590,48
+      C2: -451,58
+      D2: -368,33
+      B3: -599,42
+      C3: -460,59
+      D3: -377,42
+      B4: -608,44
+      C4: -469,70
+      D4: -386,66
+      B5: -617,54
+      C5: -478,92
+      D5: -396,02
+  - a: mot:allonger
+    selection: B4:D4
+    note: 'À 6 % : 608,44 · 469,70 · 386,66'
+    resultat: Allonger la durée baisse la mensualité
+  voix: Passons au deuxième exemple, une table à deux entrées. Dans le coin, A1, la formule =B4. Les durées, trente-six, quarante-huit
+    et soixante mois, sont en ligne. Les taux sont en colonne. On sélectionne toute la grille et on ouvre la table de données.
+    La cellule d'entrée en ligne est la durée, B3, et la cellule d'entrée en colonne est le taux, B2. On clique sur OK, et
+    les douze mensualités apparaissent. Allonger la durée baisse la mensualité, mais on paie plus longtemps.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Une grille taux et durée
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:allonger
+- id: l4-exemple-3
+  type: schema
+  colonnes: 4
+  lignes: 5
+  largeur_cellule: 230
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      B1: Sinistres
+      C1: Frais
+      D1: Résultat
+      A2: Optimiste
+      A3: Central
+      A4: Pessimiste
+    actif: B3
+    zone_nom: B3
+    formule: ''
+  - a: mot:ajoute
+    boite:
+      titre: Modifier le scénario
+      champs:
+      - - Nom du scénario
+        - Optimiste
+      - - Cellules variables
+        - B2;B3
+  - a: mot:synthèse
+    boite: null
+    valeurs:
+      B1: Sinistres
+      C1: Frais
+      D1: Résultat
+      A2: Optimiste
+      A3: Central
+      A4: Pessimiste
+      B2: 65 000
+      C2: 18 %
+      D2: 17 000
+      B3: 72 000
+      C3: 20 %
+      D3: 8 000
+      B4: 85 000
+      C4: 22 %
+      D4: -7 000
+  - a: mot:pessimiste#2
+    selection: D4
+    calcul: 100 000 − 85 000 − 22 000 = −7 000
+    resultat: Le scénario pessimiste fait perdre 7 000 €
+  voix: Voici le troisième exemple, le gestionnaire de scénarios. Pour cent mille euros de primes, Actu-Basics Assurance imagine
+    trois scénarios de sinistres et de frais. Dans le gestionnaire, on ajoute le scénario Optimiste, avec ses cellules variables,
+    puis le Central et le Pessimiste. Le bouton Synthèse crée un tableau qui montre les trois côte à côte. Optimiste, le résultat
+    est de dix-sept mille euros. Central, il reste huit mille. Dans le scénario pessimiste, cent mille moins quatre-vingt-cinq
+    mille moins vingt-deux mille donne une perte de sept mille euros.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Trois scénarios et leur synthèse
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:pessimiste#2
+- id: l4-erreur
+  type: schema
+  colonnes: 5
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Montant
+      B1: 20 000
+      A2: Taux annuel
+      B2: 6 %
+      A3: Durée (mois)
+      B3: '48'
+      A4: Mensualité
+      B4: -469,70
+      D1: Taux
+      E1: Mensualité
+      D2: 4 %
+      D3: 5 %
+      D4: 6 %
+      D5: 7 %
+    actif: E1
+    zone_nom: E1
+    formule: =B4
+    selection: D1:E5
+  - a: mot:feuille
+    boite:
+      titre: Table de données
+      champs:
+      - - Cellule d'entrée en ligne
+        - ''
+      - - Cellule d'entrée en colonne
+        - Hypothèses!B2
+  - a: mot:message
+    boite:
+      titre: Table de données
+      texte: Référence de cellule d'entrée non valide.
+      boutons:
+      - OK
+    faux: true
+  - a: mot:même
+    boite: null
+    faux: false
+    note: La cellule d'entrée doit être sur la même feuille que la table
+    resultat: Table et cellule d'entrée sur la même feuille
+  voix: Attention à une erreur fréquente. La table est sur une feuille, et on choisit une cellule d'entrée sur une autre feuille,
+    celle des hypothèses. Excel affiche un message. Référence de cellule d'entrée non valide. La cellule d'entrée doit être
+    sur la même feuille que la table. On place la table à côté du modèle, ou on relie une cellule de cette feuille aux hypothèses.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Une cellule d'entrée sur une autre feuille
+    couleur: orange
+  perso:
+    image: john-prof-determine
+- id: l4-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Tables de données et scénarios
+  points:
+  - texte: 'Une entrée : valeurs en colonne, formule en haut à droite'
+    a: mot:droite
+  - texte: 'Deux entrées : formule dans le coin, une entrée en ligne, une en colonne'
+    a: mot:coin
+  - texte: Cellule d'entrée sur la même feuille que la table
+    a: mot:feuille
+  - texte: 'Scénarios : des jeux nommés, comparés par la synthèse'
+    a: mot:synthèse
+  voix: Ce qu'il faut retenir. Pour une table à une entrée, les valeurs vont en colonne et la formule en haut à droite. À
+    deux entrées, la formule va dans le coin, avec une entrée en ligne et une en colonne. La cellule d'entrée est sur la même
+    feuille que la table. Et les scénarios sont des jeux nommés, comparés par la synthèse.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce

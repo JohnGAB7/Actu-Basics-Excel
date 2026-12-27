@@ -86,7 +86,12 @@ FONCTIONS_DITES = {
            "LET": "lette", "SEQUENCE": "séquence", "CHOISIRCOLS": "choisir colonnes", "PRENDRE": "prendre",
            "ASSEMB.V": "assemblage vertical", "SOMMEPROD": "somme prod", "LAMBDA": "lambda",
            "RECHERCHX": "recherche X",     # faute de frappe montrée dans la leçon 2
-           "TAXER": "taxer", "TARIF": "tarif", "MARGE": "marge", "PRIME": "prime"},   # fonctions LAMBDA nommées
+           "TAXER": "taxer", "TARIF": "tarif", "MARGE": "marge", "PRIME": "prime",   # fonctions LAMBDA nommées
+           # Niveau 9 : fonctions financières et tirages (dites par leur nom complet, jamais épelées)
+           "VA": "valeur actuelle", "VC": "valeur capitalisée", "VPM": "paiement", "TAUX": "taux",
+           "VAN": "valeur actuelle nette", "TRI": "taux de rendement interne", "ALEA": "aléa",
+           "ALEA.ENTRE.BORNES": "aléa entre bornes", "LOI.NORMALE.INVERSE.N": "loi normale inverse",
+           "CENTILE.INCLURE": "centile inclure"},
     "en": {"SUM": "sum", "AVERAGE": "average", "MIN": "min", "MAX": "max", "COUNT": "count", "COUNTA": "count A",
            "IF": "if", "AND": "and", "OR": "or", "IFERROR": "if error", "COUNTBLANK": "count blank", "ROUND": "round",
            "SUBTOTAL": "subtotal", "TRIM": "trim", "COUNTIF": "count if",
@@ -99,7 +104,11 @@ FONCTIONS_DITES = {
            "IFS": "if S", "SWITCH": "switch", "IFNA": "if N A", "LET": "let", "SEQUENCE": "sequence",
            "CHOOSECOLS": "choose columns", "TAKE": "take", "VSTACK": "V stack", "SUMPRODUCT": "sum product",
            "LAMBDA": "lambda", "XLOOKP": "X lookup",
-           "ADDTAX": "add tax", "PRICING": "pricing", "MARGIN": "margin", "PREMIUM": "premium"},
+           "ADDTAX": "add tax", "PRICING": "pricing", "MARGIN": "margin", "PREMIUM": "premium",
+           # Level 9: financial functions and random draws (said in full, never spelled out)
+           "PV": "present value", "FV": "future value", "PMT": "payment", "RATE": "rate",
+           "NPV": "net present value", "IRR": "internal rate of return", "RAND": "rand",
+           "RANDBETWEEN": "rand between", "NORM.INV": "norm inverse", "PERCENTILE.INC": "percentile inc"},
 }
 
 

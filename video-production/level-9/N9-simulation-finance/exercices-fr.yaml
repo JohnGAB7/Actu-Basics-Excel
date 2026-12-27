@@ -1,0 +1,1033 @@
+# Excel Niveau 9 — exercices gradués, projet de niveau, résumé et clôture (FR). Généré par ecrire_ex.py.
+# DEC-058 : énoncé complet d'abord, la correction ne complète que les cases vides. Chiffres recalculés par verifier.py.
+# Un exercice par leçon, dans l'ordre 1 à 6 (vidéos fusionnées : leçon k + exercice k). Données fictives.
+langue: fr
+nom_fichier: actu-basics-n9-exercices-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+  annuler: Annuler
+sequences:
+- id: ex-00-titre
+  type: chapitre
+  numero: 7
+  etapes:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - EX
+  surtitre: DERNIÈRE ÉTAPE
+  titre: Exercices et projet de niveau
+  detail: Six exercices du plus simple au type examen, puis un projet complet
+  duree_min: 4
+  fondu: 0
+  son: jingle
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
+- id: ex-00-methode
+  type: carton
+  surtitre: MÉTHODE
+  texte: Lis l'énoncé, mets pause, cherche, puis compare
+  voix: Place maintenant aux exercices. Il y en a six, du plus simple au type examen, puis un projet qui simule mille années
+    de sinistres. Pour chacun, lis l'énoncé, mets la vidéo en pause et cherche, avant de regarder la correction.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Six exercices gradués, puis le projet du Niveau 9. Toutes les données sont fictives.
+  perso:
+    image: john-prof-neutre
+- id: ex-01-enonce
+  type: schema
+  colonnes: 2
+  lignes: 9
+  largeur_cellule: 280
+  hauteur_cellule: 44
+  etats:
+  - valeurs:
+      A1: Placement
+      B1: 5 000
+      A2: Taux annuel
+      B2: 2 %
+      A3: Années
+      B3: '8'
+      A4: Valeur finale
+      A6: Prêt
+      B6: 15 000
+      A7: Taux annuel
+      B7: 4,8 %
+      A8: Durée (mois)
+      B8: '36'
+      A9: Mensualité
+    actif: B4
+    zone_nom: B4
+    formule: ''
+  voix: Commençons par le premier exercice. Un assuré place cinq mille euros à deux pour cent par an pendant huit ans. Quelle
+    somme aura-t-il à la fin ? Il emprunte aussi quinze mille euros à quatre virgule huit pour cent par an, remboursés en
+    trente-six mois. Quelle est sa mensualité ? Mets la vidéo en pause et cherche.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 1
+    titre: Un placement et un prêt
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: mot:pause
+  compte_a_rebours: true
+- id: ex-01-correction
+  type: schema
+  colonnes: 2
+  lignes: 9
+  largeur_cellule: 280
+  hauteur_cellule: 44
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Placement
+      B1: 5 000
+      A2: Taux annuel
+      B2: 2 %
+      A3: Années
+      B3: '8'
+      A4: Valeur finale
+      A6: Prêt
+      B6: 15 000
+      A7: Taux annuel
+      B7: 4,8 %
+      A8: Durée (mois)
+      B8: '36'
+      A9: Mensualité
+    actif: B4
+    zone_nom: B4
+    formule: ''
+  - a: mot:capitalise
+    formule: =VC(B2;B3;0;-B1)
+    valeurs:
+      A1: Placement
+      B1: 5 000
+      A2: Taux annuel
+      B2: 2 %
+      A3: Années
+      B3: '8'
+      A4: Valeur finale
+      A6: Prêt
+      B6: 15 000
+      A7: Taux annuel
+      B7: 4,8 %
+      A8: Durée (mois)
+      B8: '36'
+      A9: Mensualité
+      B4: 5 858,30
+    note: 5 000 × 1,02⁸ = 5 858,30
+  - a: mot:douze
+    actif: B9
+    zone_nom: B9
+    formule: =VPM(B7/12;B8;B6)
+    valeurs:
+      A1: Placement
+      B1: 5 000
+      A2: Taux annuel
+      B2: 2 %
+      A3: Années
+      B3: '8'
+      A4: Valeur finale
+      A6: Prêt
+      B6: 15 000
+      A7: Taux annuel
+      B7: 4,8 %
+      A8: Durée (mois)
+      B8: '36'
+      A9: Mensualité
+      B4: 5 858,30
+      B9: -448,22
+    note: 'Taux mensuel : 4,8 % ÷ 12 = 0,4 %'
+    resultat: 5 858,30 € · mensualité 448,22 €
+  voix: Voici maintenant la correction. Pour le placement, on capitalise avec la fonction VC, au taux de deux pour cent, sur
+    huit périodes, avec moins cinq mille en valeur actuelle. On trouve cinq mille huit cent cinquante-huit euros et trente
+    centimes, c'est cinq mille fois un virgule zéro deux puissance huit. Pour le prêt, on divise le taux par douze, soit zéro
+    virgule quatre pour cent par mois, sur trente-six mois. La mensualité vaut quatre cent quarante-huit euros et vingt-deux
+    centimes.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 1
+    titre: Correction · un placement et un prêt
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:mensualité
+- id: ex-02-enonce
+  type: schema
+  colonnes: 2
+  lignes: 8
+  largeur_cellule: 280
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Année
+      B1: Flux
+      A2: '0'
+      B2: -30 000
+      A3: '1'
+      B3: 12 000
+      A4: '2'
+      B4: 12 000
+      A5: '3'
+      B5: 12 000
+      A7: VAN à 10 %
+      A8: TRI
+    actif: B7
+    zone_nom: B7
+    formule: ''
+  voix: Voici le deuxième exercice, de type examen. Un projet coûte trente mille euros, puis rapporte douze mille euros par
+    an pendant trois ans. L'entreprise exige dix pour cent. Calcule la VAN et le TRI. Faut-il accepter le projet ? Mets la
+    vidéo en pause et cherche.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 2
+    titre: Accepter ou refuser un projet
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: mot:pause
+  compte_a_rebours: true
+- id: ex-02-correction
+  type: schema
+  colonnes: 2
+  lignes: 8
+  largeur_cellule: 280
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Année
+      B1: Flux
+      A2: '0'
+      B2: -30 000
+      A3: '1'
+      B3: 12 000
+      A4: '2'
+      B4: 12 000
+      A5: '3'
+      B5: 12 000
+      A7: VAN à 10 %
+      A8: TRI
+    actif: B7
+    zone_nom: B7
+    formule: ''
+  - a: mot:écrit
+    formule: =VAN(10%;B3:B5)+B2
+    valeurs:
+      A1: Année
+      B1: Flux
+      A2: '0'
+      B2: -30 000
+      A3: '1'
+      B3: 12 000
+      A4: '2'
+      B4: 12 000
+      A5: '3'
+      B5: 12 000
+      A7: VAN à 10 %
+      A8: TRI
+      B7: -157,78
+    note: 12 000 × 2,4869 − 30 000 = −157,78
+  - a: mot:tri
+    actif: B8
+    zone_nom: B8
+    formule: =TRI(B2:B5)
+    valeurs:
+      A1: Année
+      B1: Flux
+      A2: '0'
+      B2: -30 000
+      A3: '1'
+      B3: 12 000
+      A4: '2'
+      B4: 12 000
+      A5: '3'
+      B5: 12 000
+      A7: VAN à 10 %
+      A8: TRI
+      B7: -157,78
+      B8: 9,70 %
+  - a: mot:refuse
+    note: TRI 9,70 % < 10 % exigés
+    resultat: 'VAN négative : on refuse le projet'
+  voix: Voici maintenant la correction. En B7, on écrit =VAN(10%;B3:B5)+B2. Les trois flux actualisés valent ensemble vingt-neuf
+    mille huit cent quarante-deux euros, un peu moins que les trente mille investis. La VAN est négative, moins cent cinquante-huit
+    euros environ. Le TRI confirme ce verdict. Il vaut neuf virgule sept pour cent, sous les dix pour cent exigés. On refuse
+    donc le projet, de justesse.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 2
+    titre: Correction · accepter ou refuser
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:refuse
+- id: ex-03-enonce
+  type: schema
+  colonnes: 2
+  lignes: 6
+  largeur_cellule: 280
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Montant emprunté
+      B1: 15 000
+      A2: Taux annuel
+      B2: 4,8 %
+      A3: Durée (mois)
+      B3: '36'
+      A4: Mensualité
+      B4: -448,22
+    actif: B4
+    zone_nom: B4
+    formule: =VPM(B2/12;B3;B1)
+    note: Quelles cellules dans la boîte, et quel montant ?
+  voix: Voici le troisième exercice. On reprend le prêt de l'exercice un. L'assuré ne peut payer que quatre cents euros par
+    mois. Avec la valeur cible, combien peut-il emprunter ? Donne les trois cases de la boîte, puis le montant. Mets la vidéo
+    en pause et cherche.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 3
+    titre: Le montant pour 400 € par mois
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: mot:pause
+  compte_a_rebours: true
+- id: ex-03-correction
+  type: schema
+  colonnes: 2
+  lignes: 6
+  largeur_cellule: 280
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Montant emprunté
+      B1: 15 000
+      A2: Taux annuel
+      B2: 4,8 %
+      A3: Durée (mois)
+      B3: '36'
+      A4: Mensualité
+      B4: -448,22
+    actif: B4
+    zone_nom: B4
+    formule: =VPM(B2/12;B3;B1)
+  - a: mot:boîte
+    boite:
+      titre: Valeur cible
+      champs:
+      - - Cellule à définir
+        - B4
+      - - Valeur à atteindre
+        - '-400'
+      - - Cellule à modifier
+        - B1
+  - a: mot:trouve
+    boite: null
+    valeurs:
+      A1: Montant emprunté
+      B1: 13 386,35
+      A2: Taux annuel
+      B2: 4,8 %
+      A3: Durée (mois)
+      B3: '36'
+      A4: Mensualité
+      B4: -400,00
+    selection: B1
+  - a: mot:contrôle
+    note: 'Contrôle : =VA(0,4%;36;-400) = 13 386,35'
+    resultat: 13 386,35 € empruntables
+  voix: Voici maintenant la correction. Dans la boîte, la cellule à définir est la mensualité B4, la valeur à atteindre est
+    moins quatre cents, car c'est un paiement, et la cellule à modifier est le montant B1. Excel trouve treize mille trois
+    cent quatre-vingt-six euros et trente-cinq centimes. Petit contrôle avec la fonction VA, qui donne le même montant.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 3
+    titre: Correction · le montant pour 400 € par mois
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:contrôle
+- id: ex-04-enonce
+  type: schema
+  colonnes: 5
+  lignes: 5
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Placement
+      B1: 5 000
+      A2: Taux annuel
+      B2: 2 %
+      A3: Années
+      B3: '8'
+      A4: Valeur finale
+      B4: 5 858,30
+      D1: Taux
+      E1: 5 858,30
+      D2: 1 %
+      D3: 2 %
+      D4: 3 %
+    actif: E1
+    zone_nom: E1
+    formule: =B4
+    selection: D1:E4
+    note: Quelle cellule d'entrée, et quelles valeurs ?
+  voix: Voici le quatrième exercice. On reprend le placement de cinq mille euros sur huit ans. On veut la valeur finale pour
+    trois taux, un, deux et trois pour cent, avec une table de données. Quelle cellule d'entrée faut-il donner, et en ligne
+    ou en colonne ? Quelles valeurs obtient-on alors ? Mets la vidéo en pause et cherche.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 4
+    titre: Trois taux d'un coup
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: mot:pause
+  compte_a_rebours: true
+- id: ex-04-correction
+  type: schema
+  colonnes: 5
+  lignes: 5
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Placement
+      B1: 5 000
+      A2: Taux annuel
+      B2: 2 %
+      A3: Années
+      B3: '8'
+      A4: Valeur finale
+      B4: 5 858,30
+      D1: Taux
+      E1: 5 858,30
+      D2: 1 %
+      D3: 2 %
+      D4: 3 %
+    actif: E1
+    zone_nom: E1
+    formule: =B4
+    selection: D1:E4
+  - a: mot:colonne#2
+    boite:
+      titre: Table de données
+      champs:
+      - - Cellule d'entrée en ligne
+        - ''
+      - - Cellule d'entrée en colonne
+        - B2
+  - a: mot:ok
+    boite: null
+    valeurs:
+      A1: Placement
+      B1: 5 000
+      A2: Taux annuel
+      B2: 2 %
+      A3: Années
+      B3: '8'
+      A4: Valeur finale
+      B4: 5 858,30
+      D1: Taux
+      E1: 5 858,30
+      D2: 1 %
+      D3: 2 %
+      D4: 3 %
+      E2: 5 414,28
+      E3: 5 858,30
+      E4: 6 333,85
+  - a: mot:points
+    note: 'De 1 % à 3 % : + 919,57 €'
+    resultat: 5 414,28 · 5 858,30 · 6 333,85
+  voix: Voici maintenant la correction. Les taux sont écrits en colonne, donc on remplit la cellule d'entrée en colonne, avec
+    le taux du modèle, B2. On clique sur OK. Un pour cent donne cinq mille quatre cent quatorze euros, deux pour cent cinq
+    mille huit cent cinquante-huit, et trois pour cent six mille trois cent trente-quatre. Deux points de taux rapportent
+    plus de neuf cents euros sur huit ans.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 4
+    titre: Correction · trois taux d'un coup
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:points
+- id: ex-05-enonce
+  type: schema
+  colonnes: 3
+  lignes: 5
+  largeur_cellule: 250
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      B1: Montant
+      C1: Rendement
+      A2: Actions (6 %)
+      A3: Obligations (3 %)
+      A4: Total
+      B4: 500 000
+    actif: C4
+    zone_nom: C4
+    formule: =C2+C3
+    note: 'Au moins 40 % en obligations : quelle répartition ?'
+  voix: Voici le cinquième exercice. On place cinq cent mille euros. Les actions rapportent six pour cent, les obligations
+    trois pour cent. La règle impose au moins quarante pour cent en obligations. Écris les paramètres du Solveur, puis donne
+    la meilleure répartition et son rendement. Mets la vidéo en pause et cherche.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 5
+    titre: Placer 500 000 € au mieux
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: mot:pause
+  compte_a_rebours: true
+- id: ex-05-correction
+  type: schema
+  colonnes: 3
+  lignes: 5
+  largeur_cellule: 250
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      B1: Montant
+      C1: Rendement
+      A2: Actions (6 %)
+      A3: Obligations (3 %)
+      A4: Total
+      B4: 500 000
+    actif: C4
+    zone_nom: C4
+    formule: =C2+C3
+  - a: mot:paramètres
+    boite:
+      titre: Paramètres du solveur
+      champs:
+      - - Objectif
+        - C4
+      - - À
+        - Max
+      - - Cellules variables
+        - B2:B3
+      - - Contraintes
+        - B4 = 500 000 · B3 >= 40 % × B4
+  - a: mot:résoudre
+    boite: null
+    valeurs:
+      B1: Montant
+      C1: Rendement
+      A2: Actions (6 %)
+      A3: Obligations (3 %)
+      A4: Total
+      B4: 500 000
+      B2: 300 000
+      B3: 200 000
+      C2: 18 000
+      C3: 6 000
+      C4: 24 000
+  - a: mot:plafond
+    note: 300 000 × 6 % + 200 000 × 3 % = 24 000
+    resultat: 'Rendement maximal : 24 000 €'
+  voix: Voici maintenant la correction. Dans les paramètres du Solveur, l'objectif est le rendement C4, à maximiser, les variables
+    sont les deux montants, et les contraintes sont un total de cinq cent mille, et des obligations d'au moins quarante pour
+    cent du total. On clique sur Résoudre. Les actions rapportent plus, donc le Solveur les pousse jusqu'au plafond permis,
+    trois cent mille euros, et laisse deux cent mille en obligations. Le rendement vaut vingt-quatre mille euros.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 5
+    titre: Correction · placer 500 000 € au mieux
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:plafond
+- id: ex-06-enonce
+  type: schema
+  colonnes: 2
+  lignes: 5
+  largeur_cellule: 560
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Formule
+      B1: Résultat
+      A2: =LOI.NORMALE.INVERSE.N(0,5;200;30)
+      A3: =LOI.NORMALE.INVERSE.N(0,9;200;30)
+      A4: =ALEA.ENTRE.BORNES(1;4)
+    actif: B2
+    zone_nom: B2
+    formule: ''
+    note: Valeur exacte pour les deux premières, valeurs possibles pour la troisième
+  voix: Voici le sixième exercice, de type examen. Le coût d'un sinistre suit une loi normale de moyenne deux cents euros
+    et d'écart type trente. Que renvoient ces trois formules ? Pour la dernière, donne les valeurs possibles. Un indice, le
+    quantile à quatre-vingt-dix pour cent de la loi normale centrée réduite vaut un virgule deux huit un six. Mets la vidéo
+    en pause et cherche.
+  apres: 6
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 6
+    titre: Lire une loi normale inverse
+    couleur: turquoise
+  perso:
+    image: john-prof-invite
+    bulle: Pause !
+    a_bulle: mot:pause
+  compte_a_rebours: true
+- id: ex-06-correction
+  type: schema
+  colonnes: 2
+  lignes: 5
+  largeur_cellule: 560
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Formule
+      B1: Résultat
+      A2: =LOI.NORMALE.INVERSE.N(0,5;200;30)
+      A3: =LOI.NORMALE.INVERSE.N(0,9;200;30)
+      A4: =ALEA.ENTRE.BORNES(1;4)
+    actif: B2
+    zone_nom: B2
+    formule: ''
+  - a: mot:médiane
+    valeurs:
+      A1: Formule
+      B1: Résultat
+      A2: =LOI.NORMALE.INVERSE.N(0,5;200;30)
+      A3: =LOI.NORMALE.INVERSE.N(0,9;200;30)
+      A4: =ALEA.ENTRE.BORNES(1;4)
+      B2: 200,00
+    note: La moitié des sinistres coûte moins de 200 €
+  - a: mot:ajoute
+    valeurs:
+      A1: Formule
+      B1: Résultat
+      A2: =LOI.NORMALE.INVERSE.N(0,5;200;30)
+      A3: =LOI.NORMALE.INVERSE.N(0,9;200;30)
+      A4: =ALEA.ENTRE.BORNES(1;4)
+      B2: 200,00
+      B3: 238,45
+    note: 200 + 1,2816 × 30 = 238,45
+  - a: mot:entier
+    valeurs:
+      A1: Formule
+      B1: Résultat
+      A2: =LOI.NORMALE.INVERSE.N(0,5;200;30)
+      A3: =LOI.NORMALE.INVERSE.N(0,9;200;30)
+      A4: =ALEA.ENTRE.BORNES(1;4)
+      B2: 200,00
+      B3: 238,45
+      B4: 1, 2, 3 ou 4
+    note: null
+    resultat: 200,00 · 238,45 · un entier de 1 à 4
+  voix: Voici maintenant la correction. Avec une probabilité de zéro virgule cinq, on obtient la médiane, qui vaut la moyenne
+    pour une loi normale, deux cents euros. Avec zéro virgule neuf, on ajoute un virgule deux huit un six écart type, deux
+    cents plus un virgule deux huit un six fois trente, deux cent trente-huit euros et quarante-cinq centimes. Neuf sinistres
+    sur dix coûtent moins. La dernière formule renvoie un entier au hasard, un, deux, trois ou quatre, avec la même chance.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXERCICE 6
+    titre: Correction · lire une loi normale inverse
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:entier
+- id: ex-07-projet-enonce
+  type: carton
+  surtitre: PROJET DU NIVEAU 9
+  texte: Mille années de sinistres
+  points:
+  - texte: 'Sinistres annuels : loi normale, 500 000 € et 80 000 €'
+    a: mot:normale
+  - texte: Moyenne et réserve à 99,5 % de 1 000 années simulées
+    a: mot:réserve
+  - texte: Primes qui couvrent les sinistres moyens et 20 % de frais
+    a: mot:frais
+  voix: Voici enfin le projet du Niveau 9. Chez Actu-Basics Assurance, entreprise fictive, les sinistres d'une année suivent
+    une loi normale de moyenne cinq cent mille euros et d'écart type quatre-vingt mille. Simule ensuite mille années. Calcule
+    la moyenne des sinistres simulés, la réserve qui suffit pour quatre-vingt-dix-neuf virgule cinq pour cent des années,
+    et la marge de sécurité, l'écart entre les deux. Enfin, avec la valeur cible, trouve les primes qui couvrent les sinistres
+    moyens et des frais de vingt pour cent des primes. Mets la vidéo en pause, et construis le classeur.
+  apres: 10
+  bruitages: true
+  zoom_continu: true
+  compte_a_rebours: true
+  transition: pinceau
+  perso:
+    image: john-prof-invite
+- id: ex-07-projet-simulation
+  type: schema
+  colonnes: 5
+  lignes: 8
+  largeur_cellule: 240
+  hauteur_cellule: 44
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Année
+      B1: Sinistres
+      D1: Indicateur
+      E1: Valeur
+      A2: '1'
+      A3: '2'
+      A4: '3'
+      A5: '4'
+      A6: '5'
+      A7: '6'
+      A1001: '1000'
+      D2: Moyenne
+      D3: Réserve à 99,5 %
+      D4: Marge de sécurité
+    actif: B2
+    zone_nom: B2
+    formule: ''
+    lignes_affichees:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 1001
+  - a: mot:écrit
+    formule: =LOI.NORMALE.INVERSE.N(ALEA();500000;80000)
+    hl: formule
+    taper: true
+  - a: mot:recopie
+    hl: null
+    taper: false
+    valeurs:
+      A1: Année
+      B1: Sinistres
+      D1: Indicateur
+      E1: Valeur
+      A2: '1'
+      A3: '2'
+      A4: '3'
+      A5: '4'
+      A6: '5'
+      A7: '6'
+      A1001: '1000'
+      D2: Moyenne
+      D3: Réserve à 99,5 %
+      D4: Marge de sécurité
+      B2: 372 031
+      B3: 545 679
+      B4: 512 238
+      B5: 554 987
+      B6: 477 977
+      B7: 440 296
+      B1001: 440 823
+    selection: B2:B7
+    note: Puis Copier, Collage spécial, Valeurs, pour figer le tirage
+  - a: mot:moyenne
+    selection: null
+    actif: E2
+    zone_nom: E2
+    formule: =MOYENNE(B2:B1001)
+    valeurs:
+      A1: Année
+      B1: Sinistres
+      D1: Indicateur
+      E1: Valeur
+      A2: '1'
+      A3: '2'
+      A4: '3'
+      A5: '4'
+      A6: '5'
+      A7: '6'
+      A1001: '1000'
+      D2: Moyenne
+      D3: Réserve à 99,5 %
+      D4: Marge de sécurité
+      B2: 372 031
+      B3: 545 679
+      B4: 512 238
+      B5: 554 987
+      B6: 477 977
+      B7: 440 296
+      B1001: 440 823
+      E2: 500 415
+    note: null
+  - a: mot:centile.inclure
+    actif: E3
+    zone_nom: E3
+    formule: =CENTILE.INCLURE(B2:B1001;0,995)
+    valeurs:
+      A1: Année
+      B1: Sinistres
+      D1: Indicateur
+      E1: Valeur
+      A2: '1'
+      A3: '2'
+      A4: '3'
+      A5: '4'
+      A6: '5'
+      A7: '6'
+      A1001: '1000'
+      D2: Moyenne
+      D3: Réserve à 99,5 %
+      D4: Marge de sécurité
+      B2: 372 031
+      B3: 545 679
+      B4: 512 238
+      B5: 554 987
+      B6: 477 977
+      B7: 440 296
+      B1001: 440 823
+      E2: 500 415
+      E3: 706 175
+  - a: mot:l'écart
+    actif: E4
+    zone_nom: E4
+    formule: =E3-E2
+    valeurs:
+      A1: Année
+      B1: Sinistres
+      D1: Indicateur
+      E1: Valeur
+      A2: '1'
+      A3: '2'
+      A4: '3'
+      A5: '4'
+      A6: '5'
+      A7: '6'
+      A1001: '1000'
+      D2: Moyenne
+      D3: Réserve à 99,5 %
+      D4: Marge de sécurité
+      B2: 372 031
+      B3: 545 679
+      B4: 512 238
+      B5: 554 987
+      B6: 477 977
+      B7: 440 296
+      B1001: 440 823
+      E2: 500 415
+      E3: 706 175
+      E4: 205 760
+    resultat: Réserve 706 175 € · marge de sécurité 205 760 €
+  voix: Voici maintenant la correction. En B2, on écrit la formule de la leçon six, la loi normale inverse appliquée à ALEA.
+    On recopie la formule jusqu'à la ligne mille un, puis on fige le tirage par un collage des valeurs. En E2, la moyenne
+    des mille années vaut cinq cent mille quatre cent quinze euros. En E3, CENTILE.INCLURE à zéro virgule neuf neuf cinq donne
+    la réserve, sept cent six mille cent soixante-quinze euros. En E4, l'écart entre les deux, la marge de sécurité, vaut
+    deux cent cinq mille sept cent soixante euros.
+  apres: 2.0
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: PROJET DU NIVEAU 9
+    titre: Correction · simuler et lire
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:l'écart
+- id: ex-07-projet-primes
+  type: schema
+  colonnes: 2
+  lignes: 6
+  largeur_cellule: 300
+  hauteur_cellule: 50
+  fondu: 0
+  etats:
+  - valeurs:
+      A1: Primes
+      B1: 500 000
+      A2: Frais (20 %)
+      B2: 100 000
+      A3: Sinistres moyens
+      B3: 500 415
+      A4: Résultat moyen
+      B4: -100 415
+    actif: B4
+    zone_nom: B4
+    formule: =B1-B2-B3
+    note: B2 contient =20%*B1 · B3 contient =E2
+  - a: mot:ouvre
+    boite:
+      titre: Valeur cible
+      champs:
+      - - Cellule à définir
+        - B4
+      - - Valeur à atteindre
+        - '0'
+      - - Cellule à modifier
+        - B1
+    note: null
+  - a: mot:ok
+    boite: null
+    selection: B1
+    valeurs:
+      A1: Primes
+      B1: 625 519
+      A2: Frais (20 %)
+      B2: 125 104
+      A3: Sinistres moyens
+      B3: 500 415
+      A4: Résultat moyen
+      B4: '0'
+  - a: mot:vérifie
+    calcul: 0,8 × P = 500 415, donc P = 500 415 ÷ 0,8 = 625 519
+    resultat: 'Primes nécessaires : 625 519 €'
+  voix: Pour les primes, le résultat moyen vaut les primes, moins les frais, moins les sinistres moyens. On ouvre la valeur
+    cible. La cellule B4 doit valoir zéro, en modifiant les primes B1. On clique sur OK. Excel trouve six cent vingt-cinq
+    mille cinq cent dix-neuf euros. On vérifie à la main. Après les frais, il reste zéro virgule huit fois les primes, qui
+    doivent couvrir cinq cent mille quatre cent quinze euros. Et la réserve, elle, protège l'assureur contre les mauvaises
+    années.
+  apres: 2.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: PROJET DU NIVEAU 9
+    titre: Correction · les primes nécessaires
+    couleur: or
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:vérifie
+- id: ex-90-resume
+  type: carton
+  surtitre: RÉSUMÉ DU NIVEAU 9
+  texte: Ce qu'il faut retenir
+  points:
+  - texte: VA, VC, VPM, TAUX · taux et périodes dans la même unité
+    a: mot:unité
+  - texte: VAN de l'année 1 à n, plus l'investissement · TRI sur toute la plage
+    a: mot:plage
+  - texte: 'Valeur cible : une formule à l''envers'
+    a: mot:l'envers
+  - texte: Tables de données et scénarios · Solveur sous contraintes
+    a: mot:contraintes
+  - texte: 'ALEA et LOI.NORMALE.INVERSE.N : la méthode de Monte-Carlo'
+    a: mot:monte-carlo
+  voix: Résumons le Niveau 9. Les fonctions VA, VC, VPM et TAUX calculent les flux d'argent dans le temps, avec un taux et
+    des périodes dans la même unité. La VAN prend les flux de l'année un à la dernière, plus l'investissement, et le TRI prend
+    toute la plage. La valeur cible fait marcher une formule à l'envers. Les tables de données et les scénarios font varier
+    les hypothèses, et le Solveur optimise sous contraintes. Enfin, les fonctions ALEA et LOI.NORMALE.INVERSE.N permettent
+    la méthode de Monte-Carlo.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  perso:
+    image: john-prof-livre
+- id: ex-91-action
+  type: carton
+  surtitre: À TOI DE JOUER
+  texte: Quel projet vas-tu simuler ?
+  voix: Si cette vidéo t'a aidé, clique sur j'aime, partage-la et abonne-toi. Et dis-moi en commentaire combien d'exercices
+    tu as réussis sur six, et ce que tu aimerais simuler avec Excel !
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Réponds en commentaire · clique sur j'aime · partage la vidéo · abonne-toi
+  perso:
+    image: john-prof-joie
+    bulle: Ton score ?
+    a_bulle: 1.0
+- id: ex-92-suite
+  type: carton
+  surtitre: LA SUITE
+  texte: 'Niveau 10 : statistiques avec Excel'
+  voix: La suite, ce sera le Niveau 10, les statistiques avec Excel. Tu y feras des statistiques descriptives, des histogrammes,
+    des lois de probabilité et des régressions, sur les sinistres d'un portefeuille.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Statistiques descriptives, lois, régression. Bientôt sur la chaîne.
+  perso:
+    image: john-prof-cahier
+- id: ex-93-merci
+  type: carton
+  surtitre: MERCI
+  texte: Bravo, tu as terminé le Niveau 9 !
+  voix: Merci d'avoir suivi tout le Niveau 9. Bravo pour ton travail, et à très bientôt sur Actu-Basics !
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  detail: Parcours Excel · Actu-Basics
+  perso:
+    image: john-prof-pouce
+    bulle: À bientôt !
+    a_bulle: 1.0
+- id: ex-99-fin
+  type: fin
+  texte: Merci et à bientôt !
+  lien: Actu-Basics Excel · Niveau 9 · Simulation et calculs financiers
+  mentions:
+  - Données fictives · Actu-Basics Assurance est une entreprise fictive
+  duree_min: 6
