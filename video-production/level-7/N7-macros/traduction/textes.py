@@ -335,9 +335,9 @@ TR = {
  "À TOI DE JOUER": "YOUR TURN", "Quelle tâche répétitive vas-tu automatiser ?": "Which repetitive task will you automate?",
  "Réponds en commentaire · clique sur j'aime · partage la vidéo · abonne-toi":
      "Answer in the comments · like · share the video · subscribe",
- "Ton score ?": "Your score?", "LA SUITE": "COMING NEXT", "Niveau 8 : Excel en entreprise": "Level 8: Excel at work",
- "Tableaux de bord, cas d'assurance, contrôles. Bientôt sur la chaîne.":
-     "Dashboards, insurance cases, checks. Coming soon on the channel.",
+ "Ton score ?": "Your score?", "LA SUITE": "COMING NEXT", "Niveau 8 : les formules modernes": "Level 8: modern formulas",
+ "Conditions multiples, erreurs maîtrisées, LET, LAMBDA. Bientôt sur la chaîne.":
+     "Multiple conditions, controlled errors, LET, LAMBDA. Coming soon on the channel.",
  "MERCI": "THANK YOU", "Bravo, tu as terminé le Niveau 7 !": "Well done, you have finished Level 7!",
  "Parcours Excel · Actu-Basics": "Excel path · Actu-Basics", "À bientôt !": "See you soon!",
  "Merci et à bientôt !": "Thank you and see you soon!",

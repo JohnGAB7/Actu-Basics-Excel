@@ -989,15 +989,15 @@ sequences:
 - id: ex-92-suite
   type: carton
   surtitre: COMING NEXT
-  texte: 'Level 8: Excel at work'
+  texte: 'Level 8: modern formulas'
   apres: 0.8
   bruitages: true
   zoom_continu: true
-  detail: Dashboards, insurance cases, checks. Coming soon on the channel.
+  detail: Multiple conditions, controlled errors, LET, LAMBDA. Coming soon on the channel.
   perso:
     image: john-prof-cahier
-  voix: Coming next is Level 8, Excel at work. You will build dashboards and complete insurance cases, with everything you
-    have learned.
+  voix: Coming next is Level 8, modern formulas. You will write shorter and safer formulas, which choose, name their steps
+    and return whole tables.
 - id: ex-93-merci
   type: carton
   surtitre: THANK YOU
