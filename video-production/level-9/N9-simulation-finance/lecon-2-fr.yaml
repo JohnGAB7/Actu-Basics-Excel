@@ -1,0 +1,512 @@
+# Excel Niveau 9 — leçon 2 : VAN, TRI et amortissement (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; le tableur est dessiné par le moteur (schéma), pas une capture d'Excel.
+langue: fr
+nom_fichier: actu-basics-n9-lecon-2-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+  annuler: Annuler
+sequences:
+- id: l2-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: 'Juger un projet : VAN et TRI'
+  points:
+  - texte: 'VAN(taux;flux1;flux2;…) : chaque flux actualisé, dès la période 1'
+    a: mot:période
+  - texte: L'investissement de l'année 0 s'ajoute à part
+    a: mot:part
+  - texte: 'TRI(flux) : le taux qui rend la VAN égale à zéro'
+    a: mot:zéro
+  - texte: 'VAN positive : le projet rapporte plus que le taux exigé'
+    a: mot:exigé
+  voix: Voici d'abord la définition. La valeur actuelle nette, la VAN, ramène tous les flux d'un projet à aujourd'hui, puis
+    les additionne. Dans Excel, la fonction VAN actualise le premier flux de sa liste d'une période, le deuxième de deux périodes,
+    et ainsi de suite. L'investissement de l'année zéro, déjà aujourd'hui, s'ajoute donc à part. Le taux de rendement interne,
+    avec la fonction TRI, est le taux qui rend la VAN égale à zéro. Si la VAN est positive, le projet rapporte plus que le
+    taux exigé.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l2-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Tout ramener à aujourd'hui, puis comparer
+  points:
+  - texte: 'VAN : ce que le projet ajoute, en euros d''aujourd''hui'
+    a: mot:ajoute
+  - texte: 'TRI : le rendement propre du projet'
+    a: mot:propre
+  voix: En clair, la VAN dit combien le projet ajoute, en euros d'aujourd'hui. Le TRI dit quel est son rendement propre. On
+    accepte le projet si son rendement dépasse le taux qu'on exige.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+- id: l2-exemple-1
+  type: schema
+  colonnes: 3
+  lignes: 8
+  largeur_cellule: 260
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Année
+      B1: Flux
+      C1: Actualisé
+      A2: '0'
+      B2: -50 000
+      A3: '1'
+      B3: 15 000
+      A4: '2'
+      B4: 18 000
+      A5: '3'
+      B5: 20 000
+      A6: '4'
+      B6: 12 000
+    actif: C3
+    zone_nom: C3
+    formule: =B3/1,08^A3
+    note: 'Projet fictif : 50 000 € investis, puis quatre flux'
+  - a: mot:actualise
+    valeurs:
+      A1: Année
+      B1: Flux
+      C1: Actualisé
+      A2: '0'
+      B2: -50 000
+      A3: '1'
+      B3: 15 000
+      A4: '2'
+      B4: 18 000
+      A5: '3'
+      B5: 20 000
+      A6: '4'
+      B6: 12 000
+      C3: 13 888,89
+    note: 15 000 ÷ 1,08 = 13 888,89
+  - a: mot:recopie
+    selection: C3:C6
+    valeurs:
+      A1: Année
+      B1: Flux
+      C1: Actualisé
+      A2: '0'
+      B2: -50 000
+      A3: '1'
+      B3: 15 000
+      A4: '2'
+      B4: 18 000
+      A5: '3'
+      B5: 20 000
+      A6: '4'
+      B6: 12 000
+      C3: 13 888,89
+      C4: 15 432,10
+      C5: 15 876,64
+      C6: 8 820,36
+    calcul: 13 888,89 + 15 432,10 + 15 876,64 + 8 820,36 = 54 017,99
+  - a: mot:moins
+    selection: null
+    calcul: 54 017,99 − 50 000 = 4 017,99
+  - a: mot:écrit
+    actif: C8
+    zone_nom: C8
+    formule: =VAN(8%;B3:B6)+B2
+    hl: formule
+    taper: true
+    valeurs:
+      A1: Année
+      B1: Flux
+      C1: Actualisé
+      A2: '0'
+      B2: -50 000
+      A3: '1'
+      B3: 15 000
+      A4: '2'
+      B4: 18 000
+      A5: '3'
+      B5: 20 000
+      A6: '4'
+      B6: 12 000
+      C3: 13 888,89
+      C4: 15 432,10
+      C5: 15 876,64
+      C6: 8 820,36
+      A8: VAN
+  - a: mot:positive
+    hl: null
+    taper: false
+    valeurs:
+      A1: Année
+      B1: Flux
+      C1: Actualisé
+      A2: '0'
+      B2: -50 000
+      A3: '1'
+      B3: 15 000
+      A4: '2'
+      B4: 18 000
+      A5: '3'
+      B5: 20 000
+      A6: '4'
+      B6: 12 000
+      C3: 13 888,89
+      C4: 15 432,10
+      C5: 15 876,64
+      C6: 8 820,36
+      A8: VAN
+      C8: 4 017,99
+    resultat: 'VAN positive : le projet est rentable à 8 %'
+  voix: Voici un premier exemple. Actu-Basics Assurance envisage un projet. Elle investit cinquante mille euros, puis reçoit
+    quinze mille, dix-huit mille, vingt mille et douze mille euros sur quatre ans. Elle exige huit pour cent. On actualise
+    chaque flux, quinze mille divisé par un virgule zéro huit, puis les suivants. On recopie la formule, et la somme des flux
+    actualisés vaut cinquante-quatre mille dix-sept euros. On retire les cinquante mille euros investis, moins cinquante mille,
+    et il reste quatre mille dix-sept euros. Dans Excel, on écrit =VAN(8%;B3:B6)+B2. La plage commence à l'année un, et l'investissement
+    s'ajoute à part. La VAN est positive, donc le projet est rentable au taux de huit pour cent.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: La VAN d'un projet
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:positive
+- id: l2-exemple-2
+  type: schema
+  colonnes: 3
+  lignes: 8
+  largeur_cellule: 260
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Année
+      B1: Flux
+      C1: Actualisé
+      A2: '0'
+      B2: -50 000
+      A3: '1'
+      B3: 15 000
+      A4: '2'
+      B4: 18 000
+      A5: '3'
+      B5: 20 000
+      A6: '4'
+      B6: 12 000
+    actif: C8
+    zone_nom: C8
+    formule: ''
+    selection: B2:B6
+  - a: mot:écrit
+    formule: =TRI(B2:B6)
+    hl: formule
+    taper: true
+    valeurs:
+      A1: Année
+      B1: Flux
+      C1: Actualisé
+      A2: '0'
+      B2: -50 000
+      A3: '1'
+      B3: 15 000
+      A4: '2'
+      B4: 18 000
+      A5: '3'
+      B5: 20 000
+      A6: '4'
+      B6: 12 000
+      A8: TRI
+  - a: mot:onze
+    hl: null
+    taper: false
+    valeurs:
+      A1: Année
+      B1: Flux
+      C1: Actualisé
+      A2: '0'
+      B2: -50 000
+      A3: '1'
+      B3: 15 000
+      A4: '2'
+      B4: 18 000
+      A5: '3'
+      B5: 20 000
+      A6: '4'
+      B6: 12 000
+      A8: TRI
+      C8: 11,62 %
+    selection: null
+  - a: mot:vérifie
+    actif: C7
+    zone_nom: C7
+    formule: =VAN(C8;B3:B6)+B2
+    valeurs:
+      A1: Année
+      B1: Flux
+      C1: Actualisé
+      A2: '0'
+      B2: -50 000
+      A3: '1'
+      B3: 15 000
+      A4: '2'
+      B4: 18 000
+      A5: '3'
+      B5: 20 000
+      A6: '4'
+      B6: 12 000
+      A8: TRI
+      C8: 11,62 %
+      A7: Contrôle
+      C7: 0,00
+    note: Au taux du TRI, la VAN vaut zéro
+  - a: mot:dépasse
+    resultat: 'TRI 11,62 % > 8 % : on accepte'
+  voix: Passons au deuxième exemple, avec les mêmes flux. Quel est le rendement propre du projet ? En C8, on écrit =TRI(B2:B6).
+    Cette fois, la plage commence à l'année zéro, car le TRI ne dépend d'aucune date de départ. Excel trouve onze virgule
+    six deux pour cent. On vérifie ce résultat. En C7, on calcule la VAN au taux du TRI, et on trouve bien zéro. Le TRI dépasse
+    les huit pour cent exigés, ce qui confirme la VAN positive.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Le TRI du même projet
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:dépasse
+- id: l2-exemple-3
+  type: schema
+  colonnes: 5
+  lignes: 6
+  largeur_cellule: 200
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Année
+      B1: Solde début
+      C1: Intérêt
+      D1: Capital
+      E1: Solde fin
+      A2: '1'
+      B2: 10 000,00
+    actif: C2
+    zone_nom: C2
+    formule: =B2*5%
+    note: 'Prêt de 10 000 € à 5 % sur 4 ans : annuité 2 820,12 €'
+  - a: mot:l'intérêt
+    valeurs:
+      A1: Année
+      B1: Solde début
+      C1: Intérêt
+      D1: Capital
+      E1: Solde fin
+      A2: '1'
+      B2: 10 000,00
+      C2: 500,00
+    calcul: 10 000 × 5 % = 500,00
+  - a: mot:reste
+    actif: D2
+    zone_nom: D2
+    formule: =2820,12-C2
+    valeurs:
+      A1: Année
+      B1: Solde début
+      C1: Intérêt
+      D1: Capital
+      E1: Solde fin
+      A2: '1'
+      B2: 10 000,00
+      C2: 500,00
+      D2: 2 320,12
+    calcul: 2 820,12 − 500,00 = 2 320,12
+  - a: mot:solde#3
+    actif: E2
+    zone_nom: E2
+    formule: =B2-D2
+    valeurs:
+      A1: Année
+      B1: Solde début
+      C1: Intérêt
+      D1: Capital
+      E1: Solde fin
+      A2: '1'
+      B2: 10 000,00
+      C2: 500,00
+      D2: 2 320,12
+      E2: 7 679,88
+    calcul: 10 000,00 − 2 320,12 = 7 679,88
+  - a: mot:recopie
+    selection: A3:E5
+    actif: E5
+    zone_nom: E5
+    formule: =B5-D5
+    calcul: null
+    valeurs:
+      A1: Année
+      B1: Solde début
+      C1: Intérêt
+      D1: Capital
+      E1: Solde fin
+      A2: '1'
+      B2: 10 000,00
+      C2: 500,00
+      D2: 2 320,12
+      E2: 7 679,88
+      A3: '2'
+      B3: 7 679,88
+      C3: 383,99
+      D3: 2 436,12
+      E3: 5 243,76
+      A4: '3'
+      B4: 5 243,76
+      C4: 262,19
+      D4: 2 557,93
+      E4: 2 685,83
+      A5: '4'
+      B5: 2 685,83
+      C5: 134,29
+      D5: 2 685,83
+      E5: 0,00
+  - a: mot:zéro
+    selection: E5
+    resultat: 'Le solde tombe à zéro : prêt remboursé'
+  voix: Voici le troisième exemple, le tableau d'amortissement. On emprunte dix mille euros à cinq pour cent, remboursés en
+    quatre annuités de deux mille huit cent vingt euros et douze centimes, données par VPM. La première année, l'intérêt vaut
+    le solde fois cinq pour cent, cinq cents euros. Le reste de l'annuité rembourse le capital, deux mille trois cent vingt
+    euros. Le solde de fin d'année vaut le solde du début moins ce capital. On recopie la ligne. Chaque année, l'intérêt baisse
+    et le capital remboursé augmente. À la fin, le solde tombe exactement à zéro.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Le tableau d'amortissement d'un prêt
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:zéro
+- id: l2-erreur
+  type: schema
+  colonnes: 3
+  lignes: 8
+  largeur_cellule: 260
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Année
+      B1: Flux
+      C1: Actualisé
+      A2: '0'
+      B2: -50 000
+      A3: '1'
+      B3: 15 000
+      A4: '2'
+      B4: 18 000
+      A5: '3'
+      B5: 20 000
+      A6: '4'
+      B6: 12 000
+      A8: VAN
+    actif: C8
+    zone_nom: C8
+    formule: =VAN(8%;B2:B6)
+    selection: B2:B6
+  - a: mot:aussi
+    valeurs:
+      A1: Année
+      B1: Flux
+      C1: Actualisé
+      A2: '0'
+      B2: -50 000
+      A3: '1'
+      B3: 15 000
+      A4: '2'
+      B4: 18 000
+      A5: '3'
+      B5: 20 000
+      A6: '4'
+      B6: 12 000
+      A8: VAN
+      C8: 3 720,36
+    faux: true
+    note: L'année 0 est actualisée d'une période de trop
+  - a: mot:divisée
+    note: 4 017,99 ÷ 1,08 = 3 720,36
+  - a: mot:part
+    faux: false
+    formule: =VAN(8%;B3:B6)+B2
+    valeurs:
+      A1: Année
+      B1: Flux
+      C1: Actualisé
+      A2: '0'
+      B2: -50 000
+      A3: '1'
+      B3: 15 000
+      A4: '2'
+      B4: 18 000
+      A5: '3'
+      B5: 20 000
+      A6: '4'
+      B6: 12 000
+      A8: VAN
+      C8: 4 017,99
+    selection: B3:B6
+    note: La plage commence à l'année 1
+    resultat: L'année 0 s'ajoute hors de VAN
+  voix: Attention à une erreur fréquente. Ici, la plage de VAN commence à l'année zéro, et l'investissement est aussi actualisé.
+    Excel le traite comme s'il arrivait dans un an. Toute la VAN est divisée par un virgule zéro huit, et on trouve trois
+    mille sept cent vingt euros au lieu de quatre mille dix-sept. La plage de VAN commence à l'année un, et l'investissement
+    s'ajoute à part.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: L'année zéro dans la VAN
+    couleur: orange
+  perso:
+    image: john-prof-determine
+- id: l2-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: VAN, TRI et amortissement
+  points:
+  - texte: 'VAN : flux de l''année 1 à n, puis + l''investissement'
+    a: mot:l'investissement
+  - texte: 'TRI : toute la plage, année 0 comprise'
+    a: mot:comprise
+  - texte: Intérêt = solde × taux · capital = annuité − intérêt
+    a: mot:l'annuité
+  - texte: 'VAN positive, ou TRI au-dessus du taux exigé : on accepte'
+    a: mot:accepte
+  voix: Ce qu'il faut retenir. Dans VAN, on met les flux de l'année un à la dernière, puis on ajoute l'investissement. Dans
+    TRI, on met toute la plage, année zéro comprise. Dans un tableau d'amortissement, l'intérêt vaut le solde fois le taux,
+    et le capital vaut l'annuité moins l'intérêt. Avec une VAN positive, ou un TRI au-dessus du taux exigé, on accepte le
+    projet.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce

@@ -1,0 +1,418 @@
+# Excel Niveau 9 — leçon 5 : Solveur (FR). Données fictives (Actu-Basics Assurance, entreprise fictive).
+# Généré par ecrire_fr.py ; le tableur est dessiné par le moteur (schéma), pas une capture d'Excel.
+langue: fr
+nom_fichier: actu-basics-n9-lecon-5-fr
+logo: ../../level-1/brand/logo-dark-fr.png
+personnages: ../../level-1/personnages
+textes:
+  schema: SCHÉMA — illustration, pas une capture d'Excel
+  zone_nom: Zone de nom
+  barre_formule: Barre de formule
+  faux: FAUX !
+  tableau: Tableau
+  annuler: Annuler
+sequences:
+- id: l5-definition
+  type: carton
+  surtitre: DÉFINITION
+  texte: 'Le Solveur : optimiser sous contraintes'
+  points:
+  - texte: 'Un complément à activer une fois : Fichier, Options, Compléments'
+    a: mot:active
+  - texte: 'Objectif : une cellule à maximiser, minimiser ou fixer'
+    a: mot:égale
+  - texte: 'Cellules variables : les leviers · contraintes : les règles'
+    a: mot:règles
+  - texte: 'Méthode : Simplex PL si le modèle est linéaire'
+    a: mot:linéaire
+  voix: Voici d'abord la définition. Le Solveur est un complément d'Excel, qu'on active une fois, dans Fichier, Options, Compléments.
+    Il apparaît alors dans l'onglet Données. On lui donne un objectif, une cellule à rendre maximale, minimale, ou égale à
+    une valeur. On lui donne les cellules variables, qui sont les leviers, et des contraintes, qui sont les règles à respecter.
+    On choisit enfin une méthode, le Simplex PL quand le modèle est linéaire, et la méthode non linéaire sinon.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-montre
+- id: l5-intuition
+  type: carton
+  surtitre: EN CLAIR
+  texte: Une valeur cible avec plusieurs leviers et des règles
+  points:
+  - texte: Plusieurs cellules à la fois
+    a: mot:fois
+  - texte: La meilleure solution, pas seulement une solution
+    a: mot:meilleure
+  voix: En clair, le Solveur est une valeur cible plus puissante. Il fait bouger plusieurs cellules à la fois, il respecte
+    des règles, et il cherche la meilleure solution, pas seulement une solution.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-livre
+- id: l5-exemple-1
+  type: schema
+  colonnes: 3
+  lignes: 6
+  largeur_cellule: 250
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      B1: Montant
+      C1: Rendement
+      A2: Actions (7 %)
+      B2: 500 000
+      C2: 35 000
+      A3: Obligations (3 %)
+      B3: 500 000
+      C3: 15 000
+      A4: Total
+      B4: 1 000 000
+      C4: 50 000
+    actif: C4
+    zone_nom: C4
+    formule: =C2+C3
+    note: 'Règle : au plus 30 % en actions'
+  - a: mot:ouvre
+    boite:
+      titre: Paramètres du solveur
+      champs:
+      - - Objectif
+        - C4
+      - - À
+        - Max
+      - - Cellules variables
+        - B2:B3
+      - - Contraintes
+        - B4 = 1 000 000 · B2 <= 30 % × B4
+    note: null
+  - a: mot:résoudre
+    boite: null
+    valeurs:
+      B1: Montant
+      C1: Rendement
+      A2: Actions (7 %)
+      B2: 300 000
+      C2: 21 000
+      A3: Obligations (3 %)
+      B3: 700 000
+      C3: 21 000
+      A4: Total
+      B4: 1 000 000
+      C4: 42 000
+  - a: mot:points
+    calcul: 300 000 × 7 % + 700 000 × 3 % = 42 000
+    resultat: 'Le plus d''actions permis : 42 000 € par an'
+  voix: Voici un premier exemple. Actu-Basics Assurance place un million d'euros. Les actions rapportent sept pour cent, les
+    obligations trois pour cent, mais la règle de prudence limite les actions à trente pour cent du total. On ouvre le Solveur.
+    L'objectif est le rendement total C4, à maximiser. Les cellules variables sont les deux montants. Les contraintes sont
+    un total d'un million, et des actions inférieures ou égales à trente pour cent du total. On clique sur Résoudre. Le Solveur
+    met trois cent mille euros en actions et sept cent mille en obligations, pour quarante-deux mille euros par an. C'est
+    tout à fait logique. Chaque euro en actions rapporte quatre points de plus, donc on en met le maximum permis.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 1
+    titre: Placer un million sous une règle de prudence
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:points
+- id: l5-exemple-2
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 230
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      B1: Auto
+      C1: Habitation
+      D1: Total
+      A2: Contrats
+      B2: '0'
+      C2: '0'
+      A3: Marge unitaire
+      B3: '120'
+      C3: '90'
+      D3: '0'
+      A4: Conseil (h)
+      B4: '2'
+      C4: '3'
+      D4: 0 / 175
+      A5: Vérification (h)
+      B5: '3'
+      C5: '1'
+      D5: 0 / 120
+    actif: D3
+    zone_nom: D3
+    formule: =SOMMEPROD(B2:C2;B3:C3)
+    note: Combien de contrats de chaque sorte ?
+  - a: mot:ouvre
+    boite:
+      titre: Paramètres du solveur
+      champs:
+      - - Objectif
+        - D3
+      - - À
+        - Max
+      - - Cellules variables
+        - B2:C2
+      - - Contraintes
+        - D4 <= 175 · D5 <= 120 · B2:C2 = entier
+    note: null
+  - a: mot:résoudre
+    boite: null
+    valeurs:
+      B1: Auto
+      C1: Habitation
+      D1: Total
+      A2: Contrats
+      B2: '26'
+      C2: '41'
+      A3: Marge unitaire
+      B3: '120'
+      C3: '90'
+      D3: 6 810
+      A4: Conseil (h)
+      B4: '2'
+      C4: '3'
+      D4: 175 / 175
+      A5: Vérification (h)
+      B5: '3'
+      C5: '1'
+      D5: 119 / 120
+  - a: mot:vérifie
+    calcul: 26 × 120 + 41 × 90 = 3 120 + 3 690 = 6 810
+    note: 2 × 26 + 3 × 41 = 175 h · 3 × 26 + 41 = 119 h
+    resultat: '26 Auto et 41 Habitation : 6 810 €'
+  voix: Passons au deuxième exemple. Une agence vend des contrats Auto, avec une marge de cent vingt euros, et des contrats
+    Habitation, avec une marge de quatre-vingt-dix euros. Un contrat Auto demande deux heures de conseil et trois heures de
+    vérification. Un contrat Habitation, trois heures de conseil et une de vérification. L'agence a cent soixante-quinze heures
+    de conseil et cent vingt de vérification. La marge totale se calcule avec SOMMEPROD, vu au Niveau 8. On ouvre le Solveur,
+    objectif D3 à maximiser, variables B2 et C2, contraintes sur les heures, et des nombres entiers de contrats. On clique
+    sur Résoudre. Vingt-six contrats Auto et quarante-et-un Habitation. On vérifie le résultat. La marge vaut six mille huit
+    cent dix euros, et les heures restent dans les limites.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 2
+    titre: Le meilleur mélange de contrats
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:vérifie
+- id: l5-exemple-3
+  type: schema
+  colonnes: 3
+  lignes: 9
+  largeur_cellule: 260
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      A1: Année
+      B1: Flux
+      C1: Actualisé
+      A2: '0'
+      B2: -50 000
+      A3: '1'
+      B3: 15 000
+      A4: '2'
+      B4: 18 000
+      A5: '3'
+      B5: 20 000
+      A6: '4'
+      B6: 12 000
+      A8: VAN
+      B8: 4 017,99
+      A9: Taux
+      B9: 8,00 %
+    actif: B8
+    zone_nom: B8
+    formule: =VAN(B9;B3:B6)+B2
+    note: 'Taux d''essai en B9 : 8 %'
+  - a: mot:ouvre
+    boite:
+      titre: Paramètres du solveur
+      champs:
+      - - Objectif
+        - B8
+      - - À
+        - Valeur 0
+      - - Cellules variables
+        - B9
+      - - Contraintes
+        - B9 >= 0 · méthode non linéaire
+    note: null
+  - a: mot:résoudre
+    boite: null
+    valeurs:
+      A1: Année
+      B1: Flux
+      C1: Actualisé
+      A2: '0'
+      B2: -50 000
+      A3: '1'
+      B3: 15 000
+      A4: '2'
+      B4: 18 000
+      A5: '3'
+      B5: 20 000
+      A6: '4'
+      B6: 12 000
+      A8: VAN
+      B8: 0,00
+      A9: Taux
+      B9: 11,62 %
+    selection: B9
+    note: Le Solveur trouve B9 = 11,62 %
+  - a: mot:tri
+    resultat: Le même taux que la fonction TRI
+  voix: Voici le troisième exemple. Le Solveur peut aussi fixer une cellule à une valeur. On reprend le projet de la leçon
+    précédente. En B9, on met un taux d'essai, et en B8, la VAN à ce taux. On ouvre le Solveur. L'objectif B8 doit valoir
+    zéro, la variable est le taux B9, qui doit rester positif. Le modèle n'est pas linéaire, on choisit donc la méthode non
+    linéaire. On clique sur Résoudre. Le Solveur trouve onze virgule six deux pour cent, exactement le TRI.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: EXEMPLE 3
+    titre: Retrouver le TRI avec le Solveur
+    couleur: turquoise
+  perso:
+    image: john-prof-montre
+    poses:
+    - image: john-prof-pouce
+      a: mot:tri
+- id: l5-erreur
+  type: schema
+  colonnes: 4
+  lignes: 6
+  largeur_cellule: 230
+  hauteur_cellule: 50
+  etats:
+  - valeurs:
+      B1: Auto
+      C1: Habitation
+      D1: Total
+      A2: Contrats
+      B2: '0'
+      C2: '0'
+      A3: Marge unitaire
+      B3: '120'
+      C3: '90'
+      D3: '0'
+      A4: Conseil (h)
+      B4: '2'
+      C4: '3'
+      D4: 0 / 175
+      A5: Vérification (h)
+      B5: '3'
+      C5: '1'
+      D5: 0 / 120
+    actif: D3
+    zone_nom: D3
+    formule: =SOMMEPROD(B2:C2;B3:C3)
+  - a: mot:oublie
+    boite:
+      titre: Paramètres du solveur
+      champs:
+      - - Objectif
+        - D3
+      - - À
+        - Max
+      - - Cellules variables
+        - B2:C2
+      - - Contraintes
+        - D4 <= 175 · D5 <= 120
+    note: null
+  - a: mot:moitié
+    boite: null
+    valeurs:
+      B1: Auto
+      C1: Habitation
+      D1: Total
+      A2: Contrats
+      B2: 26,43
+      C2: 40,71
+      A3: Marge unitaire
+      B3: '120'
+      C3: '90'
+      D3: 6835,71
+      A4: Conseil (h)
+      B4: '2'
+      C4: '3'
+      D4: 175 / 175
+      A5: Vérification (h)
+      B5: '3'
+      C5: '1'
+      D5: 120 / 120
+    faux: true
+    note: 26,43 contrats ? Impossible
+  - a: mot:entier
+    faux: false
+    valeurs:
+      B1: Auto
+      C1: Habitation
+      D1: Total
+      A2: Contrats
+      B2: '26'
+      C2: '41'
+      A3: Marge unitaire
+      B3: '120'
+      C3: '90'
+      D3: 6 810
+      A4: Conseil (h)
+      B4: '2'
+      C4: '3'
+      D4: 175 / 175
+      A5: Vérification (h)
+      B5: '3'
+      C5: '1'
+      D5: 119 / 120
+    note: Contrainte B2:C2 = entier
+    resultat: 'Des contrats entiers : 26 et 41'
+  voix: Attention à une erreur fréquente. On oublie la contrainte des nombres entiers. Le Solveur répond vingt-six contrats
+    Auto et quarante-trois centièmes, et quarante contrats Habitation et soixante-et-onze centièmes. On ne vend pas une moitié
+    de contrat. On ajoute la contrainte entier sur B2 et C2, et on retrouve vingt-six et quarante-et-un. Attention, arrondir
+    la première réponse ne suffit pas toujours, et peut violer une contrainte.
+  apres: 1.5
+  bruitages: true
+  zoom_continu: true
+  transition: pinceau
+  bandeau:
+    etiquette: ERREUR FRÉQUENTE
+    titre: Des contrats en morceaux
+    couleur: orange
+  perso:
+    image: john-prof-determine
+- id: l5-retenir
+  type: carton
+  surtitre: À RETENIR
+  texte: Le Solveur
+  points:
+  - texte: 'Objectif : maximiser, minimiser ou atteindre une valeur'
+    a: mot:atteindre
+  - texte: Cellules variables, puis contraintes, une par une
+    a: mot:une
+  - texte: Simplex PL si linéaire, non linéaire sinon
+    a: mot:sinon
+  - texte: Contrainte entier pour des quantités entières
+    a: mot:entières
+  voix: Ce qu'il faut retenir. Le Solveur a un objectif, maximiser, minimiser ou atteindre une valeur. On lui donne les cellules
+    variables, puis les contraintes, une par une. On choisit le Simplex PL si le modèle est linéaire, et la méthode non linéaire
+    sinon. Et on ajoute la contrainte entier pour des quantités entières.
+  apres: 0.8
+  bruitages: true
+  zoom_continu: true
+  perso:
+    image: john-prof-pouce
