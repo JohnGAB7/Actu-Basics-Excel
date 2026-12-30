@@ -38,7 +38,7 @@ NIVEAUX = [
                    "en": ["Operators and order of calculation", "SUM, AVERAGE, MIN and MAX", "COUNT and COUNTA",
                           "IF, AND and OR", "Absolute references and copying", "Common errors"]},
         # Lien YouTube de la vidéo longue, à remplir dès que JG le donne (registre des publications).
-        "video": {"fr": None, "en": None},
+        "video": {"fr": "ySTglmykN1U", "en": "YmDhKRgsnAQ"},   # en ligne depuis le 26/12/2026 (parcours Excel d'Actu-Basics)
         "sortie": {"fr": "Sortie prévue le 22 décembre 2026 sur la chaîne Actu-Basics Excel.",
                    "en": "Coming on 22 December 2026 on the Actu-Basics Excel channel."},
     },
@@ -58,8 +58,8 @@ NIVEAUX = [
                    "en": ["Sorting and filtering", "Structured tables", "Conditional formatting",
                           "Data validation", "Choosing the right chart", "Cleaning and checking data"]},
         "video": {"fr": None, "en": None},
-        "sortie": {"fr": "Vidéo en cours de production : elle rejoindra la chaîne Actu-Basics Excel juste après le Niveau 2.",
-                   "en": "Video in production: it will join the Actu-Basics Excel channel right after Level 2."},
+        "sortie": {"fr": "Sortie prévue le mercredi 30 décembre 2026 sur la chaîne Actu-Basics Excel.",
+                   "en": "Coming on Wednesday 30 December 2026 on the Actu-Basics Excel channel."},
     },
     {
         "page": "fonctions",
@@ -77,8 +77,8 @@ NIVEAUX = [
                    "en": ["XLOOKUP", "INDEX and MATCH", "SUMIFS and COUNTIFS", "Text functions", "Date functions",
                           "FILTER, SORT and UNIQUE"]},
         "video": {"fr": None, "en": None},
-        "sortie": {"fr": "Sortie prévue le lundi 11 janvier 2027 sur la chaîne Actu-Basics Excel.",
-                   "en": "Coming on Monday 11 January 2027 on the Actu-Basics Excel channel."},
+        "sortie": {"fr": "Sortie prévue le samedi 2 janvier 2027 sur la chaîne Actu-Basics Excel.",
+                   "en": "Coming on Saturday 2 January 2027 on the Actu-Basics Excel channel."},
     },
 ]
 
