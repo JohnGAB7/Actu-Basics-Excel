@@ -31,8 +31,10 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           mkdir -p _site
-          cp index.html index-en.html parcours.html parcours-en.html fondations.html fondations-en.html bibliotheque.html bibliotheque-en.html laboratoires.html laboratoires-en.html studio.html studio-en.html pratique.html pratique-en.html formules.html formules-en.html analyse.html analyse-en.html fonctions.html fonctions-en.html robots.txt sitemap.xml _site/
+          cp index.html index-en.html parcours.html parcours-en.html fondations.html fondations-en.html bibliotheque.html bibliotheque-en.html laboratoires.html laboratoires-en.html studio.html studio-en.html pratique.html pratique-en.html formules.html formules-en.html analyse.html analyse-en.html fonctions.html fonctions-en.html tableaux-croises.html tableaux-croises-en.html power-query.html power-query-en.html macros.html macros-en.html formules-modernes.html formules-modernes-en.html simulation.html simulation-en.html robots.txt sitemap.xml _site/
           cp -R assets data courses exercises projects fiches videos _site/
+          # Classeurs d'exercice des niveaux (téléchargés depuis la page de chaque niveau)
+          for n in 7 8 9; do mkdir -p _site/classeurs/niveau-0$n; cp video-production/level-$n/*/fichiers/fr/* video-production/level-$n/*/fichiers/en/* _site/classeurs/niveau-0$n/; done
           node scripts/prerender_english.mjs --root _site
           touch _site/.nojekyll
       - name: Upload static site
