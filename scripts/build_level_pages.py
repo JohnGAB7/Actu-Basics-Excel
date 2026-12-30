@@ -7,12 +7,14 @@ et les vidéos disent exactement la même chose.
 Règles du site (DEC-098) : seule la vidéo longue est intégrée ; les Shorts ne sont qu'un lien,
 dans la zone « Format court ».
 
-Usage : python3 scripts/build_level_pages.py   (réécrit formules*.html, analyse*.html et fonctions*.html)
+Usage : python3 scripts/build_level_pages.py   (réécrit les pages des Niveaux 2 à 9 et leurs fiches résumés,
+        fiches/niveau-0N.html et fiches/niveau-0N-en.html)
 Pour un nouveau niveau : ajouter une entrée à NIVEAUX, puis relancer.
 """
 from __future__ import annotations
 
 import html
+import re
 from pathlib import Path
 
 import yaml
@@ -79,20 +81,108 @@ NIVEAUX = [
         "video": {"fr": None, "en": None},
         "sortie": {"fr": "Sortie prévue le samedi 2 janvier 2027 sur la chaîne Actu-Basics Excel.",
                    "en": "Coming on Saturday 2 January 2027 on the Actu-Basics Excel channel."},
+    },    {
+        "page": "tableaux-croises",
+        "numero": 5,
+        "dossier": "video-production/level-5/N5-tableaux-croises",
+        "nom": {"fr": "Tableaux croisés dynamiques", "en": "PivotTables"},
+        "titre": {"fr": "Résumer des milliers de lignes en quelques clics", "en": "Summarise thousands of rows in a few clicks"},
+        "intro": {"fr": "Six compétences pour analyser un tableau : créer un tableau croisé dynamique, regrouper et afficher autrement, les champs calculés, les segments et chronologies, le graphique croisé dynamique, actualiser et lire le résultat.",
+                  "en": "Six skills to analyse a table: create a PivotTable, group and show values differently, calculated fields, slicers and timelines, the PivotChart, refresh and read the result."},
+        "lecons": {"fr": ['Créer un tableau croisé dynamique', 'Regrouper et afficher autrement', 'Les champs calculés', 'Segments et chronologies', 'Le graphique croisé dynamique', 'Actualiser et lire le tableau'],
+                   "en": ['Create a PivotTable', 'Group and show values differently', 'Calculated fields', 'Slicers and timelines', 'The PivotChart', 'Refresh and read the table']},
+        "video": {"fr": None, "en": None},
+        "sortie": {"fr": "Sortie prévue le mardi 5 janvier 2027 sur la chaîne Actu-Basics Excel.",
+                   "en": "Coming on Tuesday 5 January 2027 on the Actu-Basics Excel channel."},
+        "classeur": None,
+    },
+    {
+        "page": "power-query",
+        "numero": 6,
+        "dossier": "video-production/level-6/N6-power-query",
+        "nom": {"fr": "Power Query", "en": "Power Query"},
+        "titre": {"fr": "Importer, nettoyer et combiner les données sans les retaper", "en": "Import, clean and combine data without retyping it"},
+        "intro": {"fr": "Six compétences pour préparer les données : importer avec Power Query, nettoyer, dépivoter et pivoter, fusionner des requêtes, ajouter et combiner un dossier, colonnes conditionnelles et paramètres.",
+                  "en": "Six skills to prepare data: import with Power Query, clean, unpivot and pivot, merge queries, append and combine a folder, conditional columns and parameters."},
+        "lecons": {"fr": ['Importer avec Power Query', 'Nettoyer les données', 'Dépivoter et pivoter', 'Fusionner des requêtes', 'Ajouter et combiner un dossier', 'Colonnes conditionnelles et paramètres'],
+                   "en": ['Import with Power Query', 'Clean the data', 'Unpivot and pivot', 'Merge queries', 'Append and combine a folder', 'Conditional columns and parameters']},
+        "video": {"fr": None, "en": None},
+        "sortie": {"fr": "Sortie prévue le vendredi 8 janvier 2027 sur la chaîne Actu-Basics Excel.",
+                   "en": "Coming on Friday 8 January 2027 on the Actu-Basics Excel channel."},
+        "classeur": None,
+    },
+    {
+        "page": "macros",
+        "numero": 7,
+        "dossier": "video-production/level-7/N7-macros",
+        "nom": {"fr": "Les macros", "en": "Macros"},
+        "titre": {"fr": "Automatiser les tâches répétitives avec les macros et VBA", "en": "Automate repetitive tasks with macros and VBA"},
+        "intro": {"fr": "Six compétences pour automatiser : enregistrer une macro, les références relatives, lire le code dans l’éditeur, modifier le code, boucles et conditions, bouton et sécurité.",
+                  "en": "Six skills to automate: record a macro, relative references, read the code in the editor, edit the code, loops and conditions, button and security."},
+        "lecons": {"fr": ['Enregistrer une macro', 'Les références relatives', "Lire le code dans l'éditeur", 'Modifier le code', 'Boucles et conditions', 'Bouton et sécurité'],
+                   "en": ['Record a macro', 'Relative references', 'Read the code in the editor', 'Edit the code', 'Loops and conditions', 'Button and security']},
+        "video": {"fr": None, "en": None},
+        "sortie": {"fr": "Sortie prévue le lundi 11 janvier 2027 sur la chaîne Actu-Basics Excel.",
+                   "en": "Coming on Monday 11 January 2027 on the Actu-Basics Excel channel."},
+        "classeur": {'fr': ['contrats-niveau-7.xlsx', 'macros-niveau-7.bas'], 'en': ['policies-level-7.xlsx', 'macros-level-7.bas']},
+    },
+    {
+        "page": "formules-modernes",
+        "numero": 8,
+        "dossier": "video-production/level-8/N8-formules-modernes",
+        "nom": {"fr": "Les formules modernes", "en": "Modern formulas"},
+        "titre": {"fr": "Des formules plus claires, plus courtes et réutilisables", "en": "Clearer, shorter and reusable formulas"},
+        "intro": {"fr": "Six compétences pour écrire des formules modernes : SI.CONDITIONS et SI.MULTIPLE, SIERREUR et SI.NON.DISP, LET, les matrices dynamiques avancées, SOMMEPROD et LAMBDA.",
+                  "en": "Six skills to write modern formulas: IFS and SWITCH, IFERROR and IFNA, LET, advanced dynamic arrays, SUMPRODUCT and LAMBDA."},
+        "lecons": {"fr": ['SI.CONDITIONS et SI.MULTIPLE', 'SIERREUR et SI.NON.DISP', 'LET', 'Matrices dynamiques avancées', 'SOMMEPROD', 'LAMBDA'],
+                   "en": ['IFS and SWITCH', 'IFERROR and IFNA', 'LET', 'Advanced dynamic arrays', 'SUMPRODUCT', 'LAMBDA']},
+        "video": {"fr": None, "en": None},
+        "sortie": {"fr": "Sortie prévue le jeudi 14 janvier 2027 sur la chaîne Actu-Basics Excel.",
+                   "en": "Coming on Thursday 14 January 2027 on the Actu-Basics Excel channel."},
+        "classeur": {'fr': ['formules-modernes-niveau-8.xlsx'], 'en': ['modern-formulas-level-8.xlsx']},
+    },
+    {
+        "page": "simulation",
+        "numero": 9,
+        "dossier": "video-production/level-9/N9-simulation-finance",
+        "nom": {"fr": "Simulation et calculs financiers", "en": "Simulation and financial calculations"},
+        "titre": {"fr": "Emprunter, investir, simuler et optimiser", "en": "Borrow, invest, simulate and optimise"},
+        "intro": {"fr": "Six compétences pour décider avec Excel : VA, VC, VPM et TAUX, VAN, TRI et amortissement, la valeur cible et le calcul itératif, les tables de données et scénarios, le Solveur, ALEA et la simulation de Monte-Carlo.",
+                  "en": "Six skills to decide with Excel: PV, FV, PMT and RATE, NPV, IRR and amortization, Goal Seek and iterative calculation, data tables and scenarios, Solver, RAND and Monte Carlo simulation."},
+        "lecons": {"fr": ['VA, VC, VPM et TAUX', 'VAN, TRI et amortissement', 'La valeur cible', 'Tables de données et scénarios', 'Le Solveur', 'ALEA et Monte-Carlo'],
+                   "en": ['PV, FV, PMT and RATE', 'NPV, IRR and amortization', 'Goal Seek', 'Data tables and scenarios', 'Solver', 'RAND and Monte Carlo']},
+        "video": {"fr": None, "en": None},
+        "sortie": {"fr": "Vidéo en production : elle rejoindra la chaîne Actu-Basics Excel après le Niveau 8.",
+                   "en": "Video in production: it will join the Actu-Basics Excel channel after Level 8."},
+        "classeur": {'fr': ['simulation-finance-niveau-9.xlsx'], 'en': ['simulation-finance-level-9.xlsx']},
     },
 ]
 
 SUIVANT = {
     2: {"fr": ("Niveau 03 · Analyse de données", "./analyse.html"), "en": ("Level 03 · Data analysis", "./analyse.html")},
     3: {"fr": ("Niveau 04 · Fonctions avancées", "./fonctions.html"), "en": ("Level 04 · Advanced functions", "./fonctions.html")},
-    4: {"fr": ("Niveau 05 · Automatisation (en préparation)", "./parcours.html"),
-        "en": ("Level 05 · Automation (in preparation)", "./parcours.html")},
+    4: {"fr": ("Niveau 05 · Tableaux croisés dynamiques", "./tableaux-croises.html"),
+        "en": ("Level 05 · PivotTables", "./tableaux-croises.html")},
+    5: {"fr": ("Niveau 06 · Power Query", "./power-query.html"), "en": ("Level 06 · Power Query", "./power-query.html")},
+    6: {"fr": ("Niveau 07 · Les macros", "./macros.html"), "en": ("Level 07 · Macros", "./macros.html")},
+    7: {"fr": ("Niveau 08 · Les formules modernes", "./formules-modernes.html"),
+        "en": ("Level 08 · Modern formulas", "./formules-modernes.html")},
+    8: {"fr": ("Niveau 09 · Simulation et calculs financiers", "./simulation.html"),
+        "en": ("Level 09 · Simulation and financial calculations", "./simulation.html")},
+    9: {"fr": ("Le parcours complet", "./parcours.html"), "en": ("The full learning path", "./parcours.html")},
 }
 PRECEDENT = {
     2: {"fr": ("Niveau 01 · Fondations", "./fondations.html"), "en": ("Level 01 · Foundations", "./fondations.html")},
     3: {"fr": ("Niveau 02 · Formules essentielles", "./formules.html"),
         "en": ("Level 02 · Essential formulas", "./formules.html")},
     4: {"fr": ("Niveau 03 · Analyse de données", "./analyse.html"), "en": ("Level 03 · Data analysis", "./analyse.html")},
+    5: {"fr": ("Niveau 04 · Fonctions avancées", "./fonctions.html"), "en": ("Level 04 · Advanced functions", "./fonctions.html")},
+    6: {"fr": ("Niveau 05 · Tableaux croisés dynamiques", "./tableaux-croises.html"),
+        "en": ("Level 05 · PivotTables", "./tableaux-croises.html")},
+    7: {"fr": ("Niveau 06 · Power Query", "./power-query.html"), "en": ("Level 06 · Power Query", "./power-query.html")},
+    8: {"fr": ("Niveau 07 · Les macros", "./macros.html"), "en": ("Level 07 · Macros", "./macros.html")},
+    9: {"fr": ("Niveau 08 · Les formules modernes", "./formules-modernes.html"),
+        "en": ("Level 08 · Modern formulas", "./formules-modernes.html")},
 }
 
 
@@ -140,6 +230,11 @@ def sidebar(actif: str) -> str:
         ("./formules.html", "level2Nav", "Niveau 2 · Formules", "formules"),
         ("./analyse.html", "level3Nav", "Niveau 3 · Analyse", "analyse"),
         ("./fonctions.html", "level4Nav", "Niveau 4 · Fonctions", "fonctions"),
+        ("./tableaux-croises.html", "level5Nav", "Niveau 5 · Tableaux croisés", "tableaux-croises"),
+        ("./power-query.html", "level6Nav", "Niveau 6 · Power Query", "power-query"),
+        ("./macros.html", "level7Nav", "Niveau 7 · Macros", "macros"),
+        ("./formules-modernes.html", "level8Nav", "Niveau 8 · Formules modernes", "formules-modernes"),
+        ("./simulation.html", "level9Nav", "Niveau 9 · Simulation", "simulation"),
         ("./bibliotheque.html", "resources", "Bibliothèque", "bibliotheque"),
         ("./pratique.html", "practiceNav", "Pratiquer dans Excel", "pratique"),
     ]
@@ -217,6 +312,17 @@ def page(niveau: dict, lang: str) -> str:
                      + bi("span", "S’abonner à la chaîne pour la recevoir ↗", "Subscribe to the channel to get it ↗",
                           lang) + '</a></div></div>')
     corps.append('</section>')
+    # Fiche résumé imprimable et classeur d'exercice (le site montre ce qui est prêt, même avant la sortie).
+    fiche = f"./fiches/niveau-0{n}{'' if lang == 'fr' else '-en'}.html"
+    ressources = ('<section class="short-format">' + bi("h2", "Fiche résumé et classeur", "Summary sheet and workbook", lang)
+                  + bi("p", "La fiche reprend chaque définition et l’essentiel à retenir, à imprimer ou à garder en PDF.",
+                       "The sheet gathers every definition and the key points, to print or keep as a PDF.", lang)
+                  + f'<a class="plain" href="{fiche}">'
+                  + bi("span", "Ouvrir la fiche résumé du niveau ↗", "Open the level summary sheet ↗", lang) + '</a>')
+    for nom_fichier in (niveau.get("classeur") or {}).get(lang, []):
+        ressources += (f'<br><a class="plain" href="./classeurs/niveau-0{n}/{e(nom_fichier)}" download>'
+                       + bi("span", f"Télécharger {nom_fichier} ↓", f"Download {nom_fichier} ↓", lang) + '</a>')
+    corps.append(ressources + '</section>')
     # Les six compétences : définition puis « À retenir », comme dans la vidéo.
     corps.append('<section class="skills" aria-label="Leçons">'
                  + bi("h2", "Les six leçons", "The six lessons", lang)
@@ -253,12 +359,67 @@ def page(niveau: dict, lang: str) -> str:
     return head + "".join(corps)
 
 
+def en_ligne(texte: str) -> str:
+    """Gras **…** et code `…` d'une ligne de fiche, le reste échappé."""
+    t = e(texte)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    return re.sub(r"`(.+?)`", r"<code>\1</code>", t)
+
+
+def fiche(niveau: dict, lang: str) -> str:
+    """Fiche résumé imprimable : la fiche écrite du niveau (fiche-resume-xx.md) quand elle existe, sinon la définition
+    et « À retenir » de chaque leçon, tels qu'ils sont dits dans la vidéo."""
+    n, nom = niveau["numero"], niveau["nom"][lang]
+    source = ROOT / niveau["dossier"] / f"fiche-resume-{lang}.md"
+    titre = (f"Fiche résumé — Excel Niveau {n} : {nom}" if lang == "fr"
+             else f"Summary sheet — Excel Level {n}: {nom}")
+    corps = []
+    if source.exists():
+        for ligne in source.read_text(encoding="utf-8").splitlines():
+            ligne = ligne.strip()
+            if not ligne:
+                continue
+            if ligne.startswith("# "):
+                titre = ligne[2:]
+            elif ligne.startswith("## "):
+                corps.append(f"<h2>{en_ligne(ligne[3:])}</h2>")
+            else:
+                corps.append(f"<p>{en_ligne(ligne)}</p>")
+    else:
+        for k, lec in enumerate(lecons(niveau), start=1):
+            l = lec[lang]
+            corps.append(f"<h2>{k}. {e(l['titre'])}</h2>")
+            corps.append(f"<p><strong>{'Définition.' if lang == 'fr' else 'Definition.'}</strong> {e(l['definition'])}</p>")
+            corps.append(f"<p><strong>{'À retenir.' if lang == 'fr' else 'Key points.'}</strong> {e(l['retenir'])}</p>")
+        corps.append('<p class="note">' + ("Exemples résolus, erreurs fréquentes et exercices corrigés : dans la vidéo du "
+                                         "niveau." if lang == "fr" else "Worked examples, common mistakes and solved "
+                                         "exercises: in the level video.") + "</p>")
+    page_niveau = f"../{niveau['page']}{'' if lang == 'fr' else '-en'}.html"
+    marque = f"ACTU-BASICS · EXCEL · {'NIVEAU' if lang == 'fr' else 'LEVEL'} {n}"
+    imprimer = "Imprimer / enregistrer en PDF" if lang == "fr" else "Print / save as PDF"
+    retour = "← Page du niveau" if lang == "fr" else "← Level page"
+    pied = ("Données fictives · Actu-Basics Assurance est une entreprise fictive." if lang == "fr"
+            else "Fictional data · Actu-Basics Insurance is a fictional company.")
+    return (f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" '
+            f'content="width=device-width,initial-scale=1"><meta name="description" content="{e(titre)}">'
+            f'<title>{e(titre)}</title><link rel="icon" type="image/png" sizes="32x32" '
+            'href="../assets/brand/favicon-32.png"><link rel="stylesheet" href="../assets/study-sheets.css"></head>\n<body><main class="sheet">'
+            f'<div class="sheet-top"><div class="brand">{marque}</div><div class="actions"><a href="{page_niveau}">'
+            f'{retour}</a><button type="button" class="print" onclick="window.print()">{imprimer}</button></div></div>'
+            f'<p class="kicker">{"FICHE RÉSUMÉ" if lang == "fr" else "SUMMARY SHEET"}</p><h1>{e(titre)}</h1>'
+            + "".join(corps)
+            + f'<div class="sheet-footer"><span>{pied}</span><span>Actu-Basics Excel</span></div></main></body></html>\n')
+
+
 def main() -> None:
+    (ROOT / "fiches").mkdir(exist_ok=True)
     for niveau in NIVEAUX:
         for lang in ("fr", "en"):
             nom = niveau["page"] + (".html" if lang == "fr" else "-en.html")
             (ROOT / nom).write_text(page(niveau, lang), encoding="utf-8")
-            print("écrit", nom)
+            f = f"fiches/niveau-0{niveau['numero']}{'' if lang == 'fr' else '-en'}.html"
+            (ROOT / f).write_text(fiche(niveau, lang), encoding="utf-8")
+            print("écrit", nom, "et", f)
 
 
 if __name__ == "__main__":

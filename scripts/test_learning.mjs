@@ -120,7 +120,7 @@ async function testPassingAssessment(lessonIndex, language) {
   const env = createAssessmentEnvironment(lessonIndex, language, 8);
   const html = env.window.renderLessonAssessment(lessonIndex, language);
   assert.ok(html.includes("10 questions"), "Assessment header must describe ten questions");
-  assert.ok(html.includes(language === "fr" ? "fiches/fiche-" + String(lessonIndex + 1).padStart(2, "0") + ".html" : "fiches/fiche-" + String(lessonIndex + 1).padStart(2, "0") + "-en.html"), "Assessment must open the dedicated study sheet for the current language");
+  assert.ok(html.includes(language === "fr" ? "fiches/fiche-" + String(lessonIndex + 1).padStart(2, "0") + ".html" : "fiches/fiche-" + String(lessonIndex + 1).padStart(2, "0") + "-en.html"), "Assessment must open the dedicated summary sheet for the current language");
   await env.window.initLessonAssessment(lessonIndex, language);
   assert.equal((env.target.innerHTML.match(/class="assessment-question"/g) || []).length, 10);
   env.submit.listeners.click();
@@ -162,13 +162,13 @@ function testDedicatedStudySheets() {
   for (let i = 1; i <= 7; i += 1) {
     const fr = read("fiches/fiche-" + String(i).padStart(2, "0") + ".html");
     const en = read("fiches/fiche-" + String(i).padStart(2, "0") + "-en.html");
-    assert.ok(fr.includes('<html lang="fr">'), "French study sheet must declare French language");
-    assert.ok(en.includes('<html lang="en">'), "English study sheet must declare English language");
-    assert.ok(fr.includes("français ↔ anglais"), "French study sheet must explain interface equivalents");
-    assert.ok(en.includes("English ↔ French"), "English study sheet must explain interface equivalents");
+    assert.ok(fr.includes('<html lang="fr">'), "French summary sheet must declare French language");
+    assert.ok(en.includes('<html lang="en">'), "English summary sheet must declare English language");
+    assert.ok(fr.includes("français ↔ anglais"), "French summary sheet must explain interface equivalents");
+    assert.ok(en.includes("English ↔ French"), "English summary sheet must explain interface equivalents");
     for (const [html, language] of [[fr, "fr"], [en, "en"]]) {
-      assert.ok(!html.includes("data-language") && !html.includes("study-sheets.js"), "Study sheets must not translate dynamically");
-      assert.ok(html.includes("ui-crosswalk"), "Every study sheet must include a terminology crosswalk");
+      assert.ok(!html.includes("data-language") && !html.includes("study-sheets.js"), "Summary sheets must not translate dynamically");
+      assert.ok(html.includes("ui-crosswalk"), "Every summary sheet must include a terminology crosswalk");
       const imageTags = html.match(/<img\b[^>]*>/g) || [];
       assert.ok(imageTags.length >= 1, "Each language sheet must include at least one visual");
       for (const tag of imageTags) {
@@ -176,10 +176,10 @@ function testDedicatedStudySheets() {
         const logo = tag.match(/src="\.\.\/assets\/brand\/([a-z-]+\.webp)"/);
         if (capture) assert.equal(capture[1] || capture[2], language, "Excel screenshot must match the sheet language");
         else if (logo) assert.equal(logo[1], language === "en" ? "logo-light-en.webp" : "logo-light.webp", "Brand logo must be the light variant in the sheet language");
-        else assert.fail("Study sheets teach on real Excel screenshots only: no reconstructed interface diagram (" + tag.slice(0, 80) + ")");
+        else assert.fail("Summary sheets teach on real Excel screenshots only: no reconstructed interface diagram (" + tag.slice(0, 80) + ")");
         assert.ok(/\balt="[^"]{20,}"/.test(tag), "Every visual needs descriptive language-specific alt text");
       }
-      assert.equal((html.match(/src="\.\.\/assets\/brand\//g) || []).length, 1, "Each study sheet carries the brand logo once, in its footer");
+      assert.equal((html.match(/src="\.\.\/assets\/brand\//g) || []).length, 1, "Each summary sheet carries the brand logo once, in its footer");
       assert.ok(!html.includes("visual-guide-"), "Retired reconstruction guides must not be referenced");
       for (const figure of html.match(/<figure class="annotated-shot"[\s\S]*?<\/figure>/g) || []) {
         const pins = (figure.match(/class="shot-pin/g) || []).length;

@@ -51,7 +51,7 @@ jobs:
         run: node --check assets/lesson-labs.js
       - name: Check lesson assessment JavaScript
         run: node --check assets/lesson-assessment.js
-      - name: Check study sheet JavaScript
+      - name: Check summary sheet JavaScript
         run: node --check assets/study-sheets.js
-      - name: Test learning assessment and study sheet interactions
+      - name: Test learning assessment and summary sheet interactions
         run: node scripts/test_learning.mjs

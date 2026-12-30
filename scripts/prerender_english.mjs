@@ -17,6 +17,11 @@ const pageNames = [
   "formules-en.html",
   "analyse-en.html",
   "fonctions-en.html",
+  "tableaux-croises-en.html",
+  "power-query-en.html",
+  "macros-en.html",
+  "formules-modernes-en.html",
+  "simulation-en.html",
 ];
 const routeNames = new Set([
   "index.html",
@@ -27,6 +32,11 @@ const routeNames = new Set([
   "formules.html",
   "analyse.html",
   "fonctions.html",
+  "tableaux-croises.html",
+  "power-query.html",
+  "macros.html",
+  "formules-modernes.html",
+  "simulation.html",
 ]);
 
 function extractTranslations(source) {
