@@ -200,6 +200,19 @@ def bi(tag: str, fr: str, en: str, lang: str, attrs: str = "") -> str:
 ECRITURE = {"Ventes Primes": "Ventes[Primes]", "Sales Premiums": "Sales[Premiums]"}
 
 
+# La page anglaise suit l'orthographe américaine d'Excel (Analyze, summarize) ; le texte lu dans la vidéo ne change pas.
+AMERICAIN = [(r"(?<=[cC])olour", "olor"), (r"(?<=[nN])eighbour", "eighbor"), (r"(?<=[fF])avour", "avor"),
+             (r"(?<=[aA])fterwards\b", "fterward"), (r"(?<=[sS])ummaris(?=e|ing)", "ummariz"),
+             (r"(?<=[oO])rganis(?=e|ing|ation)", "rganiz"), (r"(?<=[oO])ptimis(?=e|ing|ation)", "ptimiz"),
+             (r"(?<=[rR])ecognis(?=e|ing)", "ecogniz"), (r"(?<=[aA])nalys(?=ed\b|ing\b)", "nalyz")]
+
+
+def americain(texte: str) -> str:
+    for motif, remplacement in AMERICAIN:
+        texte = re.sub(motif, remplacement, texte)
+    return texte
+
+
 def sans_annonce(voix: str) -> str:
     """Retire la phrase d'annonce (« Voici d'abord la définition. », « Retenons l'essentiel… »)."""
     phrases = voix.strip().split(". ", 1)
@@ -220,6 +233,8 @@ def lecons(niveau: dict) -> list[dict]:
             item[lang] = {"titre": niveau["lecons"][lang][k - 1],
                           "definition": sans_annonce(voix["definition"]),
                           "retenir": sans_annonce(voix["retenir"])}
+            if lang == "en":
+                item[lang] = {cle: americain(texte) for cle, texte in item[lang].items()}
         sortie.append(item)
     return sortie
 
@@ -275,7 +290,9 @@ def page(niveau: dict, lang: str) -> str:
         'content="Logo ACTU-BASICS : Éveiller par les chiffres."><meta name="twitter:card" content="summary">'
         '<link rel="stylesheet" href="./assets/site.css"><link rel="stylesheet" href="./assets/levels.css">'
         '<script defer src="./assets/site.js"></script></head>'
-        f'<body data-title-fr="{e(titre_page["fr"])}" data-title-en="{e(titre_page["en"])}">'
+        f'<body data-title-fr="{e(titre_page["fr"])}" data-title-en="{e(titre_page["en"])}"'
+        # Sans cet attribut, assets/site.js repasse la page anglaise en français au chargement.
+        + (' data-lang-default="en">' if lang == "en" else ">")
     )
     kicker_fr, kicker_en = f"NIVEAU 0{n} · {nom['fr'].upper()}", f"LEVEL 0{n} · {nom['en'].upper()}"
     corps = [sidebar(niveau["page"]), '<main><div class="wrap"><header class="topbar"><button id="menuToggle" '
@@ -376,7 +393,7 @@ def fiche(niveau: dict, lang: str) -> str:
     corps = []
     if source.exists():
         for ligne in source.read_text(encoding="utf-8").splitlines():
-            ligne = ligne.strip()
+            ligne = ligne.strip() if lang == "fr" else americain(ligne.strip())
             if not ligne:
                 continue
             if ligne.startswith("# "):

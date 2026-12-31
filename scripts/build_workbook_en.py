@@ -31,7 +31,7 @@ WORDS = {  # valeurs des données
 TEXT = {
     "Lisez-moi": {
         "A1": "ACTU-BASICS EXCEL — LEVEL 1: FOUNDATIONS",
-        "A2": "Learning workbook — English edition. Exercises and answers are kept apart so you can practise "
+        "A2": "Learning workbook — English edition. Exercises and answers are kept apart so you can practice "
               "before checking.",
         "A4": "Goal",
         "B4": "Get started with Excel, structure and format a table, then understand your first cell references.",

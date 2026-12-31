@@ -975,7 +975,7 @@
       819
     ],
     "lang": "en",
-    "alt": "Authentic Microsoft Excel screenshot in English: the formula =B2*C2 being typed in D2, with B2 and C2 outlined in colour in the grid and the formula bar showing =B2*C2.",
+    "alt": "Authentic Microsoft Excel screenshot in English: the formula =B2*C2 being typed in D2, with B2 and C2 outlined in color in the grid and the formula bar showing =B2*C2.",
     "caption": "Authentic Microsoft Excel for Microsoft 365 (Windows, version 2612, Insider channel) screenshot, English interface, United States regional settings; full-screen capture, unedited except for resizing. Markers are overlaid on the screenshot. Used with permission from Microsoft.",
     "marks": [
       {
@@ -1005,8 +1005,8 @@
           500,
           540
         ],
-        "label": "Coloured references",
-        "text": "B2 (blue) and C2 (red) are outlined in the grid with the same colours."
+        "label": "Colored references",
+        "text": "B2 (blue) and C2 (red) are outlined in the grid with the same colors."
       },
       {
         "n": 3,
