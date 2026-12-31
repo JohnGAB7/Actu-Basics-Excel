@@ -59,7 +59,7 @@ NIVEAUX = [
                           "La validation des données", "Choisir le bon graphique", "Nettoyer et contrôler les données"],
                    "en": ["Sorting and filtering", "Structured tables", "Conditional formatting",
                           "Data validation", "Choosing the right chart", "Cleaning and checking data"]},
-        "video": {"fr": None, "en": None},
+        "video": {"fr": "478RLaUE2kk", "en": "6FcXKMVb9e8"},   # en ligne depuis le 30/12/2026 (parcours Excel d'Actu-Basics)
         "sortie": {"fr": "Sortie prévue le mercredi 30 décembre 2026 sur la chaîne Actu-Basics Excel.",
                    "en": "Coming on Wednesday 30 December 2026 on the Actu-Basics Excel channel."},
     },
