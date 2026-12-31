@@ -285,9 +285,11 @@ def page(niveau: dict, lang: str) -> str:
         f'content="website"><meta property="og:site_name" content="Actu-Basics Excel"><meta property="og:locale" '
         f'content="{"fr_FR" if lang == "fr" else "en_US"}"><meta property="og:title" content="{e(titre_page[lang])}">'
         f'<meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{fichier}">'
-        f'<meta property="og:image" content="{SITE}assets/brand/partage-logo-light.jpg"><meta property="og:image:width" '
+        f'<meta property="og:image" content="{SITE}assets/brand/partage-logo-light{"" if lang == "fr" else "-en"}.jpg"><meta property="og:image:width" '
         'content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" '
-        'content="Logo ACTU-BASICS : Éveiller par les chiffres."><meta name="twitter:card" content="summary">'
+        + ('content="Logo ACTU-BASICS : Éveiller par les chiffres.">' if lang == "fr"
+           else 'content="ACTU-BASICS logo: Enlightening through numbers.">')
+        + '<meta name="twitter:card" content="summary">'
         '<link rel="stylesheet" href="./assets/site.css"><link rel="stylesheet" href="./assets/levels.css">'
         '<script defer src="./assets/site.js"></script></head>'
         f'<body data-title-fr="{e(titre_page["fr"])}" data-title-en="{e(titre_page["en"])}"'
