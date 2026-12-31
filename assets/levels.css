@@ -19,3 +19,6 @@
 .level-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .level-nav a{color:var(--green);font-weight:600;text-decoration:none}
 @media (max-width:700px){.skill{grid-template-columns:1fr}.video-soon{flex-direction:column;align-items:flex-start}}
+
+/* Étiquette du niveau : deux lignes au plus sur un petit téléphone */
+@media(max-width:480px){.pill{white-space:normal;max-width:100%}}
