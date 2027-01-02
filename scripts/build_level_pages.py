@@ -78,7 +78,7 @@ NIVEAUX = [
                           "Les fonctions de dates", "FILTRE, TRIER et UNIQUE"],
                    "en": ["XLOOKUP", "INDEX and MATCH", "SUMIFS and COUNTIFS", "Text functions", "Date functions",
                           "FILTER, SORT and UNIQUE"]},
-        "video": {"fr": None, "en": None},
+        "video": {"fr": "GMWNs00ohDY", "en": "binSlyionJM"},   # en ligne depuis le 02/01/2027 (parcours Excel d'Actu-Basics)
         "sortie": {"fr": "Sortie prévue le samedi 2 janvier 2027 sur la chaîne Actu-Basics Excel.",
                    "en": "Coming on Saturday 2 January 2027 on the Actu-Basics Excel channel."},
     },    {
